@@ -30,6 +30,8 @@ Upload two or three of these at the start of every batch conversation, chosen fr
 | Items | stone knife + bonefish | The knife sets the three-quarter view and icon scale. Never the scene |
 | Scenes | Rocky Point + bonefish | Rocky Point sets palette, depth and layout; the bonefish keeps the ink line crisp, which drifted on the second Rocky Point |
 | Portraits | Alvarez + bonefish | Alvarez sets the framing and the warmth; the bonefish pulls the rendering back toward clean washes and an even line. Say "don't copy his face, cap or clothes": each person's `visualNotes` describes them |
+| Maps | Rocky Point + bonefish | Rocky Point sets the palette and how water deepens; say "paint a chart seen from above, not a view" or it comes back as a shoreline |
+| Rod in hand | stone knife + bonefish | The knife sets how a hand-made object is drawn and its icon-like clarity; the bonefish keeps the line crisp |
 
 - **Say what the references are for**, before the first prompt: "Match the ink line and watercolour washes of these images; don't copy their subjects or composition." For scenes, add "match the style of the Rocky Point image, not its layout", or every scene comes out as a rocky shore with tide pools.
 - **One conversation per batch of one asset type**, for example the reef fish. Upload once, then paste the prompts in turn.
@@ -104,4 +106,20 @@ A single item icon, three-quarter view, centred, filling about 75 percent of the
 
 ```text
 A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
+```
+
+### Map
+
+The region map in the Map panel. The game places its own pins on top, so the painting has no markers or names.
+
+```text
+A hand-painted chart of a small region, seen from directly above like a naturalist's field map, in the same ink-and-watercolour style. Nearly square, 1024 x 1075, painted edge to edge with no border, no compass rose, no legend, no text, no labels, no pins and no route lines. Water is flat washes in its own true colour, deepening with depth; land is simple shapes with a few trees, rocks or buildings drawn small. Keep the places listed below clear and open, because the game draws a pin on each.
+```
+
+### Rod in hand
+
+The rod as the player holds it while fishing, seen from behind and below. The game draws the thin, bending top of the rod itself, so the image is only the stiff lower half. Its bottom third sits under the game's toolbar, so the reel goes high.
+
+```text
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
 ```

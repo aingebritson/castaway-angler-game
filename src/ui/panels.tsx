@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { assetUrl } from '../platform/assets';
 import type { Item, Recipe, WaterLevel } from '../content/schema';
 import { lockReason, locationOpen, onMap, regionOpen, waterNow } from '../state/travel';
 import { castRange, fishValue, formatLength, formatWeight, rigPower } from '../sim/catch';
@@ -484,6 +485,9 @@ const PLACE_GLYPH: Record<string, string> = { port: '⚓', spot: '🎣', camp: '
 const WATER_LABEL: Record<WaterLevel, string> = { low: 'Low water', rising: 'The river is rising', high: 'High water', falling: 'The river is falling' };
 
 function MapArt({ regionId }: { regionId: string }) {
+  // A painted chart when there is one; the pins go on top either way.
+  const painted = assetUrl(`map/${regionId}`);
+  if (painted) return <img class="map-art" src={painted} alt="" />;
   if (regionId === 'castaway-island') {
     return (
       <svg viewBox="0 0 100 105" preserveAspectRatio="none">

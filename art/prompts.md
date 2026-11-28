@@ -925,3 +925,121 @@ A head-and-shoulders portrait, facing slightly left, friendly and natural. The g
 
 Subject: Dona Socorro, fishmonger in Porto Mariuá, a River town on a sand bluff above the Negro. A Brazilian woman in her fifties who runs a stall on the floating market: a broad smile, hair under a bright headscarf, an apron over a flowered dress, a scale hanging beside her and a basket of silver fish.
 ```
+
+# Maps
+
+## map/castaway-island
+
+Save as `art/inbox/map__castaway-island.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A hand-painted chart of a small region, seen from directly above like a naturalist's field map, in the same ink-and-watercolour style. Nearly square, 1024 x 1075, painted edge to edge with no border, no compass rose, no legend, no text, no labels, no pins and no route lines. Water is flat washes in its own true colour, deepening with depth; land is simple shapes with a few trees, rocks or buildings drawn small. Keep the places listed below clear and open, because the game draws a pin on each.
+
+Subject: a map of Castaway Island. A scrap of sand, palms and reef somewhere in the western Caribbean.
+
+Places, by where the game puts their pins: Wreck Beach (sandy beach and swash zone) lower centre, Palm Grove (coconut palm grove) middle centre, Rocky Point (rocky shore over fringing reef) middle right, Lagoon Flats (sand and seagrass flats behind the reef, cut by a mangrove channel) upper left and Camp (clearing above the high-tide line) middle centre.
+```
+
+## map/belize-cayes
+
+Save as `art/inbox/map__belize-cayes.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A hand-painted chart of a small region, seen from directly above like a naturalist's field map, in the same ink-and-watercolour style. Nearly square, 1024 x 1075, painted edge to edge with no border, no compass rose, no legend, no text, no labels, no pins and no route lines. Water is flat washes in its own true colour, deepening with depth; land is simple shapes with a few trees, rocks or buildings drawn small. Keep the places listed below clear and open, because the game draws a pin on each.
+
+Subject: a map of The Cayes. A fishing town on the Belize coast, and the mangroves, patch reefs and channels inside the barrier reef.
+
+Places, by where the game puts their pins: Port Esperanza (fishing town on a sheltered harbour) upper left, Town Pier (wooden pier over sand, rubble and pilings) middle centre, Mangrove Creek (red mangrove shoreline and tidal creek) lower centre, Patch Reef (coral patch reefs and sand inside the barrier reef) middle centre and The Cut (tidal channel between two cayes, opening to the barrier reef) upper right.
+```
+
+## map/rio-negro
+
+Save as `art/inbox/map__rio-negro.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A hand-painted chart of a small region, seen from directly above like a naturalist's field map, in the same ink-and-watercolour style. Nearly square, 1024 x 1075, painted edge to edge with no border, no compass rose, no legend, no text, no labels, no pins and no route lines. Water is flat washes in its own true colour, deepening with depth; land is simple shapes with a few trees, rocks or buildings drawn small. Keep the places listed below clear and open, because the game draws a pin on each.
+
+Subject: a map of Rio Negro. A blackwater river the colour of strong tea, an archipelago of a thousand islands, white beaches at low water and a forest that stands in the river at high.
+
+Places, by where the game puts their pins: Porto Mariuá (River town on a sand bluff above the Negro) upper centre, Town Waterfront (floating houses and moorings on the town bank) middle centre, Main River (The Negro main channel, with sand beaches at low water) middle right, Island Lagoon (a lake in the archipelago, joined to the river at high water) lower left, Flooded Forest (igapó: blackwater forest flooded for half the year) upper left and Upriver Rapids (a rocky stretch of a tributary, two days upriver) upper right.
+```
+
+# Rods
+
+## rod/old-rod
+
+Save as `art/inbox/rod__old-rod.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
+
+Subject: Old rod. A cracked ship's rod. Short casts, no backbone.
+```
+
+## rod/bamboo-rod
+
+Save as `art/inbox/rod__bamboo-rod.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
+
+Subject: Bamboo rod. A long, whippy cane. Casts to the reef edge and bends instead of breaking. A castaway made it, so there is no reel, no metal line guides and no cork handle. A plain length of green-gold bamboo, longer than the old rod, with its knuckles showing, tapering to a thin tip; brown coconut-fibre cord whipped round the butt as a grip and round the tip, where a line is tied on and hangs loose.
+```
+
+## rod/glass-rod
+
+Save as `art/inbox/rod__glass-rod.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
+
+Subject: Glass rod. A second-hand fibreglass rod. Casts past the reef edge and has a backbone.
+```
+
+## rod/graphite-rod
+
+Save as `art/inbox/rod__graphite-rod.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
+
+Subject: Graphite rod. Light, stiff and long. Reaches the deep ledge and turns heavy fish.
+```
+
+## rod/offshore-rod
+
+Save as `art/inbox/rod__offshore-rod.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
+
+Subject: Offshore rod. A short, thick blue-water rod. For a bigger boat and bigger water.
+```
+
+## rod/big-game-rod
+
+Save as `art/inbox/rod__big-game-rod.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+The lower half of a fishing rod as seen by the person holding it: a long grip, the reel (if it has one) about two-thirds of the way up from the butt, and the blank above it, nothing else. It lies exactly along the diagonal of the frame, with the butt end touching the bottom-right corner and the cut-off blank ending exactly at the top-left corner, so the game can line it up. Square 1024 x 1024 on a fully transparent background, with no hands, line, shadow or water. Clean ink outline, simple watercolour washes, readable at small size.
+
+Subject: Big-game rod. A stand-up rod built for fish heavier than you. There is nothing in these waters it cannot hold. It must look clearly different from the offshore rod, which is a blue rod with black grips and a gold lever reel. Draw no reel: the reel is a separate item. A massive stand-up rod: a short, very thick black blank with silver roller guides (small wheels instead of rings), a long curved silver aluminium butt ending in a slotted gimbal cap, and a thick white foam foregrip.
+```

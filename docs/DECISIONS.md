@@ -245,6 +245,10 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - A thread of story runs through it. The castaway asks Alvarez whether anyone else came in on a raft. Tobias half-knows the handwriting on the pages. The wreck turns out to be the other castaway's ship (the old rod is "the ship's rod" from the pages). Tobias's last errand ends it: the other castaway made the crossing, decades ago. The thoughts wait for each other, so it is told in order whichever errand finishes first.
     - New: thought condition `quest` (taken, or `done`); hotspot conditions `took:<quest>` and `a|b`, now validated; event flags `sold`, `filledOrder` and `donated`. A place that was already in use in an old save stays visible.
     - Buildings are still painted in the scene from the start; only their tap targets wait (`art:prompts` keeps them).
+87. **The map and the rod get art slots; silhouettes move more gently** (Andy's playtest notes).
+    - New asset types `map/<region>` (a painted chart under the pins) and `rod/<rod>` (the stiff lower half of each rod, painted along the frame's diagonal so the game can line it up). `art/style.md` has their prompt blocks and references, `art:prompts` writes nine prompts (three maps, six rods), and `art:ingest` accepts `map__` and `rod__` files. Until the art comes, the old drawings stay.
+    - The drawn rod is now tapered and ink-outlined like the painted art, with guides, a grip, and a reel when the rig has one, placed where the toolbar does not hide it.
+    - Side-view silhouettes narrow through a turn instead of flipping in one frame, and sway less. Dolphins roll more slowly and fade in and out at the surface instead of popping up.
 
 ## Schema additions (spec section 11)
 

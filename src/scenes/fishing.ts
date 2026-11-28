@@ -16,6 +16,7 @@ import {
 import type { Store } from '../state/store';
 import type { Light } from './light';
 import { TOP_DOWN, drawShape } from './silhouettes';
+import { assetImage } from '../platform/assets';
 
 type G = CanvasRenderingContext2D;
 
@@ -40,6 +41,8 @@ interface Swimmer extends Cruiser {
   noticed: boolean;
   /** Tapped on already: one appearance is one sighting, however often it is tapped. */
   looked?: boolean;
+  /** Which way it is drawn facing, -1 to 1, eased so a turn reads as a turn and not a flip. */
+  face?: number;
   sightingOnly: boolean;
   shape: string;
   zoneId: string;
@@ -641,6 +644,7 @@ export class Fishing {
     const bait = this.phase === 'retrieve' ? this.lurePos() : this.floatPos;
     for (const sw of this.swimmers) {
       sw.t += dt;
+      sw.face = (sw.face ?? Math.sign(Math.cos(sw.dir))) + (Math.sign(Math.cos(sw.dir)) - (sw.face ?? 0)) * Math.min(1, dt * 3);
       const sc = this.scaleAt(sw.y);
       if (sw.state === 'cruise') {
         sw.dir += Math.sin(sw.t * 0.7 + sw.wander) * 0.25 * dt;
@@ -840,16 +844,17 @@ export class Fishing {
     const { W, H } = this;
     const content = this.host.store.content;
     const ink = L.night > 0.5 ? 'rgba(4,10,24,' : 'rgba(10,36,48,';
-    const drawFish = (shape: string, x: number, y: number, lenN: number, dir: number, alpha: number, t: number, top: boolean) => {
+    const drawFish = (shape: string, x: number, y: number, lenN: number, dir: number, alpha: number, t: number, top: boolean, face?: number) => {
       const len = lenN * W;
       g.save();
       g.translate(x * W, y * H);
       // shadow on the bottom, a little below the fish
-      const facingRight = Math.cos(dir) > 0;
       if (top) g.rotate(dir + Math.PI);
       else {
-        if (facingRight) g.scale(-1, 1);
-        g.rotate(Math.sin(t * 5) * 0.05);
+        // seen side-on: narrow through a turn rather than flipping in one frame
+        const f = face ?? Math.sign(Math.cos(dir));
+        g.scale(-(Math.sign(f) || 1) * Math.max(0.15, Math.abs(f)), 1);
+        g.rotate(Math.sin(t * 3) * 0.035);
       }
       g.scale(len, len * (top ? 1 : 0.9));
       g.globalAlpha = alpha * 0.25;
@@ -865,9 +870,11 @@ export class Fishing {
       const lenN = this.lenOf(sw);
       const sp = content.species[sw.speciesId];
       if (sp.silhouette === 'dolphin') {
-        // dolphins show as backs and fins rolling at the surface
-        const roll = Math.sin(sw.t * 2.2);
-        if (roll > 0) {
+        // Dolphins show as backs and fins rolling at the surface: a slow roll that fades in
+        // and out with the water, rather than popping up and vanishing.
+        const roll = Math.sin(sw.t * 1.3);
+        if (roll > 0.05) {
+          const surf = Math.min(1, (roll - 0.05) * 2.5);
           g.save();
           g.translate(sw.x * W, sw.y * H);
           if (Math.cos(sw.dir) > 0) g.scale(-1, 1);
@@ -877,14 +884,14 @@ export class Fishing {
           g.translate(0, (0.1 - roll * 0.16) * lenN * W);
           g.rotate(-0.25 + roll * 0.2);
           g.scale(lenN * W, lenN * W);
-          g.globalAlpha = fade * 0.9;
+          g.globalAlpha = fade * 0.85 * surf;
           drawShape(g, 'dolphin', { fill: L.shade('#4f5c66'), flat: true });
           g.restore();
-          if (this.fx.next() < 0.1) this.ripples.push({ x: sw.x, y: sw.y, age: 0, life: 0.8, size: lenN * 0.4 });
+          if (roll > 0.9 && this.fx.next() < 0.05) this.ripples.push({ x: sw.x, y: sw.y, age: 0, life: 1.2, size: lenN * 0.5 });
         }
         continue;
       }
-      drawFish(sw.shape, sw.x, sw.y, lenN, sw.dir, 0.5 * fade * (1 - 0.4 * L.night), sw.t + sw.wander, TOP_DOWN.has(sw.shape));
+      drawFish(sw.shape, sw.x, sw.y, lenN, sw.dir, 0.5 * fade * (1 - 0.4 * L.night), sw.t + sw.wander, TOP_DOWN.has(sw.shape), sw.face);
     }
     // the fish on the line, as a shape under the surface
     if (this.bite && (this.phase === 'fight' || this.phase === 'landing' || this.phase === 'bite') && this.jumpT === 0) {
@@ -1015,7 +1022,7 @@ export class Fishing {
     }
     g.globalAlpha = 1;
 
-    this.drawRod(g, L, tip, rig.rod.id);
+    this.drawRod(g, L, tip, rig.rod.id, !!rig.reel);
 
     if (this.flash > 0) {
       g.fillStyle = `rgba(255,255,255,${this.flash * 0.18})`;
@@ -1026,25 +1033,107 @@ export class Fishing {
     if (this.hintT > 0 && this.hint) this.drawHint(g, this.hint, Math.min(1, this.hintT));
   }
 
-  private drawRod(g: G, L: Light, tip: { x: number; y: number }, rodId: string): void {
+  private drawRod(g: G, L: Light, tip: { x: number; y: number }, rodId: string, reel: boolean): void {
     const { W, H } = this;
     const butt = { x: 0.93, y: 1.04 };
     const bend = this.fight ? clamp(this.fight.tension, 0, 1.2) * 0.07 : this.phase === 'bite' ? 0.03 : 0;
+    // The joint between the stiff butt section and the bending top.
     const cx = (butt.x + tip.x) / 2 + 0.05 + bend;
     const cy = (butt.y + tip.y) / 2 - 0.03 - bend * 0.6;
-    const col = rodId.includes('bamboo') ? '#c2a85c' : rodId.includes('old') ? '#6e5540' : '#3d4a56';
+    const col = rodId.includes('bamboo') ? '#c2a85c' : rodId.includes('old') ? '#6e5540' : rodId.includes('glass') ? '#8a6a3a' : '#3d4a56';
+    const ink = L.shade('#2a2420');
+    // the bending top: a tapered blank, outlined like the painted art, with its guides
+    const mid = { x: (cx * 0.5 + tip.x * 0.5 + bend * 0.2), y: (cy * 0.5 + tip.y * 0.5 - bend * 0.3) };
+    const at = (k: number) => ({
+      x: (1 - k) * (1 - k) * cx + 2 * (1 - k) * k * mid.x + k * k * tip.x,
+      y: (1 - k) * (1 - k) * cy + 2 * (1 - k) * k * mid.y + k * k * tip.y,
+    });
     g.lineCap = 'round';
-    g.strokeStyle = L.shade(col);
-    g.lineWidth = W * 0.016;
-    g.beginPath();
-    g.moveTo(butt.x * W, butt.y * H);
-    g.quadraticCurveTo((butt.x * 0.55 + cx * 0.45) * W, (butt.y * 0.55 + cy * 0.45) * H, cx * W, cy * H);
-    g.stroke();
-    g.lineWidth = W * 0.007;
-    g.beginPath();
-    g.moveTo(cx * W, cy * H);
-    g.quadraticCurveTo((cx * 0.5 + tip.x * 0.5 + bend * 0.2) * W, (cy * 0.5 + tip.y * 0.5 - bend * 0.3) * H, tip.x * W, tip.y * H);
-    g.stroke();
+    const N = 8;
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < N; i++) {
+        const a = at(i / N);
+        const b = at((i + 1) / N);
+        const w = lerp(0.0085, 0.0032, i / N) * W;
+        g.strokeStyle = pass === 0 ? ink : L.shade(col);
+        g.lineWidth = pass === 0 ? w + Math.max(1.2, W * 0.0028) : w;
+        g.beginPath();
+        g.moveTo(a.x * W, a.y * H);
+        g.lineTo(b.x * W, b.y * H);
+        g.stroke();
+      }
+    }
+    g.fillStyle = L.shade('#d8d2c4');
+    g.strokeStyle = ink;
+    g.lineWidth = Math.max(1, W * 0.002);
+    for (const k of [0.25, 0.55, 0.82]) {
+      const p = at(k);
+      g.beginPath();
+      g.arc(p.x * W, p.y * H, W * 0.0042, 0, 7);
+      g.fill();
+      g.stroke();
+    }
+    // the butt section: painted art when there is some, lined up along the frame's diagonal
+    const art = assetImage(`rod/${rodId}`);
+    if (art && art.width) {
+      const dx = (cx - butt.x) * W;
+      const dy = (cy - butt.y) * H;
+      const S = art.width;
+      g.save();
+      g.translate(butt.x * W, butt.y * H);
+      g.rotate(Math.atan2(dy, dx) + (3 * Math.PI) / 4);
+      const k = Math.hypot(dx, dy) / (S * Math.SQRT2);
+      g.scale(k, k);
+      g.filter = L.night > 0.3 ? `brightness(${1 - 0.55 * L.night})` : 'none';
+      g.drawImage(art, -S, -S, S, S);
+      g.restore();
+    } else {
+      const cpx = butt.x * 0.55 + cx * 0.45;
+      const cpy = butt.y * 0.55 + cy * 0.45;
+      const blank = () => {
+        g.beginPath();
+        g.moveTo(butt.x * W, butt.y * H);
+        g.quadraticCurveTo(cpx * W, cpy * H, cx * W, cy * H);
+        g.stroke();
+      };
+      g.strokeStyle = ink;
+      g.lineWidth = W * 0.016 + Math.max(1.5, W * 0.003);
+      blank();
+      g.strokeStyle = L.shade(col);
+      g.lineWidth = W * 0.016;
+      blank();
+      // a lighter stripe down the blank, from the upper-left light
+      g.strokeStyle = 'rgba(255,255,255,0.22)';
+      g.lineWidth = W * 0.004;
+      g.save();
+      g.translate(-W * 0.003, -W * 0.002);
+      blank();
+      g.restore();
+      // the grip, and a reel below it when there is one
+      const gp = (k: number) => ({ x: butt.x + (cx - butt.x) * k, y: butt.y + (cy - butt.y) * k });
+      // the bottom of the section sits under the toolbar: the grip runs up into view, the reel above it
+      const g0 = gp(0.02);
+      const g1 = gp(0.6);
+      g.strokeStyle = ink;
+      g.lineWidth = W * 0.026 + Math.max(1.5, W * 0.003);
+      g.beginPath();
+      g.moveTo(g0.x * W, g0.y * H);
+      g.lineTo(g1.x * W, g1.y * H);
+      g.stroke();
+      g.strokeStyle = L.shade(rodId.includes('old') || rodId.includes('bamboo') ? '#8b6b4a' : '#c9a77a');
+      g.lineWidth = W * 0.026;
+      g.stroke();
+      if (reel) {
+        const r = gp(0.7);
+        g.fillStyle = L.shade('#5d6670');
+        g.strokeStyle = ink;
+        g.lineWidth = Math.max(1.2, W * 0.0025);
+        g.beginPath();
+        g.ellipse(r.x * W + W * 0.018, r.y * H + W * 0.01, W * 0.03, W * 0.022, -0.6, 0, 7);
+        g.fill();
+        g.stroke();
+      }
+    }
     if (L.torch) {
       g.save();
       g.globalCompositeOperation = 'lighter';

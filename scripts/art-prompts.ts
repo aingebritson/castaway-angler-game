@@ -31,6 +31,8 @@ const TYPE = {
   specimenAbove: block('Specimen from above'),
   item: block('Item'),
   portrait: block('Portrait'),
+  map: block('Map'),
+  rod: block('Rod in hand'),
 };
 
 const where = (x: number, y: number) =>
@@ -149,6 +151,20 @@ for (const p of Object.values(content.people)) {
   const at = content.locations[p.locationId];
   const home = at ? ` in ${at.name}, a ${lower(at.habitat)}` : '';
   add(`portrait/${p.id}`, 'portrait', [`Subject: ${p.name}, ${lower(p.role)}${home}.`, p.visualNotes].filter(Boolean).join(' '));
+}
+
+out.push('# Maps', '');
+// One per region; the game puts its pins on top, so the prompt says where each place must stay clear
+for (const r of Object.values(content.regions)) {
+  const locs = Object.values(content.locations).filter((l) => l.regionId === r.id);
+  if (!locs.length) continue;
+  const spots = locs.map((l) => `${l.name} (${lower(l.habitat)}) ${where(l.map.x, l.map.y)}`);
+  add(`map/${r.id}`, 'map', `Subject: a map of ${r.name}. ${r.blurb ?? ''}\n\nPlaces, by where the game puts their pins: ${list(spots)}.`.trim());
+}
+out.push('# Rods', '');
+for (const i of Object.values(content.items)) {
+  if (!i.rod) continue;
+  add(`rod/${i.id}`, 'rod', [`Subject: ${i.name}. ${i.desc}`, i.visualNotes].filter(Boolean).join(' '));
 }
 
 mkdirSync(join(root, 'art'), { recursive: true });
