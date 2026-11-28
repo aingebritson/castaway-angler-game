@@ -254,4 +254,4 @@ Each has two rumours from the port's errands (Old Tobias, Marisol and Mr Alvarez
 - **Closed seasons as a mechanic:** Belize closes lobster from 1 March to 30 June and Nassau grouper from December to March, and closes conch over the summer. The schema has no field for a closed season. This needs a design decision, not more research.
 - **Long list and legendary review** for the region. The Bishop was checked in the island review.
 
-- **Goliath grouper and bull shark are sellable.** Both are Vulnerable (IUCN), and no Belize law protecting either was found. This follows the game's rule (release-only for legally protected or Critically Endangered fish); Andy may prefer to release them.
+- **Resolved: the goliath grouper and bull shark stay sellable** (Andy, 28 November 2026). Both are Vulnerable (IUCN), and no Belize law protecting either was found, so this follows the game's rule (release-only for legally protected or Critically Endangered fish). Belize's 2020 fisheries regulations were not checked for the goliath.
