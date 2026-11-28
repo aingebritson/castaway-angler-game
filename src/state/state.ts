@@ -210,6 +210,23 @@ const MIGRATIONS: Record<number, Migration> = {
   },
 };
 
+/**
+ * Saves from before the guide noted places: an animal seen or lost on the line
+ * takes its place from the journal, which always recorded where. Safe to run on every load.
+ */
+function notePlaces(s: Record<string, unknown>): void {
+  const guide = s.guide as Record<string, GuideEntry> | undefined;
+  const journal = s.journal as JournalEntry[] | undefined;
+  if (!guide || !Array.isArray(journal)) return;
+  for (const [id, e] of Object.entries(guide)) {
+    if (!e?.cells || e.state === 'rumoured') continue;
+    if (Object.entries(e.cells).some(([k, v]) => (k.startsWith('zone:') && v === 'c') || k.startsWith('seen:') || k.startsWith('at:'))) continue;
+    // A caught animal with no water on record can only be one recorded by sight alone.
+    const key = e.state === 'caught' ? 'at' : 'seen';
+    for (const j of journal) if (j.speciesId === id && j.locationId) e.cells[`${key}:${j.locationId}`] = 'c';
+  }
+}
+
 /** Bring any older save up to the current shape. Throws on a save from the future. */
 export function migrate(raw: unknown, now: number): GameState {
   if (!raw || typeof raw !== 'object') throw new Error('Save is not an object');
@@ -221,6 +238,7 @@ export function migrate(raw: unknown, now: number): GameState {
     v++;
   }
   s.v = SAVE_VERSION;
+  notePlaces(s);
   // Fill any field a newer build added, without touching what the save holds.
   const fresh = newGame(typeof s.seed === 'number' ? s.seed : 1, now) as unknown as Record<string, unknown>;
   for (const k of Object.keys(fresh)) {

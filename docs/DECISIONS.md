@@ -213,6 +213,14 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 
 82. **Rare and epic species for the Cayes and the island** (research, 28 November 2026), to meet the species quota (entry 80). The Cayes gain the cubera snapper (epic, the Cut), goliath grouper (epic, patch reef deep), bull shark (epic, creek and harbour), dog snapper (rare, patch reef) and wahoo (rare, blue water): 10/12/5/3 of 30 fish. The island gains the dog snapper, the Nassau grouper (both rare) and the cubera snapper (epic) at Rocky Point: 7/6/3/2 of 18. Each has rumours from Cayes errands or the other castaway's pages. Coins per hour move by under 2.5%. The goliath and bull shark stay sellable (Andy's choice, 28 November 2026), being Vulnerable but not legally protected in Belize. The sanity cap in `tests/sim.test.ts` rises to 400 kg at maximum length for them. An independent review corrected the cubera's months (a dip while adults spawn elsewhere, not a peak at ordinary reefs), one false shark rumour and several smaller points.
 
+## Working through the playtest notes (28 November 2026)
+
+83. **Lost fish, lost lures and passers-by** (Andy's playtest notes).
+    - A fish lost on the line, or one that looks at the bait and turns away, is noted in the guide at the place it happened. Old saves take that place from the journal, which always recorded it.
+    - When the last lure goes, the rig falls back to hook and bait. The bait/lure switch also stays visible while the rig is on lure.
+    - One appearance of an animal is one sighting, however often it is tapped.
+    - Animals that are only seen (sharks, rays, turtles, dolphins, manatees, otters) no longer spawn with the cruising fish in sight zones. They come only as an occasional passer-by: at most one on screen, the first after a minute or so, then 1½ to 3½ minutes apart.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.

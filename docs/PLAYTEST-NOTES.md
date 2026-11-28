@@ -4,15 +4,9 @@ Things noticed while playing, to explore and maybe fix later. These are not yet 
 
 ## To explore
 
-### Bugs
-- **A sighted fish is filed under "Place not yet known".** At Rocky Point, an eel bit but was too big to land. The field guide put it under "Place not yet known", even though the place is known; only the animal is not. A fish that is hooked and lost (or glimpsed on the line) should be noted at the place where it happened, as sightings are (`seen:<location>` in the guide cells).
-- **Losing your last feather lure strands you on lure fishing.** With no lure left, you can't switch back to a hook; the only way out was crafting a new feather lure. Running out of a lure should drop the rig back to a hook, or at least allow it.
-- **Tapping the same dolphin, turtle or stingray counts as a new sighting each time.** Only a separate appearance should count: a new animal, or the same kind after it has gone and come back.
-
 ### Feel and tuning
 - **Trophy and record fish may come too easily.** Got a record sergeant major on the old rusty rod, which seems implausible. Check the size distribution and how records are judged.
 - **Rocks run out after gathering 4.** Sand fleas and seashells never run out, which makes sense, and rocks should be the same. Some things should still have limits, but not stones on a rocky shore.
-- **Sightings come far too often.** At the Port Esperanza reef, four nurse sharks were on screen nearly all the time, which is very distracting. Stingrays on the island are nearly as bad, and turtles a little less. All of them should be rarer, so each one is a moment.
 
 ### Purpose
 - **The catch basket at camp has no job.** Fish can be cleaned from the Catch tab in the bag, so there is no reason to visit the basket. Either give it a role or fold it away.

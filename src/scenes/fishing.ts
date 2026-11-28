@@ -38,6 +38,8 @@ interface Swimmer extends Cruiser {
   state: 'cruise' | 'approach' | 'flee';
   t: number;
   noticed: boolean;
+  /** Tapped on already: one appearance is one sighting, however often it is tapped. */
+  looked?: boolean;
   sightingOnly: boolean;
   shape: string;
   zoneId: string;
@@ -91,7 +93,7 @@ export class Fishing {
   private landFrom = { x: 0.5, y: 0.6 };
   private swimmers: Swimmer[] = [];
   private spawnIn = 2;
-  private ambientIn = 25;
+  private ambientIn = 40 + Math.random() * 60;
   private ripples: Ripple[] = [];
   private drops: Drop[] = [];
   private fx: Rng = makeRng((Math.random() * 2 ** 32) >>> 0);
@@ -257,6 +259,8 @@ export class Fishing {
     }
     if (best) {
       this.ripples.push({ x: best.x, y: best.y, age: 0, life: 0.9, size: 0.09 });
+      if (best.looked) return;
+      best.looked = true;
       this.host.store.run(sighting, best.speciesId);
     }
   }
@@ -618,20 +622,21 @@ export class Fishing {
     const sightZones = this.zones.filter((z) => this.loc.sightZones.includes(z.id));
     if (sightZones.length) {
       this.spawnIn -= dt;
-      const fish = this.swimmers.length;
+      const fish = this.swimmers.filter((sw) => !sw.sightingOnly).length;
       if (this.spawnIn <= 0 && fish < 4) {
         // Most cruisers are on the near flat, where they can be cast to.
         const zone = this.fx.next() < 0.7 ? sightZones[0] : sightZones[sightZones.length - 1];
-        this.spawn(['sight', 'sighting'], zone);
+        this.spawn(['sight'], zone);
         this.spawnIn = range(this.fx, 3, 8);
       }
     }
-    // the occasional passer-by anywhere: a dolphin off the drop-off, a turtle in the channel
+    // The occasional passer-by: a dolphin off the drop-off, a ray on the flat, a shark over the reef.
+    // One at a time and minutes apart, so each one is a moment rather than scenery.
     this.ambientIn -= dt;
     if (this.ambientIn <= 0) {
       const zone = this.zones[Math.floor(this.fx.next() * this.zones.length)];
-      if (zone && !this.loc.sightZones.includes(zone.id)) this.spawn(['sighting'], zone, true);
-      this.ambientIn = range(this.fx, 35, 80);
+      if (zone && !this.swimmers.some((sw) => sw.sightingOnly)) this.spawn(['sighting'], zone, true);
+      this.ambientIn = range(this.fx, 90, 210);
     }
     const bait = this.phase === 'retrieve' ? this.lurePos() : this.floatPos;
     for (const sw of this.swimmers) {

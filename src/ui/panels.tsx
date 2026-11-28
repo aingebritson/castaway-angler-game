@@ -141,7 +141,7 @@ export function RigPanel({ onClose }: { onClose(): void }) {
   });
   return (
     <Sheet title="Rig" sub="What is on the end of the line decides what bites." onClose={onClose} tall>
-      {hasLure && (
+      {(hasLure || s.rig.method === 'lure') && (
         <div class="row" style={{ marginBottom: '10px' }}>
           <button class={`btn small ${s.rig.method === 'bait' ? '' : 'alt'} grow`} onClick={() => store.run(setMethod, 'bait')}>Bait and float</button>
           <button class={`btn small ${s.rig.method === 'lure' ? '' : 'alt'} grow`} onClick={() => store.run(setMethod, 'lure')}>Lure</button>

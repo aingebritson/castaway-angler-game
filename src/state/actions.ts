@@ -188,6 +188,8 @@ function tidyRig(s: GameState, content: Content): void {
     const id = s.rig[slot];
     if (id && !has(s, id)) s.rig[slot] = slot === 'bait' ? null : spare(slot);
   }
+  // The last lure gone: back to hook and bait rather than a line with nothing on it.
+  if (s.rig.method === 'lure' && !s.rig.lure) s.rig.method = 'bait';
 }
 
 function gain(s: GameState, ctx: Ctx, itemId: string, qty: number, events: GameEvent[]): void {
@@ -519,6 +521,8 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
   }
   const e = entry(s, sp.id);
   if (e.state === 'rumoured') e.state = 'sighted';
+  // It was on the line here: the guide knows the place, if not yet the animal.
+  e.cells[`seen:${s.locationId}`] = 'c';
   if (bite.legendaryId) {
     const leg = ctx.content.legendaries[bite.legendaryId];
     log(s, ctx, 'clue', `${leg.name}. I had him on, ${sizeClass(bite.lengthCm)} beyond anything, and then I did not. He is still out there.`, { speciesId: sp.id });
@@ -582,6 +586,7 @@ export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: 'bait
     s.flags[key] = true;
     const e = entry(s, speciesId);
     if (e.state === 'rumoured') e.state = 'sighted';
+    e.cells[`seen:${s.locationId}`] = 'c';
     log(s, ctx, 'sighting', `A fish at ${ctx.content.locations[s.locationId].name} came to the ${s.rig.method === 'lure' ? 'lure' : 'bait'}, looked, and turned away. It wants something I am not offering.`, { speciesId });
   }
   return [toast(text, '🙄', 'warn')];
