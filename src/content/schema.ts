@@ -251,6 +251,8 @@ export const LessonCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('pages'), min: z.number() }),
   z.object({ type: z.literal('know'), lesson: id }),
   z.object({ type: z.literal('flag'), flag: z.string() }),
+  /** An errand accepted, or with `done`, finished. */
+  z.object({ type: z.literal('quest'), quest: id, done: z.boolean().default(false) }),
 ]);
 
 /** One way a lesson can be learned: what has happened, and how the castaway tells it. */

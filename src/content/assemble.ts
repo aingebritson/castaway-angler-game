@@ -215,12 +215,26 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (c.type === 'held') needItem(c.item, where);
       if (c.type === 'at' && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
       if (c.type === 'know' && !lessonIds.has(c.lesson)) err(`${where}: unknown lesson "${c.lesson}"`);
+      if (c.type === 'quest' && !quests[c.quest]) err(`${where}: unknown errand "${c.quest}"`);
     }
   }
 
   for (const r of Object.values(recipes)) {
     if (r.known === 'discover' && !lessons.some((l) => l.unlocks.recipes.includes(r.id)) && !pages.some((p) => p.recipes.includes(r.id)) && !Object.values(quests).some((q) => q.reward.recipes?.includes(r.id))) {
       err(`recipe ${r.id}: nothing teaches it (no lesson, page or quest)`);
+    }
+  }
+  // Hotspot conditions: "kind:value", "!kind:value", joined with "|".
+  for (const loc of Object.values(locations)) for (const h of loc.scene.hotspots) for (const expr of [h.showIf, h.hideIf]) {
+    if (!expr) continue;
+    for (const part of expr.split('|')) {
+      const [kind, val] = part.replace(/^!/, '').split(':');
+      const where = `hotspot ${loc.id}/${h.id}`;
+      if (kind === 'quest' || kind === 'took') { if (!quests[val]) err(`${where}: unknown errand "${val}"`); }
+      else if (kind === 'know') { if (!lessonIds.has(val)) err(`${where}: unknown lesson "${val}"`); }
+      else if (kind === 'has' || kind === 'everHeld') needItem(val, where);
+      else if (kind === 'recipe') { if (!recipes[val]) err(`${where}: unknown recipe "${val}"`); }
+      else if (kind !== 'flag') err(`${where}: unknown condition "${part}"`);
     }
   }
   for (const loc of Object.values(locations)) for (const u of loc.unlock) if (u.type === 'lesson' && !lessonIds.has(u.lesson)) err(`location ${loc.id}: unknown lesson "${u.lesson}"`);

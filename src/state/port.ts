@@ -28,6 +28,7 @@ export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
     if (i < 0) continue;
     const [f] = list.splice(i, 1);
     earn(s, fishPrice(ctx.content, f));
+    s.flags.sold = true;
     return [{ type: 'sfx', id: 'coin' }];
   }
   return [];
@@ -40,6 +41,7 @@ export function sellAllFish(s: GameState, ctx: Ctx): GameEvent[] {
   s.creel = [];
   s.larder = [];
   earn(s, total);
+  s.flags.sold = true;
   return [{ type: 'sfx', id: 'coin' }, toast(`Sold ${n} fish for ${total} coins.`, '◉', 'good')];
 }
 
@@ -128,6 +130,7 @@ export function fillOrder(s: GameState, ctx: Ctx, orderId: string): GameEvent[] 
   s.creel = s.creel.filter((x) => x.uid !== f.uid);
   o.filled = true;
   earn(s, o.pay);
+  s.flags.filledOrder = true;
   return [{ type: 'sfx', id: 'coin' }, toast(`Order filled: ${o.pay} coins.`, '◉', 'good')];
 }
 

@@ -467,14 +467,190 @@
     "regionId": "belize-cayes",
     "lines": [
       "People. Noise. Somebody frying fish on a cart and shouting about it.",
-      "I stood on the pier for a long time, just listening to voices that were not mine.",
-      "Then I went and found somewhere to fish. Old habits."
+      "I stood on the pier a long time, just listening to voices that were not mine.",
+      "A man in a cap with an anchor on it watched me tie up the raft from the boatyard, and did not stop watching."
     ],
     "when": [
       [
         {
           "type": "at",
           "location": "port-esperanza"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "asked-about-rafts",
+    "order": 26,
+    "regionId": "belize-cayes",
+    "lines": [
+      "I asked Mr Alvarez whether anyone else had ever come in on a raft.",
+      "“People wash up here all the time,” he said, and went back to his boats. He did not say no."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "alvarez-1",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "first-coins",
+    "order": 27,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Delphine weighed my fish on a brass scale and counted coins into my hand. I turned one over for a long time.",
+      "Then she looked at the bone hook on my line and laughed. “Marisol’s,” she said, nodding up the street. “Before you embarrass yourself.”"
+    ],
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "sold"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-board",
+    "order": 28,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Alvarez says Delphine chalks orders on a board by her stall: a restaurant wanting snapper, a man wanting a jack for his daughter’s wedding.",
+      "They pay better than the market, if you have the right fish on the day."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "alvarez-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "watched",
+    "order": 29,
+    "regionId": "belize-cayes",
+    "lines": [
+      "An old man has sat at the end of the pier every day I have fished it, watching my float more closely than I do.",
+      "Today he waved me over."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "marisol-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-hand",
+    "order": 30,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Over the yellowtail I showed Tobias the pages from the bottles. He read the first one twice, holding it at arm’s length.",
+      "“I knew a man who made his sevens like that,” he said. Then he talked about groupers for an hour, and would not say any more."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "tobias-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-boat",
+    "order": 31,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Alvarez signed the skiff over to me with a flourish, as if she were a ship. The reef, the creek and the Cut are all in reach now.",
+      "A woman in a wide hat was waiting at the slip, asking anyone who would listen about bonefish."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "alvarez-3",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-wall",
+    "order": 32,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Tobias says there is a museum up the hill, and a woman there, Abena Castillo, who keeps a wall of fish.",
+      "“Bring her the next one like that,” he said. “Before you sell it.”"
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "tobias-3",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "her-name",
+    "order": 33,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Her name is still on the bow under the weed. The rod I found in the wrack on the first morning was hers: the ship’s rod, the pages called it.",
+      "When I told Tobias the name he sat down on the pier and said nothing for a long while."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "alvarez-4",
+          "done": true
+        },
+        {
+          "type": "quest",
+          "quest": "tobias-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "like-you",
+    "order": 34,
+    "regionId": "belize-cayes",
+    "lines": [
+      "“He came in on a raft, like you,” Tobias said at last. “Before Alvarez was born. He fished this pier until he was too old to.”",
+      "He did not say the man’s name, and I did not ask. Two days’ sail, the last page said. He made it."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "tobias-4",
+          "done": true
+        },
+        {
+          "type": "quest",
+          "quest": "alvarez-4",
+          "done": true
+        },
+        {
+          "type": "quest",
+          "quest": "tobias-1",
+          "done": true
         }
       ]
     ]

@@ -95,7 +95,7 @@ function Market({ personId, onClose }: { personId: string; onClose(): void }) {
               </div>
             );
           })}
-          <p class="muted">Bigger fish of a kind pay more; a trophy pays three times. Selling never costs field guide progress.</p>
+          <p class="muted">Bigger fish of a kind pay more; a trophy pays four times. Selling never costs field guide progress.</p>
         </>
       )}
       {tab === 'goods' && (

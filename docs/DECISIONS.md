@@ -232,6 +232,19 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - In the bag, items on the end of the line are labelled "on rig", replacing the unexplained green dot. A lure no longer counts while you are fishing bait.
     - A fish turning down the bait shows a fish, not an eye-roll.
     - A place waiting on something not yet learned stays off the map until it opens, like a resource not yet found. Places closed for a reason you can see (a better boat, other water) still show, locked, and say why.
+86. **Port Esperanza introduces itself one person at a time** (Andy's playtest notes: the port threw too much at once).
+    - You land with only the boatyard to go to. The arrival thought ends on the harbourmaster watching you tie up.
+    - Each place appears because of the one before, with a thought that says how:
+      - Alvarez's first errand sends you to Delphine's market.
+      - Your first sale gets you sent up the street to Marisol's tackle shop.
+      - Finishing his errand brings in the orders board.
+      - Marisol's first errand done, Old Tobias waves you over from the end of the pier.
+      - Tobias's trophy errand sends you to Abena Castillo's museum.
+      - Reyes still comes with the skiff.
+    - Errands now arrive one person at a time instead of three at once.
+    - A thread of story runs through it. The castaway asks Alvarez whether anyone else came in on a raft. Tobias half-knows the handwriting on the pages. The wreck turns out to be the other castaway's ship (the old rod is "the ship's rod" from the pages). Tobias's last errand ends it: the other castaway made the crossing, decades ago. The thoughts wait for each other, so it is told in order whichever errand finishes first.
+    - New: thought condition `quest` (taken, or `done`); hotspot conditions `took:<quest>` and `a|b`, now validated; event flags `sold`, `filledOrder` and `donated`. A place that was already in use in an old save stays visible.
+    - Buildings are still painted in the scene from the start; only their tap targets wait (`art:prompts` keeps them).
 
 ## Schema additions (spec section 11)
 

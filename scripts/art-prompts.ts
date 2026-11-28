@@ -39,6 +39,9 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 /** "Tide pools" -> "tide pools", but leave names such as "Marisol’s Tackle" alone. */
 const lower = (s: string) => (/[A-Z]/.test(s.slice(1)) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 const PAINTED = new Set(['gather', 'market', 'board', 'shop', 'museum']);
+/** Buildings stand in the scene from the start, even while their tap target waits to be introduced. */
+const BUILDINGS = new Set(['market', 'board', 'shop', 'museum']);
+const isPainted = (h: { kind: string; showIf?: string; hideIf?: string }) => PAINTED.has(h.kind) && (!h.showIf || BUILDINGS.has(h.kind)) && !h.hideIf;
 
 /** River regions (with a flood pulse) are blackwater with a far bank of forest, not a blue sea. */
 const isRiver = (l: Location) => !!content.regions[l.regionId]?.water;
@@ -64,7 +67,7 @@ function sceneLayout(l: Location, zonesShown: Location['zones'] = l.zones): stri
       parts.push('The water gets steadily deeper and bluer with distance: clear and pale nearest the shore, deepest blue along the horizon.');
     }
   }
-  const painted = l.scene.hotspots.filter((h) => PAINTED.has(h.kind) && !h.showIf && !h.hideIf);
+  const painted = l.scene.hotspots.filter(isPainted);
   if (painted.length) parts.push(`Show these where the game places its tap targets: ${list(painted.map((h) => `${lower(h.label)} at ${where(h.x, h.y)}`))}.`);
   const taken = new Set(painted.map((h) => where(h.x, h.y)));
   const clear = [...new Set(l.scene.hotspots.filter((h) => !painted.includes(h)).map((h) => where(h.x, h.y)))].filter((w) => !taken.has(w));
@@ -74,7 +77,7 @@ function sceneLayout(l: Location, zonesShown: Location['zones'] = l.zones): stri
 
 /** A short Midjourney prompt: it weights the first words and ignores long or negative instructions. */
 function mjScene(l: Location): string {
-  const painted = l.scene.hotspots.filter((h) => PAINTED.has(h.kind) && !h.showIf && !h.hideIf);
+  const painted = l.scene.hotspots.filter(isPainted);
   const subject = `${l.name}, ${lower(l.habitat)}`;
   let layout: string;
   if (l.scene.waterPolygon.length) {

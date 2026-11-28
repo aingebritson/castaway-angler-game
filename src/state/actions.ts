@@ -124,12 +124,16 @@ export function placeState(e: GuideEntry | undefined, locationId: string): Here 
   return told ? 'told' : null;
 }
 
-/** Evaluate a hotspot condition such as "flag:hasRod", "has:torch" or "everHeld:woven-trap". */
+/**
+ * Evaluate a hotspot condition such as "flag:hasRod", "has:torch", "everHeld:woven-trap",
+ * "quest:alvarez-1" (done) or "took:alvarez-1" (accepted). "a|b" holds when either does.
+ */
 export function cond(s: GameState, expr: string | undefined): boolean {
   if (!expr) return true;
+  if (expr.includes('|')) return expr.split('|').some((x) => cond(s, x));
   const neg = expr.startsWith('!');
   const [kind, val] = (neg ? expr.slice(1) : expr).split(':');
-  const v = kind === 'flag' ? !!s.flags[val] : kind === 'has' ? has(s, val) : kind === 'everHeld' ? !!s.everHeld[val] : kind === 'quest' ? s.quests[val]?.state === 'done'
+  const v = kind === 'flag' ? !!s.flags[val] : kind === 'has' ? has(s, val) : kind === 'everHeld' ? !!s.everHeld[val] : kind === 'quest' ? s.quests[val]?.state === 'done' : kind === 'took' ? !!s.quests[val]
     : kind === 'know' ? s.lessons.includes(val) : kind === 'recipe' ? s.recipesKnown.includes(val) : false;
   return neg ? !v : v;
 }

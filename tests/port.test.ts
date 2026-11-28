@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
-import { type Ctx, addItem, recordCatch, keepFish, travel } from '../src/state/actions';
+import { type Ctx, addItem, hotspotVisible, recordCatch, keepFish, travel } from '../src/state/actions';
+import { checkThoughts } from '../src/state/thoughts';
 import { nextGoal } from '../src/state/goals';
 import { acceptQuest, buy, currentQuest, ensureOrders, fillOrder, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../src/state/port';
 import { newGame } from '../src/state/state';
@@ -153,5 +154,39 @@ describe('first port', () => {
     const tarpon = r.zones[0].rows.find((x) => x.speciesId === 'megalops-atlanticus');
     expect(tarpon).toBeDefined();
     expect(tarpon!.landed).toBeGreaterThan(0);
+  });
+
+  it('the town introduces itself one person at a time, each by the one before', () => {
+    // Andy's playtest: the port threw everything at you at once.
+    const s = arrive();
+    const town = () => content.locations['port-esperanza'].scene.hotspots.filter((h) => hotspotVisible(s, h)).map((h) => h.id).sort();
+    const thought = () => checkThoughts(s, ctx).flatMap((e) => (e.type === 'thought' && e.thoughtId ? [e.thoughtId] : []));
+    expect(thought()).toEqual(['port']);
+    expect(town()).toEqual(['boatyard']);
+    acceptQuest(s, ctx, 'alvarez-1');
+    expect(thought()).toEqual(['asked-about-rafts']);
+    expect(town()).toEqual(['boatyard', 'market']);
+    land(s, 'lutjanus-griseus', 30);
+    sellAllFish(s, ctx);
+    expect(thought()).toEqual(['first-coins']);
+    expect(town()).toEqual(['boatyard', 'market', 'tackle']);
+    s.quests['alvarez-1'].state = 'done';
+    expect(thought()).toEqual(['the-board']);
+    expect(town()).toContain('board');
+    expect(town()).not.toContain('tobias');
+    acceptQuest(s, ctx, 'marisol-1');
+    s.quests['marisol-1'].state = 'done';
+    expect(thought()).toEqual(['watched']);
+    expect(town()).toContain('tobias');
+    expect(town()).not.toContain('museum');
+    for (const id of ['tobias-1', 'tobias-2', 'tobias-3']) s.quests[id] = { state: 'done', progress: 1 };
+    const said = [thought(), thought()].flat();
+    expect(said).toEqual(['the-hand', 'the-wall']);
+    expect(town()).toContain('museum');
+    // The story waits for its own order: Tobias's last errand before the wreck still tells the wreck first.
+    s.quests['tobias-4'] = { state: 'done', progress: 1 };
+    expect(thought()).toEqual([]);
+    for (const id of ['alvarez-2', 'alvarez-3', 'alvarez-4']) s.quests[id] = { state: 'done', progress: 1 };
+    expect([thought(), thought(), thought()].flat()).toEqual(['a-boat', 'her-name', 'like-you']);
   });
 });

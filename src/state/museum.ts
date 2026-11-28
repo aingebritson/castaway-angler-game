@@ -48,6 +48,7 @@ export function donate(s: GameState, ctx: Ctx, speciesId: string): GameEvent[] {
   if (!f || !e || e.donated) return [];
   s.creel = s.creel.filter((x) => x.uid !== f.uid);
   e.donated = true;
+  s.flags.donated = true;
   const sp = ctx.content.species[speciesId];
   const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }, { type: 'toast', text: `${sp.commonName} donated to the museum.`, glyph: '🏛️', tone: 'good' }];
   for (const w of wings(s, ctx.content)) {

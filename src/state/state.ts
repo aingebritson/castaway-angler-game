@@ -227,6 +227,15 @@ function notePlaces(s: Record<string, unknown>): void {
   }
 }
 
+/** Flags the port's introductions follow, recovered from what an older save already shows. */
+function noteHistory(s: Record<string, unknown>): void {
+  const flags = (s.flags ?? {}) as Record<string, boolean>;
+  const guide = (s.guide ?? {}) as Record<string, GuideEntry>;
+  const stats = (s.stats ?? {}) as { coinsEarned?: number };
+  if (s.flags && (stats.coinsEarned ?? 0) > 0) flags.sold = true;
+  if (s.flags && Object.values(guide).some((e) => e?.donated)) flags.donated = true;
+}
+
 /** Bring any older save up to the current shape. Throws on a save from the future. */
 export function migrate(raw: unknown, now: number): GameState {
   if (!raw || typeof raw !== 'object') throw new Error('Save is not an object');
@@ -239,6 +248,7 @@ export function migrate(raw: unknown, now: number): GameState {
   }
   s.v = SAVE_VERSION;
   notePlaces(s);
+  noteHistory(s);
   // Fill any field a newer build added, without touching what the save holds.
   const fresh = newGame(typeof s.seed === 'number' ? s.seed : 1, now) as unknown as Record<string, unknown>;
   for (const k of Object.keys(fresh)) {

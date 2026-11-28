@@ -28,7 +28,8 @@
           "y": 0.42,
           "label": "Fish market",
           "glyph": "🐟",
-          "ref": "delphine"
+          "ref": "delphine",
+          "showIf": "took:alvarez-1|flag:sold"
         },
         {
           "id": "board",
@@ -36,7 +37,8 @@
           "x": 0.51,
           "y": 0.42,
           "label": "Orders board",
-          "glyph": "📋"
+          "glyph": "📋",
+          "showIf": "quest:alvarez-1|flag:filledOrder"
         },
         {
           "id": "tackle",
@@ -45,7 +47,8 @@
           "y": 0.42,
           "label": "Marisol’s Tackle",
           "glyph": "🎣",
-          "ref": "tackle"
+          "ref": "tackle",
+          "showIf": "flag:sold|quest:alvarez-1|took:marisol-1"
         },
         {
           "id": "boatyard",
@@ -63,7 +66,8 @@
           "y": 0.71,
           "label": "Old Tobias",
           "glyph": "🧓",
-          "ref": "tobias"
+          "ref": "tobias",
+          "showIf": "quest:marisol-1|took:tobias-1"
         },
         {
           "id": "reyes",
@@ -82,7 +86,8 @@
           "y": 0.63,
           "label": "Museum",
           "glyph": "🏛️",
-          "ref": "castillo"
+          "ref": "castillo",
+          "showIf": "quest:tobias-3|flag:donated"
         }
       ]
     }

@@ -43,6 +43,8 @@ export function holds(c: LessonCond, s: GameState, ctx: Ctx, base?: Base): boole
       return s.lessons.includes(c.lesson);
     case 'flag':
       return !!s.flags[c.flag];
+    case 'quest':
+      return c.done ? s.quests[c.quest]?.state === 'done' : !!s.quests[c.quest];
   }
 }
 
