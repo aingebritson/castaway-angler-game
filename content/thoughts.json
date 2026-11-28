@@ -654,5 +654,147 @@
         }
       ]
     ]
+  },
+  {
+    "id": "mariua",
+    "order": 35,
+    "regionId": "rio-negro",
+    "lines": [
+      "Black water, white sand, and a town of floating houses tied to the bank like boats that forgot to leave.",
+      "An old boatman sat on an upturned canoe at the landing and watched me come ashore with my bag, the way Alvarez did. Every harbour has one."
+    ],
+    "when": [
+      [
+        {
+          "type": "at",
+          "location": "porto-mariua"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "raimundo-watching",
+    "order": 36,
+    "regionId": "rio-negro",
+    "lines": [
+      "Raimundo will not take anyone upriver until he has watched them fish. Fair. Alvarez said the same, in fewer words.",
+      "Dona Socorro buys fish at the floating market, he says. Tetras too, by the bag, for aquariums I will never see."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "raimundo-1",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "reais",
+    "order": 37,
+    "regionId": "rio-negro",
+    "lines": [
+      "Socorro paid me in reais and sent me up the planks to the Casa do Pescador.",
+      "“Tell Joelma I sent you,” she said. “She will still overcharge you.”"
+    ],
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "sold:rio-negro"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-rio-board",
+    "order": 38,
+    "regionId": "rio-negro",
+    "lines": [
+      "Socorro keeps a board too: tambaqui for a restaurant in Manaus, jaraqui for anyone, always jaraqui.",
+      "Same as the Cayes. Some things travel."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "raimundo-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-count",
+    "order": 39,
+    "regionId": "rio-negro",
+    "lines": [
+      "A canoe with an outboard that only stops when it wants to. The river is mine, as far as the fuel goes.",
+      "A woman with a waterproof notebook was waiting at the landing. Raimundo had told her about me before I had told him my name."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "raimundo-2",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "do-you-eat-jaraqui",
+    "order": 40,
+    "regionId": "rio-negro",
+    "lines": [
+      "An old man on the next floating house watched me carry the tucunaré up the planks, spots and all.",
+      "“Do you eat jaraqui?” he called across. I said I did not know. He said that could be fixed."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "joelma-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "it-breathes",
+    "order": 41,
+    "regionId": "rio-negro",
+    "lines": [
+      "In the island lagoon something came up beside the canoe to breathe: a red-edged back longer than the canoe, a gulp of air like a bucket emptied, and gone.",
+      "Raimundo says they used to fill that lagoon. Now they are counted, one by one, and coming back."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "raimundo-3",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "never-leave",
+    "order": 42,
+    "regionId": "rio-negro",
+    "lines": [
+      "Whoever eats jaraqui never leaves, Bené says. I ate it, grilled, with farinha, on his porch in the dark.",
+      "I wrote to Alvarez that night, since he asked for a story: a river the colour of coffee, an old man who has fished it for sixty years, and a lagoon mouth where something gold is supposed to live. Tobias will want to hear the last part."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "bene-1",
+          "done": true
+        }
+      ]
+    ]
   }
 ]

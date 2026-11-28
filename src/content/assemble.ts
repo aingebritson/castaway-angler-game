@@ -228,7 +228,8 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   for (const loc of Object.values(locations)) for (const h of loc.scene.hotspots) for (const expr of [h.showIf, h.hideIf]) {
     if (!expr) continue;
     for (const part of expr.split('|')) {
-      const [kind, val] = part.replace(/^!/, '').split(':');
+      const [kind, ...rest] = part.replace(/^!/, '').split(':');
+      const val = rest.join(':');
       const where = `hotspot ${loc.id}/${h.id}`;
       if (kind === 'quest' || kind === 'took') { if (!quests[val]) err(`${where}: unknown errand "${val}"`); }
       else if (kind === 'know') { if (!lessonIds.has(val)) err(`${where}: unknown lesson "${val}"`); }

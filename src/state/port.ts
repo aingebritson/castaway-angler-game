@@ -22,6 +22,9 @@ export function fishPrice(content: Content, f: KeptFish): number {
   return fishValue(content.species[f.speciesId], f.grade, content.balance, !!f.smoked);
 }
 
+/** Which region's town the player is in: introductions there follow what happens there. */
+const regionOf = (s: GameState, ctx: Ctx) => ctx.content.locations[s.locationId]?.regionId ?? '';
+
 export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
   for (const list of [s.creel, s.larder]) {
     const i = list.findIndex((f) => f.uid === uid);
@@ -29,6 +32,7 @@ export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
     const [f] = list.splice(i, 1);
     earn(s, fishPrice(ctx.content, f));
     s.flags.sold = true;
+    s.flags[`sold:${regionOf(s, ctx)}`] = true;
     return [{ type: 'sfx', id: 'coin' }];
   }
   return [];
@@ -42,6 +46,7 @@ export function sellAllFish(s: GameState, ctx: Ctx): GameEvent[] {
   s.larder = [];
   earn(s, total);
   s.flags.sold = true;
+  s.flags[`sold:${regionOf(s, ctx)}`] = true;
   return [{ type: 'sfx', id: 'coin' }, toast(`Sold ${n} fish for ${total} coins.`, '◉', 'good')];
 }
 
@@ -131,6 +136,7 @@ export function fillOrder(s: GameState, ctx: Ctx, orderId: string): GameEvent[] 
   o.filled = true;
   earn(s, o.pay);
   s.flags.filledOrder = true;
+  s.flags[`filledOrder:${regionOf(s, ctx)}`] = true;
   return [{ type: 'sfx', id: 'coin' }, toast(`Order filled: ${o.pay} coins.`, '◉', 'good')];
 }
 

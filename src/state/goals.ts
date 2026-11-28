@@ -61,7 +61,7 @@ function portGoal(s: GameState, content: Content): Goal | null {
   if (!entries.some(([id]) => regionOf(id) === here) && local.length) {
     return here === 'belize-cayes' || !port
       ? { text: 'A town, and people. Somebody at the boatyard must know about boats; the pier is free to fish.', where: port.id, key: 'town', nudge: null }
-      : { text: `A new town. Somebody here will know the river; the waterfront is free to fish.`, where: port.id, key: `town:${here}`, nudge: null };
+      : { text: `A new town. Somebody at the boat landing will know the river; the waterfront is free to fish.`, where: port.id, key: `town:${here}`, nudge: null };
   }
   const open = local.some((p) => (content.questsByPerson[p.id] ?? []).some((q) => !s.quests[q.id]))
     || Object.values(content.questsByPerson).some((list) => list.some((q) => !s.quests[q.id]));

@@ -132,7 +132,8 @@ export function cond(s: GameState, expr: string | undefined): boolean {
   if (!expr) return true;
   if (expr.includes('|')) return expr.split('|').some((x) => cond(s, x));
   const neg = expr.startsWith('!');
-  const [kind, val] = (neg ? expr.slice(1) : expr).split(':');
+  const [kind, ...rest] = (neg ? expr.slice(1) : expr).split(':');
+  const val = rest.join(':');
   const v = kind === 'flag' ? !!s.flags[val] : kind === 'has' ? has(s, val) : kind === 'everHeld' ? !!s.everHeld[val] : kind === 'quest' ? s.quests[val]?.state === 'done' : kind === 'took' ? !!s.quests[val]
     : kind === 'know' ? s.lessons.includes(val) : kind === 'recipe' ? s.recipesKnown.includes(val) : false;
   return neg ? !v : v;

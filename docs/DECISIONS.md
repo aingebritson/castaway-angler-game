@@ -249,6 +249,11 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - New asset types `map/<region>` (a painted chart under the pins) and `rod/<rod>` (the stiff lower half of each rod, painted along the frame's diagonal so the game can line it up). `art/style.md` has their prompt blocks and references, `art:prompts` writes nine prompts (three maps, six rods), and `art:ingest` accepts `map__` and `rod__` files. Until the art comes, the old drawings stay.
     - The drawn rod is now tapered and ink-outlined like the painted art, with guides, a grip, and a reel when the rig has one, placed where the toolbar does not hide it.
     - Side-view silhouettes narrow through a turn instead of flipping in one frame, and sway less. Dolphins roll more slowly and fade in and out at the surface instead of popping up.
+88. **Porto Mariuá introduces itself the same way** (Andy, 28 November 2026, after entry 86).
+    - You arrive with only the boat landing, and the town goal points there.
+    - Raimundo's first errand sends you to Dona Socorro's floating market. Your first sale on the river sends you to Joelma's Casa do Pescador. Finishing Raimundo's errand brings in the orders board. Dr Prado still comes with the canoe. Seu Bené calls across from the next floating house once you bring in your first tucunaré.
+    - The river had no thoughts of its own; it now has eight. They cover the arrival, each introduction, the pirarucu breathing beside the canoe, and Bené's jaraqui. That evening the castaway writes to Alvarez, who asked for a story, and mentions the lagoon mouth where something gold is said to live (Old Gold).
+    - Sales and filled orders now also set a per-region flag (`sold:<region>`, `filledOrder:<region>`), so selling in the Cayes does not open the river town early. Hotspot conditions accept values containing colons.
 
 ## Schema additions (spec section 11)
 

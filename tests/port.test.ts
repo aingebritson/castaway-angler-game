@@ -189,4 +189,35 @@ describe('first port', () => {
     for (const id of ['alvarez-2', 'alvarez-3', 'alvarez-4']) s.quests[id] = { state: 'done', progress: 1 };
     expect([thought(), thought(), thought()].flat()).toEqual(['a-boat', 'her-name', 'like-you']);
   });
+
+  it('Porto Mariuá introduces itself the same way, and the river has its own thoughts', () => {
+    const s = arrive();
+    s.flags.riverPassage = true;
+    s.flags.sold = true; // sold at the Cayes long ago: that must not open the river town early
+    s.quests['alvarez-1'] = { state: 'done', progress: 5 };
+    s.thoughts = content.thoughts.filter((t) => t.regionId === 'belize-cayes').map((t) => t.id);
+    s.locationId = 'porto-mariua';
+    s.visited['porto-mariua'] = true;
+    const town = () => content.locations['porto-mariua'].scene.hotspots.filter((h) => hotspotVisible(s, h)).map((h) => h.id).sort();
+    const thought = () => checkThoughts(s, ctx).flatMap((e) => (e.type === 'thought' && e.thoughtId ? [e.thoughtId] : []));
+    expect(thought()).toEqual(['mariua']);
+    expect(town()).toEqual(['landing']);
+    acceptQuest(s, ctx, 'raimundo-1');
+    expect(thought()).toEqual(['raimundo-watching']);
+    expect(town()).toEqual(['landing', 'market']);
+    land(s, 'semaprochilodus-insignis', 25);
+    sellAllFish(s, ctx);
+    expect(thought()).toEqual(['reais']);
+    expect(town()).toEqual(['landing', 'market', 'tackle']);
+    s.quests['raimundo-1'].state = 'done';
+    expect(thought()).toEqual(['the-rio-board']);
+    expect(town()).toContain('board');
+    s.quests['raimundo-2'] = { state: 'done', progress: 1 };
+    expect(thought()).toEqual(['the-count']);
+    expect(town()).toContain('prado');
+    expect(town()).not.toContain('bene');
+    s.quests['joelma-1'] = { state: 'done', progress: 1 };
+    expect(thought()).toEqual(['do-you-eat-jaraqui']);
+    expect(town()).toContain('bene');
+  });
 });

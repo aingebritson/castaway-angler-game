@@ -28,7 +28,8 @@
           "y": 0.47,
           "label": "Floating market",
           "glyph": "🐟",
-          "ref": "socorro"
+          "ref": "socorro",
+          "showIf": "took:raimundo-1|flag:sold:rio-negro"
         },
         {
           "id": "board",
@@ -36,7 +37,8 @@
           "x": 0.5,
           "y": 0.45,
           "label": "Orders board",
-          "glyph": "📋"
+          "glyph": "📋",
+          "showIf": "quest:raimundo-1|flag:filledOrder:rio-negro"
         },
         {
           "id": "tackle",
@@ -45,7 +47,8 @@
           "y": 0.45,
           "label": "Casa do Pescador",
           "glyph": "🎣",
-          "ref": "casa-do-pescador"
+          "ref": "casa-do-pescador",
+          "showIf": "flag:sold:rio-negro|quest:raimundo-1|took:joelma-1"
         },
         {
           "id": "landing",
@@ -63,7 +66,8 @@
           "y": 0.72,
           "label": "Seu Bené",
           "glyph": "👴",
-          "ref": "bene"
+          "ref": "bene",
+          "showIf": "quest:joelma-1|took:bene-1"
         },
         {
           "id": "prado",
