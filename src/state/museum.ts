@@ -88,7 +88,7 @@ export function trophyWall(s: GameState, content: Content): Trophy[] {
     const sp = content.species[id];
     if (!e.pb || !sp?.lengthWeight || sp.gathersAs) continue;
     const percentile = sizePercentile(sp, e.pb.lengthCm, content.balance);
-    out.push({ speciesId: id, ...e.pb, percentile, grade: gradeFor(percentile, content.balance) });
+    out.push({ speciesId: id, ...e.pb, percentile, grade: gradeFor(percentile, content.balance, e.pb.lengthCm / sp.lengthCm.max) });
   }
   return out.sort((a, b) => b.percentile - a.percentile);
 }
@@ -119,7 +119,7 @@ export function badges(s: GameState, content: Content): Badge[] {
     b('castaway', '⛵', 'Castaway no more', 'Sail off the island.', !!s.flags.launched),
     b('stories', '💥', 'Stories to tell', 'Lose ten fish worth telling about.', awayCount >= 10 || s.stats.lost >= 10),
     b('trophy', '🏆', 'One for the wall', 'Catch a trophy-grade fish.', trophies.some((t) => t.grade === 'trophy' || t.grade === 'record')),
-    b('record', '📏', 'Record book', 'Catch a record-grade fish: bigger than 99.5% of its kind.', trophies.some((t) => t.grade === 'record')),
+    b('record', '📏', 'Record book', 'Catch a record-grade fish: within a whisker of the largest of its kind ever recorded.', trophies.some((t) => t.grade === 'record')),
     b('slam', '🎰', 'Grand slam', 'Bonefish, permit and tarpon on the same day.', !!s.flags['badge:slam'] || SLAM.every((id) => s.today.ids.includes(id))),
     b('tagger', '🏷️', 'Citizen scientist', 'Tag and release five protected animals.', s.stats.tagged >= 5),
     b('island', '🏝️', 'Know your island', 'Record every animal on Castaway Island.', islandAll),

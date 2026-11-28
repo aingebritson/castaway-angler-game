@@ -158,9 +158,9 @@ export function sizeSigma(species: Species, balance: Balance): number {
  */
 export function rollLength(species: Species, rng: Rng, shift: number, balance: Balance): number {
   const sigma = sizeSigma(species, balance);
-  let raw = species.lengthCm.common * Math.exp(sigma * (normal(rng) + shift));
+  let raw = species.lengthCm.common * Math.exp(sigma * (normal(rng) + shift * balance.size.shiftMult));
   // Nothing grows past the species maximum; the giants crowd just under it.
-  if (raw > species.lengthCm.max) raw = species.lengthCm.max * (1 - 0.04 * rng.next());
+  if (raw > species.lengthCm.max) raw = species.lengthCm.max * (1 - 0.08 * rng.next());
   return Math.round(clamp(raw, species.lengthCm.min, species.lengthCm.max) * 10) / 10;
 }
 
@@ -169,9 +169,13 @@ export function sizePercentile(species: Species, lengthCm: number, balance: Bala
   return normCdf(Math.log(lengthCm / species.lengthCm.common) / sizeSigma(species, balance));
 }
 
-export function gradeFor(percentile: number, balance: Balance): Grade {
+/**
+ * A record is a fish near the largest of its kind ever recorded, so it can only come from
+ * the very top of the species; a trophy is one in thirty or so.
+ */
+export function gradeFor(percentile: number, balance: Balance, ofMax = 0): Grade {
   const g = balance.size.grades;
-  if (percentile >= g.record) return 'record';
+  if (ofMax >= g.record) return 'record';
   if (percentile >= g.trophy) return 'trophy';
   if (percentile >= g.large) return 'large';
   if (percentile < g.small) return 'small';
@@ -204,7 +208,7 @@ export function makeFishBite(ctx: CatchCtx, species: Species, lengthCm: number, 
   hookWindowS *= 1 + (ctx.rig.float?.float?.windowBonus ?? 0);
   if (ctx.dark) hookWindowS *= b.bite.darkWindowMult;
   return {
-    kind: 'fish', speciesId: species.id, lengthCm, weightG, grade: gradeFor(percentile, b), percentile,
+    kind: 'fish', speciesId: species.id, lengthCm, weightG, grade: gradeFor(percentile, b, lengthCm / species.lengthCm.max), percentile,
     ratio: tooBig ? Math.max(ratio, 1.6) : ratio, outcome, hookWindowS,
   };
 }

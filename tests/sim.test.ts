@@ -140,13 +140,30 @@ describe('catch model', () => {
     };
     expect(mean(0.75)).toBeGreaterThan(mean(0) * 1.08);
   });
-  it('grades by percentile', () => {
+  it('grades by percentile; a record is a fish near the largest of its kind ever recorded', () => {
     const sp = content.species['albula-vulpes'];
     expect(gradeFor(sizePercentile(sp, sp.lengthCm.common, b), b)).toBe('average');
     expect(gradeFor(0.1, b)).toBe('small');
     expect(gradeFor(0.8, b)).toBe('large');
-    expect(gradeFor(0.96, b)).toBe('trophy');
-    expect(gradeFor(0.999, b)).toBe('record');
+    expect(gradeFor(0.98, b)).toBe('trophy');
+    expect(gradeFor(0.9999, b, 0.9)).toBe('trophy');
+    expect(gradeFor(0.9999, b, 0.99)).toBe('record');
+  });
+
+  it('records are rare and trophies uncommon, even on the old rod', () => {
+    // Andy's playtest: a record sergeant major on the rusty hook was implausible.
+    const c = ctx('starter');
+    const r = makeRng(11);
+    const g: Record<string, number> = {};
+    let n = 0;
+    for (let i = 0; i < 30000; i++) {
+      const bite = resolveBite(c, r);
+      if (bite.kind !== 'fish') continue;
+      n++;
+      g[bite.grade] = (g[bite.grade] ?? 0) + 1;
+    }
+    expect((g.record ?? 0) / n).toBeLessThan(0.003);
+    expect((g.trophy ?? 0) / n).toBeLessThan(0.05);
   });
   it('compares fish to rig: auto-land, fight, overmatched', () => {
     const c = ctx('starter');

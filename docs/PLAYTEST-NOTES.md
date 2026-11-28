@@ -4,16 +4,6 @@ Things noticed while playing, to explore and maybe fix later. These are not yet 
 
 ## To explore
 
-### Feel and tuning
-- **Trophy and record fish may come too easily.** Got a record sergeant major on the old rusty rod, which seems implausible. Check the size distribution and how records are judged.
-- **Rocks run out after gathering 4.** Sand fleas and seashells never run out, which makes sense, and rocks should be the same. Some things should still have limits, but not stones on a rocky shore.
-
-### Purpose
-- **The catch basket at camp has no job.** Fish can be cleaned from the Catch tab in the bag, so there is no reason to visit the basket. Either give it a role or fold it away.
-- **The eye-roll emoji when a fish refuses the bait is off-tone.** It doesn't fit the quiet, observant voice of the rest of the game. Replace it with something that suits that voice, or drop the emoji.
-- **Green dots on some items in the bag, for no clear reason.** It is not "not yet examined", so either make the meaning clear or remove the dots.
-- **Places you can't reach yet show on the map as gated.** Undiscovered resources stay hidden until found, which works well. Places should behave the same way; showing them locked looks like gating for no reason you can see.
-
 ### Story and pacing
 - **Port Esperanza throws too much at you too quickly,** the same complaint as the early island had. Introduce the people slowly, one leading to the next, and give the port more of a story, the way the island now runs on lessons, pages and thoughts that follow from what happens.
 

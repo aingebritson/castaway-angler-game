@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { Item, Recipe, WaterLevel } from '../content/schema';
-import { lockReason, locationOpen, regionOpen, waterNow } from '../state/travel';
+import { lockReason, locationOpen, onMap, regionOpen, waterNow } from '../state/travel';
 import { castRange, fishValue, formatLength, formatWeight, rigPower } from '../sim/catch';
 import { craftCheck, pickProvisions, recipeView } from '../sim/world';
 import { sourceOf } from '../state/sources';
@@ -27,6 +27,12 @@ export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; init
     .sort((a, b) => KIND_ORDER.indexOf(store.content.items[a].kind) - KIND_ORDER.indexOf(store.content.items[b].kind));
   const selItem = sel ? store.content.items[sel] : null;
   const knife = has(s, 'stone-knife') || has(s, 'fillet-knife');
+  // Only what is actually on the end of the line: a lure in the box does nothing while fishing bait.
+  const onRig = (id: string) => {
+    const r = s.rig;
+    const used = [r.rod, r.line, r.reel, ...(r.method === 'lure' ? [r.lure] : [r.hook, r.bait, r.float, r.sinker])];
+    return used.includes(id);
+  };
   return (
     <Sheet
       title="Bag" onClose={onClose} tall
@@ -44,13 +50,13 @@ export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; init
               <button key={id} class={`cell ${sel === id ? 'sel' : ''}`} onClick={() => setSel(sel === id ? null : id)}>
                 <ItemIcon id={id} size={30} />
                 {s.inventory[id] > 1 && <span class="q">{s.inventory[id]}</span>}
-                {Object.values(s.rig).includes(id) && <span class="tagdot" />}
+                {onRig(id) && <span class="tagrig">on rig</span>}
               </button>
             ))}
           </div>
           {selItem && (
             <div class="detail">
-              <b>{selItem.name}</b> <span class="muted">×{s.inventory[selItem.id]}</span>
+              <b>{selItem.name}</b> <span class="muted">×{s.inventory[selItem.id]}{onRig(selItem.id) ? ' · on the rig now' : ''}</span>
               <div>{selItem.desc}</div>
               {selItem.value != null && s.flags.launched && <div class="muted">Sells for about {selItem.value} coins.</div>}
             </div>
@@ -434,7 +440,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
   const regions = Object.values(c.regions).filter((r) => seenRegion(r.id) || regionOpen(s, ctx, r.id)).sort((a, b) => a.order - b.order);
   const [regionId, setRegion] = useState(here.regionId);
   const region = c.regions[regionId];
-  const locs = Object.values(c.locations).filter((l) => l.regionId === regionId);
+  const locs = Object.values(c.locations).filter((l) => l.regionId === regionId && onMap(s, ctx, l.id));
   const goal = nextGoal(s, c);
   const away = here.regionId !== regionId;
   const crossing = away && !regionOpen(s, ctx, regionId);
@@ -469,7 +475,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
         })}
       </div>
       <p class="quote">{!away ? `${here.name}. ${here.blurb}` : crossing ? 'Out of reach for now.' : 'Tap a place to go there.'}</p>
-      {!away && locs.some((l) => !locationOpen(s, ctx, l.id)) && <p class="muted">{here.regionId === 'castaway-island' ? 'Locked places open up as I learn what I need from them.' : water ? 'Locked places need a better boat, or other water.' : 'Locked places need a better boat.'}</p>}
+      {!away && locs.some((l) => !locationOpen(s, ctx, l.id)) && <p class="muted">{water ? 'Locked places need a better boat, or other water.' : 'Locked places need a better boat.'}</p>}
     </Sheet>
   );
 }

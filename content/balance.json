@@ -32,11 +32,12 @@
     "sigmaZ": 2.4,
     "sigmaMin": 0.08,
     "sigmaMax": 0.4,
+    "shiftMult": 0.4,
     "grades": {
       "small": 0.25,
       "large": 0.75,
-      "trophy": 0.95,
-      "record": 0.995
+      "trophy": 0.97,
+      "record": 0.985
     }
   },
   "fight": {
@@ -61,9 +62,9 @@
     "gradeMult": {
       "small": 0.6,
       "average": 1,
-      "large": 1.5,
-      "trophy": 3,
-      "record": 5
+      "large": 1.9,
+      "trophy": 4,
+      "record": 8
     },
     "smokedMult": 1.6,
     "orderMult": [

@@ -220,6 +220,18 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - When the last lure goes, the rig falls back to hook and bait. The bait/lure switch also stays visible while the rig is on lure.
     - One appearance of an animal is one sighting, however often it is tapped.
     - Animals that are only seen (sharks, rays, turtles, dolphins, manatees, otters) no longer spawn with the cruising fish in sight zones. They come only as an occasional passer-by: at most one on screen, the first after a minute or so, then 1½ to 3½ minutes apart.
+84. **Records are rare, trophies uncommon** (Andy's playtest notes: a record sergeant major on the rusty hook).
+    - A record is now a fish within 1.5% of the largest of its kind ever recorded. It was the top 0.5% of the size spread, which was too easy for some species and out of reach for others. A trophy is now the top 3%; it was the top 5%.
+    - Bigger hooks and baits still find bigger fish, but at 40% of their old pull (`balance.size.shiftMult`). With a bone hook and cut bait, a quarter of island catches had been trophies, and at the Cut nearly a third.
+    - Fish that overflow the species maximum now land between 92% and 100% of it, not 96% to 100%.
+    - Now (40,000 bites per rig): records 0.1% on the starter rig and up to 0.6% on the best ones; trophies 3% to 11%.
+    - Large fish now sell for 1.9 times the base value (was 1.5), trophies for 4 times (was 3) and records for 8 (was 5). Coins per hour stay within 5% of before on every rig checked (starter 805, toolmaker 1215, angler 2283, deckhand at the patch reef 5309, skipper at the Cut 4144), so the economy Andy liked is unchanged.
+85. **Stones, the basket, the bag and the map** (Andy's playtest notes).
+    - Loose stones never run out, like sand fleas and shells: there are always some, and the pile refills every 4 minutes up to 5.
+    - The catch basket at camp is gone. It only opened the bag's Catch tab, and fish are cleaned there. The hint for a fish bone or cut bait now points at the bag.
+    - In the bag, items on the end of the line are labelled "on rig", replacing the unexplained green dot. A lure no longer counts while you are fishing bait.
+    - A fish turning down the bait shows a fish, not an eye-roll.
+    - A place waiting on something not yet learned stays off the map until it opens, like a resource not yet found. Places closed for a reason you can see (a better boat, other water) still show, locked, and say why.
 
 ## Schema additions (spec section 11)
 

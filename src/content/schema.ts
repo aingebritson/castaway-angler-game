@@ -415,6 +415,9 @@ export const Balance = z.object({
   power: z.object({ autoLandRatio: z.number(), pullExp: z.number() }),
   size: z.object({
     sigmaZ: z.number(), sigmaMin: z.number(), sigmaMax: z.number(),
+    /** Bigger hooks and baits find bigger fish: how strongly their sizeShift moves the roll. */
+    shiftMult: z.number().default(1),
+    /** small, large and trophy are percentiles of the species' sizes; record is a fraction of the largest ever recorded. */
     grades: z.object({ small: z.number(), large: z.number(), trophy: z.number(), record: z.number() }),
   }),
   fight: z.object({

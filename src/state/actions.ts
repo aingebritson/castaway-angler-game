@@ -589,7 +589,7 @@ export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: 'bait
     e.cells[`seen:${s.locationId}`] = 'c';
     log(s, ctx, 'sighting', `A fish at ${ctx.content.locations[s.locationId].name} came to the ${s.rig.method === 'lure' ? 'lure' : 'bait'}, looked, and turned away. It wants something I am not offering.`, { speciesId });
   }
-  return [toast(text, '🙄', 'warn')];
+  return [toast(text, '🐟', 'warn')];
 }
 
 // ---------- the catch, once landed ----------
@@ -599,7 +599,7 @@ export function keepFish(s: GameState, ctx: Ctx, r: Reveal): GameEvent[] {
   if (sp.conservation.releaseOnly) return releaseFish(s, ctx, r);
   if (s.creel.length >= creelLimit(s, ctx.content)) {
     countEvent(s, 'creelFull');
-    return [toast('The basket is full. Release it, or make room at camp.', '🧺', 'warn')];
+    return [toast('The basket is full. Release it, or clean, smoke or sell what is in it.', '🧺', 'warn')];
   }
   s.creel.push({ uid: s.nextUid++, speciesId: r.speciesId, lengthCm: r.lengthCm, weightG: r.weightG, grade: r.grade, at: ctx.now, locationId: r.locationId });
   countEvent(s, 'kept');

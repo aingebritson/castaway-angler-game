@@ -402,8 +402,9 @@
           "glyph": "🪨",
           "node": {
             "item": "stone",
-            "max": 4,
-            "regrowMin": 10
+            "max": 5,
+            "regrowMin": 4,
+            "infinite": true
           },
           "showIf": "know:edge"
         },
@@ -557,16 +558,6 @@
           "glyph": "🔥",
           "station": "fire",
           "showIf": "know:fire"
-        },
-        {
-          "id": "basket",
-          "kind": "station",
-          "x": 0.18,
-          "y": 0.82,
-          "label": "Catch basket",
-          "glyph": "🐟",
-          "station": "creel",
-          "showIf": "know:cutbait"
         },
         {
           "id": "raft",

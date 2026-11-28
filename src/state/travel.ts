@@ -55,6 +55,17 @@ export function locationOpen(s: GameState, ctx: Ctx, locationId: string): boolea
   return !!l && l.unlock.every((u) => holds(s, ctx, u, l.regionId));
 }
 
+/**
+ * A closed place shows on the map only when you can see why: it needs a better boat, or
+ * other water. One waiting on something not yet learned stays off the map until it opens,
+ * like a resource not yet found.
+ */
+export function onMap(s: GameState, ctx: Ctx, locationId: string): boolean {
+  const l = ctx.content.locations[locationId];
+  if (!l) return false;
+  return l.unlock.every((u) => u.type === 'boat' || u.type === 'water' || holds(s, ctx, u, l.regionId));
+}
+
 /** The zones a location has right now, as the flood pulse leaves them. */
 export function zonesNow(ctx: Ctx, locationId: string): Zone[] {
   const loc = ctx.content.locations[locationId];

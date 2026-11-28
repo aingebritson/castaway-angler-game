@@ -80,7 +80,7 @@
     "title": "Cut bait",
     "glyph": "🍣",
     "lesson": "Fish find food by smell as much as by sight. Strips of fresh fish, called cut bait, leak scent into the water and draw bigger, hungrier fish than a sand flea does. Keep the backbone too: bone is hard enough to carve.",
-    "effect": "Clean kept fish at the catch basket in camp, or cut one up when you land it. Each gives cut bait and a bone. Put cut bait on the hook in the Rig menu.",
+    "effect": "Clean kept fish from the Catch tab in the bag, or cut one up when you land it. Each gives cut bait and a bone. Put cut bait on the hook in the Rig menu.",
     "hint": "",
     "requires": [
       "edge"

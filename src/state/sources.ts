@@ -24,6 +24,5 @@ export function sourceOf(content: Content, itemId: string, s?: GameState): Sourc
       fallback ??= src;
     }
   }
-  if (itemId === 'fish-bone' || itemId === 'cut-bait') return { locationId: 'camp', hotspotId: 'basket' };
   return fallback;
 }

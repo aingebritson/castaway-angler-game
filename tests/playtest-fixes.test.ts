@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import { type Ctx, loseFish, placeState, refusal } from '../src/state/actions';
 import { migrate, newGame } from '../src/state/state';
+import { locationOpen, onMap } from '../src/state/travel';
 
 const { content } = loadContentNode();
 const START = Date.parse('2027-02-01T14:00:00Z');
@@ -46,5 +47,14 @@ describe('playtest fixes', () => {
     loseFish(s, ctx(), bite('caranx-ruber'), 'shallows', 'snapped');
     expect(s.inventory['feather-lure'] ?? 0).toBe(0);
     expect(s.rig.method).toBe('bait');
+  });
+
+  it('a place waiting on a lesson stays off the map; one waiting on a boat shows, locked', () => {
+    const s = newGame(1, START);
+    expect(onMap(s, ctx(), 'grove')).toBe(false);
+    s.lessons.push('edge');
+    expect(onMap(s, ctx(), 'grove')).toBe(true);
+    expect(onMap(s, ctx(), 'mangrove-creek')).toBe(true);
+    expect(locationOpen(s, ctx(), 'mangrove-creek')).toBe(false);
   });
 });

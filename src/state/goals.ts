@@ -123,7 +123,7 @@ function madeNext(s: GameState, content: Content): Goal | null {
     const item = content.items[m.item];
     const need = m.need - m.have;
     if (m.item === 'fish-bone' || m.item === 'cut-bait') {
-      return { text: `A ${name} needs ${m.item === 'fish-bone' ? 'a fish bone' : 'cut bait'}. Keep a fish, then clean it at the catch basket in camp.`, where: 'camp', hs: 'basket', key: `make:${id}:${m.item}`, nudge: 'arrive' };
+      return { text: `A ${name} needs ${m.item === 'fish-bone' ? 'a fish bone' : 'cut bait'}. Keep a fish, then clean it: it is in the bag, under Catch.`, key: `make:${id}:${m.item}`, nudge: 'now' };
     }
     // A missing part that is itself made (cord): point at its ingredients instead.
     const sub = Object.values(content.recipes).find((x) => x.output.item === m.item && recipeView(x, s.recipesKnown) === 'known');

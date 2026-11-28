@@ -105,7 +105,7 @@ p { line-height: 1.45; margin: 8px 0; }
 .cell { position: relative; aspect-ratio: 1; border-radius: 12px; background: var(--paper-2); display: grid; place-items: center; font-size: 28px; border: 2px solid transparent; }
 .cell.sel { border-color: var(--sea); background: #fff8e4; }
 .cell .q { position: absolute; right: 5px; bottom: 3px; font-size: 12px; font-weight: 800; color: var(--ink); }
-.cell .tagdot { position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
+.cell .tagrig { position: absolute; left: 4px; top: 3px; font-size: 9px; font-weight: 800; letter-spacing: .02em; color: var(--leaf); text-transform: uppercase; line-height: 1; }
 .detail { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--paper-2); font-size: 14px; }
 .detail b { font-family: var(--serif); font-size: 16px; }
 .icon { display: inline-grid; place-items: center; }
