@@ -671,5 +671,149 @@
       "month:11"
     ],
     "source": "Joelma"
+  },
+  {
+    "id": "cubera-spawn",
+    "speciesId": "lutjanus-cyanopterus",
+    "dimension": "where",
+    "text": "Cubera snapper keep to the deep ledges at the reef edge. In spring and summer most of them go down the coast to spawn at a few reef points, at sunset after the full moons.",
+    "fillsCells": [
+      "zone:the-cut/blue-edge"
+    ],
+    "source": "Old Tobias"
+  },
+  {
+    "id": "cubera-bait",
+    "speciesId": "lutjanus-cyanopterus",
+    "dimension": "bait",
+    "text": "A cubera wants a live fish or a big crab, and it will run straight for the coral when it feels the hook.",
+    "fillsCells": [
+      "bait:livefish",
+      "bait:crab"
+    ],
+    "source": "Marisol"
+  },
+  {
+    "id": "dog-night",
+    "speciesId": "lutjanus-jocu",
+    "dimension": "when",
+    "text": "Dog snapper hunt the reef edge at night. You can tell them by the pale triangle under the eye.",
+    "fillsCells": [
+      "zone:patch-reef/reef-edge",
+      "phase:night"
+    ],
+    "source": "Old Tobias"
+  },
+  {
+    "id": "dog-bait",
+    "speciesId": "lutjanus-jocu",
+    "dimension": "bait",
+    "text": "A dog snapper takes crab and small fish. Mind the fangs at the front of its jaw.",
+    "fillsCells": [
+      "bait:crab",
+      "bait:livefish"
+    ],
+    "source": "Marisol"
+  },
+  {
+    "id": "goliath-deep",
+    "speciesId": "epinephelus-itajara",
+    "dimension": "where",
+    "text": "There is a grouper as big as a cow in the deep water off the patch reef, under the ledges. Hardly anyone has seen one in years.",
+    "fillsCells": [
+      "zone:patch-reef/deep"
+    ],
+    "source": "Old Tobias"
+  },
+  {
+    "id": "goliath-crab",
+    "speciesId": "epinephelus-itajara",
+    "dimension": "bait",
+    "text": "The giant groupers eat lobster and crab above all else. Put a crab on the bottom and hold on.",
+    "fillsCells": [
+      "bait:crab"
+    ],
+    "source": "Marisol"
+  },
+  {
+    "id": "wahoo-winter",
+    "speciesId": "acanthocybium-solandri",
+    "dimension": "when",
+    "text": "Wahoo come past in the cool months, November to March, out in the blue water beyond the Cut.",
+    "fillsCells": [
+      "zone:the-cut/blue-water",
+      "month:10",
+      "month:11",
+      "month:0",
+      "month:1",
+      "month:2"
+    ],
+    "source": "Mr Alvarez, harbourmaster"
+  },
+  {
+    "id": "wahoo-plug",
+    "speciesId": "acanthocybium-solandri",
+    "dimension": "bait",
+    "text": "Troll a plug or a spoon fast for wahoo. They like it fast.",
+    "fillsCells": [
+      "bait:plug",
+      "bait:spoon"
+    ],
+    "source": "Marisol"
+  },
+  {
+    "id": "bull-creek",
+    "speciesId": "carcharhinus-leucas",
+    "dimension": "where",
+    "text": "Bull sharks come right up the creek. They will swim up a river into fresh water, which few other sharks will do.",
+    "fillsCells": [
+      "zone:mangrove-creek/creek"
+    ],
+    "source": "Mr Alvarez, harbourmaster"
+  },
+  {
+    "id": "bull-pier",
+    "speciesId": "carcharhinus-leucas",
+    "dimension": "bait",
+    "text": "A bull shark will take a cut fish off the end of the pier, if you are unlucky.",
+    "fillsCells": [
+      "zone:town-pier/harbour",
+      "bait:cutfish"
+    ],
+    "source": "Old Tobias"
+  },
+  {
+    "id": "dog-point",
+    "speciesId": "lutjanus-jocu",
+    "dimension": "when",
+    "text": "Big red snapper with fangs come up to the reef edge after dark.",
+    "fillsCells": [
+      "zone:rocky-point/reef-edge",
+      "phase:night"
+    ],
+    "source": "The castaway's journal"
+  },
+  {
+    "id": "nassau-point",
+    "speciesId": "epinephelus-striatus",
+    "dimension": "where",
+    "text": "A pale grouper with dark bars lives under the ledges of the reef edge. It feeds by day.",
+    "fillsCells": [
+      "zone:rocky-point/reef-edge",
+      "phase:day"
+    ],
+    "source": "The castaway's journal"
+  },
+  {
+    "id": "cubera-dropoff",
+    "speciesId": "lutjanus-cyanopterus",
+    "dimension": "where",
+    "text": "Something huge and dark hangs off the drop-off, under the ledges. Only a live fish or a big crab will bring it up.",
+    "fillsCells": [
+      "zone:rocky-point/drop-off",
+      "bait:livefish",
+      "bait:crab"
+    ],
+    "source": "The castaway's journal"
   }
 ]

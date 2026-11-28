@@ -1011,5 +1011,212 @@
         "supports": "months: tarpon migrate through from March, larger fish arrive in April, are caught daily by May and have mostly moved on by mid-September; the page refers to resident tarpon and calls October mostly resident fishing"
       }
     ]
+  },
+  {
+    "speciesId": "lutjanus-jocu",
+    "locationId": "rocky-point",
+    "zones": [
+      "reef-edge"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 0.5,
+      "dusk": 1.3,
+      "night": 1.6
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      0.7,
+      0.7,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.5,
+      "livefish": 1.5,
+      "cutfish": 1.2,
+      "shrimp": 1.0,
+      "squid": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus jocu",
+        "url": "https://www.fishbase.se/summary/Lutjanus-jocu.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 128 cm TL, common length 60 cm TL, largest published weight 28.6 kg; rocky and coral reefs at 2-40 m, young in estuaries and mangroves; eats fish and benthic invertebrates. IUCN DD, assessed 10 October 2015 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus jocu",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=154&GenusName=Lutjanus&SpeciesName=jocu",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, off North Carolina to Key West, 1979-2015 (20-83.7 cm, n=78); 13.7 kg at 95 cm TL, -5% against the IGFA record. At FishBase's 128 cm it gives 34 kg, more than twice the record"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus jocu",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dog-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "nocturnally feeding reef fish; eats smaller fish, gastropods and cephalopods"
+      },
+      {
+        "title": "Carter and Perrine (1994): a spawning aggregation of dog snapper in Belize, Bulletin of Marine Science 55(1)",
+        "url": "https://www.ingentaconnect.com/contentone/umrsmas/bullmar/1994/00000055/00000001/art00012",
+        "accessed": "2026-11-28",
+        "supports": "the first recorded dog snapper spawning aggregation, on the outer fore-reef of a promontory on the central Belize barrier reef (search excerpt)"
+      },
+      {
+        "title": "Heyman et al. (2001): whale sharks aggregate to feed on fish spawn in Belize, Marine Ecology Progress Series 215",
+        "url": "https://int-res.com/abstracts/meps/v215/p275-282",
+        "accessed": "2026-11-28",
+        "supports": "whale sharks at Gladden Spit feed on the fresh spawn of cubera and dog snappers at sunset, around the full and last-quarter moons of April and May (search excerpt)"
+      }
+    ],
+    "designNotes": "Added on 28 November 2026 to fill the island's rare tier. Reef edge; a night feeder (Florida Museum). Fewer in April and May, when adults are away spawning at outer-reef sites such as Gladden Spit (Heyman et al. 2001)."
+  },
+  {
+    "speciesId": "lutjanus-cyanopterus",
+    "locationId": "rocky-point",
+    "zones": [
+      "drop-off"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.0,
+      "dusk": 1.0,
+      "night": 1.0
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "crab": 1.4,
+      "cutfish": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus cyanopterus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-cyanopterus.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 160 cm TL, common length 90 cm TL, largest published weight 57 kg; ledges and reefs at 18-70 m, young sometimes in mangroves; eats fish, shrimp, crabs and lobsters; wary. IUCN VU, assessed 10 October 2015 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus cyanopterus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=1427&GenusName=Lutjanus&SpeciesName=cyanopterus",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, US southeast coast 1972-2015 (n=121); 65.4 kg at 160 cm TL, +16% against the IGFA record"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus cyanopterus",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cubera-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "solitary reef fish of ledges and overhangs to 175 ft; young in mangroves and seagrass; feeds mainly on fish and crabs"
+      },
+      {
+        "title": "Heyman et al. (2005): spawning aggregations of Lutjanus cyanopterus on the Belize Barrier Reef over a 6 year period, Journal of Fish Biology",
+        "url": "https://maralliance.org/research_publication/spawning-aggregations-of-lutjanus-cyanopterus-cuvier-on-the-belize-barrier-reef-over-a-6-year-period/",
+        "accessed": "2026-11-28",
+        "supports": "at Gladden Spit, aggregations formed from 2 days before to 12 days after the full moon, March to September 1998-2003, peaking April to July (4,000-10,000 fish); spawning from about 40 minutes before to 10 minutes after sunset (abstract, search excerpt)"
+      },
+      {
+        "title": "Heyman et al. (2001): whale sharks aggregate to feed on fish spawn in Belize, Marine Ecology Progress Series 215",
+        "url": "https://int-res.com/abstracts/meps/v215/p275-282",
+        "accessed": "2026-11-28",
+        "supports": "whale sharks at Gladden Spit feed on the fresh spawn of cubera and dog snappers at sunset, around the full and last-quarter moons of April and May (search excerpt)"
+      }
+    ],
+    "designNotes": "Added on 28 November 2026 to fill the epic tier. The drop-off stands for an ordinary deep reef edge, not a known spawning site. As for the Nassau grouper, fewer are met from April to July, when adults leave ordinary reefs for the Gladden Spit aggregations (Heyman et al. 2005). Time of day is flat: the sunset timing belongs to spawning, and its feeding time has no source."
+  },
+  {
+    "speciesId": "epinephelus-striatus",
+    "locationId": "rocky-point",
+    "zones": [
+      "reef-edge"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.2,
+      "dusk": 1.1,
+      "night": 0.5
+    },
+    "monthMod": [
+      0.6,
+      0.6,
+      0.6,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.6
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "livefish": 1.8,
+      "crab": 1.2,
+      "squid": 1.3
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus striatus",
+        "url": "https://www.fishbase.se/summary/Epinephelus-striatus.html",
+        "accessed": "2026-11-17",
+        "supports": "solitary and mainly diurnal; close to caves on reefs, juveniles in seagrass"
+      },
+      {
+        "title": "IUCN Red List: Epinephelus striatus",
+        "url": "https://www.iucnredlist.org/search?query=Epinephelus%20striatus",
+        "accessed": "2026-11-17",
+        "supports": "Critically Endangered (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "NOAA Fisheries: Nassau grouper",
+        "url": "https://www.fisheries.noaa.gov/species/nassau-grouper",
+        "accessed": "2026-11-17",
+        "supports": "spawning aggregations form November to February at a few reef sites, not on ordinary patch reefs"
+      },
+      {
+        "title": "Coral Reefs (2025): Nassau grouper spawning aggregation in Belize",
+        "url": "https://link.springer.com/article/10.1007/s00338-025-02697-8",
+        "accessed": "2026-11-17",
+        "supports": "months: fish migrate to and from spawning sites from December to March (search excerpt)"
+      }
+    ],
+    "designNotes": "Fewer from December to March, when adults leave ordinary reefs for the few spawning sites. Added to the island on 28 November 2026 to fill its rare tier: a reef fish of caves and ledges, with the same values as at the Cayes patch reef. Release-only, as everywhere."
   }
 ]

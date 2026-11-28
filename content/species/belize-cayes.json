@@ -915,5 +915,359 @@
         "supports": "rests in groups under ledges by day; flips conchs and takes the snail with suction and teeth; first dorsal larger than the second; adults about 2.3 to 2.4 m, largest recorded 3.08 m (read by the reviewer)"
       }
     ]
+  },
+  {
+    "id": "lutjanus-cyanopterus",
+    "commonName": "Cubera snapper",
+    "scientificName": "Lutjanus cyanopterus",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 80,
+      "max": 160,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00708,
+      "b": 3.16
+    },
+    "recordNote": "IGFA all-tackle record is 124 lb 12 oz (56.6 kg), from Garden Banks off Louisiana in 2007.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 2.4,
+      "stamina": 70
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#7a5048",
+      "accent": "#b88a7a"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": false
+    },
+    "baseValue": 80,
+    "description": "The giant of the snappers: dark grey to red-brown, thick-lipped, with canine teeth strong enough to crush a lobster. It lives alone on ledges and deep reef edges and is wary of anything that moves. Every spring and summer, after the full moons, thousands gather at a few reef points to spawn at sunset.",
+    "facts": [
+      "At Gladden Spit on the Belize Barrier Reef, thousands gather to spawn after the full moons from March to September, at sunset.",
+      "Whale sharks come to Gladden Spit to feed on its spawn.",
+      "Young fish live in mangroves and seagrass beds; adults hold on ledges and reefs."
+    ],
+    "visualNotes": "Very large, heavy snapper; dark grey to reddish-brown; thick lips; strong canine teeth; no dark spot on the side; slightly forked tail.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus cyanopterus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-cyanopterus.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 160 cm TL, common length 90 cm TL, largest published weight 57 kg; ledges and reefs at 18-70 m, young sometimes in mangroves; eats fish, shrimp, crabs and lobsters; wary. IUCN VU, assessed 10 October 2015 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus cyanopterus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=1427&GenusName=Lutjanus&SpeciesName=cyanopterus",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, US southeast coast 1972-2015 (n=121); 65.4 kg at 160 cm TL, +16% against the IGFA record"
+      },
+      {
+        "title": "Field and Stream: the pending spearfishing world record cubera snapper",
+        "url": "https://www.fieldandstream.com/fishing/world-record-cubera-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "the IGFA all-tackle cubera snapper record is a 124 lb fish (124 lb 12 oz, Marion Rose, Garden Banks off Louisiana, June 2007) (search excerpt)"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus cyanopterus",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cubera-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "solitary reef fish of ledges and overhangs to 175 ft; young in mangroves and seagrass; feeds mainly on fish and crabs"
+      },
+      {
+        "title": "Heyman et al. (2005): spawning aggregations of Lutjanus cyanopterus on the Belize Barrier Reef over a 6 year period, Journal of Fish Biology",
+        "url": "https://maralliance.org/research_publication/spawning-aggregations-of-lutjanus-cyanopterus-cuvier-on-the-belize-barrier-reef-over-a-6-year-period/",
+        "accessed": "2026-11-28",
+        "supports": "at Gladden Spit, aggregations formed from 2 days before to 12 days after the full moon, March to September 1998-2003, peaking April to July (4,000-10,000 fish); spawning from about 40 minutes before to 10 minutes after sunset (abstract, search excerpt)"
+      },
+      {
+        "title": "Heyman et al. (2001): whale sharks aggregate to feed on fish spawn in Belize, Marine Ecology Progress Series 215",
+        "url": "https://int-res.com/abstracts/meps/v215/p275-282",
+        "accessed": "2026-11-28",
+        "supports": "whale sharks at Gladden Spit feed on the fresh spawn of cubera and dog snappers at sunset, around the full and last-quarter moons of April and May (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-jocu",
+    "commonName": "Dog snapper",
+    "scientificName": "Lutjanus jocu",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 45,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.014,
+      "b": 3.03
+    },
+    "recordNote": "IGFA all-tackle record is 31 lb 14 oz (14.46 kg), from the Gulf of Mexico off Texas in 2022. FishBase gives 128 cm and 28.6 kg, more than any rod-caught fish, so the game stops at 95 cm.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.7,
+      "stamina": 32
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#9a6a4e",
+      "accent": "#e4d6b8"
+    },
+    "conservation": {
+      "iucn": "DD",
+      "releaseOnly": false
+    },
+    "baseValue": 32,
+    "description": "A bronze-red snapper with a pale triangle under the eye and one big fang at the front of the upper jaw, the \"dog\" tooth. It hides in the reef by day and comes out at night to hunt small fish, crabs and squid along the reef edge.",
+    "facts": [
+      "It feeds at night, on fish, crabs, shrimp, snails and squid.",
+      "It travels long distances to spawn; the first dog snapper spawning aggregation ever recorded was on the Belize barrier reef."
+    ],
+    "visualNotes": "Olive-bronze to reddish snapper; a pale bar or triangle below the eye, with a row of blue spots under it (a continuous blue line in young fish); one or two large canines at the front of the upper jaw; dusky fins.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus jocu",
+        "url": "https://www.fishbase.se/summary/Lutjanus-jocu.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 128 cm TL, common length 60 cm TL, largest published weight 28.6 kg; rocky and coral reefs at 2-40 m, young in estuaries and mangroves; eats fish and benthic invertebrates. IUCN DD, assessed 10 October 2015 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus jocu",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=154&GenusName=Lutjanus&SpeciesName=jocu",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, off North Carolina to Key West, 1979-2015 (20-83.7 cm, n=78); 13.7 kg at 95 cm TL, -5% against the IGFA record. At FishBase's 128 cm it gives 34 kg, more than twice the record"
+      },
+      {
+        "title": "IGFA: recently approved records, April 2024",
+        "url": "https://igfa.org/wp-content/uploads/2024/04/IARecentRecords_april-2024.pdf",
+        "accessed": "2026-11-28",
+        "supports": "dog snapper (Lutjanus jocu) all-tackle record 14.46 kg (31 lb 14 oz), Gulf of Mexico off Texas, 2 March 2022 (search excerpt)"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus jocu",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dog-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "nocturnally feeding reef fish; eats smaller fish, gastropods and cephalopods"
+      },
+      {
+        "title": "Carter and Perrine (1994): a spawning aggregation of dog snapper in Belize, Bulletin of Marine Science 55(1)",
+        "url": "https://www.ingentaconnect.com/contentone/umrsmas/bullmar/1994/00000055/00000001/art00012",
+        "accessed": "2026-11-28",
+        "supports": "the first recorded dog snapper spawning aggregation, on the outer fore-reef of a promontory on the central Belize barrier reef (search excerpt)"
+      },
+      {
+        "title": "Heyman et al. (2005): spawning aggregations of Lutjanus cyanopterus on the Belize Barrier Reef over a 6 year period, Journal of Fish Biology",
+        "url": "https://maralliance.org/research_publication/spawning-aggregations-of-lutjanus-cyanopterus-cuvier-on-the-belize-barrier-reef-over-a-6-year-period/",
+        "accessed": "2026-11-28",
+        "supports": "dog snappers migrate over large distances to spawn in transient aggregations (introduction)"
+      },
+      {
+        "title": "Heyman et al. (2001): whale sharks aggregate to feed on fish spawn in Belize, Marine Ecology Progress Series 215",
+        "url": "https://int-res.com/abstracts/meps/v215/p275-282",
+        "accessed": "2026-11-28",
+        "supports": "whale sharks at Gladden Spit feed on the fresh spawn of cubera and dog snappers at sunset, around the full and last-quarter moons of April and May (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "epinephelus-itajara",
+    "commonName": "Goliath grouper",
+    "scientificName": "Epinephelus itajara",
+    "kind": "fish",
+    "family": "Epinephelidae",
+    "lengthCm": {
+      "min": 60,
+      "common": 120,
+      "max": 250,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0131,
+      "b": 3.056
+    },
+    "recordNote": "IGFA all-tackle record is 680 lb (308 kg), from Fernandina Beach, Florida, in 1961.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 2.4,
+      "stamina": 100
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#6e6448",
+      "accent": "#34301e"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": false,
+      "note": "Vulnerable (IUCN 2016). It has all but disappeared from Belize, and no Belize regulation protecting it was found."
+    },
+    "baseValue": 90,
+    "description": "The largest grouper in the Atlantic: a mottled brown-and-olive giant with a broad head and small eyes, as heavy as a cow. Each keeps to its own cave or ledge and eats lobster and crab above all. Spearfishing has made it one of the rarest big fish on the reef.",
+    "facts": [
+      "It eats mainly crustaceans, especially spiny lobster, and also turtles and fish, including stingrays.",
+      "Young fish live in mangroves and brackish estuaries.",
+      "It has all but disappeared from Belize waters."
+    ],
+    "visualNotes": "Huge, heavy grouper; broad flat head with small eyes; olive to brown with darker mottling and small black spots on head and fins; rounded tail and fins.",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus itajara",
+        "url": "https://www.fishbase.se/summary/Epinephelus-itajara.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 250 cm TL, common length 150 cm TL, largest published weight 455 kg; shallow inshore rock, coral and mud bottoms, juveniles in mangroves and estuaries; keeps to a cave or wreck; eats crustaceans, especially spiny lobsters, turtles and fish; over-fished mainly by spearfishing. IUCN VU, assessed 20 November 2016 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Epinephelus itajara",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=16&GenusName=Epinephelus&SpeciesName=itajara",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: eastern Gulf of Mexico, 1977-90 (n=66). FishBase does not give the length type; it is taken as TL. 279 kg at 250 cm, -9% against the IGFA record. The Bayesian TL estimate gives 209 kg (-32%)"
+      },
+      {
+        "title": "Sport Fishing: the 10 largest world-record groupers",
+        "url": "https://sportfishingmag.com/10-heaviest-world-record-groupers",
+        "accessed": "2026-11-28",
+        "supports": "IGFA all-tackle goliath grouper 680 lb, Lynn Joyner, off Fernandina Beach, Florida, 20 May 1961, on a Spanish mackerel (search excerpt)"
+      },
+      {
+        "title": "Oceana Belize: State of Belize Fisheries Report 2020",
+        "url": "https://belize.oceana.org/wp-content/uploads/sites/15/State_of_Belize_Fisheries_Report_2020.pdf",
+        "accessed": "2026-11-28",
+        "supports": "iconic species such as the goliath grouper have all but disappeared from Belize (search excerpt); no Belize regulation protecting it was found"
+      }
+    ]
+  },
+  {
+    "id": "acanthocybium-solandri",
+    "commonName": "Wahoo",
+    "scientificName": "Acanthocybium solandri",
+    "kind": "fish",
+    "family": "Scombridae",
+    "lengthCm": {
+      "min": 80,
+      "common": 120,
+      "max": 200,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00323,
+      "b": 3.201
+    },
+    "recordNote": "IGFA all-tackle record is 184 lb (83.5 kg), from Cabo San Lucas, Mexico, in 2005. FishBase gives 250 cm, which the length-weight set puts far above the record, so the game stops at 200 cm.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 2.2,
+      "stamina": 50
+    },
+    "silhouette": "wahoo",
+    "tint": {
+      "body": "#2c4c6c",
+      "accent": "#9cc0dc"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 70,
+    "description": "A long, steel-blue mackerel built like a torpedo, barred with dark blue, with a beak of a snout and a mouthful of razor-edged teeth. It hunts alone or in loose groups in the open blue water beyond the reef, and is very fast.",
+    "facts": [
+      "It is an oceanic fish of the upper water, alone or in small loose groups, eating fish and squid.",
+      "Off Belize it is best in the cool months, about November to March, beyond the reef drop-off."
+    ],
+    "visualNotes": "Very long, slender, torpedo-shaped mackerel; steel-blue back fading to silver, with dark blue vertical bars; long low first dorsal fin; long beak-like snout; finlets before the tail.",
+    "sources": [
+      {
+        "title": "FishBase: Acanthocybium solandri",
+        "url": "https://www.fishbase.se/summary/Acanthocybium-solandri.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 250 cm TL, common length 170 cm FL, largest published weight 83 kg; oceanic and epipelagic, solitary or in small loose groups, 0-20 m; eats fish and squid; commercial and game fish. IUCN LC, assessed 1 March 2022 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Acanthocybium solandri",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=89&GenusName=Acanthocybium&SpeciesName=solandri",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, Bahamas, mixed sexes (n=91); 75 kg at 200 cm TL, -10% against the IGFA record. At 250 cm it gives 153 kg (+83%)"
+      },
+      {
+        "title": "Tackle Village: IGFA all-tackle records table (data as of June 2022)",
+        "url": "https://tacklevillage.com/igfa-world-record-list-table-of-species/",
+        "accessed": "2026-11-28",
+        "supports": "IGFA all-tackle wahoo record 184 lb (83.5 kg), Sara Hayward, Cabo San Lucas, Mexico, 2005"
+      },
+      {
+        "title": "Belize charter and fishing guides on wahoo (BelizeHub; FishingBooker Belize wahoo page)",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-11-28",
+        "supports": "Belize wahoo are best in the cooler months, about October or November to February or March, off the reef drop-off; bigger fish farther offshore (search excerpts)"
+      }
+    ]
+  },
+  {
+    "id": "carcharhinus-leucas",
+    "commonName": "Bull shark",
+    "scientificName": "Carcharhinus leucas",
+    "kind": "fish",
+    "family": "Carcharhinidae",
+    "lengthCm": {
+      "min": 100,
+      "common": 200,
+      "max": 360,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0175,
+      "b": 2.84
+    },
+    "recordNote": "The heaviest on record weighed 316.5 kg (IGFA, 2001).",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 3.0,
+      "stamina": 110
+    },
+    "silhouette": "shark",
+    "tint": {
+      "body": "#6a7078",
+      "accent": "#d4d8dc"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": false,
+      "note": "Vulnerable (IUCN 2020) and on CITES Appendix II."
+    },
+    "baseValue": 40,
+    "description": "A heavy, blunt-nosed grey shark that lives in shallow coastal water and swims into lagoons, creeks and far up rivers, where few other sharks can go. It eats almost anything: fish, other sharks and rays, crabs, turtles and carrion. It is one of the most dangerous sharks in the tropics.",
+    "facts": [
+      "It readily swims far up rivers, into fresh water.",
+      "It eats bony fish, other sharks and rays, crabs, turtles and carrion.",
+      "It is considered one of the most dangerous tropical sharks."
+    ],
+    "visualNotes": "Stout grey shark; very short, broad, blunt snout; small eyes; large triangular first dorsal fin; pale underside; no ridge between the dorsal fins.",
+    "sources": [
+      {
+        "title": "FishBase: Carcharhinus leucas",
+        "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 360 cm TL (400 cm females), common length 260 cm TL, largest published weight 316.5 kg; coastal and freshwater, in bays, estuaries, rivers and lakes, far up rivers; eats bony fish, sharks, rays, crabs, turtles and carrion; potentially dangerous. IUCN VU, assessed 24 November 2020; CITES Appendix II (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Carcharhinus leucas",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=873&GenusName=Carcharhinus&SpeciesName=leucas",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, Cuba (179-300 cm, n=32); 320 kg at 360 cm TL, +1% against 316.5 kg"
+      },
+      {
+        "title": "Florida Museum species profile: Carcharhinus leucas",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/",
+        "accessed": "2026-11-28",
+        "supports": "shallow coastal waters under 100 ft; commonly enters estuaries, bays, harbors, lagoons and river mouths, and has been recorded far up rivers; maximum weight 316.5 kg (IGFA, 2001)"
+      }
+    ]
   }
 ]

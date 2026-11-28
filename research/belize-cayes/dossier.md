@@ -217,6 +217,28 @@ Checked on 17 November 2026, after the review. This covers every rumour about a 
 - **Port quests and journal pages:** tarpon (4) and permit (3).
 - **Journal pages only:** mutton snapper, barracuda and reef octopus have two each, from journal pages found on the island before the raft. Those rumours name island zones, not where these fish are rare at the Cayes (the creek, the pier and creek, and the patch reef). See open question 6.
 
+## Rare and epic species for the quota (28 November 2026)
+
+Counted against the species quota (DECISIONS 80), the Cayes had 10 common, 12 uncommon, 3 rare and no epic fish of 25 (scaled quota 10/8/5/3). Five Belize reef and blue-water fish were added:
+
+| Species | Tier | Placed | Size and weight | Basis |
+| --- | --- | --- | --- | --- |
+| **Cubera snapper**, *Lutjanus cyanopterus* | epic | The Cut, blue edge | 160 cm TL; 65 kg (+15% against the 124 lb 12 oz IGFA record, Louisiana 2007), US southeast TL set | Spawns in thousands at Gladden Spit after the full moons, March to September, peaking April to July, at sunset (Heyman et al. 2005). The Cut is not a known spawning site, so, as for the Nassau grouper, fewer are met from April to July while adults are away; time of day is flat. VU. |
+| **Goliath grouper**, *Epinephelus itajara* | epic | Patch reef, deep ledge | 250 cm TL; 279 kg (−9% against the 680 lb IGFA record, Florida 1961). FishBase does not give the Gulf set's length type; it is taken as TL | Lives at a home cave or ledge and eats mainly lobster and crab (FishBase); all but gone from Belize (Oceana 2020). Time of day and season flat, unsourced. VU; no Belize protection found, so sellable. |
+| **Bull shark**, *Carcharhinus leucas* | epic | Mangrove Creek channel; Town Pier harbour | 360 cm TL; 318 kg (+1% against 316.5 kg), Cuba TL set | Enters lagoons, creeks, harbours and rivers (FishBase; Florida Museum). How often one is met in Belize and its time of day have no source. VU, CITES II; sellable. |
+| **Dog snapper**, *Lutjanus jocu* | rare | Patch reef, reef edge | 95 cm TL (FishBase's 128 cm and 28.6 kg exceed the 14.46 kg IGFA record); 13.8 kg (−5%) | Night feeder (Florida Museum); first spawning aggregation recorded in Belize (Carter and Perrine 1994). Fewer in April and May, when adults are away spawning. DD. |
+| **Wahoo**, *Acanthocybium solandri* | rare | The Cut, blue water (top rod) | 200 cm TL (FishBase's 250 cm gives 153 kg); 75 kg (−10% against the 184 lb IGFA record) | Best off Belize from about November to March (charter guides). Day lean assumed. |
+
+The goliath grouper's fight was tuned with the simulator (strength 2.4, stamina 100) so the top rig lands about a quarter of hooks, like the bull shark. Sailfish were considered and dropped: no Belize season was found, and billfish are measured to the lower-jaw fork, a length type the game lacks.
+
+Each has two rumours from the port's errands (Old Tobias, Marisol and Mr Alvarez).
+
+**Independent review (28 November 2026).** One agent, without the dossiers, checked the five species, the nine occurrences and the 13 rumours. Every weight, length type, record and IUCN status held. Corrected:
+- The cubera's spawning peak had been applied to the Cut and Rocky Point, which are not aggregation sites. They now dip from April to July instead, the Nassau grouper's logic, with time of day flat. The rumours no longer place a sunset gathering at the Cut or say it "only shows at sunset".
+- "Which no other shark will do" (bull shark) was false: the river sharks also live in fresh water. Now "few other sharks".
+- The dog snapper dips in April and May while away spawning, cites Heyman for its long migrations, and has a row of blue spots under the eye as an adult (a line when young).
+- Smaller: the wahoo is "very fast" (no source for "one of the fastest"), October is 1.1, and "nothing slow interests them" is gone; the goliath's typical catch is 120 cm, since most fish taken in Belize are juveniles; the creek note says its bull sharks would mostly be young. **Quota after:** 10/12/5/3 of 30 fish, against 12/9/6/3. Coins per hour at every Cayes spot move by under 2.5%, so the port economy is unchanged. `tests/sim.test.ts` now allows up to 400 kg at maximum length.
+
 ## Open questions
 
 1. **Nassau grouper release-only vs Belize's slot.** The game is stricter than the law. If the Cayes market should follow Belize exactly, Nassau grouper would be sellable from April to November between 51 and 76 cm.
@@ -231,3 +253,5 @@ Checked on 17 November 2026, after the review. This covers every rumour about a 
 
 - **Closed seasons as a mechanic:** Belize closes lobster from 1 March to 30 June and Nassau grouper from December to March, and closes conch over the summer. The schema has no field for a closed season. This needs a design decision, not more research.
 - **Long list and legendary review** for the region. The Bishop was checked in the island review.
+
+- **Goliath grouper and bull shark are sellable.** Both are Vulnerable (IUCN), and no Belize law protecting either was found. This follows the game's rule (release-only for legally protected or Critically Endangered fish); Andy may prefer to release them.

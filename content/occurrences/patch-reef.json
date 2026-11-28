@@ -900,5 +900,135 @@
       }
     ],
     "designNotes": "Sighting only."
+  },
+  {
+    "speciesId": "lutjanus-jocu",
+    "locationId": "patch-reef",
+    "zones": [
+      "reef-edge"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 0.5,
+      "dusk": 1.3,
+      "night": 1.6
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      0.7,
+      0.7,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.5,
+      "livefish": 1.5,
+      "cutfish": 1.2,
+      "shrimp": 1.0,
+      "squid": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus jocu",
+        "url": "https://www.fishbase.se/summary/Lutjanus-jocu.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 128 cm TL, common length 60 cm TL, largest published weight 28.6 kg; rocky and coral reefs at 2-40 m, young in estuaries and mangroves; eats fish and benthic invertebrates. IUCN DD, assessed 10 October 2015 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus jocu",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=154&GenusName=Lutjanus&SpeciesName=jocu",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, off North Carolina to Key West, 1979-2015 (20-83.7 cm, n=78); 13.7 kg at 95 cm TL, -5% against the IGFA record. At FishBase's 128 cm it gives 34 kg, more than twice the record"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus jocu",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dog-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "nocturnally feeding reef fish; eats smaller fish, gastropods and cephalopods"
+      },
+      {
+        "title": "Carter and Perrine (1994): a spawning aggregation of dog snapper in Belize, Bulletin of Marine Science 55(1)",
+        "url": "https://www.ingentaconnect.com/contentone/umrsmas/bullmar/1994/00000055/00000001/art00012",
+        "accessed": "2026-11-28",
+        "supports": "the first recorded dog snapper spawning aggregation, on the outer fore-reef of a promontory on the central Belize barrier reef (search excerpt)"
+      },
+      {
+        "title": "Heyman et al. (2001): whale sharks aggregate to feed on fish spawn in Belize, Marine Ecology Progress Series 215",
+        "url": "https://int-res.com/abstracts/meps/v215/p275-282",
+        "accessed": "2026-11-28",
+        "supports": "whale sharks at Gladden Spit feed on the fresh spawn of cubera and dog snappers at sunset, around the full and last-quarter moons of April and May (search excerpt)"
+      }
+    ],
+    "designNotes": "Added on 28 November 2026. Reef edge; a night feeder (Florida Museum). Fewer in April and May, when adults are away spawning at outer-reef sites such as Gladden Spit (Heyman et al. 2001)."
+  },
+  {
+    "speciesId": "epinephelus-itajara",
+    "locationId": "patch-reef",
+    "zones": [
+      "deep"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.0,
+      "dusk": 1.1,
+      "night": 1.0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.6,
+      "livefish": 1.4,
+      "cutfish": 1.0
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus itajara",
+        "url": "https://www.fishbase.se/summary/Epinephelus-itajara.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 250 cm TL, common length 150 cm TL, largest published weight 455 kg; shallow inshore rock, coral and mud bottoms, juveniles in mangroves and estuaries; keeps to a cave or wreck; eats crustaceans, especially spiny lobsters, turtles and fish; over-fished mainly by spearfishing. IUCN VU, assessed 20 November 2016 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Epinephelus itajara",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=16&GenusName=Epinephelus&SpeciesName=itajara",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: eastern Gulf of Mexico, 1977-90 (n=66). FishBase does not give the length type; it is taken as TL. 279 kg at 250 cm, -9% against the IGFA record. The Bayesian TL estimate gives 209 kg (-32%)"
+      },
+      {
+        "title": "Oceana Belize: State of Belize Fisheries Report 2020",
+        "url": "https://belize.oceana.org/wp-content/uploads/sites/15/State_of_Belize_Fisheries_Report_2020.pdf",
+        "accessed": "2026-11-28",
+        "supports": "iconic species such as the goliath grouper have all but disappeared from Belize (search excerpt); no Belize regulation protecting it was found"
+      }
+    ],
+    "designNotes": "Added on 28 November 2026 to fill the epic tier. The deep side of the patch reef stands for the ledges and caves where adults live. Epic because it has all but disappeared from Belize (Oceana 2020). No source gives its time of day or season; values are flat. Typical catch is 120 cm, below FishBase's common length, because most fish taken in Belize are juveniles."
   }
 ]

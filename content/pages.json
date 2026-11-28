@@ -61,7 +61,8 @@
     "rumours": [
       "barjack-lure",
       "barracuda-flash",
-      "barracuda-edge"
+      "barracuda-edge",
+      "nassau-point"
     ],
     "lesson": "lure"
   },
@@ -74,7 +75,8 @@
     "rumours": [
       "octopus-night",
       "mutton-dusk",
-      "mutton-bait"
+      "mutton-bait",
+      "dog-point"
     ],
     "lesson": "night"
   },
@@ -101,7 +103,8 @@
     "recipes": [],
     "rumours": [
       "tarpon-dawn",
-      "tarpon-feather"
+      "tarpon-feather",
+      "cubera-dropoff"
     ],
     "lesson": "smoke"
   },

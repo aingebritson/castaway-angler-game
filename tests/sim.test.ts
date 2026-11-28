@@ -29,7 +29,8 @@ describe('content', () => {
       if (!sp.lengthWeight) continue;
       const kg = weightFor(sp, sp.lengthCm.max, null) / 1000;
       expect(kg, sp.id).toBeGreaterThan(0);
-      expect(kg, sp.id).toBeLessThan(200);
+      // The goliath grouper and bull shark reach about 300 kg, like their real records.
+      expect(kg, sp.id).toBeLessThan(400);
     }
   });
   it('no species needed for progression depends on a narrow real-time window', () => {

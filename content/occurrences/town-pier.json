@@ -567,5 +567,63 @@
       }
     ],
     "designNotes": "Taken with a cast net; the game records the method as by hand."
+  },
+  {
+    "speciesId": "carcharhinus-leucas",
+    "locationId": "town-pier",
+    "zones": [
+      "harbour"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 0.9,
+      "dusk": 1.1,
+      "night": 1.1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.6,
+      "livefish": 1.6,
+      "squid": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Carcharhinus leucas",
+        "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 360 cm TL (400 cm females), common length 260 cm TL, largest published weight 316.5 kg; coastal and freshwater, in bays, estuaries, rivers and lakes, far up rivers; eats bony fish, sharks, rays, crabs, turtles and carrion; potentially dangerous. IUCN VU, assessed 24 November 2020; CITES Appendix II (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Carcharhinus leucas",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=873&GenusName=Carcharhinus&SpeciesName=leucas",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, Cuba (179-300 cm, n=32); 320 kg at 360 cm TL, +1% against 316.5 kg"
+      },
+      {
+        "title": "Florida Museum species profile: Carcharhinus leucas",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/",
+        "accessed": "2026-11-28",
+        "supports": "shallow coastal waters under 100 ft; commonly enters estuaries, bays, harbors, lagoons and river mouths, and has been recorded far up rivers; maximum weight 316.5 kg (IGFA, 2001)"
+      }
+    ],
+    "designNotes": "Added on 28 November 2026. Bull sharks come into harbors and bays (Florida Museum). Epic and assumed time of day, as in the creek."
   }
 ]

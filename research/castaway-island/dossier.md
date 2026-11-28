@@ -280,6 +280,15 @@ Already built (DECISIONS 27): **Old Ironjaw**, a 160 cm great barracuda off the 
 6. **Yellowfin mojarra misses the 30% check whichever set is used.** FishBase's 530 g maximum weight is implausibly light for a 41 cm fish; every published set gives 0.74 to 1.35 kg. I kept the Mexico set and logged the conflict.
 7. **Lobster and conch closed seasons.** Belize closes lobster from 1 March to 30 June and conch over the summer. This does not matter on the island, which has no market, but the Cayes market currently buys both all year.
 
+## Rare and epic species for the quota (28 November 2026)
+
+Counted against the species quota (DECISIONS 80), the island had 7 common, 6 uncommon, 1 rare and 1 epic fish of 15 (scaled 6/5/3/2). Three were added at Rocky Point, all shared with the Cayes:
+- **Dog snapper**, rare on the reef edge: a night feeder (Florida Museum), fewer in April and May while adults are away spawning.
+- **Nassau grouper**, rare on the reef edge, with the same values as at the Cayes patch reef. Release-only.
+- **Cubera snapper**, epic off the drop-off. Rocky Point is not a spawning site, so fewer are met from April to July, while adults gather at Gladden Spit (Heyman et al. 2005).
+
+The hogfish was considered: the long list's "rarely hooked" has no source, so it stays off the island. Each new species has a rumour on one of the other castaway's pages (pages 6, 7 and 9); the Cayes errands give the rest. **Quota after:** 7/6/3/2 of 18 fish, against a scaled 7/5/4/2. Rocky Point coins per hour move by about 1%.
+
 ## Later changes from the Cayes review (17 November 2026)
 
 The Cayes review found points that apply to the same species and habitats on the island, so they were changed here too. See the Cayes dossier for the evidence.

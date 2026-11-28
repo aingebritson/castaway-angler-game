@@ -54,7 +54,8 @@
     "reward": {
       "coins": 0,
       "rumours": [
-        "creek-tarpon"
+        "creek-tarpon",
+        "bull-creek"
       ],
       "items": [
         {
@@ -79,7 +80,8 @@
     "reward": {
       "coins": 150,
       "rumours": [
-        "tarpon-cut"
+        "tarpon-cut",
+        "wahoo-winter"
       ],
       "clues": [
         "ironjaw:where"
@@ -103,7 +105,8 @@
       "coins": 25,
       "rumours": [
         "hogfish-crab",
-        "bluecrab-pot"
+        "bluecrab-pot",
+        "wahoo-plug"
       ],
       "items": [
         {
@@ -129,7 +132,8 @@
     "reward": {
       "coins": 40,
       "rumours": [
-        "cero-spoon"
+        "cero-spoon",
+        "dog-bait"
       ],
       "items": [
         {
@@ -158,7 +162,8 @@
       "coins": 30,
       "rumours": [
         "snook-live",
-        "king-live"
+        "king-live",
+        "cubera-bait"
       ]
     }
   },
@@ -185,7 +190,8 @@
         }
       ],
       "rumours": [
-        "blackgrouper-dusk"
+        "blackgrouper-dusk",
+        "goliath-crab"
       ]
     }
   },
@@ -206,7 +212,8 @@
       "coins": 20,
       "rumours": [
         "blackgrouper-ledge",
-        "nassau-edge"
+        "nassau-edge",
+        "goliath-deep"
       ]
     }
   },
@@ -228,7 +235,8 @@
       "coins": 35,
       "rumours": [
         "nassau-winter",
-        "king-spring"
+        "king-spring",
+        "dog-night"
       ],
       "clues": [
         "ironjaw:when"
@@ -252,7 +260,8 @@
     "reward": {
       "coins": 60,
       "rumours": [
-        "permit-cut"
+        "permit-cut",
+        "cubera-spawn"
       ],
       "clues": [
         "the-bishop:when"
@@ -279,6 +288,9 @@
       ],
       "flags": [
         "bigGame"
+      ],
+      "rumours": [
+        "bull-pier"
       ]
     }
   },

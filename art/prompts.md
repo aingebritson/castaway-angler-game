@@ -154,6 +154,66 @@ Field-guide watercolour illustration with a fine dark ink line, naturalist's pla
 
 # Specimens
 
+## specimen/lutjanus-cyanopterus
+
+Save as `art/inbox/specimen__lutjanus-cyanopterus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Cubera snapper (Lutjanus cyanopterus). Very large, heavy snapper; dark grey to reddish-brown; thick lips; strong canine teeth; no dark spot on the side; slightly forked tail.
+```
+
+## specimen/lutjanus-jocu
+
+Save as `art/inbox/specimen__lutjanus-jocu.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Dog snapper (Lutjanus jocu). Olive-bronze to reddish snapper; a pale bar or triangle below the eye, with a row of blue spots under it (a continuous blue line in young fish); one or two large canines at the front of the upper jaw; dusky fins.
+```
+
+## specimen/epinephelus-itajara
+
+Save as `art/inbox/specimen__epinephelus-itajara.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Goliath grouper (Epinephelus itajara). Huge, heavy grouper; broad flat head with small eyes; olive to brown with darker mottling and small black spots on head and fins; rounded tail and fins.
+```
+
+## specimen/acanthocybium-solandri
+
+Save as `art/inbox/specimen__acanthocybium-solandri.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Wahoo (Acanthocybium solandri). Very long, slender, torpedo-shaped mackerel; steel-blue back fading to silver, with dark blue vertical bars; long low first dorsal fin; long beak-like snout; finlets before the tail.
+```
+
+## specimen/carcharhinus-leucas
+
+Save as `art/inbox/specimen__carcharhinus-leucas.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Bull shark (Carcharhinus leucas). Stout grey shark; very short, broad, blunt snout; small eyes; large triangular first dorsal fin; pale underside; no ridge between the dorsal fins.
+```
+
 ## specimen/cichla-temensis
 
 Save as `art/inbox/specimen__cichla-temensis.png`
