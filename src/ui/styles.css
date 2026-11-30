@@ -44,7 +44,10 @@ textarea, input { font: inherit; -webkit-user-select: text; user-select: text; }
 .hotspots { position: absolute; inset: 0; pointer-events: none; z-index: 3; transition: opacity .25s; }
 .hotspots.off { opacity: 0; }
 .hotspots.off .hs { pointer-events: none; }
-.hs { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.hs { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 48px; }
+/* the button is as wide as the dot; near an edge the label runs inward so it stays on screen */
+.hs.lbl-l { align-items: flex-start; }
+.hs.lbl-r { align-items: flex-end; }
 .hs .dot { position: relative; width: 48px; height: 48px; border-radius: 50%; background: rgba(245,236,214,.95); display: grid; place-items: center; font-size: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.35), 0 0 0 3px rgba(255,255,255,.35); transition: transform .12s; animation: breathe 2.6s ease-in-out infinite; }
 .hs:active .dot { transform: scale(.9); }
 .hs.empty .dot { filter: grayscale(.8); opacity: .62; animation: none; }
