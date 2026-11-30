@@ -10,126 +10,6 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Specimens
 
-## specimen/lutjanus-cyanopterus
-
-Save as `art/inbox/specimen__lutjanus-cyanopterus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Cubera snapper (Lutjanus cyanopterus). Very large, heavy snapper; dusky grey to dark brownish-grey all over, with at most a faint reddish tinge on the lower flanks and fins: never bright red or salmon (that is the red snapper). Thick lips; strong canine teeth; no dark spot on the side; slightly forked tail.
-```
-
-## specimen/acestrorhynchus-falcirostris
-
-Save as `art/inbox/specimen__acestrorhynchus-falcirostris.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Freshwater barracuda (peixe-cachorro) (Acestrorhynchus falcirostris). Elongate, compressed silver body; long snout and large mouth with canine teeth; dark spot at the tail base; reddish or yellowish fins.
-```
-
-## specimen/serrasalmus-rhombeus
-
-Save as `art/inbox/specimen__serrasalmus-rhombeus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Black piranha (Serrasalmus rhombeus). Deep, rhomboid body; dark grey to black adults with a silvery sheen; bright red eye; heavy undershot jaw with triangular teeth; dark band on the tail edge.
-```
-
-## specimen/serrasalmus-manueli
-
-Save as `art/inbox/specimen__serrasalmus-manueli.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Manuel's piranha (Serrasalmus manueli). Deep, compressed silver piranha with many small dark spots on the upper flank; reddish throat and anal fin; dark band on the tail; strong underslung jaw.
-```
-
-## specimen/colossoma-macropomum
-
-Save as `art/inbox/specimen__colossoma-macropomum.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Tambaqui (Colossoma macropomum). Very deep, rounded body; dark olive to black back and lower body, pale yellow-grey middle; small adipose fin with rays; molar-like teeth; dark fins.
-```
-
-## specimen/myloplus-rubripinnis
-
-Save as `art/inbox/specimen__myloplus-rubripinnis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Redhook pacu (Myloplus rubripinnis). Disc-shaped, compressed silver body; reddish to orange anal fin, hooked in females and bilobed in males; dark-edged tail; small mouth with incisor-like teeth.
-```
-
-## specimen/brycon-amazonicus
-
-Save as `art/inbox/specimen__brycon-amazonicus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Matrinxã (jatuarana) (Brycon amazonicus). Streamlined, moderately deep silver body; dark spot behind the gill cover; tail and anal fin tinged orange-red with a dark band through the tail.
-```
-
-## specimen/semaprochilodus-insignis
-
-Save as `art/inbox/specimen__semaprochilodus-insignis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Jaraqui (Semaprochilodus insignis). Deep, compressed silver body; fleshy protractile lips; black and yellow horizontal stripes on both tail lobes and on the dorsal fin.
-```
-
-## specimen/leporinus-fasciatus
-
-Save as `art/inbox/specimen__leporinus-fasciatus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Banded leporinus (aracu-pinima) (Leporinus fasciatus). Elongate, cylindrical body; small mouth; yellow body with nine or ten broad black vertical bands; reddish throat in breeding fish.
-```
-
-## specimen/triportheus-albus
-
-Save as `art/inbox/specimen__triportheus-albus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Sardinha (Triportheus albus). Elongate silver fish with a deep keeled breast and long pectoral fins; upturned mouth; darkly edged tail.
-```
-
 ## specimen/plagioscion-squamosissimus
 
 Save as `art/inbox/specimen__plagioscion-squamosissimus.png`
@@ -139,115 +19,7 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
 
-Subject: Silver croaker (pescada) (Plagioscion squamosissimus). Elongate silver drum; large oblique mouth; long dorsal fin with a deep notch; lateral line running onto the pointed tail; dark spot at the pectoral base.
-```
-
-## specimen/pellona-castelnaeana
-
-Save as `art/inbox/specimen__pellona-castelnaeana.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Apapá (Amazon pellona) (Pellona castelnaeana). Compressed, deep-bellied silver fish with a yellow-gold sheen; sharp keel of scutes along the belly; large upturned mouth; yellowish fins; forked tail.
-```
-
-## specimen/osteoglossum-ferreirai
-
-Save as `art/inbox/specimen__osteoglossum-ferreirai.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Black arowana (aruanã-preta) (Osteoglossum ferreirai). Very long, compressed body tapering to a small tail; dorsal and anal fins long and set far back, almost meeting the tail; upturned mouth with two chin barbels; young fish black with a yellow stripe, adults dark grey-blue with gold-edged scales.
-```
-
-## specimen/osteoglossum-bicirrhosum
-
-Save as `art/inbox/specimen__osteoglossum-bicirrhosum.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Silver arowana (Osteoglossum bicirrhosum). Very long, compressed silver body with huge pearly scales tinged pink or blue; upturned mouth with two forward-pointing chin barbels; long dorsal and anal fins far back; small tail.
-```
-
-## specimen/arapaima-gigas
-
-Save as `art/inbox/specimen__arapaima-gigas.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Arapaima (pirarucu) (Arapaima gigas). Huge, elongate, cylindrical body; flat bony head with an upturned mouth; large thick scales, grey-green at the front and edged deep red towards the tail; dorsal and anal fins set far back near the rounded tail.
-```
-
-## specimen/phractocephalus-hemioliopterus
-
-Save as `art/inbox/specimen__phractocephalus-hemioliopterus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Redtail catfish (pirarara) (Phractocephalus hemioliopterus). Broad, flattened head with a bony shield and long barbels; dark grey-brown back sharply separated from a white-yellow belly band; bright orange-red tail and tip of the dorsal fin.
-```
-
-## specimen/brachyplatystoma-filamentosum
-
-Save as `art/inbox/specimen__brachyplatystoma-filamentosum.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Piraíba (Brachyplatystoma filamentosum). Huge, elongate catfish; broad flat head; very long maxillary barbels; grey to dark brown back, pale belly; forked tail with long upper lobe; juveniles spotted.
-```
-
-## specimen/pseudoplatystoma-punctifer
-
-Save as `art/inbox/specimen__pseudoplatystoma-punctifer.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Spotted tiger shovelnose (surubim) (Pseudoplatystoma punctifer). Elongate, cylindrical catfish with a long flattened shovel-shaped head; grey-brown back with dark vertical bars and spots, white belly; long barbels; forked tail spotted black.
-```
-
-## specimen/pinirampus-pirinampu
-
-Save as `art/inbox/specimen__pinirampus-pirinampu.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Flatwhiskered catfish (barba-chata) (Pinirampus pirinampu). Elongate, silver-grey catfish; flattened, ribbon-like maxillary barbels reaching past the dorsal fin; long, low adipose fin; deeply forked tail.
-```
-
-## specimen/zungaro-zungaro
-
-Save as `art/inbox/specimen__zungaro-zungaro.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Gilded catfish (jaú) (Zungaro zungaro). Massive, short-bodied catfish with a very broad flat head and small eyes; yellowish to olive-brown skin with darker marbling; short barbels; rounded fins.
+Subject: Silver croaker (pescada) (Plagioscion squamosissimus). Elongate silver drum; large oblique mouth; long dorsal fin with a deep notch between its spiny and soft parts; dark spot at the pectoral base. The tail is pointed like a spearhead, longest in the middle: never forked or notched. The lateral line runs the length of the body and continues out onto the middle of the tail.
 ```
 
 ## specimen/potamotrygon-motoro
@@ -262,30 +34,6 @@ A single specimen, full body, seen from directly above with the head pointing le
 Subject: Ocellate river stingray (Potamotrygon motoro). Round, flat disc; brown above with many orange-yellow spots ringed in black; short tail with a serrated spine; pale underside.
 ```
 
-## specimen/electrophorus-varii
-
-Save as `art/inbox/specimen__electrophorus-varii.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Electric eel (poraquê) (Electrophorus varii). Very long, cylindrical, scaleless body; dark grey to olive above, orange-red throat and belly; flat head with small eyes; no dorsal fin, a long anal fin running almost the whole length of the body.
-```
-
-## specimen/paracheirodon-axelrodi
-
-Save as `art/inbox/specimen__paracheirodon-axelrodi.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Cardinal tetra (Paracheirodon axelrodi). Tiny, slender tetra; iridescent neon blue-green stripe from eye to adipose fin; entire lower body bright red from snout to tail; translucent fins.
-```
-
 ## specimen/macrobrachium-brasiliense
 
 Save as `art/inbox/specimen__macrobrachium-brasiliense.png`
@@ -296,42 +44,6 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
 
 Subject: Freshwater prawn (Macrobrachium brasiliense). Small, slender, translucent brownish prawn with darker bands; long rostrum; second pair of legs as long, slender claws, longer in males.
-```
-
-## specimen/inia-geoffrensis
-
-Save as `art/inbox/specimen__inia-geoffrensis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Amazon river dolphin (boto) (Inia geoffrensis). Long narrow beak with stiff hairs; bulging forehead; low ridge instead of a dorsal fin; large paddle-like flippers; grey when young, pink in adults, especially males.
-```
-
-## specimen/sotalia-fluviatilis
-
-Save as `art/inbox/specimen__sotalia-fluviatilis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Tucuxi (Sotalia fluviatilis). Small, streamlined dolphin; short beak; triangular, slightly hooked dorsal fin; grey to blue-grey back, paler sides and belly.
-```
-
-## specimen/pteronura-brasiliensis
-
-Save as `art/inbox/specimen__pteronura-brasiliensis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Giant otter (Pteronura brasiliensis). Very long, sleek dark-brown body; broad flattened tail like a paddle; webbed feet; cream throat patch with an individual pattern; round head with small ears.
 ```
 
 ## specimen/podocnemis-erythrocephala
@@ -346,30 +58,6 @@ A single specimen, full body, seen from directly above with the head pointing le
 Subject: Red-headed river turtle (irapuca) (Podocnemis erythrocephala). Small, smooth, dark brown-black oval shell; head dark with bright red or orange-red patches and stripes, brightest in juveniles and males.
 ```
 
-## specimen/oxydoras-niger
-
-Save as `art/inbox/specimen__oxydoras-niger.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Ripsaw catfish (cuiu-cuiu) (Oxydoras niger). Heavy thorny catfish; dark grey to black; one row of large hooked bony scutes along each flank; three pairs of short barbels around a downturned mouth; tall first dorsal spine.
-```
-
-## specimen/leiarius-marmoratus
-
-Save as `art/inbox/specimen__leiarius-marmoratus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Sailfin pimeloid (jandiá) (Leiarius marmoratus). Long-bodied pimelodid catfish; tall sail-like dorsal fin; grey-brown body heavily marbled and spotted with dark brown; very long maxillary barbels; forked tail.
-```
-
 ## specimen/paratrygon-aiereba
 
 Save as `art/inbox/specimen__paratrygon-aiereba.png`
@@ -380,18 +68,6 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
 
 Subject: Discus ray (aramaçá) (Paratrygon aiereba). Nearly circular flat disc; very short, thin tail; small eyes on top; brown upper side, pale below.
-```
-
-## specimen/brachyplatystoma-rousseauxii
-
-Save as `art/inbox/specimen__brachyplatystoma-rousseauxii.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Dorado catfish (dourada) (Brachyplatystoma rousseauxii). Long, streamlined pimelodid catfish; pale platinum-grey head, golden body; deeply forked tail; short maxillary barbels in adults (longer in juveniles); small eyes.
 ```
 
 # Items
