@@ -44,13 +44,17 @@ Upload two or three of these at the start of every batch conversation, chosen fr
 - **ChatGPT for everything.** Midjourney's watercolour drifted toward realism and lost the ink line. Each scene still gets a short Midjourney prompt for a second try. Midjourney gives the most weight to its first words, ignores long instructions and misreads "do not", so its prompt is about 50 words with the reference images added as style references.
 - **Scene layout follows the casting model.** Looking out to sea from the shore: the shallowest water is at the bottom of the frame, and it deepens with distance to the deepest blue at the horizon. Every bake-off scene got this wrong, so each scene prompt now spells it out.
 - **Fit the data to the image, not the image to the data.** Image models ignore exact heights, so the prompt asks for a horizon about a third of the way down. Once a scene is ingested, set the top of its `waterPolygon` to the horizon's real height (Rocky Point is 0.23). The game measures its cast zones from that line, and moves tap spots in the same file if they miss.
-- **Scenes come out too small.** ChatGPT's tallest frame is about 941 × 1672; the target is 1290 × 2796. Upscale 2× before `art:ingest`, and keep anything important in the middle 80% of the width, because the phone crops the sides.
+- **Scenes come out too small.** ChatGPT's tallest frame is about 941 × 1672 (the river batch came at 852 × 1846); the target is 1290 × 2796. Upscale to 1290 wide before `art:ingest`, and keep anything important in the middle 80% of the width, because the phone crops the sides.
 - **Markings stay as faint as the real fish's.** Image models darken and regularise bars. Reject a specimen whose markings would mislead.
 - **No paper texture on cut-outs.** Specimens and items need a fully transparent background. The bake-off cut-outs came out clean, with no halo. Some later ones carry a near-invisible haze over the background (the first snook); `art:ingest` clears anything fainter than alpha 16, so that needs no regeneration.
 
 ## Island palette (Castaway Island)
 
 Glass-green and turquoise shallows, ultramarine deep water, black volcanic rock, pale coral sand, palm and sea-grape greens. Accents: coral pink, orange and sea-fan purple, used sparingly. Set the Cayes palette at the first Cayes batch and add it here.
+
+## River palette (Rio Negro)
+
+Set from the first river batch, 29 November 2026. Blackwater: amber and see-through like strong tea in the shallows, deepening to near-black with mirror reflections; bright white sand; dense rainforest greens on the far bank; clear blue sky. Accents: weathered painted wood on the stilt houses (ochre yellow, rust red, faded sky blue) and the orange of fallen fruit. The far bank is the river's horizon: set the top of the `waterPolygon` where the far bank meets the water, not where the trees meet the sky, and at the rapids put it at the foot of the falls, since nobody casts above them.
 
 ## Workflow
 

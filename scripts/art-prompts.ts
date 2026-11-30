@@ -123,9 +123,9 @@ for (const l of Object.values(content.locations)) {
   const water = (id: string) => {
     if (!variants.length) return '';
     const lv = levelsFor(id);
-    const notes = lv.map((w) => region.waterNotes?.[w]).filter(Boolean).join('; ');
+    const notes = lv.map((w) => region.waterNotes?.[w]).filter(Boolean).map((n) => n!.replace(/\.?$/, '.')).join(' ');
     const twin = id === l.scene.background ? '' : ` Same view, same horizon and same tap spots as \`${l.scene.background}\`; only the water level differs.`;
-    return `\n\nWater level: this image shows the river at ${lv.join(' or ')} water. ${notes}.${twin}`;
+    return `\n\nWater level: this image shows the river at ${lv.join(' or ')} water. ${notes}${twin}`;
   };
   const subject = `Scene: ${l.name}, ${l.habitat.charAt(0).toLowerCase()}${l.habitat.slice(1)}. ${l.blurb}`;
   const shown = (id: string) => (variants.length ? l.zones.filter((z) => !z.water || levelsFor(id).some((w) => z.water!.includes(w))) : l.zones);

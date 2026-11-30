@@ -125,5 +125,12 @@
   "portrait/delphine": "portrait__delphine.webp",
   "portrait/marisol": "portrait__marisol.webp",
   "portrait/reyes": "portrait__reyes.webp",
-  "portrait/tobias": "portrait__tobias.webp"
+  "portrait/tobias": "portrait__tobias.webp",
+  "scene/igapo": "scene__igapo.webp",
+  "scene/mariua-waterfront": "scene__mariua-waterfront.webp",
+  "scene/porto-mariua": "scene__porto-mariua.webp",
+  "scene/rapids": "scene__rapids.webp",
+  "scene/rio-channel-low": "scene__rio-channel-low.webp",
+  "scene/rio-channel": "scene__rio-channel.webp",
+  "scene/rio-lagoon": "scene__rio-lagoon.webp"
 }
