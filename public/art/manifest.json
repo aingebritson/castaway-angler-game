@@ -132,5 +132,20 @@
   "scene/rapids": "scene__rapids.webp",
   "scene/rio-channel-low": "scene__rio-channel-low.webp",
   "scene/rio-channel": "scene__rio-channel.webp",
-  "scene/rio-lagoon": "scene__rio-lagoon.webp"
+  "scene/rio-lagoon": "scene__rio-lagoon.webp",
+  "specimen/acanthocybium-solandri": "specimen__acanthocybium-solandri.webp",
+  "specimen/astronotus-ocellatus": "specimen__astronotus-ocellatus.webp",
+  "specimen/boulengerella-cuvieri": "specimen__boulengerella-cuvieri.webp",
+  "specimen/carcharhinus-leucas": "specimen__carcharhinus-leucas.webp",
+  "specimen/cichla-monoculus": "specimen__cichla-monoculus.webp",
+  "specimen/cichla-orinocensis": "specimen__cichla-orinocensis.webp",
+  "specimen/cichla-temensis": "specimen__cichla-temensis.webp",
+  "specimen/epinephelus-itajara": "specimen__epinephelus-itajara.webp",
+  "specimen/geophagus-altifrons": "specimen__geophagus-altifrons.webp",
+  "specimen/heros-severus": "specimen__heros-severus.webp",
+  "specimen/hoplias-malabaricus": "specimen__hoplias-malabaricus.webp",
+  "specimen/hydrolycus-armatus": "specimen__hydrolycus-armatus.webp",
+  "specimen/lugubria-lugubris": "specimen__lugubria-lugubris.webp",
+  "specimen/lutjanus-jocu": "specimen__lutjanus-jocu.webp",
+  "specimen/rhaphiodon-vulpinus": "specimen__rhaphiodon-vulpinus.webp"
 }
