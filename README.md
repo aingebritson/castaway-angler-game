@@ -6,7 +6,7 @@ No timers, no hunger, no death. The island runs on your phone's clock: fish at d
 
 Play it at **https://aingebritson.github.io/castaway-angler-game/** (on iPhone: Share → Add to Home Screen).
 
-The full design is in [docs/SPEC.md](docs/SPEC.md). Where the build departs from it: [docs/DECISIONS.md](docs/DECISIONS.md).
+The full design is in [docs/SPEC.md](docs/SPEC.md). Where the build departs from it: [docs/DECISIONS.md](docs/DECISIONS.md). The work in progress before the next region, and the standard every region is built to: [docs/IMPROVEMENT-SPEC.md](docs/IMPROVEMENT-SPEC.md).
 
 ## Play
 

@@ -45,5 +45,7 @@
 ## User Directives
 1. **[2026-11-16] Andy wants continuous building, not a stop per milestone**
    Do instead: keep going past milestone gates; record spec departures in `docs/DECISIONS.md`.
-2. **[2026-11-16] The repo is `aingebritson/castaway-angler-game` (public, deployed to GitHub Pages from `main`); ignore the older `castaway-angler`**
+2. **[2026-12-03] People, legends and the fishing moment come before the next region**
+   Do instead: work through `docs/IMPROVEMENT-SPEC.md` one package at a time, in its order, landing each package's checks with it; build any new region to its section 16 standard.
+3. **[2026-11-16] The repo is `aingebritson/castaway-angler-game` (public, deployed to GitHub Pages from `main`); ignore the older `castaway-angler`**
    Do instead: push to `origin` only. Every push to `main` goes live, so run `npm run build` and `npm test` first, and keep private details out of commits.
