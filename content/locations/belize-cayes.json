@@ -13,8 +13,8 @@
     "zones": [],
     "sightZones": [],
     "map": {
-      "x": 0.3,
-      "y": 0.4
+      "x": 0.15,
+      "y": 0.2
     },
     "scene": {
       "background": "scene/port-esperanza",
@@ -131,8 +131,8 @@
     ],
     "sightZones": [],
     "map": {
-      "x": 0.4,
-      "y": 0.5
+      "x": 0.33,
+      "y": 0.38
     },
     "scene": {
       "background": "scene/town-pier",
@@ -295,8 +295,8 @@
       "reef-top"
     ],
     "map": {
-      "x": 0.62,
-      "y": 0.6
+      "x": 0.66,
+      "y": 0.5
     },
     "scene": {
       "background": "scene/patch-reef",
@@ -378,8 +378,8 @@
       "channel"
     ],
     "map": {
-      "x": 0.7,
-      "y": 0.28
+      "x": 0.84,
+      "y": 0.15
     },
     "scene": {
       "background": "scene/the-cut",

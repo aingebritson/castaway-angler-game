@@ -31,8 +31,8 @@
     ],
     "sightZones": [],
     "map": {
-      "x": 0.52,
-      "y": 0.76
+      "x": 0.47,
+      "y": 0.75
     },
     "scene": {
       "background": "scene/beach",
@@ -238,8 +238,8 @@
     "zones": [],
     "sightZones": [],
     "map": {
-      "x": 0.4,
-      "y": 0.5
+      "x": 0.3,
+      "y": 0.52
     },
     "scene": {
       "background": "scene/grove",
@@ -532,8 +532,8 @@
     "zones": [],
     "sightZones": [],
     "map": {
-      "x": 0.6,
-      "y": 0.6
+      "x": 0.53,
+      "y": 0.47
     },
     "scene": {
       "background": "scene/camp",

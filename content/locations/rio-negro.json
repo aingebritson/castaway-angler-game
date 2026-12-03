@@ -13,8 +13,8 @@
     "zones": [],
     "sightZones": [],
     "map": {
-      "x": 0.54,
-      "y": 0.32
+      "x": 0.55,
+      "y": 0.16
     },
     "scene": {
       "background": "scene/porto-mariua",
@@ -122,8 +122,8 @@
     ],
     "sightZones": [],
     "map": {
-      "x": 0.38,
-      "y": 0.5
+      "x": 0.4,
+      "y": 0.32
     },
     "scene": {
       "background": "scene/mariua-waterfront",
@@ -322,8 +322,8 @@
       "open-lagoon"
     ],
     "map": {
-      "x": 0.3,
-      "y": 0.7
+      "x": 0.2,
+      "y": 0.8
     },
     "scene": {
       "background": "scene/rio-lagoon",
@@ -423,8 +423,8 @@
       "forest-edge"
     ],
     "map": {
-      "x": 0.16,
-      "y": 0.42
+      "x": 0.12,
+      "y": 0.17
     },
     "scene": {
       "background": "scene/igapo",
@@ -509,7 +509,7 @@
     "sightZones": [],
     "map": {
       "x": 0.84,
-      "y": 0.2
+      "y": 0.1
     },
     "scene": {
       "background": "scene/rapids",
