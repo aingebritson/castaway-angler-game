@@ -4,6 +4,7 @@
  */
 import type { Grade } from '../sim/catch';
 import type { NodeSave, TrapSave } from '../sim/world';
+import { inferObs } from './known';
 
 export const SAVE_VERSION = 4;
 
@@ -36,7 +37,12 @@ export interface GuideEntry {
   cells: Record<string, 'c' | 'r'>;
   rumours: string[];
   donated?: boolean;
+  /** Whole observations, for "What do I know?": see src/state/known.ts. Missing on saves from before they were kept. */
+  obs?: ObsStore;
 }
+
+/** Observations keyed "c|location/zone|phase|month|bait" (or "s|…" for seen, not landed) to [count, longest cm]. "*" marks a field not on record. */
+export type ObsStore = Record<string, [count: number, bestCm: number]>;
 
 export type JournalKind = 'story' | 'catch' | 'pb' | 'away' | 'rumour' | 'page' | 'craft' | 'trap' | 'quest' | 'sighting' | 'travel' | 'clue' | 'lesson' | 'thought';
 
@@ -249,6 +255,7 @@ export function migrate(raw: unknown, now: number): GameState {
   s.v = SAVE_VERSION;
   notePlaces(s);
   noteHistory(s);
+  for (const e of Object.values((s.guide ?? {}) as Record<string, GuideEntry>)) if (e?.cells) inferObs(e);
   // Fill any field a newer build added, without touching what the save holds.
   const fresh = newGame(typeof s.seed === 'number' ? s.seed : 1, now) as unknown as Record<string, unknown>;
   for (const k of Object.keys(fresh)) {

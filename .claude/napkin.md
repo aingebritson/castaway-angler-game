@@ -41,6 +41,8 @@
    Do instead: `import { getTimes } from 'suncalc'` and handle `times.sunrise === null`.
 4. **[2026-11-16] tsx resolves `foo.node` as a native addon**
    Do instead: never name a TypeScript module `*.node.ts`; use `loadNode.ts`.
+5. **[2026-12-05] The guide's strips cannot say "at the Cut at night"; only `obs` can**
+   Do instead: any new way to catch, lose or see an animal calls `noteObs` (`src/state/known.ts`) with place, phase, month and bait, as well as writing the strips.
 
 ## User Directives
 1. **[2026-11-16] Andy wants continuous building, not a stop per milestone**

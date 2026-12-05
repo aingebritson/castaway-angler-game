@@ -76,7 +76,7 @@ What "better" means, and how each is checked.
 | # | Package | Kind | Needs | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | Gear ladder ✔︎ | Content, small engine | — | Every tier is cheaper than the next and opens something; validator holds the rule |
-| 2 | The guide: what do I know? | Engine, UI | — | Browse by place, time and bait; combined observations recorded |
+| 2 | The guide: what do I know? ✔︎ | Engine, UI | — | Browse by place, time and bait; combined observations recorded |
 | 3 | Conversations | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
 | 4 | Museum from anywhere | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
 | 5 | Writing standard and voices | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
@@ -141,6 +141,8 @@ Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session ha
 **Checks added.** Unit tests for tuple recording and matching, including rumour wildcards and old saves.
 
 **Acceptance.** "The Cut at night" and "a plug, anywhere" each give a list that matches the save exactly, and a playtest uses the shortcut to choose what to fish for.
+
+**Status: done, 5 December 2026.** Built as `src/state/known.ts`, with the view in the field guide and tappable zone tags in the fishing scene; `docs/DECISIONS.md` entry 92 says where it differs from the text above. Tests in `tests/known.test.ts`. The playtest is still to come.
 
 ## 7. Work package 3: conversations
 

@@ -1,14 +1,48 @@
-import { useState } from 'preact/hooks';
-import type { Species } from '../content/schema';
+import type { ComponentChildren } from 'preact';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import type { Content } from '../content/assemble';
+import type { Phase, Species } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { MONTH_NAMES, MOON_NAMES, displayTz, formatClock, formatDate, localTime, moonIndex } from '../sim/time';
-import { type Here, placeState, setNote, togglePin } from '../state/actions';
+import { type Here, placeState, setNote, sunAt, togglePin } from '../state/actions';
 import { nextGoal } from '../state/goals';
+import { type Dim, type KnowFilter, type Known, type Part, whatDoIKnow } from '../state/known';
 import type { GameState, GuideEntry, JournalKind } from '../state/state';
-import { BAIT_LABEL, FishArt, Sheet, Tab } from './bits';
+import { BAIT_LABEL, BAIT_ON, FishArt, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
 
-const PHASES = ['dawn', 'day', 'dusk', 'night'];
+const PHASES: Phase[] = ['dawn', 'day', 'dusk', 'night'];
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const PHASE_AT: Record<Phase, string> = { dawn: 'at dawn', day: 'by day', dusk: 'at dusk', night: 'at night' };
+
+/** Bait and lure types the player has had in hand, and any a fish is on record taking. */
+function baitTypesKnown(s: GameState, c: Content, entries: GuideEntry[]): string[] {
+  const types = new Set<string>();
+  for (const id of Object.keys(s.everHeld)) {
+    const it = c.items[id];
+    if (it?.bait) types.add(it.bait.tags[0]);
+    if (it?.lure) types.add(it.lure.type);
+    if (it?.trap) types.add(it.trap.method);
+  }
+  for (const e of entries) for (const k of Object.keys(e.cells)) if (k.startsWith('bait:')) types.add(k.slice(5));
+  return [...types];
+}
+
+/** Where the "What do I know?" view starts when opened from the water: that zone, this hour, the bait on the line. */
+export interface KnowAsk {
+  locationId: string;
+  zoneId?: string;
+  phase?: Phase | 'now';
+  bait?: string;
+}
+
+interface KnowForm {
+  locationId?: string;
+  zoneId?: string;
+  phase?: Phase | 'now';
+  thisMonth?: boolean;
+  bait?: string;
+}
 
 /** Species that occur at a location, in a stable order, so blank slots keep their numbers. */
 function speciesAt(content: import('../content/assemble').Content, locationId: string): Species[] {
@@ -22,14 +56,20 @@ function speciesAt(content: import('../content/assemble').Content, locationId: s
   return out.sort((a, b) => a.family.localeCompare(b.family) || a.id.localeCompare(b.id));
 }
 
-export function GuidePanel({ onClose }: { onClose(): void }) {
+export function GuidePanel({ onClose, ask }: { onClose(): void; ask?: KnowAsk }) {
   const { store } = useGame();
   const s = useGameState();
   const c = store.content;
   const [open, setOpen] = useState<string | null>(null);
   const here = c.locations[s.locationId];
   const visitedRegions = [...new Set(Object.keys(s.visited).map((id) => c.locations[id]?.regionId).filter(Boolean))];
-  const [regionId, setRegion] = useState(here.regionId);
+  const [regionId, setRegionId] = useState(ask ? c.locations[ask.locationId].regionId : here.regionId);
+  const [mode, setMode] = useState<'all' | 'know'>(ask ? 'know' : 'all');
+  const [form, setForm] = useState<KnowForm>(ask ? { locationId: ask.locationId, zoneId: ask.zoneId, phase: ask.phase, bait: ask.bait } : {});
+  const setRegion = (r: string) => {
+    setRegionId(r);
+    setForm({ ...form, locationId: undefined, zoneId: undefined });
+  };
   const locs = Object.values(c.locations).filter((l) => l.regionId === regionId && (c.occByLocation[l.id]?.length ?? 0) > 0);
   const regionSpecies = new Set(locs.flatMap((l) => speciesAt(c, l.id).map((sp) => sp.id)));
   const got = [...regionSpecies].filter((id) => s.guide[id]?.state === 'caught').length;
@@ -43,7 +83,12 @@ export function GuidePanel({ onClose }: { onClose(): void }) {
       title="Field guide" sub={`${c.regions[regionId].name}: ${got} of ${regionSpecies.size} recorded`} onClose={onClose} tall
       tabs={visitedRegions.length > 1 ? visitedRegions.map((r) => <Tab key={r} on={r === regionId} onClick={() => setRegion(r)}>{c.regions[r].name}</Tab>) : undefined}
     >
-      {locs.map((l) => {
+      <div class="seg" role="tablist">
+        <button role="tab" class={mode === 'all' ? 'on' : ''} aria-selected={mode === 'all'} onClick={() => setMode('all')}>Every animal</button>
+        <button role="tab" class={mode === 'know' ? 'on' : ''} aria-selected={mode === 'know'} onClick={() => setMode('know')}>What do I know?</button>
+      </div>
+      {mode === 'know' && <KnowView regionId={regionId} form={form} setForm={setForm} onOpen={setOpen} />}
+      {mode === 'all' && locs.map((l) => {
         const list = speciesAt(c, l.id);
         const n = list.filter((sp) => placeState(s.guide[sp.id], l.id) === 'caught').length;
         const known = !!s.visited[l.id];
@@ -61,7 +106,7 @@ export function GuidePanel({ onClose }: { onClose(): void }) {
           </div>
         );
       })}
-      {placeless.length > 0 && (
+      {mode === 'all' && placeless.length > 0 && (
         <div>
           <h3>Place not yet known</h3>
           <div class="guide-grid">
@@ -69,9 +114,151 @@ export function GuidePanel({ onClose }: { onClose(): void }) {
           </div>
         </div>
       )}
-      <p class="muted" style={{ marginTop: '14px' }}>Each place lists only what you have caught, seen or been told of there. A fish caught at one place stays blank at another until it turns up there too.</p>
+      {mode === 'all' && <p class="muted" style={{ marginTop: '14px' }}>Each place lists only what you have caught, seen or been told of there. A fish caught at one place stays blank at another until it turns up there too.</p>}
     </Sheet>
   );
+}
+
+/** One row of filter chips, scrolled on opening so the chosen one shows. */
+function ChipRow({ label, children }: { label: string; children: ComponentChildren }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    const on = box?.querySelector<HTMLElement>('.on');
+    if (!box || !on) return;
+    const over = on.getBoundingClientRect().right - box.getBoundingClientRect().right;
+    if (over > 0) box.scrollLeft += over + 24;
+  }, []);
+  return (
+    <div class="kq-row">
+      <span class="lab">{label}</span>
+      <div class="chips" ref={ref}>{children}</div>
+    </div>
+  );
+}
+
+function Chip({ on, onClick, children }: { on: boolean; onClick(): void; children: ComponentChildren }) {
+  return <button class={`tab ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick}>{children}</button>;
+}
+
+/** "What do I know?": everything on record for one place, time, month and bait, together or not. */
+function KnowView({ regionId, form, setForm, onOpen }: { regionId: string; form: KnowForm; setForm(f: KnowForm): void; onOpen(id: string): void }) {
+  const { store } = useGame();
+  const s = useGameState();
+  const c = store.content;
+  const set = (patch: Partial<KnowForm>) => setForm({ ...form, ...patch });
+  const locs = Object.values(c.locations).filter((l) => l.regionId === regionId && s.visited[l.id] && l.zones.length > 0 && (c.occByLocation[l.id]?.length ?? 0) > 0);
+  const loc = form.locationId ? c.locations[form.locationId] : undefined;
+  // Water the player has fished, or been told of.
+  const zones = loc ? loc.zones.filter((z) => s.zonesSeen[`${loc.id}/${z.id}`] || Object.values(s.guide).some((e) => e.cells[`zone:${loc.id}/${z.id}`])) : [];
+  // "Now" and "this month" read the clock where the player would be fishing.
+  const clockAt = loc ?? (c.locations[s.locationId].regionId === regionId ? c.locations[s.locationId] : locs[0]);
+  const sun = clockAt ? sunAt(store.ctx(), clockAt.id) : null;
+  const phase = form.phase === 'now' ? sun?.phase : form.phase;
+  const month = form.thisMonth ? sun?.local.month : undefined;
+  const baits = baitTypesKnown(s, c, Object.values(s.guide));
+  const f: KnowFilter = { regionId, locationId: loc?.id, zoneId: form.zoneId, phase, month, bait: form.bait };
+  const r = whatDoIKnow(s, c, f);
+  const none = !r.together.length && !r.apart.length;
+  return (
+    <>
+      <div class="kq">
+        <ChipRow label="Where">
+          <Chip on={!loc} onClick={() => set({ locationId: undefined, zoneId: undefined })}>Anywhere</Chip>
+          {locs.map((l) => <Chip key={l.id} on={l.id === loc?.id} onClick={() => set({ locationId: l.id, zoneId: undefined })}>{l.name}</Chip>)}
+        </ChipRow>
+        {loc && zones.length > 0 && (
+          <ChipRow label="Water">
+            <Chip on={!form.zoneId} onClick={() => set({ zoneId: undefined })}>All of it</Chip>
+            {zones.map((z) => <Chip key={z.id} on={z.id === form.zoneId} onClick={() => set({ zoneId: z.id })}>{z.name}</Chip>)}
+          </ChipRow>
+        )}
+        <ChipRow label="Time">
+          <Chip on={!form.phase} onClick={() => set({ phase: undefined })}>Any</Chip>
+          {sun && <Chip on={form.phase === 'now'} onClick={() => set({ phase: 'now' })}>Now ({sun.phase})</Chip>}
+          {PHASES.map((p) => <Chip key={p} on={form.phase === p} onClick={() => set({ phase: p })}>{p[0].toUpperCase() + p.slice(1)}</Chip>)}
+        </ChipRow>
+        <ChipRow label="Month">
+          <Chip on={!form.thisMonth} onClick={() => set({ thisMonth: false })}>Any</Chip>
+          {sun && <Chip on={!!form.thisMonth} onClick={() => set({ thisMonth: true })}>This month ({MONTHS_LONG[sun.local.month]})</Chip>}
+        </ChipRow>
+        <ChipRow label="Bait">
+          <Chip on={!form.bait} onClick={() => set({ bait: undefined })}>Any</Chip>
+          {baits.map((t) => <Chip key={t} on={form.bait === t} onClick={() => set({ bait: t })}>{BAIT_LABEL[t] ?? t}</Chip>)}
+        </ChipRow>
+      </div>
+
+      {r.together.length > 0 && <h3>On record together <small>{r.together.length}</small></h3>}
+      {r.together.map((k) => <KnownRow key={k.speciesId} k={k} f={f} onOpen={onOpen} />)}
+      {r.apart.length > 0 && (
+        <>
+          <h3>On record, not together <small>{r.apart.length}</small></h3>
+          <p class="muted" style={{ marginTop: '-4px' }}>Something of each is on record, but no one catch or sighting matches all you chose.</p>
+        </>
+      )}
+      {r.apart.map((k) => <KnownRow key={k.speciesId} k={k} f={f} onOpen={onOpen} />)}
+      {none && <p class="quote muted">Nothing on record for that. Blank is not a no: it may be there all the same.</p>}
+    </>
+  );
+}
+
+/** One animal in the "What do I know?" list, and how it is known. */
+function KnownRow({ k, f, onOpen }: { k: Known; f: KnowFilter; onOpen(id: string): void }) {
+  const { store } = useGame();
+  const s = useGameState();
+  const c = store.content;
+  const sp = c.species[k.speciesId];
+  const named = s.guide[k.speciesId]?.state === 'caught';
+  const name = named ? sp.commonName : k.kind === 'seen' ? 'Seen, not caught' : 'Rumoured';
+  return (
+    <button class={`krow ${k.kind}`} onClick={() => onOpen(k.speciesId)}>
+      <div class="art">
+        {k.kind === 'caught' ? <FishArt speciesId={sp.id} width={64} /> : k.kind === 'seen' || named ? <FishArt speciesId={sp.id} width={64} ink /> : <span style={{ fontSize: '24px' }}>💬</span>}
+      </div>
+      <div class="tx">
+        <b>{name}</b>
+        <span>{k.parts.length ? apartText(c, k, f) : togetherText(c, k, sp)}</span>
+      </div>
+    </button>
+  );
+}
+
+const sources = (c: Content, ids: string[]) => [...new Set(ids.map((id) => c.rumours[id]?.source).filter(Boolean))].join('; ');
+
+/** How an animal on record together is known: caught (how often, how big), seen, or told and by whom. */
+function togetherText(c: Content, k: Known, sp: Species): string {
+  if (k.kind === 'caught') {
+    const n = k.count === 1 ? 'Caught once' : k.count > 1 ? `Caught ${k.count} times` : 'Caught';
+    return k.bestCm && sp.lengthWeight ? `${n} · best ${formatLength(k.bestCm)}` : n;
+  }
+  if (k.kind === 'seen') return k.took ? `Hooked ${BAIT_ON[k.took] ?? `on ${k.took}`}, not landed` : k.count > 1 ? `Seen ${k.count} times, not landed` : 'Seen, not landed';
+  return `Told: ${sources(c, k.told)}`;
+}
+
+function partWords(dim: Dim, f: KnowFilter): string {
+  if (dim === 'place') return 'here';
+  if (dim === 'phase') return PHASE_AT[f.phase!];
+  if (dim === 'month') return `in ${MONTHS_LONG[f.month!]}`;
+  return BAIT_ON[f.bait!] ?? `on ${f.bait}`;
+}
+
+/** Each part of the filter and how it is on record: "Caught here. Caught at night. Not both at once, yet." */
+function apartText(c: Content, k: Known, f: KnowFilter): string {
+  // The region is the page itself: say nothing of it.
+  const parts = k.parts.filter((p) => p.dim !== 'place' || f.locationId);
+  const words = (p: Part) => partWords(p.dim, f);
+  if (k.baitOpen) {
+    // One sighting or rumour that says nothing of bait.
+    const said = parts.map(words).join(', ');
+    return k.kind === 'told' ? `Told of ${said} (${sources(c, k.told)}): bait not said.` : `Seen ${said}: bait not known.`;
+  }
+  const lines = parts.map((p) => {
+    const w = words(p);
+    if (p.kind === 'caught') return `Caught ${w}.`;
+    if (p.kind === 'seen') return p.dim === 'bait' ? `Hooked ${w}, not landed.` : `Seen ${w}.`;
+    return `Told of ${w}${p.rumourId ? ` (${sources(c, [p.rumourId])})` : ''}.`;
+  });
+  return [...lines, parts.length > 2 ? 'Not all at once, yet.' : 'Not both at once, yet.'].join(' ');
 }
 
 function GuideCell({ sp, e, here, no, onOpen }: { sp: Species; e: GuideEntry; here: Here; no?: number; onOpen(): void }) {
@@ -105,15 +292,7 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
   const caught = e.state === 'caught';
   const zoneKeys = [...new Set([...Object.keys(s.zonesSeen), ...Object.keys(e.cells).filter((k) => k.startsWith('zone:')).map((k) => k.slice(5))])]
     .filter((k) => c.locations[k.split('/')[0]]?.regionId && c.locations[k.split('/')[0]].zones.some((z) => z.id === k.split('/')[1]));
-  const heldTypes = new Set<string>();
-  for (const id of Object.keys(s.everHeld)) {
-    const it = c.items[id];
-    if (it?.bait) heldTypes.add(it.bait.tags[0]);
-    if (it?.lure) heldTypes.add(it.lure.type);
-    if (it?.trap) heldTypes.add(it.trap.method);
-  }
-  heldTypes.add('hand');
-  for (const k of Object.keys(e.cells)) if (k.startsWith('bait:')) heldTypes.add(k.slice(5));
+  const heldTypes = new Set([...baitTypesKnown(s, c, []), 'hand', ...baitTypesKnown(s, c, [e])]);
   const zoneName = (k: string) => {
     const [l, z] = k.split('/');
     return `${c.locations[l].zones.find((x) => x.id === z)?.name} · ${c.locations[l].name}`;

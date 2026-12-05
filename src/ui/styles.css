@@ -146,6 +146,21 @@ p { line-height: 1.45; margin: 8px 0; }
 .gcell.unknown { background: repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 6px, #e4d6b2 6px, #e4d6b2 12px); color: var(--ink-faint); font-family: var(--serif); font-size: 26px; }
 .gcell.rumoured .nm { font-style: italic; color: var(--ink-soft); }
 .gcell .badge { position: absolute; right: 5px; top: 4px; font-size: 10px; }
+.seg { display: flex; gap: 4px; padding: 3px; margin: 2px 0 10px; border-radius: 999px; background: var(--paper-2); }
+.seg button { flex: 1; padding: 7px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.seg button.on { background: var(--sea-deep); color: #fff; }
+/* "What do I know?" */
+.kq { display: grid; gap: 6px; margin-bottom: 6px; }
+.kq-row { display: grid; grid-template-columns: 50px 1fr; align-items: center; gap: 6px; }
+.kq-row .lab { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
+.kq-row .chips { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 1px 0; }
+.kq-row .chips::-webkit-scrollbar { display: none; }
+.kq-row .tab { padding: 5px 10px; font-size: 12.5px; }
+.krow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; margin: 0 0 6px; border-radius: 12px; background: var(--paper-2); text-align: left; }
+.krow .art { flex: none; width: 64px; display: grid; place-items: center; }
+.krow .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.krow .tx b { font-size: 14px; }
+.krow .tx span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.35; }
 .entry-art { border-radius: 14px; background: linear-gradient(#dff1ee, #bfe2dc); padding: 10px; display: grid; place-items: center; margin-bottom: 10px; }
 .entry-art.ink { background: linear-gradient(#e9e0c6, #d9cda8); }
 .sci { font-style: italic; color: var(--ink-soft); font-family: var(--serif); }

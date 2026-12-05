@@ -5,6 +5,7 @@ import { Engine } from '../scenes/engine';
 import type { FishPhase } from '../scenes/fishing';
 import { nodeEta } from '../sim/world';
 import { formatClock } from '../sim/time';
+import { baitType } from '../sim/catch';
 import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, pickup, rigOf, sunAt, travel } from '../state/actions';
 import { nextGoal } from '../state/goals';
 import { coachStep, focusHotspots, navHidden } from '../state/tutorial';
@@ -13,7 +14,7 @@ import { moonIndex } from '../sim/time';
 import { Coach, Intro } from './coach';
 import { Icon } from './bits';
 import { EndingCard, HaulCard, LessonCard, type LessonMsg, PageCard, type PageMsg, RevealCard, ThoughtCard, type ThoughtMsg, type ToastMsg, Toasts } from './cards';
-import { GuidePanel, JournalPanel } from './guide';
+import { GuidePanel, JournalPanel, type KnowAsk } from './guide';
 import { useGame, useGameState, useTick } from './hooks';
 import { BagPanel, CraftPanel, DebugPanel, FirePanel, MapPanel, RaftPanel, RigPanel, SettingsPanel, TrapPanel } from './panels';
 import { PortPanels, type PortPanel, portHotspot } from './port';
@@ -54,6 +55,7 @@ export function App() {
   const [gains, setGains] = useState<{ id: number; itemId: string; qty: number }[]>([]);
   const [title, setTitle] = useState(true);
   const [thoughts, setThoughts] = useState<ThoughtMsg[]>([]);
+  const [guideAsk, setGuideAsk] = useState<KnowAsk | undefined>(undefined);
 
   const toast = (text: string, glyph?: string, tone?: string) => {
     const id = nextId++;
@@ -66,6 +68,22 @@ export function App() {
       onPhase: setPhase,
       showReveal: setReveal,
       toast,
+      askGuide: (zoneId: string) => {
+        const st = store.state;
+        const rig = rigOf(st, store.content);
+        audio.play('tap');
+        setGuideAsk({ locationId: st.locationId, zoneId, phase: 'now', bait: (rig && baitType(rig)) ?? undefined });
+        setPanel('guide');
+      },
+      blocked: () => {
+        const cv = canvasRef.current?.getBoundingClientRect();
+        if (!cv) return [];
+        // The dot and its label: the label hangs outside the button's own box.
+        return [...document.querySelectorAll<HTMLElement>('.hotspots:not(.off) .hs, .hotspots:not(.off) .hs .lbl')].map((e) => {
+          const r = e.getBoundingClientRect();
+          return { l: r.left - cv.left, t: r.top - cv.top, r: r.right - cv.left, b: r.bottom - cv.top };
+        });
+      },
     });
     engineRef.current = engine;
     (window as unknown as { engine: Engine }).engine = engine;
@@ -178,6 +196,7 @@ export function App() {
     audio.play('tap');
     engineRef.current?.fishing?.reset();
     if (p === 'guide' && !s.flags.tutGuide && s.stats.catches > 0) store.act((d) => { d.flags.tutGuide = true; });
+    if (p === 'guide') setGuideAsk(undefined);
     setPanel(p);
   };
 
@@ -272,7 +291,7 @@ export function App() {
       {panel === 'bag' && <BagPanel onClose={() => setPanel(null)} />}
       {panel === 'catch' && <BagPanel initial="catch" onClose={() => setPanel(null)} />}
       {panel === 'rig' && <RigPanel onClose={() => setPanel(null)} />}
-      {panel === 'guide' && <GuidePanel onClose={() => setPanel(null)} />}
+      {panel === 'guide' && <GuidePanel ask={guideAsk} onClose={() => setPanel(null)} />}
       {panel === 'journal' && <JournalPanel onClose={() => setPanel(null)} />}
       {panel === 'craft' && <CraftPanel onClose={() => setPanel(null)} />}
       {panel === 'fire' && <FirePanel onClose={() => setPanel(null)} />}

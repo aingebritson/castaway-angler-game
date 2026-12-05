@@ -283,6 +283,16 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - The validator now fails when, within a slot (rod, line, reel, hook), better gear costs no more than worse; when one item has two prices without a `priceNote`; or when a rod or line opens nothing the one below cannot. "Opens" means a zone only it reaches, a species gated to its tier, or a fish (at its common or largest size, or a legendary with its `pullMult`) that only it holds.
     - New rig preset `offshore-live`. `master-spoon` is relabelled "Offshore", since it is offshore gear.
 
+92. **What do I know?** (work package 2; Andy, 3 December 2026: "I am going to fish the Cut at night, what do I know is there? Or I am going to use a plug, what do I know that catches?").
+    - Each guide entry keeps `obs`: one record per catch with place, time of day, month and bait together, its count and the longest caught. A fish lost on the line, a shape tapped on, and a fish that refused the bait are kept too, as seen: a lost fish with the bait it took, the other two with no bait, since turning a bait down says nothing of what it takes. A missed strike records nothing; nobody saw what it was.
+    - Rumours are not stored as records. They are read from `fillsCells` each time, one record for each combination of what they name, so a fix to a rumour's text reaches old saves.
+    - The strips stay as they were and are still written. The view also reads them, each cell a record of one field, so saves from before keep everything they knew. On loading such a save, a species whose strips each hold one caught value gets the whole record back; with several values, a strip cannot be tied to one catch and is left open.
+    - The region tab is always part of the filter. A rumour that names no place holds in every region the animal lives in, as the "Place not yet known" row already did. A strip cell for time, month or bait counts in a region only when every catch on record was there: 19 species live on the island and in the Cayes.
+    - "On record together" is one record matching every choice. "On record, not together" is every choice met by some record in the region, none by all. A sighting or rumour that matches everything but the bait and names none is listed there too, as the spec asks, but only when a place, time or month is chosen as well: otherwise "a plug, anywhere" would list every rumour in the region.
+    - Animals that are only ever seen (dolphins, turtles, the manatee, the nurse shark and stingray, the giant otter) are left out: they are not fished for.
+    - The shortcut: when idle, each zone's name sits on its water at the left as a small tag, after the first four casts. Tapping one opens the view on that zone, now, with the bait on the line; month stays on "any", since one month's records are thin. Tags step aside for hotspot buttons and their labels, and are not drawn if there is no room.
+    - The fruit bait type was labelled "Coconut", wrong for jauari fruit on the Rio; it is "Fruit" now. The prop bait had no label.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -293,6 +303,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - Quest `reward.clues` lists `"<legendary id>:<dimension>"`; hotspot conditions accept `quest:<id>` (done).
 - `Zone`: `cast` (false for hand and trap-only zones), `blurb`.
 - `Shop.stock`: `requiresItem` (on show but not for sale until the player owns that item), `lockedNote` (what the keeper says meanwhile), `priceNote` (why one shop charges differently from another).
+- Save: `GuideEntry.obs` (whole observations, entry 92), filled on load for older saves; no version bump, since a missing field is rebuilt every load.
 - `Location`: `blurb`, `solarTz` (real zone for sun maths when `tz` is `"device"`), `sightZones`, `map`, `scene.painter`; `kind` gains `camp` and `gather`.
 - `Person.visualNotes` (optional): portrait-prompt detail, never shown in the game; the portrait prompt also names the person's town. Portraits show in the person panel, cropped to a circle around the face; people without one keep their emoji.
 - `Item.visualNotes` (optional): art-prompt detail, never shown in the game, as on `Species`. The item prompt also names a crafted item's recipe inputs and blurb.

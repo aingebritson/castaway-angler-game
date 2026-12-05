@@ -28,6 +28,10 @@ export interface FishingHost {
   onPhase(phase: FishPhase): void;
   showReveal(reveal: Reveal): void;
   toast(text: string, glyph?: string, tone?: 'good' | 'warn' | 'info'): void;
+  /** Open the field guide on what is known of one zone of this water, now, with the bait on the line. */
+  askGuide?(zoneId: string): void;
+  /** Screen boxes, in canvas pixels, that buttons over the scene take up: zone tags keep out of them. */
+  blocked?(): { l: number; t: number; r: number; b: number }[];
 }
 
 interface Swimmer extends Cruiser {
@@ -76,6 +80,8 @@ export class Fishing {
   private H = 1;
   private yFar: number;
   private zones: Zone[];
+  /** Where each zone's name tag was last drawn while idle, in screen fractions, for taps. */
+  private zoneTags: { zoneId: string; x: number; y: number; w: number; h: number }[] = [];
   private holding = false;
   private pointerStart: { x: number; y: number; moved: boolean } | null = null;
   private aim = { power: 0, angle: 0 };
@@ -239,7 +245,18 @@ export class Fishing {
       else this.releaseCast();
       return;
     }
-    if (this.phase === 'idle' && s && !s.moved) this.lookAt(px / this.W, py / this.H);
+    if (this.phase === 'idle' && s && !s.moved) {
+      const tag = this.tagAt(px / this.W, py / this.H);
+      if (tag) this.host.askGuide?.(tag);
+      else this.lookAt(px / this.W, py / this.H);
+    }
+  }
+
+  /** The zone whose name tag is under a tap, if any. */
+  private tagAt(x: number, y: number): string | null {
+    const pad = 0.012;
+    const t = this.zoneTags.find((r) => x >= r.x - pad && x <= r.x + r.w + pad && y >= r.y - pad && y <= r.y + r.h + pad);
+    return t?.zoneId ?? null;
   }
 
   cancelPointer(): void {
@@ -264,7 +281,7 @@ export class Fishing {
       this.ripples.push({ x: best.x, y: best.y, age: 0, life: 0.9, size: 0.09 });
       if (best.looked) return;
       best.looked = true;
-      this.host.store.run(sighting, best.speciesId);
+      this.host.store.run(sighting, best.speciesId, best.zoneId);
     }
   }
 
@@ -586,7 +603,7 @@ export class Fishing {
       sw.state = 'flee';
       sw.speed *= 0.6;
       sw.dir += Math.PI * (0.55 + 0.3 * this.fx.next());
-      store.run(refusal, sw.speciesId, r.reason);
+      store.run(refusal, sw.speciesId, r.reason, zoneId);
       return;
     }
     this.swimmers = this.swimmers.filter((s) => s !== sw);
@@ -923,6 +940,8 @@ export class Fishing {
     const active = this.phase !== 'idle' && this.phase !== 'aiming' && this.phase !== 'reveal';
 
     if (this.phase === 'aiming') this.drawAim(g, L, tip);
+    if (this.phase === 'idle') this.drawZoneTags(g);
+    else this.zoneTags = [];
 
     // where the line meets the water (or the float in the air)
     let end = { ...this.floatPos };
@@ -1220,6 +1239,46 @@ export class Fishing {
     g.fillText(label, clamp(tg.x, 0.2, 0.8) * W, tg.y * H - W * 0.035);
     g.shadowBlur = 0;
     void L;
+  }
+
+  /**
+   * While idle, each zone's name sits on its water as a small tag. Tapping one
+   * opens the guide on what is known of that water, now, with this bait.
+   * Not until the first few casts are made: the scene stays clear while the player learns to cast.
+   */
+  private drawZoneTags(g: G): void {
+    this.zoneTags = [];
+    if (!this.host.askGuide || this.host.store.state.stats.casts < 4) return;
+    const { W, H } = this;
+    const fs = Math.round(Math.max(11, W * 0.028));
+    const blocked = this.host.blocked?.() ?? [];
+    g.save();
+    g.font = `600 ${fs}px ui-rounded, system-ui, sans-serif`;
+    g.textBaseline = 'middle';
+    g.textAlign = 'left';
+    this.zones.forEach((z, i) => {
+      const far = this.zones[i + 1]?.minCastRange ?? 1;
+      const y = this.yOf((z.minCastRange + far) / 2) * H;
+      const text = `${z.name} ›`;
+      const w = g.measureText(text).width + fs * 1.2;
+      const h = fs * 1.9;
+      // From the left edge, stepping past any button in the way; no tag if there is no room.
+      let x = W * 0.03;
+      for (let k = 0; k < 4; k++) {
+        const hit = blocked.find((r) => x < r.r && x + w > r.l && y - h / 2 < r.b && y + h / 2 > r.t);
+        if (!hit) break;
+        x = hit.r + 6;
+      }
+      if (x + w > W * 0.97 || blocked.some((r) => x < r.r && x + w > r.l && y - h / 2 < r.b && y + h / 2 > r.t)) return;
+      g.fillStyle = 'rgba(12,24,34,0.38)';
+      g.beginPath();
+      g.roundRect(x, y - h / 2, w, h, h / 2);
+      g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.88)';
+      g.fillText(text, x + fs * 0.6, y);
+      this.zoneTags.push({ zoneId: z.id, x: x / W, y: (y - h / 2) / H, w: w / W, h: h / H });
+    });
+    g.restore();
   }
 
   private gaugeFrame(g: G, y: number, h: number): { x: number; w: number } {

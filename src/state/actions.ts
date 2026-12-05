@@ -13,6 +13,7 @@ import {
 import { type Rng, chance, makeRng, weighted } from '../sim/rng';
 import { type SunInfo, moonIndex, sunInfo } from '../sim/time';
 import { craftCheck, nodeOpen, pickProvisions, recipeView, refreshNode, resolveTrap, soakPhases, tablePick } from '../sim/world';
+import { noteObs } from './known';
 import { teach } from './lessons';
 import { zonesNow } from './travel';
 import type { GameState, GuideEntry, JournalKind, KeptFish } from './state';
@@ -95,7 +96,7 @@ export function log(s: GameState, ctx: Ctx, kind: JournalKind, text: string, ext
 }
 
 function entry(s: GameState, speciesId: string): GuideEntry {
-  return (s.guide[speciesId] ??= { state: 'rumoured', count: 0, released: 0, cells: {}, rumours: [] });
+  return (s.guide[speciesId] ??= { state: 'rumoured', count: 0, released: 0, cells: {}, rumours: [], obs: {} });
 }
 
 export function speciesCaught(s: GameState, content: Content): number {
@@ -449,6 +450,7 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   const rig = rigOf(s, ctx.content);
   const bt = source === 'rod' ? (rig ? baitType(rig) : null) : source;
   if (bt) e.cells[`bait:${bt}`] = 'c';
+  noteObs(e, 'caught', `${s.locationId}/${zoneId}`, phase, sun.local.month, bt, bite.lengthCm);
   const isPB = !e.pb || bite.lengthCm > e.pb.lengthCm;
   if (isPB) {
     e.pb = {
@@ -511,6 +513,9 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
     return events;
   }
   s.stats.lost++;
+  // What it took, before the bait is gone.
+  const rig = rigOf(s, ctx.content);
+  const took = rig ? baitType(rig) : null;
   useBait(s, ctx);
   const hookName = s.rig.hook ? ctx.content.items[s.rig.hook]?.name.toLowerCase() : null;
   if (bite.tooBig && hookName) {
@@ -533,6 +538,7 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
   if (e.state === 'rumoured') e.state = 'sighted';
   // It was on the line here: the guide knows the place, if not yet the animal.
   e.cells[`seen:${s.locationId}`] = 'c';
+  noteObs(e, 'seen', `${s.locationId}/${zoneId}`, sun.phase, sun.local.month, took);
   if (bite.legendaryId) {
     const leg = ctx.content.legendaries[bite.legendaryId];
     log(s, ctx, 'clue', `${leg.name}. I had him on, ${sizeClass(bite.lengthCm)} beyond anything, and then I did not. He is still out there.`, { speciesId: sp.id });
@@ -558,13 +564,17 @@ export function landJunk(s: GameState, ctx: Ctx, itemId: string): GameEvent[] {
   return events;
 }
 
-/** A silhouette the player has noticed. Sighting-only animals are fully recorded by seeing them. */
-export function sighting(s: GameState, ctx: Ctx, speciesId: string): GameEvent[] {
+/** A silhouette the player has noticed, in the water it was swimming over. Sighting-only animals are fully recorded by seeing them. */
+export function sighting(s: GameState, ctx: Ctx, speciesId: string, zoneId?: string): GameEvent[] {
   const sp = ctx.content.species[speciesId];
   if (!sp) return [];
   const e = entry(s, speciesId);
   // Where it was seen, so the guide shows it under this place and no other.
   e.cells[`${sp.kind === 'sighting' ? 'at' : 'seen'}:${s.locationId}`] = 'c';
+  if (sp.kind !== 'sighting') {
+    const sun = sunAt(ctx, s.locationId);
+    noteObs(e, 'seen', zoneId ? `${s.locationId}/${zoneId}` : s.locationId, sun.phase, sun.local.month, null);
+  }
   if (sp.kind === 'sighting') {
     const isNew = e.state !== 'caught';
     e.state = 'caught';
@@ -589,9 +599,12 @@ export function sighting(s: GameState, ctx: Ctx, speciesId: string): GameEvent[]
 }
 
 /** A sighted fish looked at the bait and left. The reason is a clue. */
-export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: 'bait' | 'small-hook'): GameEvent[] {
+export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: 'bait' | 'small-hook', zoneId?: string): GameEvent[] {
   const key = `refused:${speciesId}:${reason}:${s.rig.method === 'lure' ? s.rig.lure : s.rig.bait}`;
   const text = reason === 'small-hook' ? 'It mouthed the bait and dropped it. The hook is too big for that one.' : 'It looked, and turned away. It wants something else.';
+  // Seen here and now. What it turned down is not what it takes, so no bait goes on record.
+  const sun = sunAt(ctx, s.locationId);
+  noteObs(entry(s, speciesId), 'seen', zoneId ? `${s.locationId}/${zoneId}` : s.locationId, sun.phase, sun.local.month, null);
   if (!s.flags[key]) {
     s.flags[key] = true;
     const e = entry(s, speciesId);
