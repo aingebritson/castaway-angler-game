@@ -234,8 +234,11 @@ export const Page = z.object({
   lesson: id.optional(),
 });
 
-/** A condition a lesson waits for: something that has happened while playing. */
-export const LessonCond = z.discriminatedUnion('type', [
+/**
+ * The shared condition language: something that has happened while playing.
+ * Lessons, thoughts, people's remarks and topics, and letters all wait on these.
+ */
+const BaseCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('stat'), stat: z.enum(['casts', 'catches', 'lost']), min: z.number() }),
   /** Event counters: stolen, missed, snapped, pulled, longCast, darkCast, nightCast, creelFull, kept, cleaned, newKind, cast:<location>/<zone>. */
   z.object({ type: z.literal('count'), key: z.string(), min: z.number() }),
@@ -253,7 +256,27 @@ export const LessonCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('flag'), flag: z.string() }),
   /** An errand accepted, or with `done`, finished. */
   z.object({ type: z.literal('quest'), quest: id, done: z.boolean().default(false) }),
+  /** Such a catch is on record. With `grade`, the personal best is at least that grade (and, with a place, was caught there). */
+  z.object({ type: z.literal('caught'), species: id.optional(), grade: z.enum(['large', 'trophy', 'record']).optional(), location: id.optional(), region: id.optional() }),
+  /** A legend's clue is known: "<legend>:<dimension>", or a legend's id for any of its clues. */
+  z.object({ type: z.literal('clue'), id: z.string() }),
+  /** The player has been to this location, or anywhere in this region. */
+  z.object({ type: z.literal('visited'), location: id.optional(), region: id.optional() }),
+  /** The player was out of this person's region (or, with no person, the region they are in) at least this many days: the last trip, once back; so far, while still away. */
+  z.object({ type: z.literal('away'), days: z.number().positive() }),
+  /** In the basket or the larder now (a species), or in the bag (an item). */
+  z.object({ type: z.literal('carrying'), species: id.optional(), item: id.optional() }),
+  /** The letter has been read. */
+  z.object({ type: z.literal('letter'), id }),
 ]);
+
+/**
+ * A condition that first held after the player last talked to this person, or
+ * last left this person's town. Only for what people say.
+ */
+const SinceCond = z.object({ type: z.literal('since'), last: z.enum(['talk', 'visit']), cond: BaseCond });
+
+export const LessonCond = z.discriminatedUnion('type', [...BaseCond.options, SinceCond]);
 
 /** One way a lesson can be learned: what has happened, and how the castaway tells it. */
 export const LessonTrigger = z.object({
@@ -372,15 +395,60 @@ const Reward = z.object({
   clues: z.array(z.string()).optional(),
 });
 
+/**
+ * One beat of a scene. `say` is spoken: by the scene's person, or by `who` (a
+ * person's id, or "me" for the castaway). A spoken beat may carry a rumour or a
+ * clue, stamped into the field guide or the legend's checklist as it is said.
+ * `think` is the castaway's own thought.
+ */
+/** Speakers that are not people: the castaway, and somebody not named. */
+export const SPEAKERS = ['me', 'stranger'];
+
+export const Beat = z.object({
+  say: z.string().min(1).optional(),
+  think: z.string().min(1).optional(),
+  who: z.string().optional(),
+  rumour: id.optional(),
+  /** "<legend>:<dimension>". */
+  clue: z.string().optional(),
+}).refine((b) => !!b.say !== !!b.think, 'a beat is either said or thought')
+  .refine((b) => !b.think || (!b.who && !b.rumour && !b.clue), 'a thought has no speaker, rumour or clue')
+  .refine((b) => !(b.rumour && b.clue), 'a beat carries a rumour or a clue, not both');
+
+/** A short run of beats, tapped through. A plain string is a scene of one spoken beat. */
+export const Scene = z.union([z.string().min(1).transform((say): Beat[] => [{ say }]), z.array(Beat).min(1)]);
+
+/** Something a person says because of what has happened. The highest priority that holds and has not been heard plays first, one per visit. */
+export const Remark = z.object({
+  id,
+  /** Any one group holding is enough; every condition in it must hold. */
+  when: z.array(z.array(LessonCond)).min(1),
+  scene: Scene,
+  /** Said once (the default), or every visit while it holds. */
+  once: z.boolean().default(true),
+  priority: z.number().default(0),
+});
+
+/** Something the player can ask a person about, once its condition holds. */
+export const Topic = z.object({
+  id,
+  label: z.string(),
+  when: z.array(z.array(LessonCond)).default([[]]),
+  scene: Scene,
+  /** One short line when asked again. */
+  again: z.string().optional(),
+});
+
 export const Quest = z.object({
   id,
   personId: id,
   order: z.number().int(),
   title: z.string(),
-  offer: z.string(),
+  offer: Scene,
   goal: QuestGoal,
   progressText: z.string(),
-  done: z.string(),
+  /** Spoken on handing in. Every rumour and clue the errand gives is said in a beat. */
+  done: Scene,
   reward: Reward,
 });
 
@@ -392,8 +460,21 @@ export const Person = z.object({
   glyph: z.string(),
   /** Detail for the portrait prompt only; never shown in the game. */
   visualNotes: z.string().min(10).optional(),
-  greeting: z.string(),
+  /** Played the first time the player opens this person. */
+  meet: Scene,
+  /** One line at the top when there is nothing new to say. */
   idle: z.array(z.string()).min(1),
+  remarks: z.array(Remark).default([]),
+  topics: z.array(Topic).default([]),
+});
+
+/** A written message, delivered as a card the next time the player is in any town, and kept in the log. */
+export const Letter = z.object({
+  id,
+  from: id,
+  when: z.array(z.array(LessonCond)).min(1),
+  scene: Scene,
+  reward: Reward.optional(),
 });
 
 export const Shop = z.object({
@@ -480,6 +561,11 @@ export type Quest = z.infer<typeof Quest>;
 export type QuestGoal = z.infer<typeof QuestGoal>;
 export type Reward = z.infer<typeof Reward>;
 export type Person = z.infer<typeof Person>;
+export type Beat = z.infer<typeof Beat>;
+export type Scene = z.infer<typeof Scene>;
+export type Remark = z.infer<typeof Remark>;
+export type Topic = z.infer<typeof Topic>;
+export type Letter = z.infer<typeof Letter>;
 export type Shop = z.infer<typeof Shop>;
 export type Balance = z.infer<typeof Balance>;
 export type Phase = (typeof PHASES)[number];

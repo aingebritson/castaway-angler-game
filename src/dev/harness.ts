@@ -84,6 +84,17 @@ export function installHarness(): void {
           await tick();
           continue;
         }
+        const talk = document.querySelector<HTMLElement>('.talk-wrap');
+        if (talk) {
+          const key = `scene|${(talk.querySelector('.talk-head b')?.textContent ?? '').slice(0, 30)}`;
+          cards[key] = (cards[key] ?? 0) + 1;
+          // Outside the card shows the whole scene; a second tap closes it.
+          talk.click();
+          await tick();
+          talk.click();
+          await tick();
+          continue;
+        }
         const th = document.querySelector<HTMLElement>('.thought-wrap');
         if (th) {
           const key = `thought|${(th.textContent ?? '').slice(0, 48)}`;

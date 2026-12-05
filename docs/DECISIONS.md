@@ -293,6 +293,18 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - The shortcut: when idle, each zone's name sits on its water at the left as a small tag, after the first four casts. Tapping one opens the view on that zone, now, with the bait on the line; month stays on "any", since one month's records are thin. Tags step aside for hotspot buttons and their labels, and are not drawn if there is no room.
     - The fruit bait type was labelled "Coconut", wrong for jauari fruit on the Rio; it is "Fruit" now. The prop bait had no label.
 
+93. **Conversations** (work package 3). Everything people say is a scene of beats, played on one card over the screen: the first meeting, remarks, errand offers and endings, topics, letters, and the museum's party. Built as `src/state/talk.ts`; tests in `tests/talk.test.ts`. Where it differs from the spec's text:
+    - Opening a person, shop, market or museum plays at most one of: the first meeting, or the best remark that holds. Then the errand on offer, if it has not been heard. A first visit is only the meeting; a remark waits for the next visit. Handing in an errand plays its ending and then the next offer, with no remark in between.
+    - The card plays over the open panel rather than before it, so the stock is already there when it closes, with no button to reach it.
+    - `since` does not read the journal. At each talk, and on leaving a person's town, the save notes which of that person's `since` conditions hold then (`people[id].talkHeld`, `visitHeld`). A `since` condition holds when its inner condition holds now and did not then; with no note yet, it holds whenever the inner one does. So a condition that held, lapsed and holds again does not count as new: what a person notices is that something is true that was not.
+    - `away` reads `trips[region]` (`leftAt`, `backAt`), set when travel crosses regions. Back in the region, it is how long the last trip lasted; still away, how long it has been so far, so a letter can be written to someone who has not come back.
+    - `legend` is left for package 8, which defines the stages.
+    - Letters are read as they arrive: one per action, in a town (a `port` location) of any region, the first whose time has come. Any reward is paid on delivery. A letter is kept in the log under its own filter.
+    - Two speakers are not people: `me` (the castaway) and `stranger` (somebody not named). The museum's party is now a scene: the castaway notes who is talking, and a stranger says the clue.
+    - Rumours and clues are said in a beat and stamped as they are said ("→ Field guide: snook, where and when", "→ Old Ironjaw: bait"); the stamp names the fish only once it has been caught. The page card stamps each rumour the same way, so every page says what it grants by construction, and the validator's page check is that. Errand endings were converted by adding each rumour's and clue's own text as a beat after the closing line; the words themselves wait for packages 6 and 10.
+    - Toast rule: coins and things still toast ("Mr Alvarez pays you 40 coins."). Rumours, clues, recipes and flags arrive without one.
+    - Saves from before: `people` is filled from the `met:` flags and the errands on record, so no one meets the player twice and no errand is offered again. `letters` and `trips` start empty.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -309,4 +321,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - `Item.visualNotes` (optional): art-prompt detail, never shown in the game, as on `Species`. The item prompt also names a crafted item's recipe inputs and blurb.
 - Flood pulse: `Region.water` (12 levels: low, rising, high, falling), `Region.waterNotes`, `Zone.water`, `scene.backgrounds` (per level), location unlock `{ type: 'water', levels }`.
 - `Region.voyage`; `Item.boat.waters` (regions a boat can be used in); `GatherNode.method` (`hand` or `net`); `CatchCtx.finder` reads `minGear.requiresFinder`.
+- Conversations (entry 93): `Beat` (`say` or `think`; `who`, `rumour`, `clue`), `Scene` (beats, or a plain line read as one beat). `Person.meet` (was `greeting`), `Person.remarks` (`Remark`: id, when, scene, once, priority), `Person.topics` (`Topic`: id, label, when, scene, again). `Quest.offer` and `Quest.done` are scenes. `Letter` (new, `content/letters.json`): from, when, scene, reward; a legend clue's `sourceQuestId` may be `letter:<id>`. Conditions `caught`, `since`, `clue`, `visited`, `away`, `carrying`, `letter`. Save: `people`, `letters`, `trips`; journal kind `letter`.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

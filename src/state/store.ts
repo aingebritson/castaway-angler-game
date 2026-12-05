@@ -6,6 +6,7 @@ import type { Content } from '../content/assemble';
 import type { Ctx, GameEvent } from './actions';
 import { checkLessons } from './lessons';
 import { checkThoughts } from './thoughts';
+import { checkLetters } from './talk';
 import type { GameState } from './state';
 
 export interface StoreDeps {
@@ -43,6 +44,8 @@ export class Store {
     const learned = checkLessons(draft, ctx);
     // …or given them something to think about. A lesson just learned (on a card or a page) already says what to do next.
     learned.push(...checkThoughts(draft, ctx, draft.lessons.length > this.state.lessons.length));
+    // …or a letter may be waiting in town.
+    learned.push(...checkLetters(draft, ctx));
     draft.lastSeen = ctx.now;
     this.state = draft;
     this.deps.onChange?.(draft);

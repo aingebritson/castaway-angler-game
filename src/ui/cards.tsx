@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Beat } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { type Reveal, fishToBait, has, keepFish, releaseFish, creelLimit } from '../state/actions';
-import { FishArt, GRADE_LABEL, ItemIcon } from './bits';
+import { type SceneMsg, stampFor } from '../state/talk';
+import { FishArt, GRADE_LABEL, ItemIcon, Portrait } from './bits';
 import { useGame, useGameState } from './hooks';
 
 /** The reveal: what came up, how big, and what to do with it. */
@@ -105,6 +107,7 @@ export interface PageMsg {
  */
 export function PageCard({ msg, onDone }: { msg: PageMsg; onDone(): void }) {
   const { store } = useGame();
+  const s = useGameState();
   const page = store.content.pages.find((p) => p.id === msg.pageId)!;
   const first = page.order === store.content.pages[0]?.order;
   return (
@@ -124,9 +127,67 @@ export function PageCard({ msg, onDone }: { msg: PageMsg; onDone(): void }) {
         </div>
         {msg.lessonId && <LessonNow lessonId={msg.lessonId} />}
         {page.rumours.length > 0 && (
-          <div class="learned"><b>Field guide:</b> {page.rumours.length} rumour{page.rumours.length > 1 ? 's' : ''} noted.</div>
+          <div class="learned">
+            {page.rumours.map((id) => <div key={id} class="stamp">→ {stampFor(s, store.content, { say: '', rumour: id })}</div>)}
+          </div>
         )}
         <div class="actions"><button class="btn" onClick={onDone}>Keep the page</button></div>
+      </div>
+    </div>
+  );
+}
+
+/** One beat of a scene: said by the scene's person, by someone else or by the castaway, or thought. */
+function BeatView({ b, personId }: { b: Beat; personId: string }) {
+  const { store } = useGame();
+  const s = useGameState();
+  const c = store.content;
+  const stamp = stampFor(s, c, b);
+  if (b.think) return <p class="b think">{b.think}</p>;
+  const who = b.who && b.who !== personId ? b.who : null;
+  return (
+    <div class={`b ${who === 'me' ? 'me' : who ? 'other' : ''}`}>
+      {who && <span class="who">{who === 'me' ? 'Me' : who === 'stranger' ? 'Someone' : c.people[who]?.name}</span>}
+      <p>{b.say}</p>
+      {stamp && <span class="stamp">→ {stamp}</span>}
+    </div>
+  );
+}
+
+/**
+ * A scene: someone talking, a beat at a time. Tap the card for the next beat
+ * and to close at the end; tap outside it to see the whole scene at once.
+ */
+export function SceneCard({ msg, onDone }: { msg: SceneMsg; onDone(): void }) {
+  const { store } = useGame();
+  const p = store.content.people[msg.personId];
+  const [shown, setShown] = useState(1);
+  const end = shown >= msg.beats.length;
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = body.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [shown]);
+  const on = (all: boolean) => (e: Event) => {
+    e.stopPropagation();
+    if (end) onDone();
+    else setShown(all ? msg.beats.length : shown + 1);
+  };
+  return (
+    <div class="talk-wrap" onClick={on(true)}>
+      <div class={`talk ${msg.letter ? 'letter' : ''}`} onClick={on(false)}>
+        <div class="talk-head">
+          <Portrait id={msg.personId} size={msg.letter ? 52 : 84} />
+          <div>
+            {msg.letter && <span class="kicker">A letter</span>}
+            <b>{msg.letter ? `From ${p?.name}` : p?.name}</b>
+            {!msg.letter && <span class="muted">{p?.role}</span>}
+          </div>
+        </div>
+        <div class="beats" ref={body}>
+          {msg.beats.slice(0, shown).map((b, i) => <BeatView key={i} b={b} personId={msg.personId} />)}
+        </div>
+        <div class="talk-tap">{end ? 'Tap to close' : 'Tap for more · outside for all'}</div>
       </div>
     </div>
   );

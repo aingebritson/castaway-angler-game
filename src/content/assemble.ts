@@ -23,6 +23,7 @@ export interface Content {
   rigs: Record<string, S.RigPreset>;
   legendaries: Record<string, S.Legendary>;
   people: Record<string, S.Person>;
+  letters: S.Letter[];
   quests: Record<string, S.Quest>;
   questsByPerson: Record<string, S.Quest[]>;
   shops: Record<string, S.Shop>;
@@ -85,6 +86,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   const rigs = index(one(S.RigPreset, 'rigs.json'), 'rig', issues);
   const legendaries = index(one(S.Legendary, 'legendaries.json'), 'legendary', issues);
   const people = index(one(S.Person, 'people.json'), 'person', issues);
+  const letters = one(S.Letter, 'letters.json');
   const quests = index(one(S.Quest, 'quests.json'), 'quest', issues);
   const shops = index(one(S.Shop, 'shops.json'), 'shop', issues);
 
@@ -94,6 +96,51 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   };
   const needSpecies = (sid: string | undefined, where: string) => {
     if (sid && !species[sid]) err(`${where}: missing species "${sid}"`);
+  };
+  const isClue = (c: string) => {
+    const [lid, dim] = c.split(':');
+    return !!legendaries[lid]?.clues.some((x) => x.dimension === dim);
+  };
+  const letterIds = new Set(letters.map((l) => l.id));
+  /** Every id a condition names must exist. `since` waits on a person, so only people's words and letters may use it. */
+  const checkCond = (c: S.LessonCond, where: string, personal: boolean): void => {
+    if (c.type === 'held') needItem(c.item, where);
+    if (c.type === 'at' && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
+    if (c.type === 'know' && !lessons.some((l) => l.id === c.lesson)) err(`${where}: unknown lesson "${c.lesson}"`);
+    if (c.type === 'quest' && !quests[c.quest]) err(`${where}: unknown errand "${c.quest}"`);
+    if (c.type === 'caught' || c.type === 'visited') {
+      if (c.type === 'caught') needSpecies(c.species, where);
+      if (c.location && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
+      if (c.region && !regions[c.region]) err(`${where}: missing region "${c.region}"`);
+      if (c.type === 'visited' && !c.location && !c.region) err(`${where}: "visited" needs a location or a region`);
+    }
+    if (c.type === 'clue' && !legendaries[c.id] && !isClue(c.id)) err(`${where}: unknown clue "${c.id}"`);
+    if (c.type === 'carrying') {
+      needSpecies(c.species, where);
+      needItem(c.item, where);
+      if (!c.species === !c.item) err(`${where}: "carrying" needs a species or an item`);
+    }
+    if (c.type === 'letter' && !letterIds.has(c.id)) err(`${where}: unknown letter "${c.id}"`);
+    if (c.type === 'since') {
+      if (!personal) err(`${where}: "since" only works in what a person says or writes`);
+      checkCond(c.cond, where, personal);
+    }
+  };
+  const checkWhen = (when: S.LessonCond[][], where: string, personal: boolean) => {
+    for (const group of when) for (const c of group) checkCond(c, where, personal);
+  };
+  /** Every beat names a rumour, clue and speaker that exist. */
+  const checkScene = (beats: S.Beat[], where: string) => {
+    for (const b of beats) {
+      if (b.rumour && !rumours[b.rumour]) err(`${where}: missing rumour "${b.rumour}"`);
+      if (b.clue && !isClue(b.clue)) err(`${where}: unknown clue "${b.clue}"`);
+      if (b.who && !people[b.who] && !S.SPEAKERS.includes(b.who)) err(`${where}: unknown speaker "${b.who}"`);
+    }
+  };
+  /** Knowledge is never only a toast: whatever a reward teaches must be said in a beat of the scene that gives it. */
+  const checkSaid = (r: S.Reward, beats: S.Beat[], where: string) => {
+    for (const id of r.rumours ?? []) if (!beats.some((b) => b.rumour === id)) err(`${where}: rumour "${id}" is granted but not said in a beat`);
+    for (const id of r.clues ?? []) if (!beats.some((b) => b.clue === id)) err(`${where}: clue "${id}" is granted but not said in a beat`);
   };
 
   const baitTypes = new Set<string>();
@@ -192,10 +239,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!regions[l.regionId]) err(`${where}: missing region "${l.regionId}"`);
     l.unlocks.recipes.forEach((r) => !recipes[r] && err(`${where}: missing recipe "${r}"`));
     l.after.forEach((i) => needItem(i, where));
-    for (const tr of l.triggers) for (const c of tr.if) {
-      if (c.type === 'held') needItem(c.item, where);
-      if (c.type === 'at' && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
-    }
+    for (const tr of l.triggers) for (const c of tr.if) checkCond(c, where, false);
     if (l.via) {
       const pg = pages.find((p) => p.id === l.via);
       if (!pg) err(`${where}: missing page "${l.via}"`);
@@ -212,12 +256,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (thoughtIds.has(th.id)) err(`${where}: duplicate id`);
     thoughtIds.add(th.id);
     if (!regions[th.regionId]) err(`${where}: missing region "${th.regionId}"`);
-    for (const group of th.when) for (const c of group) {
-      if (c.type === 'held') needItem(c.item, where);
-      if (c.type === 'at' && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
-      if (c.type === 'know' && !lessonIds.has(c.lesson)) err(`${where}: unknown lesson "${c.lesson}"`);
-      if (c.type === 'quest' && !quests[c.quest]) err(`${where}: unknown errand "${c.quest}"`);
-    }
+    checkWhen(th.when, where, false);
   }
 
   for (const r of Object.values(recipes)) {
@@ -257,7 +296,10 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     else if (!locations[l.spawn.locationId].zones.some((z) => z.id === l.spawn.zone)) err(`legendary ${l.id}: missing zone "${l.spawn.zone}"`);
     for (const c of l.clues) {
       const src = c.sourceQuestId;
-      const ok = src.startsWith('museum:') ? !!regions[src.slice(7)] : quests[src]?.reward.clues?.includes(`${l.id}:${c.dimension}`);
+      const cid = `${l.id}:${c.dimension}`;
+      const ok = src.startsWith('museum:') ? !!regions[src.slice(7)]
+        : src.startsWith('letter:') ? !!letters.find((x) => x.id === src.slice(7))?.scene.some((b) => b.clue === cid)
+        : quests[src]?.reward.clues?.includes(cid);
       if (!ok) err(`legendary ${l.id}: clue "${c.dimension}" is not given by "${src}"`);
     }
   }
@@ -273,13 +315,46 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     q.reward.items?.forEach((i) => needItem(i.item, where));
     q.reward.rumours?.forEach((r) => !rumours[r] && err(`${where}: missing rumour "${r}"`));
     q.reward.recipes?.forEach((r) => !recipes[r] && err(`${where}: missing recipe "${r}"`));
-    for (const c of q.reward.clues ?? []) {
-      const [lid, dim] = c.split(':');
-      if (!legendaries[lid]?.clues.some((x) => x.dimension === dim)) err(`${where}: unknown clue "${c}"`);
-    }
+    for (const c of q.reward.clues ?? []) if (!isClue(c)) err(`${where}: unknown clue "${c}"`);
+    checkScene(q.offer, `${where} offer`);
+    checkScene(q.done, `${where} done`);
+    checkSaid(q.reward, q.done, `${where} done`);
   }
   for (const list of Object.values(questsByPerson)) list.sort((a, b) => a.order - b.order);
-  for (const p of Object.values(people)) if (!locations[p.locationId]) err(`person ${p.id}: missing location "${p.locationId}"`);
+  for (const p of Object.values(people)) {
+    const where = `person ${p.id}`;
+    if (!locations[p.locationId]) err(`${where}: missing location "${p.locationId}"`);
+    checkScene(p.meet, `${where} meet`);
+    const seen = new Set<string>();
+    for (const r of p.remarks) {
+      if (seen.has(`remark:${r.id}`)) err(`${where}: duplicate remark "${r.id}"`);
+      seen.add(`remark:${r.id}`);
+      checkWhen(r.when, `${where} remark ${r.id}`, true);
+      checkScene(r.scene, `${where} remark ${r.id}`);
+    }
+    for (const t of p.topics) {
+      if (seen.has(`topic:${t.id}`)) err(`${where}: duplicate topic "${t.id}"`);
+      seen.add(`topic:${t.id}`);
+      checkWhen(t.when, `${where} topic ${t.id}`, true);
+      checkScene(t.scene, `${where} topic ${t.id}`);
+    }
+  }
+  const seenLetters = new Set<string>();
+  for (const l of letters) {
+    const where = `letter ${l.id}`;
+    if (seenLetters.has(l.id)) err(`${where}: duplicate id`);
+    seenLetters.add(l.id);
+    if (!people[l.from]) err(`${where}: missing person "${l.from}"`);
+    checkWhen(l.when, where, true);
+    checkScene(l.scene, where);
+    if (l.reward) {
+      l.reward.items?.forEach((i) => needItem(i.item, where));
+      l.reward.rumours?.forEach((r) => !rumours[r] && err(`${where}: missing rumour "${r}"`));
+      l.reward.recipes?.forEach((r) => !recipes[r] && err(`${where}: missing recipe "${r}"`));
+      l.reward.clues?.forEach((c) => !isClue(c) && err(`${where}: unknown clue "${c}"`));
+      checkSaid(l.reward, l.scene, where);
+    }
+  }
   for (const s of Object.values(shops)) {
     if (!locations[s.locationId]) err(`shop ${s.id}: missing location`);
     s.stock.forEach((e) => needItem(e.item, `shop ${s.id}`));
@@ -296,7 +371,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
 
   const content: Content = {
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
-    legendaries, people, quests, questsByPerson, shops, baitTypes: [...baitTypes],
+    legendaries, people, letters, quests, questsByPerson, shops, baitTypes: [...baitTypes],
   };
   // Only once every id resolves: the ladder reads items, zones and species through the assembled content.
   if (!issues.errors.length) for (const m of gearLadderIssues(content)) err(m);

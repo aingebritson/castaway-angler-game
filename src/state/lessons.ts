@@ -13,13 +13,52 @@
  */
 import type { Content } from '../content/assemble';
 import type { Lesson, LessonCond, LessonTrigger } from '../content/schema';
-import { type Ctx, type GameEvent, fishKinds, has, log, sunAt } from './actions';
+import { gradeFor, sizePercentile } from '../sim/catch';
+import { type Ctx, type GameEvent, fishKinds, has, log, placeState, sunAt } from './actions';
 import type { GameState } from './state';
 
 type Base = Record<string, number>;
 
-/** Does one condition hold? Shared by lessons and thoughts. Lessons pass the counts at the moment they opened. */
-export function holds(c: LessonCond, s: GameState, ctx: Ctx, base?: Base): boolean {
+/** Who a condition is about: the person speaking, for "since" and "away". */
+export interface Scope {
+  personId?: string;
+}
+
+const GRADE_RANK: Record<string, number> = { small: 0, average: 1, large: 2, trophy: 3, record: 4 };
+
+/** How a "since" condition's inner condition is remembered from one talk or visit to the next. */
+export const condKey = (c: LessonCond): string => JSON.stringify(c);
+
+/** Is such a catch on record? See `caught` in the schema. */
+function caughtOnRecord(c: Extract<LessonCond, { type: 'caught' }>, s: GameState, content: Content): boolean {
+  const regionOf = (loc: string) => content.locations[loc]?.regionId;
+  const ids = c.species ? [c.species] : Object.keys(s.guide);
+  return ids.some((id) => {
+    const e = s.guide[id];
+    const sp = content.species[id];
+    if (!e || e.state !== 'caught' || !sp || sp.kind === 'sighting') return false;
+    if (c.grade) {
+      // Only the personal best has a size on record, and it names its place.
+      if (!e.pb || !sp.lengthWeight) return false;
+      const g = gradeFor(sizePercentile(sp, e.pb.lengthCm, content.balance), content.balance, e.pb.lengthCm / sp.lengthCm.max);
+      if (GRADE_RANK[g] < GRADE_RANK[c.grade]) return false;
+      if (c.location && e.pb.locationId !== c.location) return false;
+      return !c.region || regionOf(e.pb.locationId) === c.region;
+    }
+    if (c.location && placeState(e, c.location) !== 'caught') return false;
+    if (c.region) {
+      const places = Object.entries(e.cells).filter(([k, v]) => v === 'c' && (k.startsWith('zone:') || k.startsWith('at:'))).map(([k]) => k.slice(k.indexOf(':') + 1).split('/')[0]);
+      if (!places.some((l) => regionOf(l) === c.region)) return false;
+    }
+    return true;
+  });
+}
+
+/**
+ * Does one condition hold? Shared by lessons, thoughts, people and letters.
+ * Lessons pass the counts at the moment they opened; people pass themselves as `scope`.
+ */
+export function holds(c: LessonCond, s: GameState, ctx: Ctx, base?: Base, scope?: Scope): boolean {
   switch (c.type) {
     case 'stat':
       return (s.stats[c.stat] ?? 0) - (base?.[`stat:${c.stat}`] ?? 0) >= c.min;
@@ -45,6 +84,35 @@ export function holds(c: LessonCond, s: GameState, ctx: Ctx, base?: Base): boole
       return !!s.flags[c.flag];
     case 'quest':
       return c.done ? s.quests[c.quest]?.state === 'done' : !!s.quests[c.quest];
+    case 'caught':
+      return caughtOnRecord(c, s, ctx.content);
+    case 'clue':
+      return c.id.includes(':') ? s.clues.includes(c.id) : s.clues.some((x) => x.startsWith(`${c.id}:`));
+    case 'visited':
+      if (c.location) return !!s.visited[c.location];
+      return Object.keys(s.visited).some((l) => ctx.content.locations[l]?.regionId === c.region);
+    case 'away': {
+      // Back in the region: how long the last trip away lasted. Still away (a letter): how long it has been so far.
+      const where = scope?.personId ? ctx.content.people[scope.personId]?.locationId : s.locationId;
+      const region = ctx.content.locations[where ?? '']?.regionId;
+      const trip = s.trips[region ?? ''];
+      if (!trip?.leftAt) return false;
+      const here = ctx.content.locations[s.locationId]?.regionId === region;
+      const gone = here ? (trip.backAt ?? 0) - trip.leftAt : ctx.now - trip.leftAt;
+      return gone >= c.days * 86_400_000;
+    }
+    case 'carrying':
+      if (c.species) return [...s.creel, ...s.larder].some((f) => f.speciesId === c.species);
+      return c.item ? has(s, c.item) : s.creel.length > 0;
+    case 'letter':
+      return !!s.letters[c.id];
+    case 'since': {
+      // Only people remember when you last talked.
+      if (!scope?.personId || !holds(c.cond, s, ctx, base, scope)) return false;
+      const p = s.people[scope.personId];
+      const before = c.last === 'talk' ? (p?.lastTalkAt ? p.talkHeld : undefined) : p?.visitHeld;
+      return !before || !before.includes(condKey(c.cond));
+    }
   }
 }
 

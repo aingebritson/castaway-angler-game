@@ -15,6 +15,7 @@ import { type SunInfo, moonIndex, sunInfo } from '../sim/time';
 import { craftCheck, nodeOpen, pickProvisions, recipeView, refreshNode, resolveTrap, soakPhases, tablePick } from '../sim/world';
 import { noteObs } from './known';
 import { teach } from './lessons';
+import { type SceneMsg, leaving } from './talk';
 import { zonesNow } from './travel';
 import type { GameState, GuideEntry, JournalKind, KeptFish } from './state';
 
@@ -50,6 +51,7 @@ export type GameEvent =
   | { type: 'haul'; reveals: Reveal[]; soakH: number }
   | { type: 'lesson'; lessonId: string; seen: string }
   | { type: 'thought'; lines: string[]; thoughtId?: string; mind?: boolean }
+  | { type: 'scene'; scene: SceneMsg }
   | { type: 'ending' };
 
 const toast = (text: string, glyph?: string, tone: 'good' | 'warn' | 'info' = 'info'): GameEvent => ({ type: 'toast', text, glyph, tone });
@@ -225,6 +227,13 @@ export function travel(s: GameState, ctx: Ctx, locationId: string): GameEvent[] 
   const loc = ctx.content.locations[locationId];
   if (!loc) return [];
   const firstInRegion = !Object.keys(s.visited).some((l) => ctx.content.locations[l]?.regionId === loc.regionId);
+  const from = ctx.content.locations[s.locationId];
+  if (from && from.id !== locationId) leaving(s, ctx, from.id);
+  // Leaving one region for another: when, for people who notice how long you were gone.
+  if (from && from.regionId !== loc.regionId) {
+    (s.trips[from.regionId] ??= {}).leftAt = ctx.now;
+    (s.trips[loc.regionId] ??= {}).backAt = ctx.now;
+  }
   s.locationId = locationId;
   const voyage = ctx.content.regions[loc.regionId]?.voyage;
   if (firstInRegion && voyage) log(s, ctx, 'story', voyage, { locationId });

@@ -13,7 +13,8 @@ import { badges } from '../state/museum';
 import { moonIndex } from '../sim/time';
 import { Coach, Intro } from './coach';
 import { Icon } from './bits';
-import { EndingCard, HaulCard, LessonCard, type LessonMsg, PageCard, type PageMsg, RevealCard, ThoughtCard, type ThoughtMsg, type ToastMsg, Toasts } from './cards';
+import { EndingCard, HaulCard, LessonCard, type LessonMsg, PageCard, type PageMsg, RevealCard, SceneCard, ThoughtCard, type ThoughtMsg, type ToastMsg, Toasts } from './cards';
+import type { SceneMsg } from '../state/talk';
 import { GuidePanel, JournalPanel, type KnowAsk } from './guide';
 import { useGame, useGameState, useTick } from './hooks';
 import { BagPanel, CraftPanel, DebugPanel, FirePanel, MapPanel, RaftPanel, RigPanel, SettingsPanel, TrapPanel } from './panels';
@@ -56,6 +57,7 @@ export function App() {
   const [title, setTitle] = useState(true);
   const [thoughts, setThoughts] = useState<ThoughtMsg[]>([]);
   const [guideAsk, setGuideAsk] = useState<KnowAsk | undefined>(undefined);
+  const [scenes, setScenes] = useState<{ id: number; msg: SceneMsg }[]>([]);
 
   const toast = (text: string, glyph?: string, tone?: string) => {
     const id = nextId++;
@@ -109,6 +111,11 @@ export function App() {
           const id = nextId++;
           // A newer thought about what to do next replaces an unread older one.
           setThoughts((q) => [...q.filter((x) => !(e.mind && x.mind)), { id, lines: e.lines, mind: e.mind }]);
+          break;
+        }
+        case 'scene': {
+          const id = nextId++;
+          setScenes((q) => [...q, { id, msg: e.scene }]);
           break;
         }
         case 'page':
@@ -169,7 +176,7 @@ export function App() {
     }
   }, [earned.join(',')]);
 
-  const bigCard = !!(reveal || pages.length || haul || ending || lessons.length);
+  const bigCard = !!(reveal || pages.length || haul || ending || lessons.length || scenes.length);
   // A thought waits for a quiet moment: no menu, no other card, nothing on the line.
   const thinking = thoughts.length > 0 && !bigCard && !panel && !port && !title && (phase === 'idle' || phase === 'aiming');
   const card = bigCard || thinking;
@@ -307,6 +314,9 @@ export function App() {
       {haul && !reveal && <HaulCard reveals={haul.reveals} soakH={haul.soakH} onDone={() => setHaul(null)} />}
       {pages.length > 0 && <PageCard msg={pages[0]} onDone={() => setPages((p) => p.slice(1))} />}
       {lessons.length > 0 && !reveal && !pages.length && !haul && <LessonCard msg={lessons[0]} onDone={() => setLessons((l) => l.slice(1))} />}
+      {scenes.length > 0 && !reveal && !pages.length && !haul && (
+        <SceneCard key={scenes[0].id} msg={scenes[0].msg} onDone={() => setScenes((q) => q.slice(1))} />
+      )}
       {thinking && <ThoughtCard key={thoughts[0].id} msg={thoughts[0]} onDone={() => setThoughts((q) => q.slice(1))} />}
       {ending && (
         <EndingCard

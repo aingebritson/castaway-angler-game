@@ -44,7 +44,19 @@ export interface GuideEntry {
 /** Observations keyed "c|location/zone|phase|month|bait" (or "s|…" for seen, not landed) to [count, longest cm]. "*" marks a field not on record. */
 export type ObsStore = Record<string, [count: number, bestCm: number]>;
 
-export type JournalKind = 'story' | 'catch' | 'pb' | 'away' | 'rumour' | 'page' | 'craft' | 'trap' | 'quest' | 'sighting' | 'travel' | 'clue' | 'lesson' | 'thought';
+export type JournalKind = 'story' | 'catch' | 'pb' | 'away' | 'rumour' | 'page' | 'craft' | 'trap' | 'quest' | 'sighting' | 'travel' | 'clue' | 'lesson' | 'thought' | 'letter';
+
+/** What one person has said to the player. */
+export interface PersonSave {
+  /** When the player last opened this person; 0 before the first time. */
+  lastTalkAt: number;
+  /** Scenes heard, in the order first heard: "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "topic:<id>". */
+  heard: string[];
+  /** The "since" conditions that held at the last talk, so a remark can follow from what happened after it. */
+  talkHeld: string[];
+  /** The same, when the player last left this person's town. Missing until they first leave. */
+  visitHeld?: string[];
+}
 
 export interface JournalEntry {
   id: number;
@@ -144,6 +156,12 @@ export interface GameState {
   stage: { lesson: string; seen: string } | null;
   /** Days lived, by the local calendar: n is 1 on the first day. */
   days: { key: string; n: number };
+  /** Conversations, by person. */
+  people: Record<string, PersonSave>;
+  /** Letters delivered (and read: the card opens on delivery), by id. */
+  letters: Record<string, { at: number }>;
+  /** When the player last left, and last came back to, each region. */
+  trips: Record<string, { leftAt?: number; backAt?: number }>;
   settings: { sound: boolean; haptics: boolean };
   debug: { timeOffsetMs: number };
 }
@@ -193,6 +211,9 @@ export function newGame(seed: number, now: number): GameState {
     opened: {},
     stage: null,
     days: { key: '', n: 0 },
+    people: {},
+    letters: {},
+    trips: {},
     settings: { sound: true, haptics: true },
     debug: { timeOffsetMs: 0 },
   };
@@ -233,6 +254,29 @@ function notePlaces(s: Record<string, unknown>): void {
   }
 }
 
+/**
+ * Saves from before conversations were kept: a person the player has already
+ * met is not met again, and the errands they offered and closed are heard.
+ * Safe to run on every load: it only fills in people with no record.
+ */
+function notePeople(s: Record<string, unknown>): void {
+  const flags = (s.flags ?? {}) as Record<string, boolean>;
+  const quests = (s.quests ?? {}) as Record<string, { state: string }>;
+  const people = (s.people ??= {}) as Record<string, PersonSave>;
+  const seen = new Set(Object.keys(flags).filter((k) => k.startsWith('met:') && flags[k]).map((k) => k.slice(4)));
+  for (const q of Object.keys(quests)) seen.add(q.replace(/-\d+$/, ''));
+  for (const id of seen) {
+    if (people[id]) continue;
+    const heard = ['meet'];
+    for (const [q, save] of Object.entries(quests)) {
+      if (q.replace(/-\d+$/, '') !== id) continue;
+      heard.push(`offer:${q}`);
+      if (save.state === 'done') heard.push(`done:${q}`);
+    }
+    people[id] = { lastTalkAt: typeof s.lastSeen === 'number' ? s.lastSeen : 0, heard, talkHeld: [] };
+  }
+}
+
 /** Flags the port's introductions follow, recovered from what an older save already shows. */
 function noteHistory(s: Record<string, unknown>): void {
   const flags = (s.flags ?? {}) as Record<string, boolean>;
@@ -255,6 +299,7 @@ export function migrate(raw: unknown, now: number): GameState {
   s.v = SAVE_VERSION;
   notePlaces(s);
   noteHistory(s);
+  notePeople(s);
   for (const e of Object.values((s.guide ?? {}) as Record<string, GuideEntry>)) if (e?.cells) inferObs(e);
   // Fill any field a newer build added, without touching what the save holds.
   const fresh = newGame(typeof s.seed === 'number' ? s.seed : 1, now) as unknown as Record<string, unknown>;

@@ -77,7 +77,7 @@ What "better" means, and how each is checked.
 | --- | --- | --- | --- | --- |
 | 1 | Gear ladder ✔︎ | Content, small engine | — | Every tier is cheaper than the next and opens something; validator holds the rule |
 | 2 | The guide: what do I know? ✔︎ | Engine, UI | — | Browse by place, time and bait; combined observations recorded |
-| 3 | Conversations | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
+| 3 | Conversations ✔︎ | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
 | 4 | Museum from anywhere | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
 | 5 | Writing standard and voices | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
 | 6 | Rewrite: the island pages and the Cayes | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
@@ -147,6 +147,8 @@ Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session ha
 ## 7. Work package 3: conversations
 
 The engine for everything people say. The words come in packages 6 and 10; this package converts the existing lines into the new shapes without rewriting them.
+
+**Status: done, 5 December 2026.** Built as `src/state/talk.ts`, with the scene card in `src/ui/cards.tsx` and the person panel in `src/ui/port.tsx`; `docs/DECISIONS.md` entry 93 says where it differs from the text below. Tests in `tests/talk.test.ts`. No remarks, topics or letters are written yet (packages 4, 6 and 10). The playtest is still to come.
 
 ### 7.1 Scenes
 

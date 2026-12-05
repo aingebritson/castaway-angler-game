@@ -1,10 +1,11 @@
 /** Port screens: fish market, shops, the orders board and people. */
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Hotspot } from '../content/schema';
 import { formatLength } from '../sim/catch';
 import { has } from '../state/actions';
 import { badges, donatable, donate, trophyWall, wings } from '../state/museum';
 import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
+import { ask, heardBeats, heardLabel, talk, topicsNow } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, Portrait, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
 
@@ -15,38 +16,47 @@ export function portHotspot(h: Hotspot): PortPanel | null {
   return null;
 }
 
-/** A person: what they say, and the errand they have for you. */
+/**
+ * A person, once anything new has been said (the scenes play over the panel
+ * as it opens): one line, the errand they have for you, what you can ask
+ * them about, and what they have said before.
+ */
 function PersonBlock({ personId }: { personId: string }) {
   const { store } = useGame();
   const s = useGameState();
   const c = store.content;
   const p = c.people[personId];
-  const [said, setSaid] = useState<string | null>(null);
   const cur = currentQuest(s, c, personId);
-  const met = !!s.flags[`met:${personId}`];
   const idle = p.idle[(Math.floor(s.lastSeen / 60_000) + personId.length) % p.idle.length];
-  let line = said ?? (!met ? p.greeting : idle);
+  const topics = topicsNow(s, store.ctx(), personId);
+  const heard = s.people[personId]?.heard ?? [];
+  const said = heard.map((key) => ({ key, label: heardLabel(c, personId, key) })).filter((x) => x.label).reverse();
+  const replay = (key: string) => {
+    const beats = heardBeats(c, personId, key);
+    if (beats) store.emit([{ type: 'scene', scene: { personId, key, beats, replay: true } }]);
+  };
+  let line = idle;
   let box = null;
-  if (cur && !said) {
+  if (cur) {
     const { quest, save } = cur;
     const n = goalCount(quest);
     if (!save) {
-      line = met ? quest.offer : `${p.greeting} ${quest.offer}`;
       box = (
         <div class="detail">
           <b>{quest.title}</b>
           <div class="muted">{quest.progressText}</div>
-          <button class="btn small" style={{ marginTop: '8px' }} onClick={() => { store.act((d) => { d.flags[`met:${personId}`] = true; }); store.run(acceptQuest, quest.id); }}>I will do it</button>
+          <button class="btn small" style={{ marginTop: '8px' }} onClick={() => store.run(acceptQuest, quest.id)}>I will do it</button>
         </div>
       );
     } else {
       const ready = questReady(s, quest);
-      line = ready ? 'Well? Tell me.' : idle;
+      if (ready) line = 'Well? Tell me.';
       box = (
         <div class="detail">
           <b>{quest.title}</b>
           <div class="muted">{quest.progressText}{n > 1 && save.state === 'active' ? `: ${Math.min(save.progress, n)} of ${n}` : ''}</div>
-          {ready && <button class="btn small gold" style={{ marginTop: '8px' }} onClick={() => { store.run(turnIn, quest.id); setSaid(quest.done); }}>Report back</button>}
+          {/* Handing in plays the closing scene, then whatever they offer next. */}
+          {ready && <button class="btn small gold" style={{ marginTop: '8px' }} onClick={() => { store.run(turnIn, quest.id); store.run(talk, personId, { remarks: false }); }}>Report back</button>}
         </div>
       );
     }
@@ -61,7 +71,18 @@ function PersonBlock({ personId }: { personId: string }) {
         </div>
       </div>
       {box}
-      {said && <button class="btn small alt" style={{ marginTop: '8px' }} onClick={() => setSaid(null)}>Go on</button>}
+      {topics.length > 0 && (
+        <div class="ask">
+          <span class="muted" style={{ alignSelf: 'center' }}>Ask about</span>
+          {topics.map((t) => <button key={t.id} class={`tab ${heard.includes(`topic:${t.id}`) ? 'heard' : ''}`} onClick={() => store.run(ask, personId, t.id)}>{t.label}</button>)}
+        </div>
+      )}
+      {said.length > 0 && (
+        <details class="said">
+          <summary>Said before</summary>
+          {said.map((x) => <button key={x.key} onClick={() => replay(x.key)}>{x.label}</button>)}
+        </details>
+      )}
     </>
   );
 }
@@ -263,6 +284,11 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
 
 export function PortPanels({ panel, onClose }: { panel: PortPanel; onClose(): void }) {
   const { store } = useGame();
+  // Whoever is here talks first: their first meeting, or what they have noticed, then the errand they offer.
+  const who = panel.kind === 'shop' ? store.content.shops[panel.ref]?.keeper : panel.kind === 'board' ? undefined : panel.ref;
+  useEffect(() => {
+    if (who) store.run(talk, who);
+  }, []);
   if (panel.kind === 'museum') return <Museum personId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'market') return <Market personId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'shop') return <Shop shopId={panel.ref} onClose={onClose} />;

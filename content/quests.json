@@ -12,7 +12,15 @@
       "locationId": "town-pier"
     },
     "progressText": "Fish caught at the Town Pier",
-    "done": "Good. You can fish. That is one more thing than most people who wash up here.",
+    "done": [
+      {
+        "say": "Good. You can fish. That is one more thing than most people who wash up here."
+      },
+      {
+        "say": "Snook sit in the shadow line under the pier lamp after dark, facing the tide.",
+        "rumour": "snook-lights"
+      }
+    ],
     "reward": {
       "coins": 40,
       "rumours": [
@@ -31,7 +39,15 @@
       "item": "mono-line"
     },
     "progressText": "Own a mono line",
-    "done": "Now you look like you live here.",
+    "done": [
+      {
+        "say": "Now you look like you live here."
+      },
+      {
+        "say": "Jacks tear into the bait in the harbour at first light. Throw something that flashes.",
+        "rumour": "jack-dawn"
+      }
+    ],
     "reward": {
       "coins": 30,
       "rumours": [
@@ -50,7 +66,19 @@
       "item": "skiff"
     },
     "progressText": "Buy the skiff at the boatyard",
-    "done": "She leaks a little at the transom. They all do. Mind the Cut on a falling tide.",
+    "done": [
+      {
+        "say": "She leaks a little at the transom. They all do. Mind the Cut on a falling tide."
+      },
+      {
+        "say": "Small tarpon roll in the creek bend at dawn. Small for a tarpon.",
+        "rumour": "creek-tarpon"
+      },
+      {
+        "say": "Bull sharks come right up the creek. They will swim up a river into fresh water, which few other sharks will do.",
+        "rumour": "bull-creek"
+      }
+    ],
     "reward": {
       "coins": 0,
       "rumours": [
@@ -76,7 +104,23 @@
       "locationId": "beach"
     },
     "progressText": "Sail back to Wreck Beach",
-    "done": "So she is still there. And so is he, I suppose: the old barracuda off the point. Bring me whatever she gives up.",
+    "done": [
+      {
+        "say": "So she is still there. And so is he, I suppose: the old barracuda off the point. Bring me whatever she gives up."
+      },
+      {
+        "say": "Tarpon stack up in the mouth of the Cut at dusk when the tide runs. Live bait or a plug.",
+        "rumour": "tarpon-cut"
+      },
+      {
+        "say": "Wahoo come past in the cool months, November to March, out in the blue water beyond the Cut.",
+        "rumour": "wahoo-winter"
+      },
+      {
+        "say": "He hangs off the drop-off at Rocky Point, past where any island rod could reach.",
+        "clue": "ironjaw:where"
+      }
+    ],
     "reward": {
       "coins": 150,
       "rumours": [
@@ -100,7 +144,23 @@
       "count": 1
     },
     "progressText": "Catch a gray snapper",
-    "done": "Shrimp, light line, patience. You are learning.",
+    "done": [
+      {
+        "say": "Shrimp, light line, patience. You are learning."
+      },
+      {
+        "say": "Hogfish root on the reef top in full daylight for shellfish and crabs. Crab is what they take.",
+        "rumour": "hogfish-crab"
+      },
+      {
+        "say": "Sink a trap by the mangrove roots with fish scraps and the blue crabs will crowd in.",
+        "rumour": "bluecrab-pot"
+      },
+      {
+        "say": "Troll a plug or a spoon fast for wahoo. They like it fast.",
+        "rumour": "wahoo-plug"
+      }
+    ],
     "reward": {
       "coins": 25,
       "rumours": [
@@ -128,7 +188,23 @@
       "count": 1
     },
     "progressText": "Catch a crevalle jack",
-    "done": "Ha! Your arm hurts. Good. That is the feeling I sell.",
+    "done": [
+      {
+        "say": "Ha! Your arm hurts. Good. That is the feeling I sell."
+      },
+      {
+        "say": "Cero cut along the reef edge after the bait. A spoon, worked fast.",
+        "rumour": "cero-spoon"
+      },
+      {
+        "say": "A dog snapper takes crab and small fish. Mind the fangs at the front of its jaw.",
+        "rumour": "dog-bait"
+      },
+      {
+        "say": "Nothing dead and nothing slow. A spoon, worked fast enough to flash.",
+        "clue": "ironjaw:bait"
+      }
+    ],
     "reward": {
       "coins": 40,
       "rumours": [
@@ -157,7 +233,23 @@
       "item": "live-sardine"
     },
     "progressText": "Net a live sardine",
-    "done": "Now you are dangerous. Hook it through the nose and it swims for an hour.",
+    "done": [
+      {
+        "say": "Now you are dangerous. Hook it through the nose and it swims for an hour."
+      },
+      {
+        "say": "A snook will look at a shrimp. It will rarely refuse a live sardine.",
+        "rumour": "snook-live"
+      },
+      {
+        "say": "Kingfish want a live bait, the bigger the better. They cut it in half and come back.",
+        "rumour": "king-live"
+      },
+      {
+        "say": "A cubera wants a live fish or a big crab, and it will run straight for the coral when it feels the hook.",
+        "rumour": "cubera-bait"
+      }
+    ],
     "reward": {
       "coins": 30,
       "rumours": [
@@ -180,7 +272,19 @@
       "minCm": 60
     },
     "progressText": "Catch a snook of 60 cm or more",
-    "done": "Three jumps? They always tell me three. Take this; you have earned a real lure.",
+    "done": [
+      {
+        "say": "Three jumps? They always tell me three. Take this; you have earned a real lure."
+      },
+      {
+        "say": "A live bait, and a line you trust. Turn its head in the first three seconds or say goodbye.",
+        "rumour": "blackgrouper-dusk"
+      },
+      {
+        "say": "The giant groupers eat lobster and crab above all else. Put a crab on the bottom and hold on.",
+        "rumour": "goliath-crab"
+      }
+    ],
     "reward": {
       "coins": 80,
       "items": [
@@ -207,7 +311,23 @@
       "count": 1
     },
     "progressText": "Bring a yellowtail snapper",
-    "done": "Ah. Sit. I will tell you about the black ones under the ledge.",
+    "done": [
+      {
+        "say": "Ah. Sit. I will tell you about the black ones under the ledge."
+      },
+      {
+        "say": "The black ones live under the ledge at the reef edge and deeper. You will not see them. They see you.",
+        "rumour": "blackgrouper-ledge"
+      },
+      {
+        "say": "Striped, pale and curious, at the reef edge. It comes to cut fish. It goes back, every time: there are too few left.",
+        "rumour": "nassau-edge"
+      },
+      {
+        "say": "There is a grouper as big as a cow in the deep water off the patch reef, under the ledges. Hardly anyone has seen one in years.",
+        "rumour": "goliath-deep"
+      }
+    ],
     "reward": {
       "coins": 20,
       "rumours": [
@@ -230,7 +350,27 @@
       "phase": "night"
     },
     "progressText": "Fish caught at night",
-    "done": "No. It is not the same place. Now you know.",
+    "done": [
+      {
+        "say": "No. It is not the same place. Now you know."
+      },
+      {
+        "say": "The Nassau gather to spawn on the winter moons, at a few points out on the reef. My father filled boats with them. Do not be my father.",
+        "rumour": "nassau-winter"
+      },
+      {
+        "say": "The big kings show off the deep ledge and the channel mouth in spring, April into June.",
+        "rumour": "king-spring"
+      },
+      {
+        "say": "Dog snapper hunt the reef edge at night. You can tell them by the pale triangle under the eye.",
+        "rumour": "dog-night"
+      },
+      {
+        "say": "In the full glare of the day, when the shadows are shortest.",
+        "clue": "ironjaw:when"
+      }
+    ],
     "reward": {
       "coins": 35,
       "rumours": [
@@ -256,7 +396,23 @@
       "grade": "trophy"
     },
     "progressText": "Catch a trophy-grade fish",
-    "done": "Measure it twice and tell it once. That is how records are kept.",
+    "done": [
+      {
+        "say": "Measure it twice and tell it once. That is how records are kept."
+      },
+      {
+        "say": "Permit ride the tide onto the shoulders of the Cut. Crab if you have it. And lead them well.",
+        "rumour": "permit-cut"
+      },
+      {
+        "say": "Cubera snapper keep to the deep ledges at the reef edge. In spring and summer most of them go down the coast to spawn at a few reef points, at sunset after the full moons.",
+        "rumour": "cubera-spawn"
+      },
+      {
+        "say": "Only at dusk, when the water goes copper.",
+        "clue": "the-bishop:when"
+      }
+    ],
     "reward": {
       "coins": 60,
       "rumours": [
@@ -280,7 +436,19 @@
       "count": 1
     },
     "progressText": "Land a tarpon",
-    "done": "…Yes. That is what I thought it would be like. There is one more. I will tell Marisol to order you some real gear.",
+    "done": [
+      {
+        "say": "…Yes. That is what I thought it would be like. There is one more. I will tell Marisol to order you some real gear."
+      },
+      {
+        "say": "A bull shark will take a cut fish off the end of the pier, if you are unlucky.",
+        "rumour": "bull-pier"
+      },
+      {
+        "say": "In the mouth of the Cut, where the bottom drops away to ink.",
+        "clue": "the-bishop:where"
+      }
+    ],
     "reward": {
       "coins": 300,
       "clues": [
@@ -330,7 +498,15 @@
       "phase": "night"
     },
     "progressText": "Fish caught in the Cut after dark",
-    "done": "Interesting. The big tides run hardest there. Tobias will tell you a story about that; it is mostly true.",
+    "done": [
+      {
+        "say": "Interesting. The big tides run hardest there. Tobias will tell you a story about that; it is mostly true."
+      },
+      {
+        "say": "On the big tides: the days either side of a full moon or a new one.",
+        "clue": "the-bishop:moon"
+      }
+    ],
     "reward": {
       "coins": 80,
       "clues": [
@@ -350,7 +526,15 @@
       "count": 1
     },
     "progressText": "Tag and release a tarpon",
-    "done": "Every tarpon tagged in this country is in a database, and now so is yours. And since you asked about the Bishop, every account of him agrees on the bait.",
+    "done": [
+      {
+        "say": "Every tarpon tagged in this country is in a database, and now so is yours. And since you asked about the Bishop, every account of him agrees on the bait."
+      },
+      {
+        "say": "He has refused every fly and feather ever thrown at him. A live sardine, or a big plug.",
+        "clue": "the-bishop:bait"
+      }
+    ],
     "reward": {
       "coins": 250,
       "clues": [
@@ -386,7 +570,15 @@
       "item": "spinning-reel"
     },
     "progressText": "Own a spinning reel",
-    "done": "Good. I have written to a cousin of a cousin. The passage is on my board whenever you have the coins. Bring me back a story.",
+    "done": [
+      {
+        "say": "Good. I have written to a cousin of a cousin. The passage is on my board whenever you have the coins. Bring me back a story."
+      },
+      {
+        "say": "There is a fish in the Amazon lakes so big it has to come up for air every quarter of an hour. Watch for the swirl, and cast to it.",
+        "rumour": "arapaima-air"
+      }
+    ],
     "reward": {
       "coins": 0,
       "rumours": [
@@ -410,7 +602,19 @@
       "locationId": "mariua-waterfront"
     },
     "progressText": "Fish caught at the Town Waterfront",
-    "done": "You can fish. Your casting is terrible, but you can fish.",
+    "done": [
+      {
+        "say": "You can fish. Your casting is terrible, but you can fish."
+      },
+      {
+        "say": "The surubim, the spotted tiger catfish, comes up to the edge of the current at night, even off the town.",
+        "rumour": "caparari-night"
+      },
+      {
+        "say": "Dourada belong to the muddy rivers, but now and then one comes up the Negro. Look in the deep hole under the falls, with a live fish on the bottom.",
+        "rumour": "dourada-hole"
+      }
+    ],
     "reward": {
       "coins": 40,
       "rumours": [
@@ -436,7 +640,15 @@
       "item": "canoe"
     },
     "progressText": "Buy the canoe at the boat landing",
-    "done": "Now you can go anywhere. Not upriver, not yet. But anywhere. There is a biologist in town who will want to meet you.",
+    "done": [
+      {
+        "say": "Now you can go anywhere. Not upriver, not yet. But anywhere. There is a biologist in town who will want to meet you."
+      },
+      {
+        "say": "When the water drops, from September to the year’s end, the big tucunaré crowd into the lagoons with nowhere else to go.",
+        "rumour": "temensis-low"
+      }
+    ],
     "reward": {
       "coins": 0,
       "rumours": [
@@ -457,7 +669,19 @@
       "locationId": "rio-lagoon"
     },
     "progressText": "Catch a butterfly peacock bass at the Island Lagoon",
-    "done": "Did you see it come up? The pirarucu. They used to fill that lagoon.",
+    "done": [
+      {
+        "say": "Did you see it come up? The pirarucu. They used to fill that lagoon."
+      },
+      {
+        "say": "The pirarucu are easiest to find as the water drops and the lagoon shrinks, September to December. They must be let go: they are counted, every one.",
+        "rumour": "arapaima-low"
+      },
+      {
+        "say": "He lies under the fallen tree in the mouth of the lagoon, where the water goes deep.",
+        "clue": "old-gold:where"
+      }
+    ],
     "reward": {
       "coins": 80,
       "rumours": [
@@ -479,7 +703,23 @@
       "item": "riverboat"
     },
     "progressText": "Buy a river boat at the boat landing",
-    "done": "Now you are a real expedition. Watch the rocks below the falls, and do not swim in the plunge pool.",
+    "done": [
+      {
+        "say": "Now you are a real expedition. Watch the rocks below the falls, and do not swim in the plunge pool."
+      },
+      {
+        "say": "Payara live in the fast water upriver, below the rapids. You will not meet one off the town.",
+        "rumour": "payara-rapids"
+      },
+      {
+        "say": "The jaú lies in the deep hole under the falls, upriver, and comes out at night.",
+        "rumour": "jau-hole"
+      },
+      {
+        "say": "The jandiá lies on the rocks all day. It comes out at first light, at dusk and through the night.",
+        "rumour": "jundia-rocks"
+      }
+    ],
     "reward": {
       "coins": 150,
       "rumours": [
@@ -501,7 +741,19 @@
       "count": 1
     },
     "progressText": "Catch a butterfly peacock bass",
-    "done": "There. Now you are ruined for every other fish. Take this; you will need it for the big ones.",
+    "done": [
+      {
+        "say": "There. Now you are ruined for every other fish. Take this; you will need it for the big ones."
+      },
+      {
+        "say": "Rip a prop bait across the top, past a fallen tree. The açu cannot stand the noise. Bait it with a sardinha if you must.",
+        "rumour": "temensis-prop"
+      },
+      {
+        "say": "Sink a matapi by the floating houses with a scrap of fish in it, leave it overnight, and you will have prawns for the catfish.",
+        "rumour": "prawn-matapi"
+      }
+    ],
     "reward": {
       "coins": 30,
       "items": [
@@ -527,7 +779,27 @@
       "item": "live-sardinha"
     },
     "progressText": "Catch live sardinha with a cast net",
-    "done": "Now you have the bait every predator in the river wants. Use it upriver.",
+    "done": [
+      {
+        "say": "Now you have the bait every predator in the river wants. Use it upriver."
+      },
+      {
+        "say": "A payara takes a heavy jig or a live sardinha worked through the run, best at first and last light.",
+        "rumour": "payara-live"
+      },
+      {
+        "say": "Bait for a piraíba is a whole fish, a big one, on a hook you could hang a coat on. The lines go out at sunset and come in at daybreak.",
+        "rumour": "piraiba-live"
+      },
+      {
+        "say": "A jandiá wants a fish, live or in a chunk, dropped into the slack water behind the boulders or down into the hole under the falls.",
+        "rumour": "jundia-live"
+      },
+      {
+        "say": "If you hook an aramaçá on a live sardinha after dark, let it go. There are hardly any left.",
+        "rumour": "aramaca-release"
+      }
+    ],
     "reward": {
       "coins": 30,
       "rumours": [
@@ -551,7 +823,23 @@
       "minCm": 60
     },
     "progressText": "Catch a speckled peacock bass over 60 cm",
-    "done": "Sixty! You will lie about it for the rest of your life. Everybody does.",
+    "done": [
+      {
+        "say": "Sixty! You will lie about it for the rest of your life. Everybody does."
+      },
+      {
+        "say": "There is a pirarara in the deep water at the mouth of the lagoon. There is always one. Cut bait, on the bottom.",
+        "rumour": "redtail-mouth"
+      },
+      {
+        "say": "The big catfish crowd into the holes when the water is low, October to December. That is when a dourada turns up, if one ever does.",
+        "rumour": "dourada-low"
+      },
+      {
+        "say": "He wants noise on the surface. A big popper, chugged hard across the top.",
+        "clue": "old-gold:bait"
+      }
+    ],
     "reward": {
       "coins": 120,
       "items": [
@@ -580,7 +868,19 @@
       "item": "fish-finder"
     },
     "progressText": "Buy a fish finder",
-    "done": "Now you will see them. Seeing them is not the same as landing them.",
+    "done": [
+      {
+        "say": "Now you will see them. Seeing them is not the same as landing them."
+      },
+      {
+        "say": "The piraíba lives on the bottom of the main channel, twenty metres down where the river runs deepest. You need a finder to know where.",
+        "rumour": "piraiba-deep"
+      },
+      {
+        "say": "You will never find a jaú’s hole by looking at the water. The lodge boats find them with sonar, and drop a whole fish down.",
+        "rumour": "jau-finder"
+      }
+    ],
     "reward": {
       "coins": 100,
       "rumours": [
@@ -601,7 +901,19 @@
       "count": 1
     },
     "progressText": "Bring Seu Bené a jaraqui",
-    "done": "Grilled on the fire, with farinha. Now you will never leave. Sit, I will tell you about the fish I have seen.",
+    "done": [
+      {
+        "say": "Grilled on the fire, with farinha. Now you will never leave. Sit, I will tell you about the fish I have seen."
+      },
+      {
+        "say": "The poraquê hunts at night along the lagoon edge. Do not reach into the roots for your line.",
+        "rumour": "eel-night"
+      },
+      {
+        "say": "Tambaqui crack palm fruit like nuts. Fish a jauari under the trees where they are dropping, and hold on.",
+        "rumour": "tambaqui-fruit"
+      }
+    ],
     "reward": {
       "coins": 20,
       "rumours": [
@@ -623,7 +935,23 @@
       "phase": "night"
     },
     "progressText": "Fish caught at night",
-    "done": "You see? At night the river belongs to the bigger mouths.",
+    "done": [
+      {
+        "say": "You see? At night the river belongs to the bigger mouths."
+      },
+      {
+        "say": "Pirarara feed in the evening and at night. In the daytime you will catch more piranha than pirarara.",
+        "rumour": "redtail-night"
+      },
+      {
+        "say": "A surubim wants a live sardinha after dark. It ambushes them where the sand drops off.",
+        "rumour": "caparari-live"
+      },
+      {
+        "say": "When the beaches are out, a cuiu-cuiu will take a worm off the sand. Mind the plates on its sides; they cut like a saw.",
+        "rumour": "cuiu-beach"
+      }
+    ],
     "reward": {
       "coins": 35,
       "rumours": [
@@ -646,7 +974,19 @@
       "grade": "trophy"
     },
     "progressText": "Catch a trophy-grade fish",
-    "done": "That one you will tell your grandchildren about. I was the same.",
+    "done": [
+      {
+        "say": "That one you will tell your grandchildren about. I was the same."
+      },
+      {
+        "say": "Tambaqui go into the forest with the flood and feed there through the high water, June to August. At low water they are gone from here.",
+        "rumour": "tambaqui-high"
+      },
+      {
+        "say": "In the heat of the day, when the sun is high. He doesn't stir for the dawn.",
+        "clue": "old-gold:when"
+      }
+    ],
     "reward": {
       "coins": 100,
       "rumours": [
@@ -669,7 +1009,19 @@
       "count": 1
     },
     "progressText": "Catch a redtail catfish",
-    "done": "Red tail, yellow belly, a head like a shovel. Yes. That is the one. Thank you.",
+    "done": [
+      {
+        "say": "Red tail, yellow belly, a head like a shovel. Yes. That is the one. Thank you."
+      },
+      {
+        "say": "The cuiu-cuiu go about in schools over the mud of the lagoon, sucking up whatever is soft. Put a worm on the bottom and wait.",
+        "rumour": "cuiu-mud"
+      },
+      {
+        "say": "The aramaçá lies deep in the channel all day. At night it comes up the drop to hunt, round as a cart wheel.",
+        "rumour": "aramaca-night"
+      }
+    ],
     "reward": {
       "coins": 300,
       "rumours": [
@@ -690,7 +1042,15 @@
       "count": 2
     },
     "progressText": "Release two butterfly peacock bass",
-    "done": "Gently, wet hands, back in the water. You would be surprised how many people cannot do that.",
+    "done": [
+      {
+        "say": "Gently, wet hands, back in the water. You would be surprised how many people cannot do that."
+      },
+      {
+        "say": "The piabeiros scoop cardinals from the forest streams with a fine hand net. There is a stream into the island lagoon.",
+        "rumour": "cardinal-net"
+      }
+    ],
     "reward": {
       "coins": 60,
       "rumours": [
@@ -710,7 +1070,15 @@
       "qty": 2
     },
     "progressText": "Bring Dr Prado two bags of cardinal tetras",
-    "done": "Bright as neon, every one. These go to the project tank.",
+    "done": [
+      {
+        "say": "Bright as neon, every one. These go to the project tank."
+      },
+      {
+        "say": "An electric eel comes up to breathe, like the pirarucu. It will take a worm or a scrap of fish in the shallows after dark.",
+        "rumour": "eel-margin"
+      }
+    ],
     "reward": {
       "coins": 80,
       "rumours": [

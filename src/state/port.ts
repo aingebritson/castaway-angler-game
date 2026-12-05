@@ -3,13 +3,17 @@
  * Coins come from the catch and go into gear that opens new water.
  */
 import type { Content } from '../content/assemble';
-import type { Quest } from '../content/schema';
+
 import { fishValue } from '../sim/catch';
 import { range, weighted } from '../sim/rng';
 import { localTime } from '../sim/time';
 import { dailySeed } from '../sim/world';
-import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, has, log, takeItem } from './actions';
-import type { GameState, KeptFish, OrderSave, QuestSave } from './state';
+import { type Ctx, type GameEvent, addItem, has, log, takeItem } from './actions';
+import type { GameState, KeptFish, OrderSave } from './state';
+import { applyReward, currentQuest, hear, sceneText } from './talk';
+import type { Quest } from '../content/schema';
+
+export { currentQuest };
 
 const toast = (text: string, glyph?: string, tone: 'good' | 'warn' | 'info' = 'info'): GameEvent => ({ type: 'toast', text, glyph, tone });
 
@@ -148,14 +152,6 @@ export function fillOrder(s: GameState, ctx: Ctx, orderId: string): GameEvent[] 
 
 // ---------- people and errands ----------
 
-export function currentQuest(s: GameState, content: Content, personId: string): { quest: Quest; save: QuestSave | undefined } | null {
-  for (const q of content.questsByPerson[personId] ?? []) {
-    const save = s.quests[q.id];
-    if (save?.state !== 'done') return { quest: q, save };
-  }
-  return null;
-}
-
 export function goalCount(q: Quest): number {
   const g = q.goal;
   return 'count' in g ? g.count : 'qty' in g ? g.qty : 1;
@@ -198,24 +194,9 @@ export function turnIn(s: GameState, ctx: Ctx, questId: string): GameEvent[] {
     s.larder = s.larder.filter((f) => !give.has(f.uid));
   }
   s.quests[questId] = { ...s.quests[questId], state: 'done' };
-  const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }];
-  const r = q.reward;
   const who = ctx.content.people[q.personId].name;
-  if (r.coins) {
-    earn(s, r.coins);
-    events.push(toast(`${who} pays you ${r.coins} coins.`, '◉', 'good'));
-  }
-  for (const i of r.items ?? []) {
-    addItem(s, i.item, i.qty);
-    events.push({ type: 'gain', itemId: i.item, qty: i.qty });
-  }
-  for (const id of r.rumours ?? []) applyRumour(s, ctx, id);
-  if (r.rumours?.length) events.push(toast(`${r.rumours.length} rumour${r.rumours.length > 1 ? 's' : ''} noted in the field guide.`, '💬', 'good'));
-  for (const id of r.recipes ?? []) if (!s.recipesKnown.includes(id)) s.recipesKnown.push(id);
-  for (const f of r.flags ?? []) s.flags[f] = true;
-  let clues = 0;
-  for (const c of r.clues ?? []) if (grantClue(s, ctx, c)) clues++;
-  if (clues) events.push(toast('A clue to a legend, written in the log.', '✨', 'good'));
-  log(s, ctx, 'quest', `“${q.title}” done. ${who}: “${q.done}”`);
-  return events;
+  // The rumours and clues are said in the scene that closes the errand, and stamped as they are said.
+  const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }, ...applyReward(s, ctx, q.reward, who)];
+  log(s, ctx, 'quest', `“${q.title}” done. ${who}: “${sceneText(q.done.filter((b) => !b.rumour && !b.clue))}”`);
+  return [hear(s, ctx, q.personId, `done:${q.id}`, q.done), ...events];
 }

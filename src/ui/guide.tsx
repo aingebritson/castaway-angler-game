@@ -372,7 +372,7 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
 
 const KIND_LABEL: Record<JournalKind, string> = {
   story: 'Journal', catch: 'First catch', pb: 'Personal best', away: 'One that got away', rumour: 'Rumour', page: 'Their journal', craft: 'Made',
-  trap: 'Trap', quest: 'Errand', sighting: 'Sighting', travel: 'New place', clue: 'Legend', lesson: 'Learned', thought: 'Thought',
+  trap: 'Trap', quest: 'Errand', sighting: 'Sighting', travel: 'New place', clue: 'Legend', lesson: 'Learned', thought: 'Thought', letter: 'Letter',
 };
 
 const FILTERS: { id: string; label: string; test(k: JournalKind, pinned: boolean): boolean }[] = [
@@ -384,6 +384,7 @@ const FILTERS: { id: string; label: string; test(k: JournalKind, pinned: boolean
   { id: 'thought', label: 'Thoughts', test: (k) => k === 'thought' || k === 'story' },
   { id: 'page', label: 'Their pages', test: (k) => k === 'page' },
   { id: 'quest', label: 'Errands', test: (k) => k === 'quest' },
+  { id: 'letter', label: '✉️ Letters', test: (k) => k === 'letter' },
   { id: 'legends', label: '✨ Legends', test: () => false },
   { id: 'know', label: '🎣 Know-how', test: () => false },
 ];
@@ -399,7 +400,7 @@ export function JournalPanel({ onClose }: { onClose(): void }) {
   const deviceTz = store.ctx().deviceTz;
   const goal = nextGoal(s, c);
   const entries = filter === 'legends' || filter === 'know' ? [] : [...s.journal].reverse().filter((e) => f.test(e.kind, !!e.pinned) && (!hereOnly || e.locationId === s.locationId));
-  const shown = FILTERS.filter((x) => (x.id !== 'quest' || s.flags.launched) && (x.id !== 'legends' || s.clues.length > 0) && (x.id !== 'know' || s.lessons.length > 0));
+  const shown = FILTERS.filter((x) => (x.id !== 'quest' || s.flags.launched) && (x.id !== 'letter' || Object.keys(s.letters).length > 0) && (x.id !== 'legends' || s.clues.length > 0) && (x.id !== 'know' || s.lessons.length > 0));
   return (
     <Sheet title={s.flags.launched ? 'Captain’s log' : 'Journal'} sub="It writes itself. Pin what matters." onClose={onClose} tall
       tabs={<>{shown.map((x) => <Tab key={x.id} on={x.id === filter} onClick={() => setFilter(x.id)}>{x.label}</Tab>)}</>}>

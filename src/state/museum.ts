@@ -5,7 +5,8 @@
  */
 import type { Content } from '../content/assemble';
 import { type Grade, gradeFor, sizePercentile } from '../sim/catch';
-import { type Ctx, type GameEvent, grantClue, log, speciesCaught } from './actions';
+import { type Ctx, type GameEvent, log, speciesCaught } from './actions';
+import { hear } from './talk';
 import type { GameState } from './state';
 
 /** Species that can be donated for a region's wing: kept animals, not protected ones or bait. */
@@ -60,11 +61,13 @@ export function donate(s: GameState, ctx: Ctx, speciesId: string): GameEvent[] {
     s.stats.coinsEarned += pay;
     log(s, ctx, 'quest', `The ${region.name} wing of the museum is complete: ${w.species.length} specimens. Abena Castillo pays ${pay} coins and throws a small party.`);
     events.push({ type: 'toast', text: `${region.name} wing complete! +${pay} coins.`, glyph: '🏛️', tone: 'good' });
+    // At the party, somebody talks about a legend: said in a scene, and ticked on its checklist as it is said.
+    const curator = Object.values(ctx.content.locations).flatMap((l) => l.scene.hotspots).find((h) => h.kind === 'museum')?.ref;
     for (const leg of Object.values(ctx.content.legendaries)) {
       for (const c of leg.clues) {
-        if (c.sourceQuestId === `museum:${w.regionId}` && grantClue(s, ctx, `${leg.id}:${c.dimension}`)) {
-          events.push({ type: 'toast', text: `At the party, someone tells you about ${leg.name}.`, glyph: '✨', tone: 'good' });
-        }
+        const clue = `${leg.id}:${c.dimension}`;
+        if (c.sourceQuestId !== `museum:${w.regionId}` || s.clues.includes(clue) || !curator) continue;
+        events.push(hear(s, ctx, curator, `party:${w.regionId}`, [{ think: `At the party, someone tells me about ${leg.name}.` }, { say: c.text, who: 'stranger', clue }]));
       }
     }
   }

@@ -18,7 +18,9 @@
    Do instead: drive the game with the dev harness (`await T.start(); await T.fast(60)`, `T.until('fight')`, `T.set(d => …)`), and take a throwaway screenshot before the real one because the first lags a frame.
 5. **[2026-11-18] In the hidden pane, CSS animations that start at opacity 0 never finish, so screenshots show blank text**
    Do instead: before a screenshot, inject a style setting `animation:none;opacity:1` on the animated elements (thought cards: `.tcard p`).
-6. **[2026-11-16] Harness and tool output can be enormous**
+6. **[2026-12-05] The dev save shows a "Back to the water" title card whenever the pane comes back, covering any card under it**
+   Do instead: click "Back to the water" before a screenshot; to see screens no content uses yet, push test entries into `game.store.content` in the page, then remove them and what they left in the save with `T.set`.
+7. **[2026-11-16] Harness and tool output can be enormous**
    Do instead: return counts and short summaries from page scripts, never raw logs or whole state.
 
 ## Research Workstream
