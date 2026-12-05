@@ -512,7 +512,12 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
   }
   s.stats.lost++;
   useBait(s, ctx);
-  if (reason === 'snapped' || reason === 'spooled') {
+  const hookName = s.rig.hook ? ctx.content.items[s.rig.hook]?.name.toLowerCase() : null;
+  if (bite.tooBig && hookName) {
+    // Too long for the hook: it opens out. The hook comes back bent, the rod was never the problem.
+    countEvent(s, 'pulled');
+    events.push(toast(`The hook straightened. That fish was too big for the ${hookName}.`, '🪝', 'warn'));
+  } else if (reason === 'snapped' || reason === 'spooled') {
     countEvent(s, 'snapped');
     const lost = s.rig.method === 'lure' ? s.rig.lure : s.rig.hook;
     if (lost) {
@@ -532,8 +537,8 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
     const leg = ctx.content.legendaries[bite.legendaryId];
     log(s, ctx, 'clue', `${leg.name}. I had him on, ${sizeClass(bite.lengthCm)} beyond anything, and then I did not. He is still out there.`, { speciesId: sp.id });
   } else if (bite.outcome !== 'auto') {
-    const how = reason === 'snapped' ? 'broke the line' : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
-    const over = bite.outcome === 'overmatched' ? ' I could do nothing with it. Not with this gear.' : '';
+    const how = bite.tooBig && hookName ? `opened out the ${hookName} like wire` : reason === 'snapped' ? 'broke the line' : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
+    const over = bite.tooBig && hookName ? ' Too big for that hook. I need a bigger one.' : bite.outcome === 'overmatched' ? ' I could do nothing with it. Not with this gear.' : '';
     log(s, ctx, 'away', `Something ${sizeClass(bite.lengthCm)} took the ${s.rig.method === 'lure' ? 'lure' : 'bait'} in the ${zone?.name.toLowerCase() ?? 'water'} at ${sun.phase} and ${how}.${over}`, { speciesId: sp.id });
   }
   return events;

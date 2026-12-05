@@ -57,6 +57,8 @@ export interface FishBite {
   outcome: 'auto' | 'fight' | 'overmatched';
   hookWindowS: number;
   legendaryId?: string;
+  /** Longer than the hook holds: it straightens the hook, whatever the rod. */
+  tooBig?: boolean;
 }
 
 export type Bite =
@@ -209,7 +211,7 @@ export function makeFishBite(ctx: CatchCtx, species: Species, lengthCm: number, 
   if (ctx.dark) hookWindowS *= b.bite.darkWindowMult;
   return {
     kind: 'fish', speciesId: species.id, lengthCm, weightG, grade: gradeFor(percentile, b, lengthCm / species.lengthCm.max), percentile,
-    ratio: tooBig ? Math.max(ratio, 1.6) : ratio, outcome, hookWindowS,
+    ratio: tooBig ? Math.max(ratio, 1.6) : ratio, outcome, hookWindowS, ...(tooBig ? { tooBig } : {}),
   };
 }
 

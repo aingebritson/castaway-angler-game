@@ -411,7 +411,7 @@ export class Fishing {
     this.fight.dist = clamp(d / 1.05, 0.2, 0.9);
     this.fight.side = clamp((this.floatPos.x - 0.5) / (0.34 * (0.35 + 0.65 * this.fight.dist)), -1, 1);
     this.setPhase('fight');
-    this.say(bite.outcome === 'overmatched' ? 'It is far too strong…' : 'Hold to reel. Let go when the line runs red.', 4);
+    this.say(bite.tooBig ? 'It is far too big for this hook…' : bite.outcome === 'overmatched' ? 'It is far too strong…' : 'Hold to reel. Let go when the line runs red.', 4);
   }
 
   private missed(): void {

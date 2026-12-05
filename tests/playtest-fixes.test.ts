@@ -4,6 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import { type Ctx, loseFish, placeState, refusal } from '../src/state/actions';
+import { makeFishBite } from '../src/sim/catch';
+import { rigFromPreset } from '../src/sim/simulate';
 import { migrate, newGame } from '../src/state/state';
 import { locationOpen, onMap } from '../src/state/travel';
 
@@ -56,5 +58,26 @@ describe('playtest fixes', () => {
     expect(onMap(s, ctx(), 'grove')).toBe(true);
     expect(onMap(s, ctx(), 'mangrove-creek')).toBe(true);
     expect(locationOpen(s, ctx(), 'mangrove-creek')).toBe(false);
+  });
+
+  it('a fish too long for the hook says it straightened the hook, and the hook is kept', () => {
+    const rig = rigFromPreset(content, 'starter');
+    expect(rig.method).toBe('bait');
+    const maxCm = rig.hook!.hook!.maxCm;
+    const sp = content.species['sphyraena-barracuda'];
+    const big = makeFishBite({ content, rig } as never, sp, maxCm + 20, 4000);
+    expect(big.tooBig).toBe(true);
+    expect(big.outcome).toBe('overmatched');
+    expect(makeFishBite({ content, rig } as never, sp, maxCm - 5, 200).tooBig).toBeUndefined();
+
+    const s = newGame(1, START);
+    s.locationId = 'rocky-point';
+    s.rig.method = 'bait';
+    s.rig.hook = rig.hook!.id;
+    s.inventory[rig.hook!.id] = 1;
+    const events = loseFish(s, ctx(), { ...big, ratio: 1.6 }, 'shallows', 'snapped');
+    expect(s.inventory[rig.hook!.id]).toBe(1);
+    expect(JSON.stringify(events)).toContain('The hook straightened');
+    expect(s.journal.at(-1)!.text).toContain('I need a bigger one');
   });
 });

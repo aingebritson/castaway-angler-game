@@ -259,6 +259,10 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - Seven species get a smaller `strengthFactor`, so the largest one ever rolled pulls 0.9 of the best rig (cubera snapper, goliath grouper, wahoo, bull shark, tarpon, pirarucu, piraíba). The large steel hook now holds fish to 400 cm. On the offshore rod (strength 14) the giants are still real fights and the biggest are still overmatched, so the last rod upgrade is what makes them sure.
     - Legendaries keep their own pull: `fight.pullMult` (new, optional) multiplies a legendary's ratio. The Bishop's 1.41 keeps him above the best rig, as before.
     - A test now fails if any fish outgrows the best rig or the biggest hook.
+90. **A straightened hook says so** (Andy, 4 December 2026: he had never noticed a hook straighten).
+    - A fish longer than the hook holds was lost like any overmatched fish ("far too strong", "the line parted", "not with this gear"), which pointed at the rod when the hook was the cause.
+    - Now the strike says "It is far too big for this hook…", and the loss says "The hook straightened. That fish was too big for the <hook>." The journal says it opened out the hook and a bigger one is needed.
+    - A straightened hook comes back bent but kept: the line did not part, so no tackle is lost.
 
 ## Schema additions (spec section 11)
 
