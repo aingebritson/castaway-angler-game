@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate": "tsx scripts/validate-content.ts",
+    "lint:writing": "tsx scripts/lint-writing.ts",
     "sim": "tsx scripts/sim.ts",
     "icons": "tsx scripts/make-icons.ts",
     "art:prompts": "tsx scripts/art-prompts.ts",

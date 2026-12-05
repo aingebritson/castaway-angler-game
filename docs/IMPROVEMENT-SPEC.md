@@ -79,7 +79,7 @@ What "better" means, and how each is checked.
 | 2 | The guide: what do I know? ✔︎ | Engine, UI | — | Browse by place, time and bait; combined observations recorded |
 | 3 | Conversations ✔︎ | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
 | 4 | Museum from anywhere ✔︎ | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
-| 5 | Writing standard and voices | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
+| 5 | Writing standard and voices ✔︎ | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
 | 6 | Rewrite: the island pages and the Cayes | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
 | 7 | The fishing moment | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
 | 8 | The legend arc, with Old Ironjaw | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
@@ -251,6 +251,8 @@ Thoughts and lessons already share `LessonCond` and `holds()` in `src/state/less
 **Acceptance.** The Rio Negro wing can be finished, and Old Gold's season clue learned, without leaving the river.
 
 ## 9. Work package 5: the writing standard and voices
+
+**Status: done, 5 December 2026.** `docs/WRITING.md` holds the house rules, the voice sheet template (also `research/_template/people.md`) and how to read the lint; `npm run lint:writing` runs it, warning-only, in `npm run validate` and in CI. The castaway's sheet is drafted in `research/castaway.md`; the people's sheets open packages 6 and 10. `docs/DECISIONS.md` entry 95 says where it differs from the text below.
 
 Done before any rewrite, so the rewrite is held to it.
 

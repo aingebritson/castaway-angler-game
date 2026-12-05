@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentNode } from '../src/content/loadNode';
+import { WRITING_STRICT, lintWriting, writingSummary } from './lib/writing';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { content, issues } = loadContentNode();
@@ -29,6 +30,10 @@ console.log(
 for (const w of issues.warnings) console.log(`  warn: ${w}`);
 console.log(`  art: ${wanted.length - missingArt.length}/${wanted.length} assets present; ${missingArt.length} on placeholders`);
 if (process.argv.includes('--list-art')) for (const m of missingArt) console.log(`    missing ${m}`);
+// The writing lint (docs/WRITING.md): a summary here, the full report from npm run lint:writing.
+const writing = lintWriting(content);
+console.log(`  ${writingSummary(writing)}`);
+if (WRITING_STRICT) for (const x of writing.shared) issues.errors.push(`writing: "${x.phrase}" is said by both ${x.a.speaker} (${x.a.where}) and ${x.b.speaker} (${x.b.where})`);
 if (issues.errors.length) {
   console.error(`\n${issues.errors.length} content error(s):`);
   for (const e of issues.errors) console.error(`  ✗ ${e}`);

@@ -314,6 +314,15 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - The region rule is already in section 16 of the improvement spec. Its legend check ("nothing from another region") lands with package 8: Old Ironjaw lives on the island and is named in port by design, and package 8 decides how that meets the rule.
     - The kit's art is a placeholder (its glyph) until the next art pass; its prompt notes are in `items.json`.
 
+95. **The writing standard** (work package 5). The house rules, the voice sheet template and the lint are in `docs/WRITING.md`; the template is `research/_template/people.md`; the lint is `scripts/lib/writing.ts`, run by `npm run lint:writing`, summarised by `npm run validate` and run in full in CI. Tests in `tests/writing.test.ts`. Where it differs from the spec's text, or fills it in:
+    - The people's own voice sheets are not written here. They are step 3 of each region's process (section 16.2), and section 10.2 says Andy decides the Cayes from its sketches, so they open packages 6 and 10. The castaway's sheet, which no region owns, is drafted here (`research/castaway.md`) from the 42 thoughts already in the game, with what is still open marked for Andy.
+    - Speakers: each person (their scenes, idle lines, letters and shop notes), the castaway (`me`: thoughts, `think` beats, region voyages), the earlier castaway (`pages`) and the stranger. Interface text, lessons, species and place descriptions, and the neutral text of rumours and clues are not voices and are not linted.
+    - Likely sayings are a heuristic for a person to judge: short present-tense claims with no pronoun, no past tense, no name or place after the first word, that open with "Every", "Nothing", "Never" and the like, or put a general noun (sea, tide, fish, hook) before a verb, or have the shape "a … is a …".
+    - Shared phrases are the longest run of five or more words two lines share, once per pair of lines; runs made only of small words are left out. Between speakers they are errors once `WRITING_STRICT` is turned on, after packages 6 and 10; within one speaker, warnings.
+    - Names shown too early checks people and legends by name only. A line knows its speaker, their region and every region earlier in `regions.json` order, what every group of its conditions guarantees, and, for an errand, the errands before it in the chain. A scene that says a legend's clue may name that legend. The pages are not checked: they are where the island's legend is named.
+    - The lint also reports long beats and errands outside 60 to 200 words (rule 8), which the spec's tooling list leaves out.
+    - Baseline today: 20 phrases shared between speakers, 11 repeated by one, 28 likely sayings, no names too early, 5 errands outside their length. Packages 6 and 10 bring the shared phrases to none.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
