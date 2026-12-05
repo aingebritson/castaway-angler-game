@@ -447,7 +447,7 @@
     "name": "Offshore rod",
     "kind": "rod",
     "glyph": "🎣",
-    "desc": "A short, thick blue-water rod. For a bigger boat and bigger water.",
+    "desc": "A short, thick blue-water rod. It throws far enough to reach the open water off the Cut, and holds what swims there.",
     "rod": {
       "tier": 4,
       "range": 0.99,

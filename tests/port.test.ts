@@ -145,7 +145,7 @@ describe('first port', () => {
     expect(reef('deckhand')).toEqual([true, true, false]);
     expect(reef('skipper')).toEqual([true, true, true]);
     const cut = runSim(content, { locationId: 'the-cut', rigId: 'skipper', casts: 200, at });
-    expect(cut.zones[2].reachable).toBe(false); // blue water: a wall for a bigger boat
+    expect(cut.zones[2].reachable).toBe(false); // blue water: a wall for the offshore rod
   });
 
   it('a creek tarpon is winnable on shop gear', () => {

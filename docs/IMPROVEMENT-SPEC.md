@@ -75,7 +75,7 @@ What "better" means, and how each is checked.
 
 | # | Package | Kind | Needs | Done when |
 | --- | --- | --- | --- | --- |
-| 1 | Gear ladder | Content, small engine | — | Every tier is cheaper than the next and opens something; validator holds the rule |
+| 1 | Gear ladder ✔︎ | Content, small engine | — | Every tier is cheaper than the next and opens something; validator holds the rule |
 | 2 | The guide: what do I know? | Engine, UI | — | Browse by place, time and bait; combined observations recorded |
 | 3 | Conversations | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
 | 4 | Museum from anywhere | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
@@ -87,7 +87,7 @@ What "better" means, and how each is checked.
 | 10 | Rewrite: the Rio Negro | Content | 3, 5, 7 | No clones; Raimundo rides in the canoe; distinct errand shapes |
 | 11 | Region standard into the spec | Docs, tests | all | `docs/SPEC.md` updated; region contract test passes for all three regions |
 
-Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session has room.
+Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session has room. A ✔︎ marks a package that is built; its section says what is still to check in play.
 
 ## 5. Work package 1: the gear ladder
 
@@ -95,14 +95,14 @@ Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session ha
 
 **Changes**
 
-- Reprice. Starting proposal, to be set by `npm run sim` against spec section 8's rule that each tier costs about twice the play time of the one before, earned on the tier below:
+- Reprice from the simulator, so that each tier's kit takes longer to earn on the tier below than the one before it did. Set on 5 December 2026 (`docs/DECISIONS.md` entry 91, which also says why this is not spec section 8's "twice as long"):
 
-| Item | Now | Proposal |
+| Item | Was | Now |
 | --- | --- | --- |
-| Braid (strength 14) | 4,000 | 2,400 |
-| Offshore rod (power 14) | 9,000 | 5,500 |
+| Braid (strength 14) | 4,000 | 3,200 |
+| Offshore rod (power 14) | 9,000 | 7,500 |
 | Big-game line (strength 30) | 3,000 | 6,000 |
-| Big-game rod (power 30) | 7,000 | 14,000 |
+| Big-game rod (power 30) | 7,000 | 16,000 |
 | Lever-drag reel | 4,500 | 6,000 |
 
 - Order the top tiers. Big-game gear appears after Tobias's errand *and* once the player owns the offshore rod. New shop stock field `requiresItem`. Marisol says why, in her own voice, when it appears.
@@ -112,10 +112,12 @@ Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session ha
 **Checks added**
 
 - Validator: within each gear slot (rod, line, reel, hook), price rises strictly with the stat, across all shops.
-- Validator: every rod and line tier sold opens at least one zone or species the tier below cannot reach or land: by `minCastRange`, by `minGear.rodTier`, or by a species at its common length that the fight model says snaps the lower tier and not this one.
+- Validator: every rod and line tier sold opens at least one zone or species the tier below cannot reach or land: by `minCastRange`, by `minGear.rodTier`, or by a fish that overmatches the lower tier and not this one (a species at its common or largest size, or a legendary).
 - Sim test: the time to afford each tier, at the human factor in `docs/DECISIONS.md` entry 18, rises tier by tier.
 
 **Acceptance.** The checks pass; a playtest reaches the offshore rod before the big-game gear unlocks and has a reason to buy it.
+
+**Status: done, 5 December 2026.** The checks are in (`src/content/ladder.ts`, `tests/gear.test.ts`). The playtest is still to come.
 
 ## 6. Work package 2: the guide, by place, time and bait
 

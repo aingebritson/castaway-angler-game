@@ -3,6 +3,7 @@
  * Shared by the browser loader, the Node loader, the validator and the tests.
  */
 import { z } from 'zod';
+import { gearLadderIssues } from './ladder';
 import * as S from './schema';
 
 export interface Content {
@@ -282,6 +283,8 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   for (const s of Object.values(shops)) {
     if (!locations[s.locationId]) err(`shop ${s.id}: missing location`);
     s.stock.forEach((e) => needItem(e.item, `shop ${s.id}`));
+    s.stock.forEach((e) => needItem(e.requiresItem, `shop ${s.id} ${e.item}`));
+    for (const e of s.stock) if (e.requiresItem && !e.lockedNote) issues.warnings.push(`shop ${s.id} ${e.item}: held back for ${e.requiresItem} with no lockedNote to say why`);
     if (s.keeper && !people[s.keeper]) err(`shop ${s.id}: missing keeper "${s.keeper}"`);
   }
 
@@ -295,5 +298,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
     legendaries, people, quests, questsByPerson, shops, baitTypes: [...baitTypes],
   };
+  // Only once every id resolves: the ladder reads items, zones and species through the assembled content.
+  if (!issues.errors.length) for (const m of gearLadderIssues(content)) err(m);
   return { content, issues };
 }

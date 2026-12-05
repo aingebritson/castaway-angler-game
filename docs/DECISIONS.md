@@ -264,6 +264,25 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - Now the strike says "It is far too big for this hook…", and the loss says "The hook straightened. That fish was too big for the <hook>." The journal says it opened out the hook and a bigger one is needed.
     - A straightened hook comes back bent but kept: the line did not part, so no tackle is lost.
 
+## Improvement spec (docs/IMPROVEMENT-SPEC.md)
+
+91. **The gear ladder** (work package 1; Andy, 3 December 2026: the offshore rod and braid cost more than the big-game gear that replaces them, so nobody would buy them).
+    - Big-game tackle now waits for the offshore rod as well as Tobias's last errand. Until then Marisol's shop shows the rod, line and lever reel dimmed, and she says why.
+    - Prices come from the simulator (`tests/gear.test.ts`). Each tier's kit is earned on the tier below at its best Cayes place, averaged over the four times of day and four seasons, at the human factor in entry 18. Each tier must take at least 5% longer to earn than the one before.
+
+      | Kit | Was | Now | Hours to earn |
+      | --- | --- | --- | --- |
+      | Deckhand: glass rod, mono | 600 | 600 | 0.8 |
+      | Skipper: graphite rod, heavy mono, spinning reel | 5,100 | 5,100 | 3.0 |
+      | Offshore: offshore rod 7,500, braid 3,200 | 13,000 | 10,700 | 3.3 |
+      | Big game: rod 16,000, line 6,000, lever reel 6,000 | 14,500 | 28,000 | 3.6 |
+
+    - Spec section 8 asks each tier to take about twice the play time of the one before. Held to that, the offshore kit would cost about 19,000 and the big-game kit about 110,000, against Andy's note, so the rule here is only that each tier takes longer than the last.
+    - The improvement spec guessed 7,900 for the offshore kit. That was too low: on skipper earnings it would have been quicker to earn than the skipper kit. The offshore tier cannot go much below 10,400 without breaking the ladder. If it still feels dear in play, look at the human factor (entry 18) rather than this tier.
+    - The offshore rod's job is now said. It is the only rod that reaches the Cut's blue water (range 0.99 against the zone's 0.98), and wahoo and king mackerel there need a tier-4 rod. Its description and the zone's note both said "a bigger boat", which was wrong: the skiff is enough.
+    - The validator now fails when, within a slot (rod, line, reel, hook), better gear costs no more than worse; when one item has two prices without a `priceNote`; or when a rod or line opens nothing the one below cannot. "Opens" means a zone only it reaches, a species gated to its tier, or a fish (at its common or largest size, or a legendary with its `pullMult`) that only it holds.
+    - New rig preset `offshore-live`. `master-spoon` is relabelled "Offshore", since it is offshore gear.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -273,6 +292,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - `Legendary`: `fight.staminaMult`, `fight.pullMult`; clue `dimension` is one of where, when, season, bait, moon; `sourceQuestId` may be `museum:<region id>`.
 - Quest `reward.clues` lists `"<legendary id>:<dimension>"`; hotspot conditions accept `quest:<id>` (done).
 - `Zone`: `cast` (false for hand and trap-only zones), `blurb`.
+- `Shop.stock`: `requiresItem` (on show but not for sale until the player owns that item), `lockedNote` (what the keeper says meanwhile), `priceNote` (why one shop charges differently from another).
 - `Location`: `blurb`, `solarTz` (real zone for sun maths when `tz` is `"device"`), `sightZones`, `map`, `scene.painter`; `kind` gains `camp` and `gather`.
 - `Person.visualNotes` (optional): portrait-prompt detail, never shown in the game; the portrait prompt also names the person's town. Portraits show in the person panel, cropped to a circle around the face; people without one keep their emoji.
 - `Item.visualNotes` (optional): art-prompt detail, never shown in the game, as on `Species`. The item prompt also names a crafted item's recipe inputs and blurb.

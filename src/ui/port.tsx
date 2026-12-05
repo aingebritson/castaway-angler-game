@@ -4,7 +4,7 @@ import type { Hotspot } from '../content/schema';
 import { formatLength } from '../sim/catch';
 import { has } from '../state/actions';
 import { badges, donatable, donate, trophyWall, wings } from '../state/museum';
-import { acceptQuest, buy, currentQuest, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
+import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
 import { FishArt, GRADE_LABEL, ItemIcon, Portrait, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
 
@@ -123,23 +123,31 @@ function Shop({ shopId, onClose }: { shopId: string; onClose(): void }) {
   const s = useGameState();
   const c = store.content;
   const shop = c.shops[shopId];
+  const shown = shop.stock.filter((e) => !e.requiresFlag || s.flags[e.requiresFlag]);
+  // Gear on show but held back: the keeper says why, once, above the list.
+  const note = shown.find((e) => e.lockedNote && stockLocked(s, e) && !(e.once && has(s, e.item)))?.lockedNote;
   return (
     <Sheet title={shop.name} sub={`◉ ${s.coins} coins`} onClose={onClose} tall>
       {shop.keeper && <PersonBlock personId={shop.keeper} />}
       <h3>For sale</h3>
-      {shop.stock.filter((e) => !e.requiresFlag || s.flags[e.requiresFlag]).map((e) => {
+      {note && shop.keeper && (
+        <div class="detail"><b>{c.people[shop.keeper].name}</b><div class="quote" style={{ fontSize: '14.5px', marginTop: '3px' }}>“{note}”</div></div>
+      )}
+      {shown.map((e) => {
         const it = c.items[e.item];
         const owned = !!e.once && has(s, e.item);
+        const locked = !owned && stockLocked(s, e);
         const afford = s.coins >= e.price;
         const stat = it.rod ? `Range ${Math.round(it.rod.range * 100)} · strength ${it.rod.power}` : it.line ? `Strength ${it.line.strength}` : it.hook ? `Holds ${it.hook.minCm}–${it.hook.maxCm} cm` : null;
         return (
-          <div class={`item ${owned ? 'dim' : ''}`} key={e.item}>
+          <div class={`item ${owned || locked ? 'dim' : ''}`} key={e.item}>
             <div class="ic"><ItemIcon id={e.item} size={26} /></div>
             <div class="grow">
               <div class="t">{it.name} {!e.once && (s.inventory[e.item] ?? 0) > 0 && <span class="muted">· have {s.inventory[e.item]}</span>}</div>
               <div class="d">{it.desc}{stat ? ` ${stat}.` : ''}</div>
+              {locked && <div class="d muted">Needs the {c.items[e.requiresItem!].name.toLowerCase()} first.</div>}
             </div>
-            {owned ? <span class="pill large">Owned</span> : (
+            {owned ? <span class="pill large">Owned</span> : locked ? <button class="btn small alt" disabled>◉ {e.price}</button> : (
               <div class="row">
                 {!e.once && <button class="btn small alt" disabled={s.coins < e.price * 5} onClick={() => store.run(buy, shopId, e.item, 5)}>×5</button>}
                 <button class={`btn small ${afford ? '' : 'alt'}`} disabled={!afford} onClick={() => store.run(buy, shopId, e.item, 1)}>◉ {e.price}</button>

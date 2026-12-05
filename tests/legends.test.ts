@@ -100,7 +100,11 @@ describe('legendaries', () => {
     s.quests['tobias-4'].state = 'ready';
     turnIn(s, ctx, 'tobias-4');
     expect(s.flags.bigGame).toBe(true);
-    s.coins = 20000;
+    s.coins = 40000;
+    // Big-game tackle waits for the offshore rod (the gear ladder, work package 1).
+    buy(s, ctx, 'tackle', 'big-game-rod');
+    expect(s.inventory['big-game-rod'] ?? 0).toBe(0);
+    buy(s, ctx, 'tackle', 'offshore-rod');
     buy(s, ctx, 'tackle', 'big-game-rod');
     expect(s.rig.rod).toBe('big-game-rod');
   });

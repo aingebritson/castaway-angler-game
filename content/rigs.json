@@ -116,8 +116,18 @@
     "method": "bait"
   },
   {
+    "id": "offshore-live",
+    "label": "Offshore: offshore rod, braid, spinning reel, large hook, live sardine",
+    "rod": "offshore-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "hook": "steel-hook-large",
+    "bait": "live-sardine",
+    "method": "bait"
+  },
+  {
     "id": "master-spoon",
-    "label": "Master: offshore rod, braid, spinning reel, spoon",
+    "label": "Offshore: offshore rod, braid, spinning reel, spoon",
     "rod": "offshore-rod",
     "line": "braid-line",
     "reel": "spinning-reel",

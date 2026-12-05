@@ -401,7 +401,19 @@ export const Shop = z.object({
   locationId: id,
   name: z.string(),
   keeper: id.optional(),
-  stock: z.array(z.object({ item: id, price: z.number().positive(), requiresFlag: z.string().optional(), once: z.boolean().optional() })),
+  stock: z.array(z.object({
+    item: id,
+    price: z.number().positive(),
+    /** Hidden until this flag is set. */
+    requiresFlag: z.string().optional(),
+    /** On show once the flag holds, but not for sale until the player owns this item. */
+    requiresItem: id.optional(),
+    /** What the keeper says while `requiresItem` holds the item back. */
+    lockedNote: z.string().optional(),
+    /** Why this shop charges differently from another shop selling the same item. */
+    priceNote: z.string().optional(),
+    once: z.boolean().optional(),
+  })),
 });
 
 export const Balance = z.object({

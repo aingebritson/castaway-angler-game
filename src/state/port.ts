@@ -67,10 +67,16 @@ export function sellItem(s: GameState, ctx: Ctx, itemId: string, qty: number): G
   return [{ type: 'sfx', id: 'coin' }];
 }
 
+/** A stock entry the player can see but not yet buy: it waits on gear they do not own. */
+export function stockLocked(s: GameState, entry: { requiresItem?: string }): boolean {
+  return !!entry.requiresItem && !has(s, entry.requiresItem) && !s.everHeld[entry.requiresItem];
+}
+
 export function buy(s: GameState, ctx: Ctx, shopId: string, itemId: string, qty = 1): GameEvent[] {
   const entry = ctx.content.shops[shopId]?.stock.find((e) => e.item === itemId);
   if (!entry || (entry.requiresFlag && !s.flags[entry.requiresFlag])) return [];
   if (entry.once && has(s, itemId)) return [toast('You already own one.', '✋')];
+  if (stockLocked(s, entry)) return [toast(`Not until you own the ${ctx.content.items[entry.requiresItem!].name.toLowerCase()}.`, '✋', 'warn')];
   const cost = entry.price * qty;
   if (s.coins < cost) return [toast(`Not enough coins. It costs ${cost}.`, '◉', 'warn')];
   s.coins -= cost;
