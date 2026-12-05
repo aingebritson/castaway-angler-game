@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Beat } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { type Reveal, fishToBait, has, keepFish, releaseFish, creelLimit } from '../state/actions';
+import { canPreserve, preserve } from '../state/museum';
 import { type SceneMsg, stampFor } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, Portrait } from './bits';
 import { useGame, useGameState } from './hooks';
@@ -15,6 +16,7 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
   const knife = has(s, 'stone-knife') || has(s, 'fillet-knife');
   const full = s.creel.length >= creelLimit(s, store.content);
   const sized = !!sp.lengthWeight;
+  const wanted = !reveal.releaseOnly && !reveal.bagged && canPreserve(s, store.content, sp.id);
   const act = (fn: typeof keepFish) => {
     store.run(fn, reveal);
     onDone();
@@ -55,6 +57,11 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
         ) : (
           <>
             {full && <p class="muted">The catch basket is full.</p>}
+            {wanted && (
+              <div class="actions">
+                <button class="btn gold" onClick={() => act(preserve)}>🫙 Preserve for the museum</button>
+              </div>
+            )}
             <div class="actions">
               <button class="btn" disabled={full} onClick={() => act(keepFish)}>Keep</button>
               <button class="btn alt" onClick={() => act(releaseFish)}>Release</button>

@@ -78,7 +78,7 @@ What "better" means, and how each is checked.
 | 1 | Gear ladder ✔︎ | Content, small engine | — | Every tier is cheaper than the next and opens something; validator holds the rule |
 | 2 | The guide: what do I know? ✔︎ | Engine, UI | — | Browse by place, time and bait; combined observations recorded |
 | 3 | Conversations ✔︎ | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
-| 4 | Museum from anywhere | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
+| 4 | Museum from anywhere ✔︎ | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
 | 5 | Writing standard and voices | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
 | 6 | Rewrite: the island pages and the Cayes | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
 | 7 | The fishing moment | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
@@ -148,7 +148,7 @@ Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session ha
 
 The engine for everything people say. The words come in packages 6 and 10; this package converts the existing lines into the new shapes without rewriting them.
 
-**Status: done, 5 December 2026.** Built as `src/state/talk.ts`, with the scene card in `src/ui/cards.tsx` and the person panel in `src/ui/port.tsx`; `docs/DECISIONS.md` entry 93 says where it differs from the text below. Tests in `tests/talk.test.ts`. No remarks, topics or letters are written yet (packages 4, 6 and 10). The playtest is still to come.
+**Status: done, 5 December 2026.** Built as `src/state/talk.ts`, with the scene card in `src/ui/cards.tsx` and the person panel in `src/ui/port.tsx`; `docs/DECISIONS.md` entry 93 says where it differs from the text below. Tests in `tests/talk.test.ts`. Package 4 wrote the first letters and remarks (Castillo's); the rest come in packages 6 and 10. The playtest is still to come.
 
 ### 7.1 Scenes
 
@@ -233,6 +233,8 @@ Thoughts and lessons already share `LessonCond` and `holds()` in `src/state/less
 **Acceptance.** Every existing errand plays as a scene, with its rumours and clues spoken. No reward arrives as a toast alone. A playtest finds the screens faster to read, not slower.
 
 ## 8. Work package 4: the museum from anywhere
+
+**Status: done, 5 December 2026.** Built in `src/state/museum.ts`, with "Preserve for the museum" on the catch card and in the bag, Castillo's first errand and her letters in content; `docs/DECISIONS.md` entry 94 says where it differs from the text below. Tests in `tests/museum.test.ts`, including the acceptance: the Rio Negro wing finished and Old Gold's season clue learned without leaving the river. The playtest is still to come.
 
 **Problem.** Note 3 in section 2.
 

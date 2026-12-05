@@ -6,7 +6,7 @@ import type { Grade } from '../sim/catch';
 import type { NodeSave, TrapSave } from '../sim/world';
 import { inferObs } from './known';
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export interface KeptFish {
   uid: number;
@@ -234,6 +234,27 @@ const MIGRATIONS: Record<number, Migration> = {
   3: (s) => {
     // Thoughts arrived in v4: whatever this save would already have thought is marked as thought on load.
     (s.flags as Record<string, boolean>).syncThoughts = true;
+  },
+  4: (s) => {
+    // The specimen kit and Castillo's letters arrived in v5. A save that has donated has done her first
+    // errand in all but name: the kit comes by post. A wing already finished was paid and celebrated then.
+    const flags = (s.flags ??= {}) as Record<string, boolean>;
+    const guide = (s.guide ?? {}) as Record<string, GuideEntry>;
+    if (!flags.donated && !Object.values(guide).some((e) => e?.donated)) return;
+    const at = typeof s.lastSeen === 'number' ? s.lastSeen : 0;
+    const quests = (s.quests ??= {}) as Record<string, QuestSave>;
+    quests['castillo-1'] ??= { state: 'done', progress: 1 };
+    flags['kit-by-post'] = true;
+    const people = (s.people ??= {}) as Record<string, PersonSave>;
+    const castillo = (people.castillo ??= { lastTalkAt: at, heard: [], talkHeld: [] });
+    for (const k of ['meet', 'offer:castillo-1', 'done:castillo-1']) if (!castillo.heard.includes(k)) castillo.heard.push(k);
+    const letters = (s.letters ??= {}) as Record<string, { at: number }>;
+    for (const f of Object.keys(flags)) {
+      if (!f.startsWith('wing:') || !flags[f]) continue;
+      const region = f.slice(5);
+      letters[`wing-${region}`] ??= { at };
+      castillo.heard.push(`remark:party-${region}`);
+    }
   },
 };
 

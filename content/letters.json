@@ -1,1 +1,131 @@
-[]
+[
+  {
+    "id": "kit-by-post",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "kit-by-post"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "You have been carrying specimens to me the hard way. Here are jars, salt and labels."
+      },
+      {
+        "say": "Preserve a fish where you catch it and it is the museum's at once. One of each kind."
+      }
+    ],
+    "reward": {
+      "items": [
+        {
+          "item": "specimen-kit",
+          "qty": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "first-specimen",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "preserved"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Your first jar arrived. The salt held, and the label is in a good hand."
+      },
+      {
+        "say": "It has a place on the shelf already. Keep them coming."
+      }
+    ]
+  },
+  {
+    "id": "wing-castaway-island",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "wing:castaway-island"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "The Castaway Island wing is finished. Every kind, one of each, on the shelves. Here is what the museum owes you."
+      },
+      {
+        "say": "People come to see a finished wing, and they talk. One of them told me about Old Ironjaw. I wrote it down for you."
+      },
+      {
+        "say": "In the cool months, November to March, and never in the heat.",
+        "clue": "ironjaw:season"
+      }
+    ],
+    "reward": {
+      "coins": 720
+    }
+  },
+  {
+    "id": "wing-belize-cayes",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "wing:belize-cayes"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "The Cayes wing is finished. Every kind, one of each, on the shelves. Here is what the museum owes you."
+      },
+      {
+        "say": "People come to see a finished wing, and they talk. One of them told me about the Bishop. I wrote it down for you."
+      },
+      {
+        "say": "In the months the mangoes drop: June, July and August.",
+        "clue": "the-bishop:season"
+      }
+    ],
+    "reward": {
+      "coins": 1200
+    }
+  },
+  {
+    "id": "wing-rio-negro",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "wing:rio-negro"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "The Rio Negro wing is finished. Every kind, one of each, on the shelves. Here is what the museum owes you."
+      },
+      {
+        "say": "People come to see a finished wing, and they talk. One of them told me about Old Gold. I wrote it down for you."
+      },
+      {
+        "say": "As the water drops and then lies low, September to November, when the lagoon is cut off and crowded.",
+        "clue": "old-gold:season"
+      }
+    ],
+    "reward": {
+      "coins": 1320
+    }
+  }
+]

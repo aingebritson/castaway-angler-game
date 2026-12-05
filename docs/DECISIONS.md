@@ -305,6 +305,15 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - Toast rule: coins and things still toast ("Mr Alvarez pays you 40 coins."). Rumours, clues, recipes and flags arrive without one.
     - Saves from before: `people` is filled from the `met:` flags and the errands on record, so no one meets the player twice and no errand is offered again. `letters` and `trips` start empty.
 
+94. **The museum from anywhere** (work package 4; Andy's note 3: donating meant carrying a fresh fish to Port Esperanza, and Old Gold's season clue needed a trip back from the Amazon). Built in `src/state/museum.ts`; tests in `tests/museum.test.ts`. Where it differs from the spec's text, or fills it in:
+    - Castillo's first errand, "One of each kind", asks for one fish donated in person, so the player sees the museum before carrying jars. It needed a new errand goal, `donate`, counted by either way of giving. The kit is reusable: preserving uses up nothing.
+    - "Preserve for the museum" shows on the catch card and, as "Preserve", in the bag's Catch tab, for a kind in some wing that the museum does not yet have. Protected animals, bait creatures and sightings are never offered. A trap haul goes to the basket, and is preserved from there.
+    - A finished wing pays nothing on the spot. It sets the flag `wing:<region>`, and Castillo's letter `wing-<region>` arrives in the next town of any region, with the payment and the season clue written into it. Payments stay at 40 coins a specimen, now written in each letter (720, 1,200 and 1,320 coins). The validator holds that every wing has such a letter from the curator, waiting for that flag and paying, and that a clue sourced `museum:<region>` is said in it.
+    - "A letter thanks the player for the first specimen" means the first one preserved: one given in person is thanked to her face. The party is her remark `party-<region>` the next time the museum is opened.
+    - Saves from before (version 5): a save that has donated has Castillo's first errand marked done and gets the kit by post (letter `kit-by-post`). Wings already finished keep what they paid then: their letters and party remarks are marked as had. A save that never donated is unchanged.
+    - The region rule is already in section 16 of the improvement spec. Its legend check ("nothing from another region") lands with package 8: Old Ironjaw lives on the island and is named in port by design, and package 8 decides how that meets the rule.
+    - The kit's art is a placeholder (its glyph) until the next art pass; its prompt notes are in `items.json`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -322,4 +331,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - Flood pulse: `Region.water` (12 levels: low, rising, high, falling), `Region.waterNotes`, `Zone.water`, `scene.backgrounds` (per level), location unlock `{ type: 'water', levels }`.
 - `Region.voyage`; `Item.boat.waters` (regions a boat can be used in); `GatherNode.method` (`hand` or `net`); `CatchCtx.finder` reads `minGear.requiresFinder`.
 - Conversations (entry 93): `Beat` (`say` or `think`; `who`, `rumour`, `clue`), `Scene` (beats, or a plain line read as one beat). `Person.meet` (was `greeting`), `Person.remarks` (`Remark`: id, when, scene, once, priority), `Person.topics` (`Topic`: id, label, when, scene, again). `Quest.offer` and `Quest.done` are scenes. `Letter` (new, `content/letters.json`): from, when, scene, reward; a legend clue's `sourceQuestId` may be `letter:<id>`. Conditions `caught`, `since`, `clue`, `visited`, `away`, `carrying`, `letter`. Save: `people`, `letters`, `trips`; journal kind `letter`.
+- Museum (entry 94): errand goal `donate` { count }; item `specimen-kit`; letters `kit-by-post`, `first-specimen` and `wing-<region>`; flags `preserved`, `kit-by-post`. Save version 5.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

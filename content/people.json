@@ -75,6 +75,68 @@
     "idle": [
       "One of each kind. The best of each kind, if you can.",
       "Every wing we finish, somebody in town remembers a story."
+    ],
+    "remarks": [
+      {
+        "id": "party-castaway-island",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "wing:castaway-island"
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "think": "There are lanterns in the museum yard, and half the town is here."
+          },
+          {
+            "say": "The Castaway Island wing! Come in. Everyone wants to meet the one who filled it."
+          }
+        ]
+      },
+      {
+        "id": "party-belize-cayes",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "wing:belize-cayes"
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "think": "There are lanterns in the museum yard, and half the town is here."
+          },
+          {
+            "say": "The Cayes wing! Come in. Everyone wants to meet the one who filled it."
+          }
+        ]
+      },
+      {
+        "id": "party-rio-negro",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "wing:rio-negro"
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "think": "There are lanterns in the museum yard, and half the town is here."
+          },
+          {
+            "say": "The Rio Negro wing! Come in. Everyone wants to meet the one who filled it."
+          }
+        ]
+      }
     ]
   },
   {

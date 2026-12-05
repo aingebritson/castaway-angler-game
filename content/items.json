@@ -817,6 +817,14 @@
     "visualNotes": "A small hand net with a round wooden hoop, fine pale mesh bag and a short wooden handle."
   },
   {
+    "id": "specimen-kit",
+    "name": "Specimen kit",
+    "kind": "tool",
+    "glyph": "🫙",
+    "desc": "Jars, salt and labels from Abena Castillo. A fish preserved where it is caught belongs to the museum at once.",
+    "visualNotes": "A small canvas satchel open to show three glass specimen jars with screw lids, a cloth bag of coarse salt and a bundle of handwritten paper labels tied with string."
+  },
+  {
     "id": "prop-bait",
     "name": "Prop bait",
     "kind": "lure",

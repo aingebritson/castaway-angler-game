@@ -892,6 +892,11 @@ function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase): vo
 const GRADE_ORDER: Grade[] = ['small', 'average', 'large', 'trophy', 'record'];
 export const gradeAtLeast = (g: Grade, min: Grade): boolean => GRADE_ORDER.indexOf(g) >= GRADE_ORDER.indexOf(min);
 
+/** A specimen given to the museum, in person or preserved. */
+export function onDonateQuests(s: GameState, ctx: Ctx): void {
+  for (const { quest } of activeQuests(s, ctx)) if (quest.goal.type === 'donate') bump(s, ctx, quest.id, quest.goal.count);
+}
+
 function onReleaseQuests(s: GameState, ctx: Ctx, r: Reveal): void {
   for (const { quest } of activeQuests(s, ctx)) {
     const g = quest.goal;

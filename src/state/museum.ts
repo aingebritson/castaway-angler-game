@@ -1,13 +1,17 @@
 /**
  * The museum (spec section 9, M5): one specimen per species, a wing per region,
- * a trophy wall of personal bests, and badges. Completing a wing yields any
- * legendary clue whose source is that wing.
+ * a trophy wall of personal bests, and badges. A specimen is donated in person,
+ * or, with the specimen kit, preserved where it was caught (improvement spec,
+ * work package 4). A finished wing brings a letter from the curator with the
+ * payment and any legend clue the wing holds; the party waits for the next
+ * visit, as her remark.
  */
 import type { Content } from '../content/assemble';
-import { type Grade, gradeFor, sizePercentile } from '../sim/catch';
-import { type Ctx, type GameEvent, log, speciesCaught } from './actions';
-import { hear } from './talk';
+import { type Grade, formatLength, gradeFor, sizePercentile } from '../sim/catch';
+import { type Ctx, type GameEvent, type Reveal, has, log, onDonateQuests, speciesCaught } from './actions';
 import type { GameState } from './state';
+
+export const KIT = 'specimen-kit';
 
 /** Species that can be donated for a region's wing: kept animals, not protected ones or bait. */
 export function wingSpecies(content: Content, regionId: string): string[] {
@@ -38,40 +42,72 @@ export function wings(s: GameState, content: Content): WingStatus[] {
     });
 }
 
+/** Does the museum still want this kind: in a wing, and not yet given? */
+export function museumWants(s: GameState, content: Content, speciesId: string): boolean {
+  if (s.guide[speciesId]?.donated) return false;
+  return Object.keys(content.regions).some((r) => wingSpecies(content, r).includes(speciesId));
+}
+
+/** Can this fish be preserved for the museum now? */
+export function canPreserve(s: GameState, content: Content, speciesId: string): boolean {
+  return has(s, KIT) && museumWants(s, content, speciesId);
+}
+
 /** The specimen that would be donated: the biggest fresh one in the basket. */
 export function donatable(s: GameState, speciesId: string) {
   return s.creel.filter((f) => f.speciesId === speciesId).sort((a, b) => b.lengthCm - a.lengthCm)[0];
 }
 
+/**
+ * A specimen joins the collection. A wing it completes is marked; the curator's
+ * letter about it (content/letters.json, "wing-<region>") carries the payment and
+ * the legend clue, and arrives in the next town.
+ */
+function accession(s: GameState, ctx: Ctx, speciesId: string, how: 'donated to' | 'preserved for'): GameEvent[] {
+  const e = s.guide[speciesId];
+  e.donated = true;
+  s.flags.donated = true;
+  onDonateQuests(s, ctx);
+  const sp = ctx.content.species[speciesId];
+  const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }, { type: 'toast', text: `${sp.commonName} ${how} the museum.`, glyph: '🏛️', tone: 'good' }];
+  for (const w of wings(s, ctx.content)) {
+    if (!w.complete || !w.species.includes(speciesId) || s.flags[`wing:${w.regionId}`]) continue;
+    s.flags[`wing:${w.regionId}`] = true;
+    const region = ctx.content.regions[w.regionId];
+    log(s, ctx, 'quest', `The ${region.name} wing of the museum is complete: ${w.species.length} specimens.`);
+    events.push({ type: 'toast', text: `${region.name} wing complete.`, glyph: '🏛️', tone: 'good' });
+  }
+  return events;
+}
+
+/** Hand over a fresh fish from the basket, at the museum. */
 export function donate(s: GameState, ctx: Ctx, speciesId: string): GameEvent[] {
   const f = donatable(s, speciesId);
   const e = s.guide[speciesId];
   if (!f || !e || e.donated) return [];
   s.creel = s.creel.filter((x) => x.uid !== f.uid);
-  e.donated = true;
-  s.flags.donated = true;
+  return accession(s, ctx, speciesId, 'donated to');
+}
+
+function preserved(s: GameState, ctx: Ctx, speciesId: string, lengthCm: number): GameEvent[] {
   const sp = ctx.content.species[speciesId];
-  const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }, { type: 'toast', text: `${sp.commonName} donated to the museum.`, glyph: '🏛️', tone: 'good' }];
-  for (const w of wings(s, ctx.content)) {
-    if (!w.complete || !w.species.includes(speciesId) || s.flags[`wing:${w.regionId}`]) continue;
-    s.flags[`wing:${w.regionId}`] = true;
-    const region = ctx.content.regions[w.regionId];
-    const pay = 40 * w.species.length;
-    s.coins += pay;
-    s.stats.coinsEarned += pay;
-    log(s, ctx, 'quest', `The ${region.name} wing of the museum is complete: ${w.species.length} specimens. Abena Castillo pays ${pay} coins and throws a small party.`);
-    events.push({ type: 'toast', text: `${region.name} wing complete! +${pay} coins.`, glyph: '🏛️', tone: 'good' });
-    // At the party, somebody talks about a legend: said in a scene, and ticked on its checklist as it is said.
-    const curator = Object.values(ctx.content.locations).flatMap((l) => l.scene.hotspots).find((h) => h.kind === 'museum')?.ref;
-    for (const leg of Object.values(ctx.content.legendaries)) {
-      for (const c of leg.clues) {
-        const clue = `${leg.id}:${c.dimension}`;
-        if (c.sourceQuestId !== `museum:${w.regionId}` || s.clues.includes(clue) || !curator) continue;
-        events.push(hear(s, ctx, curator, `party:${w.regionId}`, [{ think: `At the party, someone tells me about ${leg.name}.` }, { say: c.text, who: 'stranger', clue }]));
-      }
-    }
-  }
-  return events;
+  s.flags.preserved = true;
+  log(s, ctx, 'catch', `Preserved a ${sp.commonName.toLowerCase()}, ${formatLength(lengthCm)}, for the museum.`, { speciesId, locationId: s.locationId });
+  return accession(s, ctx, speciesId, 'preserved for');
+}
+
+/** Preserve a fish as it is landed, with the specimen kit: it is the museum's at once. */
+export function preserve(s: GameState, ctx: Ctx, r: Reveal): GameEvent[] {
+  if (r.releaseOnly || r.bagged || !canPreserve(s, ctx.content, r.speciesId)) return [];
+  return preserved(s, ctx, r.speciesId, r.lengthCm);
+}
+
+/** Preserve a fish already in the basket. */
+export function preserveKept(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
+  const f = s.creel.find((x) => x.uid === uid);
+  if (!f || !canPreserve(s, ctx.content, f.speciesId)) return [];
+  s.creel = s.creel.filter((x) => x.uid !== uid);
+  return preserved(s, ctx, f.speciesId, f.lengthCm);
 }
 
 export interface Trophy {

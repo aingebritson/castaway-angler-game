@@ -297,7 +297,8 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     for (const c of l.clues) {
       const src = c.sourceQuestId;
       const cid = `${l.id}:${c.dimension}`;
-      const ok = src.startsWith('museum:') ? !!regions[src.slice(7)]
+      // A wing's clue is written into the curator's letter about that wing.
+      const ok = src.startsWith('museum:') ? !!letters.find((x) => x.id === `wing-${src.slice(7)}`)?.scene.some((b) => b.clue === cid)
         : src.startsWith('letter:') ? !!letters.find((x) => x.id === src.slice(7))?.scene.some((b) => b.clue === cid)
         : quests[src]?.reward.clues?.includes(cid);
       if (!ok) err(`legendary ${l.id}: clue "${c.dimension}" is not given by "${src}"`);
@@ -337,6 +338,22 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       seen.add(`topic:${t.id}`);
       checkWhen(t.when, `${where} topic ${t.id}`, true);
       checkScene(t.scene, `${where} topic ${t.id}`);
+    }
+  }
+  // Every museum wing has the curator's letter, sent once the wing is finished: it pays, and says the wing's clue.
+  const curator = Object.values(locations).flatMap((l) => l.scene.hotspots).find((h) => h.kind === 'museum')?.ref;
+  for (const r of Object.keys(regions)) {
+    const wing = occurrences.some((o) => {
+      const sp = species[o.speciesId];
+      return locations[o.locationId]?.regionId === r && sp && sp.kind !== 'sighting' && !sp.conservation.releaseOnly && !sp.gathersAs;
+    });
+    if (!wing || !curator) continue;
+    const l = letters.find((x) => x.id === `wing-${r}`);
+    if (!l) err(`region ${r}: no letter "wing-${r}" for its museum wing`);
+    else {
+      if (l.from !== curator) err(`letter ${l.id}: a wing's letter comes from the curator, ${curator}`);
+      if (!l.when.every((g) => g.some((c) => c.type === 'flag' && c.flag === `wing:${r}`))) err(`letter ${l.id}: must wait for the flag "wing:${r}"`);
+      if (!l.reward?.coins) err(`letter ${l.id}: a finished wing pays`);
     }
   }
   const seenLetters = new Set<string>();

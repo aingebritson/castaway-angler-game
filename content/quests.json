@@ -1119,5 +1119,33 @@
     "reward": {
       "coins": 500
     }
+  },
+  {
+    "id": "castillo-1",
+    "personId": "castillo",
+    "order": 1,
+    "title": "One of each kind",
+    "offer": "Bring me a fresh fish the museum does not have yet, and give it to me here. Then I will show you how to keep the next one yourself.",
+    "goal": {
+      "type": "donate",
+      "count": 1
+    },
+    "progressText": "Donate a fresh fish at the museum",
+    "done": [
+      {
+        "say": "There: number one. Now take these. Jars, salt and labels."
+      },
+      {
+        "say": "Preserve a fish where you catch it and it is the museum's at once. You need not carry it here. I will write when I have unpacked it."
+      }
+    ],
+    "reward": {
+      "items": [
+        {
+          "item": "specimen-kit",
+          "qty": 1
+        }
+      ]
+    }
   }
 ]

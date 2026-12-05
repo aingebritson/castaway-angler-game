@@ -10,6 +10,7 @@ import {
   fishKinds, setMethod, sunAt, trapHaul, trapPeek, trapSet, travel,
 } from '../state/actions';
 import { STAGE_NAMES, nextGoal, stage } from '../state/goals';
+import { canPreserve, preserveKept } from '../state/museum';
 import { type GameState, decodeSave, encodeSave } from '../state/state';
 import { FishArt, GRADE_LABEL, ItemIcon, Sheet, Switch, Tab } from './bits';
 import { useGame, useGameState, useTick } from './hooks';
@@ -76,12 +77,13 @@ export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; init
                   <div class="t">{sp.commonName}</div>
                   <div class="d">{formatLength(f.lengthCm)} · {formatWeight(f.weightG)} · <span class={`pill ${f.grade}`}>{GRADE_LABEL[f.grade]}</span></div>
                 </div>
+                {canPreserve(s, store.content, sp.id) && <button class="btn small gold" title="Preserve for the museum" onClick={() => store.run(preserveKept, f.uid)}>Preserve</button>}
                 {sp.kind === 'fish' && <button class="btn small alt" disabled={!knife} onClick={() => store.run(cleanFish, f.uid)}>Clean</button>}
                 <button class="btn small alt" onClick={() => store.run(releaseKept, f.uid)}>Release</button>
               </div>
             );
           })}
-          {s.creel.length > 0 && <p class="muted">Cleaning a fish gives cut bait and a bone. {knife ? '' : 'It needs a knife. '}Smoke fish on the rack at camp.</p>}
+          {s.creel.length > 0 && <p class="muted">Cleaning a fish gives cut bait and a bone. {knife ? '' : 'It needs a knife. '}Smoke fish on the rack at camp.{has(s, 'specimen-kit') ? ' Preserve one of a kind the museum still wants, and it is theirs at once.' : ''}</p>}
         </>
       )}
       {tab === 'larder' && (

@@ -7,6 +7,7 @@ import { rigFromPreset } from '../src/sim/simulate';
 import { type Ctx, addItem, cond, keepFish, recordCatch, releaseFish, travel } from '../src/state/actions';
 import { badges, donate, trophyWall, wingSpecies, wings } from '../src/state/museum';
 import { acceptQuest, buy, turnIn } from '../src/state/port';
+import { checkLetters } from '../src/state/talk';
 import { newGame } from '../src/state/state';
 
 const { content } = loadContentNode();
@@ -132,7 +133,7 @@ describe('biologist', () => {
 });
 
 describe('museum', () => {
-  it('wings hold kept species only, and completing one pays and gives a clue', () => {
+  it('wings hold kept species only, and completing one brings a letter that pays and gives a clue', () => {
     const island = wingSpecies(content, 'castaway-island');
     expect(island).toContain('albula-vulpes');
     expect(island).not.toContain('megalops-atlanticus');
@@ -152,6 +153,11 @@ describe('museum', () => {
     const w = wings(s, content).find((x) => x.regionId === 'castaway-island')!;
     expect(w.complete).toBe(true);
     expect(s.flags['wing:castaway-island']).toBe(true);
+    // Castillo writes: the letter waits for a town.
+    expect(s.coins).toBe(0);
+    s.locationId = 'port-esperanza';
+    checkLetters(s, ctx);
+    expect(s.letters['wing-castaway-island']).toBeDefined();
     expect(s.coins).toBe(40 * island.length);
     expect(s.clues).toContain('ironjaw:season');
     expect(badges(s, content).find((x) => x.id === 'curator')!.got).toBe(true);

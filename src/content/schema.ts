@@ -383,6 +383,8 @@ const QuestGoal = z.discriminatedUnion('type', [
   z.object({ type: z.literal('release'), speciesId: id, count: z.number().int().positive() }),
   z.object({ type: z.literal('have'), item: id }),
   z.object({ type: z.literal('visit'), locationId: id }),
+  /** Specimens given to the museum, in person or preserved where they were caught. */
+  z.object({ type: z.literal('donate'), count: z.number().int().positive() }),
 ]);
 
 const Reward = z.object({

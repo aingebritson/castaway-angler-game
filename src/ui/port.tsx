@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Hotspot } from '../content/schema';
 import { formatLength } from '../sim/catch';
 import { has } from '../state/actions';
-import { badges, donatable, donate, trophyWall, wings } from '../state/museum';
+import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
 import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
 import { ask, heardBeats, heardLabel, talk, topicsNow } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, Portrait, Sheet, Tab } from './bits';
@@ -250,7 +250,7 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
               </div>
             </div>
           ))}
-          <p class="muted">Bring a fresh one in your catch basket to donate it. Protected animals and bait are not collected. A finished wing pays, and people talk.</p>
+          <p class="muted">{has(s, KIT) ? 'Bring a fresh one in your catch basket, or preserve one where you catch it with the specimen kit.' : 'Bring a fresh one in your catch basket to donate it.'} Protected animals and bait are not collected. A finished wing pays, and people talk.</p>
         </>
       )}
       {tab === 'trophies' && (
