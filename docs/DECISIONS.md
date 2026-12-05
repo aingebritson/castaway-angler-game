@@ -254,6 +254,11 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - Raimundo's first errand sends you to Dona Socorro's floating market. Your first sale on the river sends you to Joelma's Casa do Pescador. Finishing Raimundo's errand brings in the orders board. Dr Prado still comes with the canoe. Seu Bené calls across from the next floating house once you bring in your first tucunaré.
     - The river had no thoughts of its own; it now has eight. They cover the arrival, each introduction, the pirarucu breathing beside the canoe, and Bené's jaraqui. That evening the castaway writes to Alvarez, who asked for a story, and mentions the lagoon mouth where something gold is said to live (Old Gold).
     - Sales and filled orders now also set a per-region flag (`sold:<region>`, `filledOrder:<region>`), so selling in the Cayes does not open the river town early. Hotspot conditions accept values containing colons.
+89. **Top gear holds every fish** (Andy's playtest, 4 December 2026: every bull shark and pirarucu hooked on the best gear was lost).
+    - Measured on the big-game rod, line and lever reel, the bot (which fights perfectly) landed 41% of bull sharks and 92% of pirarucu. Bull sharks pulled harder than the rig past about 230 cm, and a quarter grew longer than the large steel hook (260 cm), which counts as hopeless. Pirarucu sat near the limit, where a person has little margin. Goliath grouper, piraíba and tarpon were also overmatched at their largest.
+    - Seven species get a smaller `strengthFactor`, so the largest one ever rolled pulls 0.9 of the best rig (cubera snapper, goliath grouper, wahoo, bull shark, tarpon, pirarucu, piraíba). The large steel hook now holds fish to 400 cm. On the offshore rod (strength 14) the giants are still real fights and the biggest are still overmatched, so the last rod upgrade is what makes them sure.
+    - Legendaries keep their own pull: `fight.pullMult` (new, optional) multiplies a legendary's ratio. The Bishop's 1.41 keeps him above the best rig, as before.
+    - A test now fails if any fish outgrows the best rig or the biggest hook.
 
 ## Schema additions (spec section 11)
 
@@ -261,7 +266,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - `SourceRef.accessed` may be `"pending-review"`.
 - `Lesson` (new, `content/lessons.json`): title, glyph, lesson, effect, hint, requires, `after` (items made first), `triggers` (each `if` conditions plus its own `seen` words), `via` (the page that brings it), unlocks. `Page.lesson`. Save fields `opened` (counts when each lesson opened) and `stage` (a page due on the next cast). Location unlock condition `{ type: 'lesson' }`; hotspot conditions `know:<lesson>` and `recipe:<recipe>`. `balance.lessons.gapCasts`.
 - `Thought` (new, `content/thoughts.json`): lines, `when` (the lesson conditions plus `day`, `pages`, `know` and `flag`). Save v4 adds `thoughts`, `mind` and `days`.
-- `Legendary`: `fight.staminaMult`; clue `dimension` is one of where, when, season, bait, moon; `sourceQuestId` may be `museum:<region id>`.
+- `Legendary`: `fight.staminaMult`, `fight.pullMult`; clue `dimension` is one of where, when, season, bait, moon; `sourceQuestId` may be `museum:<region id>`.
 - Quest `reward.clues` lists `"<legendary id>:<dimension>"`; hotspot conditions accept `quest:<id>` (done).
 - `Zone`: `cast` (false for hand and trap-only zones), `blurb`.
 - `Location`: `blurb`, `solarTz` (real zone for sun maths when `tz` is `"device"`), `sightZones`, `map`, `scene.painter`; `kind` gains `camp` and `gather`.

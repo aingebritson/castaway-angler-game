@@ -528,7 +528,7 @@
     "desc": "A big circle hook for big baits and big fish.",
     "hook": {
       "minCm": 45,
-      "maxCm": 260,
+      "maxCm": 400,
       "sizeShift": 0.8
     }
   },

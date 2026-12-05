@@ -935,7 +935,7 @@
     "recordNote": "IGFA all-tackle record is 124 lb 12 oz (56.6 kg), from Garden Banks off Louisiana in 2007.",
     "fight": {
       "archetype": "bulldog",
-      "strengthFactor": 2.4,
+      "strengthFactor": 2.19,
       "stamina": 70
     },
     "silhouette": "snapper",
@@ -1096,7 +1096,7 @@
     "recordNote": "IGFA all-tackle record is 680 lb (308 kg), from Fernandina Beach, Florida, in 1961.",
     "fight": {
       "archetype": "bulldog",
-      "strengthFactor": 2.4,
+      "strengthFactor": 0.92,
       "stamina": 100
     },
     "silhouette": "grouper",
@@ -1163,7 +1163,7 @@
     "recordNote": "IGFA all-tackle record is 184 lb (83.5 kg), from Cabo San Lucas, Mexico, in 2005. FishBase gives 250 cm, which the length-weight set puts far above the record, so the game stops at 200 cm.",
     "fight": {
       "archetype": "runner",
-      "strengthFactor": 2.2,
+      "strengthFactor": 2.02,
       "stamina": 50
     },
     "silhouette": "wahoo",
@@ -1228,7 +1228,7 @@
     "recordNote": "The heaviest on record weighed 316.5 kg (IGFA, 2001).",
     "fight": {
       "archetype": "bulldog",
-      "strengthFactor": 3.0,
+      "strengthFactor": 0.85,
       "stamina": 110
     },
     "silhouette": "shark",

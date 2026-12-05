@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
-import { type CatchCtx, candidatePool, gradeFor, makeFishBite, planWait, resolveBite, rollLength, sizePercentile, weightFor } from '../src/sim/catch';
+import { type CatchCtx, candidatePool, fishPull, gradeFor, rigPower, makeFishBite, planWait, resolveBite, rollLength, sizePercentile, weightFor } from '../src/sim/catch';
 import { simulateFight, startFight, stepFight } from '../src/sim/fight';
 import { hashSeed, makeRng, normCdf, weighted } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
@@ -327,5 +327,25 @@ describe('simulator and gating', () => {
     const tarpon = r.zones[0].rows.find((x) => x.speciesId === 'megalops-atlanticus');
     expect(tarpon).toBeDefined();
     expect(tarpon!.landed).toBe(0);
+  });
+});
+
+describe('top gear', () => {
+  // Andy's playtest: every bull shark and pirarucu hooked on the best gear was lost.
+  // The big-game rod promises there is nothing in these waters it cannot hold: keep that true.
+  it('holds every species at its largest (legends are tested on their own)', () => {
+    const b = content.balance;
+    const best = rigFromPreset(content, 'master-live');
+    const power = rigPower(best);
+    const hooks = Object.values(content.items).filter((i) => i.hook).map((i) => i.hook!.maxCm);
+    const biggestHook = Math.max(...hooks);
+    const bad: string[] = [];
+    for (const sp of Object.values(content.species)) {
+      if (sp.kind === 'sighting' || sp.gathersAs || sp.fight.archetype === 'none' || !sp.lengthWeight) continue;
+      const ratio = fishPull(sp, weightFor(sp, sp.lengthCm.max, null), b) / power;
+      if (ratio > 0.95) bad.push(`${sp.id} pulls ${ratio.toFixed(2)} of the best rig at ${sp.lengthCm.max} cm`);
+      if (sp.lengthCm.max > biggestHook) bad.push(`${sp.id} grows to ${sp.lengthCm.max} cm, past the biggest hook (${biggestHook})`);
+    }
+    expect(bad).toEqual([]);
   });
 });

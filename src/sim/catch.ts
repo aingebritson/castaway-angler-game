@@ -331,7 +331,8 @@ export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
 export function legendaryBite(leg: Legendary, ctx: CatchCtx): FishBite {
   const species = ctx.content.species[leg.speciesId];
   const bite = makeFishBite(ctx, species, leg.lengthCm, weightFor(species, leg.lengthCm, null));
-  return { ...bite, grade: 'record', percentile: 1, legendaryId: leg.id, hookWindowS: ctx.content.balance.bite.hookWindowMaxS };
+  const ratio = bite.ratio * (leg.fight?.pullMult ?? 1);
+  return { ...bite, ratio, outcome: ratio > 1 ? 'overmatched' : bite.outcome, grade: 'record', percentile: 1, legendaryId: leg.id, hookWindowS: ctx.content.balance.bite.hookWindowMaxS };
 }
 
 /** Market price of one fish. */

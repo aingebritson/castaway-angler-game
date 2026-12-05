@@ -1474,7 +1474,7 @@
     "recordNote": "IGFA all-tackle record is 339 lb (about 154 kg), from Ecuador in 2010.",
     "fight": {
       "archetype": "jumper",
-      "strengthFactor": 2.4,
+      "strengthFactor": 1.17,
       "stamina": 110
     },
     "silhouette": "snook",
@@ -1630,7 +1630,7 @@
     "recordNote": "IGFA all-tackle record is 341 lb 11 oz (about 155 kg), from the Rio Solimões in Brazil.",
     "fight": {
       "archetype": "diver",
-      "strengthFactor": 2.6,
+      "strengthFactor": 1.25,
       "stamina": 120
     },
     "silhouette": "shark",

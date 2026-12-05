@@ -900,7 +900,7 @@
     "recordNote": "IGFA all-tackle record is 286 lb 9 oz (about 130 kg), from Guinea-Bissau in 2003.",
     "fight": {
       "archetype": "jumper",
-      "strengthFactor": 2.2,
+      "strengthFactor": 1.56,
       "stamina": 90
     },
     "silhouette": "tarpon",

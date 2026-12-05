@@ -348,8 +348,8 @@ export const Legendary = z.object({
     chancePerCast: z.number(),
   }),
   clues: z.array(z.object({ dimension: z.enum(['where', 'when', 'season', 'bait', 'moon']), text: z.string(), sourceQuestId: z.string() })),
-  /** Legendaries fight on far longer than their kind. */
-  fight: z.object({ staminaMult: z.number().positive() }).optional(),
+  /** Legendaries fight on far longer than their kind; pullMult makes one pull harder than its kind would at that size. */
+  fight: z.object({ staminaMult: z.number().positive(), pullMult: z.number().positive().optional() }).optional(),
 });
 
 const QuestGoal = z.discriminatedUnion('type', [

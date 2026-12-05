@@ -108,7 +108,8 @@
       }
     ],
     "fight": {
-      "staminaMult": 2
+      "staminaMult": 2,
+      "pullMult": 1.41
     }
   },
   {
