@@ -23,6 +23,8 @@ const RULES: Record<string, { w: number; h: number; alpha: boolean; trim: boolea
   map: { w: 1024, h: 1075, alpha: false, trim: false, max: 1024 },
   // untrimmed: the rod must stay on the frame's diagonal for the game to line it up
   rod: { w: 1024, h: 1024, alpha: true, trim: false, max: 512 },
+  // painted to its edges: the game frames it on the landing card and the trophy wall
+  legend: { w: 1536, h: 1024, alpha: false, trim: false, max: 1024 },
 };
 
 /**
@@ -88,11 +90,11 @@ const files = existsSync(inbox) ? readdirSync(inbox).filter((f) => /\.(png|jpe?g
 let ok = 0;
 for (const f of files) {
   // accept scene__beach.png and the easy-to-type scene_beach.png
-  const id = f.replace(/\.[^.]+$/, '').replace(/^(scene|specimen|item|portrait|map|rod)__?/, '$1/');
+  const id = f.replace(/\.[^.]+$/, '').replace(/^(scene|specimen|item|portrait|map|rod|legend)__?/, '$1/');
   const kind = id.split('/')[0];
   const rule = RULES[kind];
   if (!rule) {
-    console.log(`  skip ${f}: name must start with scene__, specimen__, item__, portrait__, map__ or rod__`);
+    console.log(`  skip ${f}: name must start with scene__, specimen__, item__, portrait__, map__, rod__ or legend__`);
     continue;
   }
   const img = sharp(join(inbox, f));

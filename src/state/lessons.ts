@@ -14,6 +14,7 @@
 import type { Content } from '../content/assemble';
 import type { Lesson, LessonCond, LessonTrigger } from '../content/schema';
 import { gradeFor, sizePercentile } from '../sim/catch';
+import { legendReached } from './legends';
 import { type Ctx, type GameEvent, fishKinds, has, log, placeState, sunAt } from './actions';
 import type { GameState } from './state';
 
@@ -106,6 +107,8 @@ export function holds(c: LessonCond, s: GameState, ctx: Ctx, base?: Base, scope?
       return c.item ? has(s, c.item) : s.creel.length > 0;
     case 'letter':
       return !!s.letters[c.id];
+    case 'legend':
+      return legendReached(s, ctx.content, c.id, c.stage) && (!c.fate || s.legends?.[c.id]?.fate === c.fate);
     case 'since': {
       // Only people remember when you last talked.
       if (!scope?.personId || !holds(c.cond, s, ctx, base, scope)) return false;

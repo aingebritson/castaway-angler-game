@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Beat } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { type Reveal, fishToBait, has, keepFish, releaseFish, creelLimit } from '../state/actions';
+import { keepLegend, legendRec, releaseLegend } from '../state/legends';
 import { canPreserve, museumWants, preserve } from '../state/museum';
 import { type SceneMsg, stampFor } from '../state/talk';
-import { FishArt, GRADE_LABEL, ItemIcon, Portrait } from './bits';
+import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait } from './bits';
 import { useGame, useGameState } from './hooks';
 
 /** The reveal: what came up, how big, and what to do with it. */
@@ -12,7 +13,6 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
   const { store } = useGame();
   const s = useGameState();
   const sp = store.content.species[reveal.speciesId];
-  const leg = reveal.legendaryId ? store.content.legendaries[reveal.legendaryId] : null;
   const knife = has(s, 'stone-knife') || has(s, 'fillet-knife');
   const full = s.creel.length >= creelLimit(s, store.content);
   const sized = !!sp.lengthWeight;
@@ -23,18 +23,18 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
     store.run(fn, reveal);
     onDone();
   };
+  if (reveal.legendaryId) return <LegendCard reveal={reveal} onDone={onDone} />;
   return (
     <div class="card-wrap">
       <div class="card">
         <div>
-          {leg && <span class="banner leg">Legendary</span>}
           {reveal.isNew && <span class="banner new">New species</span>}
           {reveal.isPB && <span class="banner pb">Personal best</span>}
           {reveal.releaseOnly && <span class="banner prot">Protected</span>}
         </div>
         <div class="art"><FishArt speciesId={sp.id} width={280} /></div>
-        <h2>{leg ? leg.name : sp.commonName}</h2>
-        <div class="sci">{leg ? sp.commonName + ' · ' : ''}{sp.scientificName}</div>
+        <h2>{sp.commonName}</h2>
+        <div class="sci">{sp.scientificName}</div>
         {sized && (
           <div class="measure">
             <div>{formatLength(reveal.lengthCm)}<small>Length ({sp.lengthCm.measure})</small></div>
@@ -74,6 +74,56 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
             {sp.kind === 'fish' && !knife && <p class="muted" style={{ marginBottom: 0 }}>Cutting bait needs a knife.</p>}
           </>
         )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A legend landed (improvement spec 12.5): his painting, his lore, his length against the largest of his kind on
+ * record, and the choice, with his story either way. Landed again after he was let go: no choice to make twice.
+ */
+function LegendCard({ reveal, onDone }: { reveal: Reveal; onDone(): void }) {
+  const { store } = useGame();
+  const s = useGameState();
+  const c = store.content;
+  const leg = c.legendaries[reveal.legendaryId!];
+  const sp = c.species[leg.speciesId];
+  const rec = legendRec(s, leg.id);
+  const again = rec.landed > 1;
+  const said = reveal.companion ? c.people[reveal.companion.personId] : null;
+  const share = Math.round((100 * reveal.lengthCm) / sp.lengthCm.max);
+  const act = (fn: typeof keepLegend) => {
+    store.run(fn, reveal);
+    onDone();
+  };
+  return (
+    <div class="card-wrap">
+      <div class="card">
+        <div><span class="banner leg">Legendary</span></div>
+        <div class="art"><LegendArt legendId={leg.id} width={280} /></div>
+        <h2>{leg.name}</h2>
+        <div class="sci">{sp.commonName} · {sp.scientificName}</div>
+        <div class="measure">
+          <div>{formatLength(reveal.lengthCm)}<small>Length ({sp.lengthCm.measure})</small></div>
+          <div>{formatWeight(reveal.weightG)}<small>Weight</small></div>
+        </div>
+        <div class="reveal-notes">
+          <span>{share >= 100 ? `Longer than the record for his kind, ${formatLength(sp.lengthCm.max)}` : `${share}% of the largest ${sp.commonName.toLowerCase()} on record, ${formatLength(sp.lengthCm.max)}`}</span>
+          {again && <span>Landed {rec.landed} times</span>}
+        </div>
+        {said && reveal.companion && <p class="said"><b>{said.name}</b> <span class="quote">{reveal.companion.text}</span></p>}
+        <p class="quote" style={{ fontSize: '15px', textAlign: 'left' }}>{leg.lore}</p>
+        {!again && leg.story && (
+          <>
+            <p class="legend-story"><b>Keep him</b>{leg.story.keep}</p>
+            <p class="legend-story"><b>Let him go</b>{leg.story.release}</p>
+          </>
+        )}
+        <div class="actions">
+          <button class="btn gold" onClick={() => act(keepLegend)}>Keep him</button>
+          <button class="btn alt" onClick={() => act(releaseLegend)}>{again ? 'Let him go again' : 'Let him go'}</button>
+        </div>
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { MONTH_NAMES, MOON_NAMES, displayTz, formatClock, formatDate, localTime,
 import { type Here, placeState, setNote, sunAt, togglePin } from '../state/actions';
 import { nextGoal } from '../state/goals';
 import { type Dim, type KnowFilter, type Known, type Part, whatDoIKnow } from '../state/known';
+import { legendRec, legendStage } from '../state/legends';
 import type { GameState, GuideEntry, JournalKind } from '../state/state';
 import { BAIT_LABEL, BAIT_ON, FishArt, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
@@ -328,6 +329,8 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
         <p class="quote" style={{ fontSize: '16px' }}>Something I have only been told about.</p>
       )}
 
+      {Object.values(c.legendaries).filter((l) => l.speciesId === sp.id).map((l) => <LegendBlock key={l.id} legendId={l.id} />)}
+
       {e.rumours.length > 0 && (
         <>
           <h3>What I have been told</h3>
@@ -375,17 +378,13 @@ const KIND_LABEL: Record<JournalKind, string> = {
   trap: 'Trap', quest: 'Errand', sighting: 'Sighting', travel: 'New place', clue: 'Legend', lesson: 'Learned', thought: 'Thought', letter: 'Letter',
 };
 
+// Legends live in the field guide, under their kind (improvement spec 12.6).
 const FILTERS: { id: string; label: string; test(k: JournalKind, pinned: boolean): boolean }[] = [
   { id: 'all', label: 'Everything', test: () => true },
   { id: 'pinned', label: '📌 Pinned', test: (_k, p) => p },
-  { id: 'catch', label: 'Catches', test: (k) => k === 'catch' || k === 'pb' || k === 'trap' },
-  { id: 'away', label: 'Got away', test: (k) => k === 'away' },
+  { id: 'catch', label: 'Catches', test: (k) => k === 'catch' || k === 'pb' || k === 'trap' || k === 'away' },
+  { id: 'stories', label: 'Stories', test: (k) => k === 'thought' || k === 'story' || k === 'page' || k === 'quest' || k === 'letter' },
   { id: 'rumour', label: 'Rumours', test: (k) => k === 'rumour' || k === 'clue' || k === 'sighting' },
-  { id: 'thought', label: 'Thoughts', test: (k) => k === 'thought' || k === 'story' },
-  { id: 'page', label: 'Their pages', test: (k) => k === 'page' },
-  { id: 'quest', label: 'Errands', test: (k) => k === 'quest' },
-  { id: 'letter', label: '✉️ Letters', test: (k) => k === 'letter' },
-  { id: 'legends', label: '✨ Legends', test: () => false },
   { id: 'know', label: '🎣 Know-how', test: () => false },
 ];
 
@@ -399,14 +398,13 @@ export function JournalPanel({ onClose }: { onClose(): void }) {
   const loc = c.locations[s.locationId];
   const deviceTz = store.ctx().deviceTz;
   const goal = nextGoal(s, c);
-  const entries = filter === 'legends' || filter === 'know' ? [] : [...s.journal].reverse().filter((e) => f.test(e.kind, !!e.pinned) && (!hereOnly || e.locationId === s.locationId));
-  const shown = FILTERS.filter((x) => (x.id !== 'quest' || s.flags.launched) && (x.id !== 'letter' || Object.keys(s.letters).length > 0) && (x.id !== 'legends' || s.clues.length > 0) && (x.id !== 'know' || s.lessons.length > 0));
+  const entries = filter === 'know' ? [] : [...s.journal].reverse().filter((e) => f.test(e.kind, !!e.pinned) && (!hereOnly || e.locationId === s.locationId));
+  const shown = FILTERS.filter((x) => x.id !== 'know' || s.lessons.length > 0);
   return (
     <Sheet title={s.flags.launched ? 'Captain’s log' : 'Journal'} sub="It writes itself. Pin what matters." onClose={onClose} tall
       tabs={<>{shown.map((x) => <Tab key={x.id} on={x.id === filter} onClick={() => setFilter(x.id)}>{x.label}</Tab>)}</>}>
-      {filter === 'legends' && <Legends />}
       {filter === 'know' && <KnowHow />}
-      {filter !== 'legends' && filter !== 'know' && <>
+      {filter !== 'know' && <>
       {goal && <div class="onmind"><b>On my mind</b>{goal.text}</div>}
       <div class="row" style={{ justifyContent: 'space-between' }}>
         <h3 style={{ margin: '4px 0' }}>Notes on {loc.name}</h3>
@@ -430,7 +428,7 @@ export function JournalPanel({ onClose }: { onClose(): void }) {
 }
 
 const DIMENSIONS: { id: string; label: string }[] = [
-  { id: 'where', label: 'Where' }, { id: 'when', label: 'Time of day' }, { id: 'season', label: 'Season' }, { id: 'moon', label: 'Moon and tide' }, { id: 'bait', label: 'Bait' },
+  { id: 'where', label: 'Where' }, { id: 'when', label: 'Time of day' }, { id: 'season', label: 'Best season' }, { id: 'moon', label: 'Moon and tide' }, { id: 'bait', label: 'Bait' },
 ];
 
 function KnowHow() {
@@ -452,42 +450,52 @@ function KnowHow() {
   );
 }
 
-function Legends() {
+const STAGE_LABEL = { heard: 'Heard of', seen: 'Seen', known: 'Known', hooked: 'Hooked', landed: 'Landed' } as const;
+
+/**
+ * A legend, under his kind in the field guide (improvement spec 12.6): how far the player has come with him, his
+ * lore, and the checklist of what is known. Nothing until his name is known.
+ */
+function LegendBlock({ legendId }: { legendId: string }) {
   const { store } = useGame();
   const s = useGameState();
   const c = store.content;
+  const l = c.legendaries[legendId];
+  const stage = legendStage(s, c, legendId);
+  if (!stage) return null;
+  const r = legendRec(s, legendId);
   const moon = moonIndex(store.ctx().now);
   const spring = [7, 0, 1, 3, 4, 5].includes(moon);
-  const known = Object.values(c.legendaries).filter((l) => s.clues.some((x) => x.startsWith(l.id + ':')));
+  const dims = DIMENSIONS.filter((d) => l.clues.some((x) => x.dimension === d.id));
+  const got = dims.filter((d) => s.clues.includes(`${l.id}:${d.id}`)).length;
+  const seen = Object.values(r.signs).reduce((a, n) => a + n, 0);
+  const label = r.fate === 'kept' ? 'On the wall' : r.fate === 'released' ? 'Landed, and let go' : STAGE_LABEL[stage];
+  const tally = [seen && `seen ${seen === 1 ? 'once' : `${seen} times`}`, r.hooked && `hooked ${r.hooked === 1 ? 'once' : `${r.hooked} times`}`, r.lost && `lost ${r.lost === 1 ? 'once' : `${r.lost} times`}`, r.landed && `landed ${r.landed === 1 ? 'once' : `${r.landed} times`}`].filter(Boolean);
   return (
-    <>
-      <p class="muted">Tonight: {MOON_NAMES[moon].toLowerCase()}, {spring ? 'big spring tides' : 'small neap tides'}.</p>
-      {known.map((l) => {
-        const caught = s.legendariesCaught.includes(l.id);
-        const dims = DIMENSIONS.filter((d) => l.clues.some((x) => x.dimension === d.id));
-        const got = dims.filter((d) => s.clues.includes(`${l.id}:${d.id}`)).length;
+    <div class="detail legend-plaque" style={{ marginTop: '10px' }}>
+      <div class="row" style={{ justifyContent: 'space-between' }}>
+        <b>✨ {l.name}</b>
+        <span class={`pill ${r.landed ? 'record' : ''}`}>{label}</span>
+      </div>
+      <p class="quote" style={{ fontSize: '14.5px' }}>{l.lore}</p>
+      {tally.length > 0 && <p class="muted" style={{ margin: '4px 0' }}>{tally.join(' · ').replace(/^./, (x) => x.toUpperCase())}.</p>}
+      <div class="muted" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', marginTop: '8px' }}>{got} of {dims.length} known</div>
+      {dims.map((d) => {
+        const clue = l.clues.find((x) => x.dimension === d.id)!;
+        const has = s.clues.includes(`${l.id}:${d.id}`);
         return (
-          <div key={l.id} class="detail" style={{ marginBottom: '12px' }}>
-            <b>{l.name}</b> {caught ? <span class="pill record">Landed</span> : <span class="muted">· {got} of {dims.length} known</span>}
-            <p class="quote" style={{ fontSize: '14.5px' }}>{l.lore}</p>
-            {dims.map((d) => {
-              const clue = l.clues.find((x) => x.dimension === d.id)!;
-              const has = s.clues.includes(`${l.id}:${d.id}`);
-              return (
-                <div key={d.id} class="row" style={{ alignItems: 'flex-start', margin: '6px 0' }}>
-                  <span style={{ width: '18px', flex: 'none' }}>{has ? '✔︎' : '◻︎'}</span>
-                  <div class="grow">
-                    <div class="muted" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase' }}>{d.label}</div>
-                    <div class={has ? 'quote' : 'muted'} style={{ fontSize: '14px' }}>{has ? clue.text : 'Unknown. Somebody, somewhere, knows.'}</div>
-                  </div>
-                </div>
-              );
-            })}
-            {got === dims.length && !caught && <p class="muted">You know everything there is to know. When it all holds at once, each cast has a chance. You will need gear that can hold him.</p>}
+          <div key={d.id} class="row" style={{ alignItems: 'flex-start', margin: '6px 0' }}>
+            <span style={{ width: '18px', flex: 'none' }}>{has ? '✔︎' : '◻︎'}</span>
+            <div class="grow">
+              <div class="muted" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase' }}>{d.label}</div>
+              <div class={has ? 'quote' : 'muted'} style={{ fontSize: '14px' }}>{has ? clue.text : 'Not yet known. Somebody may tell me, or the water may show me.'}</div>
+            </div>
           </div>
         );
       })}
-    </>
+      {dims.some((d) => d.id === 'moon') && <p class="muted">Tonight: {MOON_NAMES[moon].toLowerCase()}, {spring ? 'big spring tides' : 'small neap tides'}.</p>}
+      {got === dims.length && !r.landed && <p class="muted">Everything there is to know. When it all holds at once, each cast has a chance, and in his best season the best chance. You will need gear that can hold him.</p>}
+    </div>
   );
 }
 

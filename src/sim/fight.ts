@@ -2,7 +2,7 @@
  * The fight model (spec section 4). One control: hold to reel, release to give
  * line. Pure and steppable, so the simulator can fight ten thousand fish.
  */
-import type { Balance, Species, Zone } from '../content/schema';
+import type { Balance, LegendPhase, Species, Zone } from '../content/schema';
 import { type Rng, clamp, range } from './rng';
 
 export type Archetype = Species['fight']['archetype'];
@@ -50,6 +50,11 @@ export interface FightState {
   coverTime: number;
   /** The angler's sideways pull last step, -1..1, for the renderer. */
   steer: number;
+  /** A legend's fight in stages (improvement spec 12.4), and the one he is in; null for any other fish. */
+  phases: LegendPhase[] | null;
+  phaseIx: number;
+  /** The water's own cover, for the phases that do not bring their own. */
+  baseCover: FightState['cover'];
 }
 
 export interface FightSetup {
@@ -64,6 +69,8 @@ export interface FightSetup {
   staminaMult?: number;
   /** The water's cover, if any: only a fish that seeks it runs for it. */
   structure?: Structure;
+  /** A legend's fight phases: a run, jumps, a dive for cover, a second wind. */
+  phases?: LegendPhase[];
 }
 
 const SURGE: Record<Archetype, { every: [number, number]; length: [number, number]; mult: number }> = {
@@ -75,8 +82,15 @@ const SURGE: Record<Archetype, { every: [number, number]; length: [number, numbe
   none: { every: [99, 99], length: [0, 0], mult: 1 },
 };
 
+/** How close a legend comes, as a share of the line, before his last phase. */
+export const LEGEND_HOLD_OFF = 0.22;
+
+const coverOf = (st: Structure): NonNullable<FightState['cover']> => ({ dir: st.side === 'left' ? -1 : st.side === 'right' ? 1 : 0, pull: st.pull, kind: st.kind });
+
 export function startFight(setup: FightSetup, rng: Rng): FightState {
-  const a = setup.species.fight.archetype;
+  const phases = setup.phases?.length ? setup.phases : null;
+  const a = phases ? phases[0].archetype : setup.species.fight.archetype;
+  const baseCover = setup.structure && seeksCover(setup.species) ? coverOf(setup.structure) : null;
   return {
     archetype: a,
     ratio: setup.ratio,
@@ -96,12 +110,27 @@ export function startFight(setup: FightSetup, rng: Rng): FightState {
     outcome: 'fighting',
     side: range(rng, -0.3, 0.3),
     sideVel: 0,
-    cover: setup.structure && seeksCover(setup.species)
-      ? { dir: setup.structure.side === 'left' ? -1 : setup.structure.side === 'right' ? 1 : 0, pull: setup.structure.pull, kind: setup.structure.kind }
-      : null,
+    cover: phases?.[0].cover ? coverOf(phases[0].cover) : baseCover,
     coverTime: 0,
     steer: 0,
+    phases,
+    phaseIx: 0,
+    baseCover,
   };
+}
+
+/** A legend moves on to his next way of fighting: new rhythm, perhaps cover to make for, perhaps a second wind. */
+function enterPhase(s: FightState, ix: number, rng: Rng): void {
+  const p = s.phases![ix];
+  s.phaseIx = ix;
+  s.archetype = p.archetype;
+  s.cover = p.cover ? coverOf(p.cover) : s.baseCover;
+  s.coverTime = 0;
+  if (p.energy != null) s.energy = Math.max(s.energy, p.energy);
+  s.surge = 1;
+  s.surgeLeft = 0;
+  s.jumping = false;
+  s.nextSurge = range(rng, 0.3, 1.2);
 }
 
 /** Which way the cover lies from the fish right now: -1 left, 1 right, 0 none. */
@@ -185,9 +214,13 @@ export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng,
     s.dist += f.runSpeed * force * pace * dt;
   }
 
+  // A legend will not come in before his last stand: however hard he is reeled, he holds off at a distance.
+  if (s.phases && s.phaseIx < s.phases.length - 1) s.dist = Math.max(s.dist, LEGEND_HOLD_OFF);
+
   // The fish tires faster under tension.
   const tireScale = s.archetype === 'bulldog' ? 0.8 : 1;
   s.energy = clamp(s.energy - ((f.drainBase + f.drainTension * Math.min(1, s.tension)) / s.stamina) * tireScale * dt, 0, 1);
+  if (s.phases && s.phaseIx < s.phases.length - 1 && s.energy < s.phases[s.phaseIx].until) enterPhase(s, s.phaseIx + 1, rng);
 
   if (s.tension > f.redAt) s.redTime += dt;
   else s.redTime = Math.max(0, s.redTime - dt * 1.5);

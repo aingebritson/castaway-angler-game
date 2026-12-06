@@ -12,7 +12,81 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Items
 
+## item/specimen-kit
+
+Save as `art/inbox/item__specimen-kit.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Specimen kit. Jars, salt and labels from Abena Castillo. A fish preserved where it is caught belongs to the museum at once. A small canvas satchel open to show three glass specimen jars with screw lids, a cloth bag of coarse salt and a bundle of handwritten paper labels tied with string.
+```
+
+## item/ships-bell
+
+Save as `art/inbox/item__ships-bell.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Ship’s bell. The schooner’s bell, brought up from the weed by her bow: green brass, a clapper fused with rust, her name cast round the rim. A small brass ship’s bell, green with verdigris and crusted with dried weed and barnacles, its clapper rusted in place and lettering cast round the rim, too worn to read.
+```
+
+## item/tobacco-tin
+
+Save as `art/inbox/item__tobacco-tin.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Tobacco tin. A dented tobacco tin from Tobias’s shirt pocket. Inside, one folded sheet in a hand that crosses its sevens. A small flat oval tobacco tin, dented and rubbed bare at the corners, its paint worn to a faint red and gold, the lid slightly open on a folded, soft-edged sheet of paper.
+```
+
 # Portraits
+
+# Legends
+
+## legend/ironjaw
+
+Save as `art/inbox/legend__ironjaw.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
+
+Subject: Old Ironjaw, a legendary great barracuda (Sphyraena barracuda), 160 cm. A great barracuda that has hung off the drop-off at Rocky Point for longer than the wreck has been on the reef. His lower jaw is crusted with the rust of other people's hooks. A very old, very large great barracuda: long and heavy through the shoulders, darker grey-green on the back than a young fish, the black blotches on his lower flank faded almost away. His underslung lower jaw juts with long teeth, and four or five old rusted hooks hang from it, one trailing a frayed end of line. A pale, healed scar runs across his back behind the first dorsal fin, and the edges of his tail are worn. Behind him: the water at Rocky Point, drop-off.
+```
+
+## legend/the-bishop
+
+Save as `art/inbox/legend__the-bishop.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
+
+Subject: The Bishop, a legendary tarpon (Megalops atlanticus), 236 cm. A tarpon older than the town pier, silver gone to pewter, a scar across his gill plate. Port Esperanza has argued about him for sixty years. Nobody has ever brought him to a boat. Massive, elongate silver body covered in very large scales; dark blue-green back; large upturned mouth with a protruding bony lower jaw; single dorsal fin whose last ray is drawn out into a long filament; deeply forked tail. Behind him: the water at The Cut, channel mouth.
+```
+
+## legend/old-gold
+
+Save as `art/inbox/legend__old-gold.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
+
+Subject: Old Gold, a legendary speckled peacock bass (Cichla temensis), 95 cm. A speckled peacock bass in his gold: the spots long gone, three bars as dark as charcoal, a hump on his head like a closed fist. Every low water the guides at Barcelos swear he has boiled under the fallen tree at the mouth of the lagoon, and every low water somebody's popper comes back with the hooks straightened. Elongate, deep-shouldered cichlid; three broad dark vertical bars; black ocellus ringed in gold on the tail base; red eye; young fish and some adults spotted with pale dots; breeding fish golden-yellow with a hump on the head. Behind him: the water at Island Lagoon, lagoon mouth.
+```
 
 # Maps
 

@@ -552,33 +552,6 @@
           }
         ]
       }
-    ],
-    "takers": [
-      {
-        "speciesId": "sphyraena-barracuda",
-        "zones": [
-          "reef-edge",
-          "drop-off"
-        ],
-        "phases": [
-          "dawn",
-          "day",
-          "dusk"
-        ],
-        "preyCm": [
-          15,
-          50
-        ],
-        "perS": 0.003,
-        "sources": [
-          {
-            "title": "FishBase: Sphyraena barracuda",
-            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-            "accessed": "pending-review",
-            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
-          }
-        ]
-      }
     ]
   },
   {

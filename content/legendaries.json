@@ -5,6 +5,7 @@
     "name": "Old Ironjaw",
     "lore": "A great barracuda that has hung off the drop-off at Rocky Point for longer than the wreck has been on the reef. His lower jaw is crusted with the rust of other people's hooks.",
     "lengthCm": 160,
+    "visualNotes": "A very old, very large great barracuda: long and heavy through the shoulders, darker grey-green on the back than a young fish, the black blotches on his lower flank faded almost away. His underslung lower jaw juts with long teeth, and four or five old rusted hooks hang from it, one trailing a frayed end of line. A pale, healed scar runs across his back behind the first dorsal fin, and the edges of his tail are worn.",
     "spawn": {
       "locationId": "rocky-point",
       "zone": "drop-off",
@@ -41,12 +42,219 @@
       },
       {
         "dimension": "season",
-        "text": "In the cool months, November to March, and never in the heat.",
+        "text": "Best in the cool months, November to March; hardly ever in the heat.",
         "sourceQuestId": "museum:castaway-island"
       }
     ],
     "fight": {
-      "staminaMult": 3.5
+      "staminaMult": 3,
+      "phases": [
+        {
+          "archetype": "runner",
+          "until": 0.72,
+          "say": "He is going for open water, and taking my line with him."
+        },
+        {
+          "archetype": "jumper",
+          "until": 0.42,
+          "say": "Up he comes, and the old hooks in his jaw catch the light."
+        },
+        {
+          "archetype": "bulldog",
+          "until": 0.16,
+          "cover": {
+            "side": "right",
+            "kind": "reef",
+            "pull": 1.5
+          },
+          "say": "He has turned along the reef edge. Steer him off it."
+        },
+        {
+          "archetype": "runner",
+          "until": 0,
+          "energy": 0.3,
+          "say": "One more run, out of nowhere."
+        }
+      ]
+    },
+    "regions": [
+      "castaway-island",
+      "belize-cayes"
+    ],
+    "signs": [
+      {
+        "id": "shadow",
+        "kind": "shadow",
+        "zone": "drop-off",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "after": [
+          [
+            {
+              "type": "know",
+              "lesson": "rod"
+            }
+          ]
+        ],
+        "perMinute": 0.1,
+        "first": [
+          "Beyond the reef edge, where the rock drops into blue, there is a shadow longer than I am.",
+          "It hung there without moving, and then it was not there."
+        ],
+        "teaches": "where",
+        "taught": "That shadow is him: Ironjaw, off the drop-off, past where anything I can throw will reach."
+      },
+      {
+        "id": "jump",
+        "kind": "jump",
+        "zone": "drop-off",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "day"
+              ]
+            }
+          ]
+        ],
+        "after": [
+          [
+            {
+              "type": "know",
+              "lesson": "rod"
+            }
+          ]
+        ],
+        "perMinute": 0.05,
+        "first": [
+          "Something long came clear of the water off the drop-off and fell back flat.",
+          "The sound of it reached me a moment later, like a door shutting."
+        ],
+        "teaches": "when",
+        "taught": "Full daylight, and up he came. He likes the light at its hardest."
+      },
+      {
+        "id": "swirl",
+        "kind": "swirl",
+        "zone": "drop-off",
+        "after": [
+          [
+            {
+              "type": "know",
+              "lesson": "rod"
+            }
+          ]
+        ],
+        "perMinute": 0.11,
+        "first": [
+          "A swirl off the drop-off, wide as a table, and nothing in the middle of it when it closed."
+        ],
+        "teaches": "season",
+        "taught": "The water has gone cool and he is up near the top in it. These are his months."
+      },
+      {
+        "id": "follow",
+        "kind": "follow",
+        "zone": "reef-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "after": [
+          [
+            {
+              "type": "know",
+              "lesson": "rod"
+            }
+          ]
+        ],
+        "perMinute": 0.3,
+        "first": [
+          "A long shape came up behind my lure, close enough to count its teeth, and turned away at my feet.",
+          "Its jaw was ragged with old metal. It looked at the hook, and then at me, and thought less of us both."
+        ],
+        "teaches": "bait",
+        "taught": "He came the whole way in behind the spoon. Flash and speed: that is what he wants."
+      },
+      {
+        "id": "takes",
+        "kind": "takes",
+        "zone": "reef-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "after": [
+          [
+            {
+              "type": "know",
+              "lesson": "rod"
+            }
+          ]
+        ],
+        "perMinute": 0.25,
+        "first": [
+          "Half a {fish} came back.",
+          "The rest went off the reef edge inside something long and grey, and the water closed over it."
+        ]
+      }
+    ],
+    "story": {
+      "lost": [
+        [
+          "He came up once, close, before the line went: rusted hooks in his lower jaw, four or five, and a pale scar across his back.",
+          "He is still out there. So is my spoon."
+        ],
+        [
+          "Gone again. I counted the hooks this time, and one of them is mine.",
+          "I am not angry. I am a little angry."
+        ],
+        [
+          "I know that run now, and the jumps, and the turn along the reef.",
+          "He got away anyway. Next time I steer him off the reef sooner."
+        ]
+      ],
+      "keep": "Keep him, and he goes on the wall with every hook in his jaw, and nobody sees that shadow off the point again.",
+      "release": "Let him go, and there is a plaque with his length on it. He goes back to the drop-off, and someone else gets to see that shadow.",
+      "kept": [
+        "I counted the hooks in his jaw: forty-one, and two of them older than the rest, worn nearly through.",
+        "The drop-off is only deep water now. I keep looking at it anyway."
+      ],
+      "released": [
+        "He sank out of my hands slowly, and then he was a shadow, and then he was not.",
+        "Somebody else can lose a spoon to him now."
+      ],
+      "again": [
+        "Him again, with my old hook still in his jaw beside the rest.",
+        "I let him go again. We seem to have an arrangement."
+      ]
     }
   },
   {

@@ -8,12 +8,13 @@ import type { GatherNode, Hotspot, Item, Location, Phase } from '../content/sche
 import {
   type Bite, type Boost, type CatchCtx, type FishBite, type Grade, type Rig, type WaitPlan,
   type Cruiser, type SightReaction,
-  baitType, candidatePool, fishValue, formatLength, legendaryActive, legendaryBite, planWait, resolveBite, resolveHandCatch, sightReaction, sizeClass,
+  baitType, candidatePool, fishValue, formatLength, legendChance, legendaryBite, planWait, resolveBite, resolveHandCatch, sightReaction, sizeClass,
 } from '../sim/catch';
 import { type Rng, chance, makeRng, weighted } from '../sim/rng';
 import { type SunInfo, moonIndex, sunInfo } from '../sim/time';
 import { craftCheck, nodeOpen, pickProvisions, recipeView, refreshNode, resolveTrap, soakPhases, tablePick } from '../sim/world';
 import { noteObs } from './known';
+import { hearOf, legendAbroad, legendLanded, legendLost } from './legends';
 import { teach } from './lessons';
 import { type SceneMsg, leaving } from './talk';
 import { zonesNow } from './travel';
@@ -101,7 +102,7 @@ export function log(s: GameState, ctx: Ctx, kind: JournalKind, text: string, ext
   }
 }
 
-function entry(s: GameState, speciesId: string): GuideEntry {
+export function entry(s: GameState, speciesId: string): GuideEntry {
   return (s.guide[speciesId] ??= { state: 'rumoured', count: 0, released: 0, cells: {}, rumours: [], obs: {} });
 }
 
@@ -374,6 +375,7 @@ export function openBottle(s: GameState, ctx: Ctx): GameEvent[] {
   s.pagesFound = Math.max(s.pagesFound + 1, page.order);
   log(s, ctx, 'page', `${page.title}. ${page.text}`);
   for (const r of page.rumours) applyRumour(s, ctx, r);
+  for (const l of page.names) hearOf(s, ctx, l);
   teach(s, ctx, lesson, seen);
   if (page.bearing) log(s, ctx, 'story', 'A bearing. West-south-west, two days. There is somewhere to go.');
   return [{ type: 'page', pageId: page.id, lessonId: lesson.id, seen }];
@@ -425,9 +427,11 @@ export function rollBite(s: GameState, ctx: Ctx, zoneId: string, boost?: Boost):
   c.boost = boost;
   const b = ctx.content.balance;
   return withRng(s, (rng): Bite => {
+    // A legend takes when all his conditions hold, out of his best months now and then; a kept one is gone.
     for (const leg of Object.values(ctx.content.legendaries)) {
-      if (s.legendariesCaught.includes(leg.id)) continue;
-      if (legendaryActive(leg, c) && chance(rng, leg.spawn.chancePerCast || b.legendaryChance)) return legendaryBite(leg, c);
+      if (!legendAbroad(s, leg.id)) continue;
+      const p = legendChance(leg, c);
+      if (p > 0 && chance(rng, p)) return legendaryBite(leg, c);
     }
     if (s.stage) return { kind: 'junk', itemId: 'message-bottle' };
     let bite = resolveBite(c, rng);
@@ -491,10 +495,7 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   }
   const size = sp.lengthWeight ? `, ${formatLength(bite.lengthCm)}` : '';
   if (bite.legendaryId) {
-    const leg = ctx.content.legendaries[bite.legendaryId];
-    s.legendariesCaught.push(leg.id);
-    countEvent(s, `landed:${leg.id}`);
-    log(s, ctx, 'catch', `${leg.name}. ${formatLength(bite.lengthCm)} of ${sp.commonName.toLowerCase()}. I will not see its like again.`, { speciesId: sp.id });
+    legendLanded(s, ctx, bite.legendaryId, bite);
   } else if (isNew) {
     log(s, ctx, 'catch', `First ${sp.commonName.toLowerCase()}${size}, ${source === 'trap' ? 'from the trap' : source === 'hand' ? 'taken by hand' : source === 'net' ? 'in the net' : `at ${loc.name}`} at ${phase}.`, { speciesId: sp.id });
   } else if (isPB && (bite.grade === 'large' || bite.grade === 'trophy' || bite.grade === 'record')) {
@@ -579,8 +580,7 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
   e.cells[`seen:${s.locationId}`] = 'c';
   noteObs(e, 'seen', `${s.locationId}/${zoneId}`, sun.phase, sun.local.month, took);
   if (bite.legendaryId) {
-    const leg = ctx.content.legendaries[bite.legendaryId];
-    log(s, ctx, 'clue', `${leg.name}. I had him on, ${sizeClass(bite.lengthCm)} beyond anything, and then I did not. He is still out there.`, { speciesId: sp.id });
+    events.push(...legendLost(s, ctx, bite.legendaryId));
   } else if (bite.outcome !== 'auto') {
     const how = bite.tooBig && hookName ? `opened out the ${hookName} like wire` : reason === 'snapped' ? 'broke the line'
       : reason === 'cut' ? `ran into the ${zone?.structure?.kind ?? 'cover'} and cut me off` : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
@@ -594,7 +594,7 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
  * A predator took the fish on the line (spec section 11.4). The fish is gone and half of it comes back, the
  * predator goes in the guide as seen here, and the journal tells it. The first time in a region, a thought.
  */
-export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, takerId: string): GameEvent[] {
+export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, takerId: string, legend?: string): GameEvent[] {
   const events: GameEvent[] = [];
   const sp = ctx.content.species[bite.speciesId];
   const taker = ctx.content.species[takerId];
@@ -603,15 +603,18 @@ export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string
   if (!sp || !taker) return events;
   s.stats.lost++;
   countEvent(s, 'taken');
-  countEvent(s, `taken:${loc.regionId}`);
-  countEvent(s, `taken:${takerId}`);
+  // A legend's take is his sign, with its own words: it is not the region's first predator.
+  if (!legend) {
+    countEvent(s, `taken:${loc.regionId}`);
+    countEvent(s, `taken:${takerId}`);
+  }
   useBait(s, ctx);
   // Seen, in the place it hunts: the guide learns where, if not yet what it is like on the line.
-  events.push(...sighting(s, ctx, takerId, zoneId).filter((e) => e.type === 'sfx'));
-  const name = taker.commonName.toLowerCase();
+  if (!legend) events.push(...sighting(s, ctx, takerId, zoneId).filter((e) => e.type === 'sfx'));
+  const who = legend ?? `A ${taker.commonName.toLowerCase()}`;
   const knife = has(s, 'stone-knife') || has(s, 'fillet-knife');
-  log(s, ctx, 'away', `A ${name} took the ${sp.commonName.toLowerCase()} I was bringing in, in the ${zone?.name.toLowerCase() ?? 'water'}. I wound in the front half.${knife ? ' It made bait.' : ''}`, { speciesId: takerId });
-  events.push(toast(`A ${name} took it. Half came back.`, '🦈', 'warn'));
+  log(s, ctx, 'away', `${who} took the ${sp.commonName.toLowerCase()} I was bringing in, in the ${zone?.name.toLowerCase() ?? 'water'}. I wound in the front half.${knife ? ' It made bait.' : ''}`, { speciesId: takerId });
+  events.push(toast(`${who} took it. Half came back.`, legend ? '✨' : '🦈', 'warn'));
   if (knife) gain(s, ctx, 'cut-bait', 1, events);
   return events;
 }

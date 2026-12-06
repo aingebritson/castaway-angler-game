@@ -946,5 +946,26 @@
         }
       ]
     ]
+  },
+  {
+    "id": "ironjaw-named",
+    "order": 51,
+    "regionId": "castaway-island",
+    "lines": [
+      "Whatever hangs off the drop-off has a name. The other one called him Ironjaw, and left two hooks in him to prove it."
+    ],
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "ironjaw",
+          "stage": "seen"
+        },
+        {
+          "type": "pages",
+          "min": 6
+        }
+      ]
+    ]
   }
 ]

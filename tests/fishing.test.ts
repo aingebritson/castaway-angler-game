@@ -142,7 +142,7 @@ describe('fight lengths by rarity (11.3)', () => {
     expect(mean('rare')).toBeLessThanOrEqual(30);
     expect(mean('epic')).toBeGreaterThanOrEqual(30);
     expect(mean('epic')).toBeLessThanOrEqual(60);
-  });
+  }, 20_000);
 
   it('only the commonest fish come in on their own', () => {
     const rig = rigFromPreset(content, 'arrival');

@@ -437,6 +437,36 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Silhouettes** (spec 15): dolphins roll in pods of one to three with a fin height true to the kind, and the boto mostly alone, low and pink. Giant otters swim heads-up in groups and dive on a cycle, with a side-on otter shape for the guide.
     - **Sources**: the events and takers carry sources marked `pending-review`, as entry 2 describes. The validator now counts 43.
 
+99. **Before package 8: legend seasons, released legends and their portraits** (Andy's answers of 6 December 2026).
+    - **Seasons are best times**, not hard windows (spec 12.3). Out of season a legend still bites, far less often, and his signs show all year. The game runs on the real calendar, so a hard window could mean a wait of months: the Bishop's June to August, for a player who starts in December. The off-season multiplier is set in the sim against the spec's legend check: in season he comes within about an hour at his spot, and out of season within about a month of daily play. Clues say "best in…": Ironjaw's "never in the heat" and Castillo's season letter are reworded.
+    - **Released legends stay in the world.** Keeping one ends his story, with the mount on the trophy wall and the museum's specimen. Releasing one gives a plaque with his measurements, and his signs go on. He can be hooked and duelled again. A later landing earns a remark and a journal line, never the first landing's rewards twice.
+    - **Every legend gets a painted portrait** (`legend/<id>`), made in Andy's next art pass. Package 8 adds the prompt to `art:prompts`, and the framed species art stands in until the picture comes.
+    - Claude's calls, unless Andy objects. Tobias knowing the hand is already in place from package 6 (entry 96), so package 8 builds on it. Ironjaw's own take is the island's first predator take. The validator's sign and route rules are strict for Ironjaw and warnings for the Bishop and Old Gold until package 9.
+
+100. **The legend arc, with Old Ironjaw (work package 8, 6 December 2026).** Built as spec section 12 says, with the departures below. The stages and the choice are in `src/state/legends.ts`, the sign odds in `src/sim/legends.ts`, the signs and the duel in the fishing scene, and the card, plaque and guide block in the UI. The rules are in `src/content/assemble.ts` and the tests in `tests/legends.test.ts`.
+    - **Stages** are worked out from a per-legend record (`legends` in the save): when he was heard of, signs witnessed, hooked, lost, landed, his fate and his first landing. No save version bump: an older save that landed a legend is given a record on load, landed once and kept, because his story ended there in the old game.
+    - **Signs**:
+        - A sign's first words are lines on a thought card, not a Scene: the castaway is alone when he shows himself.
+        - A sign teaches its clue only once his name is known, and only when that condition held as it happened. A sign seen before he is named still counts for *seen*.
+        - Ironjaw's signs all wait for the bamboo rod. Shadow, jump and swirl show at the Rocky Point drop-off: the shadow by light, the jump in full day, the swirl at any hour. The follow and the take are at the reef edge, by light. The shadow teaches *where*, the jump *when*, the swirl *season* and the follow *bait*.
+        - His take does not count as the island's `taken:` lost fish: it is his sign, not a stranger. The Rocky Point barracuda taker is removed, so the only long grey thing that takes a fish there is him. The prey must be under 40% of his length.
+        - With his water in view, the first sign comes in about 4 minutes by day and 9 at night.
+    - **Best times**: `offSeasonMult` is 0.05, not the spec's 0.15. At 0.15 an out-of-season Ironjaw comes in under an hour, so the season would mean nothing. At 0.05: about 7 minutes of fishing in season, about 140 out of it.
+    - **The duel**:
+        - The light darkens to a vignette, the island hush comes down and a low drone comes up, and at the first jump his name is written across the water, letter by letter.
+        - His fight runs in four stages: a run, jumps that show the hooks, a sulk along the reef edge (cover on the right, to be steered off) and a second wind. The castaway says a line at each.
+        - A legend can't be landed before his last stage: until then the line holds him at least 0.22 of the way out. Without that he was landed in 35 s, before he had jumped. With stamina ×3 and a reef pull of 1.5, top gear lands him 94% of the time in about 93 s, and only 36% without steering. On graphite he always takes all the line, as before.
+        - *Hooked* remarks are said as *lost*: every hook ends in a loss or a landing, and the landing has its own.
+    - **Afterward**:
+        - Keep him is still offered on a later landing of a released legend, and ends his story then.
+        - A legend landing updates the species personal best, like any catch.
+        - The plaque goes under his kind's wing in the museum. A kept legend is framed on the trophy wall.
+        - The validator's *landed* rule wants a remark that holds whichever his fate: Reyes and Castillo have their own for a released Ironjaw.
+        - Letters to people in other regions wait for packages 9 and 10, when there are other regions' people who know him.
+    - **Where legends show**: zone labels get ✦ once *where* is known, and ✦✦ when every known condition holds now. The second needs at least one known condition besides *where*. The log's tabs are now Everything, Pinned, Catches, Stories, Rumours and Know-how, and the Legends tab is gone: the legend shows in its species' guide entry.
+    - **Writing**: the lint knows legend conditions (his name is not said before he is heard of), and gathers sign words, story words and the fight's stage lines as the castaway's. The jump's taught words were reworded after the playtest: he came up in full daylight, not at midday.
+    - **Art**: the `legend/<id>` rule, the prompt block and the style sheet's legend portrait are in place. Until Andy's pictures come, the species art stands in a frame on a pale wash.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.

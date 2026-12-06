@@ -209,10 +209,13 @@ function fromCond(content: Content, c: LessonCond): Known {
     case 'since':
       return fromCond(content, c.cond);
     case 'count': {
-      // "landed:<legend>" and "lost:<legend>": the player has had the legend on the line.
+      // "landed:<legend>", "lost:<legend>" and the like: the player has had the legend on the line.
       const [kind, id] = c.key.split(':');
-      return known({ legends: (kind === 'landed' || kind === 'lost') && content.legendaries[id] ? [id] : [] });
+      return known({ legends: ['landed', 'lost', 'hooked', 'kept', 'released'].includes(kind) && content.legendaries[id] ? [id] : [] });
     }
+    case 'legend':
+      // Any stage but seen means his name is known: a shadow alone has no name.
+      return known({ legends: c.stage === 'seen' || !content.legendaries[c.id] ? [] : [c.id] });
     case 'pages': {
       // The pages found by then, and every legend they name.
       const read = content.pages.filter((p) => p.order <= c.min).map((p) => p.text).join(' ');
@@ -300,6 +303,24 @@ export function gatherLines(content: Content): Line[] {
   for (const th of content.thoughts) {
     const k = fromWhen(content, known({ regions: [th.regionId] }), th.when);
     th.lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `thought ${th.id}`, known: k }));
+  }
+  // A legend's signs and story, in the castaway's words. A sign's first words come before his name may be known;
+  // its taught words and his story come after.
+  for (const leg of Object.values(content.legendaries)) {
+    const region = content.locations[leg.spawn.locationId]?.regionId;
+    const base = known({ regions: region ? [region] : [] });
+    const named = merge(known({ regions: region ? [region] : [] }), known({ legends: [leg.id] }));
+    for (const g of leg.signs) {
+      const k = g.after ? fromWhen(content, base, g.after) : base;
+      g.first.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} sign ${g.id}`, known: k }));
+      if (g.taught) out.push({ speaker: CASTAWAY, text: g.taught, where: `legend ${leg.id} sign ${g.id} taught`, known: named });
+    }
+    const st = leg.story;
+    if (st) {
+      const lines = [...st.lost.flat(), st.keep, st.release, ...st.kept, ...st.released, ...st.again];
+      lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} story`, known: named }));
+    }
+    for (const p of leg.fight?.phases ?? []) if (p.say) out.push({ speaker: CASTAWAY, text: p.say, where: `legend ${leg.id} fight`, known: named });
   }
   for (const r of Object.values(content.regions)) {
     if (r.voyage) out.push({ speaker: CASTAWAY, text: r.voyage, where: `region ${r.id} voyage`, known: known({ regions: [r.id] }) });

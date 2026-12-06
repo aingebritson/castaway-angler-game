@@ -33,6 +33,7 @@ const TYPE = {
   portrait: block('Portrait'),
   map: block('Map'),
   rod: block('Rod in hand'),
+  legend: block('Legend portrait'),
 };
 
 const where = (x: number, y: number) =>
@@ -151,6 +152,19 @@ for (const p of Object.values(content.people)) {
   const at = content.locations[p.locationId];
   const home = at ? ` in ${at.name}, a ${lower(at.habitat)}` : '';
   add(`portrait/${p.id}`, 'portrait', [`Subject: ${p.name}, ${lower(p.role)}${home}.`, p.visualNotes].filter(Boolean).join(' '));
+}
+
+out.push('# Legends', '');
+// One fish, not a kind: his own marks, and the water he lives in, painted to the edges for a frame
+for (const l of Object.values(content.legendaries)) {
+  const sp = content.species[l.speciesId];
+  const home = content.locations[l.spawn.locationId];
+  const water = home?.zones.find((z) => z.id === l.spawn.zone);
+  add(`legend/${l.id}`, 'legend', [
+    `Subject: ${l.name}, a legendary ${sp.commonName.toLowerCase()} (${sp.scientificName}), ${l.lengthCm} cm. ${l.lore}`,
+    l.visualNotes ?? sp.visualNotes,
+    home ? `Behind him: the water at ${home.name}${water ? `, ${lower(water.name)}` : ''}.` : '',
+  ].filter(Boolean).join(' '));
 }
 
 out.push('# Maps', '');

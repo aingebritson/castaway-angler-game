@@ -1,12 +1,14 @@
 /** Port screens: fish market, shops, the orders board and people. */
 import { useEffect, useState } from 'preact/hooks';
 import type { Hotspot } from '../content/schema';
-import { formatLength } from '../sim/catch';
+import { formatLength, formatWeight } from '../sim/catch';
+import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
+import { legendsLanded } from '../state/legends';
 import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
 import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
 import { ask, heardBeats, heardLabel, talk, topicsNow } from '../state/talk';
-import { FishArt, GRADE_LABEL, ItemIcon, Portrait, Sheet, Tab } from './bits';
+import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
 
 export type PortPanel = { kind: 'npc' | 'shop' | 'board' | 'market' | 'museum'; ref: string };
@@ -223,6 +225,10 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
   const ws = wings(s, c).filter((w) => w.species.some((id) => s.guide[id]) || w.regionId === c.locations[s.locationId].regionId);
   const wall = trophyWall(s, c);
   const bs = badges(s, c);
+  // Legends landed: a plaque under their wing either way, and a frame on the wall for the one kept (improvement spec 12.5).
+  const landed = legendsLanded(s, c);
+  const mounted = landed.filter((x) => x.rec.fate === 'kept');
+  const when = (at: number, locationId: string) => formatDate(at, displayTz(c.locations[locationId] ?? c.locations[s.locationId], store.ctx().deviceTz));
   return (
     <Sheet title="Museum" sub="Natural history of the coast, one specimen at a time." onClose={onClose} tall
       tabs={<>
@@ -252,6 +258,13 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
                   );
                 })}
               </div>
+              {landed.filter((x) => c.locations[x.leg.spawn.locationId]?.regionId === w.regionId).map(({ leg, rec }) => (
+                <div key={leg.id} class="legend-plaque">
+                  <div class="t">✨ {leg.name}</div>
+                  {rec.first && <div class="d">{c.species[leg.speciesId].commonName}, {formatLength(rec.first.lengthCm)}, {formatWeight(rec.first.weightG)}. Landed at {c.locations[rec.first.locationId]?.name}, {when(rec.first.at, rec.first.locationId)}.</div>}
+                  <div class="muted">{rec.fate === 'kept' ? 'Mounted on the trophy wall.' : rec.fate === 'released' ? `Released alive${rec.landed > 1 ? `, and landed again ${rec.landed === 2 ? 'once' : `${rec.landed - 1} times`} since` : ''}. He is still out there.` : ''}</div>
+                </div>
+              ))}
             </div>
           ))}
           <p class="muted">{has(s, KIT) ? 'Bring a fresh one in your catch basket, or preserve one where you catch it with the specimen kit.' : 'Bring a fresh one in your catch basket to donate it.'} Protected animals and bait are not collected. A finished wing pays, and people talk.</p>
@@ -259,7 +272,14 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
       )}
       {tab === 'trophies' && (
         <>
-          {!wall.length && <p class="quote muted">An empty wall, waiting.</p>}
+          {!wall.length && !mounted.length && <p class="quote muted">An empty wall, waiting.</p>}
+          {mounted.map(({ leg, rec }) => (
+            <div key={leg.id} class="legend-plaque" style={{ textAlign: 'center' }}>
+              <LegendArt legendId={leg.id} width={240} />
+              <div class="t" style={{ marginTop: '8px' }}>✨ {leg.name}</div>
+              {rec.first && <div class="d muted">{formatLength(rec.first.lengthCm)} · {c.locations[rec.first.locationId]?.name} · {when(rec.first.at, rec.first.locationId)}</div>}
+            </div>
+          ))}
           {wall.map((t) => (
             <div class="item" key={t.speciesId}>
               <div class="ic" style={{ width: '66px' }}><FishArt speciesId={t.speciesId} width={60} /></div>

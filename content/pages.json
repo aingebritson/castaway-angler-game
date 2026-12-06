@@ -64,7 +64,10 @@
       "barracuda-edge",
       "nassau-point"
     ],
-    "lesson": "lure"
+    "lesson": "lure",
+    "names": [
+      "ironjaw"
+    ]
   },
   {
     "id": "page-7",

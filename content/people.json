@@ -355,6 +355,41 @@
             "say": "Whatever he has told you about the Cut, believe about half of it. It will be the more important half."
           }
         ]
+      },
+      {
+        "id": "ironjaw-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You have seen him off the point, then. I can always tell: a man who has seen Old Ironjaw comes in and asks me, very casually, what a boat costs."
+          },
+          {
+            "say": "The skiff is nine hundred, and she will get you there, and I make no promises whatever about getting you back with him."
+          }
+        ]
       }
     ],
     "topics": [
@@ -818,6 +853,59 @@
         "scene": [
           {
             "say": "Dr Reyes asked for my slips again: eighteen years of them, in shoeboxes. Only person who ever reads them."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "Saw him. Length?"
+          },
+          {
+            "say": "Measure the shadow against something next time: a rock, a gull, the wreck. Need a number. Stories, I have forty-three."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-again",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 2
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Ironjaw, second time on my slip. Same scar, same jaw, one more hook. Board says once. Changing it to twice."
           }
         ]
       }
@@ -1373,6 +1461,44 @@
             "say": "She want the tin too, thirty-five years she want it. She can keep on wanting."
           }
         ]
+      },
+      {
+        "id": "ironjaw-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You see him, boy? Shadow on the drop, long as a dory, and he no move a fin?"
+          },
+          {
+            "think": "He nodded slowly, as if I had told him a man he knew was still alive."
+          },
+          {
+            "say": "Fish come, fish go. That one stay."
+          }
+        ]
       }
     ],
     "topics": [
@@ -1886,6 +2012,41 @@
             "say": "Has Tobias got to the twenty-pound snapper yet? Marisol has the slip, and she brings it out at every wedding, and it’s the best entertainment in town."
           }
         ]
+      },
+      {
+        "id": "ironjaw-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You saw Old Ironjaw? Tobias told Reyes and Reyes told me before you even had your hat off, so don’t look surprised."
+          },
+          {
+            "say": "Everybody sees him once, eh-heh. It’s the second time that costs you a boat. Grunts are a dollar fifty today."
+          }
+        ]
       }
     ],
     "topics": [
@@ -2324,6 +2485,63 @@
             "say": "Delphine says she has never bought a Nassau grouper in her life. Delphine says a great many things."
           }
         ]
+      },
+      {
+        "id": "ironjaw-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You saw him? How long, roughly, and was there a scar, and did he come up for air or just hang there? Sorry. Sorry, I’m writing it down."
+          },
+          {
+            "say": "If he has a scar across the back, he’s in a report from 1983, and if he’s the fish in that report, he’s far too old, and I love him already."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "priority": 10,
+        "scene": [
+          {
+            "say": "You let him go. You let Old Ironjaw go, and he swam off, and he’s still out there being impossible."
+          },
+          {
+            "say": "Can I put him in the report as alive? I’ve never been able to write that about him before."
+          }
+        ]
       }
     ],
     "topics": [
@@ -2664,6 +2882,16 @@
           {
             "say": "Old Ironjaw, landed, after eighty years. I shall have to write him a label, and I find that my hand is not quite steady."
           }
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
         ]
       },
       {
@@ -2851,6 +3079,63 @@
           },
           {
             "say": "He sits on that crate where I can see him from my window. I believe it is deliberate."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You have seen the barracuda at the point. Please, sit down a moment: I should like the date and the hour, and which side of the wreck."
+          },
+          {
+            "say": "The labels say \"no\" three times. If you have seen him, then somebody ought to write down \"yes\"."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "ironjaw",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "priority": 10,
+        "scene": [
+          {
+            "say": "I understand that Old Ironjaw went back into the sea, and by your hand. I have written a plaque instead of a label: length, date, released alive at the point."
+          },
+          {
+            "say": "It is the first plaque in the museum for a fish that is not in the museum. I find that I prefer it."
           }
         ]
       }

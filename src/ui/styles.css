@@ -208,6 +208,8 @@ textarea.note { width: 100%; min-height: 64px; border-radius: 10px; border: 1px 
 .pin-btn.here .d { border-color: var(--coral); }
 .pin-btn.goal .d { box-shadow: 0 0 0 4px var(--gold), 0 2px 6px rgba(0,0,0,.35); }
 .pin-btn.locked .d { filter: grayscale(1); opacity: .6; }
+.pin-btn .d { position: relative; }
+.pin-btn .d .leg { position: absolute; right: -8px; top: -8px; font-size: 15px; font-style: normal; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
 .pin-btn .l { font-size: 11px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); white-space: nowrap; }
 
 /* cards */
@@ -354,3 +356,32 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
 .bubble .ic { flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.35); border: 2px solid rgba(245,236,214,.95); }
 .bubble p { margin: 0; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: rgba(245,236,214,.94); color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.3; box-shadow: 0 3px 12px rgba(0,0,0,.28); }
 .bubble p b { display: block; font-family: system-ui, sans-serif; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1px; }
+
+/* A legend's painting in its frame: the landing card, the trophy wall, the museum plaque. */
+.legend-frame {
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #8a6a3a, #c9a25e 40%, #7a5a2c 75%, #b48c4c);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 240, 200, 0.35);
+}
+.legend-frame img, .legend-wash { border-radius: 2px; }
+.legend-wash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 40% 35%, #3f6a80, #1d3446 70%, #142533);
+}
+.legend-story { font-size: 14.5px; text-align: left; margin: 6px 0; }
+.legend-story b { display: block; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.legend-plaque {
+  border: 1px solid rgba(160, 120, 60, 0.45);
+  background: linear-gradient(180deg, rgba(201, 162, 94, 0.16), rgba(201, 162, 94, 0.06));
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+.legend-plaque .t { font-weight: 700; }
+.legend-checklist { list-style: none; padding: 0; margin: 6px 0; }
+.legend-checklist li { padding: 3px 0; }
+.legend-checklist li.unknown { color: var(--ink-soft); }

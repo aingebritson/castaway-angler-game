@@ -18,6 +18,7 @@ const wanted: string[] = [
   ...Object.keys(content.items).map((id) => `item/${id}`),
   ...Object.values(content.locations).map((l) => l.scene.background),
   ...Object.keys(content.people).map((id) => `portrait/${id}`),
+  ...Object.keys(content.legendaries).map((id) => `legend/${id}`),
 ];
 const missingArt = wanted.filter((id) => !manifest[id]);
 

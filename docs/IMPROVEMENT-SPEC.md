@@ -82,7 +82,7 @@ What "better" means, and how each is checked.
 | 5 | Writing standard and voices ✔︎ | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
 | 6 | Rewrite: the island pages and the Cayes ✔︎ | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
 | 7 | The fishing moment ✔︎ | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
-| 8 | The legend arc, with Old Ironjaw | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
+| 8 | The legend arc, with Old Ironjaw ✔︎ | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
 | 9 | The story spine: the list, the Bishop, Old Gold, named fish | Content, small engine | 8 | All three legends have full arcs; named fish in each region |
 | 10 | Rewrite: the Rio Negro | Content | 3, 5, 7 | No clones; Raimundo rides in the canoe; distinct errand shapes |
 | 11 | Region standard into the spec | Docs, tests | all | `docs/SPEC.md` updated; region contract test passes for all three regions |
@@ -413,6 +413,8 @@ On arrival gear, the first place you can fish in a region must have at least fou
 
 ## 12. Work package 8: the legend arc, with Old Ironjaw
 
+**Status: done, 6 December 2026.** Stages, signs, best times, the duel, the landing card with its choice, the plaque and the wall, the guide block, the map and zone marks, and the log's new tabs are built, with Old Ironjaw written from the island to the town. `docs/DECISIONS.md` entry 100 says where it differs from the text below. Tests are in `tests/legends.test.ts`.
+
 ### 12.1 Stages
 
 Every legend moves through stages, saved per legend:
@@ -450,7 +452,7 @@ type Sign = {
 
 ### 12.3 Seasons as best times
 
-`spawn.months` becomes the months he is most often there. Outside them the chance per cast is multiplied by `balance.legends.offSeasonMult` (proposal 0.15), and signs happen all year. The checklist says "best in…". This keeps the real seasons and the clue text, and stops a legend vanishing for nine months. (Open decision, section 18; the alternative is to keep hard windows.)
+`spawn.months` becomes the months he is most often there. Outside them the chance per cast is multiplied by `balance.legends.offSeasonMult` (proposal 0.15), and signs happen all year. The checklist says "best in…". This keeps the real seasons and the clue text, and stops a legend vanishing for nine months. (Decided: best times, decisions entry 99.)
 
 ### 12.4 The duel
 
@@ -463,7 +465,7 @@ type Sign = {
 - A full card for the landing, with his lore, his length against the species record, and the keep or release choice framed as a choice with a story either way.
 - Every person in the region has a remark for it; people in other regions hear by letter.
 - A thought card, a framed place on the trophy wall, and a plaque in the museum wing.
-- Optional art: `legend/<id>`, a painted portrait of the individual fish, used on the card, the plaque and the guide. Until it exists, the species art with a frame.
+- Art: `legend/<id>`, a painted portrait of the individual fish, used on the card, the plaque and the guide, made in the next art pass (decisions entry 99). Until it exists, the species art with a frame.
 
 ### 12.6 Where legends show
 
@@ -621,8 +623,8 @@ A reviewer agent is given all of a region's spoken lines with the speakers' name
 None of these block package 1. Packages that need an answer say so.
 
 - [x] **The other castaway** (package 9): his name; who he was to Tobias (stranger, mentor, father); whether he is alive; whether his list is the spine across regions. *Tobias's father, long dead, never named; the list is the spine (decisions entry 96).*
-- [ ] **Legend seasons** (package 8): best times with a small off-season chance (recommended), or hard windows as now.
-- [ ] **After landing a legend** (package 8): caught once per save as now, or released legends can be met again.
+- [x] **Legend seasons** (package 8): best times with a small off-season chance (recommended), or hard windows as now. *Best times (decisions entry 99).*
+- [x] **After landing a legend** (package 8): caught once per save as now, or released legends can be met again. *Released legends stay in the world; keeping one ends his story (decisions entry 99).*
 - [ ] **Companions** (package 7): Raimundo always in the canoe, or hired per trip. *Tobias rides first, at the Town Pier (decisions entry 98); the canoe waits for package 10.*
 - [ ] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96); the river's still open.*
 - [ ] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers.

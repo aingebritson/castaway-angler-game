@@ -15,6 +15,9 @@ export class GameAudio {
   private reelOsc: OscillatorNode | null = null;
   private noise: AudioBuffer | null = null;
   private crickets: GainNode | null = null;
+  /** A legend on the line: a low drone under everything, and the surf pulled down. */
+  private drone: GainNode | null = null;
+  private legendOn = false;
   enabled = true;
 
   /** Call from a user gesture. Safe to call repeatedly. */
@@ -80,6 +83,18 @@ export class GameAudio {
     cr.start();
     chopLfo.start();
 
+    // a legend on the line: two low, slightly detuned tones that beat slowly against each other
+    this.drone = ctx.createGain();
+    this.drone.gain.value = 0;
+    for (const f of [55, 55.7, 82.4]) {
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = f;
+      o.connect(this.drone);
+      o.start();
+    }
+    this.drone.connect(this.master);
+
     // reel: a ratchet whose pitch follows tension
     this.reelOsc = ctx.createOscillator();
     this.reelOsc.type = 'square';
@@ -107,12 +122,23 @@ export class GameAudio {
     if (this.enabled) void this.ctx?.resume();
   }
 
-  /** Ambient bed. `sea` 0..1 is how much surf; `night` 0..1 fades in the insects. */
+  /** Ambient bed. `sea` 0..1 is how much surf; `night` 0..1 fades in the insects. A legend on the line hushes both. */
   ambient(sea: number, night: number): void {
     if (!this.ctx || !this.ambientGain || !this.crickets) return;
     const t = this.ctx.currentTime;
-    this.ambientGain.gain.setTargetAtTime(0.05 + 0.14 * sea, t, 0.8);
-    this.crickets.gain.setTargetAtTime(0.012 * night * (1 - 0.5 * sea), t, 1.5);
+    const hush = this.legendOn ? 0.35 : 1;
+    this.ambientGain.gain.setTargetAtTime((0.05 + 0.14 * sea) * hush, t, 0.8);
+    this.crickets.gain.setTargetAtTime(0.012 * night * (1 - 0.5 * sea) * hush, t, 1.5);
+  }
+
+  /** A legend is on the line (improvement spec 12.4): the sea goes quiet and dark, and a drone comes up under it. */
+  legend(on: boolean): void {
+    if (on === this.legendOn) return;
+    this.legendOn = on;
+    if (!this.ctx || !this.drone || !this.ambientFilter) return;
+    const t = this.ctx.currentTime;
+    this.drone.gain.setTargetAtTime(on ? 0.05 : 0, t, on ? 1.2 : 0.8);
+    this.ambientFilter.frequency.setTargetAtTime(on ? 240 : 500, t, 1);
   }
 
   /** Reel ratchet. `speed` 0 silences it. */

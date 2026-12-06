@@ -456,6 +456,8 @@ export function MapPanel({ onClose }: { onClose(): void }) {
     store.run(travel, id);
     onClose();
   };
+  // A legend's water is marked once the player knows where he lives (improvement spec 12.6), and not after he is kept.
+  const legendAt = (id: string) => Object.values(c.legendaries).find((l) => l.spawn.locationId === id && s.clues.includes(`${l.id}:where`) && s.legends?.[l.id]?.fate !== 'kept');
   const lockedText = (id: string) => (crossing ? 'That is open sea. The raft will not make that crossing twice; a proper boat would.' : lockReason(s, ctx, id) ?? 'Out of reach for now.');
   return (
     <Sheet
@@ -471,7 +473,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
             <button key={l.id} data-pin={l.id} class={`pin-btn ${l.id === s.locationId ? 'here' : ''} ${goal?.where === l.id ? 'goal' : ''} ${locked ? 'locked' : ''}`}
               style={{ left: `${l.map.x * 100}%`, top: `${l.map.y * 100}%` }}
               onClick={() => (locked ? store.emit([{ type: 'toast', text: lockedText(l.id), glyph: '🔒', tone: 'warn' }]) : go(l.id))}>
-              <span class="d">{locked ? '🔒' : PLACE_GLYPH[l.kind] ?? '📍'}</span>
+              <span class="d">{locked ? '🔒' : PLACE_GLYPH[l.kind] ?? '📍'}{legendAt(l.id) && <i class="leg" title={legendAt(l.id)!.name}>✨</i>}</span>
               <span class="l">{l.name}</span>
             </button>
           );

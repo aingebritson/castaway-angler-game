@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { loadContentNode } from '../src/content/loadNode';
-import { type CatchCtx, legendaryActive, legendaryBite, spoolOf, weightFor } from '../src/sim/catch';
-import { simulateFight } from '../src/sim/fight';
+import { assembleContent } from '../src/content/assemble';
+import { loadContentNode, readContentFiles } from '../src/content/loadNode';
+import { PHASES } from '../src/content/schema';
+import { type CatchCtx, legendChance, legendaryActive, legendaryBite, spoolOf, weightFor } from '../src/sim/catch';
+import { LEGEND_HOLD_OFF, botReels, botSteers, simulateFight, startFight, stepFight } from '../src/sim/fight';
+import { minutesToSign } from '../src/sim/legends';
 import { makeRng } from '../src/sim/rng';
-import { rigFromPreset } from '../src/sim/simulate';
-import { type Ctx, addItem, cond, keepFish, recordCatch, releaseFish, travel } from '../src/state/actions';
+import { rigFromPreset, runSim } from '../src/sim/simulate';
+import { type Ctx, addItem, catchCtx, cond, grantClue, keepFish, loseFish, recordCatch, releaseFish, rollBite, travel } from '../src/state/actions';
+import {
+  hearOf, keepLegend, legendAbroad, legendHooked, legendRec, legendStage, legendTook, legendsLanded, releaseLegend, signOpen, witnessSign,
+} from '../src/state/legends';
+import { holds } from '../src/state/lessons';
 import { badges, donate, trophyWall, wingSpecies, wings } from '../src/state/museum';
 import { acceptQuest, buy, turnIn } from '../src/state/port';
 import { checkLetters } from '../src/state/talk';
-import { newGame } from '../src/state/state';
+import { type GameState, migrate, newGame } from '../src/state/state';
 
 const { content } = loadContentNode();
 const b = content.balance;
@@ -32,7 +39,7 @@ function fights(legId: string, rigId: string, n = 300) {
   let won = 0;
   let secs = 0;
   for (let i = 0; i < n; i++) {
-    const res = simulateFight({ species: sp, ratio: bite.ratio, startDist: 0.8, greenBonus: c.rig.reel?.reel?.greenBonus ?? 0, capacity: spoolOf(c.rig), staminaMult: leg.fight?.staminaMult }, r, b, 400);
+    const res = simulateFight({ species: sp, ratio: bite.ratio, startDist: 0.8, greenBonus: c.rig.reel?.reel?.greenBonus ?? 0, capacity: spoolOf(c.rig), staminaMult: leg.fight?.staminaMult, phases: leg.fight?.phases }, r, b, 400);
     if (res.outcome === 'landed') {
       won++;
       secs += res.seconds;
@@ -186,5 +193,279 @@ describe('museum', () => {
     const later = { ...ctx, now: NOW + 3 * 86_400_000 };
     recordCatch(s, later, { kind: 'fish', speciesId: 'gerres-cinereus', lengthCm: 20, weightG: 100, grade: 'average', percentile: 0.5, ratio: 0.1, outcome: 'auto', hookWindowS: 1 }, 'flats', 'rod');
     expect(badges(s, content).find((x) => x.id === 'slam')!.got).toBe(true);
+  });
+});
+
+// ---------- the legend arc (improvement spec 12) ----------
+
+const IRON = content.legendaries.ironjaw;
+/** Noon in January (his best months) and in July (not), and midnight in January, at Rocky Point. */
+const JAN_NOON = Date.parse('2027-01-15T18:00:00Z');
+const JUL_NOON = Date.parse('2027-07-15T18:00:00Z');
+const JAN_NIGHT = Date.parse('2027-01-16T06:00:00Z');
+const at = (now: number): Ctx => ({ content, now, deviceTz: 'America/Belize' });
+
+/** A player at Rocky Point with this rig in hand. */
+function atThePoint(rigId: string, seed = 21): GameState {
+  const s = newGame(seed, JAN_NOON);
+  s.locationId = 'rocky-point';
+  const p = content.rigs[rigId];
+  for (const id of [p.rod, p.line, p.reel, p.hook, p.bait, p.lure, p.float, p.sinker]) if (id) addItem(s, id, 1);
+  s.rig = { rod: p.rod, line: p.line, reel: p.reel ?? null, hook: p.hook ?? null, bait: p.bait ?? null, lure: p.lure ?? null, float: p.float ?? null, sinker: p.sinker ?? null, method: p.method === 'sight' ? 'bait' : p.method };
+  return s;
+}
+
+describe('the legend arc', () => {
+  it('with his water in view, a sign within ten minutes, at any hour and in any month', () => {
+    for (const phase of PHASES) {
+      for (let month = 0; month < 12; month++) {
+        const m = minutesToSign(IRON.signs, { phase, month, water: null, moon: 0 });
+        expect(m, `${phase}, month ${month}`).toBeLessThanOrEqual(10);
+      }
+    }
+    // A sign is a moment, not wallpaper.
+    expect(minutesToSign(IRON.signs, { phase: 'day', month: 0, water: null, moon: 0 })).toBeGreaterThan(2);
+  });
+
+  it('his signs wait for the bamboo rod, and stop once he is kept', () => {
+    const s = atThePoint('angler-lure');
+    const ctx = at(JAN_NOON);
+    expect(signOpen(s, ctx, 'ironjaw', 'shadow')).toBe(false);
+    s.lessons.push('rod');
+    expect(IRON.signs.every((g) => signOpen(s, ctx, 'ironjaw', g.id))).toBe(true);
+    legendRec(s, 'ironjaw').fate = 'kept';
+    expect(signOpen(s, ctx, 'ironjaw', 'shadow')).toBe(false);
+  });
+
+  it('hooked within an hour when everything holds; within a month of daily play from any start date', () => {
+    // Bite rolls per cast and seconds per cast at the drop-off, on the spoon rig most players bring him.
+    const r = runSim(content, { locationId: 'rocky-point', rigId: 'skipper-spoon', casts: 3000, at: JAN_NOON, seed: 4, deviceTz: 'America/Belize', finder: 1 });
+    const z = r.zones.find((x) => x.zoneId === 'drop-off')!;
+    expect(z.reachable).toBe(true);
+    const rolls = (z.casts - z.none) / z.casts;
+    const rig = rigFromPreset(content, 'skipper-spoon');
+    const minutes = (month: number) => {
+      const p = legendChance(IRON, { content, locationId: 'rocky-point', zoneId: 'drop-off', phase: 'day', month, rig, method: 'lure', moon: 0 });
+      return z.meanCycleS / (rolls * p) / 60;
+    };
+    const peak = minutes(0);
+    expect(peak).toBeLessThanOrEqual(60);
+    // Ten minutes a day at his water, at the right hour, finds him within thirty days, whatever the month.
+    for (let m = 0; m < 12; m++) expect(minutes(m), `month ${m}`).toBeLessThanOrEqual(30 * 10);
+    // Best in his season, never only then.
+    expect(minutes(6)).toBeGreaterThan(peak * 5);
+    console.log(`Ironjaw: hooked in about ${peak.toFixed(0)} min of fishing in season, ${minutes(6).toFixed(0)} min out of it (cast every ${z.meanCycleS.toFixed(0)} s)`);
+  });
+
+  it('the bite roll gives him at his chance, and never once he is kept', () => {
+    const s = atThePoint('skipper-spoon');
+    const ctx = at(JAN_NOON);
+    const count = (st: GameState) => {
+      let hits = 0;
+      for (let i = 0; i < 3000; i++) {
+        const b = rollBite(st, ctx, 'drop-off');
+        if (b.kind === 'fish' && b.legendaryId === 'ironjaw') hits++;
+      }
+      return hits / 3000;
+    };
+    expect(count(s)).toBeGreaterThan(0.07);
+    expect(count(s)).toBeLessThan(0.13);
+    legendRec(s, 'ironjaw').fate = 'released';
+    expect(count(s)).toBeGreaterThan(0.07);
+    legendRec(s, 'ironjaw').fate = 'kept';
+    expect(count(s)).toBe(0);
+  });
+
+  it('stages: heard of, seen, known, hooked, landed, and conditions wait on them', () => {
+    const s = atThePoint('skipper-spoon');
+    const ctx = at(JAN_NOON);
+    const stage = (st: 'heard' | 'seen' | 'known' | 'hooked' | 'landed', fate?: 'kept' | 'released') => holds({ type: 'legend', id: 'ironjaw', stage: st, fate }, s, ctx);
+    expect(legendStage(s, content, 'ironjaw')).toBeNull();
+    // Page 6 names him: its lesson learned, he is heard of.
+    s.lessons.push('rod', 'lure');
+    expect(legendStage(s, content, 'ironjaw')).toBe('heard');
+    expect(stage('seen')).toBe(false);
+    witnessSign(s, ctx, 'ironjaw', 'shadow');
+    expect(stage('seen')).toBe(true);
+    expect(legendStage(s, content, 'ironjaw')).toBe('seen');
+    for (const c of IRON.clues) grantClue(s, ctx, `ironjaw:${c.dimension}`);
+    expect(legendStage(s, content, 'ironjaw')).toBe('known');
+    legendHooked(s, ctx, 'ironjaw');
+    expect(stage('hooked')).toBe(true);
+    expect(s.counts['hooked:ironjaw']).toBe(1);
+    expect(stage('landed')).toBe(false);
+    const bite = legendaryBite(IRON, catchCtx(s, ctx, 'drop-off', 'lure')!);
+    const rv = recordCatch(s, ctx, bite, 'drop-off', 'rod');
+    expect(legendStage(s, content, 'ironjaw')).toBe('landed');
+    expect(stage('landed', 'released')).toBe(false);
+    releaseLegend(s, ctx, rv);
+    expect(stage('landed', 'released')).toBe(true);
+    expect(stage('landed', 'kept')).toBe(false);
+  });
+
+  it('a sign teaches only once he is named, and only what held as it happened', () => {
+    const s = atThePoint('angler-lure');
+    s.lessons.push('rod');
+    const noon = at(JAN_NOON);
+    // Not yet named: the castaway says what they saw, and learns nothing from it.
+    const first = witnessSign(s, noon, 'ironjaw', 'jump');
+    expect(first[0]).toMatchObject({ type: 'thought' });
+    expect(s.clues).toEqual([]);
+    // Seen again, nothing more to say.
+    expect(witnessSign(s, noon, 'ironjaw', 'jump')).toEqual([]);
+    hearOf(s, noon, 'ironjaw');
+    expect(witnessSign(s, noon, 'ironjaw', 'jump')[0]).toMatchObject({ type: 'thought' });
+    expect(s.clues).toContain('ironjaw:when');
+    // His season shows only in it.
+    witnessSign(s, at(JUL_NOON), 'ironjaw', 'swirl');
+    expect(s.clues).not.toContain('ironjaw:season');
+    witnessSign(s, at(JAN_NIGHT), 'ironjaw', 'swirl');
+    expect(s.clues).toContain('ironjaw:season');
+    // A follow behind the feather teaches nothing about bait; behind the spoon it does.
+    witnessSign(s, noon, 'ironjaw', 'follow');
+    expect(s.clues).not.toContain('ironjaw:bait');
+    const spoon = atThePoint('skipper-spoon');
+    hearOf(spoon, noon, 'ironjaw');
+    witnessSign(spoon, noon, 'ironjaw', 'follow');
+    expect(spoon.clues).toContain('ironjaw:bait');
+    // The shadow off the drop-off says where he lives.
+    witnessSign(spoon, noon, 'ironjaw', 'shadow');
+    expect(spoon.clues).toContain('ironjaw:where');
+  });
+
+  it('every clue has two routes: someone who tells it, and a sign that shows it', () => {
+    for (const c of IRON.clues) {
+      expect(c.sourceQuestId).toBeTruthy();
+      expect(IRON.signs.some((g) => g.teaches === c.dimension), c.dimension).toBe(true);
+    }
+  });
+
+  it('his take: half the fish comes back, and it is a sign of him, not a stranger', () => {
+    const s = atThePoint('angler-lure');
+    s.lessons.push('rod');
+    const ctx = at(JAN_NOON);
+    const bite = { kind: 'fish' as const, speciesId: 'caranx-ruber', lengthCm: 30, weightG: 400, grade: 'average' as const, percentile: 0.5, ratio: 0.4, outcome: 'fight' as const, hookWindowS: 1 };
+    const ev = legendTook(s, ctx, bite, 'reef-edge', 'ironjaw', 'takes');
+    const thought = ev.find((e) => e.type === 'thought') as { lines: string[] };
+    expect(thought.lines[0]).toBe(`Half a ${content.species['caranx-ruber'].commonName.toLowerCase()} came back.`);
+    expect(s.counts['taken:castaway-island']).toBeUndefined();
+    expect(s.counts['sign:ironjaw']).toBe(1);
+    expect(s.journal.some((j) => j.text.startsWith('A great barracuda'))).toBe(false);
+  });
+
+  it('losing him always gives something, and never lowers the chance', () => {
+    const s = atThePoint('skipper-spoon');
+    const ctx = at(JAN_NOON);
+    const c = catchCtx(s, ctx, 'drop-off', 'lure')!;
+    const before = legendChance(IRON, c);
+    const bite = legendaryBite(IRON, c);
+    const first = loseFish(s, ctx, bite, 'drop-off', 'snapped').find((e) => e.type === 'thought') as { lines: string[] };
+    expect(first.lines).toEqual(IRON.story!.lost[0]);
+    const second = loseFish(s, ctx, bite, 'drop-off', 'cut').find((e) => e.type === 'thought') as { lines: string[] };
+    expect(second.lines).toEqual(IRON.story!.lost[1]);
+    expect(legendRec(s, 'ironjaw').lost).toBe(2);
+    expect(s.counts['lost:ironjaw']).toBe(2);
+    expect(s.journal.filter((j) => j.kind === 'clue').length).toBeGreaterThanOrEqual(2);
+    // A snapped line takes the spoon with it; tied on again, he is as likely as ever.
+    addItem(s, 'spoon', 1);
+    s.rig.lure = 'spoon';
+    expect(legendChance(IRON, catchCtx(s, ctx, 'drop-off', 'lure')!)).toBe(before);
+  });
+
+  it('kept, his story ends; let go, he can be met again, and the first rewards come once', () => {
+    const ctx = at(JAN_NOON);
+    const land = (s: GameState) => recordCatch(s, ctx, legendaryBite(IRON, catchCtx(s, ctx, 'drop-off', 'lure')!), 'drop-off', 'rod');
+    const kept = atThePoint('skipper-spoon');
+    keepLegend(kept, ctx, land(kept));
+    expect(legendAbroad(kept, 'ironjaw')).toBe(false);
+    expect(kept.legendariesCaught).toEqual(['ironjaw']);
+    expect(legendsLanded(kept, content).map((x) => x.rec.fate)).toEqual(['kept']);
+
+    const freed = atThePoint('skipper-spoon');
+    const ev = releaseLegend(freed, ctx, land(freed));
+    expect((ev.find((e) => e.type === 'thought') as { lines: string[] }).lines).toEqual(IRON.story!.released);
+    expect(legendAbroad(freed, 'ironjaw')).toBe(true);
+    const again = releaseLegend(freed, ctx, land(freed));
+    expect((again.find((e) => e.type === 'thought') as { lines: string[] }).lines).toEqual(IRON.story!.again);
+    expect(freed.legendariesCaught).toEqual(['ironjaw']);
+    expect(legendRec(freed, 'ironjaw').landed).toBe(2);
+    expect(freed.journal.some((j) => j.text.includes('again'))).toBe(true);
+    expect(badges(freed, content).find((b) => b.id === 'legend')!.got).toBe(true);
+  });
+
+  it('his fight comes in stages: a run, jumps, a sulk along the reef to steer him off, a second wind', () => {
+    const c = legendCtx('ironjaw', 'master-spoon');
+    const bite = legendaryBite(IRON, c);
+    const sp = content.species[bite.speciesId];
+    const st = startFight({ species: sp, ratio: bite.ratio, startDist: 0.8, greenBonus: c.rig.reel?.reel?.greenBonus ?? 0, capacity: spoolOf(c.rig), staminaMult: IRON.fight!.staminaMult, phases: IRON.fight!.phases }, makeRng(3));
+    const rng = makeRng(4);
+    const seen: string[] = [];
+    let near = 1;
+    while (st.outcome === 'fighting' && st.elapsed < 400) {
+      stepFight(st, botReels(st, b), 1 / 30, rng, b, botSteers(st));
+      if (seen.at(-1) !== `${st.phaseIx}:${st.archetype}`) seen.push(`${st.phaseIx}:${st.archetype}`);
+      if (st.phaseIx < IRON.fight!.phases!.length - 1) near = Math.min(near, st.dist);
+      if (st.phaseIx === 2) expect(st.cover).toMatchObject({ kind: 'reef' });
+    }
+    expect(seen).toEqual(['0:runner', '1:jumper', '2:bulldog', '3:runner']);
+    // He will not come in before his last stand.
+    expect(near).toBeGreaterThanOrEqual(LEGEND_HOLD_OFF);
+    expect(st.outcome).toBe('landed');
+    expect(st.elapsed).toBeGreaterThan(60);
+    expect(st.elapsed).toBeLessThan(130);
+    // The sulk must be steered off: left alone, he mostly cuts the line on the reef.
+    const tries = (steering: boolean) => {
+      const r = makeRng(11);
+      let won = 0;
+      for (let i = 0; i < 150; i++) if (simulateFight({ species: sp, ratio: bite.ratio, startDist: 0.8, greenBonus: c.rig.reel?.reel?.greenBonus ?? 0, capacity: spoolOf(c.rig), staminaMult: IRON.fight!.staminaMult, phases: IRON.fight!.phases }, r, b, 400, steering).outcome === 'landed') won++;
+      return won / 150;
+    };
+    expect(tries(true)).toBeGreaterThan(0.85);
+    expect(tries(false)).toBeLessThan(0.5);
+  });
+
+  it('an old save that landed a legend keeps him landed and kept', () => {
+    const old = JSON.parse(JSON.stringify(newGame(30, NOW))) as Record<string, unknown>;
+    delete old.legends;
+    old.legendariesCaught = ['ironjaw'];
+    const s = migrate(old, NOW);
+    expect(s.legends.ironjaw).toMatchObject({ landed: 1, fate: 'kept' });
+    expect(legendStage(s, content, 'ironjaw')).toBe('landed');
+    expect(legendAbroad(s, 'ironjaw')).toBe(false);
+  });
+});
+
+describe('the legend rules in the validator', () => {
+  const errors = (edit: (files: Record<string, any>) => void) => {
+    const files = structuredClone(readContentFiles()) as Record<string, any>;
+    edit(files);
+    return assembleContent(files).issues.errors.filter((e) => e.includes('legendary ironjaw'));
+  };
+  const iron = (files: Record<string, any>) => (files['legendaries.json'] as any[]).find((l) => l.id === 'ironjaw');
+
+  it('passes as written, and the other legends wait for their arcs', () => {
+    expect(errors(() => {})).toEqual([]);
+    const { issues } = loadContentNode();
+    expect(issues.warnings.filter((w) => w.includes('wait for his arc')).length).toBe(Object.values(content.legendaries).filter((l) => !l.signs.length).length);
+  });
+
+  it('wants a sign for every clue, and three kinds of sign', () => {
+    expect(errors((f) => { iron(f).signs = iron(f).signs.filter((g: any) => g.teaches !== 'when'); })).toContainEqual(expect.stringContaining('no sign teaches "when"'));
+    expect(errors((f) => { iron(f).signs = iron(f).signs.filter((g: any) => g.kind === 'shadow' || g.kind === 'swirl'); })).toContainEqual(expect.stringContaining('signs of 2 kinds'));
+  });
+
+  it('wants every person in his regions to speak when he is seen, hooked and landed', () => {
+    const drop = (id: string, remark: string) => (f: Record<string, any>) => {
+      const p = (f['people.json'] as any[]).find((x) => x.id === id);
+      p.remarks = p.remarks.filter((r: any) => r.id !== remark);
+    };
+    expect(errors(drop('delphine', 'ironjaw-seen'))).toContainEqual(expect.stringContaining('delphine has no remark for when he is seen'));
+    expect(errors(drop('tobias', 'ironjaw-lost'))).toContainEqual(expect.stringContaining('tobias has no remark for when he is hooked'));
+    expect(errors(drop('reyes', 'ironjaw-landed'))).toContainEqual(expect.stringContaining('reyes has no remark for when he is landed'));
+  });
+
+  it('wants no clue of his from another region', () => {
+    const river = Object.values(content.quests).find((q) => content.locations[content.people[q.personId]?.locationId]?.regionId === 'rio-negro')!;
+    expect(errors((f) => { iron(f).clues.find((c: any) => c.dimension === 'when').sourceQuestId = river.id; })).toContainEqual(expect.stringContaining('outside his regions'));
   });
 });

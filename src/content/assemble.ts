@@ -124,6 +124,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (!c.species === !c.item) err(`${where}: "carrying" needs a species or an item`);
     }
     if (c.type === 'letter' && !letterIds.has(c.id)) err(`${where}: unknown letter "${c.id}"`);
+    if (c.type === 'legend' && !legendaries[c.id]) err(`${where}: unknown legend "${c.id}"`);
     if (c.type === 'since') {
       if (!personal) err(`${where}: "since" only works in what a person says or writes`);
       checkCond(c.cond, where, personal);
@@ -314,6 +315,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     }
     p.recipes.forEach((r) => !recipes[r] && err(`page ${p.id}: missing recipe "${r}"`));
     p.rumours.forEach((r) => !rumours[r] && err(`page ${p.id}: missing rumour "${r}"`));
+    p.names.forEach((l) => !legendaries[l] && err(`page ${p.id}: names unknown legend "${l}"`));
   }
   for (const l of Object.values(legendaries)) {
     needSpecies(l.speciesId, `legendary ${l.id}`);
@@ -460,6 +462,8 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!c.lines.land && !c.lines.arrive) issues.warnings.push(`${where}: no "land" or "arrive" lines, so it may never speak`);
   }
 
+  legendRules(legendaries, { locations, people, quests, letters, regions }, checkWhen, issues);
+
   const content: Content = {
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
     legendaries, people, letters, quests, questsByPerson, shops, companions, baitTypes: [...baitTypes],
@@ -467,4 +471,64 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   // Only once every id resolves: the ladder reads items, zones and species through the assembled content.
   if (!issues.errors.length) for (const m of gearLadderIssues(content)) err(m);
   return { content, issues };
+}
+
+/**
+ * The legend rules (improvement spec 12, checks). A legend whose signs are written is held to all of them: two
+ * routes to every clue, one a person, a letter or the museum and one a sign; signs of three kinds or more; every
+ * person in his regions with something to say when he is seen, hooked and landed; and no route from another
+ * region. One with no signs yet is only warned: its arc is still to be written.
+ */
+function legendRules(
+  legendaries: Record<string, S.Legendary>,
+  c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region> },
+  checkWhen: (when: S.LessonCond[][], where: string, personal: boolean) => void,
+  issues: Issues,
+): void {
+  const err = (m: string) => issues.errors.push(m);
+  const regionOfPerson = (id: string) => c.locations[c.people[id]?.locationId ?? '']?.regionId;
+  for (const l of Object.values(legendaries)) {
+    const where = `legendary ${l.id}`;
+    const home = c.locations[l.spawn.locationId];
+    const regions = l.regions ?? (home ? [home.regionId] : []);
+    for (const r of regions) if (!c.regions[r]) err(`${where}: missing region "${r}"`);
+    const ids = new Set<string>();
+    for (const g of l.signs) {
+      if (ids.has(g.id)) err(`${where}: duplicate sign "${g.id}"`);
+      ids.add(g.id);
+      if (home && !home.zones.some((z) => z.id === g.zone && z.cast)) err(`${where} sign ${g.id}: "${g.zone}" is not a fishing zone at ${home.name}`);
+      if (g.teaches && !l.clues.some((x) => x.dimension === g.teaches)) err(`${where} sign ${g.id}: teaches "${g.teaches}", which he has no clue for`);
+      if (g.teaches && !g.taught) err(`${where} sign ${g.id}: teaches with no "taught" words`);
+      if (g.after) checkWhen(g.after, `${where} sign ${g.id}`, false);
+    }
+    for (const p of l.fight?.phases ?? []) if (p.until <= 0 && p !== l.fight!.phases!.at(-1)) err(`${where}: a fight phase before the last needs "until" above 0`);
+    if (!l.signs.length) {
+      issues.warnings.push(`${where}: no signs yet, so the legend rules wait for his arc`);
+      continue;
+    }
+    // Two routes per clue: a person, a letter or the museum, and a sign. None from another region.
+    for (const clue of l.clues) {
+      if (!l.signs.some((g) => g.teaches === clue.dimension)) err(`${where}: no sign teaches "${clue.dimension}", so it has one route`);
+      const src = clue.sourceQuestId;
+      const from = src.startsWith('museum:') ? src.slice(7)
+        : src.startsWith('letter:') ? regionOfPerson(c.letters.find((x) => x.id === src.slice(7))?.from ?? '')
+        : regionOfPerson(c.quests[src]?.personId ?? '');
+      if (from && !regions.includes(from)) err(`${where}: clue "${clue.dimension}" comes from ${from}, outside his regions`);
+    }
+    if (new Set(l.signs.map((g) => g.kind)).size < 3) err(`${where}: signs of ${new Set(l.signs.map((g) => g.kind)).size} kinds; he needs three or more`);
+    if (!l.story) err(`${where}: no story words for losing, keeping and letting him go`);
+    // Everyone in his regions reacts when he is seen, hooked and landed.
+    const speaks = (when: S.LessonCond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>
+      (x.type === 'count' && keys.includes(x.key)) || (x.type === 'legend' && x.id === l.id && stages.includes(x.stage))));
+    for (const p of Object.values(c.people)) {
+      if (!regions.includes(regionOfPerson(p.id) ?? '')) continue;
+      const rs = p.remarks ?? [];
+      if (!rs.some((r) => speaks(r.when, [`sign:${l.id}`], ['seen']))) err(`${where}: ${p.id} has no remark for when he is seen`);
+      if (!rs.some((r) => speaks(r.when, [`lost:${l.id}`, `hooked:${l.id}`], ['hooked']))) err(`${where}: ${p.id} has no remark for when he is hooked`);
+      // Landed, whatever became of him: one remark that holds either way, or one for each.
+      const landed = (fate?: string) => rs.some((r) => r.when.some((g) => g.some((x) =>
+        (x.type === 'count' && x.key === `landed:${l.id}`) || (x.type === 'legend' && x.id === l.id && x.stage === 'landed' && (!x.fate || x.fate === fate)))));
+      if (!landed('kept') || !landed('released')) err(`${where}: ${p.id} has no remark for when he is landed`);
+    }
+  }
 }

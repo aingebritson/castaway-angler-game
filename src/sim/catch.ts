@@ -3,7 +3,7 @@
  * could plausibly be at this spot, in this zone, at this real time, for this rig.
  */
 import type { Content } from '../content/assemble';
-import type { Balance, Item, Legendary, Method, Occurrence, Phase, Rarity, Species } from '../content/schema';
+import type { Balance, ClueDimension, Item, Legendary, Method, Occurrence, Phase, Rarity, Species } from '../content/schema';
 import { type Rng, chance, clamp, lerp, normCdf, normal, range, weighted } from './rng';
 
 export interface Rig {
@@ -357,14 +357,45 @@ export function resolveHandCatch(ctx: CatchCtx, speciesId: string, rng: Rng): Fi
   return { ...bite, outcome: 'auto', ratio: 0 };
 }
 
-/** Do all of a legendary's spawn conditions hold for this cast? */
-export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
+/** Is what is on the end of the line one of the things he takes? */
+export function legendRigMatches(leg: Legendary, rig: Rig): boolean {
+  const have = new Set([...terminalTags(rig), rig.bait?.id, rig.lure?.id].filter(Boolean) as string[]);
+  return leg.spawn.rig.some((r) => have.has(r));
+}
+
+/** Does one of a legend's conditions, the one a clue of this dimension tells, hold for this cast? */
+export function legendDimensionHolds(leg: Legendary, dim: ClueDimension, ctx: CatchCtx): boolean {
   const s = leg.spawn;
-  if (s.locationId !== ctx.locationId || s.zone !== ctx.zoneId) return false;
-  if (!s.phases.includes(ctx.phase) || !s.months.includes(ctx.month)) return false;
-  if (s.moon && (ctx.moon == null || !s.moon.includes(ctx.moon))) return false;
-  const have = new Set([...terminalTags(ctx.rig), ctx.rig.bait?.id, ctx.rig.lure?.id].filter(Boolean) as string[]);
-  return s.rig.some((r) => have.has(r));
+  switch (dim) {
+    case 'where':
+      return s.locationId === ctx.locationId && s.zone === ctx.zoneId;
+    case 'when':
+      return s.phases.includes(ctx.phase);
+    case 'season':
+      return s.months.includes(ctx.month);
+    case 'moon':
+      return !s.moon || (ctx.moon != null && s.moon.includes(ctx.moon));
+    case 'bait':
+      return legendRigMatches(leg, ctx.rig);
+  }
+}
+
+const NOT_SEASON: ClueDimension[] = ['where', 'when', 'moon', 'bait'];
+
+/** Do all of a legendary's spawn conditions hold for this cast, his best months included? */
+export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
+  return NOT_SEASON.every((d) => legendDimensionHolds(leg, d, ctx)) && legendDimensionHolds(leg, 'season', ctx);
+}
+
+/**
+ * The chance he takes this cast (improvement spec 12.3). Every condition but the season must hold; his months
+ * are only his best, and outside them the chance is cut, never nothing.
+ */
+export function legendChance(leg: Legendary, ctx: CatchCtx): number {
+  if (!NOT_SEASON.every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
+  const b = ctx.content.balance;
+  const base = leg.spawn.chancePerCast || b.legendaryChance;
+  return legendDimensionHolds(leg, 'season', ctx) ? base : base * b.legends.offSeasonMult;
 }
 
 export function legendaryBite(leg: Legendary, ctx: CatchCtx): FishBite {

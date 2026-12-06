@@ -5,6 +5,10 @@
 import { z } from 'zod';
 
 export const PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
+export const ARCHETYPES = ['runner', 'diver', 'jumper', 'bulldog', 'thrasher', 'none'] as const;
+/** How far a player has come with a legend (improvement spec 12.1), in order. Unheard is the start, and has no name. */
+export const LEGEND_STAGES = ['heard', 'seen', 'known', 'hooked', 'landed'] as const;
+export const CLUE_DIMENSIONS = ['where', 'when', 'season', 'bait', 'moon'] as const;
 export const METHODS = ['bait', 'lure', 'sight', 'trap', 'net', 'hand'] as const;
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic'] as const;
 /** The flood pulse: where a river region's water stands this month. */
@@ -36,7 +40,7 @@ export const Species = z.object({
   lengthWeight: z.object({ a: z.number().positive(), b: z.number().positive() }).nullable(),
   recordNote: z.string().optional(),
   fight: z.object({
-    archetype: z.enum(['runner', 'diver', 'jumper', 'bulldog', 'thrasher', 'none']),
+    archetype: z.enum(ARCHETYPES),
     strengthFactor: z.number().min(0),
     stamina: z.number().min(0),
     /** Runs for the pilings, roots or rocks when hooked. Bulldogs and divers do unless this says false; any other kind only if it says true. */
@@ -119,6 +123,13 @@ export const Hotspot = z.object({
   hideIf: z.string().optional(),
 });
 
+/** Cover a hooked fish runs for (improvement spec 11.2). */
+export const Structure = z.object({
+  side: z.enum(['left', 'right', 'both']),
+  kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks']),
+  pull: z.number().positive().max(3),
+});
+
 export const Zone = z.object({
   id,
   name: z.string(),
@@ -131,12 +142,9 @@ export const Zone = z.object({
   /** The flood pulse: the zone exists only while the region's water stands at one of these levels. */
   water: z.array(z.enum(WATER)).min(1).optional(),
   /** Cover a hooked fish runs for: which side of the fight it lies on, what it is, and how hard it draws a fish that seeks it. */
-  structure: z.object({
-    side: z.enum(['left', 'right', 'both']),
-    kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks']),
-    pull: z.number().positive().max(3),
-  }).optional(),
+  structure: Structure.optional(),
 });
+
 
 /** Conditions on the world, not the player: the hour, the month, the river, the moon. */
 export const WorldCond = z.discriminatedUnion('type', [
@@ -294,6 +302,8 @@ export const Page = z.object({
   bearing: z.boolean().optional(),
   /** The lesson this page teaches. It arrives in a bottle the moment that lesson's trigger happens. */
   lesson: id.optional(),
+  /** Legends this page names: reading it, the castaway has heard of them. */
+  names: z.array(id).default([]),
 });
 
 /**
@@ -330,6 +340,8 @@ const BaseCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('carrying'), species: id.optional(), item: id.optional() }),
   /** The letter has been read. */
   z.object({ type: z.literal('letter'), id }),
+  /** A legend has come at least this far: heard of, seen, known, hooked or landed. With `fate`, landed and kept, or let go. */
+  z.object({ type: z.literal('legend'), id, stage: z.enum(LEGEND_STAGES), fate: z.enum(['kept', 'released']).optional() }),
 ]);
 
 /**
@@ -417,12 +429,52 @@ export const RigPreset = z.object({
   method: z.enum(['bait', 'lure', 'sight']),
 });
 
+/**
+ * Something the player sees of a legend before the fight (improvement spec 12.2). Shadows, jumps and swirls
+ * show in their zone even out of casting range; a follow comes behind a lure retrieved through the zone; a take
+ * is him taking a fish the player is fighting there.
+ */
+export const Sign = z.object({
+  id,
+  kind: z.enum(['shadow', 'jump', 'swirl', 'follow', 'takes']),
+  zone: id,
+  /** World conditions, usually some of his spawn's: any group, all holding. None: any time, all year. */
+  when: z.array(z.array(WorldCond).min(1)).optional(),
+  /** What the player must have done first: any group, all holding. */
+  after: z.array(z.array(LessonCond).min(1)).optional(),
+  /** Chance per minute of fishing in view of the zone; for a follow, per minute of retrieve through it; for a take, per minute of fight there. */
+  perMinute: z.number().positive().max(1),
+  /** The castaway's words the first time, on a thought card. */
+  first: z.array(z.string().min(5)).min(1),
+  /** The clue this sign teaches, only if that condition of his held when it happened. */
+  teaches: z.enum(CLUE_DIMENSIONS).optional(),
+  /** The castaway's words when it teaches: the clue, in their voice. */
+  taught: z.string().min(10).optional(),
+});
+
+/** One stage of a legend's fight (improvement spec 12.4): how he fights until his strength falls below `until`. */
+export const LegendPhase = z.object({
+  archetype: z.enum(ARCHETYPES),
+  /** On to the next phase when his strength falls below this share. The last phase runs to the end. */
+  until: z.number().min(0).max(1),
+  /** Cover he makes for in this phase, whatever the water: it must be steered off. */
+  cover: Structure.optional(),
+  /** A second wind: his strength comes back to this share as the phase begins. */
+  energy: z.number().min(0).max(1).optional(),
+  /** Said on the water as the phase begins. */
+  say: z.string().optional(),
+});
+
 export const Legendary = z.object({
   id,
   speciesId: id,
   name: z.string(),
   lore: z.string(),
   lengthCm: z.number(),
+  /** What marks him out from his kind, for his painting. */
+  visualNotes: z.string().optional(),
+  /** Regions whose people know him and talk about him; his spawn's region when not given. */
+  regions: z.array(id).min(1).optional(),
   spawn: z.object({
     locationId: id,
     zone: id,
@@ -432,9 +484,28 @@ export const Legendary = z.object({
     moon: z.array(z.number()).optional(),
     chancePerCast: z.number(),
   }),
-  clues: z.array(z.object({ dimension: z.enum(['where', 'when', 'season', 'bait', 'moon']), text: z.string(), sourceQuestId: z.string() })),
+  clues: z.array(z.object({ dimension: z.enum(CLUE_DIMENSIONS), text: z.string(), sourceQuestId: z.string() })),
   /** Legendaries fight on far longer than their kind; pullMult makes one pull harder than its kind would at that size. */
-  fight: z.object({ staminaMult: z.number().positive(), pullMult: z.number().positive().optional() }).optional(),
+  fight: z.object({
+    staminaMult: z.number().positive(),
+    pullMult: z.number().positive().optional(),
+    /** The duel in stages: a run, jumps, a dive for cover, a second wind. */
+    phases: z.array(LegendPhase).optional(),
+  }).optional(),
+  signs: z.array(Sign).default([]),
+  /** The castaway's words for what happens with him. */
+  story: z.object({
+    /** After each loss, in turn, what was seen of him; the last one repeats. */
+    lost: z.array(z.array(z.string().min(5)).min(1)).min(1),
+    /** On the landing card: his story either way. */
+    keep: z.string().min(10),
+    release: z.string().min(10),
+    /** Thought after each choice. */
+    kept: z.array(z.string().min(5)).min(1),
+    released: z.array(z.string().min(5)).min(1),
+    /** Landed again, after he was let go. */
+    again: z.array(z.string().min(5)).min(1),
+  }).optional(),
 });
 
 const QuestGoal = z.discriminatedUnion('type', [
@@ -687,6 +758,8 @@ export const Balance = z.object({
   provisions: z.object({ fish: z.number(), species: z.number() }),
   trap: z.object({ catchesPerHour: z.number() }),
   legendaryChance: z.number(),
+  /** Legends outside their best months: the chance per cast is multiplied by this (improvement spec 12.3). */
+  legends: z.object({ offSeasonMult: z.number().min(0).max(1) }).default({ offSeasonMult: 0.05 }),
   /** Casts between one lesson and the next, so ideas arrive one at a time. */
   creelLimit: z.number(),
 });
@@ -701,6 +774,10 @@ export type Zone = z.infer<typeof Zone>;
 export type WaterEvent = z.infer<typeof WaterEvent>;
 export type Taker = z.infer<typeof Taker>;
 export type WorldCond = z.infer<typeof WorldCond>;
+export type Sign = z.infer<typeof Sign>;
+export type LegendPhase = z.infer<typeof LegendPhase>;
+export type LegendStage = (typeof LEGEND_STAGES)[number];
+export type ClueDimension = (typeof CLUE_DIMENSIONS)[number];
 export type Companion = z.infer<typeof Companion>;
 export type Location = z.infer<typeof Location>;
 export type Region = z.infer<typeof Region>;

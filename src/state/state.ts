@@ -60,6 +60,21 @@ export interface PersonSave {
   daily?: { day: string; line: string };
 }
 
+/** A legend's history with this player (improvement spec 12.1). Stages follow from it. */
+export interface LegendSave {
+  /** When his name was first heard: a page, a person, a letter. Knowing any clue counts too. */
+  heardAt?: number;
+  /** Signs witnessed, by sign id. */
+  signs: Record<string, number>;
+  hooked: number;
+  lost: number;
+  landed: number;
+  /** The choice at the first landing that settled it. Kept ends his story; let go, he is still out there. */
+  fate?: 'kept' | 'released';
+  /** His first landing, for the wall and the plaque. */
+  first?: { lengthCm: number; weightG: number; at: number; locationId: string };
+}
+
 export interface JournalEntry {
   id: number;
   at: number;
@@ -144,8 +159,11 @@ export interface GameState {
   coins: number;
   quests: Record<string, QuestSave>;
   orders: { day: string; portId: string; list: OrderSave[] } | null;
+  /** Legends landed at least once, in order. */
   legendariesCaught: string[];
   clues: string[];
+  /** Each legend's history, once anything has happened with him. */
+  legends: Record<string, LegendSave>;
   /** Species caught today (local day at the place), for same-day badges. */
   today: { day: string; ids: string[] };
   /** Story thoughts already had. */
@@ -207,6 +225,7 @@ export function newGame(seed: number, now: number): GameState {
     orders: null,
     legendariesCaught: [],
     clues: [],
+    legends: {},
     today: { day: '', ids: [] },
     thoughts: [],
     mind: null,
@@ -310,6 +329,11 @@ function noteHistory(s: Record<string, unknown>): void {
   // Legends landed before people counted them.
   const counts = (s.counts ??= {}) as Record<string, number>;
   for (const id of (s.legendariesCaught ?? []) as string[]) counts[`landed:${id}`] ||= 1;
+  // Legends landed before they were remembered: caught once per save then, so their story ended there.
+  const legends = (s.legends ??= {}) as Record<string, LegendSave>;
+  for (const id of (s.legendariesCaught ?? []) as string[]) {
+    legends[id] ??= { signs: {}, hooked: 1, lost: counts[`lost:${id}`] ?? 0, landed: 1, fate: 'kept' };
+  }
 }
 
 /** Bring any older save up to the current shape. Throws on a save from the future. */

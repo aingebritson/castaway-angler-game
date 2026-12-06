@@ -56,6 +56,23 @@ export function FishArt({ speciesId, width = 220, ink = false }: { speciesId: st
   return <canvas ref={ref} style={{ width: `${width}px`, height: `${height}px`, display: 'block' }} />;
 }
 
+/**
+ * A legend's own painting, framed (improvement spec 12.5): `legend/<id>` once it is made, and until then his
+ * kind's specimen on a dark wash of his water, in the same frame.
+ */
+export function LegendArt({ legendId, width = 260 }: { legendId: string; width?: number }) {
+  const { store } = useGame();
+  const leg = store.content.legendaries[legendId];
+  const url = assetUrl(`legend/${legendId}`);
+  const height = Math.round(width * (2 / 3));
+  return (
+    <div class="legend-frame" style={{ width: `${width}px` }}>
+      {url ? <img src={url} alt={leg.name} style={{ width: '100%', height: `${height - 16}px`, objectFit: 'cover', display: 'block' }} />
+        : <div class="legend-wash" style={{ height: `${height - 16}px` }}><FishArt speciesId={leg.speciesId} width={Math.round(width * 0.84)} /></div>}
+    </div>
+  );
+}
+
 export function Sheet({ title, sub, onClose, children, tall, tabs }: { title: string; sub?: string; onClose(): void; children: ComponentChildren; tall?: boolean; tabs?: ComponentChildren }) {
   return (
     <>

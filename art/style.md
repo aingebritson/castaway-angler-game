@@ -115,6 +115,14 @@ A single item icon, three-quarter view, centred, filling about 75 percent of the
 A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
 ```
 
+### Legend portrait
+
+A legend's own painting, for his landing card, the trophy wall and his museum plaque (`legend/<id>`). The game frames it; until it exists, his kind's specimen stands in. One fish, not a kind: his scars and the hooks in his jaw are what make him him.
+
+```text
+A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
+```
+
 ### Map
 
 The region map in the Map panel. The game places its own pins on top, so the painting has no markers or names.
