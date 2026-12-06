@@ -12,7 +12,7 @@ import { coachStep, focusHotspots, navHidden } from '../state/tutorial';
 import { badges } from '../state/museum';
 import { moonIndex } from '../sim/time';
 import { Coach, Intro } from './coach';
-import { Icon } from './bits';
+import { Icon, Portrait } from './bits';
 import { EndingCard, HaulCard, LessonCard, type LessonMsg, PageCard, type PageMsg, RevealCard, SceneCard, ThoughtCard, type ThoughtMsg, type ToastMsg, Toasts } from './cards';
 import type { SceneMsg } from '../state/talk';
 import { GuidePanel, JournalPanel, type KnowAsk } from './guide';
@@ -58,6 +58,7 @@ export function App() {
   const [thoughts, setThoughts] = useState<ThoughtMsg[]>([]);
   const [guideAsk, setGuideAsk] = useState<KnowAsk | undefined>(undefined);
   const [scenes, setScenes] = useState<{ id: number; msg: SceneMsg }[]>([]);
+  const [bubble, setBubble] = useState<{ id: number; personId: string; text: string } | null>(null);
 
   const toast = (text: string, glyph?: string, tone?: string) => {
     const id = nextId++;
@@ -76,6 +77,11 @@ export function App() {
         audio.play('tap');
         setGuideAsk({ locationId: st.locationId, zoneId, phase: 'now', bait: (rig && baitType(rig)) ?? undefined });
         setPanel('guide');
+      },
+      companionSay: (personId: string, text: string) => {
+        const id = nextId++;
+        setBubble({ id, personId, text });
+        setTimeout(() => setBubble((b) => (b?.id === id ? null : b)), 6500);
       },
       blocked: () => {
         const cv = canvasRef.current?.getBoundingClientRect();
@@ -332,6 +338,12 @@ export function App() {
       {step === 'intro' && <Intro onDone={() => store.act((d) => { d.flags.introSeen = true; })} />}
 
       <Toasts toasts={toasts} gains={gains} />
+      {bubble && !panel && !port && (
+        <div class="bubble" key={bubble.id}>
+          <Portrait id={bubble.personId} size={34} />
+          <p><b>{c.people[bubble.personId]?.name}</b>{bubble.text}</p>
+        </div>
+      )}
 
       {title && (
         <div class="title-screen">

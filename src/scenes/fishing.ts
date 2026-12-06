@@ -3,19 +3,24 @@
  * tap to hook, hold and release to fight. Reads state and sends actions; every
  * rule about what bites and who wins lives in sim/.
  */
-import type { Location, Zone } from '../content/schema';
+import type { Location, Taker, WaterEvent, Zone } from '../content/schema';
 import type { GameAudio } from '../platform/audio';
 import { vibrate } from '../platform/audio';
 import { type Cruiser, type FishBite, castRange, drawCruiser, finderReadout, spoolOf, strikeRate } from '../sim/catch';
-import { type FightState, startFight, stepFight } from '../sim/fight';
+import { type World, duration, firstWait, nextWait, rollTaker, takersFor, whenWorld } from '../sim/events';
+import { type FightState, coverDir, inCover, startFight, stepFight } from '../sim/fight';
 import { type Rng, clamp, lerp, makeRng, range } from '../sim/rng';
+import { moonIndex } from '../sim/time';
+import { waterLevel } from '../sim/water';
 import {
   type Reveal, beginCast, catchCtx, isDark, landFish, landJunk, loseFish, reactToBait, refusal, rigOf, rigProblem, rollBite, sighting,
-  stolenBait, sunAt, finderTier,
+  stolenBait, sunAt, finderTier, takenFish, waterEventSeen,
 } from '../state/actions';
+import { companionHere, companionLine, landCues } from '../state/companions';
 import type { Store } from '../state/store';
 import type { Light } from './light';
-import { TOP_DOWN, drawShape } from './silhouettes';
+import { type Fit, IDENTITY, fitX } from './fit';
+import { TOP_DOWN, drawRoller, drawShape, drawSwimmerHead } from './silhouettes';
 import { assetImage } from '../platform/assets';
 
 type G = CanvasRenderingContext2D;
@@ -32,6 +37,19 @@ export interface FishingHost {
   askGuide?(zoneId: string): void;
   /** Screen boxes, in canvas pixels, that buttons over the scene take up: zone tags keep out of them. */
   blocked?(): { l: number; t: number; r: number; b: number }[];
+  /** A companion says something, in a bubble at the bottom that never blocks a tap. */
+  companionSay?(personId: string, text: string): void;
+}
+
+/** A water event on show: where it is, and how long it has been there. */
+interface ShownEvent {
+  def: WaterEvent;
+  x: number;
+  /** Cast distance of its centre, 0..1. */
+  d: number;
+  age: number;
+  life: number;
+  seed: number;
 }
 
 interface Swimmer extends Cruiser {
@@ -114,6 +132,20 @@ export class Fishing {
   private rodWhip = 0;
   /** What the fish finder shows under each zone, refreshed every few seconds. */
   private finder: { at: number; text: Record<string, string> } = { at: -99, text: {} };
+  /** Water events on show (spec section 11.1), and seconds until each one here shows next. */
+  private events: ShownEvent[] = [];
+  private eventNext: Record<string, number> = {};
+  private worldAt: { t: number; w: World | null } = { t: -99, w: null };
+  /** The thumb's sideways slide while it holds a fish, -1..1, and where it went down. */
+  private steer = 0;
+  private steerFrom = 0;
+  /** Predators that may take the fish now on the line, and the one that just did, for drawing. */
+  private takers: Taker[] = [];
+  private taken: { x: number; y: number; t: number; shape: string; len: number; dir: number } | null = null;
+  /** The companion: seconds since their last line, the last few said, and how long the line has sat quiet. */
+  private talk = { since: 30, recent: [] as string[], quiet: 0, arrived: false };
+  /** How the scene art sits on this screen, for scene data in image coordinates. */
+  private fit: Fit = IDENTITY;
 
   constructor(private loc: Location, horizon: number, private host: FishingHost) {
     this.yFar = horizon + 0.018;
@@ -122,9 +154,10 @@ export class Fishing {
 
   // ---------- geometry ----------
 
-  /** The horizon moves when the screen changes shape or the scene art loads. */
-  setHorizon(horizon: number): void {
+  /** The horizon moves when the screen changes shape or the scene art loads; the fit places scene data. */
+  setHorizon(horizon: number, fit?: Fit): void {
     this.yFar = horizon + 0.018;
+    if (fit) this.fit = fit;
   }
 
   /** Screen y (0..1) for a cast distance (0..1). Far water is compressed toward the horizon. */
@@ -205,8 +238,12 @@ export class Fishing {
       case 'bite':
         this.strike();
         break;
-      case 'retrieve':
       case 'fight':
+        // The thumb that holds to reel also steers: where it went down is the middle.
+        this.steerFrom = px;
+        this.steer = 0;
+        break;
+      case 'retrieve':
         break;
     }
   }
@@ -218,6 +255,7 @@ export class Fishing {
     const dy = s.y - py;
     const len = Math.hypot(dx, dy);
     if (len > 14) s.moved = true;
+    if (this.phase === 'fight' && this.holding) this.steer = clamp((px - this.steerFrom) / (this.W * 0.16), -1, 1);
     if (this.phase === 'idle' && s.moved) {
       const problem = rigProblem(this.host.store.state, this.host.store.content);
       if (problem) {
@@ -239,6 +277,7 @@ export class Fishing {
   pointerUp(px: number, py: number): void {
     const s = this.pointerStart;
     this.holding = false;
+    this.steer = 0;
     this.pointerStart = null;
     if (this.phase === 'aiming') {
       if (this.aim.power < 0.07) this.setPhase('idle');
@@ -261,6 +300,7 @@ export class Fishing {
 
   cancelPointer(): void {
     this.holding = false;
+    this.steer = 0;
     this.pointerStart = null;
     if (this.phase === 'aiming') this.setPhase('idle');
   }
@@ -311,6 +351,7 @@ export class Fishing {
     this.rodWhip = 1;
     this.bite = null;
     this.hooked = null;
+    this.takers = [];
     this.pendingJunk = null;
     this.under = 0;
     this.host.audio.play('cast');
@@ -323,11 +364,14 @@ export class Fishing {
     audio.play('plop');
     this.ripples.push({ x: this.cast.x, y: this.cast.y, age: 0, life: 1.2, size: 0.07 });
     this.splash(this.cast.x, this.cast.y, 6, 0.5);
-    const plan = store.act(beginCast, this.cast.zoneId, this.aim.power);
+    const ev = this.eventAt(this.cast.x, this.cast.y);
+    const plan = store.act(beginCast, this.cast.zoneId, this.aim.power, ev?.def.boost);
     if (!plan) return this.setPhase('idle');
+    if (this.aim.power >= 0.92) this.speak(['cast:long']);
     const rig = this.rig();
     if (rig?.method === 'lure') {
       const c = catchCtx(store.state, store.ctx(), this.cast.zoneId, 'lure');
+      if (c) c.boost = ev?.def.boost;
       this.lure = { d: this.cast.d, speed: 0, rate: c ? strikeRate(c) : 0, followed: false };
       this.setPhase('retrieve');
       this.say('Hold to retrieve. Pulse to slow it down.', 4);
@@ -350,7 +394,7 @@ export class Fishing {
 
   private doBite(): void {
     const { store, audio } = this.host;
-    const bite = store.act(rollBite, this.cast.zoneId);
+    const bite = store.act(rollBite, this.cast.zoneId, this.eventAt(this.floatPos.x, this.floatPos.y)?.def.boost);
     this.wait.nibbling = false;
     switch (bite.kind) {
       case 'none':
@@ -408,6 +452,9 @@ export class Fishing {
 
   private beginFightOrLand(bite: FishBite, d: number): void {
     const { store } = this.host;
+    // A barracuda or a shark hunting here may take the fish on its way in (spec section 11.4).
+    const sun = sunAt(store.ctx(), this.loc.id);
+    this.takers = takersFor(this.loc, this.cast.zoneId, sun.phase, bite.lengthCm, bite.speciesId);
     if (bite.outcome === 'auto') {
       this.landFrom = { ...this.floatPos };
       this.landT = 0;
@@ -419,16 +466,27 @@ export class Fishing {
     const reach = rig ? castRange(rig) : 0.5;
     this.fightRng = makeRng((store.state.rng ^ 0x9e3779b9) >>> 0);
     const leg = bite.legendaryId ? store.content.legendaries[bite.legendaryId] : null;
+    const zone = this.zones.find((z) => z.id === this.cast.zoneId);
     this.fight = startFight({
       species, ratio: bite.ratio, startDist: clamp(d / Math.max(0.3, reach), 0, 1), greenBonus: rig?.reel?.reel?.greenBonus ?? 0,
-      capacity: rig ? spoolOf(rig) : 1, staminaMult: leg?.fight?.staminaMult,
+      capacity: rig ? spoolOf(rig) : 1, staminaMult: leg?.fight?.staminaMult, structure: zone?.structure,
     }, this.fightRng);
-    if (leg) this.host.toast(`This is no ordinary fish. ${leg.name}?`, '✨', 'good');
+    this.steer = 0;
+    this.steerFrom = this.holding && this.pointerStart ? this.pointerStart.x : this.W / 2;
+    if (leg) {
+      this.host.toast(`This is no ordinary fish. ${leg.name}?`, '✨', 'good');
+      this.speak(['legend'], true);
+    }
     // Start the fish where the float was.
     this.fight.dist = clamp(d / 1.05, 0.2, 0.9);
     this.fight.side = clamp((this.floatPos.x - 0.5) / (0.34 * (0.35 + 0.65 * this.fight.dist)), -1, 1);
     this.setPhase('fight');
-    this.say(bite.tooBig ? 'It is far too big for this hook…' : bite.outcome === 'overmatched' ? 'It is far too strong…' : 'Hold to reel. Let go when the line runs red.', 4);
+    // The first few fish that run for cover: say how to turn them.
+    const hinted = store.state.counts.coverHint ?? 0;
+    if (this.fight.cover && bite.outcome !== 'overmatched' && hinted < 3) {
+      store.act((st) => { st.counts.coverHint = hinted + 1; });
+      this.say(`It wants the ${zone?.structure?.kind ?? 'cover'}. Slide your thumb the other way to turn it.`, 5);
+    } else this.say(bite.tooBig ? 'It is far too big for this hook…' : bite.outcome === 'overmatched' ? 'It is far too strong…' : 'Hold to reel. Let go when the line runs red.', 4);
   }
 
   private missed(): void {
@@ -439,6 +497,7 @@ export class Fishing {
       return;
     }
     store.run(loseFish, this.bite, this.cast.zoneId, 'missed');
+    this.speak(['bite:missed']);
     this.bite = null;
     this.under = 0;
     if (this.hooked) {
@@ -463,16 +522,136 @@ export class Fishing {
       this.setPhase('landing');
       return;
     }
-    const reason = f.outcome === 'snapped' ? 'snapped' : f.outcome === 'spooled' ? 'spooled' : 'pulled';
+    const reason = f.outcome === 'snapped' ? 'snapped' : f.outcome === 'spooled' ? 'spooled' : f.outcome === 'cut' ? 'cut' : 'pulled';
     audio.play(reason === 'pulled' ? 'warn' : 'snap');
     vibrate(reason === 'pulled' ? 60 : [80, 40, 120], store.state.settings.haptics);
     const p = this.fishPos();
     this.splash(p.x, p.y, 14, 1);
     store.run(loseFish, bite, this.cast.zoneId, reason);
+    this.speak([`lost:${reason}`, 'lost'], true);
     this.fight = null;
     this.bite = null;
     this.hooked = null;
     this.setPhase('idle');
+  }
+
+  /** A predator took the fish on the line: a lunge, a swirl, and the front half comes back. */
+  private takeFish(t: Taker): void {
+    const { store, audio } = this.host;
+    const bite = this.bite;
+    if (!bite) return;
+    const p = this.phase === 'fight' ? this.fishPos() : { ...this.floatPos };
+    const sp = store.content.species[t.speciesId];
+    const len = clamp(sp.lengthCm.common * 0.003 * this.scaleAt(p.y), 0.08, 0.5);
+    this.taken = { x: p.x, y: p.y, t: 0, shape: sp.silhouette, len, dir: this.fx.next() < 0.5 ? -1 : 1 };
+    audio.reel(0);
+    audio.play('snap');
+    vibrate([60, 30, 90], store.state.settings.haptics);
+    this.splash(p.x, p.y, 22, 1.4);
+    this.ripples.push({ x: p.x, y: p.y, age: 0, life: 1.4, size: 0.12 });
+    store.run(takenFish, bite, this.cast.zoneId, t.speciesId);
+    this.speak(['taken', 'lost'], true);
+    this.fight = null;
+    this.bite = null;
+    this.hooked = null;
+    this.takers = [];
+    this.landFrom = p;
+    this.landT = 0;
+    this.setPhase('reelin');
+  }
+
+  // ---------- water events ----------
+
+  /** The world as events see it, worked out every couple of seconds. */
+  private world(): World {
+    if (this.t - this.worldAt.t < 2 && this.worldAt.w) return this.worldAt.w;
+    const { store } = this.host;
+    const ctx = store.ctx();
+    const sun = sunAt(ctx, this.loc.id);
+    const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, this.loc.regionId, sun.local.month), moon: moonIndex(ctx.now) };
+    this.worldAt = { t: this.t, w };
+    return w;
+  }
+
+  private updateEvents(dt: number): void {
+    for (const e of this.events) {
+      e.age += dt;
+      // spray and rings on the water, so an event can be spotted out of the corner of an eye
+      const k = e.def.kind;
+      const rate = k === 'boil' ? 5 : k === 'birds' ? 1.6 : k === 'nervous' ? 2 : k === 'tailing' ? 1.2 : k === 'rollers' ? 0.6 : 0;
+      if (rate && this.fx.next() < rate * dt) {
+        const r = this.eventR(e);
+        const x = e.x + (this.fx.next() - 0.5) * r * 1.6;
+        const y = this.yOf(e.d) + (this.fx.next() - 0.5) * r * 0.45 * (this.W / this.H);
+        if (k === 'boil' || k === 'birds') this.splash(x, y, k === 'boil' ? 4 : 3, k === 'boil' ? 0.6 : 0.35);
+        else this.ripples.push({ x, y, age: 0, life: 1, size: k === 'rollers' ? 0.07 : 0.03 });
+      }
+    }
+    this.events = this.events.filter((e) => e.age < e.life);
+    if (!this.loc.events.length) return;
+    const w = this.world();
+    for (const def of this.loc.events) {
+      const zi = this.zones.findIndex((z) => z.id === def.zone);
+      if (zi < 0 || !whenWorld(def.when, w)) {
+        delete this.eventNext[def.id];
+        continue;
+      }
+      if (this.events.some((e) => e.def.id === def.id)) continue;
+      this.eventNext[def.id] = (this.eventNext[def.id] ?? firstWait(def, this.fx)) - dt;
+      if (this.eventNext[def.id] > 0) continue;
+      this.eventNext[def.id] = nextWait(def, this.fx);
+      const z = this.zones[zi];
+      const far = Math.min(this.zones[zi + 1]?.minCastRange ?? 0.97, 0.97);
+      const near = Math.max(z.minCastRange, 0.08);
+      const d = range(this.fx, near + (far - near) * 0.25, far - (far - near) * 0.2);
+      // Across the screen: in the scene's open water, if the art says where it is, so birds do not work over a pier deck.
+      const ow = this.loc.scene.openWater;
+      const k = clamp(d, 0, 1);
+      const x = ow ? clamp(fitX(this.fit, range(this.fx, lerp(ow.near[0], ow.far[0], k), lerp(ow.near[1], ow.far[1], k))), 0.06, 0.94) : range(this.fx, 0.2, 0.8);
+      this.events.push({ def, x, d, age: 0, life: duration(def, this.fx), seed: this.fx.next() * 1000 });
+      this.host.store.run(waterEventSeen, def.id);
+      if (this.phase !== 'fight') this.speak([`event:${def.kind}`]);
+    }
+  }
+
+  /** Screen size of an event's patch of water. */
+  private eventR(e: ShownEvent): number {
+    return 0.11 * this.scaleAt(this.yOf(e.d));
+  }
+
+  /** The event on show at this point of the water, if the bait is in it. */
+  private eventAt(x: number, y: number): ShownEvent | null {
+    for (const e of this.events) {
+      const r = this.eventR(e) * 1.35;
+      const dx = (x - e.x) * this.W;
+      const dy = (y - this.yOf(e.d)) * this.H;
+      if ((dx * dx) / (r * this.W) ** 2 + (dy * dy) / (r * this.W * 0.45) ** 2 <= 1) return e;
+    }
+    return null;
+  }
+
+  // ---------- the companion ----------
+
+  /**
+   * A line from whoever is fishing beside the player, for the first cue they have words for. At most one every
+   * forty seconds; `force` for the moments that matter (arriving, a trophy or record, a loss, a legend).
+   */
+  private companionLine(cues: string[], force = false): { personId: string; text: string } | null {
+    const { store } = this.host;
+    // One line every forty seconds; the moments that matter may come sooner, but never on top of the last.
+    if (this.talk.since < (force ? 12 : 40)) return null;
+    const c = companionHere(store.state, store.ctx(), this.cast.zoneId || undefined);
+    if (!c) return null;
+    const text = companionLine(c, cues, this.talk.recent, this.fx);
+    if (!text) return null;
+    this.talk.since = 0;
+    this.talk.recent = [...this.talk.recent.slice(-6), text];
+    return { personId: c.personId, text };
+  }
+
+  private speak(cues: string[], force = false): void {
+    const line = this.companionLine(cues, force);
+    if (line) this.host.companionSay?.(line.personId, line.text);
   }
 
   private finishLanding(): void {
@@ -482,6 +661,9 @@ export class Fishing {
     this.hooked = null;
     if (!bite) return this.setPhase('idle');
     const reveal = store.act(landFish, bite, this.cast.zoneId);
+    const big = !!reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record';
+    const said = this.companionLine(reveal.legendaryId ? ['legend', ...landCues(reveal.speciesId, reveal.grade, reveal.isNew)] : landCues(reveal.speciesId, reveal.grade, reveal.isNew), big);
+    if (said) reveal.companion = said;
     audio.play(reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record' ? 'trophy' : reveal.isNew ? 'new' : 'catch');
     vibrate(reveal.isNew ? [30, 40, 30, 40, 60] : 30, store.state.settings.haptics);
     this.setPhase('reveal');
@@ -496,6 +678,8 @@ export class Fishing {
   /** Leaving the scene or opening a menu mid-cast: quietly wind in. */
   reset(): void {
     this.host.audio.reel(0);
+    this.takers = [];
+    this.steer = 0;
     this.fight = null;
     this.bite = null;
     this.hooked = null;
@@ -714,6 +898,23 @@ export class Fishing {
     }
     this.drops = this.drops.filter((d) => d.age < 0.7);
     this.updateSwimmers(dt);
+    this.updateEvents(dt);
+    if (this.taken) {
+      this.taken.t += dt;
+      if (this.taken.t > 1.3) this.taken = null;
+    }
+    this.talk.since += dt;
+    if (!this.talk.arrived && this.t > 2.5) {
+      this.talk.arrived = true;
+      this.speak(['arrive'], true);
+    }
+    if (this.phase === 'waiting') {
+      this.talk.quiet += dt;
+      if (this.talk.quiet > 28) {
+        this.talk.quiet = 0;
+        this.speak(['wait']);
+      }
+    } else if (this.phase !== 'idle') this.talk.quiet = 0;
 
     switch (this.phase) {
       case 'flying':
@@ -765,7 +966,7 @@ export class Fishing {
         if (inBand) {
           if (this.swimmers.length) this.noticeCheck(3, 0.9);
           if (!this.swimmers.some((s) => s.state === 'approach') && this.fx.next() < l.rate * dt) {
-            const bite = store.act(rollBite, this.zoneAt(l.d).id);
+            const bite = store.act(rollBite, this.zoneAt(l.d).id, this.eventAt(pos.x, pos.y)?.def.boost);
             if (bite.kind === 'fish') {
               this.bite = bite;
               this.cast.zoneId = this.zoneAt(l.d).id;
@@ -796,7 +997,12 @@ export class Fishing {
         if (!f) break;
         const wasJumping = f.jumping;
         const steps = Math.max(1, Math.round(dt / (1 / 120)));
-        for (let i = 0; i < steps && f.outcome === 'fighting'; i++) stepFight(f, this.holding, dt / steps, this.fightRng, b);
+        for (let i = 0; i < steps && f.outcome === 'fighting'; i++) stepFight(f, this.holding, dt / steps, this.fightRng, b, this.holding ? this.steer : 0);
+        const taker = f.outcome === 'fighting' ? rollTaker(this.takers, dt, this.fx) : null;
+        if (taker) {
+          this.takeFish(taker);
+          break;
+        }
         audio.reel(this.holding ? 0.5 : 0, clamp(f.tension, 0, 1));
         const p = this.fishPos();
         this.floatPos = p;
@@ -821,6 +1027,11 @@ export class Fishing {
       }
       case 'landing': {
         this.landT += dt;
+        const taker = this.bite && !this.bite.legendaryId ? rollTaker(this.takers, dt, this.fx) : null;
+        if (taker) {
+          this.takeFish(taker);
+          break;
+        }
         const k = clamp(this.landT / b.fight.autoLandS, 0, 1);
         this.floatPos = { x: lerp(this.landFrom.x, HANDS.x, k), y: lerp(this.landFrom.y, Y_NEAR + 0.02, k) };
         audio.reel(0.9, 0.2);
@@ -856,6 +1067,54 @@ export class Fishing {
 
   // ---------- drawing ----------
 
+  /**
+   * Air-breathers seen at the surface rather than under it: dolphins as backs and fins rolling over in a
+   * small pod, otters as heads with a wake, a family in a line. A slow cycle that fades in and out with the
+   * water rather than popping up and vanishing.
+   */
+  private drawSurfacer(g: G, L: Light, sw: Swimmer, lenN: number, fade: number): void {
+    const { W, H } = this;
+    const sp = this.host.store.content.species[sw.speciesId];
+    // A wet back reads darker than the animal's colour in the field guide; the boto keeps more of its pink.
+    const wet = (hex: string, k: number) => {
+      const n = parseInt(hex.slice(1), 16);
+      const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k).toString(16).padStart(2, '0'));
+      return `#${c.join('')}`;
+    };
+    const fill = L.shade(wet(sp.tint?.body ?? '#7f8c96', sw.speciesId === 'inia-geoffrensis' ? 0.8 : 0.55));
+    const light = `rgba(255,255,255,${0.5 * (1 - 0.6 * L.night)})`;
+    const foam = `rgba(255,255,255,${0.75 * (1 - 0.5 * L.night)})`;
+    const heading = Math.cos(sw.dir) < 0 ? -1 : 1;
+    const otter = sp.silhouette === 'otter';
+    const n = Math.floor(sw.wander);
+    // The boto mostly travels alone; the others in twos and threes.
+    const pod = otter ? 2 + (n % 3) : sw.speciesId === 'inia-geoffrensis' ? 1 + (n % 4 === 0 ? 1 : 0) : 1 + (n % 3);
+    const fin = sw.speciesId === 'inia-geoffrensis' ? 0.035 : sw.speciesId === 'sotalia-fluviatilis' ? 0.11 : 0.16;
+    for (let i = pod - 1; i >= 0; i--) {
+      const t = sw.t + sw.wander - i * (otter ? 0.3 : 0.55);
+      const size = lenN * W * (i ? 0.85 : 1);
+      g.save();
+      g.translate((sw.x - heading * i * lenN * (otter ? 0.85 : 0.6)) * W, sw.y * H + i * lenN * W * 0.12);
+      if (heading > 0) g.scale(-1, 1);
+      g.scale(size, size);
+      g.globalAlpha = fade * (1 - 0.3 * L.night);
+      if (otter) {
+        const cycle = 9 + (n % 3);
+        const c = (((t % cycle) + cycle) % cycle) - (cycle - 1.4);
+        drawSwimmerHead(g, t, c > 0 ? c / 1.4 : -1, { fill, light, foam });
+      } else {
+        const period = 5.2 + (n % 3) * 0.4;
+        const up = sw.speciesId === 'inia-geoffrensis' ? 2.1 : 1.6;
+        const c = ((t % period) + period) % period;
+        if (c < up) {
+          drawRoller(g, c / up, { fill, light, foam, fin });
+          if (i === 0 && c / up > 0.8 && c / up < 0.86 && this.fx.next() < 0.3) this.ripples.push({ x: sw.x + heading * lenN * 0.3, y: sw.y, age: 0, life: 1.2, size: lenN * 0.5 });
+        }
+      }
+      g.restore();
+    }
+  }
+
   /** Things in and under the water: silhouettes, ripples. Drawn before foreground land. */
   drawWater(g: G, L: Light): void {
     const { W, H } = this;
@@ -886,26 +1145,8 @@ export class Fishing {
       const fade = clamp(Math.min(sw.t * 1.5, 1), 0, 1) * (sw.state === 'flee' ? 0.5 : 1);
       const lenN = this.lenOf(sw);
       const sp = content.species[sw.speciesId];
-      if (sp.silhouette === 'dolphin') {
-        // Dolphins show as backs and fins rolling at the surface: a slow roll that fades in
-        // and out with the water, rather than popping up and vanishing.
-        const roll = Math.sin(sw.t * 1.3);
-        if (roll > 0.05) {
-          const surf = Math.min(1, (roll - 0.05) * 2.5);
-          g.save();
-          g.translate(sw.x * W, sw.y * H);
-          if (Math.cos(sw.dir) > 0) g.scale(-1, 1);
-          g.beginPath();
-          g.rect(-lenN * W, -lenN * W, lenN * 2 * W, lenN * W);
-          g.clip();
-          g.translate(0, (0.1 - roll * 0.16) * lenN * W);
-          g.rotate(-0.25 + roll * 0.2);
-          g.scale(lenN * W, lenN * W);
-          g.globalAlpha = fade * 0.85 * surf;
-          drawShape(g, 'dolphin', { fill: L.shade('#4f5c66'), flat: true });
-          g.restore();
-          if (roll > 0.9 && this.fx.next() < 0.05) this.ripples.push({ x: sw.x, y: sw.y, age: 0, life: 1.2, size: lenN * 0.5 });
-        }
+      if (sp.silhouette === 'dolphin' || sp.silhouette === 'otter') {
+        this.drawSurfacer(g, L, sw, lenN, fade);
         continue;
       }
       drawFish(sw.shape, sw.x, sw.y, lenN, sw.dir, 0.5 * fade * (1 - 0.4 * L.night), sw.t + sw.wander, TOP_DOWN.has(sw.shape), sw.face);
@@ -917,6 +1158,14 @@ export class Fishing {
       const lenN = clamp(this.bite.lengthCm * 0.003 * this.scaleAt(p.y), 0.045, 0.6);
       const dir = this.fight ? (this.fight.sideVel >= 0 ? 0 : Math.PI) : Math.PI / 2;
       drawFish(sp.silhouette, p.x, p.y + 0.008, lenN, dir, this.phase === 'bite' ? 0.3 : 0.46, this.t * 2, TOP_DOWN.has(sp.silhouette));
+    }
+    this.drawEvents(g, L, 'water');
+    // the predator that just took the fish: a lunge through the swirl, and gone
+    if (this.taken) {
+      const tk = this.taken;
+      const k = tk.t / 1.3;
+      const alpha = (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85) * 0.6;
+      drawFish(tk.shape, tk.x + tk.dir * (k - 0.25) * 0.22, tk.y + 0.006, tk.len, tk.dir > 0 ? 0 : Math.PI, Math.max(0, alpha), this.t * 4, TOP_DOWN.has(tk.shape));
     }
     // ripples
     for (const r of this.ripples) {
@@ -938,6 +1187,8 @@ export class Fishing {
     const b = this.host.store.content.balance;
     const tip = this.rodTip();
     const active = this.phase !== 'idle' && this.phase !== 'aiming' && this.phase !== 'reveal';
+    this.drawEvents(g, L, 'air');
+    if (this.phase === 'fight' && this.fight?.cover) this.drawCover(g, this.fight);
 
     if (this.phase === 'aiming') this.drawAim(g, L, tip);
     if (this.phase === 'idle') this.drawZoneTags(g);
@@ -1167,6 +1418,191 @@ export class Fishing {
     }
   }
 
+  /**
+   * Water events, painted where they happen: birds wheeling and diving, a boil of white water, tails on the flat,
+   * a dark school, backs rolling, a nervous patch. `air` is what shows above the surface (the birds).
+   */
+  private drawEvents(g: G, L: Light, layer: 'water' | 'air'): void {
+    const { W, H } = this;
+    const hash = (n: number) => {
+      const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    };
+    const dim = 1 - 0.45 * L.night;
+    for (const e of this.events) {
+      const kind = e.def.kind;
+      if ((layer === 'air') !== (kind === 'birds')) continue;
+      const y = this.yOf(e.d);
+      const sc = this.scaleAt(y);
+      const cx = e.x * W;
+      const cy = y * H;
+      const r = this.eventR(e) * W;
+      const a = clamp(Math.min(e.age / 1.5, (e.life - e.age) / 2, 1), 0, 1) * dim;
+      const t = e.age;
+      g.save();
+      switch (kind) {
+        case 'birds': {
+          // Terns and boobies wheeling over the bait, one now and then folding up and dropping in.
+          const n = 8;
+          g.lineCap = 'round';
+          for (let i = 0; i < n; i++) {
+            const ph = t * 0.9 + (i * Math.PI * 2) / n + e.seed;
+            let bx = cx + Math.cos(ph) * r * 1.25;
+            let by = cy - H * 0.06 * Math.max(0.7, sc) - Math.sin(ph) * r * 0.25 - (i % 3) * H * 0.016 * Math.max(0.7, sc);
+            const k = ((t + i * 1.37 + e.seed) % 4.2) / 4.2;
+            const diving = k > 0.82;
+            if (diving) {
+              const q = (k - 0.82) / 0.18;
+              bx = lerp(bx, cx + (hash(e.seed + i) - 0.5) * r, q);
+              by = lerp(by, cy, q * q);
+            }
+            const span = W * 0.03 * Math.max(0.75, sc) * (diving ? 0.55 : 1);
+            const flap = diving ? -0.2 : Math.sin(t * 11 + i * 1.7) * 0.5;
+            g.strokeStyle = `rgba(28,30,36,${0.9 * a})`;
+            g.lineWidth = Math.max(1.8, W * 0.0048);
+            g.beginPath();
+            g.moveTo(bx - span, by - span * (0.25 + flap * 0.5));
+            g.quadraticCurveTo(bx - span * 0.45, by - span * (0.45 + flap * 0.3), bx, by);
+            g.quadraticCurveTo(bx + span * 0.45, by - span * (0.45 + flap * 0.3), bx + span, by - span * (0.25 + flap * 0.5));
+            g.stroke();
+          }
+          break;
+        }
+        case 'boil': {
+          // White water: the bait bursting out ahead of whatever is under it.
+          for (let i = 0; i < 6; i++) {
+            const slot = Math.floor(t * 1.6 + hash(e.seed + i) * 3);
+            const q = (t * 1.6 + hash(e.seed + i) * 3) % 1;
+            const px = cx + (hash(e.seed + i * 13 + slot) - 0.5) * r * 1.7;
+            const py = cy + (hash(e.seed + i * 29 + slot) - 0.5) * r * 0.5;
+            const rr = r * (0.12 + 0.2 * q);
+            g.fillStyle = `rgba(255,255,255,${0.55 * (1 - q) * a})`;
+            g.beginPath();
+            g.ellipse(px, py, rr, rr * 0.36, 0, 0, 7);
+            g.fill();
+          }
+          break;
+        }
+        case 'tailing': {
+          // Tails up on the flat, waving as the fish root for crabs head down.
+          for (let i = 0; i < 3; i++) {
+            const up = Math.sin(t * 1.3 + i * 2.1 + e.seed);
+            if (up < 0.15) continue;
+            const px = cx + (hash(e.seed + i * 7) - 0.5) * r * 1.6 + Math.sin(t * 0.25 + i) * r * 0.2;
+            const py = cy + (hash(e.seed + i * 11) - 0.5) * r * 0.45;
+            const h = r * 0.38 * Math.min(1, (up - 0.15) * 3);
+            const w = h * 0.55;
+            g.translate(px, py);
+            g.rotate(Math.sin(t * 5 + i) * 0.25);
+            g.fillStyle = `rgba(28,40,46,${0.75 * a})`;
+            g.beginPath();
+            g.moveTo(-w * 0.15, 0);
+            g.lineTo(-w, -h);
+            g.quadraticCurveTo(0, -h * 0.55, w, -h);
+            g.lineTo(w * 0.15, 0);
+            g.closePath();
+            g.fill();
+            g.setTransform(1, 0, 0, 1, 0, 0);
+          }
+          break;
+        }
+        case 'school': {
+          // A dark cloud of fish under the surface, drifting, now and then a flank turning silver.
+          const drift = Math.sin(t * 0.15 + e.seed) * r * 0.25;
+          const shade = g.createRadialGradient(cx + drift, cy, 0, cx + drift, cy, r);
+          shade.addColorStop(0, `rgba(10,30,40,${0.3 * a})`);
+          shade.addColorStop(1, 'rgba(10,30,40,0)');
+          g.fillStyle = shade;
+          g.beginPath();
+          g.ellipse(cx + drift, cy, r * 1.1, r * 0.36, 0, 0, 7);
+          g.fill();
+          for (let i = 0; i < 36; i++) {
+            const px = cx + drift + (hash(e.seed + i) - 0.5) * r * 1.8 + Math.sin(t * 0.7 + i) * r * 0.12;
+            const py = cy + (hash(e.seed + i * 7) - 0.5) * r * 0.5 + Math.cos(t * 0.9 + i) * r * 0.04;
+            const glint = Math.sin(t * 4 + i * 1.3) > 0.94;
+            g.fillStyle = glint ? `rgba(240,244,248,${0.9 * a})` : `rgba(12,30,40,${0.6 * a})`;
+            g.beginPath();
+            g.ellipse(px, py, r * 0.09, r * 0.028, 0.1, 0, 7);
+            g.fill();
+          }
+          break;
+        }
+        case 'rollers': {
+          // A back breaks the surface in a slow arc, fin and all, and goes down again.
+          const cyc = (t + e.seed) / 3.2;
+          const q = (cyc % 1) / 0.4;
+          if (q <= 1) {
+            const px = cx + (hash(Math.floor(cyc) + e.seed) - 0.5) * r * 1.3;
+            const wb = r * 0.55;
+            const hb = wb * 0.3 * Math.sin(Math.PI * q);
+            g.fillStyle = `rgba(150,162,172,${0.9 * a})`;
+            g.beginPath();
+            g.ellipse(px, cy, wb, hb, 0, Math.PI, 0);
+            g.fill();
+            if (q > 0.3 && q < 0.75) {
+              g.fillStyle = `rgba(40,48,56,${0.85 * a})`;
+              g.beginPath();
+              g.moveTo(px - wb * 0.05, cy - hb * 0.9);
+              g.lineTo(px + wb * 0.18, cy - hb * 0.9 - wb * 0.32);
+              g.lineTo(px + wb * 0.25, cy - hb * 0.85);
+              g.closePath();
+              g.fill();
+            }
+          }
+          break;
+        }
+        case 'nervous': {
+          // Nervous water: a patch where the surface shivers over a school just under it.
+          g.lineCap = 'round';
+          g.lineWidth = Math.max(1.3, W * 0.0036);
+          for (let i = 0; i < 28; i++) {
+            const px = cx + (hash(e.seed + i) - 0.5) * r * 1.8;
+            const py = cy + (hash(e.seed + i * 5) - 0.5) * r * 0.5 + Math.sin(t * 9 + i * 2.3) * r * 0.02;
+            const l = r * 0.11 * (0.6 + 0.4 * Math.sin(t * 3 + i));
+            g.strokeStyle = i % 3 ? `rgba(16,40,52,${0.6 * a})` : `rgba(255,255,255,${0.7 * a})`;
+            g.beginPath();
+            g.moveTo(px - l, py);
+            g.quadraticCurveTo(px, py - l * 0.25, px + l, py);
+            g.stroke();
+          }
+          break;
+        }
+      }
+      g.restore();
+    }
+  }
+
+  /** The cover a fish is running for: the water on that side warms toward red as it gets in, with its name. */
+  private drawCover(g: G, f: FightState): void {
+    const { W, H } = this;
+    const dir = coverDir(f);
+    if (!dir || !f.cover) return;
+    const k = inCover(f);
+    const warn = clamp((k - 0.35) / 0.45, 0, 1);
+    const danger = f.coverTime > 0;
+    const top = this.yFar * H;
+    const bottom = Y_NEAR * H;
+    const x0 = dir < 0 ? 0 : W;
+    const x1 = dir < 0 ? W * 0.26 : W * 0.74;
+    const grad = g.createLinearGradient(x0, 0, x1, 0);
+    const pulse = danger ? 0.12 * (1 + Math.sin(this.t * 14)) : 0;
+    grad.addColorStop(0, `rgba(205,62,44,${0.12 + 0.34 * warn + pulse})`);
+    grad.addColorStop(1, 'rgba(205,62,44,0)');
+    g.fillStyle = grad;
+    g.fillRect(Math.min(x0, x1), top, Math.abs(x1 - x0), bottom - top);
+    const p = this.fishPos();
+    const label = f.cover.kind[0].toUpperCase() + f.cover.kind.slice(1);
+    const fs = Math.round(Math.max(11, W * 0.03));
+    g.font = `700 ${fs}px ui-rounded, system-ui, sans-serif`;
+    g.textBaseline = 'middle';
+    g.textAlign = dir < 0 ? 'left' : 'right';
+    g.fillStyle = `rgba(255,255,255,${0.55 + 0.4 * warn})`;
+    g.shadowColor = 'rgba(0,0,0,0.5)';
+    g.shadowBlur = 5;
+    g.fillText(danger ? `${label}!` : label, dir < 0 ? W * 0.03 : W * 0.97, clamp(p.y * H, top + fs, bottom - fs));
+    g.shadowBlur = 0;
+  }
+
   /** With a fish finder aboard, each zone label says how many kinds are below right now, and how many are new. */
   private finderText(): Record<string, string> {
     if (this.t - this.finder.at < 3) return this.finder.text;
@@ -1385,13 +1821,23 @@ export class Fishing {
     g.font = `600 ${Math.round(Math.max(13, W * 0.037))}px ui-rounded, system-ui, sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    const tw = g.measureText(text).width;
+    // Wrap to the screen: a long hint takes two or three lines rather than running off the edges.
+    const max = W - 56;
+    const lines: string[] = [];
+    for (const word of text.split(' ')) {
+      const last = lines[lines.length - 1];
+      if (last !== undefined && g.measureText(`${last} ${word}`).width <= max) lines[lines.length - 1] = `${last} ${word}`;
+      else lines.push(word);
+    }
+    const lh = Math.round(Math.max(13, W * 0.037) * 1.3);
+    const tw = Math.max(...lines.map((l) => g.measureText(l).width));
+    const top = H * 0.225 - (lh * lines.length) / 2;
     g.fillStyle = 'rgba(12,24,34,0.6)';
     g.beginPath();
-    g.roundRect(W / 2 - tw / 2 - 14, H * 0.225 - 16, tw + 28, 32, 16);
+    g.roundRect(W / 2 - tw / 2 - 14, top - 9, tw + 28, lh * lines.length + 18, 16);
     g.fill();
     g.fillStyle = '#fff';
-    g.fillText(text, W / 2, H * 0.225);
+    lines.forEach((l, i) => g.fillText(l, W / 2, top + lh * (i + 0.5)));
     g.restore();
   }
 }

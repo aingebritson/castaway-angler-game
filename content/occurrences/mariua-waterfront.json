@@ -3,7 +3,8 @@
     "speciesId": "triportheus-albus",
     "locationId": "mariua-waterfront",
     "zones": [
-      "moorings"
+      "moorings",
+      "river-edge"
     ],
     "rarity": "common",
     "phaseMod": {
@@ -57,7 +58,7 @@
         "supports": "present in the Rio Negro basin (habitat codes BDF)"
       }
     ],
-    "designNotes": "Placed in the town bank of the main river (read as the checklist's main channel and beach habitats); the checklist records it in habitats BDF."
+    "designNotes": "Placed in the town bank of the main river (read as the checklist's main channel and beach habitats); the checklist records it in habitats BDF. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): now also at the river edge."
   },
   {
     "speciesId": "heros-severus",
@@ -308,7 +309,8 @@
     "speciesId": "geophagus-altifrons",
     "locationId": "mariua-waterfront",
     "zones": [
-      "moorings"
+      "moorings",
+      "river-edge"
     ],
     "rarity": "uncommon",
     "phaseMod": {
@@ -359,7 +361,7 @@
         "supports": "present in the Rio Negro basin (habitat codes ABCDF (main channel, lakes, tributaries, beaches))"
       }
     ],
-    "designNotes": "Placed in the town bank of the main river (read as the checklist's main channel and beach habitats); the checklist records it in habitats ABCDF."
+    "designNotes": "Placed in the town bank of the main river (read as the checklist's main channel and beach habitats); the checklist records it in habitats ABCDF. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): now also at the river edge."
   },
   {
     "speciesId": "plagioscion-squamosissimus",
@@ -399,7 +401,7 @@
       "cutfish": 1.2,
       "livefish": 1.3,
       "jig": 1,
-      "worm": 0.8
+      "worm": 0.7
     },
     "confidence": "low",
     "sources": [
@@ -422,7 +424,7 @@
         "supports": "a twilight-nocturnal habit, with shrimp eaten in the dim hours and insects in the bright ones (search excerpt; the paper could not be opened, and an upper Paraná study is reported to find daytime feeding)"
       }
     ],
-    "designNotes": "Placed in the town bank of the main river (read as the checklist's main channel and beach habitats); the checklist records it in habitats ABCDF. Review: dusk and night follow one twilight-nocturnal study; another is reported to find daytime feeding."
+    "designNotes": "Placed in the town bank of the main river (read as the checklist's main channel and beach habitats); the checklist records it in habitats ABCDF. Review: dusk and night follow one twilight-nocturnal study; another is reported to find daytime feeding. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): worm lowered from 0.8; pescada take a worm, but it is not what they hunt."
   },
   {
     "speciesId": "pinirampus-pirinampu",

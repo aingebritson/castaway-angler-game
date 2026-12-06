@@ -1,0 +1,125 @@
+[
+  {
+    "id": "tobias-pier",
+    "personId": "tobias",
+    "locationId": "town-pier",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "lines": {
+      "arrive": [
+        "Sit, sit. The crate warm and the fish lying, same as every day.",
+        "Tide coming in, boy: bait going out, fish coming in.",
+        "You again! Good, my eyes too old for floats now, so I watch yours."
+      ],
+      "wait": [
+        "Float no move, fish no hungry. Fish no hungry, man no hurry.",
+        "Try the shade by the pilings. Snapper hate the sun same as me.",
+        "Throw it further out. The harbour have fish nobody bothered all morning.",
+        "Patience, boy. I sat on this pier fifty years, and the pier sat longer."
+      ],
+      "cast:long": [
+        "Ha! That one gone to Mexico.",
+        "Long cast, long wait, long story. Good."
+      ],
+      "bite:missed": [
+        "Strike late, eat great. Strike early, go home surly.",
+        "Too soon, boy! Let him swallow his manners first.",
+        "He tasted it and said no thank you. Wait for the second knock."
+      ],
+      "land": [
+        "Supper.",
+        "One more for the basket. Mama would say clean it before you brag.",
+        "Good. Again.",
+        "Tight line, steady hand, fish in the basket.",
+        "Another one. The harbour feeling generous today."
+      ],
+      "land:new": [
+        "Never had one of those before? Look at him a while, because the first time only come once.",
+        "New one for you, boy. Write him down before you forget his face.",
+        "That one never came up this pier for you before. Remember the bait."
+      ],
+      "land:large": [
+        "Now that is a fish! Hold him up so the whole pier can see.",
+        "Heavy, eh? You will feel that one in the shoulders tonight."
+      ],
+      "land:trophy": [
+        "Look at the size of him! Somebody fetch a witness, because nobody will believe me."
+      ],
+      "land:record": [
+        "Biggest off this pier since nineteen seventy, no, seventy-four. Biggest anyway."
+      ],
+      "land:haemulon-plumierii": [
+        "Grunt: hear him complain all the way up? Like Alvarez when the mail boat late."
+      ],
+      "land:lutjanus-griseus": [
+        "Mangrove snapper. Smart fish; he only sometimes smarter than you."
+      ],
+      "land:gerres-cinereus": [
+        "Mojarra. Fry him crisp and nyam him bones and all."
+      ],
+      "land:lutjanus-apodus": [
+        "Schoolmaster! He teach the young ones under the pier, and today he learn something himself."
+      ],
+      "land:centropomus-undecimalis": [
+        "Snook! Black stripe down the side, like a man in his Sunday trousers."
+      ],
+      "land:caranx-hippos": [
+        "Jack. All shoulders, no manners."
+      ],
+      "land:ocyurus-chrysurus": [
+        "Yellowtail! Now you know where my supper lives."
+      ],
+      "land:caranx-ruber": [
+        "Bar jack! Blue stripe down his back like he going to a dance."
+      ],
+      "land:lutjanus-analis": [
+        "Mutton snapper. Red in the tail and sweet in the pan."
+      ],
+      "land:holocentrus-adscensionis": [
+        "Squirrelfish. Big eyes for the dark and spines for your thumb, so mind him."
+      ],
+      "land:scomberomorus-regalis": [
+        "Cero! Teeth like a saw, boy, so keep your fingers home."
+      ],
+      "land:gymnothorax-moringa": [
+        "Moray! Cut the line and let him go; he not worth the fingers."
+      ],
+      "lost": [
+        "Gone. Fish forget it by supper; you won't, and that is how you learn.",
+        "Never mind, boy. The one that leave is the one you remember."
+      ],
+      "lost:snapped": [
+        "Line too tight, fish take flight. Ease off when he runs, boy."
+      ],
+      "lost:pulled": [
+        "Hook pull. Happens to everybody, even me, once, in sixty-one."
+      ],
+      "lost:cut": [
+        "The pilings took that one. Turn his head away early, before he gets there.",
+        "He went round a post and that was that. Pull him the other way, boy, the moment he turns."
+      ],
+      "lost:spooled": [
+        "He took every bit of line you had and wanted more. Not a fish for that rod."
+      ],
+      "taken": [
+        "Something under there was watching your fish the whole time. Half a fish still bait.",
+        "Somebody else wanted your fish more than you. Out here, somebody always do."
+      ],
+      "event:birds": [
+        "Birds working, boy! Where the birds dive, the jacks are under, so throw out there."
+      ],
+      "event:boil": [
+        "See that boil? Something big feeding, so put your bait right on top of it."
+      ],
+      "event:school": [
+        "School under the pilings. Drop it down in the shade, quick."
+      ],
+      "event:nervous": [
+        "See the water shiver? Little fish frightened, and something hunting under them."
+      ]
+    }
+  }
+]

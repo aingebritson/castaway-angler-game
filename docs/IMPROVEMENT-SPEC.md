@@ -81,7 +81,7 @@ What "better" means, and how each is checked.
 | 4 | Museum from anywhere ✔︎ | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
 | 5 | Writing standard and voices ✔︎ | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
 | 6 | Rewrite: the island pages and the Cayes ✔︎ | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
-| 7 | The fishing moment | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
+| 7 | The fishing moment ✔︎ | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
 | 8 | The legend arc, with Old Ironjaw | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
 | 9 | The story spine: the list, the Bishop, Old Gold, named fish | Content, small engine | 8 | All three legends have full arcs; named fish in each region |
 | 10 | Rewrite: the Rio Negro | Content | 3, 5, 7 | No clones; Raimundo rides in the canoe; distinct errand shapes |
@@ -338,6 +338,13 @@ Keep each page's teaching. Add a person: a line or two of fear, homesickness, a 
 
 ## 11. Work package 7: the fishing moment
 
+**Status: done, 6 December 2026.** Water events, structure and steering, takers, Tobias as the first companion, the reveal card's notes and first-spot variety are built, and the dolphin and otter silhouettes are redrawn (section 15). `docs/DECISIONS.md` entry 98 says where it differs from the text below. Tests are in `tests/fishing.test.ts`.
+
+The acceptance checks:
+- **Real fights**: at the Town Pier on arrival gear, 58 to 66% of landings are fights, depending on the phase.
+- **Something on the water**: 31 to 42 events an hour at the pier, one every two minutes or less. Ten minutes of play in the dev harness showed five.
+- **Playtest**: Claude played the pier with the dev harness. Events, a predator take, steering out of the pilings, Tobias's lines and the reveal notes all showed. Whether the first hour is fun is still Andy's call.
+
 Fishing stays the centerpiece, so it gets more to look at, more to do in a fight, and more stories of its own.
 
 ### 11.1 Water events
@@ -538,7 +545,7 @@ Each lands in the package named.
 
 - **The log** (package 8): with Legends gone, its tabs become Everything, Pinned, Catches, Stories (thoughts, pages, errands, letters) and Rumours.
 - **The orders board** (package 6): each order says who wants it and why, from short per-port template lists ("a jack for a wedding on Saturday").
-- **Sighting silhouettes** (package 7): legend shadows depend on the moving shapes `docs/PLAYTEST-NOTES.md` calls janky. Fix those first, or paint the legend shadows.
+- **Sighting silhouettes** (package 7): legend shadows depend on the moving shapes `docs/PLAYTEST-NOTES.md` calls janky. Fix those first, or paint the legend shadows. *Dolphins and otters redrawn (decisions entry 98).*
 - **The castaway after the island** (packages 6 and 9): thoughts give a reason to keep going (the list), and a light change from region to region, set in `research/castaway.md`.
 
 ## 16. The region standard
@@ -616,7 +623,7 @@ None of these block package 1. Packages that need an answer say so.
 - [x] **The other castaway** (package 9): his name; who he was to Tobias (stranger, mentor, father); whether he is alive; whether his list is the spine across regions. *Tobias's father, long dead, never named; the list is the spine (decisions entry 96).*
 - [ ] **Legend seasons** (package 8): best times with a small off-season chance (recommended), or hard windows as now.
 - [ ] **After landing a legend** (package 8): caught once per save as now, or released legends can be met again.
-- [ ] **Companions** (package 7): Raimundo always in the canoe, or hired per trip.
+- [ ] **Companions** (package 7): Raimundo always in the canoe, or hired per trip. *Tobias rides first, at the Town Pier (decisions entry 98); the canoe waits for package 10.*
 - [ ] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96); the river's still open.*
 - [ ] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers.
 - [ ] **Dona Socorro** (package 10): her own story, or folded into another person's.

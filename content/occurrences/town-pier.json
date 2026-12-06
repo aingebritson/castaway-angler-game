@@ -106,7 +106,7 @@
       "dawn": 1.2,
       "day": 0.7,
       "dusk": 1.4,
-      "night": 1.5
+      "night": 1.2
     },
     "monthMod": [
       1,
@@ -147,7 +147,8 @@
         "accessed": "2026-11-17",
         "supports": "adults forage at night and school by day; juveniles in mangroves and seagrass"
       }
-    ]
+    ],
+    "designNotes": "Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): night lowered from 1.5 so it does not take more than a third of bites after dark."
   },
   {
     "speciesId": "gerres-cinereus",
@@ -227,7 +228,8 @@
     "affinity": {
       "cutfish": 1.5,
       "squid": 1.4,
-      "crab": 0.6
+      "crab": 0.6,
+      "shrimp": 0.8
     },
     "confidence": "medium",
     "sources": [
@@ -243,7 +245,8 @@
         "accessed": "2026-11-17",
         "supports": "phase: tagged spotted morays in Belize moved mostly at night"
       }
-    ]
+    ],
+    "designNotes": "Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): takes shrimp; morays eat crustaceans as well as fish."
   },
   {
     "speciesId": "centropomus-undecimalis",
@@ -350,7 +353,8 @@
       "plug": 1.3,
       "jig": 1.2,
       "feather": 1,
-      "livefish": 1.8
+      "livefish": 1.8,
+      "shrimp": 0.8
     },
     "confidence": "medium",
     "sources": [
@@ -625,5 +629,376 @@
       }
     ],
     "designNotes": "Added on 28 November 2026. Bull sharks come into harbors and bays (Florida Museum). Epic and assumed time of day, as in the creek."
+  },
+  {
+    "speciesId": "lutjanus-apodus",
+    "locationId": "town-pier",
+    "zones": [
+      "pilings"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.2,
+      "dusk": 1.0,
+      "night": 0.5
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "crab": 1.2,
+      "cutfish": 1.2,
+      "crustacean": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus apodus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
+        "accessed": "2026-11-17",
+        "supports": "clear shallow reef water, juveniles over seagrass and mangrove mud; rests in groups by day"
+      },
+      {
+        "title": "Ecosphere (2018): acoustic telemetry of schoolmaster snapper and great barracuda",
+        "url": "https://doaj.org/article/91a7015e84684cfbb2e4cbd63d86e213",
+        "accessed": "2026-11-17",
+        "supports": "phase: schoolmaster hold at mangrove prop roots by day and leave them for edges, channels and seagrass at night (abstract via search)"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7). Schoolmasters shelter around docks as they do among mangrove roots."
+  },
+  {
+    "speciesId": "holocentrus-adscensionis",
+    "locationId": "town-pier",
+    "zones": [
+      "pilings"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 0.4,
+      "day": 0,
+      "dusk": 0.6,
+      "night": 1.6
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "crab": 1,
+      "crustacean": 1.1,
+      "squid": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Holocentrus adscensionis",
+        "url": "https://www.fishbase.se/summary/Holocentrus-adscensionis.html",
+        "accessed": "2026-11-17",
+        "supports": "nocturnal; hides in crevices by day and feeds on crabs over sand and grass at night"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7). A night fish of crevices; the pier's rubble and pilings stand in for reef."
+  },
+  {
+    "speciesId": "ocyurus-chrysurus",
+    "locationId": "town-pier",
+    "zones": [
+      "harbour"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 0.8,
+      "dusk": 1.4,
+      "night": 1.5
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "shrimp": 1.3,
+      "squid": 1.3,
+      "livefish": 1.2
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Ocyurus chrysurus",
+        "url": "https://www.fishbase.se/summary/Ocyurus-chrysurus.html",
+        "accessed": "2026-11-17",
+        "supports": "coastal reefs, usually well above the bottom; feeds mainly at night"
+      },
+      {
+        "title": "Florida Museum species profile: Ocyurus chrysurus",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowtail-snapper/",
+        "accessed": "2026-11-17",
+        "supports": "adults are nocturnal predators; spawns year round with a winter decline"
+      },
+      {
+        "title": "SEDAR 84-DW-08: US Caribbean yellowtail snapper reproductive biology",
+        "url": "https://sedarweb.org/documents/sedar-84-dw-08-u-s-caribbean-yellowtail-snapper-population-demographics-growth-and-reproductive-biology-addressing-critical-life-history-gaps",
+        "accessed": "2026-11-17",
+        "supports": "phase and months: night feeding aggregations targeted by fishers; Caribbean spawning year-round with a March to April peak (search excerpts)"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7). Tobias's first errand asks for one, so the pier should give one now and then."
+  },
+  {
+    "speciesId": "caranx-ruber",
+    "locationId": "town-pier",
+    "zones": [
+      "harbour"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.5,
+      "day": 1,
+      "dusk": 1.5,
+      "night": 0.2
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 0.9,
+      "livefish": 1.5,
+      "spoon": 1.5,
+      "jig": 1.3,
+      "feather": 1.4,
+      "plug": 1.0
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Caranx ruber",
+        "url": "https://www.fishbase.se/summary/Caranx-ruber.html",
+        "accessed": "2026-11-17",
+        "supports": "reef-associated, 0 to 35 m; eats fishes, shrimps and other invertebrates"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7)."
+  },
+  {
+    "speciesId": "gerres-cinereus",
+    "locationId": "town-pier",
+    "zones": [
+      "harbour"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.2,
+      "dusk": 1,
+      "night": 0.4
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crustacean": 1.2,
+      "shrimp": 1.2,
+      "fruit": 0.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Gerres cinereus",
+        "url": "https://www.fishbase.se/summary/Gerres-cinereus.html",
+        "accessed": "2026-11-17",
+        "supports": "shallow sandy areas, seagrass and mangrove channels; eats benthic invertebrates"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7). Over the sand off the pier, fewer than in the shade of the pilings."
+  },
+  {
+    "speciesId": "scomberomorus-regalis",
+    "locationId": "town-pier",
+    "zones": [
+      "harbour"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.0,
+      "dusk": 1.2,
+      "night": 0.2
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "spoon": 1.7,
+      "jig": 1.3,
+      "plug": 1.2,
+      "feather": 1,
+      "livefish": 1.6,
+      "shrimp": 0.5
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Scomberomorus regalis",
+        "url": "https://www.fishbase.se/summary/Scomberomorus-regalis.html",
+        "accessed": "2026-11-17",
+        "supports": "most abundant in clear water around coral reefs"
+      },
+      {
+        "title": "Florida Museum species profile: Scomberomorus regalis",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cero-mackerel/",
+        "accessed": "2026-11-17",
+        "supports": "usually solitary, mid-water and near the surface; sometimes over reefs and ledges"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7). Cero follow bait into harbours; rare this far in."
+  },
+  {
+    "speciesId": "lutjanus-analis",
+    "locationId": "town-pier",
+    "zones": [
+      "harbour"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.0,
+      "dusk": 1.4,
+      "night": 1.0
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      0.9,
+      0.8,
+      0.8,
+      0.8,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.5,
+      "cutfish": 1.3,
+      "livefish": 1.8,
+      "squid": 1.2,
+      "shrimp": 1
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus analis",
+        "url": "https://www.fishbase.se/summary/Lutjanus-analis.html",
+        "accessed": "2026-11-17",
+        "supports": "feeds day and night on fish, shrimp, crabs and cephalopods; groups disband at night"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus analis",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/mutton-snapper/",
+        "accessed": "2026-11-17",
+        "supports": "picks food through the day, midwater strikes in morning and evening"
+      },
+      {
+        "title": "Belize mutton snapper spawning aggregations, AFS 2013 abstract",
+        "url": "https://afs.confex.com/afs/2013/webprogram/Paper12113.html",
+        "accessed": "2026-11-17",
+        "supports": "months: Gladden Spit aggregations March to June around the full moon (search excerpt)"
+      }
+    ],
+    "designNotes": "Added on 6 December 2026 so the first spot has variety on arrival gear (improvement spec 11.7). Mutton snapper forage over sand near structure; the open harbour floor stands in for it."
   }
 ]

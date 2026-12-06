@@ -408,6 +408,10 @@
         "rumour": "goliath-deep"
       },
       {
+        "say": "One for the pier, too. Some mornings a cero come in under the birds with the jacks, so run a spoon through them, fast.",
+        "rumour": "cero-birds"
+      },
+      {
         "say": "Now the story. There’s a fish at the Cut, boy, and my father knew him, and that’s all you get for one yellowtail."
       }
     ],
@@ -416,7 +420,8 @@
       "rumours": [
         "blackgrouper-ledge",
         "nassau-edge",
-        "goliath-deep"
+        "goliath-deep",
+        "cero-birds"
       ]
     }
   },

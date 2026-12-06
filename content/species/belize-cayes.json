@@ -18,7 +18,7 @@
     "fight": {
       "archetype": "diver",
       "strengthFactor": 1.2,
-      "stamina": 8
+      "stamina": 6
     },
     "silhouette": "snapper",
     "tint": {

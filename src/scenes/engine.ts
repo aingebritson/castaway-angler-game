@@ -149,7 +149,7 @@ export class Engine {
     this.fitKey = key;
     const style = this.canvas.parentElement?.style;
     if (style) for (const k of ['ox', 'oy', 'sx', 'sy'] as const) style.setProperty(`--fit-${k}`, String(f[k]));
-    this.fishing?.setHorizon(sceneHorizon(this.loc.scene, this.painter.horizon, fit));
+    this.fishing?.setHorizon(sceneHorizon(this.loc.scene, this.painter.horizon, fit), f);
   }
 
   private frame(dt: number): void {

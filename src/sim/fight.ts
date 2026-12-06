@@ -2,10 +2,18 @@
  * The fight model (spec section 4). One control: hold to reel, release to give
  * line. Pure and steppable, so the simulator can fight ten thousand fish.
  */
-import type { Balance, Species } from '../content/schema';
+import type { Balance, Species, Zone } from '../content/schema';
 import { type Rng, clamp, range } from './rng';
 
 export type Archetype = Species['fight']['archetype'];
+export type Structure = NonNullable<Zone['structure']>;
+export type FightOutcome = 'fighting' | 'landed' | 'snapped' | 'pulled' | 'spooled' | 'cut';
+
+/** Does this fish run for cover when hooked? Bulldogs and divers do unless flagged otherwise; others only when flagged. */
+export function seeksCover(species: Species): boolean {
+  const f = species.fight;
+  return f.seeksCover ?? (f.archetype === 'bulldog' || f.archetype === 'diver');
+}
 
 export interface FightState {
   archetype: Archetype;
@@ -32,10 +40,16 @@ export interface FightState {
   greenBonus: number;
   /** Line on the spool, in the same units as `dist`. A bigger reel lets a strong fish run further before it is gone. */
   capacity: number;
-  outcome: 'fighting' | 'landed' | 'snapped' | 'pulled' | 'spooled';
+  outcome: FightOutcome;
   /** For the renderer: the fish's lateral position, -1..1. */
   side: number;
   sideVel: number;
+  /** Cover this fish is running for: -1 left, 1 right, 0 whichever side is nearer. Null in open water or for a fish that does not seek it. */
+  cover: { dir: -1 | 0 | 1; pull: number; kind: Structure['kind'] } | null;
+  /** Seconds the fish has been in the cover; too long and the line is cut. */
+  coverTime: number;
+  /** The angler's sideways pull last step, -1..1, for the renderer. */
+  steer: number;
 }
 
 export interface FightSetup {
@@ -48,6 +62,8 @@ export interface FightSetup {
   capacity?: number;
   /** Legendary fish fight on far longer than their kind. */
   staminaMult?: number;
+  /** The water's cover, if any: only a fish that seeks it runs for it. */
+  structure?: Structure;
 }
 
 const SURGE: Record<Archetype, { every: [number, number]; length: [number, number]; mult: number }> = {
@@ -80,7 +96,24 @@ export function startFight(setup: FightSetup, rng: Rng): FightState {
     outcome: 'fighting',
     side: range(rng, -0.3, 0.3),
     sideVel: 0,
+    cover: setup.structure && seeksCover(setup.species)
+      ? { dir: setup.structure.side === 'left' ? -1 : setup.structure.side === 'right' ? 1 : 0, pull: setup.structure.pull, kind: setup.structure.kind }
+      : null,
+    coverTime: 0,
+    steer: 0,
   };
+}
+
+/** Which way the cover lies from the fish right now: -1 left, 1 right, 0 none. */
+export function coverDir(s: FightState): number {
+  if (!s.cover) return 0;
+  return s.cover.dir || (s.side < 0 ? -1 : 1);
+}
+
+/** How far into its cover the fish is, 0 (none) to 1 (at the edge). */
+export function inCover(s: FightState): number {
+  const d = coverDir(s);
+  return d ? clamp(s.side * d, 0, 1) : 0;
 }
 
 /** The fish's pull right now, relative to rig power. */
@@ -91,10 +124,15 @@ export function currentForce(s: FightState, b: Balance): number {
   return base * s.surge * bulldog;
 }
 
-/** Advance the fight by dt seconds. Mutates and returns `s`. */
-export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng, b: Balance): FightState {
+/**
+ * Advance the fight by dt seconds. Mutates and returns `s`. `steer` is the
+ * thumb sliding sideways while it holds, -1 (left) to 1 (right): it pulls the
+ * fish that way, and only while reeling.
+ */
+export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng, b: Balance, steer = 0): FightState {
   if (s.outcome !== 'fighting') return s;
   const f = b.fight;
+  s.steer = reeling ? clamp(steer, -1, 1) : 0;
   const shape = SURGE[s.archetype];
   s.elapsed += dt;
 
@@ -116,7 +154,9 @@ export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng,
       s.surge = Math.max(1, s.surge);
       s.jumping = s.archetype === 'jumper';
       if (lastDive) s.nextSurge = 99;
-      s.sideVel += range(rng, -1.6, 1.6);
+      // A fish that knows where its cover is runs for it; others go where they like.
+      const toward = coverDir(s);
+      s.sideVel += toward ? toward * range(rng, 0.6, 1.8) * s.cover!.pull : range(rng, -1.6, 1.6);
     }
   }
 
@@ -125,20 +165,24 @@ export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng,
 
   // Tension chases a target set by what the angler and the fish are doing.
   let target: number;
-  if (reeling) target = (f.reelBase + f.reelForce * force) * drag;
+  if (reeling) target = (f.reelBase + f.reelForce * force) * drag * (1 + f.steerStrain * Math.abs(s.steer));
   else target = f.idleForce * force;
   if (s.jumping && !reeling) target = 0; // a jump throws slack
   s.tension += (target - s.tension) * clamp(f.tensionRate * dt, 0, 1);
   if (s.jumping && !reeling) s.tension *= 1 - clamp(6 * dt, 0, 1);
   s.tension = clamp(s.tension, 0, 1.25);
 
-  // Line: reeling gains it unless the fish is stronger; a free fish takes it back.
+  // Line. A strong fish resists by its strength, a fresh one by its freshness, whichever is more, and comes as
+  // it tires. Given slack, a running fish takes line fast; one the rod's match or more takes it steadily; a
+  // lesser one that is not running stays where it is while it is fresh.
+  const fresh = f.hold * clamp((s.energy - f.holdUntil) / Math.max(0.01, f.holdFrom - f.holdUntil), 0, 1);
   if (reeling) {
-    const gain = f.reelSpeed * Math.max(0, 1 - 0.9 * force);
+    const gain = f.reelSpeed * Math.max(0, 1 - Math.max(0.9 * force, fresh));
     const loss = f.runSpeed * Math.max(0, force - 1) * 1.6;
     s.dist += (loss - gain) * dt;
   } else {
-    s.dist += f.runSpeed * force * (s.surge > 1 ? 1.5 : 1) * dt;
+    const pace = s.surge > 1 ? 1.5 : force >= 1 ? 1 : 1 - 0.8 * fresh;
+    s.dist += f.runSpeed * force * pace * dt;
   }
 
   // The fish tires faster under tension.
@@ -150,14 +194,21 @@ export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng,
   if (s.tension < f.slackAt) s.slackTime += dt * (s.jumping ? 2.2 : 1);
   else s.slackTime = Math.max(0, s.slackTime - dt * 2);
 
-  // Lateral wander, for the renderer.
-  s.sideVel += (range(rng, -1, 1) * (0.6 + 2 * s.energy) - s.side * 1.2 - s.sideVel * 1.5) * dt;
+  // Sideways: the fish wanders, a fish with cover drifts toward it while it has the strength, and the thumb pulls it back.
+  const toward = coverDir(s);
+  const drift = toward ? toward * s.cover!.pull * f.coverDrift * s.energy : 0;
+  s.sideVel += (range(rng, -1, 1) * (0.6 + 2 * s.energy) + drift + s.steer * f.steer - s.side * 1.2 - s.sideVel * 1.5) * dt;
   s.side = clamp(s.side + s.sideVel * dt, -1, 1);
+  if (s.cover) {
+    if (inCover(s) > f.coverAt) s.coverTime += dt;
+    else s.coverTime = Math.max(0, s.coverTime - dt * 1.5);
+  }
 
   if (s.dist <= 0) {
     s.dist = 0;
     s.outcome = 'landed';
-  } else if (s.redTime >= f.snapS) s.outcome = 'snapped';
+  } else if (s.cover && inCover(s) > f.coverAt && rng.next() < dt / f.coverS) s.outcome = 'cut';
+  else if (s.redTime >= f.snapS) s.outcome = 'snapped';
   else if (s.slackTime >= f.slackS) s.outcome = 'pulled';
   else if (s.dist >= s.capacity) {
     s.dist = s.capacity;
@@ -170,20 +221,30 @@ export function stepFight(s: FightState, reeling: boolean, dt: number, rng: Rng,
 export function botReels(s: FightState, b: Balance): boolean {
   if (s.jumping) return true;
   const yellow = b.fight.yellowAt + 0.1 * s.greenBonus;
-  if (s.tension > yellow + 0.1) return false;
+  // A fish going into its cover is worth a little more strain.
+  const room = s.cover && inCover(s) > 0.45 ? 0.16 : 0.1;
+  if (s.tension > yellow + room) return false;
   if (s.redTime > 0.5) return false;
   return true;
 }
 
+/** The bot's thumb: steer away from the cover once the fish is heading into it. */
+export function botSteers(s: FightState): number {
+  const d = coverDir(s);
+  if (!d) return 0;
+  const k = s.side * d;
+  return k > 0.25 ? -d * clamp((k - 0.25) * 2.5, 0, 1) : 0;
+}
+
 export interface FightResult {
-  outcome: FightState['outcome'];
+  outcome: FightOutcome;
   seconds: number;
 }
 
-/** Run a whole fight with the bot at the reel. */
-export function simulateFight(setup: FightSetup, rng: Rng, b: Balance, maxS = 240): FightResult {
+/** Run a whole fight with the bot at the reel. `steering` false: a bot that never slides its thumb. */
+export function simulateFight(setup: FightSetup, rng: Rng, b: Balance, maxS = 240, steering = true): FightResult {
   const s = startFight(setup, rng);
   const dt = 1 / 30;
-  while (s.outcome === 'fighting' && s.elapsed < maxS) stepFight(s, botReels(s, b), dt, rng, b);
+  while (s.outcome === 'fighting' && s.elapsed < maxS) stepFight(s, botReels(s, b), dt, rng, b, steering ? botSteers(s) : 0);
   return { outcome: s.outcome === 'fighting' ? 'pulled' : s.outcome, seconds: s.elapsed };
 }

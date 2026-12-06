@@ -394,6 +394,49 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 
       Six of Alvarez's misses were taken for Castillo: both speak without contractions. Those misses were his river letters and remarks, which have no boat in them. Those lines and three of Tobias's tips now carry their speaker's marks: a boat with a history, and "boy".
 
+98. **The fishing moment** (work package 7). Water events, steering out of cover, fights by rarity, takers, a companion, reveal-card notes and variety at the first spots. The engine is in `src/sim/events.ts`, `fight.ts`, `catch.ts` and `simulate.ts`, `src/state/companions.ts` and `actions.ts`, and `src/scenes/fishing.ts` and `silhouettes.ts`. Content is in the location files (`events`, `takers`, `structure`, `scene.openWater`), `companions.json`, `thoughts.json` and the occurrences. Tests are in `tests/fishing.test.ts`. Where it differs from the spec's text, or fills it in:
+    - **Water events**:
+        - There are 25, across all eleven locations: 6 boils, 5 schools, 4 each of birds, rollers and nervous water, and 2 tailing.
+        - `when` uses the world conditions (phase, month, water level, moon). Tide is not modelled, so the moon stands in for it.
+        - `boost.tags` name kinds by family: jacks, mackerels, snappers, grunts and baitfish.
+        - The first time each event shows, the castaway notes it in the journal and a toast (`first`, linted as the castaway).
+        - Events are drawn in open water. `scene.openWater` gives, for the pier and Mariuá, the image's open-water span near and far. Elsewhere they show in the middle of the screen.
+        - The sim's bot casts into an event whenever one is showing, and `npm run sim` reports events an hour for the whole spot.
+        - The pier has a fifth event: fish under the pier light at night.
+    - **Steering and cover**:
+        - Structure is on 18 of the 29 castable zones.
+        - A fish that seeks cover drifts toward it by the zone's `pull` (`coverDrift` 1.4) while it has strength. Sliding the thumb pulls it back (`steer` 3), but only while reeling, and it strains the line by up to 15% (`steerStrain`).
+        - In the cover, the line parts with a chance each second (a mean of `coverS`, 10 s), not after a fixed time. The fixed timer cut 60 to 90% of fights the player did not steer. Now about 12 to 37% of unsteered fights in cover are cut, and 0 to 3% of steered ones.
+        - The loss says "Broke off in the pilings".
+    - **Fights by rarity**:
+        - A fresh fish holds against the reel (`hold` 0.95, fading between energy 0.78 and 0.62), so even a small uncommon fights for a few seconds before it comes. `reelSpeed` rose from 0.2 to 0.26, so a tired fish comes quickly.
+        - Given slack, a running fish takes line at 1.5 times. A fish the rod's match or more takes it steadily. A lesser fish that is not running holds still while fresh.
+        - `autoLandRatio` fell from 0.25 to 0.18, so at least half of the pier's landings are fights (58 to 66% on arrival gear).
+        - Stamina was retuned for nine kinds. Gray snapper, yellowtail and schoolmaster go to 6; tambaqui goes from 40 to 75 to sit among the epics; six more river fish come down.
+        - Kingfish in the Cut's blue water is uncommon, not common, since a king is never a few seconds' fight.
+        - Mean fight lengths on home gear: common 4.8 s, uncommon 10.6, rare 18.8, epic 31.2.
+        - Old Gold on the graphite popper still lands, in about 52 s.
+    - **Takers**:
+        - Barracuda on the island's and the Cayes' reefs and the pier. Bull shark at dusk and night at the pier, the creek and the Cut. Goliath grouper in the patch reef's deep water. The boto at Mariuá and in the channel. Black piranha everywhere on the river.
+        - Each has a chance per second of fight (0.003, or 0.004 for the piranha) and a prey size range. A take can come during a fight or a quick landing.
+        - At the pier by day, about one fight in 43 to 48 is taken.
+        - "Half came back" is told in the journal. With a knife, the front half makes one cut bait.
+        - The fish counts as lost. The counts are `taken`, `taken:<region>` and `taken:<taker>`. The first take in each region is a thought.
+    - **Companions**:
+        - The first is Tobias at the Town Pier, from dawn to dusk, once the player has met him. The spec had him first on the skiff for the Bishop (package 9). Raimundo's canoe is package 10's, and the open question of whether he is hired or always there stays open.
+        - At most one line every 40 s. Arriving, a trophy or record, a loss and a legend may speak after 12 s.
+        - Nothing is said mid-fight except as a legend is hooked and as the fight ends.
+        - The last seven lines said are avoided while there is another.
+        - Cues run from the most particular: a line about the kind itself beats one about it being new.
+    - **The reveal card** shows "N cm short of your best" (within 3 cm or 15%), the order it would fill and its pay, "Not yet in the museum" (once the museum is known) and the companion's line.
+    - **Variety at the first spots**:
+        - The pier gained schoolmaster, squirrelfish, yellowtail, bar jack, yellowfin mojarra, mutton snapper and cero. Rocky Point and Mariuá had night and bait weights eased.
+        - All three spots pass in every phase, with the worst share now about 33%. Each change carries a dated design note.
+        - Cero is now rare at the pier, so Tobias gives a second cero rumour in his first errand.
+        - The island lagoon's tarpon have a size floor (`minCm` 90). A rare 60 cm juvenile could otherwise be landed on island gear, which the spec rules out.
+    - **Silhouettes** (spec 15): dolphins roll in pods of one to three with a fin height true to the kind, and the boto mostly alone, low and pink. Giant otters swim heads-up in groups and dive on a cycle, with a side-on otter shape for the guide.
+    - **Sources**: the events and takers carry sources marked `pending-review`, as entry 2 describes. The validator now counts 43.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -413,4 +456,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - Conversations (entry 93): `Beat` (`say` or `think`; `who`, `rumour`, `clue`), `Scene` (beats, or a plain line read as one beat). `Person.meet` (was `greeting`), `Person.remarks` (`Remark`: id, when, scene, once, priority), `Person.topics` (`Topic`: id, label, when, scene, again). `Quest.offer` and `Quest.done` are scenes. `Letter` (new, `content/letters.json`): from, when, scene, reward; a legend clue's `sourceQuestId` may be `letter:<id>`. Conditions `caught`, `since`, `clue`, `visited`, `away`, `carrying`, `letter`. Save: `people`, `letters`, `trips`; journal kind `letter`.
 - Museum (entry 94): errand goal `donate` { count }; item `specimen-kit`; letters `kit-by-post`, `first-specimen` and `wing-<region>`; flags `preserved`, `kit-by-post`. Save version 5.
 - The Cayes (entry 97): errand goals `sell`, `orders`, `lose` and `heard`; `donate` gains `speciesId` and `regionId`; `catchAny.moon`; `deliverFish.to` with `Quest.handover`. `Remark.unless`, `Topic.reward`, `Person.ready` (the line when an errand is ready to report), `Person.daily` (`big`, `small`, `rumour`, `rumourEvery`), `Shop.stock.requiresQuest`. Items `ships-bell` and `tobacco-tin`. Counters `trip:`, `catch:`, `landed:`, `lost:` and `lostBig`. Save: `people[id].daily` { day, line }, with no version bump.
+- The fishing moment (entry 98): `Location.events` (`WaterEvent`: id, kind, zone, when, every, lasts, boost, first, sources), `Location.takers` (`Taker`: speciesId, zones, phases, preyCm, perS, sources), `Zone.structure`, `scene.openWater`; `Species.fight.seeksCover`; `Occurrence.minCm`; `balance.power.autoLandRarities`; `balance.fight` gains `hold`, `holdFrom`, `holdUntil`, `steer`, `steerStrain`, `coverAt`, `coverS`, `coverDrift`. `Companion` (new, `content/companions.json`): id, personId, locationId, zones, phases, when, lines by cue.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

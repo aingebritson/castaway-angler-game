@@ -336,7 +336,12 @@
         "minCastRange": 0,
         "junkRate": 0.07,
         "junkTable": "reef-junk",
-        "blurb": "Knee-deep rock and rubble."
+        "blurb": "Knee-deep rock and rubble.",
+        "structure": {
+          "side": "both",
+          "kind": "rocks",
+          "pull": 0.8
+        }
       },
       {
         "id": "reef-edge",
@@ -344,7 +349,12 @@
         "minCastRange": 0.45,
         "junkRate": 0.05,
         "junkTable": "reef-junk",
-        "blurb": "Where the coral ends."
+        "blurb": "Where the coral ends.",
+        "structure": {
+          "side": "right",
+          "kind": "reef",
+          "pull": 1.2
+        }
       },
       {
         "id": "drop-off",
@@ -430,7 +440,146 @@
           "showIf": "everHeld:woven-trap"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "point-school",
+        "kind": "school",
+        "zone": "reef-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "ocyurus-chrysurus"
+          ],
+          "mult": 3
+        },
+        "first": "Fish with yellow tails are hanging in a cloud over the reef edge. They take whatever falls among them.",
+        "sources": [
+          {
+            "title": "FishBase: Ocyurus chrysurus",
+            "url": "https://www.fishbase.se/summary/Ocyurus-chrysurus.html",
+            "accessed": "pending-review",
+            "supports": "yellowtail snapper school above the bottom and feed in the water column"
+          }
+        ]
+      },
+      {
+        "id": "point-birds",
+        "kind": "birds",
+        "zone": "drop-off",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          40,
+          80
+        ],
+        "boost": {
+          "tags": [
+            "jacks"
+          ],
+          "mult": 4
+        },
+        "first": "Birds over the drop-off, folding and falling into the water like dropped stones. Something is pushing the small fish up.",
+        "sources": [
+          {
+            "title": "FishBase: Caranx ruber",
+            "url": "https://www.fishbase.se/summary/Caranx-ruber.html",
+            "accessed": "pending-review",
+            "supports": "bar jacks hunt small fish in schools over reefs"
+          }
+        ]
+      },
+      {
+        "id": "point-nervous",
+        "kind": "nervous",
+        "zone": "shallows",
+        "every": [
+          150,
+          300
+        ],
+        "lasts": [
+          40,
+          80
+        ],
+        "boost": {
+          "species": [
+            "lutjanus-apodus",
+            "ocyurus-chrysurus",
+            "tylosurus-crocodilus"
+          ],
+          "mult": 3
+        },
+        "first": "The shallows are shivering in one place, like rain on a single patch. Small fish packed tight, and something bigger under them.",
+        "sources": [
+          {
+            "title": "FishBase: Lutjanus apodus",
+            "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
+            "accessed": "pending-review",
+            "supports": "schoolmasters feed on small fish and crustaceans in shallow water over rock and reef"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "sphyraena-barracuda",
+        "zones": [
+          "reef-edge",
+          "drop-off"
+        ],
+        "phases": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "preyCm": [
+          15,
+          50
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Sphyraena barracuda",
+            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+            "accessed": "pending-review",
+            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lagoon",
@@ -464,7 +613,12 @@
         "minCastRange": 0.55,
         "junkRate": 0.05,
         "junkTable": "lagoon-junk",
-        "blurb": "A dark vein of deeper water by the mangroves."
+        "blurb": "A dark vein of deeper water by the mangroves.",
+        "structure": {
+          "side": "left",
+          "kind": "roots",
+          "pull": 1.2
+        }
       }
     ],
     "sightZones": [
@@ -521,7 +675,114 @@
           "showIf": "everHeld:woven-trap"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "lagoon-tailing",
+        "kind": "tailing",
+        "zone": "flats",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          40,
+          80
+        ],
+        "boost": {
+          "species": [
+            "albula-vulpes",
+            "trachinotus-falcatus"
+          ],
+          "mult": 4
+        },
+        "first": "Tails on the flat, just as the pages said. Heads down in the sand, tails up and waving like little flags.",
+        "sources": [
+          {
+            "title": "FishBase: Albula vulpes",
+            "url": "https://www.fishbase.se/summary/Albula-vulpes.html",
+            "accessed": "pending-review",
+            "supports": "bonefish feed head-down on the bottom in shallow water, often showing their tails"
+          }
+        ]
+      },
+      {
+        "id": "lagoon-rollers",
+        "kind": "rollers",
+        "zone": "channel",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          300,
+          600
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "megalops-atlanticus"
+          ],
+          "mult": 3
+        },
+        "first": "Something silver rolled in the channel and gulped air, then another. Fish as long as I am.",
+        "sources": [
+          {
+            "title": "FishBase: Megalops atlanticus",
+            "url": "https://www.fishbase.se/summary/Megalops-atlanticus.html",
+            "accessed": "pending-review",
+            "supports": "tarpon roll at the surface to gulp air"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "sphyraena-barracuda",
+        "zones": [
+          "flats",
+          "channel"
+        ],
+        "phases": [
+          "dawn",
+          "day"
+        ],
+        "preyCm": [
+          15,
+          60
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Sphyraena barracuda",
+            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+            "accessed": "pending-review",
+            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "camp",

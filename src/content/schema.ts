@@ -39,6 +39,8 @@ export const Species = z.object({
     archetype: z.enum(['runner', 'diver', 'jumper', 'bulldog', 'thrasher', 'none']),
     strengthFactor: z.number().min(0),
     stamina: z.number().min(0),
+    /** Runs for the pilings, roots or rocks when hooked. Bulldogs and divers do unless this says false; any other kind only if it says true. */
+    seeksCover: z.boolean().optional(),
   }),
   silhouette: z.string().min(1),
   /** Placeholder colours until specimen art arrives. */
@@ -63,6 +65,8 @@ export const Occurrence = z.object({
   methods: z.array(z.enum(METHODS)).min(1),
   affinity: z.record(z.string(), mod),
   minGear: z.object({ rodTier: z.number().optional(), requiresFinder: z.boolean().optional() }).optional(),
+  /** Only fish at least this long come here: migrating adults, say, while the young keep to the backwaters. */
+  minCm: z.number().optional(),
   conditions: z.object({
     moon: z.array(z.number()).optional(),
     tide: z.array(z.number()).optional(),
@@ -126,6 +130,55 @@ export const Zone = z.object({
   blurb: z.string().optional(),
   /** The flood pulse: the zone exists only while the region's water stands at one of these levels. */
   water: z.array(z.enum(WATER)).min(1).optional(),
+  /** Cover a hooked fish runs for: which side of the fight it lies on, what it is, and how hard it draws a fish that seeks it. */
+  structure: z.object({
+    side: z.enum(['left', 'right', 'both']),
+    kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks']),
+    pull: z.number().positive().max(3),
+  }).optional(),
+});
+
+/** Conditions on the world, not the player: the hour, the month, the river, the moon. */
+export const WorldCond = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
+  /** 0 = January, in the location's calendar. */
+  z.object({ type: z.literal('month'), months: z.array(z.number().int().min(0).max(11)).min(1) }),
+  z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
+  /** Moon index 0 (new) to 7. */
+  z.object({ type: z.literal('moon'), moons: z.array(z.number().int().min(0).max(7)).min(1) }),
+]);
+
+/**
+ * A short-lived thing on the water to read and act on (spec section 11.1).
+ * Casting into it while it lasts makes the fish it carries more likely. A
+ * bonus, never a requirement, and nothing counts down on screen.
+ */
+export const WaterEvent = z.object({
+  id,
+  kind: z.enum(['birds', 'boil', 'tailing', 'school', 'rollers', 'nervous']),
+  zone: id,
+  /** Any one group, all holding. None: any time. */
+  when: z.array(z.array(WorldCond).min(1)).optional(),
+  /** Seconds between one showing and the next, and how long each lasts. */
+  every: z.tuple([z.number().positive(), z.number().positive()]),
+  lasts: z.tuple([z.number().positive(), z.number().positive()]),
+  /** Species ids, or tags such as "jacks", whose weight is multiplied while the bait is in it. */
+  boost: z.object({ species: z.array(id).optional(), tags: z.array(z.string()).optional(), mult: z.number().min(1).max(10) }),
+  /** The castaway's words the first time this one is seen. */
+  first: z.string().min(10),
+  sources: z.array(SourceRef).min(1, 'every water event needs a source'),
+});
+
+/** A predator that takes a fish off the line (spec section 11.4). */
+export const Taker = z.object({
+  speciesId: id,
+  zones: z.array(id).min(1),
+  phases: z.array(z.enum(PHASES)).optional(),
+  /** Lengths of hooked fish it goes for, in cm. */
+  preyCm: z.tuple([z.number().positive(), z.number().positive()]),
+  /** Chance per second of fight. About one fight in fifty where it hunts. */
+  perS: z.number().positive().max(0.05),
+  sources: z.array(SourceRef).min(1, 'every taker needs a source'),
 });
 
 export const Location = z.object({
@@ -144,6 +197,10 @@ export const Location = z.object({
   zones: z.array(Zone),
   /** Zone ids where silhouettes cruise and sight casting works. */
   sightZones: z.array(id).default([]),
+  /** Things that happen on the water here: birds, boils, tailing fish. */
+  events: z.array(WaterEvent).default([]),
+  /** Predators that take a fish off the line here. */
+  takers: z.array(Taker).default([]),
   unlock: z.array(Condition),
   map: z.object({ x: z.number(), y: z.number() }),
   scene: z.object({
@@ -152,6 +209,11 @@ export const Location = z.object({
     /** Art for one water level, where the river changes the view (beaches out at low water). */
     backgrounds: z.partialRecord(z.enum(WATER), z.string()).optional(),
     waterPolygon: z.array(z.array(z.number()).length(2)),
+    /**
+     * Where open water lies across the art (image x, 0..1), far out and close in, for water events to show
+     * in. Without it they use the middle of the screen. For art where a pier or a bank fills one side.
+     */
+    openWater: z.object({ far: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]), near: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]) }).optional(),
     hotspots: z.array(Hotspot),
   }),
 });
@@ -511,6 +573,32 @@ export const Person = z.object({
   topics: z.array(Topic).default([]),
 });
 
+/**
+ * What a companion can react to while the player fishes (spec section 11.5):
+ * arrive, wait, cast:long, bite:missed, land, land:new, land:<grade>,
+ * land:<species id>, lost, lost:<snapped|pulled|spooled|cut>, taken,
+ * event:<water event kind>, legend.
+ */
+export const COMPANION_CUES = /^(arrive|wait|cast:long|bite:missed|land|land:new|land:(small|large|trophy|record)|land:[a-z0-9-]+|lost|lost:(snapped|pulled|spooled|cut)|taken|event:(birds|boil|tailing|school|rollers|nervous)|legend)$/;
+
+/**
+ * A person who keeps the player company in a fishing scene, speaking in short
+ * bubbles at the bottom that never block a tap. At most one line every forty
+ * seconds, and none mid-fight except as it starts or ends.
+ */
+export const Companion = z.object({
+  id,
+  personId: id,
+  locationId: id,
+  /** Only while fishing these zones; all of them when not given. */
+  zones: z.array(id).optional(),
+  phases: z.array(z.enum(PHASES)).optional(),
+  /** Any one group, all holding. None: whenever they are there. */
+  when: z.array(z.array(LessonCond).min(1)).optional(),
+  /** Lines by cue: one is picked at random, avoiding the last few said. */
+  lines: z.record(z.string().regex(COMPANION_CUES, 'unknown companion cue'), z.array(z.string().min(2)).min(1)),
+});
+
 /** A written message, delivered as a card the next time the player is in any town, and kept in the log. */
 export const Letter = z.object({
   id,
@@ -552,7 +640,11 @@ export const Balance = z.object({
     overmatchedBiteMult: z.number(), missKeepBaitChance: z.number(),
     lureStrikePerS: z.number(), darkWindowMult: z.number(),
   }),
-  power: z.object({ autoLandRatio: z.number(), pullExp: z.number() }),
+  power: z.object({
+    autoLandRatio: z.number(), pullExp: z.number(),
+    /** Only fish this rare or commoner land on their own; anything rarer always fights, if briefly. */
+    autoLandRarities: z.array(z.enum(RARITIES)).default(['common']),
+  }),
   size: z.object({
     sigmaZ: z.number(), sigmaMin: z.number(), sigmaMax: z.number(),
     /** Bigger hooks and baits find bigger fish: how strongly their sizeShift moves the roll. */
@@ -567,6 +659,23 @@ export const Balance = z.object({
     reelBase: z.number(), reelForce: z.number(), idleForce: z.number(),
     drainBase: z.number(), drainTension: z.number(), tiredFloor: z.number(),
     autoLandS: z.number(),
+    /**
+     * A fresh fish holds its ground, and comes only as it tires: while its energy is above holdFrom the reel
+     * gains at (1 - hold) of its speed, rising to full speed as energy falls to holdUntil. So stamina, not the
+     * rod, sets how long a fight lasts.
+     */
+    hold: z.number().min(0).max(1).default(0.95),
+    holdFrom: z.number().min(0).max(1).default(0.75),
+    holdUntil: z.number().min(0).max(1).default(0.6),
+    /** How hard a sliding thumb pulls the fish sideways, and how much that adds to the strain on the line. */
+    steer: z.number().default(3),
+    steerStrain: z.number().default(0.15),
+    /** A fish further toward its cover than this (of the way to the edge) is in it, rubbing the line. */
+    coverAt: z.number().default(0.78),
+    /** Mean seconds of rubbing before the line parts: a fish in its cover cuts it with a chance of dt / coverS each step. */
+    coverS: z.number().default(10),
+    /** How hard a fresh fish drifts toward its cover, times the zone's pull. */
+    coverDrift: z.number().default(1.4),
   }),
   economy: z.object({
     gradeMult: z.object({ small: z.number(), average: z.number(), large: z.number(), trophy: z.number(), record: z.number() }),
@@ -589,6 +698,10 @@ export type Condition = z.infer<typeof Condition>;
 export type GatherNode = z.infer<typeof GatherNode>;
 export type Hotspot = z.infer<typeof Hotspot>;
 export type Zone = z.infer<typeof Zone>;
+export type WaterEvent = z.infer<typeof WaterEvent>;
+export type Taker = z.infer<typeof Taker>;
+export type WorldCond = z.infer<typeof WorldCond>;
+export type Companion = z.infer<typeof Companion>;
 export type Location = z.infer<typeof Location>;
 export type Region = z.infer<typeof Region>;
 export type Item = z.infer<typeof Item>;

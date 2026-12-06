@@ -104,7 +104,7 @@
       "dawn": 1.0,
       "day": 1.2,
       "dusk": 1.0,
-      "night": 0.6
+      "night": 0.8
     },
     "monthMod": [
       1,
@@ -145,9 +145,15 @@
         "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/french-grunt/",
         "accessed": "2026-11-17",
         "supports": "nocturnal; schools on reefs by day and scavenges sand flats and seagrass at night"
+      },
+      {
+        "title": "FishBase: Haemulon flavolineatum",
+        "url": "https://www.fishbase.se/summary/Haemulon-flavolineatum.html",
+        "accessed": "pending-review",
+        "supports": "phase: forms schools by day and feeds at night"
       }
     ],
-    "designNotes": "Rests here by day and leaves to feed over sand and seagrass at night, so it is met mostly in daylight here and at night in channels and grass beds."
+    "designNotes": "Rests here by day and leaves to feed over sand and seagrass at night, so it is met mostly in daylight here and at night in channels and grass beds. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): night raised from 0.6 to 0.9, since grunts rest in schools on the reef by day and spread out over sand and grass to feed at night. Night eased from 0.9 to 0.8 on 6 December 2026: they spread out over the sand to feed, away from the rocks at the point."
   },
   {
     "speciesId": "ocyurus-chrysurus",
@@ -181,7 +187,7 @@
     ],
     "affinity": {
       "cutfish": 1.4,
-      "crustacean": 0.8,
+      "crustacean": 1.1,
       "shrimp": 1.2,
       "squid": 1.2
     },
@@ -206,7 +212,7 @@
         "supports": "phase and months: night feeding aggregations targeted by fishers; Caribbean spawning year-round with a March to April peak (search excerpts; PDF not readable)"
       }
     ],
-    "designNotes": "Adult yellowtail live over deeper reef (10 to 70 m); the shallows hold smaller ones, which is why it is uncommon here."
+    "designNotes": "Adult yellowtail live over deeper reef (10 to 70 m); the shallows hold smaller ones, which is why it is uncommon here. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): crustacean raised from 0.8, since yellowtail eat crustaceans as much as anything."
   },
   {
     "speciesId": "ocyurus-chrysurus",
@@ -282,7 +288,7 @@
       "dawn": 1.0,
       "day": 1.2,
       "dusk": 1.0,
-      "night": 0.6
+      "night": 1.5
     },
     "monthMod": [
       1,
@@ -303,7 +309,7 @@
       "trap"
     ],
     "affinity": {
-      "crustacean": 1,
+      "crustacean": 1.2,
       "crab": 1.2,
       "cutfish": 1.2,
       "shrimp": 1.2,
@@ -325,7 +331,7 @@
         "supports": "phase: schoolmaster hold at mangrove prop roots by day and leave them for edges, channels and seagrass at night (abstract via search)"
       }
     ],
-    "designNotes": "Rests here by day and leaves to feed over sand and seagrass at night, so it is met mostly in daylight here and at night in channels and grass beds."
+    "designNotes": "Rests here by day and leaves to feed over sand and seagrass at night, so it is met mostly in daylight here and at night in channels and grass beds. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): night raised from 0.6 to 1.2; snappers disperse to feed at night. Crustacean raised from 1.0 to match shrimp and crab. Night raised from 1.2 to 1.5 on 6 December 2026: schoolmaster leave the reef to hunt the shallows after dark."
   },
   {
     "speciesId": "holocentrus-adscensionis",
@@ -339,7 +345,7 @@
       "dawn": 0.4,
       "day": 0,
       "dusk": 0.6,
-      "night": 1.6
+      "night": 0.9
     },
     "monthMod": [
       1,
@@ -374,7 +380,8 @@
         "accessed": "2026-11-17",
         "supports": "nocturnal; hides in crevices by day and feeds on crabs over sand and grass at night"
       }
-    ]
+    ],
+    "designNotes": "Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): night lowered from 1.6 to 1.0 so the red fish of page 2 lead the night without taking all of it. Night eased again to 0.9 on 6 December 2026, so no one kind passes 35% of the night’s bites."
   },
   {
     "speciesId": "gymnothorax-moringa",
@@ -387,7 +394,7 @@
       "dawn": 0.6,
       "day": 0.3,
       "dusk": 0.8,
-      "night": 1.6
+      "night": 2.0
     },
     "monthMod": [
       1,
@@ -412,7 +419,8 @@
       "crab": 0.6,
       "squid": 1.2,
       "sinker": 1.5,
-      "trap": 0.5
+      "trap": 0.5,
+      "crustacean": 1.0
     },
     "confidence": "medium",
     "sources": [
@@ -428,7 +436,8 @@
         "accessed": "2026-11-17",
         "supports": "phase: tagged spotted morays in Belize moved mostly at night; FishBase notes daytime activity too, so day is low rather than zero"
       }
-    ]
+    ],
+    "designNotes": "Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): takes a sand flea; morays eat crustaceans as well as fish. Night raised from 1.6 to 2.0 on 6 December 2026: morays leave their holes to hunt at night."
   },
   {
     "speciesId": "caranx-ruber",

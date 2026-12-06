@@ -249,7 +249,7 @@
     "fight": {
       "archetype": "runner",
       "strengthFactor": 1.1,
-      "stamina": 7
+      "stamina": 6
     },
     "silhouette": "yellowtail",
     "tint": {
@@ -314,7 +314,7 @@
     "fight": {
       "archetype": "diver",
       "strengthFactor": 1.2,
-      "stamina": 8
+      "stamina": 6
     },
     "silhouette": "snapper",
     "tint": {

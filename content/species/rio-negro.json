@@ -103,7 +103,7 @@
     "fight": {
       "archetype": "bulldog",
       "strengthFactor": 1.4,
-      "stamina": 12
+      "stamina": 9
     },
     "silhouette": "snapper",
     "tint": {
@@ -163,7 +163,7 @@
     "fight": {
       "archetype": "bulldog",
       "strengthFactor": 1.3,
-      "stamina": 10
+      "stamina": 6
     },
     "silhouette": "snapper",
     "tint": {
@@ -860,7 +860,7 @@
     "fight": {
       "archetype": "bulldog",
       "strengthFactor": 2.0,
-      "stamina": 40
+      "stamina": 75
     },
     "silhouette": "permit",
     "tint": {
@@ -932,7 +932,7 @@
     "fight": {
       "archetype": "bulldog",
       "strengthFactor": 1.2,
-      "stamina": 8
+      "stamina": 6
     },
     "silhouette": "permit",
     "tint": {
@@ -1233,7 +1233,7 @@
     "fight": {
       "archetype": "diver",
       "strengthFactor": 1.1,
-      "stamina": 8
+      "stamina": 5
     },
     "silhouette": "snapper",
     "tint": {
@@ -1298,7 +1298,7 @@
     "fight": {
       "archetype": "jumper",
       "strengthFactor": 1.3,
-      "stamina": 10
+      "stamina": 6
     },
     "silhouette": "tarpon",
     "tint": {
@@ -1760,7 +1760,7 @@
     "fight": {
       "archetype": "diver",
       "strengthFactor": 1.4,
-      "stamina": 15
+      "stamina": 10
     },
     "silhouette": "shark",
     "tint": {
@@ -2226,7 +2226,7 @@
       "strengthFactor": 0,
       "stamina": 0
     },
-    "silhouette": "eel",
+    "silhouette": "otter",
     "tint": {
       "body": "#5a3e2a",
       "accent": "#e8dcc8"

@@ -556,7 +556,7 @@
     "zones": [
       "blue-water"
     ],
-    "rarity": "common",
+    "rarity": "uncommon",
     "phaseMod": {
       "dawn": 1.6,
       "day": 1,
@@ -603,7 +603,8 @@
         "accessed": "2026-11-17",
         "supports": "months: Belize kingfish best April to June and rare from September to January (search excerpt; the page now returns 404). The Florida winter peak does not apply."
       }
-    ]
+    ],
+    "designNotes": "Rarity raised from common to uncommon on 6 December 2026 (improvement spec 11.3): a king runs far and long, more than a common fish’s few seconds, and kings come along the edge in runs rather than every cast."
   },
   {
     "speciesId": "lutjanus-cyanopterus",

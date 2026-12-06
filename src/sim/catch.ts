@@ -3,7 +3,7 @@
  * could plausibly be at this spot, in this zone, at this real time, for this rig.
  */
 import type { Content } from '../content/assemble';
-import type { Balance, Item, Legendary, Method, Occurrence, Phase, Species } from '../content/schema';
+import type { Balance, Item, Legendary, Method, Occurrence, Phase, Rarity, Species } from '../content/schema';
 import { type Rng, chance, clamp, lerp, normCdf, normal, range, weighted } from './rng';
 
 export interface Rig {
@@ -36,7 +36,32 @@ export interface CatchCtx {
   moon?: number;
   /** Best fish finder carried, 0 for none. Some fish are only found where a finder shows them. */
   finder?: number;
+  /** A water event the bait is in: the fish it carries are this many times as likely. */
+  boost?: Boost;
 }
+
+/** What a water event does to the fish under it. */
+export interface Boost {
+  species?: string[];
+  tags?: string[];
+  mult: number;
+}
+
+/** Is this species one the event carries? */
+export function boosted(boost: Boost | undefined, species: Species): boolean {
+  if (!boost) return false;
+  if (boost.species?.includes(species.id)) return true;
+  return !!boost.tags?.some((t) => EVENT_TAGS[t]?.(species));
+}
+
+/** Event tags name kinds of fish by what they are, so one event can carry several species. */
+export const EVENT_TAGS: Record<string, (sp: Species) => boolean> = {
+  jacks: (sp) => sp.family === 'Carangidae',
+  mackerels: (sp) => sp.family === 'Scombridae',
+  snappers: (sp) => sp.family === 'Lutjanidae',
+  grunts: (sp) => sp.family === 'Haemulidae',
+  baitfish: (sp) => sp.family === 'Clupeidae' || sp.family === 'Engraulidae',
+};
 
 export interface Candidate {
   occ: Occurrence;
@@ -59,6 +84,8 @@ export interface FishBite {
   legendaryId?: string;
   /** Longer than the hook holds: it straightens the hook, whatever the rod. */
   tooBig?: boolean;
+  /** How rare it is here: only the commonest fish land on their own. Common when not given. */
+  rarity?: Rarity;
 }
 
 export type Bite =
@@ -144,6 +171,7 @@ export function candidatePool(ctx: CatchCtx): Candidate[] {
     const affinity = affinityFor(occ, ctx);
     let weight = presenceWeight(occ, ctx) * affinity;
     if (ctx.rig.sinker && occ.affinity.sinker != null) weight *= occ.affinity.sinker;
+    if (boosted(ctx.boost, species)) weight *= ctx.boost!.mult;
     if (weight > 0) out.push({ occ, species, weight, affinity });
   }
   return out;
@@ -164,6 +192,14 @@ export function rollLength(species: Species, rng: Rng, shift: number, balance: B
   // Nothing grows past the species maximum; the giants crowd just under it.
   if (raw > species.lengthCm.max) raw = species.lengthCm.max * (1 - 0.08 * rng.next());
   return Math.round(clamp(raw, species.lengthCm.min, species.lengthCm.max) * 10) / 10;
+}
+
+/** A length for a fish in this place: where only the bigger ones come (the occurrence's `minCm`), a smaller roll is drawn again. */
+export function rollLengthHere(species: Species, occ: Pick<Occurrence, 'minCm'>, rng: Rng, shift: number, balance: Balance): number {
+  let cm = rollLength(species, rng, shift, balance);
+  if (!occ.minCm) return cm;
+  for (let i = 0; cm < occ.minCm && i < 12; i++) cm = rollLength(species, rng, shift, balance);
+  return Math.max(cm, occ.minCm);
 }
 
 /** Where a length sits in the species' baseline distribution, 0..1. */
@@ -198,20 +234,21 @@ export function fishPull(species: Species, weightG: number, balance: Balance): n
 }
 
 /** Step 5: compare a specific fish to the rig. */
-export function makeFishBite(ctx: CatchCtx, species: Species, lengthCm: number, weightG: number): FishBite {
+export function makeFishBite(ctx: CatchCtx, species: Species, lengthCm: number, weightG: number, rarity: Rarity = 'common'): FishBite {
   const b = ctx.content.balance;
   const power = rigPower(ctx.rig);
   const ratio = power > 0 ? fishPull(species, weightG, b) / power : 99;
   const hook = ctx.rig.method === 'lure' ? null : ctx.rig.hook?.hook;
   const tooBig = !!hook && lengthCm > hook.maxCm;
-  const outcome = ratio > 1 || tooBig ? 'overmatched' : ratio < b.power.autoLandRatio ? 'auto' : 'fight';
+  // Only the commonest fish come in on their own: anything rarer always fights, if briefly.
+  const outcome = ratio > 1 || tooBig ? 'overmatched' : ratio < b.power.autoLandRatio && b.power.autoLandRarities.includes(rarity) ? 'auto' : 'fight';
   const percentile = sizePercentile(species, lengthCm, b);
   let hookWindowS = lerp(b.bite.hookWindowMaxS, b.bite.hookWindowMinS, clamp(ratio, 0, 1));
   hookWindowS *= 1 + (ctx.rig.float?.float?.windowBonus ?? 0);
   if (ctx.dark) hookWindowS *= b.bite.darkWindowMult;
   return {
     kind: 'fish', speciesId: species.id, lengthCm, weightG, grade: gradeFor(percentile, b, lengthCm / species.lengthCm.max), percentile,
-    ratio: tooBig ? Math.max(ratio, 1.6) : ratio, outcome, hookWindowS, ...(tooBig ? { tooBig } : {}),
+    ratio: tooBig ? Math.max(ratio, 1.6) : ratio, outcome, hookWindowS, rarity, ...(tooBig ? { tooBig } : {}),
   };
 }
 
@@ -231,13 +268,13 @@ export function resolveBite(ctx: CatchCtx, rng: Rng): Bite {
   for (let attempt = 0; attempt < 4; attempt++) {
     const pickd = weighted(rng, pool, (c) => c.weight);
     if (!pickd) return { kind: 'none' };
-    const lengthCm = rollLength(pickd.species, rng, sizeShift(ctx.rig), b);
+    const lengthCm = rollLengthHere(pickd.species, pickd.occ, rng, sizeShift(ctx.rig), b);
     // Fish below the hook's window cannot take it; they worry the bait instead.
     if (hook && lengthCm < hook.minCm) {
       tooSmall = pickd.species.id;
       continue;
     }
-    const bite = makeFishBite(ctx, pickd.species, lengthCm, weightFor(pickd.species, lengthCm, rng));
+    const bite = makeFishBite(ctx, pickd.species, lengthCm, weightFor(pickd.species, lengthCm, rng), pickd.occ.rarity);
     // Overmatched fish still bite, at a reduced rate.
     if (bite.outcome === 'overmatched' && !chance(rng, b.bite.overmatchedBiteMult)) {
       tooSmall = null;
@@ -294,7 +331,7 @@ export function drawCruiser(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zone
   const occ = weighted(rng, occs, (o) => presenceWeight(o, ctx));
   if (!occ) return null;
   const species = ctx.content.species[occ.speciesId];
-  const lengthCm = rollLength(species, rng, 0, ctx.content.balance);
+  const lengthCm = rollLengthHere(species, occ, rng, 0, ctx.content.balance);
   return { speciesId: species.id, lengthCm, weightG: weightFor(species, lengthCm, rng) };
 }
 
@@ -309,7 +346,7 @@ export function sightReaction(ctx: CatchCtx, fish: Cruiser, rng: Rng): SightReac
   if (!chance(rng, clamp(cand.affinity, 0, 1) * 0.92 + 0.04)) return { kind: 'refuse', reason: 'bait' };
   const hook = ctx.rig.method === 'lure' ? null : ctx.rig.hook?.hook;
   if (hook && fish.lengthCm < hook.minCm) return { kind: 'refuse', reason: 'small-hook' };
-  return { kind: 'take', bite: makeFishBite(ctx, species, fish.lengthCm, fish.weightG) };
+  return { kind: 'take', bite: makeFishBite(ctx, species, fish.lengthCm, fish.weightG, cand.occ.rarity) };
 }
 
 /** A creature picked up by hand: same size model, no fight. */
@@ -332,9 +369,9 @@ export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
 
 export function legendaryBite(leg: Legendary, ctx: CatchCtx): FishBite {
   const species = ctx.content.species[leg.speciesId];
-  const bite = makeFishBite(ctx, species, leg.lengthCm, weightFor(species, leg.lengthCm, null));
+  const bite = makeFishBite(ctx, species, leg.lengthCm, weightFor(species, leg.lengthCm, null), 'epic');
   const ratio = bite.ratio * (leg.fight?.pullMult ?? 1);
-  return { ...bite, ratio, outcome: ratio > 1 ? 'overmatched' : bite.outcome, grade: 'record', percentile: 1, legendaryId: leg.id, hookWindowS: ctx.content.balance.bite.hookWindowMaxS };
+  return { ...bite, ratio, outcome: ratio > 1 ? 'overmatched' : 'fight', grade: 'record', percentile: 1, legendaryId: leg.id, hookWindowS: ctx.content.balance.bite.hookWindowMaxS };
 }
 
 /** Market price of one fish. */

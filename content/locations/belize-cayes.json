@@ -110,7 +110,12 @@
         "minCastRange": 0,
         "junkRate": 0.06,
         "junkTable": "harbour-junk",
-        "blurb": "Shade and barnacles."
+        "blurb": "Shade and barnacles.",
+        "structure": {
+          "side": "right",
+          "kind": "pilings",
+          "pull": 1.2
+        }
       },
       {
         "id": "harbour",
@@ -155,6 +160,16 @@
           1
         ]
       ],
+      "openWater": {
+        "far": [
+          0.04,
+          0.24
+        ],
+        "near": [
+          0.06,
+          0.45
+        ]
+      },
       "hotspots": [
         {
           "id": "sardines",
@@ -171,7 +186,257 @@
           }
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "pier-birds",
+        "kind": "birds",
+        "zone": "harbour",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          150,
+          330
+        ],
+        "lasts": [
+          45,
+          90
+        ],
+        "boost": {
+          "tags": [
+            "jacks",
+            "mackerels"
+          ],
+          "mult": 4
+        },
+        "first": "Terns over the harbour, folding their wings and dropping into the water one after another. Something underneath is driving the bait up to them.",
+        "sources": [
+          {
+            "title": "FishBase: Caranx hippos",
+            "url": "https://www.fishbase.se/summary/Caranx-hippos.html",
+            "accessed": "pending-review",
+            "supports": "jacks hunt baitfish in fast schools near the surface, where seabirds feed over them"
+          }
+        ]
+      },
+      {
+        "id": "pier-boil",
+        "kind": "boil",
+        "zone": "harbour",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dusk",
+                "night",
+                "dawn"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          200,
+          420
+        ],
+        "lasts": [
+          12,
+          30
+        ],
+        "boost": {
+          "species": [
+            "centropomus-undecimalis",
+            "megalops-atlanticus"
+          ],
+          "mult": 3
+        },
+        "first": "The water under the harbour light burst white and went still. Something big fed there, and it will be back.",
+        "sources": [
+          {
+            "title": "Salt Water Sportsman: sundown snook",
+            "url": "https://www.saltwatersportsman.com/?p=50910",
+            "accessed": "pending-review",
+            "supports": "snook feed on bait along light and shadow lines at docks after dark"
+          },
+          {
+            "title": "Sport Fishing: tarpon fishing in Miami at night",
+            "url": "https://www.sportfishingmag.com/?p=44462",
+            "accessed": "pending-review",
+            "supports": "tarpon feed on bait at the surface under lights at night"
+          }
+        ]
+      },
+      {
+        "id": "pier-light",
+        "kind": "school",
+        "zone": "harbour",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          200,
+          400
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "ocyurus-chrysurus",
+            "lutjanus-analis",
+            "centropomus-undecimalis"
+          ],
+          "mult": 3
+        },
+        "first": "The pier lamp has drawn a cloud of little fish, and bigger shapes are sliding in and out of the edge of its light.",
+        "sources": [
+          {
+            "title": "Salt Water Sportsman: sundown snook",
+            "url": "https://www.saltwatersportsman.com/?p=50910",
+            "accessed": "pending-review",
+            "supports": "dock lights at night draw bait, and snook and other predators feed at the edge of the light"
+          }
+        ]
+      },
+      {
+        "id": "pier-school",
+        "kind": "school",
+        "zone": "pilings",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "lutjanus-apodus"
+          ],
+          "mult": 4
+        },
+        "first": "A school of snapper is holding in the shade under the pilings, every one of them facing into the tide, all with yellow fins.",
+        "sources": [
+          {
+            "title": "FishBase: Lutjanus apodus",
+            "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
+            "accessed": "pending-review",
+            "supports": "schoolmasters school by day in the shelter of reefs, mangroves and other structure"
+          }
+        ]
+      },
+      {
+        "id": "pier-nervous",
+        "kind": "nervous",
+        "zone": "harbour",
+        "every": [
+          180,
+          360
+        ],
+        "lasts": [
+          25,
+          50
+        ],
+        "boost": {
+          "species": [
+            "centropomus-undecimalis",
+            "sphyraena-barracuda",
+            "tylosurus-crocodilus",
+            "caranx-ruber"
+          ],
+          "mult": 2.5
+        },
+        "first": "One patch of the harbour is shivering, as if it were raining there and nowhere else. Little fish are pressed against the top, and something below is keeping them there.",
+        "sources": [
+          {
+            "title": "FishBase: Harengula jaguana",
+            "url": "https://www.fishbase.se/summary/Harengula-jaguana.html",
+            "accessed": "pending-review",
+            "supports": "scaled sardines school near the surface in coastal waters, where predators feed on them"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "sphyraena-barracuda",
+        "zones": [
+          "harbour",
+          "pilings"
+        ],
+        "phases": [
+          "dawn",
+          "day"
+        ],
+        "preyCm": [
+          15,
+          60
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Sphyraena barracuda",
+            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+            "accessed": "pending-review",
+            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+          }
+        ]
+      },
+      {
+        "speciesId": "carcharhinus-leucas",
+        "zones": [
+          "harbour"
+        ],
+        "phases": [
+          "dusk",
+          "night"
+        ],
+        "preyCm": [
+          25,
+          120
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Carcharhinus leucas",
+            "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
+            "accessed": "pending-review",
+            "supports": "bull sharks come into harbours and creeks and take hooked fish"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mangrove-creek",
@@ -196,7 +461,12 @@
         "minCastRange": 0,
         "junkRate": 0.05,
         "junkTable": "lagoon-junk",
-        "blurb": "Shade under the prop roots."
+        "blurb": "Shade under the prop roots.",
+        "structure": {
+          "side": "right",
+          "kind": "roots",
+          "pull": 1.5
+        }
       },
       {
         "id": "creek",
@@ -247,7 +517,127 @@
           "station": "trap"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "creek-rollers",
+        "kind": "rollers",
+        "zone": "creek",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "dusk",
+                "night"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "megalops-atlanticus"
+          ],
+          "mult": 3
+        },
+        "first": "A silver back rolled in the creek, slow as a turning wheel, and took a gulp of air. Then another, further up.",
+        "sources": [
+          {
+            "title": "FishBase: Megalops atlanticus",
+            "url": "https://www.fishbase.se/summary/Megalops-atlanticus.html",
+            "accessed": "pending-review",
+            "supports": "tarpon gulp air at the surface and live in mangrove creeks and lagoons"
+          }
+        ]
+      },
+      {
+        "id": "roots-nervous",
+        "kind": "nervous",
+        "zone": "roots",
+        "every": [
+          180,
+          360
+        ],
+        "lasts": [
+          25,
+          45
+        ],
+        "boost": {
+          "species": [
+            "centropomus-undecimalis",
+            "sphyraena-barracuda"
+          ],
+          "mult": 2.5
+        },
+        "first": "Under the roots the little fish keep bunching up and scattering, bunching and scattering. Something is working along the edge.",
+        "sources": [
+          {
+            "title": "FishBase: Centropomus undecimalis",
+            "url": "https://www.fishbase.se/summary/Centropomus-undecimalis.html",
+            "accessed": "pending-review",
+            "supports": "snook hunt small fish along mangrove edges"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "sphyraena-barracuda",
+        "zones": [
+          "roots",
+          "creek"
+        ],
+        "phases": [
+          "dawn",
+          "day"
+        ],
+        "preyCm": [
+          15,
+          60
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Sphyraena barracuda",
+            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+            "accessed": "pending-review",
+            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+          }
+        ]
+      },
+      {
+        "speciesId": "carcharhinus-leucas",
+        "zones": [
+          "creek"
+        ],
+        "phases": [
+          "dusk",
+          "night"
+        ],
+        "preyCm": [
+          25,
+          120
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Carcharhinus leucas",
+            "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
+            "accessed": "pending-review",
+            "supports": "bull sharks come into harbours and creeks and take hooked fish"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "patch-reef",
@@ -272,7 +662,12 @@
         "minCastRange": 0,
         "junkRate": 0.04,
         "junkTable": "reef-junk",
-        "blurb": "Coral heads and rubble."
+        "blurb": "Coral heads and rubble.",
+        "structure": {
+          "side": "left",
+          "kind": "reef",
+          "pull": 1.3
+        }
       },
       {
         "id": "reef-edge",
@@ -280,7 +675,12 @@
         "minCastRange": 0.45,
         "junkRate": 0.03,
         "junkTable": "reef-junk",
-        "blurb": "The ledge."
+        "blurb": "The ledge.",
+        "structure": {
+          "side": "left",
+          "kind": "reef",
+          "pull": 1.0
+        }
       },
       {
         "id": "deep",
@@ -288,7 +688,12 @@
         "minCastRange": 0.86,
         "junkRate": 0.02,
         "junkTable": "reef-junk",
-        "blurb": "Past the last coral."
+        "blurb": "Past the last coral.",
+        "structure": {
+          "side": "both",
+          "kind": "reef",
+          "pull": 0.8
+        }
       }
     ],
     "sightZones": [
@@ -330,7 +735,136 @@
           "station": "trap"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "reef-birds",
+        "kind": "birds",
+        "zone": "reef-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          200,
+          400
+        ],
+        "lasts": [
+          45,
+          90
+        ],
+        "boost": {
+          "tags": [
+            "jacks",
+            "mackerels"
+          ],
+          "mult": 4
+        },
+        "first": "Birds over the reef edge, a dozen of them, wheeling and dropping. The water under them is all broken up.",
+        "sources": [
+          {
+            "title": "FishBase: Scomberomorus regalis",
+            "url": "https://www.fishbase.se/summary/Scomberomorus-regalis.html",
+            "accessed": "pending-review",
+            "supports": "cero feed on schooling baitfish near the surface over reefs"
+          }
+        ]
+      },
+      {
+        "id": "reeftop-school",
+        "kind": "school",
+        "zone": "reef-top",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "ocyurus-chrysurus"
+          ],
+          "mult": 3
+        },
+        "first": "A cloud of yellowtail has come up off the reef top, hanging just under the surface and picking at anything that drifts by.",
+        "sources": [
+          {
+            "title": "FishBase: Ocyurus chrysurus",
+            "url": "https://www.fishbase.se/summary/Ocyurus-chrysurus.html",
+            "accessed": "pending-review",
+            "supports": "yellowtail snapper school above the bottom and feed in the water column"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "sphyraena-barracuda",
+        "zones": [
+          "reef-top",
+          "reef-edge"
+        ],
+        "phases": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "preyCm": [
+          15,
+          60
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Sphyraena barracuda",
+            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+            "accessed": "pending-review",
+            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+          }
+        ]
+      },
+      {
+        "speciesId": "epinephelus-itajara",
+        "zones": [
+          "deep"
+        ],
+        "preyCm": [
+          30,
+          90
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Epinephelus itajara",
+            "url": "https://www.fishbase.se/summary/Epinephelus-itajara.html",
+            "accessed": "pending-review",
+            "supports": "goliath grouper take fish hooked near their reefs and wrecks"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "the-cut",
@@ -355,7 +889,12 @@
         "minCastRange": 0,
         "junkRate": 0.03,
         "junkTable": "lagoon-junk",
-        "blurb": "Sand and current."
+        "blurb": "Sand and current.",
+        "structure": {
+          "side": "right",
+          "kind": "rocks",
+          "pull": 0.8
+        }
       },
       {
         "id": "blue-edge",
@@ -363,7 +902,12 @@
         "minCastRange": 0.55,
         "junkRate": 0.02,
         "junkTable": "reef-junk",
-        "blurb": "Where the bottom drops away."
+        "blurb": "Where the bottom drops away.",
+        "structure": {
+          "side": "both",
+          "kind": "reef",
+          "pull": 1.0
+        }
       },
       {
         "id": "blue-water",
@@ -403,6 +947,177 @@
         ]
       ],
       "hotspots": []
-    }
+    },
+    "events": [
+      {
+        "id": "cut-tailing",
+        "kind": "tailing",
+        "zone": "channel",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          40,
+          80
+        ],
+        "boost": {
+          "species": [
+            "albula-vulpes",
+            "trachinotus-falcatus"
+          ],
+          "mult": 4
+        },
+        "first": "Tails in the channel shallows, silver tips waving and slipping under. Fish rooting in the sand with their heads down.",
+        "sources": [
+          {
+            "title": "FishBase: Albula vulpes",
+            "url": "https://www.fishbase.se/summary/Albula-vulpes.html",
+            "accessed": "pending-review",
+            "supports": "bonefish feed head-down on the bottom in shallow water, often showing their tails"
+          }
+        ]
+      },
+      {
+        "id": "cut-rollers",
+        "kind": "rollers",
+        "zone": "blue-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          300,
+          600
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "megalops-atlanticus"
+          ],
+          "mult": 3
+        },
+        "first": "Out where the channel meets the blue, big silver fish are rolling one after another, each one gulping air.",
+        "sources": [
+          {
+            "title": "FishBase: Megalops atlanticus",
+            "url": "https://www.fishbase.se/summary/Megalops-atlanticus.html",
+            "accessed": "pending-review",
+            "supports": "tarpon roll at the surface to gulp air"
+          }
+        ]
+      },
+      {
+        "id": "cut-birds",
+        "kind": "birds",
+        "zone": "blue-water",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          40,
+          90
+        ],
+        "boost": {
+          "tags": [
+            "mackerels"
+          ],
+          "mult": 4
+        },
+        "first": "Frigatebirds high over the blue water, and below them the sea is torn up white. Something fast is feeding out there.",
+        "sources": [
+          {
+            "title": "FishBase: Acanthocybium solandri",
+            "url": "https://www.fishbase.se/summary/Acanthocybium-solandri.html",
+            "accessed": "pending-review",
+            "supports": "wahoo and mackerels hunt schooling fish near the surface offshore"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "sphyraena-barracuda",
+        "zones": [
+          "channel",
+          "blue-edge"
+        ],
+        "phases": [
+          "dawn",
+          "day"
+        ],
+        "preyCm": [
+          20,
+          70
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Sphyraena barracuda",
+            "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+            "accessed": "pending-review",
+            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+          }
+        ]
+      },
+      {
+        "speciesId": "carcharhinus-leucas",
+        "zones": [
+          "blue-edge",
+          "blue-water"
+        ],
+        "phases": [
+          "dusk",
+          "night"
+        ],
+        "preyCm": [
+          30,
+          150
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "FishBase: Carcharhinus leucas",
+            "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
+            "accessed": "pending-review",
+            "supports": "bull sharks come into harbours and creeks and take hooked fish"
+          }
+        ]
+      }
+    ]
   }
 ]

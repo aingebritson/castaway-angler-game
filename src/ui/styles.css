@@ -117,7 +117,7 @@ p { line-height: 1.45; margin: 8px 0; }
 /* lists */
 .item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: var(--paper-2); margin-bottom: 8px; }
 .item .ic { width: 44px; height: 44px; border-radius: 10px; background: var(--paper); display: grid; place-items: center; font-size: 24px; flex: none; }
-.item .ic.portrait, .talk-head .ic.portrait { border-radius: 50%; background-size: 150%; background-position: 50% 30%; background-repeat: no-repeat; box-shadow: 0 0 0 2px var(--paper); }
+.item .ic.portrait, .talk-head .ic.portrait, .bubble .ic.portrait { border-radius: 50%; background-size: 150%; background-position: 50% 30%; background-repeat: no-repeat; box-shadow: 0 0 0 2px var(--paper); }
 .item .t { font-weight: 700; font-size: 15px; }
 .item .d { font-size: 12.5px; color: var(--ink-soft); line-height: 1.35; }
 .item.dim { opacity: .55; }
@@ -180,6 +180,10 @@ p { line-height: 1.45; margin: 8px 0; }
 .pill.trophy { background: #f3d98a; color: #7a5a0c; }
 .pill.record { background: var(--coral); color: #fff; }
 .pill.warn { background: #f1c9bd; color: #8a2c18; }
+.reveal-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 8px 0 2px; }
+.reveal-notes span { padding: 3px 9px; border-radius: 999px; background: var(--paper-3); color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+.said { margin: 10px 0 0; font-size: 14.5px; line-height: 1.35; text-align: left; }
+.said b { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-right: 4px; }
 .progress { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
 
 /* journal */
@@ -344,3 +348,9 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
 .ask .tab.heard { opacity: .6; }
 .onmind { margin: 4px 0 10px; padding: 10px 12px; border-radius: 12px; background: #fff3c8; font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.4; }
 .onmind b { display: block; font-family: var(--sans); font-style: normal; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: #8a6410; margin-bottom: 2px; }
+
+/* A companion's line (spec section 11.5): low on the screen, over the water, never in the way of a tap. */
+.bubble { position: absolute; left: 12px; right: 12px; bottom: calc(var(--nav-h) + var(--safe-b) + 12px); display: flex; gap: 9px; align-items: flex-end; pointer-events: none; z-index: 7; animation: toastin .3s cubic-bezier(.2,1.2,.4,1); }
+.bubble .ic { flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.35); border: 2px solid rgba(245,236,214,.95); }
+.bubble p { margin: 0; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: rgba(245,236,214,.94); color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.3; box-shadow: 0 3px 12px rgba(0,0,0,.28); }
+.bubble p b { display: block; font-family: system-ui, sans-serif; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1px; }

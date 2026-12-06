@@ -100,7 +100,12 @@
         "minCastRange": 0,
         "junkRate": 0.06,
         "junkTable": "river-junk",
-        "blurb": "Shade under the floating houses."
+        "blurb": "Shade under the floating houses.",
+        "structure": {
+          "side": "right",
+          "kind": "pilings",
+          "pull": 1.0
+        }
       },
       {
         "id": "river-edge",
@@ -146,6 +151,16 @@
           1
         ]
       ],
+      "openWater": {
+        "far": [
+          0.05,
+          0.5
+        ],
+        "near": [
+          0.08,
+          0.6
+        ]
+      },
       "hotspots": [
         {
           "id": "sardinha",
@@ -171,7 +186,104 @@
           "station": "trap"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "mariua-nervous",
+        "kind": "nervous",
+        "zone": "river-edge",
+        "every": [
+          180,
+          360
+        ],
+        "lasts": [
+          25,
+          50
+        ],
+        "boost": {
+          "species": [
+            "pellona-castelnaeana",
+            "pinirampus-pirinampu"
+          ],
+          "mult": 2.5
+        },
+        "first": "The river edge is shivering where the sardinhas are packed at the top. Something is hunting them from underneath.",
+        "sources": [
+          {
+            "title": "FishBase: Pellona castelnaeana",
+            "url": "https://www.fishbase.se/summary/Pellona-castelnaeana.html",
+            "accessed": "pending-review",
+            "supports": "the Amazon pellona hunts small fish in open water"
+          }
+        ]
+      },
+      {
+        "id": "mariua-boil",
+        "kind": "boil",
+        "zone": "moorings",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          15,
+          35
+        ],
+        "boost": {
+          "species": [
+            "serrasalmus-manueli",
+            "serrasalmus-rhombeus"
+          ],
+          "mult": 3
+        },
+        "first": "Someone gutted their catch on a boat at the moorings and threw the scraps over. The water under the hull is boiling with piranha.",
+        "sources": [
+          {
+            "title": "FishBase: Serrasalmus rhombeus",
+            "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
+            "accessed": "pending-review",
+            "supports": "black piranhas gather quickly at fish scraps and carrion"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "inia-geoffrensis",
+        "zones": [
+          "river-edge"
+        ],
+        "phases": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "preyCm": [
+          20,
+          70
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "Wikipedia: Amazon river dolphin",
+            "url": "https://en.wikipedia.org/wiki/Amazon_river_dolphin",
+            "accessed": "pending-review",
+            "supports": "river dolphins take fish from fishers' lines and nets"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "rio-channel",
@@ -212,7 +324,12 @@
         "water": [
           "rising",
           "high"
-        ]
+        ],
+        "structure": {
+          "side": "right",
+          "kind": "timber",
+          "pull": 1.2
+        }
       },
       {
         "id": "channel-edge",
@@ -264,7 +381,128 @@
         "low": "scene/rio-channel-low",
         "falling": "scene/rio-channel-low"
       }
-    }
+    },
+    "events": [
+      {
+        "id": "channel-boil",
+        "kind": "boil",
+        "zone": "beach",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          15,
+          35
+        ],
+        "boost": {
+          "species": [
+            "cichla-orinocensis",
+            "cichla-temensis",
+            "boulengerella-cuvieri"
+          ],
+          "mult": 3
+        },
+        "first": "Off the beach the water burst open, and little fish sprayed out of it in every direction. Something with a big mouth is hunting in a pack.",
+        "sources": [
+          {
+            "title": "FishBase: Cichla temensis",
+            "url": "https://www.fishbase.se/summary/Cichla-temensis.html",
+            "accessed": "pending-review",
+            "supports": "peacock bass hunt small fish in the shallows by day"
+          }
+        ]
+      },
+      {
+        "id": "channel-fruit",
+        "kind": "school",
+        "zone": "flooded-bank",
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "brycon-amazonicus",
+            "myloplus-rubripinnis"
+          ],
+          "mult": 3
+        },
+        "first": "Under the trees on the flooded bank, fish are taking fruit as it falls. Each one goes in with a plop, and the water swirls.",
+        "sources": [
+          {
+            "title": "FishBase: Brycon amazonicus",
+            "url": "https://www.fishbase.se/summary/Brycon-amazonicus.html",
+            "accessed": "pending-review",
+            "supports": "matrinxã eat fruit and seeds that fall into flooded forest"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "serrasalmus-rhombeus",
+        "zones": [
+          "beach",
+          "flooded-bank",
+          "channel-edge"
+        ],
+        "preyCm": [
+          10,
+          40
+        ],
+        "perS": 0.004,
+        "sources": [
+          {
+            "title": "FishBase: Serrasalmus rhombeus",
+            "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
+            "accessed": "pending-review",
+            "supports": "piranhas bite pieces out of hooked fish"
+          }
+        ]
+      },
+      {
+        "speciesId": "inia-geoffrensis",
+        "zones": [
+          "channel-edge",
+          "deep-channel"
+        ],
+        "phases": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "preyCm": [
+          20,
+          70
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "Wikipedia: Amazon river dolphin",
+            "url": "https://en.wikipedia.org/wiki/Amazon_river_dolphin",
+            "accessed": "pending-review",
+            "supports": "river dolphins take fish from fishers' lines and nets"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "rio-lagoon",
@@ -289,7 +527,12 @@
         "minCastRange": 0,
         "junkRate": 0.05,
         "junkTable": "river-junk",
-        "blurb": "Fallen trees and lily pads."
+        "blurb": "Fallen trees and lily pads.",
+        "structure": {
+          "side": "left",
+          "kind": "timber",
+          "pull": 1.2
+        }
       },
       {
         "id": "open-lagoon",
@@ -372,7 +615,113 @@
           "station": "trap"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "lagoon-boil",
+        "kind": "boil",
+        "zone": "margin",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          15,
+          35
+        ],
+        "boost": {
+          "species": [
+            "cichla-orinocensis",
+            "cichla-monoculus",
+            "cichla-temensis"
+          ],
+          "mult": 3
+        },
+        "first": "At the lagoon margin the water erupted, and little fish skipped across the top like thrown gravel. Peacock bass, chasing in a pack.",
+        "sources": [
+          {
+            "title": "FishBase: Cichla temensis",
+            "url": "https://www.fishbase.se/summary/Cichla-temensis.html",
+            "accessed": "pending-review",
+            "supports": "peacock bass hunt small fish in the shallows by day"
+          }
+        ]
+      },
+      {
+        "id": "pirarucu-rollers",
+        "kind": "rollers",
+        "zone": "open-lagoon",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          360,
+          720
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "arapaima-gigas"
+          ],
+          "mult": 3
+        },
+        "first": "Out in the open lagoon a great back broke the surface, red along the tail, took a breath with a sound like a cough, and sank.",
+        "sources": [
+          {
+            "title": "FishBase: Arapaima gigas",
+            "url": "https://www.fishbase.se/summary/Arapaima-gigas.html",
+            "accessed": "pending-review",
+            "supports": "arapaima must surface to breathe air every few minutes"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "serrasalmus-rhombeus",
+        "zones": [
+          "margin",
+          "open-lagoon"
+        ],
+        "preyCm": [
+          10,
+          40
+        ],
+        "perS": 0.004,
+        "sources": [
+          {
+            "title": "FishBase: Serrasalmus rhombeus",
+            "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
+            "accessed": "pending-review",
+            "supports": "piranhas bite pieces out of hooked fish"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "igapo",
@@ -405,7 +754,12 @@
         "minCastRange": 0,
         "junkRate": 0.06,
         "junkTable": "river-junk",
-        "blurb": "Where the trees step down into the river."
+        "blurb": "Where the trees step down into the river.",
+        "structure": {
+          "side": "both",
+          "kind": "timber",
+          "pull": 1.0
+        }
       },
       {
         "id": "deep-forest",
@@ -416,7 +770,12 @@
         "blurb": "Between the trunks, where the water is deepest.",
         "water": [
           "high"
-        ]
+        ],
+        "structure": {
+          "side": "both",
+          "kind": "timber",
+          "pull": 0.9
+        }
       }
     ],
     "sightZones": [
@@ -462,7 +821,60 @@
           }
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "igapo-fruit",
+        "kind": "boil",
+        "zone": "forest-edge",
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          20,
+          45
+        ],
+        "boost": {
+          "species": [
+            "myloplus-rubripinnis",
+            "colossoma-macropomum"
+          ],
+          "mult": 3
+        },
+        "first": "Fruit is dropping from a tree at the forest edge, and every one that hits the water is taken before it can float. Something below is waiting for each one.",
+        "sources": [
+          {
+            "title": "FishBase: Colossoma macropomum",
+            "url": "https://www.fishbase.se/summary/Colossoma-macropomum.html",
+            "accessed": "pending-review",
+            "supports": "tambaqui eat fruit and seeds that fall into flooded forest"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "serrasalmus-rhombeus",
+        "zones": [
+          "forest-edge",
+          "deep-forest"
+        ],
+        "preyCm": [
+          10,
+          40
+        ],
+        "perS": 0.004,
+        "sources": [
+          {
+            "title": "FishBase: Serrasalmus rhombeus",
+            "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
+            "accessed": "pending-review",
+            "supports": "piranhas bite pieces out of hooked fish"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "rapids",
@@ -487,7 +899,12 @@
         "minCastRange": 0,
         "junkRate": 0.03,
         "junkTable": "river-junk",
-        "blurb": "Slack water behind the boulders."
+        "blurb": "Slack water behind the boulders.",
+        "structure": {
+          "side": "left",
+          "kind": "rocks",
+          "pull": 1.2
+        }
       },
       {
         "id": "rapid",
@@ -495,7 +912,12 @@
         "minCastRange": 0.5,
         "junkRate": 0.03,
         "junkTable": "river-junk",
-        "blurb": "Fast water over rock."
+        "blurb": "Fast water over rock.",
+        "structure": {
+          "side": "right",
+          "kind": "rocks",
+          "pull": 1.0
+        }
       },
       {
         "id": "plunge-pool",
@@ -503,7 +925,12 @@
         "minCastRange": 0.85,
         "junkRate": 0.02,
         "junkTable": "river-junk",
-        "blurb": "The deep hole under the falls."
+        "blurb": "The deep hole under the falls.",
+        "structure": {
+          "side": "both",
+          "kind": "rocks",
+          "pull": 1.4
+        }
       }
     ],
     "sightZones": [],
@@ -533,6 +960,72 @@
         ]
       ],
       "hotspots": []
-    }
+    },
+    "events": [
+      {
+        "id": "rapids-boil",
+        "kind": "boil",
+        "zone": "eddies",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          15,
+          35
+        ],
+        "boost": {
+          "species": [
+            "cichla-orinocensis",
+            "cichla-temensis",
+            "hydrolycus-armatus"
+          ],
+          "mult": 3
+        },
+        "first": "In the eddy below the rocks the water burst, and a little fish flew clear of it. The hunters wait in the slack water and let the river bring them dinner.",
+        "sources": [
+          {
+            "title": "FishBase: Hydrolycus armatus",
+            "url": "https://www.fishbase.se/summary/Hydrolycus-armatus.html",
+            "accessed": "pending-review",
+            "supports": "payara hunt small fish in fast water and the eddies below rapids"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "serrasalmus-rhombeus",
+        "zones": [
+          "eddies",
+          "plunge-pool"
+        ],
+        "preyCm": [
+          10,
+          40
+        ],
+        "perS": 0.004,
+        "sources": [
+          {
+            "title": "FishBase: Serrasalmus rhombeus",
+            "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
+            "accessed": "pending-review",
+            "supports": "piranhas bite pieces out of hooked fish"
+          }
+        ]
+      }
+    ]
   }
 ]

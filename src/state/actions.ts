@@ -6,7 +6,7 @@
 import type { Content } from '../content/assemble';
 import type { GatherNode, Hotspot, Item, Location, Phase } from '../content/schema';
 import {
-  type Bite, type CatchCtx, type FishBite, type Grade, type Rig, type WaitPlan,
+  type Bite, type Boost, type CatchCtx, type FishBite, type Grade, type Rig, type WaitPlan,
   type Cruiser, type SightReaction,
   baitType, candidatePool, fishValue, formatLength, legendaryActive, legendaryBite, planWait, resolveBite, resolveHandCatch, sightReaction, sizeClass,
 } from '../sim/catch';
@@ -40,6 +40,10 @@ export interface Reveal {
   /** Bait creatures go straight into the bag. */
   bagged?: { item: string; qty: number };
   value: number;
+  /** The personal best before this one, for "4 cm short of your best". */
+  prevBestCm?: number;
+  /** What a companion said as it came in. */
+  companion?: { personId: string; text: string };
 }
 
 export type GameEvent =
@@ -395,9 +399,10 @@ export function finderTier(s: GameState, content: Content): number {
 }
 
 /** The line is in the water. Returns how long until something happens. */
-export function beginCast(s: GameState, ctx: Ctx, zoneId: string, power = 0.5): WaitPlan | null {
+export function beginCast(s: GameState, ctx: Ctx, zoneId: string, power = 0.5, boost?: Boost): WaitPlan | null {
   const c = catchCtx(s, ctx, zoneId, s.rig.method);
   if (!c) return null;
+  c.boost = boost;
   s.stats.casts++;
   countEvent(s, `cast:${s.locationId}/${zoneId}`);
   if (power >= 0.92) countEvent(s, 'longCast');
@@ -413,10 +418,11 @@ export function beginCast(s: GameState, ctx: Ctx, zoneId: string, power = 0.5): 
   return plan;
 }
 
-/** Something takes the bait (or does not). */
-export function rollBite(s: GameState, ctx: Ctx, zoneId: string): Bite {
+/** Something takes the bait (or does not). `boost`: the bait is in a water event, and the fish it carries are more likely. */
+export function rollBite(s: GameState, ctx: Ctx, zoneId: string, boost?: Boost): Bite {
   const c = catchCtx(s, ctx, zoneId, s.rig.method);
   if (!c) return { kind: 'none' };
+  c.boost = boost;
   const b = ctx.content.balance;
   return withRng(s, (rng): Bite => {
     for (const leg of Object.values(ctx.content.legendaries)) {
@@ -469,6 +475,7 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   const bt = source === 'rod' ? (rig ? baitType(rig) : null) : source;
   if (bt) e.cells[`bait:${bt}`] = 'c';
   noteObs(e, 'caught', `${s.locationId}/${zoneId}`, phase, sun.local.month, bt, bite.lengthCm);
+  const prevBestCm = e.pb?.lengthCm;
   const isPB = !e.pb || bite.lengthCm > e.pb.lengthCm;
   if (isPB) {
     e.pb = {
@@ -497,7 +504,7 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   return {
     speciesId: sp.id, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, isNew, isPB: isPB && !isNew,
     releaseOnly: sp.conservation.releaseOnly, source, locationId: s.locationId, legendaryId: bite.legendaryId,
-    bagged: sp.gathersAs, value: fishValue(sp, bite.grade, ctx.content.balance),
+    bagged: sp.gathersAs, value: fishValue(sp, bite.grade, ctx.content.balance), prevBestCm,
   };
 }
 
@@ -518,7 +525,7 @@ export function landFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string)
   return r;
 }
 
-export type LossReason = 'snapped' | 'pulled' | 'spooled' | 'missed';
+export type LossReason = 'snapped' | 'pulled' | 'spooled' | 'cut' | 'missed';
 
 /** The one that got away. */
 export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, reason: LossReason): GameEvent[] {
@@ -545,14 +552,16 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
     // Too long for the hook: it opens out. The hook comes back bent, the rod was never the problem.
     countEvent(s, 'pulled');
     events.push(toast(`The hook straightened. That fish was too big for the ${hookName}.`, '🪝', 'warn'));
-  } else if (reason === 'snapped' || reason === 'spooled') {
-    countEvent(s, 'snapped');
+  } else if (reason === 'snapped' || reason === 'spooled' || reason === 'cut') {
+    countEvent(s, reason === 'cut' ? 'cut' : 'snapped');
     const lost = s.rig.method === 'lure' ? s.rig.lure : s.rig.hook;
+    const cover = zone?.structure?.kind ?? 'cover';
     if (lost) {
       takeItem(s, lost);
       tidyRig(s, ctx.content);
-      events.push(toast(`The line parted. Lost the ${ctx.content.items[lost].name.toLowerCase()}.`, '💥', 'warn'));
-    }
+      const what = ctx.content.items[lost].name.toLowerCase();
+      events.push(toast(reason === 'cut' ? `Broke off in the ${cover}. Lost the ${what}.` : `The line parted. Lost the ${what}.`, '💥', 'warn'));
+    } else if (reason === 'cut') events.push(toast(`Broke off in the ${cover}.`, '💥', 'warn'));
   } else {
     countEvent(s, 'pulled');
     events.push(toast('The hook pulled free.', '🪝', 'warn'));
@@ -573,12 +582,53 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
     const leg = ctx.content.legendaries[bite.legendaryId];
     log(s, ctx, 'clue', `${leg.name}. I had him on, ${sizeClass(bite.lengthCm)} beyond anything, and then I did not. He is still out there.`, { speciesId: sp.id });
   } else if (bite.outcome !== 'auto') {
-    const how = bite.tooBig && hookName ? `opened out the ${hookName} like wire` : reason === 'snapped' ? 'broke the line' : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
+    const how = bite.tooBig && hookName ? `opened out the ${hookName} like wire` : reason === 'snapped' ? 'broke the line'
+      : reason === 'cut' ? `ran into the ${zone?.structure?.kind ?? 'cover'} and cut me off` : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
     const over = bite.tooBig && hookName ? ' Too big for that hook. I need a bigger one.' : bite.outcome === 'overmatched' ? ' I could do nothing with it. Not with this gear.' : '';
     log(s, ctx, 'away', `Something ${sizeClass(bite.lengthCm)} took the ${s.rig.method === 'lure' ? 'lure' : 'bait'} in the ${zone?.name.toLowerCase() ?? 'water'} at ${sun.phase} and ${how}.${over}`, { speciesId: sp.id });
   }
   return events;
 }
+
+/**
+ * A predator took the fish on the line (spec section 11.4). The fish is gone and half of it comes back, the
+ * predator goes in the guide as seen here, and the journal tells it. The first time in a region, a thought.
+ */
+export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, takerId: string): GameEvent[] {
+  const events: GameEvent[] = [];
+  const sp = ctx.content.species[bite.speciesId];
+  const taker = ctx.content.species[takerId];
+  const loc = ctx.content.locations[s.locationId];
+  const zone = loc.zones.find((z) => z.id === zoneId);
+  if (!sp || !taker) return events;
+  s.stats.lost++;
+  countEvent(s, 'taken');
+  countEvent(s, `taken:${loc.regionId}`);
+  countEvent(s, `taken:${takerId}`);
+  useBait(s, ctx);
+  // Seen, in the place it hunts: the guide learns where, if not yet what it is like on the line.
+  events.push(...sighting(s, ctx, takerId, zoneId).filter((e) => e.type === 'sfx'));
+  const name = taker.commonName.toLowerCase();
+  const knife = has(s, 'stone-knife') || has(s, 'fillet-knife');
+  log(s, ctx, 'away', `A ${name} took the ${sp.commonName.toLowerCase()} I was bringing in, in the ${zone?.name.toLowerCase() ?? 'water'}. I wound in the front half.${knife ? ' It made bait.' : ''}`, { speciesId: takerId });
+  events.push(toast(`A ${name} took it. Half came back.`, '🦈', 'warn'));
+  if (knife) gain(s, ctx, 'cut-bait', 1, events);
+  return events;
+}
+
+/** A water event shows for the first time: the castaway notes it. */
+export function waterEventSeen(s: GameState, ctx: Ctx, eventId: string): GameEvent[] {
+  const key = `event:${s.locationId}/${eventId}`;
+  if (s.flags[key]) return [];
+  const ev = ctx.content.locations[s.locationId]?.events.find((e) => e.id === eventId);
+  if (!ev) return [];
+  s.flags[key] = true;
+  countEvent(s, `event:${ev.kind}`);
+  log(s, ctx, 'sighting', ev.first);
+  return [toast(ev.first, EVENT_GLYPH[ev.kind], 'info')];
+}
+
+export const EVENT_GLYPH: Record<string, string> = { birds: '🐦', boil: '💥', tailing: '🐟', school: '🐠', rollers: '🌊', nervous: '〰️' };
 
 export function stolenBait(s: GameState, ctx: Ctx): GameEvent[] {
   countEvent(s, 'stolen');

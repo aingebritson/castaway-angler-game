@@ -892,5 +892,59 @@
         }
       ]
     ]
+  },
+  {
+    "id": "the-taker-island",
+    "order": 48,
+    "regionId": "castaway-island",
+    "lines": [
+      "Something long and silver came out of nowhere and took the fish I was winding in. I got back a head.",
+      "I am not the only one fishing these rocks. Only the slowest."
+    ],
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "taken:castaway-island",
+          "min": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-taker-cayes",
+    "order": 49,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Halfway in, the line went heavy, then light. I wound in the front half of a fish, cut clean as a knife.",
+      "Something in that water had been watching me work. It did not even say thank you."
+    ],
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "taken:belize-cayes",
+          "min": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-taker-river",
+    "order": 50,
+    "regionId": "rio-negro",
+    "lines": [
+      "On this river even the fish on my line is not safe. Something took it a metre from the bank and left me the head.",
+      "I wrote it down with the fish I did land. It seemed only fair to count both."
+    ],
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "taken:rio-negro",
+          "min": 1
+        }
+      ]
+    ]
   }
 ]

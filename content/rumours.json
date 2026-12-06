@@ -226,6 +226,18 @@
     "source": "Marisol"
   },
   {
+    "id": "cero-birds",
+    "speciesId": "scomberomorus-regalis",
+    "dimension": "where",
+    "text": "When the birds work the harbour in the morning, now and then a cero comes in under them with the jacks. A spoon through the birds, fast.",
+    "fillsCells": [
+      "zone:town-pier/harbour",
+      "phase:dawn",
+      "bait:spoon"
+    ],
+    "source": "Old Tobias"
+  },
+  {
     "id": "king-live",
     "speciesId": "scomberomorus-cavalla",
     "dimension": "bait",

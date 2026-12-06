@@ -5,8 +5,9 @@
 import type { Content } from '../content/assemble';
 import type { Rarity } from '../content/schema';
 import { type CatchCtx, type Rig, castRange, spoolOf, drawCruiser, fishValue, planWait, resolveBite, rigPower, sightReaction, strikeRate } from './catch';
+import { eventRate, eventsFor, takersFor, type World } from './events';
 import { simulateFight } from './fight';
-import { makeRng } from './rng';
+import { makeRng, weighted } from './rng';
 import { moonIndex, sunInfo } from './time';
 import { waterLevel, zonesAt } from './water';
 
@@ -21,6 +22,16 @@ export interface SimOptions {
   method?: 'bait' | 'lure' | 'sight';
   /** Fish finder tier carried, 0 for none. */
   finder?: number;
+  /** False: ignore water events, as a player who never casts into them would. */
+  events?: boolean;
+  /** False: a bot that never steers a fish away from cover. */
+  steering?: boolean;
+}
+
+export interface RarityRow {
+  fights: number;
+  seconds: number;
+  landed: number;
 }
 
 export interface SpeciesRow {
@@ -54,6 +65,18 @@ export interface ZoneReport {
   meanCycleS: number;
   coinsPerHour: number;
   catchesPerHour: number;
+  /** Fights by how rare the fish is here, overmatched fish left out. */
+  byRarity: Record<Rarity, RarityRow>;
+  /** Of the fish landed, the share that fought rather than came in on their own. */
+  fightShare: number;
+  /** Water events showing over this zone per hour, and the share of casts the bot put into one. */
+  eventsPerHour: number;
+  inEvent: number;
+  /** Fish taken off the line by a predator, per hour and in all. */
+  taken: number;
+  takenPerHour: number;
+  /** Lines cut in cover. */
+  cut: number;
 }
 
 export interface SimReport {
@@ -67,6 +90,8 @@ export interface SimReport {
   power: number;
   range: number;
   zones: ZoneReport[];
+  /** Water events showing anywhere at the location, per hour: what the player sees, whichever zone they fish. */
+  eventsPerHour: number;
 }
 
 export function rigFromPreset(content: Content, rigId: string): Rig {
@@ -102,11 +127,23 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       content, locationId: loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, rig,
       method: method === 'sight' ? 'sight' : rig.method, moon: moonIndex(opts.at), finder: opts.finder ?? 0,
     };
+    const world: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at) };
+    // A bot that reads the water casts into an event whenever one is showing.
+    const events = opts.events === false ? [] : eventsFor(loc, zone.id, world);
+    const rates = events.map((e) => ({ e, ...eventRate(e) }));
+    const anyShare = 1 - rates.reduce((p, r) => p * (1 - r.share), 1);
+    let inEvent = 0;
+    const byRarity: Record<Rarity, RarityRow> = { common: { fights: 0, seconds: 0, landed: 0 }, uncommon: { fights: 0, seconds: 0, landed: 0 }, rare: { fights: 0, seconds: 0, landed: 0 }, epic: { fights: 0, seconds: 0, landed: 0 } };
+    let fightLanded = 0;
+    let taken = 0;
+    let cut = 0;
     const rows = new Map<string, SpeciesRow & { sumCm: number; sumFight: number; fights: number }>();
     const rep: ZoneReport = {
       zoneId: zone.id, zoneName: zone.name, reachable, casts: reachable ? opts.casts : 0, rows: [], junk: 0, none: 0, nibble: 0, stolen: 0,
       fishBites: 0, rarityShare: { common: 0, uncommon: 0, rare: 0, epic: 0 }, outcomes: { auto: 0, fight: 0, overmatched: 0 },
       landRate: 0, meanWaitS: 0, meanFightS: 0, meanCycleS: 0, coinsPerHour: 0, catchesPerHour: 0,
+      byRarity: { common: { fights: 0, seconds: 0, landed: 0 }, uncommon: { fights: 0, seconds: 0, landed: 0 }, rare: { fights: 0, seconds: 0, landed: 0 }, epic: { fights: 0, seconds: 0, landed: 0 } },
+      fightShare: 0, eventsPerHour: 0, inEvent: 0, taken: 0, takenPerHour: 0, cut: 0,
     };
     let waitTotal = 0;
     let fightTotal = 0;
@@ -115,6 +152,11 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     let coins = 0;
     for (let i = 0; reachable && i < opts.casts; i++) {
       let bite;
+      ctx.boost = undefined;
+      if (rates.length && rng.next() < anyShare) {
+        ctx.boost = weighted(rng, rates, (r) => r.share)!.e.boost;
+        inEvent++;
+      }
       if (method === 'sight') {
         // Sight casting: a cruiser is spotted, the cast is assumed good, the fish decides.
         waitTotal += 12;
@@ -155,14 +197,34 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       let won = true;
       let secs = b.fight.autoLandS;
       if (bite.outcome !== 'auto') {
-        const res = simulateFight({ species: sp, ratio: bite.ratio, startDist: Math.min(1, zone.minCastRange + 0.2), greenBonus: rig.reel?.reel?.greenBonus ?? 0, capacity: spoolOf(rig) }, rng, b);
+        const res = simulateFight({
+          species: sp, ratio: bite.ratio, startDist: Math.min(1, zone.minCastRange + 0.2), greenBonus: rig.reel?.reel?.greenBonus ?? 0, capacity: spoolOf(rig),
+          structure: zone.structure,
+        }, rng, b, 240, opts.steering !== false);
         won = res.outcome === 'landed';
+        if (res.outcome === 'cut') cut++;
         secs = res.seconds;
         fights++;
         fightTotal += secs;
         row.fights++;
         row.sumFight += secs;
+        if (bite.outcome === 'fight') {
+          const r = byRarity[bite.rarity ?? 'common'];
+          r.fights++;
+          r.seconds += secs;
+          if (won) r.landed++;
+        }
       }
+      // A predator hunting here may take the fish before it is in.
+      if (won) {
+        const takers = takersFor(loc, zone.id, sun.phase, bite.lengthCm, sp.id);
+        const p = 1 - takers.reduce((q, t) => q * Math.pow(1 - t.perS, secs), 1);
+        if (takers.length && rng.next() < p) {
+          won = false;
+          taken++;
+        }
+      }
+      if (won && bite.outcome !== 'auto') fightLanded++;
       if (won) {
         row.landed++;
         landed++;
@@ -180,6 +242,13 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     rep.meanCycleS = rep.casts ? totalS / rep.casts : 0;
     rep.coinsPerHour = totalS ? (coins / totalS) * 3600 : 0;
     rep.catchesPerHour = totalS ? (landed / totalS) * 3600 : 0;
+    rep.byRarity = byRarity;
+    rep.fightShare = landed ? fightLanded / landed : 0;
+    rep.eventsPerHour = rates.reduce((n, r) => n + r.perHour, 0);
+    rep.inEvent = rep.casts ? inEvent / rep.casts : 0;
+    rep.taken = taken;
+    rep.takenPerHour = totalS ? (taken / totalS) * 3600 : 0;
+    rep.cut = cut;
     reports.push(rep);
   }
   const hh = String(sun.local.hour).padStart(2, '0');
@@ -187,5 +256,6 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
   return {
     locationName: loc.name, rigLabel: preset.label, water, phase: sun.phase, month: sun.local.month, localTime: `${sun.local.dayKey} ${hh}:${mm}`,
     power: rigPower(rig), range, zones: reports,
+    eventsPerHour: opts.events === false ? 0 : zonesAt(loc, water).reduce((n, z) => n + eventsFor(loc, z.id, { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at) }).reduce((m, e) => m + eventRate(e).perHour, 0), 0),
   };
 }

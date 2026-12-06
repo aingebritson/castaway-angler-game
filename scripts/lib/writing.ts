@@ -287,7 +287,16 @@ export function gatherLines(content: Content): Line[] {
     for (const e of s.stock) for (const t of [e.lockedNote, e.priceNote]) if (t) said.add(t);
     said.forEach((t) => out.push({ speaker: s.keeper!, text: t, where: `shop ${s.id}`, known: self(s.keeper!) }));
   }
+  // A companion's bubbles while the player fishes beside them.
+  for (const c of content.companions) {
+    const k = c.when ? fromWhen(content, self(c.personId), c.when) : self(c.personId);
+    for (const [cue, list] of Object.entries(c.lines)) list.forEach((t) => out.push({ speaker: c.personId, text: t, where: `companion ${c.id} ${cue}`, known: k }));
+  }
   for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when));
+  // What the castaway thinks the first time a water event shows.
+  for (const loc of Object.values(content.locations)) {
+    for (const e of loc.events) out.push({ speaker: CASTAWAY, text: e.first, where: `event ${loc.id}/${e.id}`, known: known({ regions: [loc.regionId] }) });
+  }
   for (const th of content.thoughts) {
     const k = fromWhen(content, known({ regions: [th.regionId] }), th.when);
     th.lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `thought ${th.id}`, known: k }));

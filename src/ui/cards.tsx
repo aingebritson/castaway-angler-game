@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Beat } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { type Reveal, fishToBait, has, keepFish, releaseFish, creelLimit } from '../state/actions';
-import { canPreserve, preserve } from '../state/museum';
+import { canPreserve, museumWants, preserve } from '../state/museum';
 import { type SceneMsg, stampFor } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, Portrait } from './bits';
 import { useGame, useGameState } from './hooks';
@@ -17,6 +17,8 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
   const full = s.creel.length >= creelLimit(s, store.content);
   const sized = !!sp.lengthWeight;
   const wanted = !reveal.releaseOnly && !reveal.bagged && canPreserve(s, store.content, sp.id);
+  const notes = revealNotes(reveal, store);
+  const said = reveal.companion ? store.content.people[reveal.companion.personId] : null;
   const act = (fn: typeof keepFish) => {
     store.run(fn, reveal);
     onDone();
@@ -40,6 +42,8 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
           </div>
         )}
         {sized && <span class={`pill ${reveal.grade}`}>{GRADE_LABEL[reveal.grade]}</span>}
+        {notes.length > 0 && <div class="reveal-notes">{notes.map((n) => <span key={n}>{n}</span>)}</div>}
+        {said && reveal.companion && <p class="said"><b>{said.name}</b> <span class="quote">{reveal.companion.text}</span></p>}
         {reveal.isNew && <p class="quote" style={{ fontSize: '15px', textAlign: 'left' }}>{sp.description}</p>}
         {s.stats.catches <= 1 && !s.flags.launched && !reveal.bagged && !reveal.releaseOnly && (
           <p class="tip">Keep it. Kept fish go in your basket, and later, with a knife, a fish gives you bait and a bone for a bigger hook.</p>
@@ -73,6 +77,27 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
       </div>
     </div>
   );
+}
+
+/**
+ * The small facts under a catch (spec section 11.6): how close it came to the best of its kind, the order on the
+ * board it would fill and what that pays, and whether the museum still wants one.
+ */
+function revealNotes(reveal: Reveal, store: ReturnType<typeof useGame>['store']): string[] {
+  const s = store.state;
+  const c = store.content;
+  const sp = c.species[reveal.speciesId];
+  const out: string[] = [];
+  if (!sp.lengthWeight || reveal.bagged) return out;
+  const gap = reveal.prevBestCm != null && !reveal.isPB && !reveal.isNew ? reveal.prevBestCm - reveal.lengthCm : null;
+  if (gap != null && gap >= 0 && gap <= Math.max(3, reveal.prevBestCm! * 0.15)) out.push(gap < 1 ? 'A hair short of your best' : `${Math.round(gap)} cm short of your best`);
+  const here = c.locations[s.locationId]?.regionId;
+  const board = s.orders && c.locations[s.orders.portId]?.regionId === here ? s.orders.list : [];
+  const order = reveal.releaseOnly ? null : board.find((o) => !o.filled && o.speciesId === sp.id && reveal.lengthCm >= o.minCm);
+  if (order) out.push(`Fills an order on the board: ${order.pay} coins`);
+  const museumKnown = Object.values(c.locations).some((l) => l.scene.hotspots.some((h) => h.kind === 'museum' && s.people[h.ref ?? '']?.heard.includes('meet')));
+  if (museumKnown && museumWants(s, c, sp.id)) out.push('Not yet in the museum');
+  return out;
 }
 
 /** What a lesson lets you do now: the effect, and chips for what can now be made. */

@@ -6,8 +6,8 @@ The standard for every word a person, the castaway or the earlier castaway says 
 
 | Speaker | Where the words are | In the lint as |
 | --- | --- | --- |
-| A person | `people.json` (`meet`, `idle`, `remarks`, `topics`), `quests.json` (`offer`, `done`), `letters.json` (by `from`), `shops.json` (`lockedNote`, `priceNote`, by `keeper`) | their id |
-| The castaway | `thoughts.json`, any `think` beat, any beat with `who: "me"`, a region's `voyage` | `me` |
+| A person | `people.json` (`meet`, `idle`, `remarks`, `topics`), `quests.json` (`offer`, `done`), `letters.json` (by `from`), `shops.json` (`lockedNote`, `priceNote`, by `keeper`), `companions.json` (`lines`, by `personId`) | their id |
+| The castaway | `thoughts.json`, any `think` beat, any beat with `who: "me"`, a region's `voyage`, a water event's `first` (in its location file) | `me` |
 | The earlier castaway | `pages.json` | `pages` |
 | Someone not named | a beat with `who: "stranger"` | `stranger` |
 

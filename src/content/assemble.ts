@@ -3,6 +3,7 @@
  * Shared by the browser loader, the Node loader, the validator and the tests.
  */
 import { z } from 'zod';
+import { EVENT_TAGS, boosted } from '../sim/catch';
 import { gearLadderIssues } from './ladder';
 import * as S from './schema';
 
@@ -27,6 +28,7 @@ export interface Content {
   quests: Record<string, S.Quest>;
   questsByPerson: Record<string, S.Quest[]>;
   shops: Record<string, S.Shop>;
+  companions: S.Companion[];
   /** Bait tags and lure types that appear anywhere, for the field guide grid. */
   baitTypes: string[];
 }
@@ -89,6 +91,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   const letters = one(S.Letter, 'letters.json');
   const quests = index(one(S.Quest, 'quests.json'), 'quest', issues);
   const shops = index(one(S.Shop, 'shops.json'), 'shop', issues);
+  const companions = files['companions.json'] ? one(S.Companion, 'companions.json') : [];
 
   const err = (m: string) => issues.errors.push(m);
   const needItem = (itemId: string | undefined, where: string) => {
@@ -183,6 +186,28 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (h.node?.handZone && !loc.zones.some((z) => z.id === h.node!.handZone)) err(`${where}: hand zone "${h.node.handZone}" is not a zone`);
       if ((h.kind === 'npc' || h.kind === 'market' || h.kind === 'museum') && !people[h.ref ?? '']) err(`${where}: missing person "${h.ref}"`);
       if (h.kind === 'shop' && !shops[h.ref ?? '']) err(`${where}: missing shop "${h.ref}"`);
+    }
+    // Spec section 11: the fishing moment. Events and takers need real zones and fish; cover is for water a cast can reach.
+    const castZone = (zid: string) => loc.zones.find((z) => z.id === zid && z.cast);
+    for (const z of loc.zones) if (z.structure && !z.cast) err(`location ${loc.id}: zone ${z.id} has structure but cannot be cast to`);
+    const seenEv = new Set<string>();
+    for (const ev of loc.events) {
+      const where = `location ${loc.id} event ${ev.id}`;
+      if (seenEv.has(ev.id)) err(`${where}: duplicate id`);
+      seenEv.add(ev.id);
+      if (!castZone(ev.zone)) err(`${where}: "${ev.zone}" is not a zone a cast can reach`);
+      if (ev.every[0] > ev.every[1] || ev.lasts[0] > ev.lasts[1]) err(`${where}: ranges must run low to high`);
+      for (const sid of ev.boost.species ?? []) needSpecies(sid, where);
+      for (const t of ev.boost.tags ?? []) if (!EVENT_TAGS[t]) err(`${where}: unknown tag "${t}" (known: ${Object.keys(EVENT_TAGS).join(', ')})`);
+      if (!ev.boost.species?.length && !ev.boost.tags?.length) err(`${where}: boosts nothing`);
+      const carried = (occByLocation[loc.id] ?? []).filter((o) => o.zones.includes(ev.zone) && species[o.speciesId] && boosted(ev.boost, species[o.speciesId]));
+      if (!carried.length) err(`${where}: no fish in ${ev.zone} is one it carries`);
+    }
+    for (const t of loc.takers) {
+      const where = `location ${loc.id} taker ${t.speciesId}`;
+      needSpecies(t.speciesId, where);
+      for (const zid of t.zones) if (!castZone(zid)) err(`${where}: "${zid}" is not a zone a cast can reach`);
+      if (t.preyCm[0] >= t.preyCm[1]) err(`${where}: prey range must run low to high`);
     }
   }
 
@@ -415,11 +440,29 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   let pending = 0;
   for (const sp of Object.values(species)) pending += sp.sources.filter((s) => s.accessed === 'pending-review').length;
   for (const o of occurrences) pending += o.sources.filter((s) => s.accessed === 'pending-review').length;
+  for (const l of Object.values(locations)) for (const x of [...l.events, ...l.takers]) pending += x.sources.filter((s) => s.accessed === 'pending-review').length;
   if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
+
+  const seenComp = new Set<string>();
+  for (const c of companions) {
+    const where = `companion ${c.id}`;
+    if (seenComp.has(c.id)) err(`${where}: duplicate id`);
+    seenComp.add(c.id);
+    if (!people[c.personId]) err(`${where}: missing person "${c.personId}"`);
+    const loc = locations[c.locationId];
+    if (!loc) err(`${where}: missing location "${c.locationId}"`);
+    for (const zid of c.zones ?? []) if (loc && !loc.zones.some((z) => z.id === zid && z.cast)) err(`${where}: "${zid}" is not a zone a cast can reach`);
+    if (c.when) checkWhen(c.when, where, true);
+    for (const cue of Object.keys(c.lines)) {
+      const sid = cue.startsWith('land:') ? cue.slice(5) : null;
+      if (sid && !['new', 'small', 'large', 'trophy', 'record'].includes(sid)) needSpecies(sid, `${where} cue ${cue}`);
+    }
+    if (!c.lines.land && !c.lines.arrive) issues.warnings.push(`${where}: no "land" or "arrive" lines, so it may never speak`);
+  }
 
   const content: Content = {
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
-    legendaries, people, letters, quests, questsByPerson, shops, baitTypes: [...baitTypes],
+    legendaries, people, letters, quests, questsByPerson, shops, companions, baitTypes: [...baitTypes],
   };
   // Only once every id resolves: the ladder reads items, zones and species through the assembled content.
   if (!issues.errors.length) for (const m of gearLadderIssues(content)) err(m);

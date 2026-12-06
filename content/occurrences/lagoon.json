@@ -468,6 +468,7 @@
       "crab": 0.8,
       "fly": 1.2
     },
+    "minCm": 90,
     "confidence": "medium",
     "sources": [
       {
@@ -488,7 +489,8 @@
         "accessed": "2026-11-17",
         "supports": "months: tarpon migrate through from March, larger fish arrive in April, are caught daily by May and have mostly moved on by mid-September; the page refers to resident tarpon and calls October mostly resident fishing"
       }
-    ]
+    ],
+    "designNotes": "Size floor, 6 December 2026: the tarpon rolling in the channel are migrating adults, so none under 90 cm come here; the young keep to mangrove backwaters. It keeps them overmatched on island gear, as the spec intends, where a rare 60 cm juvenile could otherwise be landed."
   },
   {
     "speciesId": "panulirus-argus",
