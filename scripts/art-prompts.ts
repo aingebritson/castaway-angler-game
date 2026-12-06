@@ -155,8 +155,9 @@ for (const p of Object.values(content.people)) {
 }
 
 out.push('# Legends', '');
-// One fish, not a kind: his own marks, and the water he lives in, painted to the edges for a frame
-for (const l of Object.values(content.legendaries)) {
+// One fish, not a kind: his own marks, and the water he lives in, painted to the edges for a frame. Named fish
+// have no portrait (decisions entry 101).
+for (const l of Object.values(content.legendaries).filter((x) => x.tier === 'legend')) {
   const sp = content.species[l.speciesId];
   const home = content.locations[l.spawn.locationId];
   const water = home?.zones.find((z) => z.id === l.spawn.zone);

@@ -18,7 +18,7 @@ import {
   stolenBait, sunAt, finderTier, takenFish, waterEventSeen,
 } from '../state/actions';
 import { companionHere, companionLine, landCues } from '../state/companions';
-import { legendAbroad, legendHooked, legendTook, signOpen, witnessSign } from '../state/legends';
+import { legendAbroad, legendHooked, legendTook, legendWitnessed, signOpen, witnessSign } from '../state/legends';
 import type { Store } from '../state/store';
 import type { Light } from './light';
 import { type Fit, IDENTITY, fitX } from './fit';
@@ -504,13 +504,18 @@ export class Fishing {
     }, this.fightRng);
     this.steer = 0;
     this.steerFrom = this.holding && this.pointerStart ? this.pointerStart.x : this.W / 2;
-    if (leg) {
+    if (leg?.tier === 'named') {
+      // A named fish: the one in the story, on the line, and an ordinary fight.
+      store.act(legendHooked, leg.id);
+      this.host.toast(`${leg.name}, on my line!`, '✨', 'good');
+      this.speak([`legend:${leg.id}`], 'always');
+    } else if (leg) {
       store.act(legendHooked, leg.id);
       // His first stage is said once the toast naming him has gone.
       this.duel = { leg, t: 0, named: -1, phaseIx: 0, first: leg.fight?.phases?.[0]?.say ?? null };
       this.host.audio.legend(true);
       this.host.toast(`This is no ordinary fish. ${leg.name}?`, '✨', 'good');
-      this.speak(['legend'], true);
+      this.speak([`legend:${leg.id}`, 'legend'], 'always');
     }
     // Start the fish where the float was.
     this.fight.dist = clamp(d / 1.05, 0.2, 0.9);
@@ -565,7 +570,7 @@ export class Fishing {
     const p = this.fishPos();
     this.splash(p.x, p.y, 14, 1);
     store.run(loseFish, bite, this.cast.zoneId, reason);
-    this.speak([`lost:${reason}`, 'lost'], true);
+    this.speak(bite.legendaryId ? [`lost:${bite.legendaryId}`, `lost:${reason}`, 'lost'] : [`lost:${reason}`, 'lost'], bite.legendaryId ? 'always' : true);
     this.endDuel();
     this.fight = null;
     this.bite = null;
@@ -791,10 +796,11 @@ export class Fishing {
    * A line from whoever is fishing beside the player, for the first cue they have words for. At most one every
    * forty seconds; `force` for the moments that matter (arriving, a trophy or record, a loss, a legend).
    */
-  private companionLine(cues: string[], force = false): { personId: string; text: string } | null {
+  private companionLine(cues: string[], force: boolean | 'always' = false): { personId: string; text: string } | null {
     const { store } = this.host;
-    // One line every forty seconds; the moments that matter may come sooner, but never on top of the last.
-    if (this.talk.since < (force ? 12 : 40)) return null;
+    // One line every forty seconds; the moments that matter may come sooner, but never on top of the last. A legend
+    // hooked, landed or lost is always worth a word.
+    if (force !== 'always' && this.talk.since < (force ? 12 : 40)) return null;
     const c = companionHere(store.state, store.ctx(), this.cast.zoneId || undefined);
     if (!c) return null;
     const text = companionLine(c, cues, this.talk.recent, this.fx);
@@ -804,7 +810,7 @@ export class Fishing {
     return { personId: c.personId, text };
   }
 
-  private speak(cues: string[], force = false): void {
+  private speak(cues: string[], force: boolean | 'always' = false): void {
     const line = this.companionLine(cues, force);
     if (line) this.host.companionSay?.(line.personId, line.text);
   }
@@ -817,8 +823,12 @@ export class Fishing {
     if (!bite) return this.setPhase('idle');
     const reveal = store.act(landFish, bite, this.cast.zoneId);
     const big = !!reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record';
-    const said = this.companionLine(reveal.legendaryId ? ['legend', ...landCues(reveal.speciesId, reveal.grade, reveal.isNew)] : landCues(reveal.speciesId, reveal.grade, reveal.isNew), big);
+    const leg = reveal.legendaryId ? store.content.legendaries[reveal.legendaryId] : null;
+    const cues = landCues(reveal.speciesId, reveal.grade, reveal.isNew);
+    const said = this.companionLine(leg ? [`land:${leg.id}`, ...(leg.tier === 'legend' ? ['legend'] : []), ...cues] : cues, leg ? 'always' : big);
     if (said) reveal.companion = said;
+    // Someone was there when he came in: what they said on the card need not be said again in town.
+    if (said && leg) store.act(legendWitnessed, leg.id, said.personId);
     audio.play(reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record' ? 'trophy' : reveal.isNew ? 'new' : 'catch');
     vibrate(reveal.isNew ? [30, 40, 30, 40, 60] : 30, store.state.settings.haptics);
     this.setPhase('reveal');

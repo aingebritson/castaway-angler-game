@@ -359,6 +359,7 @@ export function resolveHandCatch(ctx: CatchCtx, speciesId: string, rng: Rng): Fi
 
 /** Is what is on the end of the line one of the things he takes? */
 export function legendRigMatches(leg: Legendary, rig: Rig): boolean {
+  if (!leg.spawn.rig.length) return true;
   const have = new Set([...terminalTags(rig), rig.bait?.id, rig.lure?.id].filter(Boolean) as string[]);
   return leg.spawn.rig.some((r) => have.has(r));
 }
@@ -370,9 +371,9 @@ export function legendDimensionHolds(leg: Legendary, dim: ClueDimension, ctx: Ca
     case 'where':
       return s.locationId === ctx.locationId && s.zone === ctx.zoneId;
     case 'when':
-      return s.phases.includes(ctx.phase);
+      return !s.phases.length || s.phases.includes(ctx.phase);
     case 'season':
-      return s.months.includes(ctx.month);
+      return !s.months.length || s.months.includes(ctx.month);
     case 'moon':
       return !s.moon || (ctx.moon != null && s.moon.includes(ctx.moon));
     case 'bait':

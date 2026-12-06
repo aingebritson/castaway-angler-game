@@ -83,8 +83,8 @@ What "better" means, and how each is checked.
 | 6 | Rewrite: the island pages and the Cayes ✔︎ | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
 | 7 | The fishing moment ✔︎ | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
 | 8 | The legend arc, with Old Ironjaw ✔︎ | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
-| 9 | The story spine: the list, the Bishop, Old Gold, named fish | Content, small engine | 8 | All three legends have full arcs; named fish in each region |
-| 10 | Rewrite: the Rio Negro | Content | 3, 5, 7 | No clones; Raimundo rides in the canoe; distinct errand shapes |
+| 9 | The story spine: the list, the Bishop, named fish ✔︎ | Content, small engine | 8 | The Bishop has his full arc; named fish on the island and in the Cayes |
+| 10 | Rewrite: the Rio Negro, with Old Gold | Content | 3, 5, 7, 8 | No clones; Raimundo rides in the canoe; distinct errand shapes; Old Gold's full arc; the river's named fish |
 | 11 | Region standard into the spec | Docs, tests | all | `docs/SPEC.md` updated; region contract test passes for all three regions |
 
 Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session has room. A ✔︎ marks a package that is built; its section says what is still to check in play.
@@ -490,12 +490,20 @@ type Sign = {
 
 ## 13. Work package 9: the story spine
 
+**Status: done, 6 December 2026.** Built:
+
+- the Bishop's arc at the Cut, with Tobias in the skiff at dusk;
+- four named fish: Deacon and the Landlord on the island, the Customs Man and the Harbourmaster in the Cayes;
+- the list in Tobias's tin, in the bag.
+
+The Bishop turned out to be release-only, because tarpon are protected. `docs/DECISIONS.md` entry 102 says where the build differs from the text below. Tests are in `tests/spine.test.ts`.
+
 ### 13.1 The other castaway's list (proposal; Andy decides)
 
 The game already says the other castaway reached Port Esperanza on his raft and fished the pier until he was too old to. The proposal: he kept a list of the fish that beat him, and fish he only heard of and never got to chase.
 
 - Castillo keeps his things at the museum. Her errands lead to the list.
-- It names Old Ironjaw, the Bishop and Old Gold, each with a line in his hand. Further down, fish in places he never went: each future region's legend is on it.
+- It names Old Ironjaw, the Bishop and Old Gold, each with a line in his hand. Further down, fish in places he never went: each future region's legend is on it. *For now it has the three lines; a later region's line is written when that region is built (decisions entry 101).*
 - It gives the player a reason to cross to the next region, and every region a person who knew him or of him.
 - The Cayes mystery gets somewhere to go instead of ending with "I did not ask".
 
@@ -511,6 +519,8 @@ Open questions for Andy are in section 18: his name, who he was to Tobias, wheth
 
 ### 13.3 Old Gold
 
+*Moved to package 10, where the river's people are rewritten (decisions entry 101). The directions stay here.*
+
 - Raimundo shows the fallen tree at the lagoon mouth from the canoe.
 - Joelma's clients' stories of straightened hooks.
 - Bené's memory of the year the lagoon was cut off.
@@ -519,9 +529,9 @@ Open questions for Andy are in section 18: his name, who he was to Tobias, wheth
 
 ### 13.4 Named fish
 
-Two or three smaller named individuals per region, between the big legends: one or two conditions each, from one person's story, with an ordinary-length fight. Same schema as legends, with `tier: 'named'`. Directions to write up: a huge spotted moray in the Rocky Point pools that the other castaway's pages call "the landlord"; a snook that steals from Delphine's cleaning table at night; a river fish of Bené's. Content work decides the final list.
+Two or three smaller named individuals per region, between the big legends: one or two conditions each, from one person's story, with an ordinary-length fight. Same schema as legends, with `tier: 'named'`. Directions to write up: a huge spotted moray in the Rocky Point pools that the other castaway's pages call "the landlord"; a snook that steals from Delphine's cleaning table at night; a river fish of Bené's. Content work decides the final list. Package 9 writes the island's and the Cayes'; the river's go with package 10. Named fish have no portrait: their species art stands in a plainer frame than a legend's (decisions entry 101).
 
-**Acceptance.** All three legends pass the legend test and validator; each region has at least two named fish; a playtest of the Cayes story from arrival to the list.
+**Acceptance.** Old Ironjaw and the Bishop pass the legend test and validator; the island and the Cayes have at least two named fish each; a playtest of the Cayes story from arrival to the list.
 
 ## 14. Work package 10: rewrite the Rio Negro
 
@@ -538,8 +548,9 @@ Same engine and house rules as package 6, with a cast that is not the Cayes agai
 - **Errand shapes of the river's own**, none repeating the Cayes: fish with Raimundo at dawn; bring jauari fruit for the tambaqui when the forest floods; count pirarucu breaths with Prado (a sighting count); a festival or family meal for Bené; a client trip for Joelma. No "catch five and sell", "three at night" or "any trophy".
 - Remarks, topics, letters to and from the Cayes, and a daily word from Raimundo, all as in package 6.
 - River thoughts that react to the new beats.
+- **Old Gold** (section 13.3) and the river's named fish (section 13.4), moved here from package 9 (decisions entry 101). The canoe question is settled here too.
 
-**Acceptance.** The voice test passes for the river and across both towns (no Rio line mistaken for a Cayes one); the writing lint is strict and clean for all three regions.
+**Acceptance.** The voice test passes for the river and across both towns (no Rio line mistaken for a Cayes one); the writing lint is strict and clean for all three regions; Old Gold passes the legend test and validator; the river has at least two named fish.
 
 ## 15. Smaller fixes
 
@@ -558,7 +569,7 @@ The rule for every region from now on, the three existing ones included. Package
 
 | Area | Every region has |
 | --- | --- |
-| Story | A thread with a beginning, middle and end; a reason to come (a letter, the list) and a reason to go on; a tie to the other castaway's list |
+| Story | A thread with a beginning, middle and end; a reason to come (a letter, the list) and a reason to go on (excused for the newest region until the next one is built, decisions entry 101); a tie to the other castaway's list |
 | People | 3 to 5 people, each with a voice sheet. No role or errand shape copied from an earlier region. At least two with 6 or more errands. Every person has 10 or more remarks and 4 or more topics. One companion. One daily word |
 | Writing | The house rules in `docs/WRITING.md`; writing lint clean; the voice test passed |
 | Legend | One legend with the full arc (section 12); two routes per clue dimension; three or more sign kinds; a phased duel; a remark from every person in the region when he is landed |
@@ -625,6 +636,9 @@ None of these block package 1. Packages that need an answer say so.
 - [x] **The other castaway** (package 9): his name; who he was to Tobias (stranger, mentor, father); whether he is alive; whether his list is the spine across regions. *Tobias's father, long dead, never named; the list is the spine (decisions entry 96).*
 - [x] **Legend seasons** (package 8): best times with a small off-season chance (recommended), or hard windows as now. *Best times (decisions entry 99).*
 - [x] **After landing a legend** (package 8): caught once per save as now, or released legends can be met again. *Released legends stay in the world; keeping one ends his story (decisions entry 99).*
+- [x] **Old Gold** (package 9): in package 9, or with the river's rewrite. *Package 10, with the river's named fish (decisions entry 101).*
+- [x] **Named fish art** (package 9): a portrait each, or the species art. *Species art in a plainer frame (decisions entry 101).*
+- [x] **The list's length** (package 9): lines for regions not yet built, or only the three. *Three for now; each region's line comes with it (decisions entry 101).*
 - [ ] **Companions** (package 7): Raimundo always in the canoe, or hired per trip. *Tobias rides first, at the Town Pier (decisions entry 98); the canoe waits for package 10.*
 - [ ] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96); the river's still open.*
 - [ ] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers.

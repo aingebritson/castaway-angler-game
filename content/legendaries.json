@@ -255,6 +255,10 @@
         "Him again, with my old hook still in his jaw beside the rest.",
         "I let him go again. We seem to have an arrangement."
       ]
+    },
+    "list": {
+      "order": 1,
+      "line": "Ironjaw. Barracuda, off the point, past the wreck. Has two of my hooks and wants the rest."
     }
   },
   {
@@ -311,13 +315,191 @@
       },
       {
         "dimension": "season",
-        "text": "In the months the mangoes drop: June, July and August.",
+        "text": "Best in the months the mangoes drop, June to August; seldom in the rest of the year.",
         "sourceQuestId": "museum:belize-cayes"
       }
     ],
     "fight": {
-      "staminaMult": 2,
-      "pullMult": 1.41
+      "staminaMult": 1,
+      "pullMult": 1.41,
+      "phases": [
+        {
+          "archetype": "jumper",
+          "until": 0.75,
+          "say": "Up he goes, the whole silver length of him, shaking his head at the sky."
+        },
+        {
+          "archetype": "runner",
+          "until": 0.45,
+          "say": "Now he is running for open sea, and the reel is screaming."
+        },
+        {
+          "archetype": "bulldog",
+          "until": 0.15,
+          "cover": {
+            "side": "left",
+            "kind": "reef",
+            "pull": 1.5
+          },
+          "say": "He has turned for the reef. Steer him off it before the coral has the line."
+        },
+        {
+          "archetype": "jumper",
+          "until": 0,
+          "energy": 0.3,
+          "say": "One more jump, right beside the skiff, and he looks at me as he goes up."
+        }
+      ]
+    },
+    "visualNotes": "A very old, very large tarpon: silver gone to pewter along the back, scales as big as saucers with dark edges, and a pale healed scar across the gill plate. An old plastic dart tag sits in his back just below the dorsal fin, its streamer bleached from orange nearly to white. The long last ray of his dorsal fin is frayed at the tip.",
+    "signs": [
+      {
+        "id": "shadow",
+        "kind": "shadow",
+        "zone": "blue-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.08,
+        "first": [
+          "Where the Cut drops from green into ink, a shadow lay along the bottom as long as the skiff.",
+          "Then all of it moved at once, and the sand where it had been was empty."
+        ],
+        "teaches": "where",
+        "taught": "That was him, lying off the channel mouth, right on the edge of the deep."
+      },
+      {
+        "id": "jump",
+        "kind": "jump",
+        "zone": "blue-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.06,
+        "first": [
+          "Far out past the channel shoulders, something the size of a door came out of the water, silver, and turned over in the air.",
+          "A ribbon of something trailed off his back as he went in."
+        ],
+        "teaches": "when",
+        "taught": "Dusk, with the water going copper, and he came up into the last of the light. That is his hour."
+      },
+      {
+        "id": "roll",
+        "kind": "swirl",
+        "zone": "blue-edge",
+        "perMinute": 0.11,
+        "first": [
+          "A tarpon rolled out in the deep water, then another and another, backs coming over like wheels to take a gulp of air.",
+          "One of them was twice the size of the rest."
+        ],
+        "teaches": "season",
+        "taught": "The tarpon are in for the summer, and he is in with them. These are his months."
+      },
+      {
+        "id": "tide",
+        "kind": "shadow",
+        "zone": "blue-edge",
+        "when": [
+          [
+            {
+              "type": "moon",
+              "moons": [
+                7,
+                0,
+                1,
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.08,
+        "first": [
+          "The tide was pouring out of the Cut like a river, and something long was holding in the run without a stroke.",
+          "Everything else went past with the water. He stayed where he was."
+        ],
+        "teaches": "moon",
+        "taught": "A big tide, with the moon near full or new, and there he was, hanging in it. He comes up on the big tides."
+      },
+      {
+        "id": "follow",
+        "kind": "follow",
+        "zone": "blue-edge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.3,
+        "first": [
+          "Out of the deep water a wall of silver rose under my lure: an eye as big as a coin, an old scar across the gill plate.",
+          "He looked at it all the way to the skiff and went down without a ripple."
+        ],
+        "teaches": "bait",
+        "taught": "It was the plug he came up for. Something big that swims: that is what he looks at."
+      }
+    ],
+    "story": {
+      "lost": [
+        [
+          "One jump close to the skiff, and then the line went slack: silver gone to pewter, and a faded ribbon trailing from his back.",
+          "Somewhere out there he is still swimming. I am still shaking."
+        ],
+        [
+          "He went for the reef again, and the reef won again.",
+          "I can still feel the moment the line went slack, all the way up to my shoulder."
+        ],
+        [
+          "I know him now: the jumps, the run for open water, the turn for the reef.",
+          "Next time I turn him off the coral sooner, and keep him turned."
+        ]
+      ],
+      "landed": "An old tag sits in his back below the dorsal fin, its streamer bleached nearly white: 1998, and a number worn half away.",
+      "release": "He goes back, as every tarpon here does, with the old tag in his back. The museum gets a plaque with the length of him.",
+      "released": [
+        "I held him in the current until his gills were working, and then he simply went, the streamer last.",
+        "Sixty years of people waiting for him, and he swam off as if he had somewhere to be."
+      ],
+      "again": [
+        "The Bishop again, with the old tag and one new scar of mine.",
+        "He went back faster this time, like somebody who knows the way home."
+      ]
+    },
+    "list": {
+      "order": 2,
+      "line": "The Bishop. Tarpon at the Cut. Hooked him in '68, and he ran us onto the coral at nightfall. The boy cut the line. The boy did right."
     }
   },
   {
@@ -366,6 +548,264 @@
     ],
     "fight": {
       "staminaMult": 2.5
+    },
+    "list": {
+      "order": 3,
+      "heard": true,
+      "line": "Gold fish, fist on the head. River like coffee, somewhere in Brazil. A cook off a banana boat, '53. Never went."
+    }
+  },
+  {
+    "id": "deacon",
+    "speciesId": "abudefduf-saxatilis",
+    "tier": "named",
+    "name": "Deacon",
+    "lore": "A sergeant major in the rocks at Rocky Point, the worst bait thief on the island. The other castaway named him Deacon, for the way he takes the collection.",
+    "lengthCm": 24,
+    "spawn": {
+      "locationId": "rocky-point",
+      "zone": "shallows",
+      "phases": [
+        "day"
+      ],
+      "months": [],
+      "rig": [],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "In the rocks at Rocky Point, in the shallows.",
+        "sourceQuestId": "page:page-2"
+      },
+      {
+        "dimension": "when",
+        "text": "By day. After dark the rocks belong to other fish.",
+        "sourceQuestId": "page:page-2"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "Deacon took the bait clean off the hook and was gone before the float stopped bobbing.",
+          "That is the collection taken, then."
+        ]
+      ],
+      "landed": "Five black bars, a nick out of his tail, and not the least bit sorry.",
+      "keep": "Keep him, and the smallest fish on the wall is also the most notorious.",
+      "release": "Let him go, and back he goes to robbing the next hook, which seems only fair.",
+      "kept": [
+        "Deacon, on the wall. He robbed the other one's hooks too, or his great-grandfather did.",
+        "The rocks are quieter. I miss being robbed."
+      ],
+      "released": [
+        "Deacon went back into the rocks without a backward look.",
+        "My bait will be gone again by morning. I find I do not mind."
+      ],
+      "again": [
+        "Deacon again, as bold as ever.",
+        "Back he goes. We know each other now."
+      ]
+    }
+  },
+  {
+    "id": "landlord",
+    "speciesId": "gymnothorax-moringa",
+    "tier": "named",
+    "name": "The Landlord",
+    "lore": "A spotted moray as thick as a man's leg, in the rocks at Rocky Point. The other castaway called him the landlord, and paid him one fish in three for rent.",
+    "lengthCm": 130,
+    "spawn": {
+      "locationId": "rocky-point",
+      "zone": "shallows",
+      "phases": [
+        "night"
+      ],
+      "months": [],
+      "rig": [],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "In the rocks at Rocky Point, in the shallows.",
+        "sourceQuestId": "page:page-7"
+      },
+      {
+        "dimension": "when",
+        "text": "At night, when he comes out of the rocks.",
+        "sourceQuestId": "page:page-7"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5,
+      "pullMult": 0.6
+    },
+    "signs": [
+      {
+        "id": "takes",
+        "kind": "takes",
+        "zone": "shallows",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.2,
+        "first": [
+          "The {fish} came up with its back half gone.",
+          "Something thick and spotted had backed into the rocks with the rest, and was watching me from the dark."
+        ]
+      }
+    ],
+    "story": {
+      "lost": [
+        [
+          "The Landlord took my bait into his hole and would not come out again.",
+          "Rent, I suppose, and overdue."
+        ]
+      ],
+      "landed": "Thick as my leg and spotted all over, with the look of somebody interrupted at his supper.",
+      "keep": "Keep him, and nobody collects rent at Rocky Point for the first time in years.",
+      "release": "Let him go back to his rocks, and go on paying him the rent.",
+      "kept": [
+        "The Landlord on the wall. He looks no friendlier there.",
+        "Nothing took a fish off my line at the point tonight. It felt like trespassing."
+      ],
+      "released": [
+        "He poured back into the rocks like spilled oil.",
+        "I left a fish on the ledge for him. Rent."
+      ],
+      "again": [
+        "The Landlord again. He knows exactly who I am.",
+        "Back into the rocks with him, and a fish for his trouble."
+      ]
+    }
+  },
+  {
+    "id": "customs-man",
+    "speciesId": "centropomus-undecimalis",
+    "tier": "named",
+    "name": "The Customs Man",
+    "lore": "A big old snook under the Town Pier, who comes up at night for the scraps from Delphine's cleaning table. She calls him the Customs Man: nothing comes over the side without he takes his share.",
+    "lengthCm": 110,
+    "spawn": {
+      "locationId": "town-pier",
+      "zone": "pilings",
+      "phases": [
+        "night"
+      ],
+      "months": [],
+      "rig": [],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "Among the pilings of the Town Pier, under Delphine's cleaning table.",
+        "sourceQuestId": "person:delphine"
+      },
+      {
+        "dimension": "when",
+        "text": "After dark.",
+        "sourceQuestId": "person:delphine"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5,
+      "pullMult": 0.6
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "The Customs Man took my bait, ran it round a piling and left the line there, cut clean.",
+          "Duty paid, I suppose."
+        ]
+      ],
+      "landed": "A black stripe down his side like a ruled line, and a lip worn white by years of other people's hooks.",
+      "keep": "Keep him, and Delphine's scraps go to the gulls, and the pier has one story fewer.",
+      "release": "Let him go, and by tomorrow night he is under Delphine's table again, collecting.",
+      "kept": [
+        "The Customs Man, on the wall, every bit as pleased with himself as Delphine said.",
+        "Tonight the scraps went to the gulls."
+      ],
+      "released": [
+        "He went back down among the pilings with a flick of his tail, in no hurry at all.",
+        "I think he was going to Delphine's table."
+      ],
+      "again": [
+        "The Customs Man again, and he did not look surprised.",
+        "Back under the pier with him. We both have work in the morning."
+      ]
+    }
+  },
+  {
+    "id": "harbourmaster",
+    "speciesId": "mycteroperca-bonaci",
+    "tier": "named",
+    "name": "The Harbourmaster",
+    "lore": "A black grouper the size of a mooring buoy on the deep ledge at the patch reef. Every boat that anchors over him pays a hook, so the men call him the Harbourmaster. Mr Alvarez does not care for the name.",
+    "lengthCm": 140,
+    "spawn": {
+      "locationId": "patch-reef",
+      "zone": "deep",
+      "phases": [
+        "dawn",
+        "dusk"
+      ],
+      "months": [],
+      "rig": [],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "On the deep ledge at the patch reef, past the last of the coral.",
+        "sourceQuestId": "person:alvarez"
+      },
+      {
+        "dimension": "when",
+        "text": "At the edges of the day: dawn and dusk.",
+        "sourceQuestId": "person:alvarez"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5,
+      "pullMult": 0.8
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "The Harbourmaster went back into the ledge and kept my hook, with all the others.",
+          "He did not even hurry."
+        ]
+      ],
+      "landed": "His lip is a little museum of hooks, rusted and bright, from every boat that ever anchored over him.",
+      "keep": "Keep him, and the deep ledge has no Harbourmaster, and boats anchor over it for nothing.",
+      "release": "Let the ledge have him back, and the next boat to anchor there pays the hook.",
+      "kept": [
+        "The Harbourmaster on the wall, hooks and all.",
+        "Mr Alvarez will be pleased that the title is free. Or he will pretend to be."
+      ],
+      "released": [
+        "He sank back toward the ledge like a dropped anchor, and then there was only blue.",
+        "Somewhere down there, he is already counting hooks."
+      ],
+      "again": [
+        "The Harbourmaster again, with one more hook in his lip, and it is mine.",
+        "Back he goes. I have paid my mooring fee."
+      ]
     }
   }
 ]

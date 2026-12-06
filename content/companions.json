@@ -121,5 +121,71 @@
         "See the water shiver? Little fish frightened, and something hunting under them."
       ]
     }
+  },
+  {
+    "id": "tobias-cut",
+    "personId": "tobias",
+    "locationId": "the-cut",
+    "phases": [
+      "dusk"
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "tobias-4",
+          "done": true
+        }
+      ]
+    ],
+    "lines": {
+      "arrive": [
+        "Long time I don't come out to the Cut, boy. The Cut look the same; I'm the one change.",
+        "Copper coming on the water. Sit low, talk low, and keep the bait swimming.",
+        "Tide run, fish come. Tide slack, fish go back."
+      ],
+      "wait": [
+        "Patience, boy. My father sit out here twenty years of Sundays and call it church.",
+        "Watch the mouth, not the float. When he come, the whole water lean.",
+        "No talk now. The Cut listening."
+      ],
+      "land": [
+        "Good fish. Look at him, then let the Cut have him back.",
+        "Tight line at the Cut, and an old man smiling. Good."
+      ],
+      "land:megalops-atlanticus": [
+        "Silver king! Lift him gentle, look him in the eye, and send him home."
+      ],
+      "land:albula-vulpes": [
+        "Bonefish! Grey ghost come up out of the sand to see who knocking."
+      ],
+      "event:rollers": [
+        "Rolling, boy! Tarpon taking air, and big ones breathe slow."
+      ],
+      "event:tailing": [
+        "Tails on the shoulder. Bonefish rooting like pigs in a yard."
+      ],
+      "lost": [
+        "Gone. The Cut take its share, same as always.",
+        "Never mind, boy. You lose here, you learn here."
+      ],
+      "lost:cut": [
+        "Coral have teeth, boy. Lead him out to the blue before he think of it.",
+        "Reef take that one. Out here you steer first and pull after."
+      ],
+      "taken": [
+        "Shark know the Cut better than both of us. He wait for somebody else to do the work.",
+        "Something bigger was watching. In the Cut, something bigger always watching."
+      ],
+      "legend:the-bishop": [
+        "That's him, that's him! Keep him off the reef, boy, keep him off the reef."
+      ],
+      "land:the-bishop": [
+        "Sixty-eight, right here, he drag my father and me for the coral, and I cut him loose. My father never speak of it again, not once in twenty years."
+      ],
+      "lost:the-bishop": [
+        "Same reef, same fish, same old man watching. Go again, boy."
+      ]
+    }
   }
 ]

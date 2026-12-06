@@ -58,16 +58,19 @@ export function FishArt({ speciesId, width = 220, ink = false }: { speciesId: st
 
 /**
  * A legend's own painting, framed (improvement spec 12.5): `legend/<id>` once it is made, and until then his
- * kind's specimen on a dark wash of his water, in the same frame.
+ * kind's specimen on a dark wash of his water, in the same frame. A named fish never has a portrait (decisions
+ * entry 101): its kind's picture on pale paper, in a plain wooden frame.
  */
 export function LegendArt({ legendId, width = 260 }: { legendId: string; width?: number }) {
   const { store } = useGame();
   const leg = store.content.legendaries[legendId];
   const url = assetUrl(`legend/${legendId}`);
   const height = Math.round(width * (2 / 3));
+  // A named fish has no portrait: its kind's picture, in a plainer frame.
+  const named = leg.tier === 'named';
   return (
-    <div class="legend-frame" style={{ width: `${width}px` }}>
-      {url ? <img src={url} alt={leg.name} style={{ width: '100%', height: `${height - 16}px`, objectFit: 'cover', display: 'block' }} />
+    <div class={`legend-frame${named ? ' named' : ''}`} style={{ width: `${width}px` }}>
+      {url && !named ? <img src={url} alt={leg.name} style={{ width: '100%', height: `${height - 16}px`, objectFit: 'cover', display: 'block' }} />
         : <div class="legend-wash" style={{ height: `${height - 16}px` }}><FishArt speciesId={leg.speciesId} width={Math.round(width * 0.84)} /></div>}
     </div>
   );

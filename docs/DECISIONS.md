@@ -467,6 +467,70 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Writing**: the lint knows legend conditions (his name is not said before he is heard of), and gathers sign words, story words and the fight's stage lines as the castaway's. The jump's taught words were reworded after the playtest: he came up in full daylight, not at midday.
     - **Art**: the `legend/<id>` rule, the prompt block and the style sheet's legend portrait are in place. Until Andy's pictures come, the species art stands in a frame on a pale wash.
 
+101. **Before package 9: Old Gold's place, named fish art and the list's length** (Andy's answers of 6 December 2026).
+    - **Old Gold moves to package 10**, with the river's named fish. The Rio Negro has a dossier and sources, but no story brief or voice sheets yet. Old Gold's arc needs a remark from every river person, Raimundo's canoe and Prado's survey, so writing it now would mean writing it twice. The canoe question (Raimundo always there, or hired per trip) stays with package 10. Package 9 is now the Bishop, the named fish of the island and the Cayes, and the list.
+    - **Named fish get no portraits.** They use their species art in a plainer frame than a legend's, and their size and story do the rest. Andy's art pass stays at the three legend portraits.
+    - **The list has three lines for now**: Old Ironjaw, the Bishop and Old Gold. A later region's line is written when that region is built, so the list promises nothing the game cannot keep. Until region 3 exists, the river cannot end with a reason to go on: the region contract (spec 16.1) excuses the newest region from that one row.
+    - Claude's calls, unless Andy objects:
+        - **Tobias at the Cut**: once his last errand is done, he rides in the skiff at the Cut at dusk, as he keeps company at the Town Pier. If he is aboard when the Bishop is landed, he tells the true story of 1968 in the boat; if not, on the pier.
+        - **The Bishop's landing**: Reyes's 1998 tag shows in his back on the card. Keeping him costs nothing with Reyes; she, Marisol, Castillo and Delphine each react to the choice, as `research/belize-cayes/story.md` has it.
+        - **Named fish**: one or two conditions each, from one person's story, with an ordinary fight. Keep or let go as for legends, and one let go can be met again. A place on the trophy wall, no museum plaque. The island's are the landlord moray in the Rocky Point pools and one more; the Cayes' are the snook at Delphine's cleaning table and one more.
+        - **The Bishop's words**: his season clue says "best in" June to August, like Ironjaw's. His lore's "forty years" becomes sixty, to match Tobias's 1968.
+        - **The Bishop's gear**: he needs the Cayes' best gear, tuned in the sim as Ironjaw was.
+
+102. **The story spine: the Bishop, named fish and the list (work package 9, 6 December 2026).** Built as spec section 13 says, with entry 101's scope and the departures below. Named fish and the list are in `src/state/legends.ts`, the rules in `src/content/assemble.ts`, and the tests in `tests/spine.test.ts`.
+    - **The Bishop is release-only.** Tarpon are a protected kind in the game (`conservation.releaseOnly`), so he can only be let go. This replaces "Keeping him costs nothing with Reyes" in entry 101. The rule is general: a legend of a protected kind gets a "Protected" banner, no keep words and one button, "Let him go". The validator wants no `keep` or `kept` story for such a legend, and a *landed* remark only for *released*.
+    - **His arc**:
+        - Signs at the channel mouth: a shadow and a follow by light, a jump at dusk, a roll at any hour, and a big-tide shadow by light.
+        - Every person in the Cayes has a remark for when he is seen. Tobias's *landed* remark tells the true 1968 story.
+        - On the card, story words show the 1998 tag in his back.
+        - Season clue: "best in the months the mangoes drop, June to August", in his clue and in Castillo's wing letter.
+    - **His fight**: jumps, a run for the sea, a turn for the reef on the left to be steered off, and one last jump.
+        - Stamina ×1, not Ironjaw's ×3. At ×2 he took over three minutes. Pull ×1.41 instead.
+        - On master gear he is landed 94% of the time in about 98 s when steered, and 34% when not.
+        - With his water in view at dusk he is hooked in about 6 minutes of fishing in season, and about 129 out of it.
+        - A tarpon does not seek cover, so the channel mouth's reef only matters in his reef stage, as tuned.
+    - **Tobias at the Cut** is a companion at dusk once his fourth errand is done, with lines when the Bishop is hooked (`legend:the-bishop`), landed (`land:the-bishop`) and lost (`lost:the-bishop`). These cues are said whatever the gap since his last line.
+        - If he is aboard when the Bishop comes in, he tells 1968 on the card, and the game counts `landed:the-bishop:tobias`. In town he then says only that it was the true one (`bishop-told`), and the long telling (`bishop-landed`) is not said again.
+        - After the playtest he got lines for a fish cut off on the reef and one taken by a shark, the usual losses at the Cut. With only his two plain *lost* lines, he repeated one four times in four minutes.
+    - **Named fish** (`tier: 'named'`), four of them:
+
+      | Fish | Kind | Where | When | Told by |
+      | --- | --- | --- | --- | --- |
+      | Deacon | sergeant major, 24 cm | Rocky Point shallows | by day | page 2, which already used the name |
+      | The Landlord | spotted moray, 130 cm | Rocky Point shallows | at night | page 7 |
+      | The Customs Man | snook, 110 cm | Town Pier pilings | at night | Delphine's topic |
+      | The Harbourmaster | black grouper, 140 cm | the patch reef's deep ledge | dawn and dusk | Alvarez's topic |
+
+        - The Harbourmaster is a black grouper, not the cubera snapper of the notes: cubera don't occur at the patch reef in the game.
+        - **A named fish bites only once he has been heard of.** He is one person's story, so meeting him before the story would make him an ordinary fish with a name. Legends still bite before they are named.
+        - Each bites at 0.05 a cast. The spawn's empty `months` and `rig` mean any month and any bait, and his conditions are exactly his clues.
+        - Fights are ordinary, tuned to the gear of their place:
+
+          | Fish | Gear | Time | Notes |
+          | --- | --- | --- | --- |
+          | Deacon | anything | about 4 s | |
+          | The Landlord | bamboo | about 15 s | pull ×0.6 |
+          | The Customs Man | glass rod | about 20 s | pull ×0.6; fails on arrival gear |
+          | The Harbourmaster | offshore rod | about 35 s | pull ×0.8; fails on graphite |
+
+        - The Landlord also has one sign, a take at night, so a fish lost to something in the rocks can be him.
+        - Named fish get a plain "Named fish" banner and a wood frame. A kept one goes on the trophy wall, smaller and without the ✨. They get no museum plaque and no map pin, and they don't count for the legend badge or `legendariesCaught`.
+        - The validator holds a named fish to:
+            - one or two clues, with his conditions equal to his clues;
+            - one teller;
+            - a *landed* remark from that teller, if the teller is a person.
+    - **Clue sources** `page:<id>` (the page's new `clues`, stamped on the page card) and `person:<id>` (a beat with that clue in one of the person's scenes).
+    - **The list** is the folded sheet in Tobias's tobacco tin, which he hands over in Castillo's fifth errand. It was already in the game, read aloud by Castillo. The tin now `reads: 'list'`: selected in the bag, it shows his three lines in his order.
+        - The two fish that beat him come first, then a rule, then the one he only heard of. Under them is a faint line: "More lines below, in pencil, too faint to read."
+        - Under each line the player's pencil says what became of that fish: kept, let go, or hooked and lost.
+        - Holding the list counts as having heard of each fish on it.
+        - The validator allows a list line on legends only, with one order number each, and wants an item that reads it.
+    - **Added to the story** (Andy to confirm): the Bishop's line on the list ends "The boy cut the line. The boy did right." Tobias never read the list. A new remark (`tin-read`) has the castaway read him that line, and he asks for it twice. Alvarez gets a remark (`list-passage`) connecting the list's third line to the river his freighter man described, once his passage errand is done. It stops once the player has been to the river.
+    - **Fixed in the playtest** (from package 8): the *lost* remarks for Ironjaw and the Bishop, six people each, were still said after a later landing. One lost and then landed heard "You're the thirty-second…" on the next visit. Each now has `unless landed:<id>`, and the validator wants that of any remark about losing a legend.
+    - **Writing**: the lint gathers the list lines and `story.landed`. The new and reworded lines keep it at its baseline of 6 shared phrases and 1 repeated, all in Rio Negro text that package 10 rewrites.
+    - **Art**: the `legend/<id>` portrait rule and prompt cover tier `legend` only, so Andy's pass stays at three.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -487,4 +551,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - Museum (entry 94): errand goal `donate` { count }; item `specimen-kit`; letters `kit-by-post`, `first-specimen` and `wing-<region>`; flags `preserved`, `kit-by-post`. Save version 5.
 - The Cayes (entry 97): errand goals `sell`, `orders`, `lose` and `heard`; `donate` gains `speciesId` and `regionId`; `catchAny.moon`; `deliverFish.to` with `Quest.handover`. `Remark.unless`, `Topic.reward`, `Person.ready` (the line when an errand is ready to report), `Person.daily` (`big`, `small`, `rumour`, `rumourEvery`), `Shop.stock.requiresQuest`. Items `ships-bell` and `tobacco-tin`. Counters `trip:`, `catch:`, `landed:`, `lost:` and `lostBig`. Save: `people[id].daily` { day, line }, with no version bump.
 - The fishing moment (entry 98): `Location.events` (`WaterEvent`: id, kind, zone, when, every, lasts, boost, first, sources), `Location.takers` (`Taker`: speciesId, zones, phases, preyCm, perS, sources), `Zone.structure`, `scene.openWater`; `Species.fight.seeksCover`; `Occurrence.minCm`; `balance.power.autoLandRarities`; `balance.fight` gains `hold`, `holdFrom`, `holdUntil`, `steer`, `steerStrain`, `coverAt`, `coverS`, `coverDrift`. `Companion` (new, `content/companions.json`): id, personId, locationId, zones, phases, when, lines by cue.
+- The story spine (entry 102): `Legendary.tier` (`legend` or `named`, default `legend`), `Legendary.list` (order, line, heard); a legend spawn's empty `phases`, `months` or `rig` means any; `story.landed`, with `keep` and `kept` optional; clue `sourceQuestId` may be `page:<id>` or `person:<id>`; `Page.clues`; `Item.reads` (`list`); companion cues `legend:<id>`, `land:<legend id>` and `lost:<id>`. Counter `landed:<legend>:<person>`.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

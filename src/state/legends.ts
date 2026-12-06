@@ -2,7 +2,11 @@
  * Legends (improvement spec section 12). Each one moves through stages: heard
  * of, seen, known, hooked, landed. Signs show him before the fight, losing him
  * always gives something, and the choice when he is landed is a story either
- * way: kept, his story ends on the wall; let go, he is still out there.
+ * way: kept, his story ends on the wall; let go, he is still out there. A fish
+ * of a protected kind always goes back.
+ *
+ * Named fish (spec 13.4) use the same records with `tier: 'named'`: one
+ * person's story, one or two conditions, and an ordinary fight.
  */
 import type { Content } from '../content/assemble';
 import { LEGEND_STAGES, type LegendStage, type Legendary } from '../content/schema';
@@ -24,7 +28,8 @@ export function legendReached(s: GameState, content: Content, id: string, stage:
   switch (stage) {
     case 'heard':
       return !!r?.heardAt || (r?.hooked ?? 0) > 0 || s.clues.some((c) => c.startsWith(`${id}:`))
-        || content.pages.some((p) => p.names.includes(id) && !!p.lesson && s.lessons.includes(p.lesson));
+        || content.pages.some((p) => p.names.includes(id) && !!p.lesson && s.lessons.includes(p.lesson))
+        || (!!leg.list && listHeld(s, content));
     case 'seen':
       return Object.values(r?.signs ?? {}).some((n) => n > 0);
     case 'known':
@@ -34,6 +39,19 @@ export function legendReached(s: GameState, content: Content, id: string, stage:
     case 'landed':
       return (r?.landed ?? 0) > 0;
   }
+}
+
+/** The other castaway's list has come to the player: every legend with a line on it has been heard of. */
+export function listHeld(s: GameState, content: Content): boolean {
+  return Object.values(content.items).some((i) => i.reads === 'list' && s.everHeld[i.id]);
+}
+
+/** The list, line by line in his order, with what has become of each fish since. */
+export function listLines(s: GameState, content: Content): { leg: Legendary; line: string; rec: LegendSave | undefined }[] {
+  return Object.values(content.legendaries)
+    .filter((l) => l.list)
+    .sort((a, b) => a.list!.order - b.list!.order)
+    .map((leg) => ({ leg, line: leg.list!.line, rec: s.legends?.[leg.id] }));
 }
 
 /** The furthest he has come, once his name is known; null while he is only a shadow. */
@@ -47,6 +65,15 @@ export function legendStage(s: GameState, content: Content, id: string): LegendS
 /** Still out there to be met: not kept. */
 export function legendAbroad(s: GameState, id: string): boolean {
   return s.legends?.[id]?.fate !== 'kept';
+}
+
+/**
+ * Can he take a bait? A legend can before anyone has named him; a named fish is one person's story, and waits
+ * until it has been told.
+ */
+export function legendBites(s: GameState, content: Content, id: string): boolean {
+  const leg = content.legendaries[id];
+  return !!leg && legendAbroad(s, id) && (leg.tier !== 'named' || legendReached(s, content, id, 'heard'));
 }
 
 /** Can this sign of his show for this player? He is out there, and they have done what it waits for. The world is the scene's to check. */
@@ -127,10 +154,18 @@ export function legendLanded(s: GameState, ctx: Ctx, legendId: string, bite: Fis
   r.heardAt ??= ctx.now;
   countEvent(s, `landed:${legendId}`);
   if (r.landed === 1) {
-    s.legendariesCaught.push(legendId);
+    if (leg.tier === 'legend') s.legendariesCaught.push(legendId);
     r.first = { lengthCm: bite.lengthCm, weightG: bite.weightG, at: ctx.now, locationId: s.locationId };
     log(s, ctx, 'catch', `${leg.name}. ${formatLength(bite.lengthCm)} of ${sp.commonName.toLowerCase()}, landed at last.`, { speciesId: sp.id });
   } else log(s, ctx, 'catch', `${leg.name} again, ${formatLength(bite.lengthCm)}. He came back.`, { speciesId: sp.id });
+}
+
+/**
+ * Someone was with the player when he came in, and said their piece on the card. People's words in town can
+ * wait on it ("landed:<legend>:<person>"): what was said in the boat need not be said again on the pier.
+ */
+export function legendWitnessed(s: GameState, _ctx: Ctx, legendId: string, personId: string): void {
+  countEvent(s, `landed:${legendId}:${personId}`);
 }
 
 /** Lost him. Losing always gives something: what was seen of him, a thought, and talk in town. Never a lower chance next time. */
@@ -144,11 +179,17 @@ export function legendLost(s: GameState, ctx: Ctx, legendId: string): GameEvent[
   return [{ type: 'thought', lines }];
 }
 
+/** May he be kept? Not one of a protected kind: a tarpon goes back, however long the town has waited for him. */
+export function legendKeepable(content: Content, id: string): boolean {
+  const leg = content.legendaries[id];
+  return !!leg && !content.species[leg.speciesId]?.conservation.releaseOnly;
+}
+
 /** Kept: his story ends here, on the wall and in the museum. */
 export function keepLegend(s: GameState, ctx: Ctx, rv: Reveal): GameEvent[] {
   const id = rv.legendaryId;
   const leg = id ? ctx.content.legendaries[id] : null;
-  if (!leg || !id) return [];
+  if (!leg || !id || !legendKeepable(ctx.content, id)) return [];
   legendRec(s, id).fate = 'kept';
   countEvent(s, `kept:${id}`);
   countEvent(s, 'kept');

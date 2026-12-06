@@ -317,7 +317,7 @@ export function gatherLines(content: Content): Line[] {
     }
     const st = leg.story;
     if (st) {
-      const lines = [...st.lost.flat(), st.keep, st.release, ...st.kept, ...st.released, ...st.again];
+      const lines = [...st.lost.flat(), st.landed, st.keep, st.release, ...(st.kept ?? []), ...st.released, ...st.again].filter((t): t is string => !!t);
       lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} story`, known: named }));
     }
     for (const p of leg.fight?.phases ?? []) if (p.say) out.push({ speaker: CASTAWAY, text: p.say, where: `legend ${leg.id} fight`, known: named });
@@ -327,6 +327,10 @@ export function gatherLines(content: Content): Line[] {
   }
   // The pages are where the island's legend is first named: their names are not checked.
   for (const pg of content.pages) out.push({ speaker: EARLIER, text: pg.text, where: `page ${pg.id}`, known: known({ regions: ['castaway-island'] }), names: false });
+  // His list, read from the tin in the Cayes, names the legends it lists.
+  for (const leg of Object.values(content.legendaries)) {
+    if (leg.list) out.push({ speaker: EARLIER, text: leg.list.line, where: `list ${leg.id}`, known: known({ regions: ['belize-cayes'] }), names: false });
+  }
   // The way to a region runs through the ones before it.
   const order = (r: string) => content.regions[r]?.order ?? -1;
   for (const l of out) {

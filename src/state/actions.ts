@@ -14,7 +14,7 @@ import { type Rng, chance, makeRng, weighted } from '../sim/rng';
 import { type SunInfo, moonIndex, sunInfo } from '../sim/time';
 import { craftCheck, nodeOpen, pickProvisions, recipeView, refreshNode, resolveTrap, soakPhases, tablePick } from '../sim/world';
 import { noteObs } from './known';
-import { hearOf, legendAbroad, legendLanded, legendLost } from './legends';
+import { hearOf, legendBites, legendLanded, legendLost } from './legends';
 import { teach } from './lessons';
 import { type SceneMsg, leaving } from './talk';
 import { zonesNow } from './travel';
@@ -376,6 +376,7 @@ export function openBottle(s: GameState, ctx: Ctx): GameEvent[] {
   log(s, ctx, 'page', `${page.title}. ${page.text}`);
   for (const r of page.rumours) applyRumour(s, ctx, r);
   for (const l of page.names) hearOf(s, ctx, l);
+  for (const c of page.clues) grantClue(s, ctx, c);
   teach(s, ctx, lesson, seen);
   if (page.bearing) log(s, ctx, 'story', 'A bearing. West-south-west, two days. There is somewhere to go.');
   return [{ type: 'page', pageId: page.id, lessonId: lesson.id, seen }];
@@ -429,7 +430,7 @@ export function rollBite(s: GameState, ctx: Ctx, zoneId: string, boost?: Boost):
   return withRng(s, (rng): Bite => {
     // A legend takes when all his conditions hold, out of his best months now and then; a kept one is gone.
     for (const leg of Object.values(ctx.content.legendaries)) {
-      if (!legendAbroad(s, leg.id)) continue;
+      if (!legendBites(s, ctx.content, leg.id)) continue;
       const p = legendChance(leg, c);
       if (p > 0 && chance(rng, p)) return legendaryBite(leg, c);
     }

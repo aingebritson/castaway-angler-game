@@ -12,12 +12,19 @@
     "id": "page-2",
     "order": 2,
     "title": "Day 9",
-    "text": "The little striped thieves strip my hook all day, and I never see them do it. I have named the worst of them Deacon, for the way he takes the collection. A disc of coconut shell threaded on a cord rides on the water above the bait: when it dips, strike. After dark the red ones with the great eyes come out of the rock and take a sand flea boldly.",
+    "text": "The little striped thieves in the rocks at the point strip my hook all day, and I never see them do it. I have named the worst of them Deacon, for the way he takes the collection. A disc of coconut shell threaded on a cord rides on the water above the bait: when it dips, strike. After dark the red ones with the great eyes come out of the rock and take a sand flea boldly.",
     "recipes": [],
     "rumours": [
       "squirrelfish-night"
     ],
-    "lesson": "float"
+    "lesson": "float",
+    "names": [
+      "deacon"
+    ],
+    "clues": [
+      "deacon:where",
+      "deacon:when"
+    ]
   },
   {
     "id": "page-3",
@@ -73,7 +80,7 @@
     "id": "page-7",
     "order": 7,
     "title": "Day 41",
-    "text": "Split cane packed with coconut husk and lit at the fire burns for an hour. The night water is another country: red-eyed fish, things walking on the bottom, eyes in every crack. I do not like it, and I go anyway, singing so loud the fish must think there are two of me. At dusk something red and heavy takes cut fish at the reef edge and goes straight down.",
+    "text": "Split cane packed with coconut husk and lit at the fire burns for an hour. The night water is another country: red-eyed fish, things walking on the bottom, eyes in every crack. I do not like it, and I go anyway, singing so loud the fish must think there are two of me. Under the ledge at the point lives a spotted eel as thick as my leg. I call him the landlord: he takes one fish in three for rent. At dusk something red and heavy takes cut fish at the reef edge and goes straight down.",
     "recipes": [],
     "rumours": [
       "octopus-night",
@@ -81,7 +88,14 @@
       "mutton-bait",
       "dog-point"
     ],
-    "lesson": "night"
+    "lesson": "night",
+    "names": [
+      "landlord"
+    ],
+    "clues": [
+      "landlord:where",
+      "landlord:when"
+    ]
   },
   {
     "id": "page-8",

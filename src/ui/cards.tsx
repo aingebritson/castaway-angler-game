@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Beat } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { type Reveal, fishToBait, has, keepFish, releaseFish, creelLimit } from '../state/actions';
-import { keepLegend, legendRec, releaseLegend } from '../state/legends';
+import { keepLegend, legendKeepable, legendRec, releaseLegend } from '../state/legends';
 import { canPreserve, museumWants, preserve } from '../state/museum';
 import { type SceneMsg, stampFor } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait } from './bits';
@@ -91,6 +91,9 @@ function LegendCard({ reveal, onDone }: { reveal: Reveal; onDone(): void }) {
   const sp = c.species[leg.speciesId];
   const rec = legendRec(s, leg.id);
   const again = rec.landed > 1;
+  const named = leg.tier === 'named';
+  // A protected kind goes back, however long the town has waited for him.
+  const keepable = legendKeepable(c, leg.id);
   const said = reveal.companion ? c.people[reveal.companion.personId] : null;
   const share = Math.round((100 * reveal.lengthCm) / sp.lengthCm.max);
   const act = (fn: typeof keepLegend) => {
@@ -100,8 +103,8 @@ function LegendCard({ reveal, onDone }: { reveal: Reveal; onDone(): void }) {
   return (
     <div class="card-wrap">
       <div class="card">
-        <div><span class="banner leg">Legendary</span></div>
-        <div class="art"><LegendArt legendId={leg.id} width={280} /></div>
+        <div><span class={`banner ${named ? 'named' : 'leg'}`}>{named ? 'Named fish' : 'Legendary'}</span>{!keepable && <span class="banner prot">Protected</span>}</div>
+        <div class="art"><LegendArt legendId={leg.id} width={named ? 240 : 280} /></div>
         <h2>{leg.name}</h2>
         <div class="sci">{sp.commonName} · {sp.scientificName}</div>
         <div class="measure">
@@ -113,16 +116,17 @@ function LegendCard({ reveal, onDone }: { reveal: Reveal; onDone(): void }) {
           {again && <span>Landed {rec.landed} times</span>}
         </div>
         {said && reveal.companion && <p class="said"><b>{said.name}</b> <span class="quote">{reveal.companion.text}</span></p>}
+        {!again && leg.story?.landed && <p class="quote" style={{ fontSize: '15px', textAlign: 'left' }}>{leg.story.landed}</p>}
         <p class="quote" style={{ fontSize: '15px', textAlign: 'left' }}>{leg.lore}</p>
         {!again && leg.story && (
           <>
-            <p class="legend-story"><b>Keep him</b>{leg.story.keep}</p>
-            <p class="legend-story"><b>Let him go</b>{leg.story.release}</p>
+            {keepable && leg.story.keep && <p class="legend-story"><b>Keep him</b>{leg.story.keep}</p>}
+            <p class="legend-story"><b>{keepable ? 'Let him go' : 'He goes back'}</b>{leg.story.release}</p>
           </>
         )}
         <div class="actions">
-          <button class="btn gold" onClick={() => act(keepLegend)}>Keep him</button>
-          <button class="btn alt" onClick={() => act(releaseLegend)}>{again ? 'Let him go again' : 'Let him go'}</button>
+          {keepable && <button class="btn gold" onClick={() => act(keepLegend)}>Keep him</button>}
+          <button class={`btn ${keepable ? 'alt' : 'gold'}`} onClick={() => act(releaseLegend)}>{again ? 'Let him go again' : 'Let him go'}</button>
         </div>
       </div>
     </div>
@@ -208,9 +212,10 @@ export function PageCard({ msg, onDone }: { msg: PageMsg; onDone(): void }) {
           <div class="body">{page.text}</div>
         </div>
         {msg.lessonId && <LessonNow lessonId={msg.lessonId} />}
-        {page.rumours.length > 0 && (
+        {page.rumours.length + page.clues.length > 0 && (
           <div class="learned">
             {page.rumours.map((id) => <div key={id} class="stamp">→ {stampFor(s, store.content, { say: '', rumour: id })}</div>)}
+            {page.clues.map((id) => <div key={id} class="stamp">→ {stampFor(s, store.content, { say: '', clue: id })}</div>)}
           </div>
         )}
         <div class="actions"><button class="btn" onClick={onDone}>Keep the page</button></div>

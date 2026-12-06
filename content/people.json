@@ -190,6 +190,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -229,6 +238,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -236,6 +254,41 @@
           },
           {
             "say": "Every man in this town who has lost that fish has sat in that chair. It is a good chair; I had it made for the purpose."
+          }
+        ]
+      },
+      {
+        "id": "bishop-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You have seen the Bishop where the Cut opens to the sea, I understand, and I would ask you, with the greatest respect, not to chase him there after dark."
+          },
+          {
+            "say": "Three men have done it in my lifetime. I rebuilt all three of their boats, and one of them twice."
           }
         ]
       },
@@ -390,6 +443,60 @@
             "say": "The skiff is nine hundred, and she will get you there, and I make no promises whatever about getting you back with him."
           }
         ]
+      },
+      {
+        "id": "harbourmaster-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:harbourmaster",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "Word reaches me that you have met the Harbourmaster, and that he came up from the deep ledge with eleven hooks in his lip, every one of them from a boat I could name."
+          },
+          {
+            "say": "I have nothing against him personally; I simply wished to know who had been using my title. Now I know, and I find I am satisfied."
+          }
+        ]
+      },
+      {
+        "id": "list-passage",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "tobacco-tin"
+            },
+            {
+              "type": "quest",
+              "quest": "alvarez-5",
+              "done": true
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Delphine tells me, as Delphine tells everyone everything, that the third line of that list points to the very river my freighter man described."
+          },
+          {
+            "say": "The berth to Belém is still waiting on my board. I have taken the liberty of writing ahead to say you may be coming."
+          }
+        ]
       }
     ],
     "topics": [
@@ -513,6 +620,39 @@
           }
         ],
         "again": "Good for business, bad for hulls."
+      },
+      {
+        "id": "harbourmaster",
+        "label": "The Harbourmaster",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "There is a black grouper on the deep ledge at the patch reef, the size of a mooring buoy, and the men call him the Harbourmaster.",
+            "clue": "harbourmaster:where"
+          },
+          {
+            "say": "Every boat that anchors over him pays a hook for the privilege, and so the name."
+          },
+          {
+            "say": "I do not care for it. I have been harbourmaster here in all but title since 1994, and not once have I taken a hook from anybody, only money, which is entirely different."
+          },
+          {
+            "say": "He feeds at the edges of the day, I am told, at dawn and at dusk, when the light is coming or going and the ledge goes dark.",
+            "clue": "harbourmaster:when"
+          },
+          {
+            "say": "If you should catch him, I would be glad to hear of it. A man likes to know who has been using his title."
+          }
+        ],
+        "again": "Past the last coral at the patch reef, when the light is changing."
       }
     ]
   },
@@ -678,6 +818,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -717,6 +866,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -724,6 +882,41 @@
           },
           {
             "say": "I’m not asking to be cruel. Thirty-one people lost him since I started counting, and every one gives me a number."
+          }
+        ]
+      },
+      {
+        "id": "bishop-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "Saw him. Where, what time, what tide?"
+          },
+          {
+            "say": "Eleven sightings on my board, twelve now. Still estimated."
           }
         ]
       },
@@ -1281,6 +1474,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -1302,13 +1504,52 @@
         "priority": 9,
         "scene": [
           {
-            "say": "You bring him in. You bring him in."
+            "say": "You bring him in. You bring him in, and you let him go."
           },
           {
-            "think": "He did not ask me how. He looked out at the Cut for a long time."
+            "think": "He did not ask me how. He looked out toward the Cut until the light went, and then he told it, the true one, once."
           },
           {
-            "say": "Not tonight, boy. Tonight I sit with him a while."
+            "say": "Sixty-eight, boy. My father hook him at dusk, and he pull us onto the reef with the dark coming, and I hear the coral under the boat."
+          },
+          {
+            "say": "I took the knife and I cut the line. My father never say a word about it, that night or any night after."
+          },
+          {
+            "think": "He did not chant it, and he did not change the year."
+          },
+          {
+            "say": "Now I can stop telling it wrong."
+          }
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop:tobias",
+              "min": 1
+            }
+          ]
+        ]
+      },
+      {
+        "id": "bishop-told",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop:tobias",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "I tell you in the boat, and I don't tell it again. That was the true one, boy, the only one."
+          },
+          {
+            "think": "In all the time I had known him, he had never once run out of versions."
           }
         ]
       },
@@ -1323,6 +1564,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -1330,6 +1580,44 @@
           },
           {
             "say": "Somebody cut your line, or you cut it yourself? No, don’t tell me, boy; don’t tell me."
+          }
+        ]
+      },
+      {
+        "id": "bishop-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You see him at the Cut? Rolling in the copper, big as a church door?"
+          },
+          {
+            "think": "He did not tell me a story. He asked me which way the tide was running, and nodded at the answer."
+          },
+          {
+            "say": "Same water, same fish. Only the man in the boat change."
           }
         ]
       },
@@ -1497,6 +1785,32 @@
           },
           {
             "say": "Fish come, fish go. That one stay."
+          }
+        ]
+      },
+      {
+        "id": "tin-read",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "tobacco-tin"
+            }
+          ]
+        ],
+        "priority": 10,
+        "scene": [
+          {
+            "say": "You read it, then? No. Don't read it to me, boy; I know what he write."
+          },
+          {
+            "think": "I read him the second line anyway. He made me read it twice."
+          },
+          {
+            "say": "The boy did right. He write that? Sixty-eight, and he write that, and he put it in his pocket."
+          },
+          {
+            "think": "He watched the harbour until the pier lamp came on. Then he said it was a fine evening, and it was."
           }
         ]
       }
@@ -1819,6 +2133,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -1858,10 +2181,54 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
             "say": "Thirty-two, then. You’re the thirty-second I know of, and don’t be sad, because the other thirty-one are very good company."
+          }
+        ]
+      },
+      {
+        "id": "bishop-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You saw the Bishop? Lucía saw you from the slip, staring out at the Cut like a man at a wedding, and she told me before her uncle had his coffee."
+          },
+          {
+            "say": "Everybody sees him; it's the hooking that gets expensive, eh-heh. Snook is three dollars a pound today, if you're buying."
           }
         ]
       },
@@ -2047,6 +2414,27 @@
             "say": "Everybody sees him once, eh-heh. It’s the second time that costs you a boat. Grunts are a dollar fifty today."
           }
         ]
+      },
+      {
+        "id": "customs-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:customs-man",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "You caught the Customs Man! Half the pier came by my table before breakfast to tell me, and the other half came to say they'd heard."
+          },
+          {
+            "say": "Twenty years of my scraps that fish owes me for, and now everybody knows his face. Jacks are ninety cents today, if you want one that isn't famous."
+          }
+        ]
       }
     ],
     "topics": [
@@ -2162,6 +2550,39 @@
           }
         ],
         "again": "Thirty-one, and close weighs nothing."
+      },
+      {
+        "id": "customs-man",
+        "label": "The snook under the pier",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "delphine-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Who eats my scraps, you're asking? A snook under the pier, longer than my arm and my cousin's arm together, comes up every night when I clean the last of the fish."
+          },
+          {
+            "say": "I call him the Customs Man, because nothing comes over the side of that pier without he takes his share, same as the real one, and he never says thank you either."
+          },
+          {
+            "say": "He lives right in among the pilings under my table, eh-heh, where the lamp makes a circle on the water.",
+            "clue": "customs-man:where"
+          },
+          {
+            "say": "Only after dark, mind; by day he's off doing whatever customs men do, which is nothing, ask anybody.",
+            "clue": "customs-man:when"
+          },
+          {
+            "say": "Catch him if you like. Mojarra's a dollar today, and he's not for sale."
+          }
+        ],
+        "again": "Pilings, after dark, under my table. He's not for sale."
       }
     ]
   },
@@ -2315,6 +2736,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -2354,10 +2784,54 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
             "say": "You had him on, and did you see an orange streamer, faded, about this long? Then he’s still out there, at his age."
+          }
+        ]
+      },
+      {
+        "id": "bishop-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "You saw him? Was there a streamer, orange, faded, just behind the dorsal fin, and which way was he heading, and was the tide big?"
+          },
+          {
+            "say": "Sorry. Sorry, it's my mother's tag, and the first thing she asks on the phone is whether anybody has seen him, and for once I could say yes."
           }
         ]
       },
@@ -2905,6 +3379,15 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
@@ -2941,10 +3424,54 @@
             }
           ]
         ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
         "priority": 8,
         "scene": [
           {
             "say": "Tobias came up the hill this morning, for the first time since May 1991, to ask whether you were all right. I said I would find out."
+          }
+        ]
+      },
+      {
+        "id": "bishop-seen",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "seen"
+            },
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "the-bishop",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "I am told the Bishop has shown himself to you. I should be grateful for the day, the hour and the state of the tide, for the folder."
+          },
+          {
+            "say": "I keep a folder of sightings going back to March 1974, in four hands. Not one of them is his."
           }
         ]
       },

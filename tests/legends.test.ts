@@ -446,7 +446,8 @@ describe('the legend rules in the validator', () => {
   it('passes as written, and the other legends wait for their arcs', () => {
     expect(errors(() => {})).toEqual([]);
     const { issues } = loadContentNode();
-    expect(issues.warnings.filter((w) => w.includes('wait for his arc')).length).toBe(Object.values(content.legendaries).filter((l) => !l.signs.length).length);
+    // Named fish need no signs; a legend with none yet is only warned.
+    expect(issues.warnings.filter((w) => w.includes('wait for his arc')).length).toBe(Object.values(content.legendaries).filter((l) => l.tier === 'legend' && !l.signs.length).length);
   });
 
   it('wants a sign for every clue, and three kinds of sign', () => {

@@ -8,6 +8,8 @@ export const PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
 export const ARCHETYPES = ['runner', 'diver', 'jumper', 'bulldog', 'thrasher', 'none'] as const;
 /** How far a player has come with a legend (improvement spec 12.1), in order. Unheard is the start, and has no name. */
 export const LEGEND_STAGES = ['heard', 'seen', 'known', 'hooked', 'landed'] as const;
+/** A legend has the full arc (improvement spec 12); a named fish is a smaller one from one person's story (13.4). */
+export const LEGEND_TIERS = ['legend', 'named'] as const;
 export const CLUE_DIMENSIONS = ['where', 'when', 'season', 'bait', 'moon'] as const;
 export const METHODS = ['bait', 'lure', 'sight', 'trap', 'net', 'hand'] as const;
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic'] as const;
@@ -251,6 +253,8 @@ export const Item = z.object({
   desc: z.string(),
   /** Extra detail for the art prompt only; never shown in the game. */
   visualNotes: z.string().min(10).optional(),
+  /** Something to read in the bag: `list` is the other castaway's list, a line in his hand for each legend. */
+  reads: z.literal('list').optional(),
   /** Coins when sold at a market. */
   value: z.number().optional(),
   rod: z.object({ tier: z.number(), range: z.number(), power: z.number(), accuracy: z.number() }).optional(),
@@ -304,6 +308,8 @@ export const Page = z.object({
   lesson: id.optional(),
   /** Legends this page names: reading it, the castaway has heard of them. */
   names: z.array(id).default([]),
+  /** Clues this page gives, as "<legend id>:<dimension>": what the other castaway wrote down about a named fish. */
+  clues: z.array(z.string()).default([]),
 });
 
 /**
@@ -468,13 +474,23 @@ export const LegendPhase = z.object({
 export const Legendary = z.object({
   id,
   speciesId: id,
+  /** A legend, or a named fish: one or two conditions, one person's story, an ordinary fight, no duel. */
+  tier: z.enum(LEGEND_TIERS).default('legend'),
   name: z.string(),
   lore: z.string(),
   lengthCm: z.number(),
   /** What marks him out from his kind, for his painting. */
   visualNotes: z.string().optional(),
+  /** His line on the other castaway's list, in his hand (improvement spec 13.1). Reading it, the castaway has heard of him. */
+  list: z.object({
+    order: z.number().int().min(1),
+    line: z.string().min(10),
+    /** Under the rule: a fish he only heard of and never chased. Above it, the fish that beat him. */
+    heard: z.boolean().default(false),
+  }).optional(),
   /** Regions whose people know him and talk about him; his spawn's region when not given. */
   regions: z.array(id).min(1).optional(),
+  /** Empty `phases`, `months` or `rig`: that is no condition of his, and any will do. */
   spawn: z.object({
     locationId: id,
     zone: id,
@@ -484,6 +500,10 @@ export const Legendary = z.object({
     moon: z.array(z.number()).optional(),
     chancePerCast: z.number(),
   }),
+  /**
+   * `sourceQuestId` says who gives it: an errand's id, `museum:<region>` (the wing's letter), `letter:<id>`,
+   * `page:<id>` (the other castaway's page) or `person:<id>` (one of their remarks or topics).
+   */
   clues: z.array(z.object({ dimension: z.enum(CLUE_DIMENSIONS), text: z.string(), sourceQuestId: z.string() })),
   /** Legendaries fight on far longer than their kind; pullMult makes one pull harder than its kind would at that size. */
   fight: z.object({
@@ -497,11 +517,13 @@ export const Legendary = z.object({
   story: z.object({
     /** After each loss, in turn, what was seen of him; the last one repeats. */
     lost: z.array(z.array(z.string().min(5)).min(1)).min(1),
-    /** On the landing card: his story either way. */
-    keep: z.string().min(10),
+    /** On the landing card, first time: what is seen of him as he comes in, like an old tag in his back. */
+    landed: z.string().min(10).optional(),
+    /** On the landing card: his story either way. A protected kind goes back, so it has no keeping. */
+    keep: z.string().min(10).optional(),
     release: z.string().min(10),
     /** Thought after each choice. */
-    kept: z.array(z.string().min(5)).min(1),
+    kept: z.array(z.string().min(5)).min(1).optional(),
     released: z.array(z.string().min(5)).min(1),
     /** Landed again, after he was let go. */
     again: z.array(z.string().min(5)).min(1),
@@ -648,9 +670,10 @@ export const Person = z.object({
  * What a companion can react to while the player fishes (spec section 11.5):
  * arrive, wait, cast:long, bite:missed, land, land:new, land:<grade>,
  * land:<species id>, lost, lost:<snapped|pulled|spooled|cut>, taken,
- * event:<water event kind>, legend.
+ * event:<water event kind>, legend. A legend's own: legend:<id> as he is
+ * hooked, land:<id> as he comes in, lost:<id> as he goes.
  */
-export const COMPANION_CUES = /^(arrive|wait|cast:long|bite:missed|land|land:new|land:(small|large|trophy|record)|land:[a-z0-9-]+|lost|lost:(snapped|pulled|spooled|cut)|taken|event:(birds|boil|tailing|school|rollers|nervous)|legend)$/;
+export const COMPANION_CUES = /^(arrive|wait|cast:long|bite:missed|land|land:new|land:(small|large|trophy|record)|land:[a-z0-9-]+|lost|lost:[a-z0-9-]+|taken|event:(birds|boil|tailing|school|rollers|nervous)|legend|legend:[a-z0-9-]+)$/;
 
 /**
  * A person who keeps the player company in a fishing scene, speaking in short
@@ -777,6 +800,7 @@ export type WorldCond = z.infer<typeof WorldCond>;
 export type Sign = z.infer<typeof Sign>;
 export type LegendPhase = z.infer<typeof LegendPhase>;
 export type LegendStage = (typeof LEGEND_STAGES)[number];
+export type LegendTier = (typeof LEGEND_TIERS)[number];
 export type ClueDimension = (typeof CLUE_DIMENSIONS)[number];
 export type Companion = z.infer<typeof Companion>;
 export type Location = z.infer<typeof Location>;

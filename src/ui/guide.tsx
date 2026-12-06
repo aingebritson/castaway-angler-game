@@ -474,9 +474,10 @@ function LegendBlock({ legendId }: { legendId: string }) {
   return (
     <div class="detail legend-plaque" style={{ marginTop: '10px' }}>
       <div class="row" style={{ justifyContent: 'space-between' }}>
-        <b>✨ {l.name}</b>
+        <b>{l.tier === 'named' ? l.name : `✨ ${l.name}`}</b>
         <span class={`pill ${r.landed ? 'record' : ''}`}>{label}</span>
       </div>
+      {l.tier === 'named' && <div class="muted" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase' }}>A named fish</div>}
       <p class="quote" style={{ fontSize: '14.5px' }}>{l.lore}</p>
       {tally.length > 0 && <p class="muted" style={{ margin: '4px 0' }}>{tally.join(' · ').replace(/^./, (x) => x.toUpperCase())}.</p>}
       <div class="muted" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', marginTop: '8px' }}>{got} of {dims.length} known</div>
@@ -494,7 +495,7 @@ function LegendBlock({ legendId }: { legendId: string }) {
         );
       })}
       {dims.some((d) => d.id === 'moon') && <p class="muted">Tonight: {MOON_NAMES[moon].toLowerCase()}, {spring ? 'big spring tides' : 'small neap tides'}.</p>}
-      {got === dims.length && !r.landed && <p class="muted">Everything there is to know. When it all holds at once, each cast has a chance, and in his best season the best chance. You will need gear that can hold him.</p>}
+      {got === dims.length && !r.landed && <p class="muted">Everything there is to know. When it all holds at once, each cast has a chance{dims.some((d) => d.id === 'season') ? ', and in his best season the best chance' : ''}. You will need gear that can hold him.</p>}
     </div>
   );
 }

@@ -220,6 +220,7 @@ textarea.note { width: 100%; min-height: 64px; border-radius: 10px; border: 1px 
 .banner.new { background: var(--sea); color: #fff; }
 .banner.pb { background: var(--gold); color: #fff; }
 .banner.leg { background: #6a3fa0; color: #fff; }
+.banner.named { background: #7a5a2c; color: #fff; }
 .banner.prot { background: #f1c9bd; color: #8a2c18; }
 .measure { display: flex; justify-content: center; gap: 18px; margin: 12px 0 6px; }
 .measure div { font-size: 22px; font-weight: 800; font-family: var(--serif); }
@@ -235,6 +236,15 @@ textarea.note { width: 100%; min-height: 64px; border-radius: 10px; border: 1px 
 .pagecard .page-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a6410; }
 .pagecard .page-sheet h2 { margin: 2px 0 0; }
 .pagecard .page-sheet .body { margin: 8px 0 10px; }
+/* The other castaway's list, read from the tin in the bag. */
+.list-card { background: none; transform: none; margin-top: 8px; }
+.list-card .page-sheet { padding-bottom: 8px; }
+.list-line { display: grid; grid-template-columns: 22px 1fr; column-gap: 4px; margin: 8px 0; }
+.list-line .n { font-family: var(--serif); font-style: italic; font-size: 16px; color: #5a4520; }
+.list-line .body { font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.5; margin: 0; }
+.list-rule { border: 0; border-top: 1px solid rgba(90, 69, 32, 0.45); margin: 10px 30% 10px 22px; }
+.list-faint { margin: 6px 0 4px 26px; font-family: var(--serif); font-style: italic; font-size: 14px; color: rgba(90, 69, 32, 0.35); }
+.list-line .pencil { grid-column: 2; font-size: 12.5px; color: #6b6b6b; font-family: var(--sans); margin-top: 2px; }
 .pagecard .learned { font-size: 13px; color: var(--ink-soft); border-top: 1px dashed var(--ink-faint); padding-top: 10px; }
 
 /* toasts */
@@ -365,6 +375,9 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
   background: linear-gradient(135deg, #8a6a3a, #c9a25e 40%, #7a5a2c 75%, #b48c4c);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 240, 200, 0.35);
 }
+/* A named fish: the same picture in a plain dark wooden frame, not the gilt of a legend. */
+.legend-frame.named { padding: 5px; background: linear-gradient(135deg, #4a3826, #6b5238 50%, #3f2f20); }
+.legend-frame.named .legend-wash { background: radial-gradient(ellipse at 40% 35%, #e9dfc8, #d4c5a3 75%); }
 .legend-frame img, .legend-wash { border-radius: 2px; }
 .legend-wash {
   display: flex;

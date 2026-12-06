@@ -226,7 +226,9 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
   const wall = trophyWall(s, c);
   const bs = badges(s, c);
   // Legends landed: a plaque under their wing either way, and a frame on the wall for the one kept (improvement spec 12.5).
+  // A named fish kept goes on the wall too, without a plaque (decisions entry 101).
   const landed = legendsLanded(s, c);
+  const plaques = landed.filter((x) => x.leg.tier === 'legend');
   const mounted = landed.filter((x) => x.rec.fate === 'kept');
   const when = (at: number, locationId: string) => formatDate(at, displayTz(c.locations[locationId] ?? c.locations[s.locationId], store.ctx().deviceTz));
   return (
@@ -258,7 +260,7 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
                   );
                 })}
               </div>
-              {landed.filter((x) => c.locations[x.leg.spawn.locationId]?.regionId === w.regionId).map(({ leg, rec }) => (
+              {plaques.filter((x) => c.locations[x.leg.spawn.locationId]?.regionId === w.regionId).map(({ leg, rec }) => (
                 <div key={leg.id} class="legend-plaque">
                   <div class="t">✨ {leg.name}</div>
                   {rec.first && <div class="d">{c.species[leg.speciesId].commonName}, {formatLength(rec.first.lengthCm)}, {formatWeight(rec.first.weightG)}. Landed at {c.locations[rec.first.locationId]?.name}, {when(rec.first.at, rec.first.locationId)}.</div>}
@@ -275,8 +277,8 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
           {!wall.length && !mounted.length && <p class="quote muted">An empty wall, waiting.</p>}
           {mounted.map(({ leg, rec }) => (
             <div key={leg.id} class="legend-plaque" style={{ textAlign: 'center' }}>
-              <LegendArt legendId={leg.id} width={240} />
-              <div class="t" style={{ marginTop: '8px' }}>✨ {leg.name}</div>
+              <LegendArt legendId={leg.id} width={leg.tier === 'named' ? 200 : 240} />
+              <div class="t" style={{ marginTop: '8px' }}>{leg.tier === 'named' ? leg.name : `✨ ${leg.name}`}</div>
               {rec.first && <div class="d muted">{formatLength(rec.first.lengthCm)} · {c.locations[rec.first.locationId]?.name} · {when(rec.first.at, rec.first.locationId)}</div>}
             </div>
           ))}

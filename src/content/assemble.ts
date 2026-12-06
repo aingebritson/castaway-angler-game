@@ -316,6 +316,11 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     p.recipes.forEach((r) => !recipes[r] && err(`page ${p.id}: missing recipe "${r}"`));
     p.rumours.forEach((r) => !rumours[r] && err(`page ${p.id}: missing rumour "${r}"`));
     p.names.forEach((l) => !legendaries[l] && err(`page ${p.id}: names unknown legend "${l}"`));
+    p.clues.forEach((cid) => {
+      const [lid, dim] = cid.split(':');
+      if (!legendaries[lid]?.clues.some((x) => x.dimension === dim)) err(`page ${p.id}: gives unknown clue "${cid}"`);
+      else if (!p.names.includes(lid)) err(`page ${p.id}: gives a clue to "${lid}" without naming him`);
+    });
   }
   for (const l of Object.values(legendaries)) {
     needSpecies(l.speciesId, `legendary ${l.id}`);
@@ -325,8 +330,11 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       const src = c.sourceQuestId;
       const cid = `${l.id}:${c.dimension}`;
       // A wing's clue is written into the curator's letter about that wing.
+      const person = src.startsWith('person:') ? people[src.slice(7)] : null;
       const ok = src.startsWith('museum:') ? !!letters.find((x) => x.id === `wing-${src.slice(7)}`)?.scene.some((b) => b.clue === cid)
         : src.startsWith('letter:') ? !!letters.find((x) => x.id === src.slice(7))?.scene.some((b) => b.clue === cid)
+        : src.startsWith('page:') ? !!pages.find((x) => x.id === src.slice(5))?.clues.includes(cid)
+        : person ? [person.meet, ...person.remarks.map((r) => r.scene), ...person.topics.map((t) => t.scene)].some((sc) => sc.some((b) => b.clue === cid))
         : quests[src]?.reward.clues?.includes(cid);
       if (!ok) err(`legendary ${l.id}: clue "${c.dimension}" is not given by "${src}"`);
     }
@@ -456,13 +464,21 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     for (const zid of c.zones ?? []) if (loc && !loc.zones.some((z) => z.id === zid && z.cast)) err(`${where}: "${zid}" is not a zone a cast can reach`);
     if (c.when) checkWhen(c.when, where, true);
     for (const cue of Object.keys(c.lines)) {
-      const sid = cue.startsWith('land:') ? cue.slice(5) : null;
-      if (sid && !['new', 'small', 'large', 'trophy', 'record'].includes(sid)) needSpecies(sid, `${where} cue ${cue}`);
+      // A legend's own cues name him; land:<id> may name a kind or a legend.
+      const [kind, id] = cue.split(':');
+      if (id && (kind === 'legend' || (kind === 'lost' && !['snapped', 'pulled', 'spooled', 'cut'].includes(id)))) {
+        if (!legendaries[id]) err(`${where} cue ${cue}: unknown legend "${id}"`);
+      } else if (kind === 'land' && id && !['new', 'small', 'large', 'trophy', 'record'].includes(id) && !legendaries[id]) needSpecies(id, `${where} cue ${cue}`);
     }
     if (!c.lines.land && !c.lines.arrive) issues.warnings.push(`${where}: no "land" or "arrive" lines, so it may never speak`);
   }
 
-  legendRules(legendaries, { locations, people, quests, letters, regions }, checkWhen, issues);
+  legendRules(legendaries, { locations, people, quests, letters, regions, species }, checkWhen, issues);
+  // The other castaway's list: one line per legend, in order, and something to read it in.
+  const listed = Object.values(legendaries).filter((l) => l.list);
+  for (const l of listed) if (l.tier !== 'legend') err(`named fish ${l.id}: has a line on the list, which is for legends`);
+  if (new Set(listed.map((l) => l.list!.order)).size < listed.length) err('the list: two legends share a line number');
+  if (listed.length && !Object.values(items).some((i) => i.reads === 'list')) err('the list: no item reads it');
 
   const content: Content = {
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
@@ -478,17 +494,27 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
  * routes to every clue, one a person, a letter or the museum and one a sign; signs of three kinds or more; every
  * person in his regions with something to say when he is seen, hooked and landed; and no route from another
  * region. One with no signs yet is only warned: its arc is still to be written.
+ *
+ * A named fish (spec 13.4) is held to its own: one or two conditions, each one a clue, all from one teller in
+ * his region, and that teller with something to say when he is landed.
  */
 function legendRules(
   legendaries: Record<string, S.Legendary>,
-  c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region> },
+  c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region>; species: Record<string, S.Species> },
   checkWhen: (when: S.LessonCond[][], where: string, personal: boolean) => void,
   issues: Issues,
 ): void {
   const err = (m: string) => issues.errors.push(m);
   const regionOfPerson = (id: string) => c.locations[c.people[id]?.locationId ?? '']?.regionId;
+  // Who gives a clue: a person (by errand, letter or their own words), the museum of a region, or the pages.
+  const teller = (src: string): { person?: string; region?: string } => {
+    if (src.startsWith('museum:')) return { region: src.slice(7) };
+    if (src.startsWith('page:')) return { region: 'castaway-island' };
+    const person = src.startsWith('person:') ? src.slice(7) : src.startsWith('letter:') ? c.letters.find((x) => x.id === src.slice(7))?.from : c.quests[src]?.personId;
+    return { person, region: person ? regionOfPerson(person) : undefined };
+  };
   for (const l of Object.values(legendaries)) {
-    const where = `legendary ${l.id}`;
+    const where = `${l.tier === 'named' ? 'named fish' : 'legendary'} ${l.id}`;
     const home = c.locations[l.spawn.locationId];
     const regions = l.regions ?? (home ? [home.regionId] : []);
     for (const r of regions) if (!c.regions[r]) err(`${where}: missing region "${r}"`);
@@ -502,33 +528,55 @@ function legendRules(
       if (g.after) checkWhen(g.after, `${where} sign ${g.id}`, false);
     }
     for (const p of l.fight?.phases ?? []) if (p.until <= 0 && p !== l.fight!.phases!.at(-1)) err(`${where}: a fight phase before the last needs "until" above 0`);
+    for (const clue of l.clues) {
+      const from = teller(clue.sourceQuestId).region;
+      if (from && !regions.includes(from)) err(`${where}: clue "${clue.dimension}" comes from ${from}, outside his regions`);
+    }
+    // A protected kind goes back, so it has no keeping; any other kind is a choice with a story either way.
+    const keepable = !c.species[l.speciesId]?.conservation.releaseOnly;
+    if (l.story && keepable && (!l.story.keep || !l.story.kept)) err(`${where}: no words for keeping him`);
+    if (l.story && !keepable && (l.story.keep || l.story.kept)) err(`${where}: words for keeping him, but his kind always goes back`);
+    const speaks = (when: S.LessonCond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>
+      (x.type === 'count' && keys.includes(x.key)) || (x.type === 'legend' && x.id === l.id && stages.includes(x.stage))));
+    // Landed, whatever became of him: one remark that holds either way, or one for each.
+    const landedRemark = (rs: S.Remark[]) => (keepable ? ['kept', 'released'] : ['released']).every((fate) => rs.some((r) => r.when.some((g) => g.some((x) =>
+      (x.type === 'count' && x.key === `landed:${l.id}`) || (x.type === 'legend' && x.id === l.id && x.stage === 'landed' && (!x.fate || x.fate === fate))))));
+    if (l.tier === 'named') {
+      if (!l.story) err(`${where}: no story words for losing and landing him`);
+      if (l.clues.length < 1 || l.clues.length > 2) err(`${where}: ${l.clues.length} conditions; a named fish has one or two`);
+      // His conditions are exactly his clues: nothing he waits on that nobody tells.
+      const s = l.spawn;
+      const has = { where: true, when: s.phases.length > 0, season: s.months.length > 0, bait: s.rig.length > 0, moon: !!s.moon?.length };
+      for (const [dim, on] of Object.entries(has)) {
+        if (on !== l.clues.some((x) => x.dimension === dim)) err(`${where}: "${dim}" is ${on ? 'a condition nobody tells' : 'told, but no condition of his'}`);
+      }
+      const tellers = new Set(l.clues.map((x) => { const t = teller(x.sourceQuestId); return t.person ?? t.region; }));
+      if (tellers.size > 1) err(`${where}: told by ${[...tellers].join(' and ')}; a named fish is one person's story`);
+      const person = l.clues.map((x) => teller(x.sourceQuestId).person).find(Boolean);
+      if (person && !landedRemark(c.people[person]?.remarks ?? [])) err(`${where}: ${person} tells his story, and has no remark for when he is landed`);
+      continue;
+    }
     if (!l.signs.length) {
       issues.warnings.push(`${where}: no signs yet, so the legend rules wait for his arc`);
       continue;
     }
-    // Two routes per clue: a person, a letter or the museum, and a sign. None from another region.
-    for (const clue of l.clues) {
-      if (!l.signs.some((g) => g.teaches === clue.dimension)) err(`${where}: no sign teaches "${clue.dimension}", so it has one route`);
-      const src = clue.sourceQuestId;
-      const from = src.startsWith('museum:') ? src.slice(7)
-        : src.startsWith('letter:') ? regionOfPerson(c.letters.find((x) => x.id === src.slice(7))?.from ?? '')
-        : regionOfPerson(c.quests[src]?.personId ?? '');
-      if (from && !regions.includes(from)) err(`${where}: clue "${clue.dimension}" comes from ${from}, outside his regions`);
-    }
+    // Two routes per clue: a person, a letter or the museum, and a sign.
+    for (const clue of l.clues) if (!l.signs.some((g) => g.teaches === clue.dimension)) err(`${where}: no sign teaches "${clue.dimension}", so it has one route`);
     if (new Set(l.signs.map((g) => g.kind)).size < 3) err(`${where}: signs of ${new Set(l.signs.map((g) => g.kind)).size} kinds; he needs three or more`);
     if (!l.story) err(`${where}: no story words for losing, keeping and letting him go`);
     // Everyone in his regions reacts when he is seen, hooked and landed.
-    const speaks = (when: S.LessonCond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>
-      (x.type === 'count' && keys.includes(x.key)) || (x.type === 'legend' && x.id === l.id && stages.includes(x.stage))));
     for (const p of Object.values(c.people)) {
       if (!regions.includes(regionOfPerson(p.id) ?? '')) continue;
       const rs = p.remarks ?? [];
       if (!rs.some((r) => speaks(r.when, [`sign:${l.id}`], ['seen']))) err(`${where}: ${p.id} has no remark for when he is seen`);
       if (!rs.some((r) => speaks(r.when, [`lost:${l.id}`, `hooked:${l.id}`], ['hooked']))) err(`${where}: ${p.id} has no remark for when he is hooked`);
-      // Landed, whatever became of him: one remark that holds either way, or one for each.
-      const landed = (fate?: string) => rs.some((r) => r.when.some((g) => g.some((x) =>
-        (x.type === 'count' && x.key === `landed:${l.id}`) || (x.type === 'legend' && x.id === l.id && x.stage === 'landed' && (!x.fate || x.fate === fate)))));
-      if (!landed('kept') || !landed('released')) err(`${where}: ${p.id} has no remark for when he is landed`);
+      if (!landedRemark(rs)) err(`${where}: ${p.id} has no remark for when he is landed`);
+      // Losing him is old news once he has been landed: a remark about the loss gives way.
+      for (const r of rs) {
+        if (speaks(r.when, [`lost:${l.id}`], []) && !(r.unless && speaks(r.unless, [`landed:${l.id}`], ['landed']))) {
+          err(`${where}: ${p.id}'s remark "${r.id}" speaks of losing him, and would still be said after he is landed (add an unless)`);
+        }
+      }
     }
   }
 }
