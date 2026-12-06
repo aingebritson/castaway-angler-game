@@ -56,6 +56,8 @@ export interface PersonSave {
   talkHeld: string[];
   /** The same, when the player last left this person's town. Missing until they first leave. */
   visitHeld?: string[];
+  /** Their word of the day, once said: the local day and the line, which stays at the top of their panel that day. */
+  daily?: { day: string; line: string };
 }
 
 export interface JournalEntry {
@@ -305,6 +307,9 @@ function noteHistory(s: Record<string, unknown>): void {
   const stats = (s.stats ?? {}) as { coinsEarned?: number };
   if (s.flags && (stats.coinsEarned ?? 0) > 0) flags.sold = true;
   if (s.flags && Object.values(guide).some((e) => e?.donated)) flags.donated = true;
+  // Legends landed before people counted them.
+  const counts = (s.counts ??= {}) as Record<string, number>;
+  for (const id of (s.legendariesCaught ?? []) as string[]) counts[`landed:${id}`] ||= 1;
 }
 
 /** Bring any older save up to the current shape. Throws on a save from the future. */

@@ -238,7 +238,7 @@
     "rod": {
       "tier": 1,
       "range": 0.74,
-      "power": 3.0,
+      "power": 3,
       "accuracy": 0.75
     }
   },
@@ -259,7 +259,7 @@
     "glyph": "➰",
     "desc": "Three strands of cordage, braided and oiled. Strong.",
     "line": {
-      "strength": 3.0
+      "strength": 3
     }
   },
   {
@@ -909,5 +909,21 @@
     "desc": "A bag of live cardinal tetras, blue and red as neon. The piaba buyer at the floating market pays for them by the bag.",
     "visualNotes": "A clear plastic bag of water holding a few tiny fish with a glowing electric-blue stripe and a red belly.",
     "value": 4
+  },
+  {
+    "id": "ships-bell",
+    "name": "Ship’s bell",
+    "kind": "utility",
+    "glyph": "🔔",
+    "desc": "The schooner’s bell, brought up from the weed by her bow: green brass, a clapper fused with rust, her name cast round the rim.",
+    "visualNotes": "A small brass ship’s bell, green with verdigris and crusted with dried weed and barnacles, its clapper rusted in place and lettering cast round the rim, too worn to read."
+  },
+  {
+    "id": "tobacco-tin",
+    "name": "Tobacco tin",
+    "kind": "utility",
+    "glyph": "🥫",
+    "desc": "A dented tobacco tin from Tobias’s shirt pocket. Inside, one folded sheet in a hand that crosses its sevens.",
+    "visualNotes": "A small flat oval tobacco tin, dented and rubbed bare at the corners, its paint worn to a faint red and gold, the lid slightly open on a folded, soft-edged sheet of paper."
   }
 ]

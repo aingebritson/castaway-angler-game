@@ -26,7 +26,9 @@ describe('thoughts', () => {
   it('every island thought that follows from fishing itself is had in a playthrough', () => {
     // Days need real days to pass, and stolen bait and thrown hooks are luck; the rest must all come.
     const luck = (t: (typeof content.thoughts)[number]) => t.when.every((g) => g.some((c) => c.type === 'day' || (c.type === 'count' && ['stolen', 'pulled'].includes(c.key))));
-    const island = content.thoughts.filter((t) => t.regionId === 'castaway-island' && !luck(t)).map((t) => t.id);
+    // Thoughts that wait on an errand from port (the bell) come later, from the port.
+    const errand = (t: (typeof content.thoughts)[number]) => t.when.every((g) => g.some((c) => c.type === 'quest'));
+    const island = content.thoughts.filter((t) => t.regionId === 'castaway-island' && !luck(t) && !errand(t)).map((t) => t.id);
     const had = new Set(runs.flatMap((r) => r.thoughts.map((t) => t.id)));
     expect(island.filter((id) => !had.has(id))).toEqual([]);
   });

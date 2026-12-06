@@ -214,6 +214,17 @@
             "regrowMin": 1440,
             "daily": true
           }
+        },
+        {
+          "id": "ships-bell",
+          "kind": "pickup",
+          "x": 0.74,
+          "y": 0.39,
+          "label": "Something in the weed by the bow",
+          "glyph": "🔔",
+          "ref": "ships-bell",
+          "showIf": "took:castillo-4",
+          "hideIf": "everHeld:ships-bell"
         }
       ]
     }

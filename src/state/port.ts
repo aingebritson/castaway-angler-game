@@ -8,9 +8,10 @@ import { fishValue } from '../sim/catch';
 import { range, weighted } from '../sim/rng';
 import { localTime } from '../sim/time';
 import { dailySeed } from '../sim/world';
-import { type Ctx, type GameEvent, addItem, has, log, takeItem } from './actions';
+import { type Ctx, type GameEvent, addItem, bump, has, log, questMet, runningQuests, takeItem } from './actions';
+import { checkDonateGoals } from './museum';
 import type { GameState, KeptFish, OrderSave } from './state';
-import { applyReward, currentQuest, hear, sceneText } from './talk';
+import { applyReward, currentQuest, fishFor, hear, sceneText } from './talk';
 import type { Quest } from '../content/schema';
 
 export { currentQuest };
@@ -29,6 +30,23 @@ export function fishPrice(content: Content, f: KeptFish): number {
 /** Which region's town the player is in: introductions there follow what happens there. */
 const regionOf = (s: GameState, ctx: Ctx) => ctx.content.locations[s.locationId]?.regionId ?? '';
 
+/** The local day at a place, as the orders board and the market count days. */
+function dayAt(ctx: Ctx, locationId: string, at: number): string {
+  const loc = ctx.content.locations[locationId];
+  return localTime(at, !loc || loc.tz === 'device' ? ctx.deviceTz : loc.tz).dayKey;
+}
+
+/** Fish sold: errands that want fresh fish sold (and, with `sameDay`, caught that day) count them. */
+function onSellQuests(s: GameState, ctx: Ctx, sold: KeptFish[]): void {
+  const today = dayAt(ctx, s.locationId, ctx.now);
+  for (const { quest } of runningQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'sell') continue;
+    const n = sold.filter((f) => !f.smoked && (!g.sameDay || dayAt(ctx, s.locationId, f.at) === today)).length;
+    if (n) bump(s, ctx, quest.id, g.count, n);
+  }
+}
+
 export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
   for (const list of [s.creel, s.larder]) {
     const i = list.findIndex((f) => f.uid === uid);
@@ -37,6 +55,7 @@ export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
     earn(s, fishPrice(ctx.content, f));
     s.flags.sold = true;
     s.flags[`sold:${regionOf(s, ctx)}`] = true;
+    onSellQuests(s, ctx, [f]);
     return [{ type: 'sfx', id: 'coin' }];
   }
   return [];
@@ -46,8 +65,10 @@ export function sellAllFish(s: GameState, ctx: Ctx): GameEvent[] {
   const total = [...s.creel, ...s.larder].reduce((t, f) => t + fishPrice(ctx.content, f), 0);
   if (!total) return [toast('Nothing to sell.', '🐟')];
   const n = s.creel.length + s.larder.length;
+  const sold = [...s.creel, ...s.larder];
   s.creel = [];
   s.larder = [];
+  onSellQuests(s, ctx, sold);
   earn(s, total);
   s.flags.sold = true;
   s.flags[`sold:${regionOf(s, ctx)}`] = true;
@@ -71,8 +92,9 @@ export function sellItem(s: GameState, ctx: Ctx, itemId: string, qty: number): G
   return [{ type: 'sfx', id: 'coin' }];
 }
 
-/** A stock entry the player can see but not yet buy: it waits on gear they do not own. */
-export function stockLocked(s: GameState, entry: { requiresItem?: string }): boolean {
+/** A stock entry the player can see but not yet buy: it waits on gear they do not own, or on an errand. */
+export function stockLocked(s: GameState, entry: { requiresItem?: string; requiresQuest?: string }): boolean {
+  if (entry.requiresQuest && s.quests[entry.requiresQuest]?.state !== 'done') return true;
   return !!entry.requiresItem && !has(s, entry.requiresItem) && !s.everHeld[entry.requiresItem];
 }
 
@@ -80,7 +102,7 @@ export function buy(s: GameState, ctx: Ctx, shopId: string, itemId: string, qty 
   const entry = ctx.content.shops[shopId]?.stock.find((e) => e.item === itemId);
   if (!entry || (entry.requiresFlag && !s.flags[entry.requiresFlag])) return [];
   if (entry.once && has(s, itemId)) return [toast('You already own one.', '✋')];
-  if (stockLocked(s, entry)) return [toast(`Not until you own the ${ctx.content.items[entry.requiresItem!].name.toLowerCase()}.`, '✋', 'warn')];
+  if (stockLocked(s, entry)) return [toast(entry.requiresItem && !has(s, entry.requiresItem) ? `Not until you own the ${ctx.content.items[entry.requiresItem].name.toLowerCase()}.` : 'Not for sale.', '✋', 'warn')];
   const cost = entry.price * qty;
   if (s.coins < cost) return [toast(`Not enough coins. It costs ${cost}.`, '◉', 'warn')];
   s.coins -= cost;
@@ -147,6 +169,7 @@ export function fillOrder(s: GameState, ctx: Ctx, orderId: string): GameEvent[] 
   earn(s, o.pay);
   s.flags.filledOrder = true;
   s.flags[`filledOrder:${regionOf(s, ctx)}`] = true;
+  for (const { quest } of runningQuests(s, ctx)) if (quest.goal.type === 'orders') bump(s, ctx, quest.id, quest.goal.count);
   return [{ type: 'sfx', id: 'coin' }, toast(`Order filled: ${o.pay} coins.`, '◉', 'good')];
 }
 
@@ -158,9 +181,7 @@ export function goalCount(q: Quest): number {
 }
 
 function deliverable(s: GameState, q: Quest): KeptFish[] {
-  const g = q.goal;
-  if (g.type !== 'deliverFish') return [];
-  return [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.minCm || f.lengthCm >= g.minCm)).slice(0, g.count);
+  return q.goal.type === 'deliverFish' ? fishFor(s, q.goal) : [];
 }
 
 /** Can this errand be handed in right now? */
@@ -171,7 +192,8 @@ export function questReady(s: GameState, q: Quest): boolean {
   const g = q.goal;
   if (g.type === 'have') return has(s, g.item) || !!s.everHeld[g.item];
   if (g.type === 'deliver') return (s.inventory[g.item] ?? 0) >= g.qty;
-  if (g.type === 'deliverFish') return deliverable(s, q).length >= g.count;
+  // A fish for someone else is handed over at their door; the errand is ready once it has been.
+  if (g.type === 'deliverFish') return !g.to && deliverable(s, q).length >= g.count;
   return false;
 }
 
@@ -180,6 +202,10 @@ export function acceptQuest(s: GameState, ctx: Ctx, questId: string): GameEvent[
   if (!q || s.quests[questId]) return [];
   s.quests[questId] = { state: 'active', progress: 0 };
   log(s, ctx, 'quest', `${ctx.content.people[q.personId].name}: “${q.title}”. ${q.progressText}.`);
+  // Goals met by what is already so: the museum's shelves, a topic already asked.
+  checkDonateGoals(s, ctx);
+  const g = q.goal;
+  if (g.type === 'heard' && s.people[g.personId]?.heard.includes(`topic:${g.topic}`)) questMet(s, ctx, q.id);
   return [{ type: 'sfx', id: 'page' }];
 }
 
@@ -188,7 +214,7 @@ export function turnIn(s: GameState, ctx: Ctx, questId: string): GameEvent[] {
   if (!q || !questReady(s, q)) return [];
   const g = q.goal;
   if (g.type === 'deliver') takeItem(s, g.item, g.qty);
-  if (g.type === 'deliverFish') {
+  if (g.type === 'deliverFish' && !g.to) {
     const give = new Set(deliverable(s, q).map((f) => f.uid));
     s.creel = s.creel.filter((f) => !give.has(f.uid));
     s.larder = s.larder.filter((f) => !give.has(f.uid));

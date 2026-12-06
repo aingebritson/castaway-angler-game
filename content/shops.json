@@ -101,7 +101,7 @@
         "price": 6000,
         "requiresFlag": "bigGame",
         "requiresItem": "offshore-rod",
-        "lockedNote": "Tobias wants you on big-game tackle, so it’s ordered and it’s in the back. It stays there till you’ve an offshore rod: nobody skips blue water in my shop.",
+        "lockedNote": "Tobias ordered you big-game gear. It’s in the back till you own an offshore rod: nobody skips blue water in my shop.",
         "once": true
       },
       {
@@ -109,7 +109,7 @@
         "price": 6000,
         "requiresFlag": "bigGame",
         "requiresItem": "offshore-rod",
-        "lockedNote": "Tobias wants you on big-game tackle, so it’s ordered and it’s in the back. It stays there till you’ve an offshore rod: nobody skips blue water in my shop.",
+        "lockedNote": "Tobias ordered you big-game gear. It’s in the back till you own an offshore rod: nobody skips blue water in my shop.",
         "once": true
       },
       {
@@ -117,7 +117,7 @@
         "price": 16000,
         "requiresFlag": "bigGame",
         "requiresItem": "offshore-rod",
-        "lockedNote": "Tobias wants you on big-game tackle, so it’s ordered and it’s in the back. It stays there till you’ve an offshore rod: nobody skips blue water in my shop.",
+        "lockedNote": "Tobias ordered you big-game gear. It’s in the back till you own an offshore rod: nobody skips blue water in my shop.",
         "once": true
       }
     ]
@@ -136,7 +136,9 @@
       {
         "item": "sloop",
         "price": 14000,
-        "once": true
+        "once": true,
+        "requiresQuest": "delphine-3",
+        "lockedNote": "With the greatest respect, the sloop is not for sale: she has been waiting in that shed for my niece since the girl was nine. Delphine disagrees, but Delphine disagrees with everybody."
       },
       {
         "item": "river-passage",

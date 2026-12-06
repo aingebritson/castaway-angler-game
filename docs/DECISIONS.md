@@ -323,6 +323,77 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - The lint also reports long beats and errands outside 60 to 200 words (rule 8), which the spec's tooling list leaves out.
     - Baseline today: 20 phrases shared between speakers, 11 repeated by one, 28 likely sayings, no names too early, 5 errands outside their length. Packages 6 and 10 bring the shared phrases to none.
 
+96. **Before package 6: the earlier castaway and the Cayes cast** (Andy's answers of 5 December 2026). His notes on the cast are directions, with freedom to adjust; he left the backstory to Claude. Written up as `research/earlier-castaway.md`, `research/belize-cayes/story.md` and `research/belize-cayes/people.md`, which supersede the sketches in improvement spec 10.2.
+    - **The earlier castaway** is Old Tobias's father, long dead. His name is never said; the reveal is Tobias calling him Papa, at the end of the Cayes thread. The list in the tobacco tin (spec 13.1) is adopted as the spine across regions. Backstory: a nineteen-year-old Caymanian deckhand, only survivor of a turtling schooner wrecked on the island in 1946, who rafted to Port Esperanza, stayed, and died there in 1989. Tobias cut the line on the Bishop in 1968, and his father never spoke of it.
+    - **The cast**: Tobias is the region's proverb-speaker, chanting call-and-answer aphorisms, then rambling. Alvarez wants to give the yard to his niece Lucía, who does not want it, to make up for buying it cheap from her bankrupt father. Marisol keeps every fisherman's numbers and does not fish. Reyes is attached to particular tagged fish, the Bishop above all. Castillo's museum is built on the earlier castaway's leftovers, and she sees the castaway as new history. Delphine knows what everyone wants before they do, and talks Alvarez into selling the sloop.
+    - Adjusted from the notes and sketches: Alvarez's ledger of boats goes, so that Marisol is the one record-keeper; he knows every boat's history instead. Castillo and Delphine are cousins. Delphine's chain is four errands and Castillo's five.
+    - **Knowing the hand**: Tobias knows it from the name Ironjaw on page 6, Castillo from the crossed sevens.
+    - **Old Ironjaw and the region rule**: the island and the Cayes count as one region for him. The island has nobody to talk to, and being met on the island and named in port is his story.
+    - **The daily word** is Tobias's in the Cayes. The river's is package 10's to settle.
+    - **Errands reshaped for rule 9** keep their rewards and what they open; only their goals and words change. Where a shape needs a new goal type, `people.md` lists it for package 6 to build.
+
+97. **The Cayes on the conversation engine** (work package 6). The six Cayes people are rewritten from their voice sheets, and each of the island's ten pages gains a person. Letters, thoughts and Tobias's daily word are new. Content is in `people.json`, `quests.json`, `letters.json`, `thoughts.json` and `pages.json`. The engine changes are in `src/state/talk.ts`, `port.ts`, `actions.ts`, `museum.ts` and `daily.ts`. Tests are in `tests/errands.test.ts`. Where it differs from the spec's text, or fills it in:
+    - **Counts**: each person has 16 to 18 remarks and 6 to 8 topics. Alvarez and Castillo have five errands each; the others have four.
+    - **New errand goals**:
+        - `sell` { count, sameDay }. Smoked fish never count. `sameDay` compares the local day a fish was caught with the local day it is sold.
+        - `orders` { count }: orders filled from the board.
+        - `lose` { count, locationId, minCm }: fish lost on the line. Missed bites do not count.
+        - `heard` { personId, topic }: met when that topic is asked, or at once if it was asked before the errand was taken.
+        - `donate` gains `speciesId` (one kind) and `regionId` (kinds in that region's wing). Both count what is already on the shelves when the errand is taken.
+        - `catchAny.moon` lists moon steps.
+        - `deliverFish.to` hands the fish over at that person's door. Their scene is the errand's `handover`, heard as `given:<quest>`. The errand then waits to be reported to whoever gave it.
+    - **A hand-over takes the visit's remark**, as a first meeting does.
+    - **Remark `unless`**: groups of conditions that stop a remark the story has moved past. Alvarez's "the sloop is for Lucía" stops once Delphine's lunch errand is taken.
+    - **Topic `reward`**: paid the first time the topic is asked. Tobias gives the tin this way.
+    - **Shop stock `requiresQuest`**: the item is on show but "Not for sale.", with the keeper's `lockedNote`, until the errand is done. The sloop waits on Delphine's "Sunday lunch".
+    - **Pickup hotspots** give any item once, with its description in the log. The schooner's bell shows in the weed once Castillo's fourth errand is taken.
+    - **Counters**:
+        - `trip:<region>`: coming into a region from another.
+        - `catch:<region>`.
+        - `landed:<legend>` and `lost:<legend>`.
+        - `lostBig` and `lostBig:<region>`: a fish of grade large or above, one too big for the hook, or a legend.
+
+      Cayes remarks use the region forms, so the island and the river do not set them off. Old saves get `landed:<legend>` from `legendariesCaught`.
+    - **The daily word** (`Person.daily`):
+        - Templates come in two lists: big tides (moon steps 7, 0, 1, 3, 4 and 5, the Bishop's days) and small. The slots are {moon}, {phase}, {fish} and {place}.
+        - {fish} and {place} are filled only from kinds the player has caught that are in season in a Cayes spot that month. A template whose slots cannot be filled is skipped. The validator holds that each list has a line with neither slot.
+        - One day in three on average (`rumourEvery`) he adds an opening in his voice, then, as a beat of its own, a rumour the player has not heard. This is the one place a rumour keeps its neutral text. A place name drops its capital "The" in the middle of a sentence.
+        - The word is seeded by save, person and local day. He says it at the first talk of the day. For the rest of the day it shows in place of his idle line, and it is not kept with what he has said.
+    - **Errands**: they keep their rewards and what they open (entry 96), except these, which are new:
+        - Castillo's errands 2 to 5: 80, 150 and 250 coins, then the flag `theList`.
+        - Delphine's errands 1 to 4: 30, 80, 60 and 100 coins.
+        - Reyes's second errand, now "The big tide".
+
+      Marisol's sizes come from common lengths: a 30 cm gray snapper and a 60 cm crevalle jack.
+    - **Castillo's wing letters and party remarks** are now in her voice.
+    - **Rumours and clues are said in each speaker's own words**, and the guide keeps the neutral text. A test that held the opposite now checks this.
+    - **The writing lint**:
+        - The Cayes and the island have no phrases shared between speakers, and no Cayes person has a beat over two sentences or 35 words.
+        - Six shared phrases remain, all between river speakers, or between a river speaker and a river thought. They are package 10's.
+        - Castaway thoughts from before this package keep their length.
+        - `WRITING_STRICT` stays false until package 10.
+    - **The bell thought** waits on Castillo's errand as well as on the bell, so the island's thought test, which plays by fishing alone, leaves it out.
+    - **Playtest** of the first hours in port, from a fresh arrival with the dev harness. It found these, now fixed:
+        - Delphine's first meeting said "by lunch" at any hour.
+        - An idle line of Alvarez's put a second sloop on the slip.
+        - Marisol's years did not add up. She painted the board in 1995, as a girl; the shop and the weigh slips date from 2009.
+        - The skiff was said to be rowed, but it has an outboard.
+        - The orders-board thought reported Alvarez saying something the player never hears.
+        - The sloop thought came before Alvarez offers the sloop. It now waits for the purchase.
+        - Alvarez's Lucía remark could play after the lunch.
+    - **Voice test** (spec 16.4): one reviewer agent saw only the voice sheets and the 476 Cayes lines, shuffled and without speakers. It attributed 460 correctly (96.6%):
+
+      | Person | Correct |
+      | --- | --- |
+      | Castillo | 100% |
+      | Marisol | 99% |
+      | Reyes | 98% |
+      | Tobias | 97% |
+      | Delphine | 97% |
+      | Alvarez | 90% |
+
+      Six of Alvarez's misses were taken for Castillo: both speak without contractions. Those misses were his river letters and remarks, which have no boat in them. Those lines and three of Tobias's tips now carry their speaker's marks: a boat with a history, and "boy".
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -341,4 +412,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - `Region.voyage`; `Item.boat.waters` (regions a boat can be used in); `GatherNode.method` (`hand` or `net`); `CatchCtx.finder` reads `minGear.requiresFinder`.
 - Conversations (entry 93): `Beat` (`say` or `think`; `who`, `rumour`, `clue`), `Scene` (beats, or a plain line read as one beat). `Person.meet` (was `greeting`), `Person.remarks` (`Remark`: id, when, scene, once, priority), `Person.topics` (`Topic`: id, label, when, scene, again). `Quest.offer` and `Quest.done` are scenes. `Letter` (new, `content/letters.json`): from, when, scene, reward; a legend clue's `sourceQuestId` may be `letter:<id>`. Conditions `caught`, `since`, `clue`, `visited`, `away`, `carrying`, `letter`. Save: `people`, `letters`, `trips`; journal kind `letter`.
 - Museum (entry 94): errand goal `donate` { count }; item `specimen-kit`; letters `kit-by-post`, `first-specimen` and `wing-<region>`; flags `preserved`, `kit-by-post`. Save version 5.
+- The Cayes (entry 97): errand goals `sell`, `orders`, `lose` and `heard`; `donate` gains `speciesId` and `regionId`; `catchAny.moon`; `deliverFish.to` with `Quest.handover`. `Remark.unless`, `Topic.reward`, `Person.ready` (the line when an errand is ready to report), `Person.daily` (`big`, `small`, `rumour`, `rumourEvery`), `Shop.stock.requiresQuest`. Items `ships-bell` and `tobacco-tin`. Counters `trip:`, `catch:`, `landed:`, `lost:` and `lostBig`. Save: `people[id].daily` { day, line }, with no version bump.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

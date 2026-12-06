@@ -80,7 +80,7 @@ What "better" means, and how each is checked.
 | 3 | Conversations ✔︎ | Engine, UI | — | Scenes, remarks, topics and letters run on the shared condition language; no silent rewards |
 | 4 | Museum from anywhere ✔︎ | Engine, content | 3 | Specimens preserved anywhere; no clue needs another region |
 | 5 | Writing standard and voices ✔︎ | Docs, tooling | — | House rules, voice sheets, writing lint and checks in place |
-| 6 | Rewrite: the island pages and the Cayes | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
+| 6 | Rewrite: the island pages and the Cayes ✔︎ | Content | 3, 5 | Cayes people rewritten as scenes with remarks and topics; pages have a person in them |
 | 7 | The fishing moment | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
 | 8 | The legend arc, with Old Ironjaw | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
 | 9 | The story spine: the list, the Bishop, Old Gold, named fish | Content, small engine | 8 | All three legends have full arcs; named fish in each region |
@@ -300,7 +300,14 @@ The castaway gets a sheet too, in `research/castaway.md`, covering how they chan
 
 ## 10. Work package 6: rewrite the island pages and the Cayes
 
-All of the Cayes' people, written to the house rules on the conversation engine. The sketches below are a starting direction for the voice sheets; Andy decides.
+**Status: done, 5 December 2026.** The six Cayes people, the island's pages, letters, thoughts and Tobias's daily word are in content. The new errand goals, hand-overs, remark `unless`, topic rewards and the errand-held shop stock are in `src/state`. `docs/DECISIONS.md` entry 97 says where it differs from the text below. Tests are in `tests/errands.test.ts`.
+
+The acceptance checks:
+- **Voice test**: one blind reviewer agent attributed 460 of the 476 Cayes lines correctly (96.6%). The lowest person was Alvarez, at 90%; his river letters were the lines most often taken for Castillo's, and they have been sharpened since.
+- **Writing lint**: clean for the Cayes and the island.
+- **Playtest**: the first hours in port were played by Claude with the dev harness. Andy's playtest is still to come.
+
+All of the Cayes' people, written to the house rules on the conversation engine. The sketches below were the starting direction; the voice sheets in `research/belize-cayes/people.md`, the story brief beside them and `research/earlier-castaway.md` now supersede them (decisions entry 96).
 
 ### 10.1 The other castaway's pages
 
@@ -606,10 +613,10 @@ A reviewer agent is given all of a region's spoken lines with the speakers' name
 
 None of these block package 1. Packages that need an answer say so.
 
-- [ ] **The other castaway** (package 9): his name; who he was to Tobias (stranger, mentor, father); whether he is alive; whether his list is the spine across regions.
+- [x] **The other castaway** (package 9): his name; who he was to Tobias (stranger, mentor, father); whether he is alive; whether his list is the spine across regions. *Tobias's father, long dead, never named; the list is the spine (decisions entry 96).*
 - [ ] **Legend seasons** (package 8): best times with a small off-season chance (recommended), or hard windows as now.
 - [ ] **After landing a legend** (package 8): caught once per save as now, or released legends can be met again.
 - [ ] **Companions** (package 7): Raimundo always in the canoe, or hired per trip.
-- [ ] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others.
+- [ ] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96); the river's still open.*
 - [ ] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers.
 - [ ] **Dona Socorro** (package 10): her own story, or folded into another person's.

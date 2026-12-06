@@ -313,6 +313,15 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if ('speciesId' in g) needSpecies(g.speciesId, where);
     if ('item' in g) needItem(g.item, where);
     if ('locationId' in g && g.locationId && !locations[g.locationId]) err(`${where}: missing location "${g.locationId}"`);
+    if (g.type === 'donate' && g.regionId && !regions[g.regionId]) err(`${where}: missing region "${g.regionId}"`);
+    if (g.type === 'donate' && g.speciesId && g.regionId) err(`${where}: a donate goal names a kind or a wing, not both`);
+    if (g.type === 'deliverFish' && g.to) {
+      if (!people[g.to]) err(`${where}: missing person "${g.to}"`);
+      if (g.to === q.personId) err(`${where}: a fish for someone else goes to another person`);
+      if (!q.handover) err(`${where}: a fish taken to ${g.to} needs a handover scene`);
+    } else if (q.handover) err(`${where}: a handover scene is only for a fish taken to another person`);
+    if (q.handover) checkScene(q.handover, `${where} handover`);
+    if (g.type === 'heard' && !people[g.personId]?.topics.some((t) => t.id === g.topic)) err(`${where}: ${g.personId} has no topic "${g.topic}"`);
     q.reward.items?.forEach((i) => needItem(i.item, where));
     q.reward.rumours?.forEach((r) => !rumours[r] && err(`${where}: missing rumour "${r}"`));
     q.reward.recipes?.forEach((r) => !recipes[r] && err(`${where}: missing recipe "${r}"`));
@@ -331,6 +340,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (seen.has(`remark:${r.id}`)) err(`${where}: duplicate remark "${r.id}"`);
       seen.add(`remark:${r.id}`);
       checkWhen(r.when, `${where} remark ${r.id}`, true);
+      if (r.unless) checkWhen(r.unless, `${where} remark ${r.id} unless`, true);
       checkScene(r.scene, `${where} remark ${r.id}`);
     }
     for (const t of p.topics) {
@@ -338,6 +348,22 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       seen.add(`topic:${t.id}`);
       checkWhen(t.when, `${where} topic ${t.id}`, true);
       checkScene(t.scene, `${where} topic ${t.id}`);
+      if (t.reward) {
+        t.reward.items?.forEach((i) => needItem(i.item, `${where} topic ${t.id}`));
+        t.reward.rumours?.forEach((r) => !rumours[r] && err(`${where} topic ${t.id}: missing rumour "${r}"`));
+        t.reward.clues?.forEach((c) => !isClue(c) && err(`${where} topic ${t.id}: unknown clue "${c}"`));
+        checkSaid(t.reward, t.scene, `${where} topic ${t.id}`);
+      }
+    }
+    if (p.daily) {
+      const slots = new Set(['moon', 'fish', 'place', 'phase']);
+      for (const t of [...p.daily.big, ...p.daily.small]) {
+        for (const m of t.matchAll(/\{(\w+)\}/g)) if (!slots.has(m[1].toLowerCase())) err(`${where} daily: unknown slot "{${m[1]}}" in "${t}"`);
+      }
+      // A day must always have something to say, with no kind caught yet.
+      for (const [tide, list] of [['big', p.daily.big], ['small', p.daily.small]] as const) {
+        if (!list.some((t) => !/\{(fish|place)\}/i.test(t))) err(`${where} daily: every ${tide}-tide line names a caught fish, so a player who has caught none hears nothing: add one that does not`);
+      }
     }
   }
   // Every museum wing has the curator's letter, sent once the wing is finished: it pays, and says the wing's clue.
@@ -377,6 +403,11 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     s.stock.forEach((e) => needItem(e.item, `shop ${s.id}`));
     s.stock.forEach((e) => needItem(e.requiresItem, `shop ${s.id} ${e.item}`));
     for (const e of s.stock) if (e.requiresItem && !e.lockedNote) issues.warnings.push(`shop ${s.id} ${e.item}: held back for ${e.requiresItem} with no lockedNote to say why`);
+    for (const e of s.stock) {
+      if (!e.requiresQuest) continue;
+      if (!quests[e.requiresQuest]) err(`shop ${s.id} ${e.item}: unknown errand "${e.requiresQuest}"`);
+      if (!e.lockedNote) err(`shop ${s.id} ${e.item}: held back for an errand with no lockedNote to say why`);
+    }
     if (s.keeper && !people[s.keeper]) err(`shop ${s.id}: missing keeper "${s.keeper}"`);
   }
 

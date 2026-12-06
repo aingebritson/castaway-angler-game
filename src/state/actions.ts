@@ -233,6 +233,8 @@ export function travel(s: GameState, ctx: Ctx, locationId: string): GameEvent[] 
   if (from && from.regionId !== loc.regionId) {
     (s.trips[from.regionId] ??= {}).leftAt = ctx.now;
     (s.trips[loc.regionId] ??= {}).backAt = ctx.now;
+    // "trip:<region>": how many times the player has come into a region from another, for people who notice.
+    countEvent(s, `trip:${loc.regionId}`);
   }
   s.locationId = locationId;
   const voyage = ctx.content.regions[loc.regionId]?.voyage;
@@ -257,6 +259,13 @@ export function pickup(s: GameState, ctx: Ctx, ref: string): GameEvent[] {
     for (const id of ['old-rod', 'old-line', 'rusty-hook']) gain(s, ctx, id, 1, events);
     log(s, ctx, 'story', 'Found a fishing rod tangled in the wrack: cracked, salt-stiff, one rusty hook still on the line. It is the best thing I own. It is the only thing I own.');
     events.push(toast('An old rod, a length of line and one rusty hook.', '🎣', 'good'));
+    return events;
+  }
+  // Any other pickup is a single thing, found once: its description goes in the log.
+  const it = ctx.content.items[ref];
+  if (it && !s.everHeld[ref]) {
+    gain(s, ctx, ref, 1, events);
+    log(s, ctx, 'story', it.desc);
   }
   return events;
 }
@@ -467,12 +476,17 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
       rig: source === 'rod' && rig ? describeRig(rig) : source === 'trap' ? 'trap' : source === 'net' ? 'hand net' : 'by hand',
     };
   }
-  if (!sp.gathersAs) s.stats.catches++;
   const loc = ctx.content.locations[s.locationId];
+  if (!sp.gathersAs) {
+    s.stats.catches++;
+    // "catch:<region>": fish caught in each region, for people who count them.
+    countEvent(s, `catch:${loc.regionId}`);
+  }
   const size = sp.lengthWeight ? `, ${formatLength(bite.lengthCm)}` : '';
   if (bite.legendaryId) {
     const leg = ctx.content.legendaries[bite.legendaryId];
     s.legendariesCaught.push(leg.id);
+    countEvent(s, `landed:${leg.id}`);
     log(s, ctx, 'catch', `${leg.name}. ${formatLength(bite.lengthCm)} of ${sp.commonName.toLowerCase()}. I will not see its like again.`, { speciesId: sp.id });
   } else if (isNew) {
     log(s, ctx, 'catch', `First ${sp.commonName.toLowerCase()}${size}, ${source === 'trap' ? 'from the trap' : source === 'hand' ? 'taken by hand' : source === 'net' ? 'in the net' : `at ${loc.name}`} at ${phase}.`, { speciesId: sp.id });
@@ -543,6 +557,13 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
     countEvent(s, 'pulled');
     events.push(toast('The hook pulled free.', '🪝', 'warn'));
   }
+  // "lostBig" (and "lostBig:<region>"): a big one, for people who hear about it; "lost:<legend>" for a legend.
+  if (bite.legendaryId) countEvent(s, `lost:${bite.legendaryId}`);
+  if (bite.legendaryId || bite.tooBig || gradeAtLeast(bite.grade, 'large')) {
+    countEvent(s, 'lostBig');
+    countEvent(s, `lostBig:${loc.regionId}`);
+  }
+  onLoseQuests(s, ctx, bite);
   const e = entry(s, sp.id);
   if (e.state === 'rumoured') e.state = 'sighted';
   // It was on the line here: the guide knows the place, if not yet the animal.
@@ -856,14 +877,26 @@ function activeQuests(s: GameState, ctx: Ctx) {
     .filter((q) => q.quest);
 }
 
-function bump(s: GameState, ctx: Ctx, questId: string, need: number): void {
+/** An errand's goal is met: it waits to be handed in. */
+export function questMet(s: GameState, ctx: Ctx, questId: string): void {
   const save = s.quests[questId];
-  save.progress++;
-  if (save.progress >= need) {
-    save.state = 'ready';
-    const q = ctx.content.quests[questId];
-    log(s, ctx, 'quest', `“${q.title}”: done. ${ctx.content.people[q.personId].name} will want to hear.`);
-  }
+  if (!save || save.state !== 'active') return;
+  save.state = 'ready';
+  const q = ctx.content.quests[questId];
+  log(s, ctx, 'quest', `“${q.title}”: done. ${ctx.content.people[q.personId].name} will want to hear.`);
+}
+
+/** One more toward an errand's count. */
+export function bump(s: GameState, ctx: Ctx, questId: string, need: number, n = 1): void {
+  const save = s.quests[questId];
+  if (!save || save.state !== 'active') return;
+  save.progress += n;
+  if (save.progress >= need) questMet(s, ctx, questId);
+}
+
+/** Errands running now. */
+export function runningQuests(s: GameState, ctx: Ctx) {
+  return activeQuests(s, ctx);
 }
 
 function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase): void {
@@ -879,6 +912,7 @@ function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase): vo
       if (g.locationId && g.locationId !== s.locationId) continue;
       if (g.phase && g.phase !== phase) continue;
       if (g.grade && !gradeAtLeast(bite.grade, g.grade as Grade)) continue;
+      if (g.moon && !g.moon.includes(moonIndex(ctx.now))) continue;
       if (g.distinct) {
         save.seen ??= [];
         if (save.seen.includes(bite.speciesId)) continue;
@@ -892,9 +926,23 @@ function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase): vo
 const GRADE_ORDER: Grade[] = ['small', 'average', 'large', 'trophy', 'record'];
 export const gradeAtLeast = (g: Grade, min: Grade): boolean => GRADE_ORDER.indexOf(g) >= GRADE_ORDER.indexOf(min);
 
-/** A specimen given to the museum, in person or preserved. */
+/** A specimen given to the museum, in person or preserved. Errands naming a kind or a wing are checked by the museum. */
 export function onDonateQuests(s: GameState, ctx: Ctx): void {
-  for (const { quest } of activeQuests(s, ctx)) if (quest.goal.type === 'donate') bump(s, ctx, quest.id, quest.goal.count);
+  for (const { quest } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type === 'donate' && !g.speciesId && !g.regionId) bump(s, ctx, quest.id, g.count);
+  }
+}
+
+/** A fish got away on the line. */
+function onLoseQuests(s: GameState, ctx: Ctx, bite: FishBite): void {
+  for (const { quest } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'lose') continue;
+    if (g.locationId && g.locationId !== s.locationId) continue;
+    if (g.minCm && bite.lengthCm < g.minCm) continue;
+    bump(s, ctx, quest.id, g.count);
+  }
 }
 
 function onReleaseQuests(s: GameState, ctx: Ctx, r: Reveal): void {

@@ -7,16 +7,17 @@
  * knowledge never arrives as a toast.
  */
 import type { Content } from '../content/assemble';
-import type { Beat, LessonCond, Person, Quest, Remark, Reward, Topic } from '../content/schema';
+import type { Beat, LessonCond, Person, Quest, QuestGoal, Remark, Reward, Topic } from '../content/schema';
 export { SPEAKERS } from '../content/schema';
-import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, log } from './actions';
+import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, log, questMet, runningQuests } from './actions';
+import { dailyWord } from './daily';
 import { type Scope, condKey, holds } from './lessons';
-import type { GameState, PersonSave, QuestSave } from './state';
+import type { GameState, KeptFish, PersonSave, QuestSave } from './state';
 
 /** A scene to play: who is speaking, what it is, and its beats. */
 export interface SceneMsg {
   personId: string;
-  /** "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "topic:<id>", "again:<id>", "letter:<id>", "party:<region>". */
+  /** "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "given:<quest>", "topic:<id>", "again:<id>", "letter:<id>", "daily:<day>". */
   key: string;
   beats: Beat[];
   letter?: boolean;
@@ -42,6 +43,28 @@ export function currentQuest(s: GameState, content: Content, personId: string): 
     if (save?.state !== 'done') return { quest: q, save };
   }
   return null;
+}
+
+/** The fish that would go toward a `deliverFish` goal: from the basket and the larder. */
+export function fishFor(s: GameState, g: Extract<QuestGoal, { type: 'deliverFish' }>): KeptFish[] {
+  return [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.minCm || f.lengthCm >= g.minCm)).slice(0, g.count);
+}
+
+/** Errands whose fish goes to this person: carried in, it changes hands now, and the errand waits to be reported. */
+function handovers(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
+  const events: GameEvent[] = [];
+  for (const { quest } of runningQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'deliverFish' || g.to !== personId) continue;
+    const fish = fishFor(s, g);
+    if (fish.length < g.count) continue;
+    const give = new Set(fish.map((f) => f.uid));
+    s.creel = s.creel.filter((f) => !give.has(f.uid));
+    s.larder = s.larder.filter((f) => !give.has(f.uid));
+    questMet(s, ctx, quest.id);
+    if (quest.handover) events.push(hear(s, ctx, personId, `given:${quest.id}`, quest.handover));
+  }
+  return events;
 }
 
 /** The words of a scene as one line, for the log: what was said and thought, without who said it. */
@@ -83,7 +106,8 @@ function snapshot(s: GameState, ctx: Ctx, personId: string, last: 'talk' | 'visi
 export function remarkNow(s: GameState, ctx: Ctx, personId: string): Remark | null {
   const p = ctx.content.people[personId];
   const heard = s.people[personId]?.heard ?? [];
-  const ready = (p?.remarks ?? []).filter((r) => (!r.once || !heard.includes(`remark:${r.id}`)) && whenHolds(r.when, s, ctx, scopeOf(personId)));
+  const scope = scopeOf(personId);
+  const ready = (p?.remarks ?? []).filter((r) => (!r.once || !heard.includes(`remark:${r.id}`)) && whenHolds(r.when, s, ctx, scope) && !(r.unless && whenHolds(r.unless, s, ctx, scope)));
   return ready.sort((a, b) => b.priority - a.priority)[0] ?? null;
 }
 
@@ -95,18 +119,33 @@ export function topicsNow(s: GameState, ctx: Ctx, personId: string): Topic[] {
 /**
  * Opening a person, shop or market. Plays the first meeting, or else the best
  * remark that holds (one per visit), then the errand on offer if it has not
- * been heard. `remarks: false` after handing in an errand, within one visit.
+ * been heard. A fish handed over takes the visit's remark. `remarks: false`
+ * after handing in an errand, within one visit.
  */
 export function talk(s: GameState, ctx: Ctx, personId: string, opts: { remarks?: boolean } = {}): GameEvent[] {
   const p: Person | undefined = ctx.content.people[personId];
   if (!p) return [];
   const ps = personSave(s, personId);
   const events: GameEvent[] = [];
-  if (!ps.heard.includes('meet')) events.push(hear(s, ctx, personId, 'meet', p.meet));
+  const met = ps.heard.includes('meet');
+  if (!met) events.push(hear(s, ctx, personId, 'meet', p.meet));
   else if (opts.remarks !== false) {
+    // The word of the day comes first, once a day; it is not kept with what they have said.
+    if (p.daily) {
+      const w = dailyWord(s, ctx, personId, p.daily);
+      if (w && ps.daily?.day !== w.day) {
+        ps.daily = { day: w.day, line: w.beats[0].say! };
+        grantBeats(s, ctx, w.beats);
+        events.push({ type: 'scene', scene: { personId, key: `daily:${w.day}`, beats: w.beats } });
+      }
+    }
+  }
+  const given = handovers(s, ctx, personId);
+  if (met && opts.remarks !== false && !given.length) {
     const r = remarkNow(s, ctx, personId);
     if (r) events.push(hear(s, ctx, personId, `remark:${r.id}`, r.scene));
   }
+  events.push(...given);
   const cur = currentQuest(s, ctx.content, personId);
   if (cur && !cur.save && !ps.heard.includes(`offer:${cur.quest.id}`)) events.push(hear(s, ctx, personId, `offer:${cur.quest.id}`, cur.quest.offer));
   // "Since we last talked" counts from now.
@@ -120,8 +159,16 @@ export function ask(s: GameState, ctx: Ctx, personId: string, topicId: string): 
   const t = topicsNow(s, ctx, personId).find((x) => x.id === topicId);
   if (!t) return [];
   const key = `topic:${t.id}`;
-  if (s.people[personId]?.heard.includes(key) && t.again) return [{ type: 'scene', scene: { personId, key: `again:${t.id}`, beats: [{ say: t.again }] } }];
-  return [hear(s, ctx, personId, key, t.scene)];
+  const before = !!s.people[personId]?.heard.includes(key);
+  if (before && t.again) return [{ type: 'scene', scene: { personId, key: `again:${t.id}`, beats: [{ say: t.again }] } }];
+  const events: GameEvent[] = [hear(s, ctx, personId, key, t.scene)];
+  if (!before && t.reward) events.push(...applyReward(s, ctx, t.reward, ctx.content.people[personId].name));
+  // An errand that waits on this being asked.
+  for (const { quest } of runningQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type === 'heard' && g.personId === personId && g.topic === t.id) questMet(s, ctx, quest.id);
+  }
+  return events;
 }
 
 /** The player is leaving a place: "since your last visit" counts from now for the people there. */
@@ -197,6 +244,7 @@ export function heardLabel(content: Content, personId: string, key: string): str
   if (kind === 'meet') return 'When we met';
   if (kind === 'offer') return content.quests[id] ? `“${content.quests[id].title}”` : null;
   if (kind === 'done') return content.quests[id] ? `“${content.quests[id].title}”: done` : null;
+  if (kind === 'given') return content.quests[id] ? `“${content.quests[id].title}”: handed over` : null;
   if (kind === 'topic') return p?.topics.find((t) => t.id === id)?.label ?? null;
   if (kind === 'remark') {
     const r = p?.remarks.find((x) => x.id === id);
@@ -213,6 +261,7 @@ export function heardBeats(content: Content, personId: string, key: string): Bea
   if (kind === 'meet') return p?.meet ?? null;
   if (kind === 'offer') return content.quests[id]?.offer ?? null;
   if (kind === 'done') return content.quests[id]?.done ?? null;
+  if (kind === 'given') return content.quests[id]?.handover ?? null;
   if (kind === 'topic') return p?.topics.find((t) => t.id === id)?.scene ?? null;
   if (kind === 'remark') return p?.remarks.find((x) => x.id === id)?.scene ?? null;
   return null;

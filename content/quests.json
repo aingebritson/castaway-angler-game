@@ -4,7 +4,14 @@
     "personId": "alvarez",
     "order": 1,
     "title": "Earn your keep",
-    "offer": "Nobody here feeds a stranger twice. Catch five fish off the town pier and sell them to Delphine. Then we will talk about boats.",
+    "offer": [
+      {
+        "say": "Before I discuss boats with anybody, I like to watch them fish. It saves us both a great deal of embarrassment."
+      },
+      {
+        "say": "Five fish off the town pier, if you would be so kind. The pier costs nothing, and the fish under it are not proud."
+      }
+    ],
     "goal": {
       "type": "catchAny",
       "count": 5,
@@ -14,11 +21,14 @@
     "progressText": "Fish caught at the Town Pier",
     "done": [
       {
-        "say": "Good. You can fish. That is one more thing than most people who wash up here."
+        "say": "Five, and I watched three of them from my doorway. You did not once hook the pilings, which puts you ahead of most of this town."
       },
       {
-        "say": "Snook sit in the shadow line under the pier lamp after dark, facing the tide.",
+        "say": "When the lamp comes on over the pier, the snook lie along the edge of its shadow after dark, facing into the tide. My brother took a great many there.",
         "rumour": "snook-lights"
+      },
+      {
+        "say": "Come and see me about a boat when you have money in your pocket, and not one day before."
       }
     ],
     "reward": {
@@ -33,7 +43,14 @@
     "personId": "alvarez",
     "order": 2,
     "title": "A proper line",
-    "offer": "That braided coconut string will get you killed, or worse, laughed at. Buy a mono line from Marisol and show me.",
+    "offer": [
+      {
+        "say": "That coconut cord carried you across two days of open sea, and I would not insult it. I would, however, retire it."
+      },
+      {
+        "say": "Marisol sells a monofilament line on Front Street for one hundred and eighty dollars. Buy it, if you please, before a jack discovers what you are using."
+      }
+    ],
     "goal": {
       "type": "have",
       "item": "mono-line"
@@ -41,10 +58,10 @@
     "progressText": "Own a mono line",
     "done": [
       {
-        "say": "Now you look like you live here."
+        "say": "Clear line, properly spooled. You look like somebody who lives here now, rather than somebody visiting from a shipwreck."
       },
       {
-        "say": "Jacks tear into the bait in the harbour at first light. Throw something that flashes.",
+        "say": "At first light the jacks drive the bait against the harbour wall and tear into it. Throw anything that flashes into that and it will be eaten; I once lost a good hat.",
         "rumour": "jack-dawn"
       }
     ],
@@ -60,7 +77,14 @@
     "personId": "alvarez",
     "order": 3,
     "title": "Something that floats on purpose",
-    "offer": "I have a skiff in the yard that needs an owner. It is not free, but it is honest. Come back when it is yours.",
+    "offer": [
+      {
+        "say": "There is a skiff in my yard, twelve feet of cedar, built in Dangriga in 1979 for a schoolteacher who went to work in her for thirty years. The outboard is younger."
+      },
+      {
+        "say": "She costs nine hundred dollars and a little patience at the transom. She is not free, but she is honest, and she will take you to the creek, the reef and the Cut."
+      }
+    ],
     "goal": {
       "type": "have",
       "item": "skiff"
@@ -68,15 +92,18 @@
     "progressText": "Buy the skiff at the boatyard",
     "done": [
       {
-        "say": "She leaks a little at the transom. They all do. Mind the Cut on a falling tide."
+        "say": "There: I have signed her over to you. I wish you as many good years with her as the schoolteacher had, and fewer leaks."
       },
       {
-        "say": "Small tarpon roll in the creek bend at dawn. Small for a tarpon.",
+        "say": "In the creek bend at dawn the young tarpon roll. Young for a tarpon, which is to say longer than your leg.",
         "rumour": "creek-tarpon"
       },
       {
-        "say": "Bull sharks come right up the creek. They will swim up a river into fresh water, which few other sharks will do.",
+        "say": "Keep your hands in the boat up that creek. The bull sharks swim right up it into the fresh water, which very few sharks will do.",
         "rumour": "bull-creek"
+      },
+      {
+        "say": "And mind the Cut on a falling tide. She will go wherever you point her, but she will not argue with the sea on your behalf."
       }
     ],
     "reward": {
@@ -98,7 +125,17 @@
     "personId": "alvarez",
     "order": 4,
     "title": "The wreck",
-    "offer": "That island you came from. There was a ship on its reef, before your time and mine. With the skiff you could get out to her. Go and look; bring back the story.",
+    "offer": [
+      {
+        "say": "There is a wreck on the reef of the island you came from. You will have walked past her every day."
+      },
+      {
+        "say": "She was a turtling schooner, built in West Bay on Grand Cayman in 1931, and she went onto that reef in a September blow in 1946 with eleven men aboard."
+      },
+      {
+        "say": "I will not say her name; it is bad luck to name a wreck you have not seen. Take the skiff, read it on her bow, and come back."
+      }
+    ],
     "goal": {
       "type": "visit",
       "locationId": "beach"
@@ -106,18 +143,18 @@
     "progressText": "Sail back to Wreck Beach",
     "done": [
       {
-        "say": "So she is still there. And so is he, I suppose: the old barracuda off the point. Bring me whatever she gives up."
+        "say": "So the weed has left her name. I have known it since I was a boy, and I am glad that somebody has finally read it with their own eyes."
       },
       {
-        "say": "Tarpon stack up in the mouth of the Cut at dusk when the tide runs. Live bait or a plug.",
+        "say": "Tarpon stack up where the Cut meets the open sea at dusk, when the tide is running. Live bait or a plug, and do not stand up in the skiff when one jumps.",
         "rumour": "tarpon-cut"
       },
       {
-        "say": "Wahoo come past in the cool months, November to March, out in the blue water beyond the Cut.",
+        "say": "Out past the Cut, in the blue water, the wahoo come by from November to March. They are the fastest thing in the sea, and they know it.",
         "rumour": "wahoo-winter"
       },
       {
-        "say": "He hangs off the drop-off at Rocky Point, past where any island rod could reach.",
+        "say": "And off the point beside her lives the barracuda they call Old Ironjaw. He hangs off the Rocky Point drop-off, past where any island rod could reach.",
         "clue": "ironjaw:where"
       }
     ],
@@ -137,27 +174,35 @@
     "personId": "marisol",
     "order": 1,
     "title": "The dock fish",
-    "offer": "Start where everybody starts. Bring me word you have caught a gray snapper: they are under the pier, and they are cleverer than they look.",
+    "offer": [
+      {
+        "say": "Gray snapper, town pier. Median twenty-six centimetres, from 312 weigh slips."
+      },
+      {
+        "say": "Thirty or over and you’re on the board in chalk. Shrimp, light line, number-four hook: they see anything heavier."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "lutjanus-griseus",
-      "count": 1
+      "count": 1,
+      "minCm": 30
     },
-    "progressText": "Catch a gray snapper",
+    "progressText": "Catch a gray snapper of 30 cm or more",
     "done": [
       {
-        "say": "Shrimp, light line, patience. You are learning."
+        "say": "Over thirty: chalk. Bottom row, but it’s a row."
       },
       {
-        "say": "Hogfish root on the reef top in full daylight for shellfish and crabs. Crab is what they take.",
+        "say": "Hogfish root on the reef top in full daylight. Crab, every time: 212 slips and not one took a lure.",
         "rumour": "hogfish-crab"
       },
       {
-        "say": "Sink a trap by the mangrove roots with fish scraps and the blue crabs will crowd in.",
+        "say": "Blue crabs: trap by the mangrove roots, fish scraps inside. Overnight, eight to twelve crabs.",
         "rumour": "bluecrab-pot"
       },
       {
-        "say": "Troll a plug or a spoon fast for wahoo. They like it fast.",
+        "say": "Wahoo want a plug or a spoon trolled at seven knots. Slower, you’re feeding barracuda.",
         "rumour": "wahoo-plug"
       }
     ],
@@ -181,27 +226,35 @@
     "personId": "marisol",
     "order": 2,
     "title": "Something that pulls",
-    "offer": "You want to know what a rod is for? Hook a crevalle jack. They come into the harbour at first and last light.",
+    "offer": [
+      {
+        "say": "Crevalle jack, in the harbour at first light and last. Sixty centimetres puts you in chalk."
+      },
+      {
+        "say": "Pulls like a truck for two minutes, then like a smaller truck. Ten-pound line or don’t bother."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "caranx-hippos",
-      "count": 1
+      "count": 1,
+      "minCm": 60
     },
-    "progressText": "Catch a crevalle jack",
+    "progressText": "Catch a crevalle jack of 60 cm or more",
     "done": [
       {
-        "say": "Ha! Your arm hurts. Good. That is the feeling I sell."
+        "say": "Sixty-plus, and your forearm’s shaking. That’s the product."
       },
       {
-        "say": "Cero cut along the reef edge after the bait. A spoon, worked fast.",
+        "say": "Cero cut along the reef edge after the bait. Spoon, fast retrieve, two turns a second.",
         "rumour": "cero-spoon"
       },
       {
-        "say": "A dog snapper takes crab and small fish. Mind the fangs at the front of its jaw.",
+        "say": "Dog snapper take crab or small fish. Four fangs at the front; I’ve seen nine stitches from one.",
         "rumour": "dog-bait"
       },
       {
-        "say": "Nothing dead and nothing slow. A spoon, worked fast enough to flash.",
+        "say": "Old Ironjaw. Thirty years of other people’s lost tackle says one thing: a spoon, worked fast enough to flash, nothing dead and nothing slow.",
         "clue": "ironjaw:bait"
       }
     ],
@@ -227,7 +280,14 @@
     "personId": "marisol",
     "order": 3,
     "title": "Bait that swims",
-    "offer": "The serious fish want serious bait. Buy a cast net, throw it on the sardine school by the pier, and show me a live one.",
+    "offer": [
+      {
+        "say": "Bigger fish, bigger bait. Live sardines: the school sits off the town pier, mornings."
+      },
+      {
+        "say": "Cast net, three hundred dollars, six-foot radius. Throw it flat or you’re netting air."
+      }
+    ],
     "goal": {
       "type": "have",
       "item": "live-sardine"
@@ -235,18 +295,18 @@
     "progressText": "Net a live sardine",
     "done": [
       {
-        "say": "Now you are dangerous. Hook it through the nose and it swims for an hour."
+        "say": "Live one. Through the nose, it swims an hour; through the back, forty minutes."
       },
       {
-        "say": "A snook will look at a shrimp. It will rarely refuse a live sardine.",
+        "say": "Snook look at shrimp. Live sardine, they don’t refuse: nineteen out of twenty, on my slips.",
         "rumour": "snook-live"
       },
       {
-        "say": "Kingfish want a live bait, the bigger the better. They cut it in half and come back.",
+        "say": "Kingfish want live bait, the bigger the better. They cut it in half on the first pass and come back for the head.",
         "rumour": "king-live"
       },
       {
-        "say": "A cubera wants a live fish or a big crab, and it will run straight for the coral when it feels the hook.",
+        "say": "Cubera: live fish or a big crab. Feels the hook, runs for the coral, and eighty pounds of fish wins that race.",
         "rumour": "cubera-bait"
       }
     ],
@@ -264,7 +324,14 @@
     "personId": "marisol",
     "order": 4,
     "title": "Linesider",
-    "offer": "A snook of sixty centimetres. Under the lamp at night, or along the mangrove roots at dawn. I want to hear how it jumped.",
+    "offer": [
+      {
+        "say": "Snook, sixty centimetres. Under the pier lamp after dark, or the mangrove roots at dawn."
+      },
+      {
+        "say": "Sixty gets paint, not chalk. Board’s had a gap at sixty-plus since March 2019."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "centropomus-undecimalis",
@@ -274,14 +341,17 @@
     "progressText": "Catch a snook of 60 cm or more",
     "done": [
       {
-        "say": "Three jumps? They always tell me three. Take this; you have earned a real lure."
+        "say": "Three jumps? They always tell me three, and the slips say two point four."
       },
       {
-        "say": "A live bait, and a line you trust. Turn its head in the first three seconds or say goodbye.",
+        "say": "Paint, then. Take a plug: you’ve earned real hardware."
+      },
+      {
+        "say": "Black grouper at dusk: live bait, a line you trust. Turn its head in three seconds or it’s in the rock.",
         "rumour": "blackgrouper-dusk"
       },
       {
-        "say": "The giant groupers eat lobster and crab above all else. Put a crab on the bottom and hold on.",
+        "say": "Goliath grouper eat lobster and crab. Crab on the bottom, eighty-pound line, and hold on.",
         "rumour": "goliath-crab"
       }
     ],
@@ -304,7 +374,17 @@
     "personId": "tobias",
     "order": 1,
     "title": "Supper",
-    "offer": "My teeth are not what they were, but a yellowtail snapper, fresh, I can still manage. Bring me one.",
+    "offer": [
+      {
+        "say": "My teeth no good for conch no more, but a yellowtail snapper, fresh, I can still nyam. Bring me one."
+      },
+      {
+        "say": "Yellowtail on the reef, yellowtail at the Cut. Yellow on the tail and white in the pot."
+      },
+      {
+        "say": "Bring it, and I tell you a story. Bring two, and I tell you the true one."
+      }
+    ],
     "goal": {
       "type": "deliverFish",
       "speciesId": "ocyurus-chrysurus",
@@ -313,19 +393,22 @@
     "progressText": "Bring a yellowtail snapper",
     "done": [
       {
-        "say": "Ah. Sit. I will tell you about the black ones under the ledge."
+        "say": "Ah, sit, sit. Now I tell you about the black ones under the ledge."
       },
       {
-        "say": "The black ones live under the ledge at the reef edge and deeper. You will not see them. They see you.",
+        "say": "Black grouper live deep under the ledges, down where the reef fall away. You never see them, boy; they see you, every time.",
         "rumour": "blackgrouper-ledge"
       },
       {
-        "say": "Striped, pale and curious, at the reef edge. It comes to cut fish. It goes back, every time: there are too few left.",
+        "say": "The Nassau come up striped and pale and curious at the reef edge for cut fish. Put him back, boy, every one; too few left now.",
         "rumour": "nassau-edge"
       },
       {
-        "say": "There is a grouper as big as a cow in the deep water off the patch reef, under the ledges. Hardly anyone has seen one in years.",
+        "say": "Off the patch reef, deep under the ledges, lives a grouper big as a cow. I saw one in seventy-one, or seventy-two.",
         "rumour": "goliath-deep"
+      },
+      {
+        "say": "Now the story. There’s a fish at the Cut, boy, and my father knew him, and that’s all you get for one yellowtail."
       }
     ],
     "reward": {
@@ -342,7 +425,14 @@
     "personId": "tobias",
     "order": 2,
     "title": "The other shift",
-    "offer": "You young people fish in the sun and go home. Catch three fish after dark and tell me the sea is the same place.",
+    "offer": [
+      {
+        "say": "You young people fish in the sun and go home for supper. Sun go down, rod go down, boy go home."
+      },
+      {
+        "say": "Three fish after the sun is gone, and then come tell me the sea is the same place."
+      }
+    ],
     "goal": {
       "type": "catchAny",
       "count": 3,
@@ -352,22 +442,22 @@
     "progressText": "Fish caught at night",
     "done": [
       {
-        "say": "No. It is not the same place. Now you know."
+        "say": "No, not the same place. Now you know, and now you no sleep so good."
       },
       {
-        "say": "The Nassau gather to spawn on the winter moons, at a few points out on the reef. My father filled boats with them. Do not be my father.",
+        "say": "On the winter moons the Nassau gather to spawn at a few points on the reef, and men filled boats with them. Don’t you be those men.",
         "rumour": "nassau-winter"
       },
       {
-        "say": "The big kings show off the deep ledge and the channel mouth in spring, April into June.",
+        "say": "Spring, April into June, the big kings show off the deep ledge and the channel mouth. Kings in spring, boy, like the bells in Holy Week.",
         "rumour": "king-spring"
       },
       {
-        "say": "Dog snapper hunt the reef edge at night. You can tell them by the pale triangle under the eye.",
+        "say": "Dog snapper hunt the reef edge at night. Pale triangle under the eye: that’s how you know him in the lamp.",
         "rumour": "dog-night"
       },
       {
-        "say": "In the full glare of the day, when the shadows are shortest.",
+        "say": "And that barracuda in your pages, Ironjaw. He feed in the full glare, when the sun stand straight up and the shadows go shortest, and not one minute after.",
         "clue": "ironjaw:when"
       }
     ],
@@ -388,7 +478,14 @@
     "personId": "tobias",
     "order": 3,
     "title": "One for the wall",
-    "offer": "Any fool catches fish. Bring me word of a trophy: a fish big for its kind, any kind.",
+    "offer": [
+      {
+        "say": "Any fool catch a fish. Catch a fish so big the fish himself surprised, and bring me word."
+      },
+      {
+        "say": "A trophy, boy, any kind. Measure him twice and tell him once."
+      }
+    ],
     "goal": {
       "type": "catchAny",
       "count": 1,
@@ -398,19 +495,25 @@
     "progressText": "Catch a trophy-grade fish",
     "done": [
       {
-        "say": "Measure it twice and tell it once. That is how records are kept."
+        "say": "Now that’s a fish. Measure twice, tell once, and the record keep itself."
       },
       {
-        "say": "Permit ride the tide onto the shoulders of the Cut. Crab if you have it. And lead them well.",
+        "say": "Permit ride the tide up onto the shoulders of the Cut. Crab if you have it, boy, and lead him well, like a lady to a dance.",
         "rumour": "permit-cut"
       },
       {
-        "say": "Cubera snapper keep to the deep ledges at the reef edge. In spring and summer most of them go down the coast to spawn at a few reef points, at sunset after the full moons.",
+        "say": "Cubera keep to the deep ledges by the reef edge, boy. Spring and summer most go down the coast to spawn at sunset after the full moons, a few reef points only.",
         "rumour": "cubera-spawn"
       },
       {
-        "say": "Only at dusk, when the water goes copper.",
+        "say": "Now the fish at the Cut. Mama named him: Sundays my father went to see him instead of Mass, so she call him the only bishop your father ever go to see."
+      },
+      {
+        "say": "You want to meet the Bishop, you go at dusk, when the water turn copper like a penny in a glass. Only then.",
         "clue": "the-bishop:when"
+      },
+      {
+        "say": "Up the hill, Abena Castillo keep a wall of fish. Take her the next one like this, before Delphine sell it."
       }
     ],
     "reward": {
@@ -429,7 +532,14 @@
     "personId": "tobias",
     "order": 4,
     "title": "The silver king",
-    "offer": "There is one fish I never brought to the boat. You know which. Land a tarpon, let it go, and come and tell an old man what it felt like.",
+    "offer": [
+      {
+        "say": "Tarpon, silver king. Eat your bait, eat your line, eat your heart if you let him."
+      },
+      {
+        "say": "Land one, let him go, and come tell an old man what it feel like. I want to hear it from somebody who still has young arms."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "megalops-atlanticus",
@@ -438,15 +548,18 @@
     "progressText": "Land a tarpon",
     "done": [
       {
-        "say": "…Yes. That is what I thought it would be like. There is one more. I will tell Marisol to order you some real gear."
+        "say": "Yes. Yes, that’s how it feel: like holding a lamp post in a hurricane, and the lamp post angry."
       },
       {
-        "say": "A bull shark will take a cut fish off the end of the pier, if you are unlucky.",
+        "say": "And mind: a bull shark take a cut fish off the end of this pier, if you unlucky. Took my best knife in eighty-four, the fish and the knife.",
         "rumour": "bull-pier"
       },
       {
-        "say": "In the mouth of the Cut, where the bottom drops away to ink.",
+        "say": "The Bishop lie right where the Cut open up to the sea, where the bottom drop away to ink. My father put a line down there every Sunday for twenty years.",
         "clue": "the-bishop:where"
+      },
+      {
+        "say": "I tell Marisol to order you big-game gear. Something about you remind me of somebody, boy."
       }
     ],
     "reward": {
@@ -467,14 +580,31 @@
     "personId": "reyes",
     "order": 1,
     "title": "A tagged bonefish",
-    "offer": "I am Imani Reyes; I study the flats fish for the university. Bonefish move between these cayes and nobody knows quite how. Catch one and let it go, and tell me where. Here is how I tag them.",
+    "offer": [
+      {
+        "say": "Bonefish move between these cayes and the reef, and nobody knows quite how, and it drives me happily mad."
+      },
+      {
+        "say": "Catch one and let her go, and tell me where. Here: the tag goes in just under the dorsal fin, and she won’t feel more than a pinch."
+      }
+    ],
     "goal": {
       "type": "release",
       "speciesId": "albula-vulpes",
       "count": 1
     },
     "progressText": "Release a bonefish",
-    "done": "Good. That fish will turn up in someone's data in a year. Keep the kit. Bonefish you may sell, but a tarpon or anything else the law protects has to go back, and I pay for every one of those you tag and release.",
+    "done": [
+      {
+        "say": "Where was she, and what tide? Sorry: every answer is a line in the report."
+      },
+      {
+        "say": "Keep the kit. You can sell a bonefish, but a tarpon, or anything else the law protects, goes back, and I’ll pay you for every one you tag."
+      },
+      {
+        "say": "She’ll turn up in somebody’s data in a year, in Cozumel or Roatán, and we won’t know why, and it’ll be wonderful."
+      }
+    ],
     "reward": {
       "coins": 60,
       "items": [
@@ -489,21 +619,39 @@
     "id": "reyes-2",
     "personId": "reyes",
     "order": 2,
-    "title": "Night shift at the Cut",
-    "offer": "Fish move through the Cut on the tide, and the tide follows the moon. Fish it after dark, three fish, and note what the water is doing.",
+    "title": "The big tide",
+    "offer": [
+      {
+        "say": "Fish move through the Cut on the tide, and the tide follows the moon, and when the tides are big the whole channel runs like a river."
+      },
+      {
+        "say": "Three fish at the Cut on a big tide, in the days around the new moon or the full. Would you watch what the water does for me?"
+      }
+    ],
     "goal": {
       "type": "catchAny",
       "count": 3,
+      "distinct": false,
       "locationId": "the-cut",
-      "phase": "night"
+      "moon": [
+        7,
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
     },
-    "progressText": "Fish caught in the Cut after dark",
+    "progressText": "Fish caught at the Cut around a new or full moon",
     "done": [
       {
-        "say": "Interesting. The big tides run hardest there. Tobias will tell you a story about that; it is mostly true."
+        "say": "Three on a big tide, and did you feel the skiff swing when the water turned? Everybody does, the first time."
       },
       {
-        "say": "On the big tides: the days either side of a full moon or a new one.",
+        "say": "Tobias will tell you a story about that tide. Most of it is even true."
+      },
+      {
+        "say": "And the old tarpon, the Bishop, who carries my mother’s oldest tag: every sighting we have is on the big tides, the days either side of a full moon or a new one.",
         "clue": "the-bishop:moon"
       }
     ],
@@ -519,7 +667,14 @@
     "personId": "reyes",
     "order": 3,
     "title": "Silver king",
-    "offer": "Tarpon are the hardest fish to study and the easiest to love. Tag one for me. Anywhere.",
+    "offer": [
+      {
+        "say": "Tarpon are the hardest fish there is to study and the easiest to love. They can live sixty years, and we don’t know where they spend most of them."
+      },
+      {
+        "say": "Tag one for me, anywhere. Just under the dorsal, quickly, and keep her in the water while you do it."
+      }
+    ],
     "goal": {
       "type": "release",
       "speciesId": "megalops-atlanticus",
@@ -528,10 +683,13 @@
     "progressText": "Tag and release a tarpon",
     "done": [
       {
-        "say": "Every tarpon tagged in this country is in a database, and now so is yours. And since you asked about the Bishop, every account of him agrees on the bait."
+        "say": "Every tarpon tagged in this country goes in the database, and now yours is in there too, with your name beside her."
       },
       {
-        "say": "He has refused every fly and feather ever thrown at him. A live sardine, or a big plug.",
+        "say": "Since everybody asks about the Bishop: my mother tagged him in 1998, and fishermen have seen the streamer in nineteen different years since."
+      },
+      {
+        "say": "Every one of them agrees on the bait. He has refused every fly and feather ever thrown at him: a live sardine, or a big plug.",
         "clue": "the-bishop:bait"
       }
     ],
@@ -547,14 +705,28 @@
     "personId": "reyes",
     "order": 4,
     "title": "The grouper count",
-    "offer": "Nassau grouper were the commonest big fish on this reef. Now we count them one at a time. If you catch one, measure it, release it, and tell me.",
+    "offer": [
+      {
+        "say": "Nassau grouper were the commonest big fish on this reef when my mother started. Now we count them one at a time, almost by name."
+      },
+      {
+        "say": "If you catch one, would you measure her, release her and tell me exactly where? Every single one changes the count."
+      }
+    ],
     "goal": {
       "type": "release",
       "speciesId": "epinephelus-striatus",
       "count": 1
     },
     "progressText": "Release a Nassau grouper",
-    "done": "One more than last year's count. That is the best news I have had all month.",
+    "done": [
+      {
+        "say": "One more than last year’s count, and that is the best news I’ve had all month. I had a grant renewal this month."
+      },
+      {
+        "say": "I’m going to ring my mother. She’ll pretend it isn’t a big deal, and then she’ll ring everybody she knows."
+      }
+    ],
     "reward": {
       "coins": 300
     }
@@ -564,7 +736,14 @@
     "personId": "alvarez",
     "order": 5,
     "title": "Further than the reef",
-    "offer": "A man came through last month off a freighter from Belém. He said there is a river in Brazil the colour of coffee, with fish in it that tow canoes. You have the look of someone who would go. Get yourself a proper reel first, and I will find you a berth.",
+    "offer": [
+      {
+        "say": "A man came through last month off a freighter from Belém. He told me about a river in Brazil the colour of strong coffee, with fish in it that tow canoes."
+      },
+      {
+        "say": "You have the face of somebody who would go. Buy a proper reel from Marisol first, and I will find you a berth."
+      }
+    ],
     "goal": {
       "type": "have",
       "item": "spinning-reel"
@@ -572,11 +751,14 @@
     "progressText": "Own a spinning reel",
     "done": [
       {
-        "say": "Good. I have written to a cousin of a cousin. The passage is on my board whenever you have the coins. Bring me back a story."
+        "say": "Good. I have written to the cousin of a cousin in Belém, and the passage is on my board whenever you have two thousand five hundred dollars."
       },
       {
-        "say": "There is a fish in the Amazon lakes so big it has to come up for air every quarter of an hour. Watch for the swirl, and cast to it.",
+        "say": "He said there are fish in the lakes there so big they must come up for air every quarter of an hour. Watch for the swirl, he said, and cast to it.",
         "rumour": "arapaima-air"
+      },
+      {
+        "say": "Bring me back a story, if you would. I have sold boats to half of this coast, and I have never once left it."
       }
     ],
     "reward": {
@@ -587,6 +769,159 @@
       "flags": [
         "riverPassage"
       ]
+    }
+  },
+  {
+    "id": "delphine-1",
+    "personId": "delphine",
+    "order": 1,
+    "title": "Market day",
+    "offer": [
+      {
+        "say": "The restaurants want fish that were swimming this morning, not fish that’ve sat in your basket thinking about life."
+      },
+      {
+        "say": "Bring me five you caught today and sell them to me today. Fresh is money, and I don’t pay for tired fish."
+      }
+    ],
+    "goal": {
+      "type": "sell",
+      "count": 5,
+      "sameDay": true
+    },
+    "progressText": "Sell Delphine fish caught the same day",
+    "done": [
+      {
+        "say": "Bright in the eye, every one. Now the Sea Breeze can stop ringing me every hour about its snapper."
+      },
+      {
+        "say": "Here’s a little extra for being quick. Next time it’s market price, and market price for jack today is a dollar fifty."
+      }
+    ],
+    "reward": {
+      "coins": 30
+    }
+  },
+  {
+    "id": "delphine-2",
+    "personId": "delphine",
+    "order": 2,
+    "title": "Chalk and slate",
+    "offer": [
+      {
+        "say": "You’ve seen my board? The restaurants chalk what they want and pay double for it, and half the time nobody fills it and I have to hear them complain."
+      },
+      {
+        "say": "Fill three orders off that board for me. Read it every morning, because it changes with the moon and with the cook’s mood, which is worse."
+      }
+    ],
+    "goal": {
+      "type": "orders",
+      "count": 3
+    },
+    "progressText": "Fill orders from the board by Delphine’s stall",
+    "done": [
+      {
+        "say": "Three! The Sea Breeze, Miss Rosa’s, and that Italian on the point who thinks I don’t know he’s from Belmopan."
+      },
+      {
+        "say": "You’re good for business, you know that? People come to see the raft and stay to buy fish, and barracuda’s a dollar today."
+      }
+    ],
+    "reward": {
+      "coins": 80
+    }
+  },
+  {
+    "id": "delphine-3",
+    "personId": "delphine",
+    "order": 3,
+    "title": "Sunday lunch",
+    "offer": [
+      {
+        "say": "Now listen. Alvarez won’t sell you that sloop because it’s for Lucía, and Lucía told me herself, over this counter, that she’d sooner swim to Mexico."
+      },
+      {
+        "say": "She wants to study in Mexico City, and she’s too scared of her uncle to say it. So we’re going to tell him, over lunch."
+      },
+      {
+        "say": "Bring Alvarez a black grouper, a good one, off the patch reef. And leave the talking to me."
+      }
+    ],
+    "goal": {
+      "type": "deliverFish",
+      "speciesId": "mycteroperca-bonaci",
+      "count": 1,
+      "to": "alvarez"
+    },
+    "progressText": "Take Mr Alvarez a black grouper",
+    "done": [
+      {
+        "say": "Well? He’s selling, of course he’s selling: I’ve known that man since he had milk teeth, and he’s never once won an argument with me."
+      },
+      {
+        "say": "He’ll put the money towards Mexico City for her, and he’ll pretend it was his idea, and we’ll all let him."
+      },
+      {
+        "say": "Here’s for the grouper. Black grouper’s four dollars a pound and I paid you five, so don’t say I never did anything for you."
+      }
+    ],
+    "handover": [
+      {
+        "say": "A black grouper. This is extremely kind of you, and I am immediately suspicious."
+      },
+      {
+        "say": "Sit down, Ignacio, and eat your fish. I’ll talk.",
+        "who": "delphine"
+      },
+      {
+        "think": "She talked and he ate. By the time the plate was clean he had stopped arguing, and was looking out at the harbour."
+      },
+      {
+        "say": "Mexico City. She never said one word to me."
+      },
+      {
+        "say": "She said it to me every Tuesday for two years. You only had to come and buy a fish.",
+        "who": "delphine"
+      }
+    ],
+    "reward": {
+      "coins": 60
+    }
+  },
+  {
+    "id": "delphine-4",
+    "personId": "delphine",
+    "order": 4,
+    "title": "The one that got away",
+    "offer": [
+      {
+        "say": "Here’s what I want, and you’ll think I’m crazy. I want you to lose a fish, a big one, off the town pier, where everybody can see."
+      },
+      {
+        "say": "A fish on my scale is worth what it weighs. A fish that got away is worth a story, and a story I can sell for weeks."
+      }
+    ],
+    "goal": {
+      "type": "lose",
+      "count": 1,
+      "locationId": "town-pier",
+      "minCm": 60
+    },
+    "progressText": "Lose a fish of 60 cm or more off the Town Pier",
+    "done": [
+      {
+        "say": "Eh-heh! Four people came by this morning to tell me about your fish, and it was a different fish every time, and one had it pulling down the pier."
+      },
+      {
+        "say": "Marisol wants the line test, and Tobias says it’s the biggest he’s seen since sixty-eight. Reyes wants to know if it had a tag."
+      },
+      {
+        "say": "You’ve given this town a month of talk, pickney. Here: that’s worth more than any fish I ever weighed."
+      }
+    ],
+    "reward": {
+      "coins": 100
     }
   },
   {
@@ -1125,7 +1460,14 @@
     "personId": "castillo",
     "order": 1,
     "title": "One of each kind",
-    "offer": "Bring me a fresh fish the museum does not have yet, and give it to me here. Then I will show you how to keep the next one yourself.",
+    "offer": [
+      {
+        "say": "Bring me a fresh fish the museum does not have yet, and give it to me here, in person. I should like to see your face when it goes on the shelf."
+      },
+      {
+        "say": "After that I will show you how to keep the next one yourself, wherever you happen to be standing."
+      }
+    ],
     "goal": {
       "type": "donate",
       "count": 1
@@ -1133,10 +1475,13 @@
     "progressText": "Donate a fresh fish at the museum",
     "done": [
       {
-        "say": "There: number one. Now take these. Jars, salt and labels."
+        "say": "There: accession number forty-two, the first since June 2014. I shall write the label tonight."
       },
       {
-        "say": "Preserve a fish where you catch it and it is the museum's at once. You need not carry it here. I will write when I have unpacked it."
+        "say": "Take these: jars, salt and labels. A fish preserved where you land it belongs to the museum that moment, and you need not carry it up the hill."
+      },
+      {
+        "say": "I will write to you when I have unpacked each one. I write a great many letters, and hardly anybody writes back."
       }
     ],
     "reward": {
@@ -1145,6 +1490,147 @@
           "item": "specimen-kit",
           "qty": 1
         }
+      ]
+    }
+  },
+  {
+    "id": "castillo-2",
+    "personId": "castillo",
+    "order": 2,
+    "title": "The cracked jar",
+    "offer": [
+      {
+        "say": "Three of his jars have cracked. The worst held a gray snapper, and its label says town pier, June 17, and nothing else."
+      },
+      {
+        "say": "Would you replace that specimen for me? Preserve a gray snapper, and I will put his label beside yours."
+      }
+    ],
+    "goal": {
+      "type": "donate",
+      "count": 1,
+      "speciesId": "lutjanus-griseus"
+    },
+    "progressText": "Give the museum a gray snapper",
+    "done": [
+      {
+        "say": "Thank you. Yours is on the left and his label is on the right, and between them lie some fifty years of the same fish off the same pier."
+      },
+      {
+        "say": "Look at the label: June 17. Look at the seven, with a bar through the middle like a small belt."
+      },
+      {
+        "say": "Nobody on this coast writes a seven like that, and nobody ever did, except him. I would know his hand anywhere."
+      }
+    ],
+    "reward": {
+      "coins": 80
+    }
+  },
+  {
+    "id": "castillo-3",
+    "personId": "castillo",
+    "order": 3,
+    "title": "His room",
+    "offer": [
+      {
+        "say": "I keep a room for him at the back. It has his hooks, his labels and a chair, and it ought to have the island he came from."
+      },
+      {
+        "say": "Five kinds of fish from Castaway Island, preserved, for his room. You are the only other person who has fished there and come back."
+      }
+    ],
+    "goal": {
+      "type": "donate",
+      "count": 5,
+      "regionId": "castaway-island"
+    },
+    "progressText": "Five kinds from Castaway Island in the museum",
+    "done": [
+      {
+        "say": "Five, in the order of his labels: point, lagoon, reef, channel. He always wrote a place first, and then a fish."
+      },
+      {
+        "say": "I sat in his room for an hour yesterday with the door shut. For the first time it felt like a room, and not a cupboard."
+      }
+    ],
+    "reward": {
+      "coins": 150
+    }
+  },
+  {
+    "id": "castillo-4",
+    "personId": "castillo",
+    "order": 4,
+    "title": "The schooner’s bell",
+    "offer": [
+      {
+        "say": "Mr Alvarez tells me you have seen the schooner and read her name. He tells me very little, as a rule, so I paid attention."
+      },
+      {
+        "say": "Her bell should still be with her, in the weed by the bow. Bring it up, and the museum will have one thing of hers as well as his."
+      }
+    ],
+    "goal": {
+      "type": "deliver",
+      "item": "ships-bell",
+      "qty": 1
+    },
+    "progressText": "Bring up the schooner’s bell from Wreck Beach",
+    "done": [
+      {
+        "say": "Brass, under all of that. I shall clean it myself, slowly, over the winter."
+      },
+      {
+        "say": "Eleven men heard this bell every watch, and one of them came ashore. I am going to hang it by his room, and I shall not ring it."
+      },
+      {
+        "say": "I have one more thing to ask of you. It is the most difficult, and it is not mine to give."
+      }
+    ],
+    "reward": {
+      "coins": 250
+    }
+  },
+  {
+    "id": "castillo-5",
+    "personId": "castillo",
+    "order": 5,
+    "title": "The tin",
+    "offer": [
+      {
+        "say": "When he died, Tobias kept one thing back: a tobacco tin, and he has refused it to me every spring since 1991."
+      },
+      {
+        "say": "He has never opened it and never quite said no; he talks about groupers instead. Would you ask him for me?"
+      }
+    ],
+    "goal": {
+      "type": "heard",
+      "personId": "tobias",
+      "topic": "the-tin"
+    },
+    "progressText": "Ask Old Tobias about the tin",
+    "done": [
+      {
+        "say": "He gave it to you. Of course he did; I should have seen that coming thirty-five years ago."
+      },
+      {
+        "think": "We opened it together on her desk. Inside was one folded sheet, soft as cloth, in the hand with the crossed sevens."
+      },
+      {
+        "say": "A list. Fish that beat him, he has written: a barracuda off the point by the wreck, and the old tarpon at the Cut."
+      },
+      {
+        "say": "Then, under a line, fish he only heard of. A gold one with a fist on its head, in a coffee-coloured river, from a Brazilian cook in 1953."
+      },
+      {
+        "say": "There are more lines below that, in pencil, too faint for me. It is his, and so it is yours; I ask only to copy it for his room."
+      }
+    ],
+    "reward": {
+      "flags": [
+        "theList"
       ]
     }
   }

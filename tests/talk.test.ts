@@ -21,7 +21,7 @@ const ctx: Ctx = { content, now: NOW, deviceTz: 'America/Chicago' };
 const at = (now: number): Ctx => ({ ...ctx, now });
 
 const GRUNT = 'haemulon-plumierii';
-// Delphine has no errands, so only what a test gives her is said.
+// Delphine's remarks and topics are cleared, so only what a test gives her is said (and her first errand's offer).
 const DELPHINE = 'delphine';
 const delphine = content.people[DELPHINE];
 
@@ -142,7 +142,7 @@ describe('talking to people', () => {
   it('the first meeting takes the visit: a remark waits for the next', () => {
     const s = arrive();
     delphine.remarks = [remark('hello-again', [[]])];
-    expect(keys(talk(s, ctx, DELPHINE))).toEqual(['meet']);
+    expect(keys(talk(s, ctx, DELPHINE)).filter((k) => !k.startsWith('offer:'))).toEqual(['meet']);
     expect(keys(talk(s, ctx, DELPHINE))).toEqual(['remark:hello-again']);
   });
 
@@ -203,7 +203,9 @@ describe('talking to people', () => {
     const [scene] = scenes(events);
     expect(scene.key).toBe('done:alvarez-1');
     const beat = scene.beats.find((b) => b.rumour === 'snook-lights')!;
-    expect(beat.say).toBe(content.rumours['snook-lights'].text);
+    // Said in Alvarez's own words, not the guide's.
+    expect(beat.say).not.toBe(content.rumours['snook-lights'].text);
+    expect(beat.say).toMatch(/snook/);
     expect(stampFor(s, content, beat)).toBe('Field guide: a fish not yet caught, where and when');
     const toasts = events.flatMap((e) => (e.type === 'toast' ? [e.text] : []));
     expect(toasts).toEqual([`${content.people.alvarez.name} pays you 40 coins.`]);

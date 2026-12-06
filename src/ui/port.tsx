@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Hotspot } from '../content/schema';
 import { formatLength } from '../sim/catch';
-import { has } from '../state/actions';
+import { has, sunAt } from '../state/actions';
 import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
 import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
 import { ask, heardBeats, heardLabel, talk, topicsNow } from '../state/talk';
@@ -27,7 +27,10 @@ function PersonBlock({ personId }: { personId: string }) {
   const c = store.content;
   const p = c.people[personId];
   const cur = currentQuest(s, c, personId);
-  const idle = p.idle[(Math.floor(s.lastSeen / 60_000) + personId.length) % p.idle.length];
+  // Their word of the day stays at the top all that day.
+  const daily = s.people[personId]?.daily;
+  const today = daily && sunAt(store.ctx(), p.locationId).local.dayKey;
+  const idle = daily && daily.day === today ? daily.line : p.idle[(Math.floor(s.lastSeen / 60_000) + personId.length) % p.idle.length];
   const topics = topicsNow(s, store.ctx(), personId);
   const heard = s.people[personId]?.heard ?? [];
   const said = heard.map((key) => ({ key, label: heardLabel(c, personId, key) })).filter((x) => x.label).reverse();
@@ -50,7 +53,7 @@ function PersonBlock({ personId }: { personId: string }) {
       );
     } else {
       const ready = questReady(s, quest);
-      if (ready) line = 'Well? Tell me.';
+      if (ready) line = p.ready ?? 'Well? Tell me.';
       box = (
         <div class="detail">
           <b>{quest.title}</b>
@@ -166,7 +169,8 @@ function Shop({ shopId, onClose }: { shopId: string; onClose(): void }) {
             <div class="grow">
               <div class="t">{it.name} {!e.once && (s.inventory[e.item] ?? 0) > 0 && <span class="muted">· have {s.inventory[e.item]}</span>}</div>
               <div class="d">{it.desc}{stat ? ` ${stat}.` : ''}</div>
-              {locked && <div class="d muted">Needs the {c.items[e.requiresItem!].name.toLowerCase()} first.</div>}
+              {locked && e.requiresItem && !has(s, e.requiresItem) && <div class="d muted">Needs the {c.items[e.requiresItem].name.toLowerCase()} first.</div>}
+              {locked && !e.requiresItem && <div class="d muted">Not for sale.</div>}
             </div>
             {owned ? <span class="pill large">Owned</span> : locked ? <button class="btn small alt" disabled>◉ {e.price}</button> : (
               <div class="row">

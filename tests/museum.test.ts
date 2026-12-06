@@ -164,7 +164,8 @@ describe('saves from before the kit', () => {
     expect(checkLetters(m, ctx)).toEqual([]);
     expect(m.coins).toBe(coins);
     // She has met the player, and the party was then.
-    expect(talk(m, ctx, 'castillo').filter((e) => e.type === 'scene')).toEqual([]);
+    const keys = talk(m, ctx, 'castillo').flatMap((e) => (e.type === 'scene' ? [e.scene.key] : []));
+    expect(keys.filter((k) => k === 'meet' || k.startsWith('remark:party'))).toEqual([]);
   });
 
   it('a save that never donated is left alone', () => {

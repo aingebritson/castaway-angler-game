@@ -12,10 +12,10 @@
     ],
     "scene": [
       {
-        "say": "You have been carrying specimens to me the hard way. Here are jars, salt and labels."
+        "say": "You have been carrying specimens up the hill the hard way, which I appreciate, though the fish do not. I enclose jars, salt and labels."
       },
       {
-        "say": "Preserve a fish where you catch it and it is the museum's at once. One of each kind."
+        "say": "A fish preserved where it is landed becomes the museum’s that moment. Label it with the place and the month, as he did, and I will do the rest."
       }
     ],
     "reward": {
@@ -40,10 +40,10 @@
     ],
     "scene": [
       {
-        "say": "Your first jar arrived. The salt held, and the label is in a good hand."
+        "say": "Your first jar arrived on the mail boat. The salt held, the seal held, and the label is in a clear hand."
       },
       {
-        "say": "It has a place on the shelf already. Keep them coming."
+        "say": "It is on the shelf beside a hogfish from March 1991. They seem to get on."
       }
     ]
   },
@@ -60,13 +60,13 @@
     ],
     "scene": [
       {
-        "say": "The Castaway Island wing is finished. Every kind, one of each, on the shelves. Here is what the museum owes you."
+        "say": "The Castaway Island wing is complete: every kind he jarred, and some he never managed. I enclose seven hundred and twenty dollars, which is what the museum owes you."
       },
       {
-        "say": "People come to see a finished wing, and they talk. One of them told me about Old Ironjaw. I wrote it down for you."
+        "say": "A man came to see it on Saturday who had fished out there in 1968, and he told me about Old Ironjaw while I wrote it down."
       },
       {
-        "say": "In the cool months, November to March, and never in the heat.",
+        "say": "In the cool months, November to March, and never in the heat, he said. He was very certain of it, and he was ninety-one.",
         "clue": "ironjaw:season"
       }
     ],
@@ -87,13 +87,13 @@
     ],
     "scene": [
       {
-        "say": "The Cayes wing is finished. Every kind, one of each, on the shelves. Here is what the museum owes you."
+        "say": "The Cayes wing is complete, and I enclose one thousand two hundred dollars. I counted it twice; I always count twice."
       },
       {
-        "say": "People come to see a finished wing, and they talk. One of them told me about the Bishop. I wrote it down for you."
+        "say": "Everybody in town came to see it, and Mrs Usher, who is eighty-four, told me the one thing about the Bishop her late husband always swore by."
       },
       {
-        "say": "In the months the mangoes drop: June, July and August.",
+        "say": "In the months the mangoes drop: June, July and August. In fifty-three years of looking, she said, he never once saw him in another month.",
         "clue": "the-bishop:season"
       }
     ],
@@ -114,18 +114,112 @@
     ],
     "scene": [
       {
-        "say": "The Rio Negro wing is finished. Every kind, one of each, on the shelves. Here is what the museum owes you."
+        "say": "The Rio Negro wing is complete, which I never expected to write. The museum owes you one thousand three hundred and twenty dollars, enclosed."
       },
       {
-        "say": "People come to see a finished wing, and they talk. One of them told me about Old Gold. I wrote it down for you."
+        "say": "A sailor off a Brazilian freighter came to see it, of all people, and when he saw your tucunaré he described Old Gold to me."
       },
       {
-        "say": "As the water drops and then lies low, September to November, when the lagoon is cut off and crowded.",
+        "say": "When the river falls and stays low, from September to November, and the lagoon is cut off and crowded. He drew me a map of it on a napkin.",
         "clue": "old-gold:season"
       }
     ],
     "reward": {
       "coins": 1320
     }
+  },
+  {
+    "id": "alvarez-river",
+    "from": "alvarez",
+    "when": [
+      [
+        {
+          "type": "visited",
+          "region": "rio-negro"
+        },
+        {
+          "type": "away",
+          "days": 2
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "I trust this finds you by way of a freighter, a riverboat built on the Clyde in 1958, and a man my cousin’s cousin describes as reliable when sober."
+      },
+      {
+        "say": "The yard is quiet. Tobias asks after you every morning, which he pretends is about the weather, and Delphine has told your story so often it now includes a shark."
+      },
+      {
+        "say": "Write when you have a story. I have never been further than Belize City, so write as if I were a child."
+      }
+    ]
+  },
+  {
+    "id": "tobias-river",
+    "from": "tobias",
+    "when": [
+      [
+        {
+          "type": "visited",
+          "region": "rio-negro"
+        },
+        {
+          "type": "away",
+          "days": 7
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Delphine write this down for me, so if the spelling bad, blame her. River water, sea water, same rule, boy; you know the one."
+      },
+      {
+        "say": "The old fish at the Cut rolled last week at dusk, in copper water, with nobody to see but me. I tell him you coming back, and he don’t care."
+      },
+      {
+        "say": "Come home before the mangoes drop."
+      }
+    ]
+  },
+  {
+    "id": "alvarez-reply",
+    "from": "alvarez",
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "bene-1",
+          "done": true
+        },
+        {
+          "type": "away",
+          "days": 14
+        }
+      ],
+      [
+        {
+          "type": "quest",
+          "quest": "bene-1",
+          "done": true
+        },
+        {
+          "type": "quest",
+          "quest": "bene-2",
+          "done": true
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Your letter came on the mail boat, three days late because her engine is older than I am. I have read it four times, and Tobias has had it read to him twice."
+      },
+      {
+        "say": "A coffee river, an old fisherman of sixty years’ standing, and something gold in a lagoon mouth. Tobias went very quiet at the last part."
+      },
+      {
+        "say": "He says the gold fish is an old story on this coast, older than you would think. He would say no more than that, which for Tobias is a great deal."
+      }
+    ]
   }
 ]

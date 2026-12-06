@@ -208,6 +208,16 @@ function fromCond(content: Content, c: LessonCond): Known {
       return known({ regions: [regionOfLoc(c.location)].filter(Boolean) as string[] });
     case 'since':
       return fromCond(content, c.cond);
+    case 'count': {
+      // "landed:<legend>" and "lost:<legend>": the player has had the legend on the line.
+      const [kind, id] = c.key.split(':');
+      return known({ legends: (kind === 'landed' || kind === 'lost') && content.legendaries[id] ? [id] : [] });
+    }
+    case 'pages': {
+      // The pages found by then, and every legend they name.
+      const read = content.pages.filter((p) => p.order <= c.min).map((p) => p.text).join(' ');
+      return known({ legends: Object.values(content.legendaries).filter((l) => legendNames(l.name).some((n) => mentions(read, n))).map((l) => l.id) });
+    }
     default:
       return known();
   }
@@ -244,6 +254,14 @@ export function gatherLines(content: Content): Line[] {
     const base = self(p.id);
     scene(p.id, p.meet, `person ${p.id} meet`, base);
     p.idle.forEach((t) => out.push({ speaker: p.id, text: t, where: `person ${p.id} idle`, known: base }));
+    if (p.ready) out.push({ speaker: p.id, text: p.ready, where: `person ${p.id} ready`, known: base });
+    // Word-of-the-day templates, with their slots as plain words.
+    if (p.daily) {
+      const plain = (t: string) => t.replace(/\{(\w+)\}/g, (_, k: string) => k.toLowerCase());
+      for (const [kind, list] of [['big', p.daily.big], ['small', p.daily.small], ['rumour', p.daily.rumour]] as const) {
+        list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base }));
+      }
+    }
     for (const r of p.remarks) scene(p.id, r.scene, `person ${p.id} remark ${r.id}`, fromWhen(content, base, r.when));
     for (const t of p.topics) {
       const k = fromWhen(content, base, t.when);
@@ -255,6 +273,10 @@ export function gatherLines(content: Content): Line[] {
     for (const q of content.questsByPerson[p.id] ?? []) {
       const offer = merge(merge(known(), base), before);
       scene(p.id, q.offer, `quest ${q.id} offer`, offer);
+      // A fish taken to someone else: they speak when it changes hands.
+      if (q.handover && q.goal.type === 'deliverFish' && q.goal.to) {
+        scene(q.goal.to, q.handover, `quest ${q.id} handover`, merge(merge(known(), offer), known({ people: [q.goal.to] })));
+      }
       scene(p.id, q.done, `quest ${q.id} done`, merge(merge(known(), offer), afterQuest(content, q.id, true)));
       merge(before, afterQuest(content, q.id, true));
     }

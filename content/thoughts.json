@@ -358,7 +358,7 @@
     "order": 20,
     "regionId": "castaway-island",
     "lines": [
-      "“Not with this gear. Not on this island.”",
+      "Not with that gear, they wrote, and not on that island.",
       "They were not giving up. They were getting ready to go.",
       "Then so am I."
     ],
@@ -429,7 +429,7 @@
     "regionId": "castaway-island",
     "lines": [
       "Everything is ready. I walked the whole island one last time.",
-      "I will miss the point at sunset. I will not miss the striped thieves.",
+      "I will miss the evenings on the rocks. I will not miss the striped thieves.",
       "When in doubt, cast off."
     ],
     "when": [
@@ -519,7 +519,7 @@
     "order": 28,
     "regionId": "belize-cayes",
     "lines": [
-      "Alvarez says Delphine chalks orders on a board by her stall: a restaurant wanting snapper, a man wanting a jack for his daughter’s wedding.",
+      "There is a board by Delphine’s stall with orders chalked on it: a restaurant wanting snapper, a man wanting a jack for his daughter’s wedding.",
       "They pay better than the market, if you have the right fish on the day."
     ],
     "when": [
@@ -555,14 +555,14 @@
     "order": 30,
     "regionId": "belize-cayes",
     "lines": [
-      "Over the yellowtail I showed Tobias the pages from the bottles. He read the first one twice, holding it at arm’s length.",
-      "“I knew a man who made his sevens like that,” he said. Then he talked about groupers for an hour, and would not say any more."
+      "Tobias has not mentioned the pages since. When I fish the pier now, he watches my hands instead of my float.",
+      "I do not think he knows he is doing it."
     ],
     "when": [
       [
         {
           "type": "quest",
-          "quest": "tobias-1",
+          "quest": "tobias-2",
           "done": true
         }
       ]
@@ -591,8 +591,8 @@
     "order": 32,
     "regionId": "belize-cayes",
     "lines": [
-      "Tobias says there is a museum up the hill, and a woman there, Abena Castillo, who keeps a wall of fish.",
-      "“Bring her the next one like that,” he said. “Before you sell it.”"
+      "Tobias says there is a museum up the hill, kept by a woman called Abena Castillo, with a wall of fish.",
+      "He said her name the way you mention a neighbour you have been arguing with for thirty years."
     ],
     "when": [
       [
@@ -609,8 +609,8 @@
     "order": 33,
     "regionId": "belize-cayes",
     "lines": [
-      "Her name is still on the bow under the weed. The rod I found in the wrack on the first morning was hers: the ship’s rod, the pages called it.",
-      "When I told Tobias the name he sat down on the pier and said nothing for a long while."
+      "Her name is still on the bow under the weed. I read it twice to be sure.",
+      "The rod I found in the wrack on the first morning was hers: the ship’s rod. He left it on the beach for the next one, and that was me."
     ],
     "when": [
       [
@@ -793,6 +793,102 @@
           "type": "quest",
           "quest": "bene-1",
           "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "sevens",
+    "order": 43,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Castillo’s raft man crossed his sevens, like a small belt. I went through the pages again by the lamp: Day 27, Day 71, every seven with its belt.",
+      "Tobias knew from the first page he read, I think. He just would not say."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "castillo-2",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-sloop",
+    "order": 44,
+    "regionId": "belize-cayes",
+    "lines": [
+      "Alvarez walked me out to the shed and put his hand on the sloop’s bow, the way you would touch a horse.",
+      "“You will let me visit her,” he said. It was not a question."
+    ],
+    "when": [
+      [
+        {
+          "type": "held",
+          "item": "sloop"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-bell",
+    "order": 45,
+    "regionId": "castaway-island",
+    "lines": [
+      "The bell came up green and silent, wrapped in weed, and heavier than it looked.",
+      "Eleven men heard it every watch. I did not ring it either."
+    ],
+    "when": [
+      [
+        {
+          "type": "held",
+          "item": "ships-bell"
+        },
+        {
+          "type": "quest",
+          "quest": "castillo-4",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "papa",
+    "order": 46,
+    "regionId": "belize-cayes",
+    "lines": [
+      "A tobacco tin, dented, warm from his shirt. Thirty-seven years in an old man’s pocket, and never opened.",
+      "Papa, he said. I think he had been waiting all that time for somebody to say it to."
+    ],
+    "when": [
+      [
+        {
+          "type": "held",
+          "item": "tobacco-tin"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-list",
+    "order": 47,
+    "regionId": "belize-cayes",
+    "lines": [
+      "His list. Ironjaw first, then a tarpon in the Cut, then a gold one in a coffee river that he only ever heard about.",
+      "Two of them beat him, and the third he never went to look for. I think I know where I am going."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "castillo-5",
+          "done": true
+        },
+        {
+          "type": "pages",
+          "min": 6
         }
       ]
     ]

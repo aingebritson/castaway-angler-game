@@ -377,14 +377,28 @@ export const Legendary = z.object({
 
 const QuestGoal = z.discriminatedUnion('type', [
   z.object({ type: z.literal('catch'), speciesId: id, count: z.number().int().positive().default(1), minCm: z.number().optional(), phase: z.enum(PHASES).optional(), locationId: id.optional() }),
-  z.object({ type: z.literal('catchAny'), count: z.number().int().positive(), distinct: z.boolean().default(false), locationId: id.optional(), phase: z.enum(PHASES).optional(), grade: z.string().optional() }),
+  /** `moon`: only on these moons (0 new to 4 full and back), as a legend's spawn has them. */
+  z.object({ type: z.literal('catchAny'), count: z.number().int().positive(), distinct: z.boolean().default(false), locationId: id.optional(), phase: z.enum(PHASES).optional(), grade: z.string().optional(), moon: z.array(z.number().int().min(0).max(7)).min(1).optional() }),
   z.object({ type: z.literal('deliver'), item: id, qty: z.number().int().positive() }),
-  z.object({ type: z.literal('deliverFish'), speciesId: id.optional(), count: z.number().int().positive(), minCm: z.number().optional() }),
+  /** With `to`, the fish goes to another person: it changes hands when the player next opens them, and the errand's `handover` scene plays there. */
+  z.object({ type: z.literal('deliverFish'), speciesId: id.optional(), count: z.number().int().positive(), minCm: z.number().optional(), to: id.optional() }),
   z.object({ type: z.literal('release'), speciesId: id, count: z.number().int().positive() }),
   z.object({ type: z.literal('have'), item: id }),
   z.object({ type: z.literal('visit'), locationId: id }),
-  /** Specimens given to the museum, in person or preserved where they were caught. */
-  z.object({ type: z.literal('donate'), count: z.number().int().positive() }),
+  /**
+   * Specimens given to the museum, in person or preserved where they were caught.
+   * With `speciesId`, that kind is in the museum; with `regionId`, that many kinds
+   * of its wing are. Both count what was given before the errand.
+   */
+  z.object({ type: z.literal('donate'), count: z.number().int().positive(), speciesId: id.optional(), regionId: id.optional() }),
+  /** Fresh fish sold at a market while the errand runs; with `sameDay`, only fish caught that same local day. */
+  z.object({ type: z.literal('sell'), count: z.number().int().positive(), sameDay: z.boolean().optional() }),
+  /** Orders filled from a town's board while the errand runs. */
+  z.object({ type: z.literal('orders'), count: z.number().int().positive() }),
+  /** Fish lost on the line (not missed bites) while the errand runs. */
+  z.object({ type: z.literal('lose'), count: z.number().int().positive(), locationId: id.optional(), minCm: z.number().optional() }),
+  /** The player has asked another person about a topic. */
+  z.object({ type: z.literal('heard'), personId: id, topic: id }),
 ]);
 
 const Reward = z.object({
@@ -425,6 +439,8 @@ export const Remark = z.object({
   id,
   /** Any one group holding is enough; every condition in it must hold. */
   when: z.array(z.array(LessonCond)).min(1),
+  /** Not while any one of these groups holds: a remark the story has moved past. */
+  unless: z.array(z.array(LessonCond)).optional(),
   scene: Scene,
   /** Said once (the default), or every visit while it holds. */
   once: z.boolean().default(true),
@@ -439,6 +455,26 @@ export const Topic = z.object({
   scene: Scene,
   /** One short line when asked again. */
   again: z.string().optional(),
+  /** Given the first time the scene is heard. Its rumours and clues are said in the scene. */
+  reward: Reward.optional(),
+});
+
+/**
+ * A person's word of the day: said the first time the player opens them each
+ * local day. Templates are filled from the place and the day; a slot that cannot
+ * be filled rules its template out. Slots: {moon} (new, thin, half, fat, full),
+ * {fish} and {place} (a kind the player has caught, in season here now, and where),
+ * {phase} (morning, day, evening, night).
+ */
+export const Daily = z.object({
+  /** On the big tides, around the new and the full moon. */
+  big: z.array(z.string().min(10)).min(1),
+  /** On the small tides, around the half moons. */
+  small: z.array(z.string().min(10)).min(1),
+  /** Said before a rumour not yet heard, on the days he has one. The rumour's own words follow. */
+  rumour: z.array(z.string().min(10)).min(1),
+  /** One day in this many carries a rumour. */
+  rumourEvery: z.number().int().min(2).default(3),
 });
 
 export const Quest = z.object({
@@ -451,6 +487,8 @@ export const Quest = z.object({
   progressText: z.string(),
   /** Spoken on handing in. Every rumour and clue the errand gives is said in a beat. */
   done: Scene,
+  /** For a fish taken to another person (`deliverFish` with `to`): what is said when it changes hands, by that person unless a beat says who. */
+  handover: Scene.optional(),
   reward: Reward,
 });
 
@@ -466,6 +504,9 @@ export const Person = z.object({
   meet: Scene,
   /** One line at the top when there is nothing new to say. */
   idle: z.array(z.string()).min(1),
+  /** The line at the top when an errand is ready to hand in. */
+  ready: z.string().optional(),
+  daily: Daily.optional(),
   remarks: z.array(Remark).default([]),
   topics: z.array(Topic).default([]),
 });
@@ -491,7 +532,9 @@ export const Shop = z.object({
     requiresFlag: z.string().optional(),
     /** On show once the flag holds, but not for sale until the player owns this item. */
     requiresItem: id.optional(),
-    /** What the keeper says while `requiresItem` holds the item back. */
+    /** On show, but not for sale until this errand is done. */
+    requiresQuest: id.optional(),
+    /** What the keeper says while `requiresItem` or `requiresQuest` holds the item back. */
     lockedNote: z.string().optional(),
     /** Why this shop charges differently from another shop selling the same item. */
     priceNote: z.string().optional(),
@@ -567,6 +610,7 @@ export type Beat = z.infer<typeof Beat>;
 export type Scene = z.infer<typeof Scene>;
 export type Remark = z.infer<typeof Remark>;
 export type Topic = z.infer<typeof Topic>;
+export type Daily = z.infer<typeof Daily>;
 export type Letter = z.infer<typeof Letter>;
 export type Shop = z.infer<typeof Shop>;
 export type Balance = z.infer<typeof Balance>;

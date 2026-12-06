@@ -6,10 +6,479 @@
     "role": "Harbourmaster",
     "glyph": "🧑‍✈️",
     "visualNotes": "A Belizean man in his late fifties who runs the harbour and the boatyard: weathered light-brown skin, a kind, amused squint, salt-and-pepper hair curling from under a navy cap with a gold cord and an anchor badge, a dark moustache over a short grey beard, a red neckerchief, and a light short-sleeved shirt open at the collar (no jacket: the town is hot).",
-    "meet": "You came in on that? I have seen coffins with better lines. Sit down before you fall down.",
+    "meet": [
+      {
+        "say": "You will forgive me for staring. That raft was lashed by somebody who understood knots, and sailed by somebody who did not understand wind."
+      },
+      {
+        "say": "Ignacio Alvarez, of the boatyard. The mooring is two dollars a night, and I do not charge it to anyone who arrives on furniture."
+      },
+      {
+        "say": "The pier is free to fish. Everything else on this coast requires a boat, which, with the greatest respect, you do not yet have."
+      }
+    ],
     "idle": [
-      "The pier is free to fish. Everything else needs a boat.",
-      "Tide waits for nobody, and nobody in this town waits for the tide."
+      "The ketch on the slip was built in Dangriga in 1962, and she is in for her fourth new keel. I have stopped asking her why.",
+      "I would ask you kindly to keep your line clear of the slip, the boats will be grateful, and so shall I.",
+      "Every hull in this harbour has a history, and I know all of them, including the ones lying on the bottom."
+    ],
+    "ready": "Something has happened; I can see it from the doorway. Please, sit down, and tell me properly.",
+    "remarks": [
+      {
+        "id": "schooner",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-4",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "I knew him, you understand: an old man fishing off the pierhead when I was a boy, who could splice a rope faster than I could read."
+          },
+          {
+            "say": "It is not my place to say more than that. Tobias would not thank me, and he would be right."
+          }
+        ]
+      },
+      {
+        "id": "lucia",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-3",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "You will have seen the sloop in the shed. She is thirty-two feet, built by my brother Ernesto in 1999, and she is not for sale."
+          },
+          {
+            "say": "She is for my niece Lucía, who sails her with me at weekends. When my knees give out, the yard is hers, and the sloop with it."
+          },
+          {
+            "think": "He said it the way people say things they have practised in front of a mirror."
+          }
+        ],
+        "unless": [
+          [
+            {
+              "type": "quest",
+              "quest": "delphine-3",
+              "done": false
+            }
+          ]
+        ]
+      },
+      {
+        "id": "sold-her",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "delphine-3",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 7,
+        "scene": [
+          {
+            "say": "Delphine has explained to me, at considerable length and over my own lunch, what my niece wants. It seems that everybody knew but me."
+          },
+          {
+            "say": "Lucía would like to go to university in Mexico City. She has wanted it for two years, and she was afraid to tell me, because of the yard."
+          },
+          {
+            "say": "I may have been hasty about the sloop. She is yours for fourteen thousand dollars, and the money will go to Mexico City."
+          }
+        ]
+      },
+      {
+        "id": "ernesto",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "sloop"
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "My brother sold me this yard for very little, the year he went bankrupt the second time. Then he went to work on the rigs, and the sea kept him."
+          },
+          {
+            "say": "I have spent ten years trying to give it back to his daughter, who never wanted it. Look after the sloop; she was the best thing he ever built."
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "belize-cayes"
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "I am told you have broken one of Marisol’s records. I shall hear about nothing else at the slip for a month, and I find that I do not mind."
+          }
+        ]
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:belize-cayes",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "I saw it from the doorway: the rod bent double, and then straight. Do not blame the line, which did what a line does, and so did the fish."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Old Ironjaw. In thirty years forty men have bought boats from me to chase him, and each of them came home with a story instead."
+          },
+          {
+            "say": "You came home with the fish. I would like, if you will allow me, to shake your hand."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "So the old barracuda has one of your hooks in his jaw now, beside everybody else’s. You are in very distinguished company."
+          }
+        ]
+      },
+      {
+        "id": "bishop-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Half the town came down to the slip last night to look at a photograph of a fish. I have not seen the harbour so full since the regatta of 1994."
+          },
+          {
+            "say": "Tobias was not among them. He was out on the pier by himself, and I thought it best to leave him there."
+          }
+        ]
+      },
+      {
+        "id": "bishop-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "The Bishop has been good for my business for longer than I have been alive, and very bad for the hulls of the men who chase him. Come in, sit down."
+          },
+          {
+            "say": "Every man in this town who has lost that fish has sat in that chair. It is a good chair; I had it made for the purpose."
+          }
+        ]
+      },
+      {
+        "id": "island",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "trip:castaway-island",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "So you have been out to the island again. Is she still there under the weed, with her name on her?"
+          },
+          {
+            "say": "Good. I should not like to think of the sea taking her twice."
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "when": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "say": "You are back from the coffee river, and thinner. Did the cousin of my cousin look after you, or did he charge you double?"
+          },
+          {
+            "say": "Never mind. You will tell me the whole story from the beginning, and I shall make coffee, and we shall see whose is darker."
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "say": "The yard is closed after dark, but the harbour is not, and somehow I am always here. My wife says I am married to the slip, and she is not wrong."
+          }
+        ]
+      },
+      {
+        "id": "hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 100
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "Delphine informs me that was fish number one hundred, from these waters alone. I have lived here fifty-eight years, and I have no idea what my hundredth anything was."
+          }
+        ]
+      },
+      {
+        "id": "five-hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 500
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Five hundred fish. I once asked Marisol how many people on this coast have taken five hundred from these waters, and she told me to the man; it is a short list."
+          }
+        ]
+      },
+      {
+        "id": "tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "You have been sitting with Tobias. He taught me to row when I was eight years old, and he still calls me boy, at fifty-eight."
+          },
+          {
+            "say": "Whatever he has told you about the Cut, believe about half of it. It will be the more important half."
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "the-schooner",
+        "label": "The schooner",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-4",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Eleven went onto that reef, and one came ashore. My grandfather wrote it in the harbour book: one survivor, by raft, November 1946, and no name."
+          },
+          {
+            "say": "He did not write names. He said that a harbour book is for boats, and that people ought to be remembered by people."
+          }
+        ],
+        "again": "The book gives no name, and neither shall I."
+      },
+      {
+        "id": "ernesto",
+        "label": "Your brother",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Ernesto could build a boat with his eyes shut, and he could not keep money in his hand with them open. The sloop you have seen in my shed is his, from 1999."
+          },
+          {
+            "say": "I keep his chisels in the drawer by the slip. I do not use them; I take them out sometimes, and put them back."
+          }
+        ],
+        "again": "Boats, yes; money, never. I still have his chisels."
+      },
+      {
+        "id": "delphine",
+        "label": "Delphine",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Delphine has opinions about my yard, my boats and my family, and she shares them with everybody who buys a fish."
+          },
+          {
+            "say": "She is usually right, which is the most tiresome thing about her. Please do not tell her I said so."
+          }
+        ],
+        "again": "Usually right. Do not tell her."
+      },
+      {
+        "id": "tobias",
+        "label": "Old Tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Ask Tobias about the year I was born, 1968, and he talks about the new church roof and nothing else at all."
+          },
+          {
+            "say": "I have known him all my life, and that is the one door in him I have never seen open."
+          }
+        ],
+        "again": "Ask him yourself, and listen for the roof."
+      },
+      {
+        "id": "ironjaw",
+        "label": "Old Ironjaw",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "ironjaw"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Every man who ever anchored by that wreck has the same story: a barracuda hanging off that point, longer than the dinghy, who will not take anything slow."
+          },
+          {
+            "say": "I sell boats to the men who want him. They come back and sell me the boats again, a little cheaper."
+          }
+        ],
+        "again": "I sell them the boat, and buy it back a little cheaper."
+      },
+      {
+        "id": "bishop",
+        "label": "The Bishop",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "the-bishop"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Good for business, and very bad for hulls. Men chase him into the Cut at night and bring me back their boats in pieces, and their pride in smaller ones."
+          }
+        ],
+        "again": "Good for business, bad for hulls."
+      }
     ]
   },
   {
@@ -19,10 +488,489 @@
     "role": "Tackle seller",
     "glyph": "👩‍🔧",
     "visualNotes": "A Belizean woman in her early forties who runs the tackle shop: tan skin, a thick dark braid over one shoulder, reading glasses pushed up on her head, small silver earrings shaped like fish hooks, and a sleeveless khaki work shirt with pliers clipped to the pocket. A sceptical, knowing half-smile.",
-    "meet": "A bamboo rod and a bone hook. I have not seen a rig like that since my grandmother’s. Does it catch?",
+    "meet": [
+      {
+        "say": "Bamboo rod, bone hook, coconut cord, no swivel. Haven’t seen that rig since my grandmother’s."
+      },
+      {
+        "say": "I’m Marisol: tackle, bait, line. Forty-one of the fifty heaviest fish on this coast since 2009 came off my gear."
+      },
+      {
+        "say": "Not on that cord, though. Come back with coins."
+      }
+    ],
     "idle": [
-      "Match the hook to the fish, not to your hopes.",
-      "A lure is a lie you tell with your wrist. Tell it at the right speed."
+      "Four-pound test for the pier, ten for the reef. Anything else is guessing.",
+      "Board’s updated Saturdays. Bring a number or bring nothing.",
+      "Don’t tell me it was big. Tell me the number."
+    ],
+    "ready": "Numbers. Go.",
+    "remarks": [
+      {
+        "id": "the-knot",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marisol-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "That knot on your bone hook: three turns and a tuck back through."
+          },
+          {
+            "say": "My grandmother tied it: learned it off the raft man, 1951."
+          },
+          {
+            "say": "Who taught you?"
+          },
+          {
+            "think": "I told her: a page in a bottle. She wrote that down as well."
+          }
+        ]
+      },
+      {
+        "id": "grandmother",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marisol-3",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "My grandmother never wrote anything down; couldn’t. Sixty years of catches in her head: weight, place, bait."
+          },
+          {
+            "say": "I started the board at eleven so it’d be somewhere besides her head. Nobody asked me to."
+          }
+        ]
+      },
+      {
+        "id": "own-column",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marisol-4",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Your own column now, four lines. Most people get one, ever."
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "belize-cayes"
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "Record: paint, top of its row, your name. I checked the hook first, and it was mine."
+          }
+        ]
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:belize-cayes",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Delphine says it was a monster. Delphine says that about everything over two kilos."
+          },
+          {
+            "say": "What broke: line, hook or knot? If it’s the line, bring it in and I’ll test it."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Old Ironjaw: one sixty on the slip. I want every number: hook, line, minutes, time of day."
+          },
+          {
+            "say": "And the spoon. Nailing it to the board, under his line."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "He kept the spoon? That’s forty-four pieces of tackle I know he’s carrying: forty-four."
+          }
+        ]
+      },
+      {
+        "id": "bishop-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Top line, empty since I painted the board in 1995. Two hundred thirty-six centimetres."
+          },
+          {
+            "say": "Not crying in my own shop. Give me the hook; I want the hook."
+          }
+        ]
+      },
+      {
+        "id": "bishop-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "What line, what test, how many minutes?"
+          },
+          {
+            "say": "I’m not asking to be cruel. Thirty-one people lost him since I started counting, and every one gives me a number."
+          }
+        ]
+      },
+      {
+        "id": "island",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "trip:castaway-island",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "Back from the island. Bone, bamboo, feathers: my grandmother’s whole shop, out there for free."
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "when": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "say": "Thirty for a spoon in Brazil? Robbery: I’d sell them a crate at twenty."
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "say": "Shop shuts at seven. Shrimp through the window, two dollars, same as daytime."
+          }
+        ]
+      },
+      {
+        "id": "hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 100
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "A hundred fish in these waters, and I’ve slips for sixty-two. Delphine weighed the rest, so add ten per cent."
+          }
+        ]
+      },
+      {
+        "id": "five-hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 500
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Five hundred: you’re the eleventh person on this coast I’ve got five hundred slips for. The other ten are dead or in Florida."
+          }
+        ]
+      },
+      {
+        "id": "tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Tobias told you about his twenty-pound snapper? I have the market slip from 1979, off my grandmother’s scale: eleven pounds four ounces."
+          },
+          {
+            "say": "Puts on two pounds every year he tells it. Ten more years, it’s a shark."
+          }
+        ]
+      },
+      {
+        "id": "reyes",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "reyes-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Dr Reyes asked for my slips again: eighteen years of them, in shoeboxes. Only person who ever reads them."
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "board",
+        "label": "The board",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Chalk for big, paint for records. Top line of every row: heaviest of its kind on this coast since 1995."
+          },
+          {
+            "say": "One top line’s empty: tarpon, the Cut. Everybody knows what goes there."
+          }
+        ],
+        "again": "Chalk, paint, and one line empty."
+      },
+      {
+        "id": "grandmother",
+        "label": "Your grandmother",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marisol-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Bamboo and bone, her whole life, off the pier and in the creek. Never owned a reel and never wanted one."
+          },
+          {
+            "say": "The raft man taught her that knot when she was nine. Wouldn’t take a fish for it."
+          }
+        ],
+        "again": "Bamboo and bone till she was seventy-seven. Never a reel."
+      },
+      {
+        "id": "tobias",
+        "label": "Old Tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "On that crate since 1996. Before that, sixty years on the water, and I’ve slips for forty of them."
+          },
+          {
+            "say": "His numbers are wrong and his fish were real. Both true."
+          }
+        ],
+        "again": "Numbers wrong, fish real."
+      },
+      {
+        "id": "reyes",
+        "label": "Dr Reyes",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She reads my numbers. Then she asks for more numbers."
+          },
+          {
+            "say": "Thirty years I’ve kept that board, and she’s the first person who ever asked."
+          }
+        ],
+        "again": "Only one who asks."
+      },
+      {
+        "id": "your-snook",
+        "label": "Your snook",
+        "when": [
+          [
+            {
+              "type": "since",
+              "last": "talk",
+              "cond": {
+                "type": "caught",
+                "species": "centropomus-undecimalis"
+              }
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "How long, and how many jumps? Actual jumps, not story jumps."
+          },
+          {
+            "say": "Median on my slips is fifty-one centimetres. Anything over sixty-five, I want a photograph."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw",
+        "label": "Old Ironjaw",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "ironjaw"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Forty-three bits of tackle lost to him that I know of, spoons mostly."
+          },
+          {
+            "say": "People’s arms say four metres. The slips say one sixty."
+          }
+        ],
+        "again": "Arms say four metres. Slips say one sixty."
+      },
+      {
+        "id": "bishop",
+        "label": "The Bishop",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "the-bishop"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He’s the empty top line. Tarpon, the Cut, estimated two hundred thirty centimetres from eleven sightings."
+          },
+          {
+            "say": "Estimated: I hate that word. Bring me a measured one."
+          }
+        ],
+        "again": "Estimated. Bring me measured."
+      }
     ]
   },
   {
@@ -32,10 +980,589 @@
     "role": "Old salt",
     "glyph": "🧓",
     "visualNotes": "A Creole Belizean man in his late seventies, sixty years a fisherman: thin and wiry, deeply lined dark-brown skin, short white hair and white stubble, a frayed straw hat pushed back, and a faded short-sleeved shirt open at the neck. A wide, gap-toothed grin. No cap and no full beard: he must look nothing like the man in the reference portrait.",
-    "meet": "Sixty years on this water. Ask me where the fish are and I will tell you where they were.",
+    "meet": [
+      {
+        "say": "Line go slack, fish go back. Line stay tight, you eat tonight."
+      },
+      {
+        "say": "Four days I watch your float, boy, and four days you strike too soon. Sit down, sit down; the crate no bite."
+      },
+      {
+        "say": "Tobias. Seventy-eight years old, sixty of them out on that water, and the other eighteen wishing they were."
+      }
+    ],
     "idle": [
-      "The sea keeps its books. You only ever see one page.",
-      "Every fish I lost is bigger now than the day it got away."
+      "Morning tide, fish inside; evening tide, fish outside. Midday sun, the fish go home.",
+      "Big fish, small hook, long wait. Small fish, big hook, no wait, no supper.",
+      "You can’t hurry the tide and you can’t argue with the moon, and I tried both before you were born."
+    ],
+    "ready": "Come, come. Tell it slow, boy; a story told quick has to be told twice.",
+    "daily": {
+      "big": [
+        "Moon {moon}, tide run strong. Water moving all day long, and the fish move with it.",
+        "{Moon} moon, big water. Big water, big fish; small water, small dish.",
+        "{Moon} moon pull the sea out the Cut and push it back again. Fish ride it like a bus, boy.",
+        "{Moon} moon, tide on the run. {Fish} at {place}, so that’s where you go {phase}.",
+        "Tide pull hard, line pull harder. {Fish} at {place} {phase}, and the {moon} moon say yes."
+      ],
+      "small": [
+        "Half moon, lazy tide. Lazy tide, lazy fish, lazy old man, and today we all agree.",
+        "Half moon, half water, half the fish, half the trouble. Good day to mend a net.",
+        "Small tide, boy. The {fish} at {place} don’t care; they eat when they eat, so go {phase}.",
+        "Tide too tired to turn, moon too shy to pull. Fish the shallows slow, and fish them quiet."
+      ],
+      "rumour": [
+        "And hear this, boy, from a man on the pier who had it from his cousin.",
+        "Now I tell you something I no tell everybody.",
+        "Delphine heard it first, so the whole town know it, but I tell it better."
+      ],
+      "rumourEvery": 3
+    },
+    "remarks": [
+      {
+        "id": "the-name",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            },
+            {
+              "type": "pages",
+              "min": 6
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "think": "I showed Tobias the pages from the bottles. He read them at arm’s length, one at a time, his lips moving."
+          },
+          {
+            "think": "At the page about the barracuda he stopped, read one line three times, and folded the page very small."
+          },
+          {
+            "say": "Plenty people name a barracuda, boy. Plenty people."
+          },
+          {
+            "say": "Now, you want to hear about groupers? Sit, and I tell you about groupers."
+          },
+          {
+            "think": "He talked about groupers for an hour, and gave the page back without looking at it."
+          }
+        ]
+      },
+      {
+        "id": "her-name",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-4",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "You went out to the wreck, boy, and you read her name. Hm."
+          },
+          {
+            "think": "I told him. He sat down on his crate very slowly, as if it might not be there."
+          },
+          {
+            "say": "Hm. Go home, boy, go on; I sit here a while."
+          }
+        ]
+      },
+      {
+        "id": "installment-1",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-2",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "Nineteen sixty-seven. No: sixty-eight, because the church got the new roof that year and Mama say God was showing off."
+          },
+          {
+            "say": "The water at the Cut go the colour of an old penny, and my father say: there. That’s all he say, boy: there."
+          },
+          {
+            "say": "And then? Then you go catch me a trophy, and the rest come after."
+          }
+        ]
+      },
+      {
+        "id": "installment-2",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-3",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "Mama never forgive the Bishop. Every Sunday the whole town in church, and my father out at the Cut in his dory, talking to a fish."
+          },
+          {
+            "say": "She say if he spend half that time with God he be a saint. He say God know where to find him."
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "belize-cayes"
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "Record, they tell me. In seventy-nine I had one bigger, and Marisol say no, because Marisol have a piece of paper and I only have the truth."
+          }
+        ]
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:belize-cayes",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Lost him? Good: now he grow every year you tell it, and in ten years he pull the whole pier down."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Ironjaw. Ironjaw, at last."
+          },
+          {
+            "think": "He held my wrist for a long time and did not say anything else."
+          },
+          {
+            "say": "You know who give him that name, boy? Course you know; you read it."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "He keep your hook too? He keep everybody hook, like a man keep letters he never send."
+          }
+        ]
+      },
+      {
+        "id": "bishop-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "You bring him in. You bring him in."
+          },
+          {
+            "think": "He did not ask me how. He looked out at the Cut for a long time."
+          },
+          {
+            "say": "Not tonight, boy. Tonight I sit with him a while."
+          }
+        ]
+      },
+      {
+        "id": "bishop-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "He take you to the reef in the dark? He do that to everybody."
+          },
+          {
+            "say": "Somebody cut your line, or you cut it yourself? No, don’t tell me, boy; don’t tell me."
+          }
+        ]
+      },
+      {
+        "id": "island",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "trip:castaway-island",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "Back from the island, boy. It keep everybody’s things, that island, the way a mother keep a room."
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "when": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "say": "Brazil, and coffee water, and a gold fish with a fist on his head. Somebody tell me about that fish a long, long time ago, boy."
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "say": "Night on the pier, boy: lamp on, snook under, old man on top. Everything where it should be."
+          }
+        ]
+      },
+      {
+        "id": "hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 100
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "A hundred fish off this water, Marisol says. I don’t count, boy; I remember the six that matter."
+          }
+        ]
+      },
+      {
+        "id": "five-hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 500
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Five hundred: now you a fisherman, boy. Before, you was a person who fish."
+          }
+        ]
+      },
+      {
+        "id": "alvarez",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Alvarez watching you? He watch everybody: I teach that boy to row when he was eight, and he still watch me like I might sink."
+          }
+        ]
+      },
+      {
+        "id": "castillo",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "You been up the hill to Abena. She put my— she put the old man’s hooks in a glass box: fish hooks, boy, in a glass box."
+          },
+          {
+            "say": "She want the tin too, thirty-five years she want it. She can keep on wanting."
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "the-cut",
+        "label": "The Cut",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "The Cut, boy: where the reef open its mouth and the sea come in to drink. Fish in, fish out, twice a day, like people at church."
+          },
+          {
+            "say": "My father fish it forty years and I fish it sixty, and you fish it one, and already you think you know."
+          }
+        ],
+        "again": "Twice a day, in and out, boy."
+      },
+      {
+        "id": "alvarez",
+        "label": "Mr Alvarez",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "That boy can tell you every boat ever float on this coast and every one ever sink. Ask him who he is, he has to stop and think."
+          }
+        ],
+        "again": "Every boat, and he has to think about himself."
+      },
+      {
+        "id": "marisol",
+        "label": "Marisol",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marisol-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Marisol and her paper. Paper don’t remember the fight, boy, and paper don’t remember the rain."
+          },
+          {
+            "say": "Her grandmother, though. Her grandmother could catch fish in a bucket of sand, and never wrote a word."
+          }
+        ],
+        "again": "Ask the paper about the rain, boy."
+      },
+      {
+        "id": "raft-man",
+        "label": "The raft man",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-4",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "What raft man? Plenty raft men: the sea full of raft men, boy, and the pier full of their grandchildren."
+          },
+          {
+            "think": "He looked at the water and not at me, and changed the subject to snapper."
+          }
+        ],
+        "again": "Plenty raft men, boy. Plenty."
+      },
+      {
+        "id": "your-tarpon",
+        "label": "Your tarpon",
+        "when": [
+          [
+            {
+              "type": "since",
+              "last": "talk",
+              "cond": {
+                "type": "caught",
+                "species": "megalops-atlanticus"
+              }
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Silver king! Don’t count the jumps, boy; I don’t want a number, I want a picture."
+          },
+          {
+            "say": "Every tarpon jump once for the fisherman, once for the fish, and once for God, and the third one he throw the hook."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw",
+        "label": "Old Ironjaw",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "ironjaw"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He was there before the wreck and he be there after this pier fall down."
+          },
+          {
+            "say": "Reyes say no barracuda live eighty years, boy. The point keep one anyway."
+          }
+        ],
+        "again": "The point keep one."
+      },
+      {
+        "id": "bishop",
+        "label": "The Bishop",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "the-bishop"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Every time I tell it, I tell it different. That’s how you know it’s true, boy: a lie you tell the same every time."
+          },
+          {
+            "say": "Copper water, big tide, mango months. And my father in the dory, and me."
+          }
+        ],
+        "again": "Ask me tomorrow, boy; it be different tomorrow."
+      },
+      {
+        "id": "the-tin",
+        "label": "The tin",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-5",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Abena send you. Course she send you: thirty-five years she ask, and now she send somebody I can’t say no to."
+          },
+          {
+            "think": "He took a tobacco tin out of his shirt pocket. It had been there all along."
+          },
+          {
+            "say": "I never open it, never once. Since the day he die I carry it like a stone."
+          },
+          {
+            "say": "It’s yours, not hers. You came in off the water the same as he did, and it should go back to somebody from the water."
+          },
+          {
+            "say": "Papa would want you to have it."
+          },
+          {
+            "think": "He had never called him that before. He looked surprised to hear it himself."
+          }
+        ],
+        "again": "Go on, open it with Abena. I know what’s in it, boy; I knew him.",
+        "reward": {
+          "items": [
+            {
+              "item": "tobacco-tin",
+              "qty": 1
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -45,10 +1572,436 @@
     "role": "Fishmonger",
     "glyph": "👩‍🍳",
     "visualNotes": "A Garifuna Belizean woman in her fifties who runs the fish market: strong and sturdy, dark-brown skin, hair tied up in a bright patterned head wrap, gold hoop earrings, and a rubber apron over a T-shirt. Brisk and shrewd: one eyebrow raised, a businesslike smile.",
-    "meet": "Fresh is money. Big is more money. Protected is none of my business and none of yours.",
+    "meet": [
+      {
+        "say": "So you’re the raft! Alvarez told Marisol, Marisol told her sister, her sister told me this morning, and here you are already, smaller than I heard."
+      },
+      {
+        "say": "Delphine: everything with fins comes across this scale sooner or later, and so does everybody in town. Grunt’s a dollar a pound today."
+      }
+    ],
     "idle": [
-      "Check the board. Restaurants pay double when they are desperate.",
-      "Smoked keeps, and smoked sells."
+      "Smoked keeps a month and sells for more, whatever Marisol tells you. Jack’s a dollar fifty a pound.",
+      "Restaurants pay double off the board when they’re desperate, and they’re always desperate on a Friday. Snapper’s two dollars.",
+      "Somebody’s always selling something, and somebody’s always talking about it, and the somebody is usually me."
+    ],
+    "ready": "Eh-heh, I can see it on your face from here. Tell me first, before Alvarez hears it wrong.",
+    "remarks": [
+      {
+        "id": "sea-breeze",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "delphine-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "The cook at the Sea Breeze asked who brought the snapper. I said a castaway, and he laughed, and then he paid double."
+          },
+          {
+            "say": "Remember his face, because he’ll pretend he doesn’t know you. Cero’s two dollars, if you’re asking."
+          }
+        ]
+      },
+      {
+        "id": "lucia-cried",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "sloop"
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "Lucía came by this morning. She cried, and then she bought a fish, and then she cried again over the fish."
+          },
+          {
+            "say": "That’s a good day at this stall. Snapper’s two dollars, and I gave her one for nothing."
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "belize-cayes"
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "A record! I told six people before you’d got it off the hook, and by now it’s twice the size, and I haven’t charged anybody yet."
+          }
+        ]
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:belize-cayes",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Don’t look like that, pickney. A lost fish is the best thing that can happen to a fisherman in this town: you’ll tell it till you die, and I’ll tell it after."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Old Ironjaw! A man in here this morning swore he saw you pull him out with your bare hands, and I didn’t correct him, because why would I?"
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "He took your hook? That fish has more of this town’s tackle in his face than Marisol has in her shop, and bonefish is two dollars, by the way."
+          }
+        ]
+      },
+      {
+        "id": "bishop-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Everybody knows. The priest knows, the police know, the whole Sea Breeze kitchen knows, and the cook’s mother in Orange Walk knows."
+          },
+          {
+            "say": "I wiped the board this morning: no orders today, everybody’s too busy talking."
+          }
+        ]
+      },
+      {
+        "id": "bishop-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "Thirty-two, then. You’re the thirty-second I know of, and don’t be sad, because the other thirty-one are very good company."
+          }
+        ]
+      },
+      {
+        "id": "island",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "trip:castaway-island",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "Back from the island, and did you bring me anything? Coconuts are fifty cents, if you did."
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "when": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "say": "Brazil, and they tell me there’s a fishmonger down there called Socorro. Is she any good, and is she cheating you, and does she have a better scale than mine?"
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "say": "Market’s shut, but I’m still here counting. Come back at five and the jacks will be fresh, a dollar fifty."
+          }
+        ]
+      },
+      {
+        "id": "hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 100
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "A hundred fish! I weighed seventy of them myself, and I’ve told the story of all hundred."
+          }
+        ]
+      },
+      {
+        "id": "five-hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 500
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Five hundred, and Marisol wants to paint your name on the wall like a saint. I said put it on my stall instead, where people will see it."
+          }
+        ]
+      },
+      {
+        "id": "castillo",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "donated"
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "You’ve been up to my cousin’s museum, and she told you about her forty-one jars? She counts them every morning, the way I count money."
+          }
+        ]
+      },
+      {
+        "id": "reyes",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "reyes-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Dr Reyes wants everything thrown back, everything! If I let her have her way, I’d be selling photographs of fish."
+          }
+        ]
+      },
+      {
+        "id": "the-war",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            },
+            {
+              "type": "quest",
+              "quest": "marisol-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Has Tobias got to the twenty-pound snapper yet? Marisol has the slip, and she brings it out at every wedding, and it’s the best entertainment in town."
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "board",
+        "label": "The orders board",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Restaurants chalk it up in the morning, and I wipe it at night. Double the market, if your fish is big enough, and if it isn’t, I’ll tell you so."
+          }
+        ],
+        "again": "Chalk in the morning, wiped at night."
+      },
+      {
+        "id": "raft-man",
+        "label": "The raft man",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-4",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You want to know who the raft man was? Everybody knows and nobody says, and I’m not going to be the first, so don’t look at me like that."
+          },
+          {
+            "say": "Ask the one it belongs to. Grunt’s a dollar fifty, if you’re buying."
+          }
+        ],
+        "again": "Not mine to tell, pickney."
+      },
+      {
+        "id": "lucia",
+        "label": "Lucía",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "alvarez-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Alvarez’s niece: nineteen, clever as anything, sails better than her uncle and argues better than me."
+          },
+          {
+            "say": "She’ll go far: Mexico City, if anybody ever thinks to ask her. Grouper’s four dollars, while we’re talking."
+          }
+        ],
+        "again": "Mexico City, if anybody asks her."
+      },
+      {
+        "id": "tobias",
+        "label": "Old Tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "tobias-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Tobias has told every story in this town a hundred times, different every time, and I love him for it. Don’t tell him I said so."
+          }
+        ],
+        "again": "Different every time, and all of it true."
+      },
+      {
+        "id": "marisol",
+        "label": "Marisol",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Marisol never caught a fish in her life, and she knows more about them than anybody on this coast."
+          },
+          {
+            "say": "Her grandmother, now, used to sell off this same spot, and her scale was crooked for forty years, and everybody knew, and nobody said."
+          }
+        ],
+        "again": "Never caught a fish, knows everything."
+      },
+      {
+        "id": "bishop",
+        "label": "The Bishop",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "the-bishop"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You want to know who’s tried for the Bishop? Everybody: the priest tried in eighty-two, on a Sunday, which tells you something."
+          },
+          {
+            "say": "Thirty-one people I know of, and every one came to this stall afterwards to tell me how close they got. Close doesn’t weigh anything."
+          }
+        ],
+        "again": "Thirty-one, and close weighs nothing."
+      }
     ]
   },
   {
@@ -58,10 +2011,469 @@
     "role": "Marine biologist",
     "glyph": "👩‍🔬",
     "visualNotes": "Dr Imani Reyes, a Black Belizean marine biologist in her early thirties: short natural hair, sunglasses pushed up on her head, a sun-faded field shirt with the sleeves rolled, and a pencil behind one ear. Eager and curious, as if about to ask a question.",
-    "meet": "You are the one who came in on the raft. I would very much like to know what you saw out there.",
+    "meet": [
+      {
+        "say": "You’re the one who came in on the raft! Sorry, but did you see bonefish out there, and were they schooling, and was it a rising tide?"
+      },
+      {
+        "say": "Imani Reyes. I tag flats fish for the university, on a grant that runs out every March and somehow never quite does."
+      },
+      {
+        "say": "We don’t know where half of them go, and I love that. Would you help me not know it more precisely?"
+      }
+    ],
     "idle": [
-      "Every fish released is a fish that can be counted.",
-      "The tide is the moon's handwriting. Learn to read it."
+      "Tag 2290 turned up in Honduras last week, and why Honduras, of all the places she could go?",
+      "My mother rings every Sunday to ask about the grant, and every Sunday I say it’s fine.",
+      "Was the tide coming in or going out? Sorry, I always ask."
+    ],
+    "ready": "Oh, you’ve got news! What did you see, and where, and what was the water doing?",
+    "remarks": [
+      {
+        "id": "tag-4471",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "reyes-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "Do you remember I told you about tag 4471? She swam to Cozumel and back, and came home to within two hundred metres of where I tagged her."
+          },
+          {
+            "say": "Why would she do that, and why does it make me so happy? We don’t know, on either count."
+          }
+        ]
+      },
+      {
+        "id": "tag-0815",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "reyes-3",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "There’s a permit, tag 0815, who has come back to the same flat every June for nine years. Permit don’t do that, and somebody should tell her."
+          }
+        ]
+      },
+      {
+        "id": "labels",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-2",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Abena showed you his labels? They’re the oldest fish records on this coast, 1974 to 1989, every one with where and when on it."
+          },
+          {
+            "say": "I would give my whole grant to photograph them, and she knows it, and she enjoys it."
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "belize-cayes"
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "A record, and did she go back? Sorry, congratulations, but did she go back?"
+          }
+        ]
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:belize-cayes",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "You lost a big one? Then she’s out there with a sore lip and a story, and honestly that’s my favourite kind of fish."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "No barracuda lives eighty years, so either he’s lying or I’m wrong, and I would love to be wrong. Did you get a fin clip?"
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "He got away? Good, honestly, and I’d bet your hook is in his lower jaw with everybody else’s."
+          }
+        ]
+      },
+      {
+        "id": "bishop-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Did you see the tag, and was the streamer still there? It’s my mother’s, from 1998, and I was four years old and asleep in the bottom of the boat."
+          },
+          {
+            "say": "He’s still swimming, isn’t he? Please tell me he’s still swimming."
+          }
+        ]
+      },
+      {
+        "id": "bishop-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "You had him on, and did you see an orange streamer, faded, about this long? Then he’s still out there, at his age."
+          }
+        ]
+      },
+      {
+        "id": "island",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "trip:castaway-island",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "The island! Nobody has surveyed that lagoon since 1987, so tell me everything, and slowly, and draw me a map."
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "when": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "say": "Did you meet Luísa Prado up there? We were at university together, and she counts pirarucu, and she thinks I’m the disorganised one."
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "say": "Night is when the flats change hands, different fish and different everything, and did you bring a light? Sorry, of course you did."
+          }
+        ]
+      },
+      {
+        "id": "hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 100
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "One hundred fish from these waters, and how many did you let go? That’s the number I always want."
+          }
+        ]
+      },
+      {
+        "id": "five-hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 500
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Five hundred! My mother tagged five hundred fish in her first year and still talks about it, and I’m going to tell her about you."
+          }
+        ]
+      },
+      {
+        "id": "marisol",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marisol-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Marisol has eighteen years of weigh slips in shoeboxes, did you know? It’s the best fisheries data on this coast, and she keeps it under her counter."
+          }
+        ]
+      },
+      {
+        "id": "delphine",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "sold"
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Delphine says she has never bought a Nassau grouper in her life. Delphine says a great many things."
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "tags",
+        "label": "Your tags",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Tag 4471 swam all the way to Cozumel and home again, and tag 0815 comes back every June."
+          },
+          {
+            "say": "Tag 1123 was found inside a pelican in Florida, which wasn’t the plan, but it’s still data, isn’t it?"
+          }
+        ],
+        "again": "Cozumel, every June, and one pelican."
+      },
+      {
+        "id": "mother",
+        "label": "Your mother",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "reyes-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She started all this in 1996 with a borrowed boat and a shoebox of tags, and I came along because nobody would mind me."
+          },
+          {
+            "say": "Now she’s retired to Belmopan, and she rings every Sunday to make sure I haven’t lost any of her fish."
+          }
+        ],
+        "again": "Belmopan, every Sunday, counting her fish."
+      },
+      {
+        "id": "the-jars",
+        "label": "The museum jars",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Fifteen years of records in one hand, place and month on every jar, and nobody has ever put them in a database! Isn’t that wonderful and awful?"
+          }
+        ],
+        "again": "Wonderful and awful, both."
+      },
+      {
+        "id": "your-permit",
+        "label": "Your permit",
+        "when": [
+          [
+            {
+              "type": "since",
+              "last": "talk",
+              "cond": {
+                "type": "caught",
+                "species": "trachinotus-falcatus"
+              }
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A permit, and did you lead her or did she lead you? Everybody’s first permit leads them."
+          },
+          {
+            "say": "Where was she, on the flat or the shoulder of the Cut, and was the tide flooding, and was she beautiful? Sorry: they always are."
+          }
+        ]
+      },
+      {
+        "id": "your-bonefish",
+        "label": "Your bonefish",
+        "when": [
+          [
+            {
+              "type": "since",
+              "last": "talk",
+              "cond": {
+                "type": "caught",
+                "species": "albula-vulpes"
+              }
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Grey ghost! Was she alone, or in a school, and which way were they heading when you found them?"
+          },
+          {
+            "say": "We know so little about where they spawn that every one is a clue. Thank you, and sorry, and thank you."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw",
+        "label": "Old Ironjaw",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "ironjaw"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Barracuda live fourteen years, maybe twenty. The stories put him off that point since before 1946."
+          },
+          {
+            "say": "So either there’s more than one, or the stories are wrong, or I am, and we don’t know which, and isn’t that marvellous?"
+          }
+        ],
+        "again": "Somebody’s wrong. I hope it’s me."
+      },
+      {
+        "id": "bishop",
+        "label": "The Bishop",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "the-bishop"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Tarpon don’t live seventy years, and he’s at least seventy. Somebody’s wrong, and I’d quite like it to be the textbooks."
+          },
+          {
+            "say": "If you ever have him on, would you let him go, and promise me? He’s my mother’s oldest tag."
+          }
+        ],
+        "again": "Promise me you’ll let him go."
+      }
     ]
   },
   {
@@ -71,11 +2483,26 @@
     "role": "Museum curator",
     "glyph": "👩‍🏫",
     "visualNotes": "Abena Castillo, a Black Belizean woman in her sixties who keeps the town's small natural history museum: silver-grey hair in a neat bun, round tortoiseshell glasses, a loose linen blouse and a beaded necklace. Warm and scholarly, with a patient smile.",
-    "meet": "A natural history museum with almost no specimens. You can help with that.",
-    "idle": [
-      "One of each kind. The best of each kind, if you can.",
-      "Every wing we finish, somebody in town remembers a story."
+    "meet": [
+      {
+        "say": "Abena Castillo. I keep the museum, which is to say I dust it, and on Tuesdays I open it."
+      },
+      {
+        "say": "Forty-one jars, three of them cracked, and one shelf I dust twice so that it looks occupied."
+      },
+      {
+        "say": "As museums go, it is a small one. It is, however, the only one."
+      },
+      {
+        "say": "You arrived on a raft, I am told. That has happened here once before, in November 1946, and this museum is built on what he left."
+      }
     ],
+    "idle": [
+      "The hogfish on the left was accessioned in March 1991. It was the first thing I ever labelled.",
+      "We are open on Tuesdays, and on any other day when somebody knocks.",
+      "Provenance is everything. A fish without a place and a month is only a fish in a jar."
+    ],
+    "ready": "You have brought me something. Let me find my pen.",
     "remarks": [
       {
         "id": "party-castaway-island",
@@ -87,13 +2514,16 @@
             }
           ]
         ],
-        "priority": 0,
+        "priority": 10,
         "scene": [
           {
-            "think": "There are lanterns in the museum yard, and half the town is here."
+            "think": "There were lanterns strung across the museum yard, and half the town was there, eating Delphine’s fried fish off paper."
           },
           {
-            "say": "The Castaway Island wing! Come in. Everyone wants to meet the one who filled it."
+            "say": "The Castaway Island wing! You will forgive the exclamation; it is the first wing finished in thirty-five years."
+          },
+          {
+            "say": "He would have liked this, I think. He would have counted the guests."
           }
         ]
       },
@@ -107,13 +2537,16 @@
             }
           ]
         ],
-        "priority": 1,
+        "priority": 11,
         "scene": [
           {
-            "think": "There are lanterns in the museum yard, and half the town is here."
+            "think": "The museum yard was full again. Marisol had carried her board down the hill, and was correcting everybody’s guesses."
           },
           {
-            "say": "The Cayes wing! Come in. Everyone wants to meet the one who filled it."
+            "say": "The Cayes wing! Every fish this town has ever eaten is on those shelves now."
+          },
+          {
+            "say": "And Tobias came inside. He has not set foot in here since May 1991."
           }
         ]
       },
@@ -127,15 +2560,410 @@
             }
           ]
         ],
+        "priority": 12,
+        "scene": [
+          {
+            "think": "Lanterns again, and somebody had found a record of Brazilian music. Alvarez was dancing with Delphine, very formally and very badly."
+          },
+          {
+            "say": "The Rio Negro wing! I have had to buy shelves, which I have never in my life had to do."
+          }
+        ]
+      },
+      {
+        "id": "letters",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-2",
+              "done": true
+            }
+          ]
+        ],
         "priority": 2,
         "scene": [
           {
-            "think": "There are lanterns in the museum yard, and half the town is here."
+            "say": "Among his things is a bundle of letters to his mother in West Bay, one for every Christmas from 1946 to 1988. Not one was ever posted."
           },
           {
-            "say": "The Rio Negro wing! Come in. Everyone wants to meet the one who filled it."
+            "say": "I have not read them. They are not addressed to me."
           }
         ]
+      },
+      {
+        "id": "the-list",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-5",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "I have copied the list for his room, in my own hand. My sevens are wrong, of course."
+          },
+          {
+            "say": "I have left them wrong. It seemed more honest."
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "belize-cayes"
+            }
+          ]
+        ],
+        "priority": 6,
+        "scene": [
+          {
+            "say": "A record, I hear. If you would give the museum the measurement and the date, the full date, I shall put it on the trophy wall."
+          }
+        ]
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:belize-cayes",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Delphine tells me you lost a very large fish. She told me twice, in two different sizes, and I have recorded neither."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "Old Ironjaw, landed, after eighty years. I shall have to write him a label, and I find that my hand is not quite steady."
+          }
+        ]
+      },
+      {
+        "id": "ironjaw-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:ironjaw",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "I am told Old Ironjaw kept your hook. The museum would like it back, eventually, together with the forty-odd others."
+          }
+        ]
+      },
+      {
+        "id": "bishop-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "I should like to make a plaque, in brass, with the date, the length and the hour. The Bishop deserves a proper label, and so do you."
+          }
+        ]
+      },
+      {
+        "id": "bishop-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:the-bishop",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 8,
+        "scene": [
+          {
+            "say": "Tobias came up the hill this morning, for the first time since May 1991, to ask whether you were all right. I said I would find out."
+          }
+        ]
+      },
+      {
+        "id": "island",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "trip:castaway-island",
+              "min": 1
+            }
+          ]
+        ],
+        "priority": 4,
+        "scene": [
+          {
+            "say": "You have been back to the island. If you found anything of his on that beach, I hope you will tell me before you tell Delphine."
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "when": [
+          [
+            {
+              "type": "visited",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "priority": 5,
+        "scene": [
+          {
+            "say": "You have been to the Rio Negro. I should like a specimen of everything you saw there, labelled with the place, the month and the year."
+          },
+          {
+            "say": "He left the year off. I never do."
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "night"
+              ]
+            }
+          ]
+        ],
+        "priority": 0,
+        "scene": [
+          {
+            "say": "The museum is closed. However, you have knocked, and I was only writing labels."
+          }
+        ]
+      },
+      {
+        "id": "hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 100
+            }
+          ]
+        ],
+        "priority": 2,
+        "scene": [
+          {
+            "say": "Your hundredth fish from these waters, I hear. When he reached his hundredth, in April 1947, he wrote the date on the wall of his room in charcoal."
+          },
+          {
+            "say": "It is still there, under three coats of paint. I asked the landlord not to strip it."
+          }
+        ]
+      },
+      {
+        "id": "five-hundred",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "catch:belize-cayes",
+              "min": 500
+            }
+          ]
+        ],
+        "priority": 3,
+        "scene": [
+          {
+            "say": "Five hundred fish. According to his labels he never reached that number, though I suspect he simply stopped writing them down."
+          }
+        ]
+      },
+      {
+        "id": "delphine",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "sold"
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Delphine sends me everybody who comes to her stall, whether they wish to visit a museum or not. She is my cousin, and most of my visitors."
+          }
+        ]
+      },
+      {
+        "id": "tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-1",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 1,
+        "scene": [
+          {
+            "say": "Tobias let me have the jars in March 1989. He would not let me have the tin, and he will not tell me why."
+          },
+          {
+            "say": "He sits on that crate where I can see him from my window. I believe it is deliberate."
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "his-things",
+        "label": "His things",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Forty-one jars, nine hooks of bone and shell, and a biscuit tin of labels, all given to me in March 1989."
+          },
+          {
+            "say": "This hook came in the biscuit tin. The label says bone, Wreck Beach, March, and no year: he never wrote the year, as if there would only ever be the one."
+          }
+        ],
+        "again": "Jars, hooks and a biscuit tin."
+      },
+      {
+        "id": "raft-man",
+        "label": "The raft man",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "He came ashore in November 1946 and stayed until he died, in March 1989. He fished the town pier for forty years."
+          },
+          {
+            "say": "Where he came from, I could not tell you with any certainty. That is in his letters, and I will not read them."
+          }
+        ],
+        "again": "November 1946 to March 1989. The rest is in his letters."
+      },
+      {
+        "id": "delphine",
+        "label": "Delphine",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "My cousin. She sends me every visitor, and then she tells them what they saw before they have seen it."
+          }
+        ],
+        "again": "My cousin, and my publicity."
+      },
+      {
+        "id": "tobias",
+        "label": "Old Tobias",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He gave me the jars in 1989 without a word, and he has not been inside the museum since it opened."
+          },
+          {
+            "say": "Every year since 1991 I have put the question of the tin to him. He answers by talking about groupers."
+          }
+        ],
+        "again": "Every year since 1991. Groupers, every year."
+      },
+      {
+        "id": "ironjaw",
+        "label": "Old Ironjaw",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "ironjaw"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "His labels mention a barracuda at the point three times: in 1974, 1977 and 1983. Each time with the same single word, which is \"no\"."
+          },
+          {
+            "say": "I have always taken it to be a joke. I am no longer certain."
+          }
+        ],
+        "again": "1974, 1977 and 1983, and each time, \"no\"."
+      },
+      {
+        "id": "bishop",
+        "label": "The Bishop",
+        "when": [
+          [
+            {
+              "type": "clue",
+              "id": "the-bishop"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Not one of his labels mentions the Bishop. Not one, in fifteen years of labels, from a man who fished the Cut every Sunday."
+          },
+          {
+            "say": "I have always thought that the most interesting thing in the collection."
+          }
+        ],
+        "again": "Not one label in fifteen years."
       }
     ]
   },

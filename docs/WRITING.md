@@ -55,7 +55,7 @@ Before a region's people are written, each gets a sheet in `research/<region>/pe
 | Arc | Their errands as one story, in two sentences |
 | Sample lines | Three, to tune the voice |
 
-The sketches in improvement spec section 10.2 are a starting direction for the Cayes; Andy decides.
+The Cayes' sheets are `research/belize-cayes/people.md`, with the story they serve in `story.md` beside it; the earlier castaway, who speaks only in the pages, is `research/earlier-castaway.md`.
 
 ## 4. The writing lint
 
@@ -80,6 +80,7 @@ After a region's words are written, independent reviewer agents read them agains
 
 ## 6. Known exceptions
 
-- `src/ui/port.tsx` gives everyone the same line, "Well? Tell me.", when an errand is ready to hand in. Package 6 gives each person their own.
+- When an errand is ready to hand in, each person says their own `ready` line. Anyone without one says "Well? Tell me." (`src/ui/port.tsx`): today that is the river's people, until package 10.
 - The refrain appears twice on the island, as rule 1 allows: "When in doubt, cast it out." at the shell hook, and "When in doubt, cast off." on leaving.
-- Castillo's three wing letters and three party remarks are one template each (package 4). Package 6 writes them to her voice.
+- Tobias's daily word carries a rumour in its neutral guide text, after an opening in his voice (decisions entry 97). It is the one place a rumour is not said in the speaker's own words.
+- The castaway's thoughts from before package 6 keep some beats longer than two sentences; they are trimmed where a later package touches them.

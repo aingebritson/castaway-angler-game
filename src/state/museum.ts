@@ -8,7 +8,8 @@
  */
 import type { Content } from '../content/assemble';
 import { type Grade, formatLength, gradeFor, sizePercentile } from '../sim/catch';
-import { type Ctx, type GameEvent, type Reveal, has, log, onDonateQuests, speciesCaught } from './actions';
+import type { QuestGoal } from '../content/schema';
+import { type Ctx, type GameEvent, type Reveal, has, log, onDonateQuests, questMet, runningQuests, speciesCaught } from './actions';
 import type { GameState } from './state';
 
 export const KIT = 'specimen-kit';
@@ -42,6 +43,22 @@ export function wings(s: GameState, content: Content): WingStatus[] {
     });
 }
 
+/**
+ * A `donate` errand that names a kind or a wing is met by what the museum
+ * holds, whenever it was given.
+ */
+export function donateGoalMet(s: GameState, content: Content, g: QuestGoal): boolean {
+  if (g.type !== 'donate') return false;
+  if (g.speciesId) return !!s.guide[g.speciesId]?.donated;
+  if (g.regionId) return wingSpecies(content, g.regionId).filter((id) => s.guide[id]?.donated).length >= g.count;
+  return false;
+}
+
+/** Mark ready every running errand that the museum's shelves now satisfy. */
+export function checkDonateGoals(s: GameState, ctx: Ctx): void {
+  for (const { quest } of runningQuests(s, ctx)) if (donateGoalMet(s, ctx.content, quest.goal)) questMet(s, ctx, quest.id);
+}
+
 /** Does the museum still want this kind: in a wing, and not yet given? */
 export function museumWants(s: GameState, content: Content, speciesId: string): boolean {
   if (s.guide[speciesId]?.donated) return false;
@@ -68,6 +85,7 @@ function accession(s: GameState, ctx: Ctx, speciesId: string, how: 'donated to' 
   e.donated = true;
   s.flags.donated = true;
   onDonateQuests(s, ctx);
+  checkDonateGoals(s, ctx);
   const sp = ctx.content.species[speciesId];
   const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }, { type: 'toast', text: `${sp.commonName} ${how} the museum.`, glyph: '🏛️', tone: 'good' }];
   for (const w of wings(s, ctx.content)) {

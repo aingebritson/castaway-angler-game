@@ -3,7 +3,7 @@
     "id": "page-1",
     "order": 1,
     "title": "Day 3",
-    "text": "I have stopped watching for a sail. Strike one stone hard against another and it flakes off an edge. An edge lashed to a stick with a vine is a knife, and a knife gives everything else: bait from a fish, and a bone for a better hook.",
+    "text": "I walked the beach again at first light and counted planks, not men. I have stopped watching for a sail. Strike one stone hard against another and it flakes off an edge. An edge lashed to a stick with a vine is a knife, and a knife gives everything else: bait from a fish, and a bone for a better hook.",
     "recipes": [],
     "rumours": [],
     "lesson": "edge"
@@ -12,7 +12,7 @@
     "id": "page-2",
     "order": 2,
     "title": "Day 9",
-    "text": "The little striped thieves strip my hook all day, and I never see them do it. A disc of coconut shell threaded on a cord rides on the water above the bait: when it dips, strike. After dark the red ones with the great eyes come out of the rock and take a sand flea boldly.",
+    "text": "The little striped thieves strip my hook all day, and I never see them do it. I have named the worst of them Deacon, for the way he takes the collection. A disc of coconut shell threaded on a cord rides on the water above the bait: when it dips, strike. After dark the red ones with the great eyes come out of the rock and take a sand flea boldly.",
     "recipes": [],
     "rumours": [
       "squirrelfish-night"
@@ -23,7 +23,7 @@
     "id": "page-3",
     "order": 3,
     "title": "Day 14",
-    "text": "The good fish lie where the rock drops away into blue water, and a bare bait never gets there. A pebble with a groove ground round it, tied above the hook, carries the bait out and takes it down to them.",
+    "text": "The good fish lie where the rock drops away into blue water, and a bare bait never gets there. A pebble with a groove ground round it, tied above the hook, carries the bait out and takes it down to them. Fourteen days. My mother will have had the news by now, or no news, which is worse.",
     "recipes": [],
     "rumours": [],
     "lesson": "sinker"
@@ -32,7 +32,7 @@
     "id": "page-4",
     "order": 4,
     "title": "Day 20",
-    "text": "Behind the reef there is a lagoon as clear as air. The grey ghosts come onto the flats with their tails in the air, rooting for crabs and fleas. Drop the bait well ahead of them and let them find it. Put it on their heads and they are gone like smoke.",
+    "text": "Behind the reef lies a lagoon so clear I took it for dry sand until I stepped in. The grey ghosts come onto the flats with their tails in the air, rooting for crabs and fleas. Drop the bait well ahead of them and let them find it. Put it on their heads and they are gone like smoke.",
     "recipes": [],
     "rumours": [
       "bonefish-flats",
@@ -44,7 +44,7 @@
     "id": "page-5",
     "order": 5,
     "title": "Day 27",
-    "text": "Bamboo grows behind the palms where the ground is wet. A long cane throws nearly twice as far as the ship’s rod, out past the reef edge, and it bends where the old rod would break. Twice I have seen grey backs rolling out there: dolphins, hunting together.",
+    "text": "Bamboo grows behind the palms where the ground is wet. A long cane throws nearly twice as far as the ship’s rod, out past the reef edge, and it bends where the old rod would break. Twice I have seen grey backs rolling out there: dolphins, hunting together. I waved. Nobody saw me do it, which is the one good thing about this island.",
     "recipes": [],
     "rumours": [
       "dolphin-dropoff",
@@ -56,7 +56,7 @@
     "id": "page-6",
     "order": 6,
     "title": "Day 33",
-    "text": "Some fish want nothing dead. The blue-backed jacks at the reef edge follow a bait and turn away. A tuft of gull feather on a flash of shell, drawn back in steady pulses, they hit like a thrown stone. So does the long toothed one that hangs off the edge.",
+    "text": "Some fish want nothing dead. The blue-backed jacks at the reef edge follow a bait and turn away. A tuft of gull feather on a flash of shell, drawn back in steady pulses, they hit like a thrown stone. So does the long toothed one that hangs off the edge, with two of my hooks rusting in his jaw. I have started calling him Ironjaw.",
     "recipes": [],
     "rumours": [
       "barjack-lure",
@@ -70,7 +70,7 @@
     "id": "page-7",
     "order": 7,
     "title": "Day 41",
-    "text": "Split cane packed with coconut husk and lit at the fire burns for an hour. The night water is another country: red-eyed fish, things walking on the bottom, eyes in every crack. And at dusk something red and heavy takes cut fish at the reef edge and goes straight down.",
+    "text": "Split cane packed with coconut husk and lit at the fire burns for an hour. The night water is another country: red-eyed fish, things walking on the bottom, eyes in every crack. I do not like it, and I go anyway, singing so loud the fish must think there are two of me. At dusk something red and heavy takes cut fish at the reef edge and goes straight down.",
     "recipes": [],
     "rumours": [
       "octopus-night",
@@ -84,7 +84,7 @@
     "id": "page-8",
     "order": 8,
     "title": "Day 52",
-    "text": "Wove a basket trap from fronds on a cane frame. Left overnight by the rocks with fish scraps in it, it held a whiskered lobster by morning. Once it held nothing but crab shells and a smear of ink. The round silver ones with the sickle fins will look at little but a crab.",
+    "text": "Wove a basket trap from fronds on a cane frame. Left overnight by the rocks with fish scraps in it, it held a whiskered lobster by morning. Once it held nothing but crab shells and a smear of ink. The round silver ones with the sickle fins will look at little but a crab. My mother made fish tea on Saturdays. I would give the lobster for one cup.",
     "recipes": [],
     "rumours": [
       "lobster-trap",
@@ -112,7 +112,7 @@
     "id": "page-10",
     "order": 10,
     "title": "Day 71",
-    "text": "The raft is lashed. From the point at sunset I took a bearing on the smoke that rises some evenings to the west-south-west: a port, two days' sail if the wind holds. Whoever finds this: a hull, a mast, a sail, an oar to steer, food for the crossing. Then go.",
+    "text": "The raft is lashed. From the point at sunset I took a bearing on the smoke that rises some evenings to the west-south-west: a port, two days’ sail if the wind holds. Whoever finds this: a hull, a mast, a sail, an oar to steer, food for the crossing. Then go. I am leaving the ship’s rod for you. It was always a better fisherman than me.",
     "recipes": [],
     "rumours": [],
     "bearing": true,
