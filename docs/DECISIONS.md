@@ -673,8 +673,8 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **What the test found missing, now added**:
         - The island's story brief, `research/castaway-island/story.md`. It was written after the fact, from the pages and entries 96 to 100.
         - In the Cayes, no one had six errands. Andy chose two sixth errands, each with a new shape:
-            - **Alvarez's sixth, "Something from the island."** It is offered after Delphine's Sunday lunch, where he learned that Lucía wants Mexico City. She leaves on the Chetumal bus and asks for a hook the castaway makes by hand from a shell off the island. He gives her her father's chisels and tells her the yard will keep. 150 coins. *Added, Andy to confirm.*
-            - **Castillo's sixth, "His room."** She would rather not copy the list onto the room's wall until one of its lines has the castaway's pencil under it: a legend on the list landed or lost. She copies both hands onto one sheet and hangs it under the ship's bell. 200 coins. *Added, Andy to confirm.*
+            - **Alvarez's sixth, "Something from the island."** It is offered after Delphine's Sunday lunch, where he learned that Lucía wants Mexico City. She leaves on the Chetumal bus and asks for a hook the castaway makes by hand from a shell off the island. He gives her her father's chisels and tells her the yard will keep. 150 coins. *Added; confirmed by Andy (entry 109).*
+            - **Castillo's sixth, "His room."** She would rather not copy the list onto the room's wall until one of its lines has the castaway's pencil under it: a legend on the list landed or lost. She copies both hands onto one sheet and hangs it under the ship's bell. 200 coins. *Added; confirmed by Andy (entry 109).*
         - Two Cayes thoughts. "The tag" comes after Reyes's first errand, so she has an introduction. "A berth" is the Cayes' leaving thought, once the river passage is held.
     - **New goals and fields**:
         - The goal `craft` counts only what is made after the errand is taken, and the thing is handed in.
@@ -685,6 +685,25 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Templates**: `research/_template/dossier.md` and `story.md` are new, and `people.md` now points to the contract.
     - The new lines pass the strict lint. They were not put through a voice test.
     - The improvement spec is finished. Its packages are recorded in SPEC section 14 as one milestone, between the Amazon and Alaska.
+
+109. **Alaska's cast, the castaway's turn and the real-or-game calls** (Andy's answers of 7 December 2026, on the dossier's open questions and plan sections 3.4 to 3.6).
+    - **The cast is four.** Andy's notes are directions, with freedom to adjust, as in entries 96 and 103:
+        - **The set-net matriarch.** A real grievance with the government: her family's east-side set-net beach has had no season since 2023. Local colour; the archetypal Western rugged individualist. Written so the grievance is understood, as Socorro's dislike is.
+        - **The king-crab skipper, now a halibut charter captain.** The keeper of the lore, and superstitious: he mixes fact and legend until you cannot tell which is which.
+        - **The mail plane pilot.** Transient by trade, which serves the theme.
+        - **The seasonal worker.** Comes up for the commercial fishing every summer and does not care about Homer or Alaska: they are here for money to take home. They also show the commercial fishing industry, which matters far more here than in the first two regions.
+        - **No Kenaitze character.** Andy found it the least convincing role. It would repeat the river's Indigenous thread, and the town is small and the skipper carries most local knowledge. The dossier's sourced Dena'ina history stays available to the story brief as history and place.
+    - **The castaway** comes to finish the list, and Alaska is the first place they think about staying. **They do not stay**; that can be the story. At the end the castaway is the raft man now, and wants a list of their own: that is the reason to go on after Alaska. This settles entry 105's open question.
+    - **The faint line** is read on the river: Bené's granddaughter Rosa photographs it on her phone and turns up the contrast.
+    - **The clipping's skipper** is invented, not a real record holder, and is still alive, in their eighties, in town.
+    - **The halibut legend** is about thirty years old, about 2.4 m and 200 kg, on the legendary pull.
+    - **The closed Kenai kings** show on the daily count, and nobody may fish for them. The legal kings are the Spit lagoon's hatchery fish and the bay's winter kings.
+    - **Selling stays, as a disclosed departure** (as for bonefish, entry 36). Andy asked whether shipping fish to the Lower 48 to sell would be a lawful middle ground. It is not: Alaska bars buying, selling or bartering sport-caught fish (5 AAC 75.015); the Northern Pacific Halibut Act bars selling sport-caught halibut anywhere; and the Lacey Act reaches fish sold across state lines in breach of such laws (NOAA has prosecuted a Virginia restaurant over 73 lb of sport-caught Alaska halibut). Shipping your own catch home to eat is lawful and common. Andy does not want a new economy or non-fishing work.
+    - **"Bright fish fetch more" is dropped.**
+    - **The anchor** is a lightly fictional town on the Homer Spit, with the Kenai River up the road.
+    - **Confirmed:** the two sixth errands in the Cayes from entry 108, Alvarez's "Something from the island" and Castillo's "His room".
+    - **Claude's calls, unopposed:** a winter arrival starts at the harbour floats and nearshore, with a small boat early; the crab ground opens by month, and some winters stays shut; the night quota is relaxed for this region; the Lake is a disclosed composite; burbot is dropped unless sourced to a place, and cockles wait for ADF&G; steelhead and rainbow trout are one species; Socorro's and Delphine's "Fishmonger" label stands.
+    - **Research owed:** Homer detail for the seasonal worker (dossier question 12), now that the role is chosen.
 
 ## Schema additions (spec section 11)
 

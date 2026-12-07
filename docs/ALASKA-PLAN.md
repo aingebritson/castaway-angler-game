@@ -44,7 +44,9 @@ From the original spec (section 7): Kenai and the coast, the five Pacific salmon
 
 You asked to be more involved in story and character. These are the calls that shape everything after them, so they come before the writing. Each has a recommendation.
 
-**Settled on 7 December 2026 (decisions entry 107):** 3.1 two real seasons; 3.2 staying and leaving; 3.3 a giant halibut; 3.4 a magazine clipping. **Still open:** how the faint line is read on the river (end of 3.4), what the castaway wants (3.5) and the cast (3.6).
+**Settled on 7 December 2026 (decisions entry 107):** 3.1 two real seasons; 3.2 staying and leaving; 3.3 a giant halibut; 3.4 a magazine clipping. **Settled on 7 December 2026 (decisions entry 109):** the faint line is read with Rosa's phone; the castaway comes to finish the list, thinks about staying and does not, and leaves as the raft man, wanting a list of their own; the cast is the set-net matriarch, the king-crab skipper turned halibut charter captain, the mail plane pilot and a seasonal worker, with no Kenaitze character. Entry 109 also settles the dossier's real-or-game questions (the closed kings are count-only, selling stays as a disclosed departure).
+
+The research dossier (`research/alaska/dossier.md`, "The plan's facts, checked") corrected several facts in sections 3, 4 and 6 below: king crab and the Kenai kings are closed, the set-netters have had no season since 2023, sport-caught fish may not be sold, no source shows seals taking hooked fish near Homer, and real giant halibut run to 200 kg or more. The dossier is right where the two disagree.
 
 ### 3.1 The real calendar — decided: two real seasons
 
@@ -94,14 +96,14 @@ There is also the question of how the faint line becomes readable. It has to hap
 - Bené's granddaughter Rosa photographing it on her phone and turning up the contrast;
 - Prado reading it under her field lamp.
 
-### 3.5 What the castaway wants now
+### 3.5 What the castaway wants now — decided: finish the list, think about staying, leave as the raft man
 
 This was left open in decision 105: "settled when the next region is built". Three candidates:
 - To finish the raft man's list for him. Alaska makes that a pilgrimage.
 - To start a list of their own.
 - To stop running. With "staying and leaving", Alaska would be the first place the castaway thinks about staying.
 
-### 3.6 The cast
+### 3.6 The cast — decided: matriarch, skipper, pilot, seasonal worker
 
 The rules say no role repeats. The roles already used are: harbourmaster who sells boats, tackle shop, storyteller, biologist, fishmonger, historian, guide, cook and host, organiser, and warming outsider.
 
@@ -164,10 +166,10 @@ Every step that decides story or character stops for you before the next begins.
 | # | Step | What it produces | Your part |
 | --- | --- | --- | --- |
 | 0 | Package 11 ✔︎ | The region standard moved into `docs/SPEC.md`; `tests/regions.test.ts` runs the contract over all three regions | None |
-| 1 | Framing decisions | 3.1 to 3.4 decided (entry 107); 3.5, 3.6 and the faint line still open | **Decide** |
-| 2 | Research dossier | Anchor and time zone, spots, 50 to 80 species long-listed, 30-odd chosen, runs and seasons, the legend's sources, and a section on the town's people, history and economy (as the river's dossier has) | Read the people section |
+| 1 | Framing decisions ✔︎ | Entries 107 and 109 | **Decide** |
+| 2 | Research dossier ✔︎ | Anchor and time zone, spots, 50 to 80 species long-listed, 30-odd chosen, runs and seasons, the legend's sources, and a section on the town's people, history and economy (as the river's dossier has) | Read the people section |
 | 3 | Story brief | `research/alaska/story.md`: the thread stage by stage, the legend's arc, named fish, how the people connect, the list's fourth line, reason in, and the river's new reason out | **Review and change** |
-| 4 | The cast | You pick roles from §3.6 or your own, with notes like the ones you gave for the river (decision 103); then voice sheets with sample lines | **Pick, then review the sheets** |
+| 4 | The cast | Roles picked (entry 109); voice sheets with sample lines next, after the story brief | **Review the sheets** |
 | 5 | Fishing design | Run mechanic, events, structure, takers, named fish and gear, with sim targets | Skim |
 | 6 | Engine | The runs (and tide, if chosen), with tests | None |
 | 7 | Build and write | Locations, occurrences, people, errands, letters (the Cayes and the river write to Alaska, and back), thoughts, the legend arc, the river's new ending | None |
