@@ -168,8 +168,8 @@ Every step that decides story or character stops for you before the next begins.
 | 0 | Package 11 ✔︎ | The region standard moved into `docs/SPEC.md`; `tests/regions.test.ts` runs the contract over all three regions | None |
 | 1 | Framing decisions ✔︎ | Entries 107 and 109 | **Decide** |
 | 2 | Research dossier ✔︎ | Anchor and time zone, spots, 50 to 80 species long-listed, 30-odd chosen, runs and seasons, the legend's sources, and a section on the town's people, history and economy (as the river's dossier has) | Read the people section |
-| 3 | Story brief | `research/alaska/story.md`: the thread stage by stage, the legend's arc, named fish, how the people connect, the list's fourth line, reason in, and the river's new reason out | **Review and change** |
-| 4 | The cast | Roles picked (entry 109); voice sheets with sample lines next, after the story brief | **Review the sheets** |
+| 3 | Story brief ✔︎ | `research/alaska/story.md`: the thread stage by stage, the legend's arc, named fish, how the people connect, the list's fourth line, reason in, and the river's new reason out | **Review and change** |
+| 4 | The cast ✔︎ | Roles picked (entry 109); four voice sheets in `research/alaska/people.md`, approved by Andy on 7 December 2026 (entries 110 and 111) | **Review the sheets** |
 | 5 | Fishing design | Run mechanic, events, structure, takers, named fish and gear, with sim targets | Skim |
 | 6 | Engine | The runs (and tide, if chosen), with tests | None |
 | 7 | Build and write | Locations, occurrences, people, errands, letters (the Cayes and the river write to Alaska, and back), thoughts, the legend arc, the river's new ending | None |
