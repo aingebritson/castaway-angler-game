@@ -2,7 +2,7 @@
 
 Step 3 of the Alaska plan (`docs/ALASKA-PLAN.md` section 5). It rests on Andy's framing (decisions entries 107 and 109), the dossier beside this file and the list in Tobias's tin. The people's voice sheets come next, in `people.md`.
 
-**A draft for Andy.** Everything here is a proposal until he has read it. The calls he has already made are marked *(Andy)*. The bigger calls made in this draft are gathered in "Choices for Andy" at the end, each with the alternatives. All names are placeholders.
+**Andy's calls** are marked *(Andy)*. Andy took every recommendation in the draft's ten choices (decisions entry 110), listed under "Decided" at the end. Names are placeholders until the voice sheets.
 
 ## The thread
 
@@ -26,8 +26,8 @@ The castaway does not stay *(Andy)*. They go the way the worker goes, but not fo
 **What runs under it: staying and leaving** *(Andy)*. Everyone in Homer came from somewhere, and the four people are four answers to whether to stay:
 - **The matriarch stays out of stubbornness and love.** Her family homesteaded in 1947, the year the raft man came ashore in Port Esperanza and stayed. The state has shut her beach, and she will not leave it.
 - **The skipper stayed after his fishery left him.** The king crab went in the 1980s and never came back. He blends fact and legend so thoroughly that you cannot tell which kept him here.
-- **The pilot cannot stay anywhere.** Arriving and leaving is their job, so they never have to choose.
-- **The worker does not care to stay.** Homer is a paycheque, and home is somewhere else. They are the only one of the four who is honest about it, and the only one who gets what they came for.
+- **The pilot cannot stay anywhere.** Arriving and leaving is her job, so she never has to choose.
+- **The worker does not care to stay.** Homer is a paycheque, and home is somewhere else. He is the only one of the four who is honest about it, and the only one who gets what he came for.
 
 The closures are the ground everyone stands on (dossier: "the fish that went away"):
 - **The kings on the river are counted every day and nobody may fish for them** *(Andy)*.
@@ -50,7 +50,7 @@ Nobody in Homer agrees on why, and the game does not take a side. The matriarch 
 | The bay | The skipper in the boat (the companion), the ledge, slack water, the fish finder | The skipper |
 | The Hatch Cover | The duel on the ledge | The skipper, then everyone |
 | Staying | The skipper offers the boat and the shack. The matriarch says nothing, which is her way of asking. The castaway thinks about it, in thoughts | The skipper, the matriarch |
-| Leaving | The worker flies out with their money, on the pilot's plane. Later the castaway does too. A clean page, headed in the raft man's way | The worker, the pilot, the castaway |
+| Leaving | The worker flies out with his money, on the pilot's plane. Later the castaway does too. A clean page, headed in the raft man's way | The worker, the pilot, the castaway |
 
 ## The legend: the Hatch Cover
 
@@ -81,8 +81,8 @@ The four routes from people come one from each person. Each clue also has a sign
 
 | Fish | Kind | Where and how | Teller |
 | --- | --- | --- | --- |
-| The Ghost | A white king (white-fleshed Chinook) | The trolling bluffs in the bay, in winter (September to March, the winter king season), on a herring | The worker. They have only ever cared about one fish: the white king they cut open on the line two winters ago, bigger than any tournament winner, flesh white as halibut. The skipper says there's a bigger one out there and he knows where. Whether a king is white is only known on the card, when it is cleaned |
-| The Senator | A rainbow trout | The middle Kenai, at the boulder below the rapids, on a bead or fly, all year. Never by bait in autumn, when bait is banned | The pilot. The only thing in Alaska they would miss. Named for a man who promised to fix the airstrip in 2015 and was never seen again. Catch him, look, let him go |
+| The Ghost | A white king (white-fleshed Chinook) | The trolling bluffs in the bay, in winter (September to March, the winter king season), on a herring | The worker. He has only ever cared about one fish: the white king he cut open on the line two winters ago, bigger than any tournament winner, flesh white as halibut. The skipper says there's a bigger one out there and he knows where. Whether a king is white is only known on the card, when it is cleaned |
+| The Senator | A rainbow trout | The middle Kenai, at the boulder below the rapids, on a bead or fly, all year. Never by bait in autumn, when bait is banned | The pilot. The only thing in Alaska she would miss. Named for a man who promised to fix the airstrip in 2015 and was never seen again. Catch him, look, let him go |
 
 A third named fish is optional. A Fishing Hole king, returning stocked to the Spit in June, could be the matriarch's: her grandson used to fish there before he moved to Anchorage. She has the daily word and the moon clue already, so it is not needed.
 
@@ -92,8 +92,8 @@ A third named fish is optional. A Fishing Hole king, returning stocked to the Sp
 | --- | --- | --- |
 | The matriarch | The skipper: friends since the crab years, two people a fishery left behind, who argue every morning about the count | The worker: "They come up, they take it home, they don't come back" |
 | The skipper | The matriarch, who is the only one allowed to call his stories what they are | The pilot, who has seen the bay from the air every day for eleven years and has never seen anything the size of a door |
-| The pilot | The worker: they fly them in every May and out every September, and these are the best two flights of the year | The matriarch, who says "next year" back to them every time they say it |
-| The worker | The pilot | The skipper, who will not have them on the boat because they eat bananas on the line at the plant |
+| The pilot | The worker: she flies him in every May and out every September, and these are the best two flights of the year | The matriarch, who says "next year" back to her every time she says it |
+| The worker | The pilot | The skipper, who will not have him on the boat because he eats bananas on the line at the plant |
 
 Offstage, and talked about (rule 4):
 - The matriarch's late husband, who fished the beach with her from 1971. Her children, in Anchorage and Oregon. A grandson who fished the Fishing Hole as a boy and now sells trucks.
@@ -125,19 +125,17 @@ The list's pencil then needs the castaway's mark under a fourth line, and later 
 
 The pilot brings every letter in Alaska.
 
-## Choices for Andy
+## Decided
 
-The bigger calls this draft makes, with the alternatives. Andy's answers go into a decisions entry, and this brief is then revised.
+Andy's answers to the draft's ten choices, all as recommended (decisions entry 110).
 
-1. **The skipper in the clipping is the cast's skipper.** One man, then and now. *Alternative:* the clipping's skipper is dead, and the cast's skipper was his deckhand that day.
-2. **The raft man posted one letter in his life, to the skipper, in 1977**, and the skipper still keeps it. This gives Alaska its person who knew of him, and pays off the unposted letters to his mother. *Alternative:* no letter, and the clipping is the only link.
-3. **The legend's name is the Hatch Cover**: the skipper's name for her, crab-boat slang for "big as a door". *Alternatives:* the Door, or a name of Andy's.
-4. **The choice comes at the boat, not on the card.** The skipper has the harpoon in his hand when he asks. That is the real custom with a big halibut, and it would be new among the legends. *Alternative:* the usual landing card. A gun is never shown either way.
-5. **Keeping her answers the question.** The ear stone says thirty-one, so she was never his fish. Letting her go leaves it open. *Alternative:* never settle it, as with Old Gold.
-6. **The skipper offers the boat and the shack** as the "think about staying" beat. *Alternative:* the matriarch offers the camp, or both do.
-7. **The worker: where from, and are they there all year?**
-    - **Where from.** This sets the worker's voice and what the money is for. Options: the Philippines, with a long history of Alaska cannery work (the Alaskeros); somewhere in the Lower 48; or Eastern Europe on a student work visa. Research must source Homer's plant workforce before the voice sheet either way (dossier question 12).
-    - **All year, or summer only.** Summer only is truer to "seasonal". But a player arriving in winter, as Andy will, would not meet her until May, months of real time. The proposal: they work the plant all year, salmon in summer and cod in winter, if research supports a winter plant. Every season they say is their last. Their arc ends with the flight home, whenever the player finishes her errands.
-8. **Genders and names.** Draft placeholders: Marlys Halvorsen, 79 (the matriarch); Augie Brandt, 84 (the skipper); Kit Delaney, 41 (the pilot, a woman); the worker, a woman, name to come with where she is from. The brief says "they" for the pilot and the worker until Andy chooses. The skipper is "he" as Andy's notes have it. The rest are open.
-9. **The skipper's superstitions.** Bananas, whistling aboard, and leaving port on a Friday are real fishing superstitions, and the banana echoes the cook off the banana boat. Keep them light, as jokes the others make about him, and never as the game's own belief.
-10. **The daily word is the matriarch's.** In season it is the count, kings first, with her opinion. In winter it is the tide book and the ice. *Alternative:* the pilot, with the weather.
+1. **One skipper.** The man in the 1976 clipping is the skipper in town.
+2. **One posted letter.** The raft man posted one letter in his life, to the skipper, in 1977, and the skipper keeps it in the wheelhouse.
+3. **The Hatch Cover** is the legend's name.
+4. **The choice at the boat.** The skipper has the harpoon in hand: "Your fish. Your call." No gun is ever shown.
+5. **Keeping her settles it.** The ear stone says thirty-one: she was never his fish ("Then she's the daughter. Same thing."). Letting her go leaves it open.
+6. **The skipper offers the boat and the shack.** The matriarch's silent asking stays, as a remark.
+7. **The worker is from the Philippines, and is in Homer all year**: salmon in summer, cod in winter, each season his last. Both wait on research: Homer's plant workforce and whether the plant runs in winter (dossier question 12). If the winter plant is not supported, this comes back to Andy.
+8. **The pilot is a woman and the worker a man.** Placeholder names: Marlys Halvorsen, 79 (the matriarch); Augie Brandt, 84 (the skipper); Kit Delaney, 41 (the pilot); the worker's name comes with the research.
+9. **The skipper's superstitions** (bananas, whistling aboard, leaving port on a Friday) stay light: the others' jokes about him, never the game's own belief.
+10. **The daily word is the matriarch's.** In season it is the count, kings first, with her opinion; in winter, the tide book and the ice.

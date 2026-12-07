@@ -705,6 +705,14 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Claude's calls, unopposed:** a winter arrival starts at the harbour floats and nearshore, with a small boat early; the crab ground opens by month, and some winters stays shut; the night quota is relaxed for this region; the Lake is a disclosed composite; burbot is dropped unless sourced to a place, and cockles wait for ADF&G; steelhead and rainbow trout are one species; Socorro's and Delphine's "Fishmonger" label stands.
     - **Research owed:** Homer detail for the seasonal worker (dossier question 12), now that the role is chosen.
 
+110. **Alaska's story brief: Andy's answers** (7 December 2026, on the ten choices in `research/alaska/story.md`; all as recommended). The brief is revised to match.
+    - The man in the 1976 clipping is the skipper in town, now eighty-four. The raft man posted one letter in his life, to him, in 1977; the skipper keeps it.
+    - The legend is **the Hatch Cover**. Keep or release is chosen at the boat, with the skipper holding the harpoon; no gun is shown. Keeping her settles whether she is his fish (her ear stone says thirty-one); letting her go leaves it open.
+    - The skipper offers the castaway the boat and the shack; the matriarch's silent asking is a remark.
+    - The seasonal worker is a man from the Philippines, in Homer all year (salmon in summer, cod in winter). **Research owed** before his voice sheet: Homer's processing workforce and whether its plant runs in winter. Without a winter plant, this returns to Andy.
+    - The pilot is a woman. Placeholder names: Marlys Halvorsen (the matriarch), Augie Brandt (the skipper), Kit Delaney (the pilot).
+    - The skipper's superstitions stay light. The daily word is the matriarch's: the count in season, the tide book and the ice in winter.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
