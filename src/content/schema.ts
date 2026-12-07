@@ -243,6 +243,14 @@ export const Region = z.object({
   water: z.array(z.enum(WATER)).length(12).optional(),
   /** What each water level means here, in a line, for the map. */
   waterNotes: z.partialRecord(z.enum(WATER), z.string()).optional(),
+  /** The one mechanic new to this region, in a line (the region contract, docs/SPEC.md section 14). Never shown in the game. */
+  signature: z.string().min(10),
+  /**
+   * The first place a newcomer can fish, and the gear the region expects them to bring (a rig preset).
+   * The arrival-variety test runs here on this rig; after the first region, its rod, line, reel and hook
+   * must be had in an earlier region.
+   */
+  arrival: z.object({ locationId: id, rig: id }),
 });
 
 export const Item = z.object({
@@ -414,6 +422,8 @@ export const Thought = z.object({
   lines: z.array(z.string().min(2)).min(1),
   /** Any one group of conditions, all holding, brings the thought. */
   when: z.array(z.array(LessonCond).min(1)).min(1),
+  /** The region contract's beats a thought stands for: its arrival, or leaving it. Never shown. */
+  marks: z.enum(['arrival', 'leaving']).optional(),
 });
 
 export const JunkTable = z.object({
@@ -575,6 +585,10 @@ const QuestGoal = z.discriminatedUnion('type', [
   z.object({ type: z.literal('junk'), count: z.number().int().positive(), regionId: id.optional() }),
   /** Coins put toward something, paid on handing in. */
   z.object({ type: z.literal('pay'), coins: z.number().int().positive() }),
+  /** Made by hand from a recipe while the errand runs, and handed over on reporting. Bought or old ones do not count. */
+  z.object({ type: z.literal('craft'), item: id, qty: z.number().int().positive() }),
+  /** Lines of the other castaway's list with the player's pencil under them: a fish on it landed, or hooked and lost. */
+  z.object({ type: z.literal('list'), count: z.number().int().positive() }),
 ]);
 
 const Reward = z.object({
@@ -668,6 +682,11 @@ export const Quest = z.object({
   offer: Scene,
   goal: QuestGoal,
   progressText: z.string(),
+  /**
+   * Offered only once this holds (any one group, all of it), when the chain has reached it: for an errand
+   * whose offer rests on something done elsewhere in town. Until then the person has nothing to ask.
+   */
+  when: z.array(z.array(LessonCond).min(1)).min(1).optional(),
   /** Spoken on handing in. Every rumour and clue the errand gives is said in a beat. */
   done: Scene,
   /** For a fish taken to another person (`deliverFish` with `to`): what is said when it changes hands, by that person unless a beat says who. */

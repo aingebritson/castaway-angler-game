@@ -85,7 +85,7 @@ What "better" means, and how each is checked.
 | 8 | The legend arc, with Old Ironjaw ✔︎ | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
 | 9 | The story spine: the list, the Bishop, named fish ✔︎ | Content, small engine | 8 | The Bishop has his full arc; named fish on the island and in the Cayes |
 | 10 | Rewrite: the Rio Negro, with Old Gold ✔︎ | Content | 3, 5, 7, 8 | No clones; Raimundo rides in the canoe; distinct errand shapes; Old Gold's full arc; the river's named fish |
-| 11 | Region standard into the spec | Docs, tests | all | `docs/SPEC.md` updated; region contract test passes for all three regions |
+| 11 | Region standard into the spec ✔︎ | Docs, tests | all | `docs/SPEC.md` updated; region contract test passes for all three regions |
 
 Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session has room. A ✔︎ marks a package that is built; its section says what is still to check in play.
 
@@ -642,6 +642,8 @@ A reviewer agent is given all of a region's spoken lines with the speakers' name
 - **Section 12**: becomes "Research and writing", with section 16.2's steps.
 - **Section 14**: every new region is done when it meets section 16; this work is recorded as its own milestone.
 - **Section 15**: add the open decisions below.
+
+**Status: done, 7 December 2026.** `docs/SPEC.md` carries the standard: the region contract and the checks in section 14, the process and the voice test in section 12. `tests/regions.test.ts` runs the contract over all three regions and passes. It found the island without a story brief and the Cayes without anyone of six errands, both now added. Decisions entry 108 has the detail.
 
 ## 18. Open decisions for Andy
 

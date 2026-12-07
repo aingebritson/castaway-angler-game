@@ -780,6 +780,10 @@ export function craft(s: GameState, ctx: Ctx, recipeId: string): GameEvent[] {
   }
   const first = !s.everHeld[r.output.item];
   gain(s, ctx, r.output.item, r.output.qty, events);
+  // Something someone asked to have made by hand.
+  for (const { quest } of runningQuests(s, ctx)) {
+    if (quest.goal.type === 'craft' && quest.goal.item === r.output.item) bump(s, ctx, quest.id, quest.goal.qty, r.output.qty);
+  }
   tidyRig(s, ctx.content);
   const out = ctx.content.items[r.output.item];
   if (first && !['material', 'bait'].includes(out.kind)) log(s, ctx, 'craft', `Made a ${out.name.toLowerCase()}. ${out.desc}`);

@@ -36,11 +36,16 @@ function personSave(s: GameState, personId: string): PersonSave {
   return (s.people[personId] ??= { lastTalkAt: 0, heard: [], talkHeld: [] });
 }
 
-/** The errand a person has for you now: the first not yet done. */
-export function currentQuest(s: GameState, content: Content, personId: string): { quest: Quest; save: QuestSave | undefined } | null {
+/**
+ * The errand a person has for you now: the first not yet done. One not yet taken that waits on something
+ * (`Quest.when`) is not offered until it holds; without a context to judge it by, it is not offered at all.
+ */
+export function currentQuest(s: GameState, content: Content, personId: string, ctx?: Ctx): { quest: Quest; save: QuestSave | undefined } | null {
   for (const q of content.questsByPerson[personId] ?? []) {
     const save = s.quests[q.id];
-    if (save?.state !== 'done') return { quest: q, save };
+    if (save?.state === 'done') continue;
+    if (!save && q.when && !(ctx && whenHolds(q.when, s, ctx, scopeOf(personId)))) return null;
+    return { quest: q, save };
   }
   return null;
 }
@@ -151,7 +156,7 @@ export function talk(s: GameState, ctx: Ctx, personId: string, opts: { remarks?:
     if (r) events.push(hear(s, ctx, personId, `remark:${r.id}`, r.scene));
   }
   events.push(...given);
-  const cur = currentQuest(s, ctx.content, personId);
+  const cur = currentQuest(s, ctx.content, personId, ctx);
   if (cur && !cur.save && !ps.heard.includes(`offer:${cur.quest.id}`)) events.push(hear(s, ctx, personId, `offer:${cur.quest.id}`, cur.quest.offer));
   // "Since we last talked" counts from now.
   ps.lastTalkAt = ctx.now;

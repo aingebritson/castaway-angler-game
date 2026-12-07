@@ -17,7 +17,7 @@ Since the catchability fix (decisions 89 and 90), the improvement spec has been 
 
 Two things from that work bear directly on Alaska:
 
-1. **Package 11 is not done.** The region standard (improvement spec section 16) is not yet in `docs/SPEC.md`, and there is no region contract test. Alaska is the first region built from scratch under the standard, so the standard should be enforced by a test before the build starts, not checked by hand afterwards.
+1. **Package 11 is done** (7 December 2026, decisions entry 108). The region standard is in `docs/SPEC.md` section 14, and `tests/regions.test.ts` runs the contract over every region, so Alaska is held to it by a test from its first day, not checked by hand afterwards.
 2. **The river is no longer the newest region.** Decision 101 excused the river from giving a reason to go on. Once Alaska exists, the river must end with one, and the list's faint line ("More lines below, in pencil, too faint to read") has to become readable somewhere on the river.
 
 Andy's playtests of packages 1 to 10 are still to come. Anything they turn up about people or legends should reach Alaska's story brief before the writing starts.
@@ -163,7 +163,7 @@ Every step that decides story or character stops for you before the next begins.
 
 | # | Step | What it produces | Your part |
 | --- | --- | --- | --- |
-| 0 | Package 11 | The region standard moved into `docs/SPEC.md`; `tests/regions.test.ts` runs the contract over all three regions | None |
+| 0 | Package 11 ✔︎ | The region standard moved into `docs/SPEC.md`; `tests/regions.test.ts` runs the contract over all three regions | None |
 | 1 | Framing decisions | 3.1 to 3.4 decided (entry 107); 3.5, 3.6 and the faint line still open | **Decide** |
 | 2 | Research dossier | Anchor and time zone, spots, 50 to 80 species long-listed, 30-odd chosen, runs and seasons, the legend's sources, and a section on the town's people, history and economy (as the river's dossier has) | Read the people section |
 | 3 | Story brief | `research/alaska/story.md`: the thread stage by stage, the legend's arc, named fish, how the people connect, the list's fourth line, reason in, and the river's new reason out | **Review and change** |

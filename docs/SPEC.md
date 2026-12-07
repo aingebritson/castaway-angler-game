@@ -8,7 +8,7 @@ This spec defines a fishing and crafting game that runs as a web app installed t
 
 **Handoff.** Export this doc as Markdown and save it as `docs/SPEC.md` in a new repo. Ask Claude Code to build milestone M0 only (section 14), then stop for a play test on the phone. Run one milestone per session after that.
 
-**How the sections bind.** Sections 10, 11 and 14 are instructions for the build. Sections 2 to 9 are design intent the build must serve. Sections 12 (research) and 13 (art) are separate workstreams that run in their own sessions, in parallel with the build.
+**How the sections bind.** Sections 10, 11 and 14 are instructions for the build. Sections 2 to 9 are design intent the build must serve. Sections 12 (research and writing) and 13 (art) are separate workstreams that run in their own sessions, in parallel with the build. Every region, built or to come, must meet the region contract in section 14. The work between the Amazon and Alaska was planned in `docs/IMPROVEMENT-SPEC.md`; what it settled is folded in here, and `docs/DECISIONS.md` has the detail.
 
 **Decisions already made**
 
@@ -32,6 +32,8 @@ Rows marked Assumed are my defaults. Change any of them before M0 and tell Claud
 ## 2. Vision and design pillars
 
 You wake up shipwrecked with an old fishing pole. You fish, gather and craft your way off the island, then sail a world of real places and real species, filling a field guide and chasing your own records.
+
+*Fishing is the centerpiece; the people and the legends are how the world answers it.*
 
 The pillars, in priority order:
 
@@ -82,19 +84,29 @@ Silhouettes are true to each species in shape and relative size, so players lear
 - A tension gauge has green, yellow and red bands. Reeling and fish surges raise tension. Releasing lowers it, and the fish regains distance.
 - Each species has a strength factor, a stamina value and a behaviour archetype: runner, diver, jumper, bulldog or thrasher. Archetypes differ in surge timing, so fish feel different.
 - Red for more than about 1.5 seconds snaps the line and loses the hook or lure. Zero tension for more than about 2 seconds pulls the hook and loses only the bait.
-- A fish below 25 percent of the rig's power lands automatically with a short reel-in.
+- A fish below 18 percent of the rig's power (`autoLandRatio`) lands automatically with a short reel-in. Above that, a fresh fish holds against the reel for a few seconds, so even a small uncommon fish is a fight.
 
-| Rarity | Target fight length |
-| --- | --- |
-| Common | 0 to 5 seconds |
-| Uncommon | 5 to 15 seconds |
-| Rare | 15 to 30 seconds |
-| Epic | 30 to 60 seconds |
-| Legendary | 60 to 120 seconds |
+| Rarity | Target fight length | Measured on home gear |
+| --- | --- | --- |
+| Common | 0 to 5 seconds | 4.8 seconds |
+| Uncommon | 5 to 15 seconds | 10.6 seconds |
+| Rare | 15 to 30 seconds | 18.8 seconds |
+| Epic | 30 to 60 seconds | 31.2 seconds |
+| Legendary | 60 to 120 seconds | About 87 to 98 seconds, steered |
+
+The sim tests hold each rarity to its band (`tests/fishing.test.ts`; decisions entry 98).
+
+**Steering and cover.** A zone can have structure: pilings, roots, reef, timber or rocks, on the left, the right or both sides. A fish that seeks cover drifts toward it while it has strength. Sliding the thumb while reeling steers it back, at a cost of up to 15 percent more strain on the line. In the cover the line can part at any second, after 10 seconds on average, so an unsteered fight in cover is often lost and a steered one rarely. A legend's fight has its own cover to steer him off (section 5).
+
+**Water events.** Birds working, a boil, tailing fish, a school, rollers and nervous water show at their own places and times, last a while and go. A bait or lure in one is taken more often by the kinds it names. The castaway notes each kind of event the first time it is seen.
+
+**Takers.** A predator can take a hooked fish off the line: barracuda on the reefs, bull sharks at dusk, the boto and black piranha on the river. Each has a chance per second of fight (about 0.003) and a range of prey sizes. Half a fish comes back, and the fish counts as lost.
+
+**The arrival spot.** Each region names its first spot and the gear a newcomer brings to it (`Region.arrival`). On that gear, in every phase, at least four kinds there take more than 5 percent of bites, and none takes more than 35 percent.
 
 **Overmatched bites are a feature.** A fish above the rig's limit can still bite at a reduced rate. The fight is close to unwinnable. Losing it writes a "one that got away" entry in the log with the zone, the time and the size class of the silhouette. This advertises the next gear tier better than any shop screen.
 
-**The reveal card** shows the art, common and scientific name, length, weight, size grade, and banners for a new species or a personal best. Actions: Keep, Release, Use as bait.
+**The reveal card** shows the art, common and scientific name, length, weight, size grade, and banners for a new species or a personal best. Under them: how close it came to the best, the order it would fill, whether the museum has the kind yet, and the companion's line. Actions: Keep, Release, Use as bait, and Preserve for the museum.
 
 **Feel.** The water, the float and the background always move. Nibbles and bites have distinct sounds. Do not depend on phone vibration; treat it as an optional extra where the browser supports it.
 
@@ -146,7 +158,23 @@ W = a \times L^{b}
 - Size grades by percentile of the species' range: Small (under 25th), Average, Large (over 75th), Trophy (over 95th), Record (over 99.5th).
 - The personal best per species stores length, weight, date, place and rig.
 
-**Legendary fish.** One named individual per region at first. Each has a spawn rule of three to five conditions: location, zone, phase, month window, bait or lure, and optionally moon. Players collect the conditions as rumour fragments. When every condition holds, each cast has a fixed chance (start at 10 percent) to hook it. Its size is fixed just above the normal in-game range for the species and plausible against real records. It can be caught once per save. Losing the fight does not remove it.
+**Legends.** One per region: a single named fish with a story, a line on the other castaway's list (section 7) and a full arc. His size is fixed just above the normal in-game range for the species and plausible against real records. His spawn rule has three to five conditions: location and zone (*where*), phase (*when*), months (*season*), bait or lure (*bait*), and optionally moon. His stage is worked out from what the player has done (`src/state/legends.ts`):
+
+| Stage | Reached when |
+| --- | --- |
+| Heard | Someone names him, a page does, or the player holds the list with his line on it |
+| Seen | One of his signs has been witnessed |
+| Known | Every clue to his conditions is known |
+| Hooked | He has taken |
+| Landed | He has been brought in |
+
+- **Clues** come by two routes for each dimension: from a person (an errand, a remark, a topic, a letter, the museum's wing letter) and from a sign on the water.
+- **Signs.** A shadow, a jump, a swirl, a follow or a take, at his water and under some of his conditions. The castaway's first words on each come on a thought card. A sign seen once he is named teaches the clue for the condition that held as it happened. Each legend has three or more kinds of sign.
+- **Best times, not windows.** When his place, phase, bait and moon hold, each cast has his chance (10 percent). His season is only his best: out of it the chance is ×0.05 (`offSeasonMult`), so he takes in about 7 minutes of fishing in season and over two hours out of it, and his signs show all year. He can bite before he is named.
+- **The duel.** His fight runs in stages, such as a run, jumps, a dive for cover to be steered off and a second wind, and the castaway says a line at each. He cannot be landed before his last stage. Top gear lands him about 94 percent of the time when steered, in about 90 seconds, and about a third of the time when not.
+- **Afterward.** Keeping him ends his story: he is mounted on the trophy wall. Releasing him earns a plaque under his kind's museum wing, and he stays in the water to be met and duelled again; a later landing earns a remark and a journal line, never the first landing's rewards. A legend of a protected kind can only be let go. Every person who knows him has a word when he is landed.
+
+**Named fish.** Two or three per region (`tier: 'named'`), each one person's story: one or two conditions, which are exactly his clues, and an ordinary fight for the gear of his place. A named fish bites only once he has been heard of, at 5 percent a cast. He is kept or let go as a legend is; a kept one goes on the trophy wall, and none gets a museum plaque or counts as a legend.
 
 **Beyond fish.** Crustaceans, cephalopods, molluscs and echinoderms use the same model with their own methods (trap, net, hand). Sighting-only animals, such as turtles, rays and dolphins, appear in scenes and count as field guide sightings. Each zone has a junk table: driftwood, rope, bottles, crates, sea glass, and rarely a message in a bottle that carries a rumour.
 
@@ -203,16 +231,20 @@ The island is the one exception to the location clock. It runs on the phone's ow
 
 **Region roadmap.** Species named here are a seed list for the research workstream to verify, not final content.
 
-| Order | Region | Signature catches | Signature mechanic |
-| --- | --- | --- | --- |
-| 0 | Castaway Island (Caribbean) | Snappers, grunts, bonefish, barracuda, spiny lobster | Crafting, the three methods, torch-lit nights |
-| 1 | Caribbean port and waters | Permit, tarpon, groupers, mahi-mahi | Markets, people, first real boat, traps |
-| 2 | Amazon, Rio Negro | Peacock bass, piranha, arapaima, redtail catfish, payara | Flood pulse: high and low water change which zones exist |
-| 3 | Alaska, Kenai and the coast | Five Pacific salmon, halibut, rainbow trout, king crab | Salmon runs, the sharpest month-by-month seasonality; crab pots |
-| 4 | Great Barrier Reef | Coral trout, giant trevally, red emperor, black marlin, Maori wrasse (release only) | Southern seasons, offshore big game, no-take zones |
-| Later | Great Lakes and northern rivers, Norwegian fjords, Mekong, Japan, East African lakes, Patagonia | To be researched | One new mechanic each |
+| Order | Region | Signature catches | Signature mechanic | Story thread | On the list |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Castaway Island (Caribbean) | Snappers, grunts, bonefish, barracuda, spiny lobster | Crafting, the three methods, torch-lit nights | The other castaway's pages teach the way off; his last gives a bearing, and the castaway launches a raft | Line 1: Old Ironjaw, a fish that beat him |
+| 1 | The Cayes (Belize; Port Esperanza) | Permit, tarpon, groupers, mahi-mahi | Markets, people, first real boat, traps | The town half remembers the raft man of 1946; Tobias calls him Papa and hands over the list | Line 2: the Bishop, a fish that beat him |
+| 2 | Amazon, Rio Negro (Porto Mariuá) | Peacock bass, piranha, arapaima, redtail catfish, payara | Flood pulse: high and low water change which zones exist | The list's third line, a fish the raft man never went for; the cook who told him of it was Bené's father | Line 3: Old Gold, a fish he only heard of |
+| 3 | Alaska, Kenai and the coast | Five Pacific salmon, halibut, rainbow trout, king crab | Salmon runs, the sharpest month-by-month seasonality; crab pots | Written with the region | A line written with the region |
+| 4 | Great Barrier Reef | Coral trout, giant trevally, red emperor, black marlin, Maori wrasse (release only) | Southern seasons, offshore big game, no-take zones | Written with the region | A line written with the region |
+| Later | Great Lakes and northern rivers, Norwegian fjords, Mekong, Japan, East African lakes, Patagonia | To be researched | One new mechanic each | Written with the region | |
 
 Use real regions and habitats. Port towns and their people are lightly fictional.
+
+**The other castaway's list** is the spine across regions. He was a turtling deckhand wrecked on the island in 1946, who rafted to Port Esperanza and stayed; he is Tobias's father, long dead, and his name is never said (decisions entry 96). His list, in a tobacco tin, names the fish he could not land and one he only heard of. It has a line for each region built so far, and a later region's line is written when that region is built, so the list promises nothing the game cannot keep (decisions entry 101). Each region's story brief says why the castaway comes and what sends them on; the newest region may leave the second open until the next one is built.
+
+Each region records its signature mechanic in a line (`Region.signature`, never shown in the game). It is the one mechanic new to that region.
 
 **Travel.** A world map lists known destinations. Near spots unlock by boat tier. Far regions unlock by buying a passage or a chart. Travel is instant after a short voyage card.
 
@@ -259,7 +291,15 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 
 **Traps** are baited, set at a spot and soak in real time for 1 to 8 hours. They are computed from timestamps when the player returns. Capacity is capped, so there is no reason to grind them.
 
-**Pacing targets.** The first shop rod takes 30 to 45 minutes of fishing after arriving at port. Each later tier costs about twice the play time of the one before. All prices and stats live in `balance.json`.
+**Pacing targets.** The first shop rod takes 30 to 45 minutes of fishing after arriving at port. Each later tier takes longer to earn than the one before, but not twice as long: held to twice, the Cayes' top kit would cost about 110,000 coins (decisions entry 91). All prices and stats live in the content files and `balance.json`.
+
+**The gear ladder rule.** The validator and `tests/gear.test.ts` hold every shop to it:
+
+- Within a slot (rod, line, reel, hook), price rises strictly with the stat, across all shops.
+- An item costs the same in every shop, unless the stock entry carries a `priceNote` saying why.
+- Every rod and line tier sold opens something the tier below cannot: a zone only it reaches, a species gated to its tier, or a fish only it can hold.
+- Each tier's kit, earned on the tier below at its best place, takes at least 5 percent longer to earn than the one before did. Prices come from the simulator.
+- Stock can wait for gear the player owns (`requiresItem`) or an errand done (`requiresQuest`). It shows dimmed meanwhile, and the keeper says why (`lockedNote`).
 
 ## 9. Field guide, captain's log, people and quests
 
@@ -276,6 +316,8 @@ These four systems are the discovery engine. The content files hold the full tru
 
 **The observed grid.** Each caught entry has a grid of phase, month, zone and bait. A cell fills when the player catches the species under that condition. Rumours fill cells with a different mark and name the source. The game never fills a cell the player has not seen or been told. This grid is the main discovery mechanic.
 
+**What do I know?** The guide also answers a question asked from the water: choose a place, a time of day, a month and a bait, and it lists the kinds on record together under every choice, then those on record under each but never together. Each entry keeps one record per catch (`obs`) with place, time, month and bait together; a fish lost on the line, a shape seen and a refusal count as seen. Rumours are read from what they name. In a fishing scene, tapping a zone's tag opens the view on that zone, now, with the bait on the line (decisions entry 92).
+
 **Entry stats:** count, first catch date, personal best with place and rig, and the real-world record for comparison. Completion shows per location and per region.
 
 **Captain's log.** On the island it is the castaway's journal. It writes itself:
@@ -288,13 +330,25 @@ These four systems are the discovery engine. The content files hold the full tru
 
 Players can pin entries, filter by place or species, and keep a free-text note per location.
 
-**People.** Each port has three to five people, each with a role and a quest chain of four to eight steps: harbourmaster (travel, boats), fishmonger (market, orders), tackle seller (gear, bait tips), old salt (legend rumours), biologist (tag and release, protected species) and later a curator (museum). Dialogue is short text cards with a portrait.
+**People.** Each region with a town has three to five people, each with a voice sheet and a chain of errands (the region contract, section 14). Roles are a menu, not a template. The Cayes have a harbourmaster, a tackle seller, an old salt, a fishmonger and a marine biologist; the river has a boatman and guide, a lodge-owning guide, a fisherman, a community organiser and a fishmonger. A new region copies no role and no errand shape from an earlier one. The curator, Castillo, keeps the museum for every region and is not counted among any region's people.
 
-**Quest types:** catch a species; catch a size; catch under a condition such as night; complete a set; craft and deliver; tag and release; recover a flotsam item.
+**Conversations.** Everything a person says is a scene: a short run of beats, each said or thought, tapped through on one card over the screen (decisions entry 93). Opening a person plays the first meeting, or else the best remark that holds, then the errand on offer.
+
+- **Remarks**: the world notices. Each has conditions in the shared condition language: what the player has caught, lost, seen, been told or carried, where they have been and for how long, a legend's stage. It plays once, the highest priority first, one per visit.
+- **Topics**: what the player can ask a person about, once its condition holds. Some carry a rumour or a clue.
+- **Letters** arrive in any town, some after days in the post (`after`), and are kept in the log. People write to each other's regions this way.
+- **Errands**: a chain of four to eight per person, offered in order. An errand can wait on something done elsewhere (`Quest.when`); until then the person has nothing to ask.
+- Every rumour, clue or recipe given is said or written in a beat, and stamped as it is said. Coins and things toast; knowledge does not.
+
+**Companions.** In each region one person rides along at a spot: Tobias on the Town Pier by day and in the skiff at the Cut at dusk, Raimundo in the canoe once met. They have short lines for what happens: arriving, a long cast, a missed bite, a landing, a loss, a take, a water event, a legend. At most one line every 40 seconds, and none mid-fight except as a legend is hooked and as a fight ends.
+
+**The daily word.** One person per region reads the day the first time they are opened each local day: Tobias the tides, by the moon, in the Cayes; Raimundo the water level on the river. Every few days it carries a rumour.
+
+**Quest types:** catch a species, a size or any kinds under a condition; deliver things or fish, sometimes to another person; craft and hand in; release; donate to the museum; sell; fill orders; lose a fish, or have one taken by a predator; a slam of named kinds; sight an event or animal; recover junk; pay toward something; hear a topic; visit a place; pencil a line on the list.
 
 **Rewards.** Information comes first. A rumour reveals one dimension of one undiscovered species: where, when, what bait or which method. Recipes, charts, gear and coins come second. Rumours may be vague. They are never false.
 
-**Museum and aquarium (M5).** Donate one specimen per species. A trophy wall shows personal bests. Aquarium tanks need a livewell. Completing a region's wing yields a legendary clue.
+**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
 
 ## 10. Technical architecture
 
@@ -400,10 +454,24 @@ type Location = {
 
 type Legendary = {
   id: string; speciesId: string; name: string; lore: string;
+  tier: "legend" | "named";
   lengthCm: number;
+  list?: { order: number; line: string; heard: boolean };   // his line on the other castaway's list
+  regions?: string[];            // whose people know him, if more than his own
   spawn: { locationId: string; zone: string; phases: string[]; months: number[];
-           rig: string[]; moon?: number[]; chancePerCast: number };
-  clues: { dimension: string; text: string; sourceQuestId: string }[];
+           rig: string[]; moon?: number[]; chancePerCast: number };   // months are his best, not a window
+  clues: { dimension: "where" | "when" | "season" | "bait" | "moon"; text: string; sourceQuestId: string }[];
+  fight?: { staminaMult: number; pullMult?: number; phases?: LegendPhase[] };   // the duel in stages
+  signs: Sign[];                 // shadow, jump, swirl, follow, take
+  story?: { lost: string[][]; landed?: string; keep?: string; release: string;
+            kept?: string[]; released: string[]; again: string[] };   // the castaway's words
+};
+
+type Region = {
+  id: string; name: string; order: number;
+  signature: string;                              // the one mechanic new here; never shown
+  arrival: { locationId: string; rig: string };   // the first spot, and the gear a newcomer brings
+  // and its map position, unlock, passage, voyage card and, on a river, the water level by month
 };
 
 type Rumour = { speciesId: string; dimension: "where" | "when" | "bait" | "method";
@@ -416,13 +484,46 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 
 **Schemas added during the build.** Items, recipes, journal pages, junk tables, rig presets, regions, people, quests and shops are defined with the rest in `src/content/schema.ts`, which is the reference; additions to the records above are listed in `docs/DECISIONS.md`.
 
+**Shapes added by the improvement spec** (`docs/IMPROVEMENT-SPEC.md`, packages 1 to 11):
+
+| Shape | Lives in | What it is |
+| --- | --- | --- |
+| Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
+| Condition language | Every `when` and `unless` | Groups of conditions, any group all holding: what was caught, lost, carried, seen or told, where and for how long, a legend's stage, `since` the last talk or visit. World conditions (phase, month, water, moon) for events and signs |
+| Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
+| Topic | `Person.topics` | Something to ask about, with an optional reward |
+| Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
+| Letter | `letters.json` | A scene by post, with days in the post (`after`) and an optional reward |
+| Companion | `companions.json` | Lines by cue for a person riding along at a spot |
+| Errand gate | `Quest.when` | An errand offered only once something elsewhere holds |
+| Water event | `Location.events` | Birds, a boil, tailing, a school, rollers or nervous water: where, when, how often, and what it brings |
+| Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
+| Taker | `Location.takers` | A predator that takes hooked fish: zones, phases, prey size, chance per second |
+| Sign and legend stage | `Legendary.signs`, `Legendary.fight.phases` | A legend's signs, what each teaches, and his duel in stages |
+| Guide records | The save: `guide[species].obs` | One record per catch or sighting with place, time, month and bait together |
+| Shop gates | Shop stock: `requiresItem`, `requiresQuest`, `lockedNote`, `priceNote` | Gear that waits for gear or an errand, and why a shop charges differently |
+| Region contract fields | `Region.signature`, `Region.arrival`, `Thought.marks` | The region's new mechanic, its first spot and gear, and the thoughts that stand for arriving and leaving |
+
 **One file for tuning.** `balance.json` holds every number a designer would want to turn: rarity weights, fight thresholds, hook windows, regrowth timers, prices, legendary chance.
 
-## 12. Research workstream
+## 12. Research and writing
 
-Research produces, for each region, one dossier and a set of validated content files. It runs in its own Claude Code sessions with web search, ahead of that region's build.
+Each region is made in the same order: research, a story brief, voice sheets, the fishing design, the writing, an independent writing review, the checks and a playtest. Research produces one dossier and a set of validated content files, and runs in its own Claude Code sessions with web search, ahead of that region's build. Every region starts from the templates in `research/_template/`: `dossier.md`, `story.md` and `people.md`, with every heading the region contract (section 14) needs.
 
-**Process per region**
+**The process per region**
+
+1. **Research**: the eight research steps below.
+2. **Story brief**: `research/<region>/story.md`: the thread, the stages, the legend's arc stage by stage, the named fish, the people and how they connect, the region's place on the list, the reason in and the reason out.
+3. **Voice sheets**: `research/<region>/people.md`, one sheet per person, as `docs/WRITING.md` describes.
+4. **Fishing design**: the signature mechanic, water events, structure, takers, named fish and the arrival spot, each sourced like an occurrence.
+5. **Write**: scenes, remarks, topics, letters, thoughts, signs, the daily word and the companion's lines.
+6. **Writing review**: independent reviewer agents, as for research. They run the voice test, check the house rules, check that every line's conditions make it true when shown, and list what they find. Fixes go in before the build continues.
+7. **Validate and test**: the validator, the writing lint and the region contract test pass.
+8. **Playtest** by Andy, with notes into `docs/PLAYTEST-NOTES.md`.
+
+**The voice test.** A reviewer agent is given all of a region's spoken lines with the speakers' names removed and the lines shuffled, plus the voice sheets, and says who said each. It passes when at least 85 percent are placed correctly and no person falls below 70 percent. It is run across regions too, with lines from two towns mixed together.
+
+**Research, per region**
 
 1. Define the region: an anchor point with latitude, longitude and time zone, and three to five real habitats that become fishing spots.
 2. Build a long list of 50 to 80 species that anglers really catch there.
@@ -467,7 +568,8 @@ Research produces, for each region, one dossier and a set of validated content f
 
 **Deliverables per region**
 
-- `research/<region>/dossier.md`: overview, habitats, the long list with reasons kept or cut, the legendary proposal, open questions
+- `research/<region>/dossier.md`: overview, habitats, the long list with reasons kept or cut, the legendary proposal, the fishing design, open questions
+- `research/<region>/story.md` and, for a region with a town, `research/<region>/people.md`
 - `content/species/*.json` and `content/occurrences/<location>.json`
 - `research/<region>/sources.md`
 
@@ -525,9 +627,47 @@ Six milestones. M0 is a gate: if casting and landing a fish is not fun with plac
 | M0. Fishing toy | Repo, CI, Pages deploy, installable web app. One scene (Rocky Point), three placeholder fish, bait-and-wait from cast to reveal. Sim layer, seeded random numbers, injectable clock, debug panel, simulator, save. | It is installed on Andy's iPhone and survives a restart. A cast-to-catch cycle takes under 60 seconds at 60 frames per second. The simulator prints a distribution. Andy says casting and fighting feel good. Then stop for the play test. |
 | M1. Castaway | The island: five scenes, all three methods, gathering, about 16 recipes, about 14 fish and 5 creatures plus junk, field guide with observed grid, castaway journal, sun phases on the device clock, torch-gated night, woven trap, export and import, raft launch and ending card. | A new player gets from waking up to launching the raft in 2 to 4 hours with no way to get stuck. The simulator shows each gating stage yields the intended pool. All content passes validation. |
 | M2. First port | Caribbean port and four spots. Coins, market, orders board, shop gear, three people with quest chains, rumours, location clocks, full captain's log, skiff, world map. | The first shop rod takes 30 to 45 minutes to earn. Every rare and epic species at the port has at least two obtainable rumours. Phases match real sunrise and sunset at the location. |
-| M3. Wider world | Amazon, then Alaska. Crab pots and nets, larger boats, passages, fish finder. | Each region is added with content files and art only. Any engine change needed is logged as a defect in the content model. |
+| M3. Wider world | Amazon, then Alaska. Crab pots and nets, larger boats, passages, fish finder. | Each region is added with content files and art only. Any engine change needed is logged as a defect in the content model. Each region meets the region contract below. |
+| Improvement | `docs/IMPROVEMENT-SPEC.md`, between the Amazon and Alaska: the gear ladder, "What do I know?", conversations, the museum from anywhere, the writing standard, the island and the Cayes rewritten, the fishing moment, the legend arc, the story spine, the Rio Negro rewritten, and the region standard. It brought forward M4's legendaries and M5's museum. | Every region meets the region contract and `tests/regions.test.ts` passes. Done on 7 December 2026 (decisions entry 108). |
 | M4. Depth | Great Barrier Reef. Legendaries, moon, tide and weather, tag and release, reels. | One legendary per region can be found from clues alone and caught. |
 | M5. Collection | Museum and aquarium, trophy wall, badges, audio polish. New regions on a steady cadence. | A region wing can be completed and displayed. |
+
+**The region contract.** A region is done when it meets this, the three built ones included. It is made by section 12's process.
+
+| Area | Every region has |
+| --- | --- |
+| Story | A thread with a beginning, middle and end; a reason to come (a letter, the list) and a reason to go on; a line on the other castaway's list |
+| People | 3 to 5 people, each with a voice sheet. No role or errand shape copied from an earlier region. At least two with 6 or more errands. Every person has 10 or more remarks and 4 or more topics. One companion. One daily word |
+| Writing | The house rules in `docs/WRITING.md`; the writing lint clean; the voice test passed |
+| Legend | One legend with the full arc (section 5); two routes per clue dimension; three or more sign kinds; a duel in stages; a remark from every person in the region when he is landed |
+| Named fish | Two or three |
+| Fishing | One signature mechanic new to this region; three or more kinds of water event; structure in at least half the castable zones; at least one taker; an arrival spot that passes the variety rule (section 4) |
+| Gear | Every tier sold opens something; prices follow the ladder rule (section 8); the arrival gear is sold or made in an earlier region |
+| Museum | A wing and its letter; preserving works there; two obtainable rumours for every rare and epic species; no clue or story beat needs another region |
+| Thoughts | The castaway reacts to arriving, to meeting each person, to the legend's stages and to leaving |
+
+Exceptions, each deliberate:
+
+- **The first region** has no people. Its voice is the other castaway's pages, ten or more, and its legend is shared with the next region: Old Ironjaw is met on the island and named in port, so the island and the Cayes count as one region for him (decisions entry 96).
+- **The curator** serves every region's wing. She counts for her own errands, remarks and topics, but not among any region's three to five people.
+- **The newest region** may leave its reason to go on open until the next region is built (decisions entry 101).
+- **The legend's stages** may be answered by his own story and sign words (on a sign's thought card, after a loss, on the landing card) as well as by thoughts.
+
+**Automated checks**
+
+| Check | Where | Kind |
+| --- | --- | --- |
+| Every rumour and clue granted is spoken or written | Validator | Error |
+| Remark, topic, letter, sign and errand conditions name real ids | Validator | Error |
+| Gear prices rise with stats; one price per item; every tier opens something | Validator | Error |
+| Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
+| The region contract: story brief headings, people counts, legend, named fish, fishing, gear, museum, thoughts, writing | Region contract test, `tests/regions.test.ts` | Error |
+| No phrase of five words or more shared between people; no repeats, early names, long beats or errands outside 60 to 200 words | Writing lint | Error |
+| Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
+| Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
+| Legend timing and duel odds | `tests/legends.test.ts`, `spine.test.ts`, `river.test.ts` | Error |
+
+The writing review checks what cannot be counted: that no role or errand shape is copied, that each thread has its beginning, middle and end, and the voice test.
 
 **Parallel tracks**
 
@@ -542,6 +682,7 @@ Six milestones. M0 is a gate: if casting and landing a fish is not fun with plac
 - Record any departure from this spec in `docs/DECISIONS.md` with the reason.
 - Write tests for everything in `sim/`. Use the simulator output as evidence in each milestone summary.
 - Keep tuning numbers in `balance.json`. Never block on art.
+- Start each new region from `research/_template/`, and finish it against the region contract.
 
 ## 15. Open decisions
 
@@ -552,9 +693,23 @@ None of these block M0. The first four should be settled before M1.
 - [ ] **Island clock.** The spec uses the phone's time on the island. The alternative is real Caribbean time from the first minute.
 - [ ] **Audience.** Just Andy, or public? Public adds onboarding polish and a closer look at source licences; FishBase's licence is non-commercial.
 - [ ] **Image tool.** Whichever is used must produce transparent backgrounds or be paired with a background-removal step in `art:ingest`.
-- [ ] **Legendaries.** The spec removes a legendary from the water once caught. The alternative is release and re-catch.
+- [x] **Legendaries.** The spec removed a legendary from the water once caught. The alternative was release and re-catch. *Released legends stay in the world; keeping one ends his story (decisions entry 99).*
 - [ ] **Release.** Should releasing a fish give any benefit before the biologist appears in M4?
 - [ ] **Place names.** The spec uses real regions with lightly fictional port towns. The alternative is real towns.
+
+**From the improvement spec** (`docs/IMPROVEMENT-SPEC.md` section 18), all settled:
+
+- [x] **The other castaway.** *Tobias's father, long dead, never named; his list is the spine across regions (decisions entry 96).*
+- [x] **Legend seasons.** *Best times with a small off-season chance, not hard windows (decisions entry 99).*
+- [x] **Old Gold.** *Built with the Rio Negro's rewrite, with the river's named fish (decisions entry 101).*
+- [x] **Named fish art.** *Species art in a plainer frame; no portraits (decisions entry 101).*
+- [x] **The list's length.** *Three lines for now; each later region's line comes with it (decisions entry 101).*
+- [x] **Companions.** *Tobias at the Town Pier first (decisions entry 98); Raimundo in the canoe once met, with no fee (decisions entry 103).*
+- [x] **Daily word.** *Tobias in the Cayes (decisions entry 96), Raimundo on the river (decisions entry 103).*
+- [x] **Gear prices.** *The simulator's numbers (decisions entries 91 and 105).*
+- [x] **Dona Socorro.** *Bené's wife, with errands of her own (decisions entry 103).*
+- [x] **The storm and the ship.** *The castaway never names either (decisions entry 105).*
+- [ ] **After the river.** What the castaway wants once Old Gold's line is settled waits for the next region's story brief (decisions entry 105).
 
 ## Sources
 

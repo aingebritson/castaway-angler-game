@@ -180,15 +180,7 @@ describe('new gear', () => {
 });
 
 describe('the Rio Negro region', () => {
-  it('every rare and epic species has at least two obtainable rumours', () => {
-    const rare = new Set(content.occurrences.filter((o) => content.locations[o.locationId].regionId === REGION && (o.rarity === 'rare' || o.rarity === 'epic')).map((o) => o.speciesId));
-    expect(rare.size).toBeGreaterThanOrEqual(8);
-    const obtainable = new Set(Object.values(content.quests).flatMap((q) => q.reward.rumours ?? []));
-    for (const sid of rare) {
-      const n = Object.values(content.rumours).filter((r) => r.speciesId === sid && obtainable.has(r.id)).length;
-      expect(n, `${sid} rumours`).toBeGreaterThanOrEqual(2);
-    }
-  });
+  // Rumours for every rare and epic species: the region contract, tests/regions.test.ts.
 
   it('every researched species turns up somewhere in the region', () => {
     const ids = Object.values(content.species).filter((sp) => content.occurrences.some((o) => o.speciesId === sp.id && content.locations[o.locationId].regionId === REGION));

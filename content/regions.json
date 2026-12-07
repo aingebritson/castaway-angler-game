@@ -13,7 +13,12 @@
         "type": "boat",
         "tier": 1
       }
-    ]
+    ],
+    "signature": "Crafting: every rod, hook, trap and the raft made by hand from what the island gives.",
+    "arrival": {
+      "locationId": "rocky-point",
+      "rig": "starter"
+    }
   },
   {
     "id": "belize-cayes",
@@ -29,7 +34,12 @@
         "type": "flag",
         "flag": "launched"
       }
-    ]
+    ],
+    "signature": "The market: fish sold for coins, gear bought rather than made, and a boat to reach new water.",
+    "arrival": {
+      "locationId": "town-pier",
+      "rig": "arrival"
+    }
   },
   {
     "id": "rio-negro",
@@ -66,6 +76,11 @@
       "rising": "The beaches are going under and the forest edge is starting to flood",
       "high": "The forest is flooded, and the fish have gone into it",
       "falling": "The water is leaving the forest, and the fish are leaving with it"
+    },
+    "signature": "The flood pulse: the river rises and falls through the year, and the water decides which zones exist.",
+    "arrival": {
+      "locationId": "mariua-waterfront",
+      "rig": "river-arrival"
     }
   }
 ]

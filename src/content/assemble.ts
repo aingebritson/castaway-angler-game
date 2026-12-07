@@ -284,6 +284,18 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!regions[th.regionId]) err(`${where}: missing region "${th.regionId}"`);
     checkWhen(th.when, where, false);
   }
+  // The region contract's fixed points (docs/SPEC.md section 14); tests/regions.test.ts holds the rest of it.
+  for (const r of Object.values(regions)) {
+    const where = `region ${r.id}`;
+    const at = locations[r.arrival.locationId];
+    if (!at) err(`${where}: arrival at missing location "${r.arrival.locationId}"`);
+    else if (at.regionId !== r.id || at.kind !== 'spot') err(`${where}: arrival must be a fishing spot in this region, not "${at.id}"`);
+    if (!rigs[r.arrival.rig]) err(`${where}: arrival rig "${r.arrival.rig}" is not a rig preset`);
+    for (const m of ['arrival', 'leaving'] as const) {
+      const marked = thoughts.filter((t) => t.regionId === r.id && t.marks === m);
+      if (marked.length > 1) err(`${where}: ${marked.length} thoughts mark the ${m}; one is enough`);
+    }
+  }
 
   for (const r of Object.values(recipes)) {
     if (r.known === 'discover' && !lessons.some((l) => l.unlocks.recipes.includes(r.id)) && !pages.some((p) => p.recipes.includes(r.id)) && !Object.values(quests).some((q) => q.reward.recipes?.includes(r.id))) {
@@ -378,6 +390,9 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (!evs.some((e) => (!g.eventId || e.id === g.eventId) && (!g.kind || e.kind === g.kind))) err(`${where}: no water event matches this sighting goal`);
     }
     if (g.type === 'junk' && g.regionId && !regions[g.regionId]) err(`${where}: missing region "${g.regionId}"`);
+    if (g.type === 'craft' && !Object.values(recipes).some((r) => r.output.item === g.item)) err(`${where}: no recipe makes "${g.item}", so it cannot be made by hand`);
+    if (g.type === 'list' && !Object.values(items).some((i) => i.reads === 'list')) err(`${where}: there is no list to pencil`);
+    if (q.when) checkWhen(q.when, where, true);
     q.reward.items?.forEach((i) => needItem(i.item, where));
     q.reward.rumours?.forEach((r) => !rumours[r] && err(`${where}: missing rumour "${r}"`));
     q.reward.recipes?.forEach((r) => !recipes[r] && err(`${where}: missing recipe "${r}"`));

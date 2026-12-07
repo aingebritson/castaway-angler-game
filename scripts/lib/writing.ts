@@ -275,7 +275,8 @@ export function gatherLines(content: Content): Line[] {
     // An errand comes after the ones before it in the chain.
     const before = known();
     for (const q of content.questsByPerson[p.id] ?? []) {
-      const offer = merge(merge(known(), base), before);
+      // …and after whatever it waits on.
+      const offer = merge(merge(known(), q.when ? fromWhen(content, base, q.when) : base), before);
       scene(p.id, q.offer, `quest ${q.id} offer`, offer);
       // A fish taken to someone else: they speak when it changes hands.
       if (q.handover && q.goal.type === 'deliverFish' && q.goal.to) {

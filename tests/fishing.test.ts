@@ -45,8 +45,8 @@ function fought(r: SimReport): number {
   return landed ? fights / landed : 0;
 }
 
-// The spots a new player first fishes, on the gear they arrive with.
-const FIRST: [string, string][] = [['town-pier', 'arrival'], ['rocky-point', 'starter'], ['mariua-waterfront', 'river-arrival']];
+// The spots a new player first fishes, on the gear they arrive with: each region states its own (Region.arrival).
+const FIRST: [string, string][] = Object.values(content.regions).map((r) => [r.arrival.locationId, r.arrival.rig]);
 const DAYS = ['2027-01-15', '2027-07-15'];
 const first = new Map(FIRST.map(([loc, rig]) => [loc, DAYS.flatMap((d) => byPhase(loc, rig, d, 5000, 5))]));
 

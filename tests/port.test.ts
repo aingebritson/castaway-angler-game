@@ -30,15 +30,7 @@ function land(s: ReturnType<typeof newGame>, speciesId: string, lengthCm: number
 }
 
 describe('first port', () => {
-  it('every rare and epic species in the region has at least two obtainable rumours', () => {
-    const region = 'belize-cayes';
-    const rare = new Set(content.occurrences.filter((o) => content.locations[o.locationId].regionId === region && (o.rarity === 'rare' || o.rarity === 'epic')).map((o) => o.speciesId));
-    const obtainable = new Set([...content.pages.flatMap((p) => p.rumours), ...Object.values(content.quests).flatMap((q) => q.reward.rumours ?? [])]);
-    for (const sid of rare) {
-      const n = Object.values(content.rumours).filter((r) => r.speciesId === sid && obtainable.has(r.id)).length;
-      expect(n, `${sid} rumours`).toBeGreaterThanOrEqual(2);
-    }
-  });
+  // Rumours for every rare and epic species: the region contract, tests/regions.test.ts.
 
   it('the port runs on its own clock, not the phone’s', () => {
     const s = arrive();

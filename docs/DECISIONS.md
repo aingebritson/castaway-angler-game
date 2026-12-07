@@ -652,6 +652,40 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **The fourth line comes from a magazine clipping** folded in the tin: a huge fish on an Alaskan dock, with a skipper named in the caption. The Alaska link is that person or their family, and someone in town has the same photograph on the wall.
     - Still open for Andy: how the faint line is read on the river (plan 3.4), what the castaway wants now (3.5) and the cast (3.6).
 
+108. **The region standard (work package 11, 7 December 2026; step 0 of the Alaska plan).** Improvement spec section 16 is now in `docs/SPEC.md`. The region contract and the automated checks are in section 14. The process, the templates and the voice test are in section 12, now "Research and writing". The rest of improvement spec section 17 is in sections 1, 2, 4, 5, 7, 8, 9, 11 and 15. The contract is tested by `tests/regions.test.ts`, which runs over every region in order.
+    - **What the test checks**, where the contract can be counted:
+        - **Story**: `research/<region>/story.md` with the template's headings, a dossier and sources. The legend has a line on the list. The way in is a chart sold in an earlier region's shop, or the `launched` flag.
+        - **People**: 3 to 5, each with a voice sheet, 10 or more remarks and 4 or more topics. Two with 6 or more errands, one companion, one daily word.
+        - **Legend**: one. Each clue has a giver and a sign that teaches it. Three kinds of sign, a duel of two or more stages, and a *landed* remark from every person in his regions.
+        - **Named fish**: two or three.
+        - **Fishing**: a signature of its own, three kinds of water event, structure on half the castable zones, a taker, and an arrival spot in the region.
+        - **Gear**: after the first region, the arrival rig's rod, line, reel and hook are sold or made in an earlier one.
+        - **Museum**: the wing's letter, and two obtainable rumours for every rare and epic kind. This check moved here from `tests/port.test.ts` and `tests/rio.test.ts`.
+        - **Thoughts**: one for arriving and one for leaving, one for each person met, and the legend's stages.
+        - **Writing**: the lint is strict and clean.
+        - A last check fails once a fourth region is added, to say that the river then owes a reason to go on (Alaska plan, section 1).
+    - **Left to the writing review**: copied roles and errand shapes, the thread's shape, and the voice test. Socorro and Delphine are both labelled "Fishmonger". Each town's market needs a keeper, and their stories and errands differ (entry 103), so the label stands unless Andy says otherwise.
+    - **Exceptions, written into the contract**:
+        - The island has no people. A region without a town must be the first, with ten or more pages. The island and the Cayes count as one region for Old Ironjaw (entry 96).
+        - Castillo keeps the museum for every region, so she is left out of the Cayes' head count, which would otherwise be six. She still counts for errands, remarks and topics.
+        - A legend's stages are answered by his own words: a sign's first lines, the `story.lost` thoughts and the landing card. A thought can add to them, but none of the three legends needed one.
+        - A thought counts as an introduction when it waits on the person's errands or names them.
+    - **What the test found missing, now added**:
+        - The island's story brief, `research/castaway-island/story.md`. It was written after the fact, from the pages and entries 96 to 100.
+        - In the Cayes, no one had six errands. Andy chose two sixth errands, each with a new shape:
+            - **Alvarez's sixth, "Something from the island."** It is offered after Delphine's Sunday lunch, where he learned that Lucía wants Mexico City. She leaves on the Chetumal bus and asks for a hook the castaway makes by hand from a shell off the island. He gives her her father's chisels and tells her the yard will keep. 150 coins. *Added, Andy to confirm.*
+            - **Castillo's sixth, "His room."** She would rather not copy the list onto the room's wall until one of its lines has the castaway's pencil under it: a legend on the list landed or lost. She copies both hands onto one sheet and hangs it under the ship's bell. 200 coins. *Added, Andy to confirm.*
+        - Two Cayes thoughts. "The tag" comes after Reyes's first errand, so she has an introduction. "A berth" is the Cayes' leaving thought, once the river passage is held.
+    - **New goals and fields**:
+        - The goal `craft` counts only what is made after the errand is taken, and the thing is handed in.
+        - The goal `list` counts lines pencilled. A line that was already pencilled counts at once.
+        - `Quest.when` holds an errand back until something done elsewhere holds. Until then the person has nothing to ask.
+        - `Region.signature` is a line, never shown. `Region.arrival` is the first spot and a rig preset; `tests/fishing.test.ts` reads its arrival-variety spots from it.
+        - `Thought.marks` names the arrival and leaving thoughts.
+    - **Templates**: `research/_template/dossier.md` and `story.md` are new, and `people.md` now points to the contract.
+    - The new lines pass the strict lint. They were not put through a voice test.
+    - The improvement spec is finished. Its packages are recorded in SPEC section 14 as one milestone, between the Amazon and Alaska.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -674,4 +708,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - The fishing moment (entry 98): `Location.events` (`WaterEvent`: id, kind, zone, when, every, lasts, boost, first, sources), `Location.takers` (`Taker`: speciesId, zones, phases, preyCm, perS, sources), `Zone.structure`, `scene.openWater`; `Species.fight.seeksCover`; `Occurrence.minCm`; `balance.power.autoLandRarities`; `balance.fight` gains `hold`, `holdFrom`, `holdUntil`, `steer`, `steerStrain`, `coverAt`, `coverS`, `coverDrift`. `Companion` (new, `content/companions.json`): id, personId, locationId, zones, phases, when, lines by cue.
 - The story spine (entry 102): `Legendary.tier` (`legend` or `named`, default `legend`), `Legendary.list` (order, line, heard); a legend spawn's empty `phases`, `months` or `rig` means any; `story.landed`, with `keep` and `kept` optional; clue `sourceQuestId` may be `page:<id>` or `person:<id>`; `Page.clues`; `Item.reads` (`list`); companion cues `legend:<id>`, `land:<legend id>` and `lost:<id>`. Counter `landed:<legend>:<person>`.
 - The Rio Negro (entry 104): errand goals `taken`, `slam`, `sight`, `junk` and `pay`; catch goals gain `with`, `lure`, `rod`, `distinctZones`, `regionId` and `maxGrade`; `deliverFish.kinds`. `Letter.after` (days in the post). `Person.daily.water` (lines by water level, instead of `big` and `small`). Companion cue `event:<event id>`. Save version 6 adds `mail` (when each delayed letter was posted).
+- The region standard (entry 108): `Region.signature`, `Region.arrival` (`locationId`, `rig`; the validator wants a fishing spot in the region and a real rig); `Thought.marks` (`arrival` or `leaving`, at most one of each per region); `Quest.when` (an untaken errand is offered only once it holds); errand goals `craft` { item, qty } and `list` { count }.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

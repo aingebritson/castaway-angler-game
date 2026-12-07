@@ -9,6 +9,7 @@ import { range, weighted } from '../sim/rng';
 import { localTime } from '../sim/time';
 import { dailySeed } from '../sim/world';
 import { type Ctx, type GameEvent, addItem, bump, has, log, questMet, runningQuests, takeItem } from './actions';
+import { checkListGoals } from './legends';
 import { checkDonateGoals } from './museum';
 import type { GameState, KeptFish, OrderSave } from './state';
 import { applyReward, currentQuest, fishFor, hear, sceneText } from './talk';
@@ -189,8 +190,10 @@ function deliverable(s: GameState, q: Quest): KeptFish[] {
 export function questReady(s: GameState, q: Quest): boolean {
   const save = s.quests[q.id];
   if (!save || save.state === 'done') return false;
-  if (save.state === 'ready') return true;
   const g = q.goal;
+  // Made by hand while the errand ran, and still in the bag to hand over.
+  if (g.type === 'craft') return save.state === 'ready' && (s.inventory[g.item] ?? 0) >= g.qty;
+  if (save.state === 'ready') return true;
   if (g.type === 'have') return has(s, g.item) || !!s.everHeld[g.item];
   if (g.type === 'deliver') return (s.inventory[g.item] ?? 0) >= g.qty;
   if (g.type === 'pay') return s.coins >= g.coins;
@@ -206,6 +209,7 @@ export function acceptQuest(s: GameState, ctx: Ctx, questId: string): GameEvent[
   log(s, ctx, 'quest', `${ctx.content.people[q.personId].name}: “${q.title}”. ${q.progressText}.`);
   // Goals met by what is already so: the museum's shelves, a topic already asked.
   checkDonateGoals(s, ctx);
+  checkListGoals(s, ctx);
   const g = q.goal;
   if (g.type === 'heard' && s.people[g.personId]?.heard.includes(`topic:${g.topic}`)) questMet(s, ctx, q.id);
   return [{ type: 'sfx', id: 'page' }];
@@ -215,7 +219,7 @@ export function turnIn(s: GameState, ctx: Ctx, questId: string): GameEvent[] {
   const q = ctx.content.quests[questId];
   if (!q || !questReady(s, q)) return [];
   const g = q.goal;
-  if (g.type === 'deliver') takeItem(s, g.item, g.qty);
+  if (g.type === 'deliver' || g.type === 'craft') takeItem(s, g.item, g.qty);
   if (g.type === 'pay') s.coins -= g.coins;
   if (g.type === 'deliverFish' && !g.to) {
     const give = new Set(deliverable(s, q).map((f) => f.uid));

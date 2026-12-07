@@ -1,0 +1,196 @@
+/**
+ * The region contract (docs/SPEC.md section 14, from improvement spec 16.1): one run over every region,
+ * the three built ones included, so a new region is held to the same standard as the old ones.
+ *
+ * What a test can count is here. The validator holds the gear ladder, clue routes and conditions; the
+ * writing lint holds the house rules; the sim tests in tests/fishing.test.ts run the arrival-variety rule
+ * on each region's own `arrival`; the legend test is in tests/legends.test.ts. Errand shapes, roles and
+ * the voice test are the writing review's (docs/WRITING.md).
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { Legendary, Person, Region, Thought } from '../src/content/schema';
+import { loadContentNode } from '../src/content/loadNode';
+import { WRITING_STRICT, lintWriting, personNames, strictErrors } from '../scripts/lib/writing';
+
+const { content } = loadContentNode();
+const ROOT = new URL('../', import.meta.url);
+const read = (path: string) => (existsSync(new URL(path, ROOT)) ? readFileSync(new URL(path, ROOT), 'utf8') : null);
+
+const LINT = strictErrors(lintWriting(content));
+const REGIONS = Object.values(content.regions).sort((a, b) => a.order - b.order);
+const NEWEST = REGIONS[REGIONS.length - 1];
+/** The museum's curator serves every region's wing, so she is not counted in her town's three to five. */
+const CURATOR = 'castillo';
+
+const regionOf = (locationId: string) => content.locations[locationId]?.regionId;
+const locationsOf = (r: Region) => Object.values(content.locations).filter((l) => l.regionId === r.id);
+const peopleOf = (r: Region) => Object.values(content.people).filter((p) => regionOf(p.locationId) === r.id);
+const hasPort = (r: Region) => locationsOf(r).some((l) => l.kind === 'port');
+const legendsOf = (r: Region, tier: 'legend' | 'named') =>
+  Object.values(content.legendaries).filter((l) => regionOf(l.spawn.locationId) === r.id && (l.tier ?? 'legend') === tier);
+const thoughtsOf = (r: Region) => content.thoughts.filter((t) => t.regionId === r.id);
+const when = (t: Thought) => JSON.stringify(t.when);
+const earlier = (r: Region) => REGIONS.filter((x) => x.order < r.order);
+
+/**
+ * Who answers for a region's legend. The island has nobody to talk to: Old Ironjaw is met there and named
+ * in the Cayes, so the island and the Cayes count as one for him (decisions entry 96).
+ */
+function townFor(r: Region): Person[] {
+  if (hasPort(r)) return peopleOf(r);
+  const next = REGIONS.find((x) => x.order > r.order && hasPort(x));
+  return next ? peopleOf(next) : [];
+}
+
+/** Every rumour id a page, an errand, a letter, a topic, a daily word or a spoken beat can give. */
+function obtainableRumours(): Set<string> {
+  const out = new Set<string>();
+  const walk = (v: unknown): void => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        if (k === 'rumour' && typeof x === 'string') out.add(x);
+        else if (k === 'rumours' && Array.isArray(x)) x.forEach((id) => typeof id === 'string' && out.add(id));
+        else walk(x);
+      }
+    }
+  };
+  walk([content.pages, Object.values(content.quests), content.letters, Object.values(content.people), Object.values(content.junk)]);
+  return out;
+}
+
+describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s', (_name, r) => {
+  const people = peopleOf(r);
+  const town = people.filter((p) => p.id !== CURATOR);
+  const [legend] = legendsOf(r, 'legend') as [Legendary];
+  const thoughts = thoughtsOf(r);
+
+  it('story: a brief with the template’s parts, a line on the list, and a way in from the region before', () => {
+    const brief = read(`research/${r.id}/story.md`);
+    expect(brief, `research/${r.id}/story.md`).not.toBeNull();
+    const parts = ['The thread', 'Stage by stage', 'The legend', 'Place on the list', 'Reason in, reason out'];
+    if (hasPort(r)) parts.push('The people, and how they connect');
+    for (const h of parts) expect(brief!.includes(`\n## ${h}`), `story.md: "## ${h}"`).toBe(true);
+    for (const f of ['dossier.md', 'sources.md']) expect(read(`research/${r.id}/${f}`), `research/${r.id}/${f}`).not.toBeNull();
+    // The other castaway's list ties every region's legend in.
+    expect(legend.list?.line, `${legend.id} on the list`).toBeTruthy();
+    // A reason to come: the way in is had in the region before (the newest has no way out yet, entry 101).
+    if (r.order > 0) {
+      const before = new Set(earlier(r).map((x) => x.id));
+      for (const c of r.unlock) {
+        if (c.type === 'chart') {
+          const sold = Object.values(content.shops).some((sh) => before.has(regionOf(sh.locationId)) && sh.stock.some((e) => e.item === c.chart));
+          expect(sold, `${r.id}: ${c.chart} is sold in an earlier region`).toBe(true);
+        } else expect(c, `${r.id}: the way in`).toEqual({ type: 'flag', flag: 'launched' }); // the island's raft
+      }
+    }
+  });
+
+  it('people: three to five with voice sheets, two long chains, remarks and topics, one companion, one daily word', () => {
+    if (!hasPort(r)) {
+      // Only the first region may be without people: the castaway is alone, with the other castaway's pages.
+      expect(r.order).toBe(0);
+      expect(people).toEqual([]);
+      expect(content.pages.length).toBeGreaterThanOrEqual(10);
+      return;
+    }
+    expect(town.length).toBeGreaterThanOrEqual(3);
+    expect(town.length).toBeLessThanOrEqual(5);
+    const sheets = read(`research/${r.id}/people.md`);
+    expect(sheets, `research/${r.id}/people.md`).not.toBeNull();
+    for (const p of people) {
+      expect(sheets!.includes(`\n## ${p.name}\n`), `voice sheet for ${p.name}`).toBe(true);
+      expect(p.remarks.length, `${p.id} remarks`).toBeGreaterThanOrEqual(10);
+      expect(p.topics.length, `${p.id} topics`).toBeGreaterThanOrEqual(4);
+    }
+    const chains = people.map((p) => content.questsByPerson[p.id]?.length ?? 0);
+    expect(chains.filter((n) => n >= 6).length, `people with six or more errands: ${chains}`).toBeGreaterThanOrEqual(2);
+    const riders = new Set(content.companions.filter((c) => regionOf(c.locationId) === r.id).map((c) => c.personId));
+    expect([...riders].length, 'companions').toBe(1);
+    expect(people.filter((p) => p.daily).length, 'daily words').toBe(1);
+  });
+
+  it('legend: one, with the full arc: two routes a clue, three sign kinds, a phased duel, every person’s word when he is landed', () => {
+    expect(legendsOf(r, 'legend').length).toBe(1);
+    for (const c of legend.clues) {
+      expect(c.sourceQuestId, `${legend.id} ${c.dimension}: a person, page, letter or wing`).toBeTruthy();
+      expect(legend.signs?.some((s) => s.teaches === c.dimension), `${legend.id} ${c.dimension}: a sign on the water`).toBe(true);
+    }
+    expect(new Set(legend.signs?.map((s) => s.kind)).size).toBeGreaterThanOrEqual(3);
+    expect(legend.fight?.phases?.length ?? 0).toBeGreaterThanOrEqual(2);
+    for (const p of townFor(r)) {
+      const said = p.remarks.some((m) => JSON.stringify(m.when).includes(`"landed:${legend.id}"`) || /"stage":"landed"/.test(JSON.stringify(m.when)) && JSON.stringify(m.when).includes(`"${legend.id}"`));
+      expect(said, `${p.id} has a word when ${legend.id} is landed`).toBe(true);
+    }
+  });
+
+  it('named fish: two or three', () => {
+    const named = legendsOf(r, 'named');
+    expect(named.length).toBeGreaterThanOrEqual(2);
+    expect(named.length).toBeLessThanOrEqual(3);
+  });
+
+  it('fishing: a signature of its own, three event kinds, structure in half the castable zones, a taker, an arrival spot', () => {
+    expect(REGIONS.filter((x) => x.signature === r.signature).length, 'signature').toBe(1);
+    const spots = locationsOf(r).filter((l) => l.kind === 'spot');
+    expect(new Set(spots.flatMap((l) => (l.events ?? []).map((e) => e.kind))).size).toBeGreaterThanOrEqual(3);
+    const cast = spots.flatMap((l) => l.zones.filter((z) => z.cast !== false));
+    expect(cast.filter((z) => z.structure).length * 2).toBeGreaterThanOrEqual(cast.length);
+    expect(spots.flatMap((l) => l.takers ?? []).length).toBeGreaterThanOrEqual(1);
+    // The arrival spot's variety runs in tests/fishing.test.ts, on this rig.
+    expect(regionOf(r.arrival.locationId)).toBe(r.id);
+    expect(content.rigs[r.arrival.rig]).toBeTruthy();
+  });
+
+  it('gear: the rig it expects on arrival is had in an earlier region', () => {
+    if (r.order === 0) return;
+    const before = new Set(earlier(r).map((x) => x.id));
+    const rig = content.rigs[r.arrival.rig];
+    const made = new Set(Object.values(content.recipes).map((x) => x.output.item));
+    for (const id of [rig.rod, rig.line, rig.reel, rig.hook].filter((x): x is string => !!x)) {
+      const sold = Object.values(content.shops).some((sh) => before.has(regionOf(sh.locationId)) && sh.stock.some((e) => e.item === id));
+      expect(sold || made.has(id), `${id}: sold or made before ${r.id}`).toBe(true);
+    }
+  });
+
+  it('museum: a wing, and every rare fish told of twice', () => {
+    expect(content.letters.some((l) => l.id === `wing-${r.id}`), `wing-${r.id}`).toBe(true);
+    const rare = new Set(content.occurrences.filter((o) => regionOf(o.locationId) === r.id && (o.rarity === 'rare' || o.rarity === 'epic')).map((o) => o.speciesId));
+    const told = obtainableRumours();
+    for (const sid of rare) {
+      const n = Object.values(content.rumours).filter((x) => x.speciesId === sid && told.has(x.id)).length;
+      expect(n, `${sid}: rumours to be had`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('thoughts: the arrival, each person met, the legend seen, lost and landed, and leaving', () => {
+    expect(thoughts.filter((t) => t.marks === 'arrival').length, 'arrival').toBe(1);
+    expect(thoughts.filter((t) => t.marks === 'leaving').length, 'leaving').toBe(1);
+    for (const p of town) {
+      // A thought that waits on their errands, or one that names them.
+      const names = personNames(p.name);
+      const met = thoughts.some((t) => when(t).includes(`"${p.id}-`) || t.lines.some((l) => names.some((n) => l.includes(n))));
+      expect(met, `a thought on meeting ${p.id}`).toBe(true);
+    }
+    // The legend's stages: the first sight of each sign, the thought on losing him (story.lost) and the
+    // words on the card when he is landed are the castaway's own; a thought of the region may add to them.
+    const id = legend.id;
+    const story = legend.story;
+    expect(legend.signs?.some((g) => g.first?.length) || thoughts.some((t) => when(t).includes(`"id":"${id}","stage":"seen"`)), `${id} seen`).toBe(true);
+    expect(!!story?.lost?.length || thoughts.some((t) => when(t).includes(`"lost:${id}"`)), `${id} lost`).toBe(true);
+    expect(!!(story?.landed || story?.kept?.length || story?.released?.length) || thoughts.some((t) => when(t).includes(`"landed:${id}"`)), `${id} landed`).toBe(true);
+  });
+
+  it('writing: the lint is strict and clean (one run for the whole game: a shared phrase is between two regions as often as within one)', () => {
+    expect(WRITING_STRICT).toBe(true);
+    expect(LINT).toEqual([]);
+  });
+});
+
+it('the newest region is the only one excused a way out', () => {
+  // Each region but the newest is the way in to the one after it, checked above as that region's reason to come.
+  expect(REGIONS.every((r, i) => r.order === i)).toBe(true);
+  // A tripwire for the next region: once it exists, the river owes a reason to go on (docs/ALASKA-PLAN.md, section 1).
+  expect(NEWEST.id, 'a region was added: give the Rio Negro its reason to go on in its story brief and a leaving thought, then name the new region here').toBe('rio-negro');
+});

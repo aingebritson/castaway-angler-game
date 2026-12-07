@@ -9,10 +9,11 @@ import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import { weightFor } from '../src/sim/catch';
 import { moonIndex } from '../src/sim/time';
-import { type Ctx, type GameEvent, type Reveal, addItem, has, hotspotVisible, keepFish, loseFish, pickup, recordCatch, travel } from '../src/state/actions';
+import { type Ctx, type GameEvent, type Reveal, addItem, craft, has, hotspotVisible, keepFish, loseFish, pickup, recordCatch, travel } from '../src/state/actions';
+import { legendLost } from '../src/state/legends';
 import { BIG_TIDE, dailyWord, fillDaily } from '../src/state/daily';
 import { donate, wingSpecies } from '../src/state/museum';
-import { acceptQuest, buy, fillOrder, questReady, sellFish, stockLocked, turnIn } from '../src/state/port';
+import { acceptQuest, buy, currentQuest, fillOrder, questReady, sellFish, stockLocked, turnIn } from '../src/state/port';
 import { type GameState, newGame } from '../src/state/state';
 import { ask, talk } from '../src/state/talk';
 
@@ -301,5 +302,48 @@ describe('things found once, and what people count', () => {
     travel(s, ctx, 'port-esperanza');
     expect(s.counts['trip:belize-cayes']).toBe(2);
     expect(s.counts['trip:castaway-island']).toBe(1);
+  });
+});
+
+describe('the sixth errands (package 11): a gate, something made by hand, a pencil on the list', () => {
+  it('Alvarez asks for Lucía’s hook only once Delphine has told him, and only one made while the errand runs counts', () => {
+    const s = arrive();
+    for (const id of ['alvarez-1', 'alvarez-2', 'alvarez-3', 'alvarez-4', 'alvarez-5']) s.quests[id] = { state: 'done', progress: 0 };
+    // Nothing to ask while Lucía's plan is still Delphine's secret.
+    expect(currentQuest(s, content, 'alvarez', ctx)).toBeNull();
+    expect(currentQuest(s, content, 'alvarez')).toBeNull();
+    expect(keys(talk(s, ctx, 'alvarez'))).not.toContain('offer:alvarez-6');
+    s.quests['delphine-3'] = { state: 'done', progress: 0 };
+    expect(currentQuest(s, content, 'alvarez', ctx)!.quest.id).toBe('alvarez-6');
+    // A hook already in the bag is not one made for her.
+    addItem(s, 'shell-hook', 1);
+    acceptQuest(s, ctx, 'alvarez-6');
+    expect(questReady(s, content.quests['alvarez-6'])).toBe(false);
+    // Learned on the island (every lesson counts once the raft has sailed); shells from its beach.
+    s.recipesKnown.push('shell-hook');
+    addItem(s, 'shell', 2);
+    craft(s, ctx, 'shell-hook');
+    expect(questReady(s, content.quests['alvarez-6'])).toBe(true);
+    turnIn(s, ctx, 'alvarez-6');
+    expect(s.quests['alvarez-6'].state).toBe('done');
+    expect(s.inventory['shell-hook']).toBe(1);
+  });
+
+  it('Castillo waits for the player’s pencil under a line of the list: lost or landed, before or after asking', () => {
+    const s = arrive();
+    upTo(s, 'castillo-6');
+    expect(questReady(s, content.quests['castillo-6'])).toBe(false);
+    legendLost(s, ctx, 'ironjaw');
+    expect(questReady(s, content.quests['castillo-6'])).toBe(true);
+    // Already pencilled before she asks: met as soon as it is taken.
+    const t = arrive();
+    legendLost(t, ctx, 'the-bishop');
+    upTo(t, 'castillo-6');
+    expect(questReady(t, content.quests['castillo-6'])).toBe(true);
+    // A named fish is not on the list.
+    const u = arrive();
+    upTo(u, 'castillo-6');
+    legendLost(u, ctx, 'deacon');
+    expect(questReady(u, content.quests['castillo-6'])).toBe(false);
   });
 });

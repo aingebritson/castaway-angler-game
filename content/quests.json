@@ -777,6 +777,52 @@
     }
   },
   {
+    "id": "alvarez-6",
+    "personId": "alvarez",
+    "order": 6,
+    "title": "Something from the island",
+    "offer": [
+      {
+        "say": "Lucía has a place at the university in Mexico City, and leaves on the Chetumal bus a week on Thursday. She takes one suitcase and a great deal of advice from Delphine."
+      },
+      {
+        "say": "She has asked one thing of me, which she has not done since she was nine: a hook made the way you made yours, from a shell off your island."
+      },
+      {
+        "say": "I build boats. I have not the first idea how to make a hook, so make her one by hand, if you would; she will know if it came from Marisol’s."
+      }
+    ],
+    "goal": {
+      "type": "craft",
+      "item": "shell-hook",
+      "qty": 1
+    },
+    "progressText": "Make Lucía a shell hook by hand",
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "delphine-3",
+          "done": true
+        }
+      ]
+    ],
+    "done": [
+      {
+        "say": "She turned it over in her fingers for a long time, the way you turn over a coin from another country."
+      },
+      {
+        "say": "I gave her her father’s chisels, the ones I never use, and told her the yard would keep. It was not what I have been meaning to say for ten years."
+      },
+      {
+        "say": "It was better, I think. Here is something for your trouble, and you may tell Delphine she was right, because I shall not."
+      }
+    ],
+    "reward": {
+      "coins": 150
+    }
+  },
+  {
     "id": "delphine-1",
     "personId": "delphine",
     "order": 1,
@@ -2061,6 +2107,42 @@
       "flags": [
         "theList"
       ]
+    }
+  },
+  {
+    "id": "castillo-6",
+    "personId": "castillo",
+    "order": 6,
+    "title": "His room",
+    "offer": [
+      {
+        "say": "His room has the bell by its door and five fish from your island on its shelves. What it lacks is the list, and I would rather not copy it yet."
+      },
+      {
+        "say": "Three lines in his hand are a document. Three lines with your pencil under one of them are a story that has not finished, and that is what I want on the wall."
+      },
+      {
+        "say": "Settle one of them, whichever way it falls, and bring the sheet back up the hill."
+      }
+    ],
+    "goal": {
+      "type": "list",
+      "count": 1
+    },
+    "progressText": "Put your pencil under a line of the list",
+    "done": [
+      {
+        "say": "Hold it flat, please. His ink and your pencil, a lifetime apart, on one folded sheet."
+      },
+      {
+        "say": "I shall copy both, his hand in ink and yours in pencil, and hang it under the bell."
+      },
+      {
+        "say": "Visitors will ask whose pencil it is. I shall tell them to come back in a year, when there may be more of it."
+      }
+    ],
+    "reward": {
+      "coins": 200
     }
   }
 ]

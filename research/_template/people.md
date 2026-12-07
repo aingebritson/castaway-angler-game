@@ -2,7 +2,7 @@
 
 One sheet per person, written before any of their lines (docs/WRITING.md section 3). Copy the block below for each. Keep every field; a blank field is a question for Andy, not something to skip.
 
-Region contract (improvement spec section 16.1): 3 to 5 people; no role or errand shape copied from an earlier region; at least two with 6 or more errands; 10 or more remarks and 4 or more topics each; one companion; one daily word.
+Region contract (`docs/SPEC.md` section 14, checked by `tests/regions.test.ts`): 3 to 5 people, plus the museum's curator in the town that has the museum; no role or errand shape copied from an earlier region; at least two with 6 or more errands; 10 or more remarks and 4 or more topics each; one companion; one daily word.
 
 ## <Name>
 

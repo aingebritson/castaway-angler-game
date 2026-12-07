@@ -11,7 +11,7 @@
 import type { Content } from '../content/assemble';
 import { LEGEND_STAGES, type LegendStage, type Legendary } from '../content/schema';
 import { type FishBite, formatLength, legendDimensionHolds } from '../sim/catch';
-import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, takenFish } from './actions';
+import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, questMet, runningQuests, takenFish } from './actions';
 import type { GameState, LegendSave } from './state';
 import { whenHolds } from './talk';
 
@@ -52,6 +52,17 @@ export function listLines(s: GameState, content: Content): { leg: Legendary; lin
     .filter((l) => l.list)
     .sort((a, b) => a.list!.order - b.list!.order)
     .map((leg) => ({ leg, line: leg.list!.line, rec: s.legends?.[leg.id] }));
+}
+
+/** How many of the list's lines have the player's pencil under them: a fish landed, or hooked and lost. */
+export function listPencilled(s: GameState, content: Content): number {
+  return listLines(s, content).filter(({ rec }) => !!rec && (rec.landed > 0 || rec.lost > 0)).length;
+}
+
+/** Errands that wait on the player's pencil under the list's lines (`list` goals). */
+export function checkListGoals(s: GameState, ctx: Ctx): void {
+  const n = listPencilled(s, ctx.content);
+  for (const { quest } of runningQuests(s, ctx)) if (quest.goal.type === 'list' && n >= quest.goal.count) questMet(s, ctx, quest.id);
 }
 
 /** The furthest he has come, once his name is known; null while he is only a shadow. */
@@ -158,6 +169,7 @@ export function legendLanded(s: GameState, ctx: Ctx, legendId: string, bite: Fis
     r.first = { lengthCm: bite.lengthCm, weightG: bite.weightG, at: ctx.now, locationId: s.locationId };
     log(s, ctx, 'catch', `${leg.name}. ${formatLength(bite.lengthCm)} of ${sp.commonName.toLowerCase()}, landed at last.`, { speciesId: sp.id });
   } else log(s, ctx, 'catch', `${leg.name} again, ${formatLength(bite.lengthCm)}. He came back.`, { speciesId: sp.id });
+  checkListGoals(s, ctx);
 }
 
 /**
@@ -173,6 +185,7 @@ export function legendLost(s: GameState, ctx: Ctx, legendId: string): GameEvent[
   const leg = ctx.content.legendaries[legendId];
   const r = legendRec(s, legendId);
   r.lost++;
+  checkListGoals(s, ctx);
   const story = leg.story?.lost;
   const lines = story ? story[Math.min(r.lost, story.length) - 1] : [`${leg.name}. I had him on, and then I did not. He is still out there.`];
   log(s, ctx, 'clue', lines.join(' '), { speciesId: leg.speciesId });

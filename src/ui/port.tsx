@@ -28,7 +28,7 @@ function PersonBlock({ personId }: { personId: string }) {
   const s = useGameState();
   const c = store.content;
   const p = c.people[personId];
-  const cur = currentQuest(s, c, personId);
+  const cur = currentQuest(s, c, personId, store.ctx());
   // Their word of the day stays at the top all that day.
   const daily = s.people[personId]?.daily;
   const today = daily && sunAt(store.ctx(), p.locationId).local.dayKey;
