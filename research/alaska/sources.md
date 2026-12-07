@@ -98,3 +98,37 @@ Accessed 7 December 2026. "Read" means the document's text was read (PDFs were d
 ## Daylight
 
 - Computed with `suncalc` (the game's own sun code, `import { getTimes } from 'suncalc'`) for 59.6425°N 151.5483°W, time zone America/Anchorage, on the dates in the dossier's table, 7 December 2026.
+
+## Seasonal workers and Filipino workers (added 7 December 2026)
+
+### Homer's plants
+
+- Alaska Department of Fish and Game (revised November 2026). [2026 Cook Inlet and Prince William Sound shore-based processors by port](https://www.adfg.alaska.gov/static/fishing/pdfs/commercial/maps/cookinlet_pws_shorebased_processors.pdf) (read): Homer: Salmon Sisters, Stickleback Fish Company, Pioneer Alaskan Fisheries, Homer Fish Processing, Peninsula Seafoods, Kachemak Bay Seafoods, Invisible Fresh Market Seafood, Chugach Wild Salmon, Alaskan Fish Factory. Registration, not proof of operation.
+- NOAA Fisheries. [Federal processor permits, 2026](https://www.fisheries.noaa.gov/sites/default/files/akro/26ffp_current_processor.htm) (read by a fetch agent): seven Homer permits. [IFQ landings by port, 2026](https://www.fisheries.noaa.gov/sites/default/files/akro/26ifqport.htm) (read by a fetch agent; preliminary): Homer halibut 413 landings, 2,567,091 lb; sablefish 89 landings, 488,839 lb.
+- Himes-Cornell, A. and others (2013). [Community profiles for North Pacific fisheries: Homer](https://apps-afsc.fisheries.noaa.gov/REFM/Socioeconomics/Projects/communityprofiles/Homer_Profile_2000_2010.pdf). NOAA-TM-AFSC-259, vol. 9 (read): 2010 census by race (Asian 1%); about 4,000 seasonal workers and transients April–October; 50 local residents in shore plants; plant history (Alaskan Seafoods 1954; Icicle 1976, six months a year by the mid-1980s, burned 1998, buying station by 2012); Seldovia's role until 1964; 2011 plant-manager survey (Auction Block's J-1 workers from Ukraine; Coal Point's 80 workers and housing; Fish Factory LLC on the Spit since 2000, 40 workers; Homer Fish Processing).
+- Alaskan Fish Factory Ltd (2026). [Home](https://alaskanfishfactory.com/) and [Work with us](https://alaskanfishfactory.com/work/) (read by a fetch agent; company pages): cod January–March, sockeye June–August; $20 an hour to start; no housing; "U.S. workers preferred"; 7 Seas took over late 2016.
+- Aaron Bolton, KBBI (22 December 2017). [Homer fishermen grapple with cod decline](https://www.ktoo.org/2017/12/22/homer-fishermen-grapple-cod-decline/). KTOO (read by a fetch agent): Fish Factory to keep running through February.
+- City of Homer (3 August 2026). [Memorandum CC-26-150, Silver Bay lease assignment](https://www.cityofhomer-ak.gov/sites/default/files/fileattachments/memo/82097/memo_cc-26-150_silver_bay_lease_assignment.pdf) (read): Lots 41–42 of the Spit, leased to Icicle 2017, to OBI 2020, to Silver Bay Seafoods-Valdez 2026; what the site processes is not stated.
+
+### The workforce
+
+- Dan Robinson (November 2024). [Seafood processing's headwinds](https://live.laborstats.alaska.gov/sites/default/files/trends/nov24art2.pdf). *Alaska Economic Trends* (read): nonresident share 74–82% (2014–2023); median $17.08 an hour; average monthly wage $6,100; overtime and bonuses; H-2B certifications (825 workers, 554 in seafood, FY2023).
+- Dan Robinson (December 2025). [Alaska first for seasonal job swing](https://live.laborstats.alaska.gov/sites/default/files/trends/dec25art2.pdf). *Alaska Economic Trends* (read): July processing jobs six to seven times December's; foreign workers common in processing.
+- Karinne Wiebold (November 2021). [Processing's two pandemic years](https://laborstats.alaska.gov/trends/nov21art2.pdf). *Alaska Economic Trends* (read): salmon in summer, crab, pollock and cod in winter; about 23,000 workers a year; three outside workers for every Alaskan.
+- Alaska Department of Labor. [Seafood jobs](https://jobs.alaska.gov/seafood/) and [Preparing to work as a seafood processor](https://jobs.alaska.gov/seafood/prepare-processor.html) (read by a fetch agent, 2026): hours in a strong run, overtime at time and a half, room and board, return fare law, gear, what to bring, season calendar.
+- Gabriel M. Garcia and A. B. de Castro (2016). [Working conditions, occupational injuries, and health among Filipino fish processing workers in Dutch Harbor, Alaska](https://pmc.ncbi.nlm.nih.gov/articles/PMC5570591). *Workplace Health and Safety* 65(5): 219–226 (read by a fetch agent): 26 interviews; routes to Alaska; shifts; dormitories; injuries; remittances; days off; Unalaska 28% Filipino (2010 census).
+- Alaska Public Media (January 2026). [Alaska pollock processors drop foreign worker program, citing uncertainty](https://alaskapublic.org/news/economy/2026-01-12/alaska-pollock-processors-drop-foreign-worker-program-citing-uncertainty) (search excerpt).
+- Economic Policy Institute. [State Department right to ban Alaskan fish processing jobs from J-1 Summer Work Travel](https://www.epi.org/blog/state-department-ban-alaskan-fish-processing/) (search excerpt; an advocacy group; to confirm against the State Department).
+- The Counter. [Some Alaska fisheries had a record-setting year for wild salmon](https://thecounter.org/alaska-sockeye-salmon-labor-shortage/) (search excerpt): 16-hour days, the slime line. NIOSH. [Fatigue hazards in seafood processing](https://www.cdc.gov/niosh/maritime/about/fatigue-hazards-in-seafood-processing.html) (search excerpt): long hours, shared sleeping quarters.
+
+### Filipino history and community
+
+- Cynthia Mejia-Giudici (1998). [Filipino cannery workers](https://historylink.org/file/411). HistoryLink (read by a fetch agent).
+- Wikipedia. [Alaskeros](https://en.wikipedia.org/wiki/Alaskeros) and [Filipinos in Alaska](https://en.wikipedia.org/wiki/Filipinos_in_Alaska) (read by a fetch agent; confirm in their sources before game text).
+- Stephen Canright, National Park Service. [Asians in the salmon canning industry](https://www.nps.gov/safr/learn/historyculture/asiancanneryworkers.htm) (read by a fetch agent).
+- University of Washington Civil Rights and Labor History Consortium. [Cannery Workers and Farm Laborers Union, Local 7](https://depts.washington.edu/civilr/local_7.shtml) (search excerpt).
+- Alaska State Library. ["Mug-up" gallery](https://lam.alaska.gov/mugup-gallery/28) (search excerpt): "slimers" by 1917.
+- Anjuli Grantham (2013). [Filipino cannery workers in 1915](https://alaskahistoricalsociety.org/filipino-cannery-workers-in-1915/). Alaska Historical Society (read by a fetch agent): Kodiak about 30% Filipino; Larsen Bay 1915.
+- Brian Venua (14 June 2023). [Kodiak Filipino American Association brings back in-person celebration](https://www.kmxt.org/news/2023-06-14/kodiak-filipino-american-association-brings-back-in-person-celebration-for-filipino-independence-day). KMXT (read by a fetch agent).
+- The North Star Catholic (reprinted from Catholic Anchor; date unclear, archived December 2019). [Parish profiles: Saint Mary's](https://northstarcatholic.org/parish-profiles-saint-marys/) (read by a fetch agent).
+- Alaska's News Source (5 October 2026). [Fairbanks hosts first statewide Filipino leadership convening](https://alaskasnewssource.com/2026/10/05/fairbanks-hosts-first-statewide-filipino-leadership-convening/) (search excerpt).

@@ -51,7 +51,7 @@ Each factual claim in `docs/ALASKA-PLAN.md` sections 2, 3, 4 and 6, with its ver
 | A Dena'ina educational fishery (3.6) | ✔ | Kenaitze net near the Kenai mouth, since about 1989 |
 | Old Believers near Homer fish and build boats (3.6) | ✔ | Nikolaevsk: commercial fishing is the main income; known for boatbuilding |
 | The mail plane (3.6) | ✔ | Homer flights to Seldovia, Port Graham and Nanwalek carry mail |
-| Seasonal workers who leave every September (3.2, 3.6) | ✎ | Real in general (processing labour); Homer specifics not sourced |
+| Seasonal workers who leave every September (3.2, 3.6) | ✎ | Real in general (processing labour). Homer: one Spit plant works cod January–March and sockeye June–August; Filipino presence in Homer not sourced (see "Seasonal workers: the Filipino plant worker") |
 | The Dena'ina have been on the Kenai far longer than anyone (3.2) | ✔ | About 1,000 years in Cook Inlet; Alutiiq and the earlier Kachemak people before them in the bay |
 | A king spawns once and dies (3.3) | ✔ | Pacific salmon die after spawning (ADF&G describes spawning changes; general biology) |
 | The big-game rig holds a 100 kg halibut (4) | ✎ | Real giants are 200–230 kg; the legend needs the legendary pull |
@@ -434,7 +434,47 @@ For Andy's cast choices (plan 3.6). Sources only; no invented ceremony or belief
 
 ### Seasonal workers
 
-- Alaska's processors hire thousands of temporary workers with travel, room and board (Alaska Department of Labor, 2019: over 4,000). Kenai has relied on seasonal processing labour for decades (a 2001 notice). Nikolaevsk residents work seasonal shifts at Homer and Kenai fish plants. No source was read for a Homer cannery or a fish-count tent crew by name; these would need more research before a seasonal-worker character is written.
+- Alaska's processors hire thousands of temporary workers with travel, room and board (Alaska Department of Labor, 2019: over 4,000). Kenai has relied on seasonal processing labour for decades (a 2001 notice). Nikolaevsk residents work seasonal shifts at Homer and Kenai fish plants.
+- The update below (7 December 2026) sources the role Andy chose (decisions 109, 110): a Filipino man at a fish plant on the Spit, in Homer all year, salmon in summer and cod in winter.
+
+### Seasonal workers: the Filipino plant worker (update, 7 December 2026)
+
+**The two answers first.**
+
+- **A winter plant in Homer: yes, one, for January to March.** Alaskan Fish Factory, on the Spit at 800 Fish Dock Road, says it works "Pacific cod in winter (Jan–Mar) and wild sockeye in summer (Jun–Aug)", and that staff can come for one season or both (company site, 2026; high confidence that it says so, medium that it runs every winter). In 2017 the manager of "Fish Factory" told KBBI he would keep the plant running through February despite a federal cod cut (KTOO/KBBI, 22 December 2017). Fish Factory LLC opened on the Spit in 2000 and employed at most 40 people in 2010 (NOAA community profile, 2013); the site says 7 Seas took it over in late 2016. **What is not sourced:** a Homer plant working right through the year. April to May and September to December are gaps in every source read; the halibut and sablefish season (spring to late autumn) keeps the dock busy (Homer landed 2.57 million lb of halibut in 413 deliveries in 2026; NOAA IFQ port report, preliminary), but no source says which Homer plant fillets it in those months. "In Homer all year" is a person who stays through the gaps, not one plant's calendar. That choice goes back to Andy.
+- **A Filipino man in Homer: plausible, not documented.** No source read names a Filipino worker, family, church or group in Homer or on the Kenai Peninsula, beyond Wikipedia's mention of a "smaller community" in Kenai. Homer was 1% Asian in the 2010 census (NOAA community profile). Homer's plants are small and named for local owners; one (Auction Block) "relied on J-1 workers from Ukraine" in summer around 2011, and Alaskan Fish Factory says "U.S. workers preferred" and gives no housing. **Kodiak is far the stronger fit:** Filipinos are about 30% of the city (Alaska Historical Society, 2013), there since at least 1910 (census) and the 1915 Larsen Bay cannery; St. Mary's parish is about 65% Filipino and its parishioners send money home (North Star Catholic); Kodiak's plants run cod, pollock and salmon. **Unalaska/Dutch Harbor** is second: Filipino 28% of residents in 2010, and nearly three quarters of the workforce at the two largest shore plants (Garcia and de Castro 2016). Bristol Bay is summer-only. **Recommendation:** keep him in Homer as Andy chose, and give him a sourced road there, such as years in Kodiak or Dutch Harbor plants before a small Homer plant (an invention, disclosed); or move the role to Kodiak if a future region goes there.
+
+**The Alaskeros (history).**
+
+- Filipinos came to Alaska's salmon canneries from the early 1920s, mostly from Seattle and San Francisco; about 1,000 were recruited in 1921, and more than 4,000 "Alaskeros" worked the canneries in 1930 (HistoryLink 1998; NPS; Wikipedia). Earlier still, Filipinos are in Kodiak's 1910 census, and Filipino cannery workers are recorded at Larsen Bay in 1915 (Alaska Historical Society, 2013). They worked summers in Alaska and farms in Washington, Oregon and California the rest of the year (Wikipedia).
+- Hiring went through labour contractors, Chinese and Japanese at first, who took bribes for jobs, sold workers food and bedding, ran gambling, and sometimes left without paying; housing was "crowded, segregated, substandard" (HistoryLink; Wikipedia; NPS). The contract system ended by 1938, with hiring through the union hall (Wikipedia).
+- The union: the Cannery Workers and Farm Laborers Union, founded in Seattle in June 1933 (AFL local number given as 18257 or 18527 by different sources), became UCAPAWA Local 7 in 1937 and ILWU Local 37 around 1950–51; two leaders were murdered in 1936, and reformers Silme Domingo and Gene Viernes were shot outside the union hall in Seattle in 1981 (HistoryLink; Wikipedia; University of Washington Civil Rights and Labor History Consortium, search excerpt). A 1982 suit against Wards Cove Packing reached the US Supreme Court in 1989 (Wikipedia). In the fish house, "slimers" by 1917 included Filipinos among many nationalities (Alaska State Library "Mug-up" gallery, search excerpt).
+- **Cook Inlet and Kachemak Bay:** no source read puts Filipino crews at Seldovia's or Cook Inlet's canneries. Seldovia was the bay's processing centre until the 1964 earthquake; then Homer took over (NOAA community profile). Treat a Kachemak Bay Alaskero history as unsourced.
+
+**Today's workforce.**
+
+- Seafood processing relies on outside workers more than any Alaska industry: 82.3% of processing workers were nonresidents in 2023, up from about 75% in 2014–2018 (Alaska Economic Trends, November 2024, read). "For every Alaskan working in the plants, processing companies import three" (Trends, November 2021, read).
+- Visas: in federal fiscal year 2023, Alaska employers were certified for 825 H-2B workers, 554 of them in seafood processing; in 2014, only 20 (Trends, November 2024). In January 2026 pollock processors dropped the H-2B programme, citing cost and uncertainty; the workers they named came from Eastern Europe (Alaska Public Media, search excerpt). J-1 summer students were barred from seafood processing by the State Department around 2012 (Economic Policy Institute, search excerpt; to confirm), so J-1 students are history, not today.
+- Filipino workers today arrive more often through the lower 48 than straight from the Philippines: in Dutch Harbor, 26 Filipino workers interviewed had come by way of California (54%), Nevada (23%) and other states; "many... have recently migrated from the Philippines by way of U.S. states other than Alaska" (Garcia and de Castro 2016). No source read describes direct recruiting in the Philippines for Alaska plants.
+
+**Plant life (only what sources say).**
+
+- **Hours.** Twelve-hour shifts, 6 to 6, day or night, six or seven days a week, at one Dutch Harbor plant; other companies ran 15 to 18 hours (Garcia and de Castro). The state's guide gives "in excess of 14 hours per day, seven days a week" in a strong salmon run (jobs.alaska.gov, 2026). Hours are not guaranteed; they follow the fish (jobs.alaska.gov; Alaskan Fish Factory).
+- **Pay.** Hourly, with overtime at time and a half (jobs.alaska.gov). The median base rate for fish cutters and trimmers was $17.08 an hour in 2023, among the lowest in the state, but overtime and bonuses lifted processing's average monthly wage to $6,100, above the state average (Trends, November 2024). Alaskan Fish Factory starts seasonal processing at $20 an hour (2026).
+- **Housing and food.** Remote plants usually give room and board, sometimes for a small charge (jobs.alaska.gov); in Dutch Harbor, dormitory rooms with two or three roommates and free meals and laundry (Garcia and de Castro). In Homer: Coal Point housed at most 10 of 80 workers, May to August, and fed up to 40 from June to September; Fish Factory gave lunch on busy days; Homer Fish Processing housed summer staff (NOAA community profile, 2011 survey); Alaskan Fish Factory gives no housing (2026). A Homer winter worker would most likely rent in town (inference).
+- **The work.** The "slime line" is where workers cut and clean fish as it moves down the line (Alaska Department of Labor, search excerpt). Cold, wet floors, slips and falls, cold-linked coughs (about 60% of the Dutch Harbor sample), and ten minutes to get in and out of gear for a toilet break (Garcia and de Castro). Employers supply raingear, boots and gloves; workers are told to bring wool boot liners, three sets of warm clothes and a notebook to log their hours (jobs.alaska.gov).
+- **Seasons.** Salmon June to early September; pollock A season January to April; cod in winter (jobs.alaska.gov; Alaskan Fish Factory). Statewide, July has six to seven times the processing jobs of December (Trends, December 2025). Most Homer seasonal hires come "for a few hard weeks" (Alaskan Fish Factory); about 4,000 seasonal workers and transients are in Homer between April and October (NOAA community profile, 2011 survey).
+- **Travel.** If the employer pays the fare up, Alaska law makes it pay the return fare unless the worker is fired for cause (jobs.alaska.gov). **The cost of a flight home to the Philippines was not sourced.**
+- **Money home.** Remittances are the main reason given: the job "allowed many workers to remit money to family members who depend on them" (Garcia and de Castro); Kodiak parishioners are "economic migrants" sending money home (North Star Catholic).
+- **Days off.** In Dutch Harbor: TV, the store, DVDs, cleaning the room, the town gym; many too tired to use it; some drink or gamble (Garcia and de Castro). One worker said "it's a good opportunity here, but it's boring." **Nothing sourced for days off in Homer.**
+- **Why he would say "my last season".** Not sourced as a saying. The sources give reasons to stay (pay, remittances, a better company than the last) and dislike of the weather (Garcia and de Castro).
+
+**Food, church and words (to use lightly).**
+
+- Kodiak's Filipino Independence Day (12 June) in 2023: a Mass at St. Mary's dedicated to the Filipino community, then food in the parish hall: pancit, kaldereta and puto; some wore barong tagalog; English and Tagalog spoken (KMXT, 14 June 2023). St. Mary's potlucks: lumpia, shanghai, salmon, roast pig, alongside tacos and pupusas; Simbang Gabi, "the ten days before Christmas" in the article's words, is kept (North Star Catholic).
+- In Dutch Harbor, the study found the values *pakikisama* and *hiya* shaping how workers dealt with leaders and each other on the line (Garcia and de Castro; read their definitions before using either word).
+- Community groups exist in Anchorage (since 1957), Juneau, Ketchikan, Kodiak and Fairbanks (Wikipedia; KMXT; Alaska's News Source 2026); none found on the Kenai Peninsula.
+- No belief or ceremony is invented here. A Homer man would be far from all of these communities; the nearest sourced ones are Anchorage and Kodiak.
 
 ### Food and fish for the table
 
@@ -449,7 +489,7 @@ For Andy's cast choices (plan 3.6). Sources only; no invented ceremony or belief
 | Kenaitze person at the educational fishery | Real and sourced in outline: net at the Kenai mouth, youth and elders, since about 1989. Dena'ina names sourced; words for fish not yet |
 | Mail plane pilot | Real: daily flights to Seldovia, Port Graham, Nanwalek with mail |
 | Old Believer boatbuilder | Real: Nikolaevsk builds boats and fishes. Their faith and customs need a careful, light hand, as the Dena'ina do |
-| Seasonal worker | Real in general; Homer-specific detail not yet sourced |
+| Seasonal worker | Sourced in "Seasonal workers: the Filipino plant worker": a winter cod plant on the Spit (Jan–Mar); Filipino workforce strong in Kodiak and Dutch Harbor, not documented in Homer |
 
 ## Rumours (step 6)
 
@@ -534,7 +574,7 @@ An independent reviewer (a separate agent, with no hand in the writing) checked 
 9. **Night quota.** Four night-biased species is hard at 60°N, with no night from mid-May to early August. Count winter-night species, or relax the quota for this region?
 10. **The magazine clipping.** Real Kenai and Homer giants have named real anglers (Les Anderson's king, 1985; the derby winners). The clipping's skipper should be invented, with the real record as background, so no real person becomes a character.
 11. **Cockles and mussels.** Whether "other shellfish" in the 2026 table includes cockles needs ADF&G confirmation before cockles are a hand catch.
-12. **Seasonal worker and cannery detail.** Not yet sourced for Homer; more research if that role is chosen.
+12. **Seasonal worker (updated 7 December 2026).** Sourced in "Seasonal workers: the Filipino plant worker". Two calls for Andy: (a) one Spit plant works cod January to March and sockeye June to August; no source has a Homer plant working April–May or September–December, so "all year" means he stays through the gaps (or works halibut at another plant, unsourced); (b) no source documents Filipino workers in Homer; Kodiak (about 30% Filipino) and Dutch Harbor (28%) do. Keep Homer with a disclosed past in Kodiak or Dutch Harbor plants, or move the role.
 13. **The Lake.** No single stocked lake near Homer or Kasilof gets rainbow trout, Arctic char and coho together: Johnson Lake gets rainbow only, char go to Island Lake, coho to Centennial and others. Make the Lake a disclosed composite, name one real lake and give it only its own fish, or pick another named lake after reading ADF&G's stocking reports.
 14. **Burbot.** Burbot are fished through the ice on the Kenai Peninsula, but no source names a lake near Homer or Kasilof. Keep it at the Lake as a rare fish (disclosed), or move it to a named burbot lake farther north.
 
