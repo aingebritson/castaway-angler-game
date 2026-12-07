@@ -42,9 +42,11 @@ From the original spec (section 7): Kenai and the coast, the five Pacific salmon
 
 ## 3. The decisions that are yours
 
-You asked to be more involved in story and character. These are the calls that shape everything after them, so they come before the writing. Each has a recommendation; none of them is settled until you say so.
+You asked to be more involved in story and character. These are the calls that shape everything after them, so they come before the writing. Each has a recommendation.
 
-### 3.1 The real calendar (decide first)
+**Settled on 7 December 2026 (decisions entry 107):** 3.1 two real seasons; 3.2 staying and leaving; 3.3 a giant halibut; 3.4 a magazine clipping. **Still open:** how the faint line is read on the river (end of 3.4), what the castaway wants (3.5) and the cast (3.6).
+
+### 3.1 The real calendar — decided: two real seasons
 
 The game runs on the real date. The salmon runs Alaska is known for happen roughly May to September. You are playing in December, so you will most likely reach Alaska in winter. You will be there in the dark, about 6 hours of daylight at Homer around the solstice, with no salmon in the rivers.
 
@@ -56,7 +58,7 @@ The game runs on the real date. The salmon runs Alaska is known for happen rough
 
 The daylight is real too. In June the sun sets near midnight. Night fishing is nearly impossible in summer and most of the day in winter. The sun code already handles this latitude (sunrise and sunset still happen at 60°N). This could be part of the region's character rather than a problem.
 
-### 3.2 The theme
+### 3.2 The theme — decided: staying and leaving
 
 Each region has had a question under it. In the Cayes: who wrote the pages? On the river: who are the river and its fish for? Three candidates for Alaska:
 
@@ -68,7 +70,7 @@ Each region has had a question under it. In the Cayes: who wrote the pages? On t
 
 These can combine. One should lead.
 
-### 3.3 The legend
+### 3.3 The legend — decided: a giant halibut
 
 | Option | For | Against |
 | --- | --- | --- |
@@ -77,7 +79,7 @@ These can combine. One should lead.
 
 Either way the other fish can be a named fish: a famous king in the river, or a halibut with a name on the charter boats.
 
-### 3.4 The fourth line: how the raft man heard of it
+### 3.4 The fourth line — decided: a magazine clipping
 
 He was in Port Esperanza from 1947 until he died in 1989. Ironjaw and the Bishop beat him himself. He heard of Old Gold from Bené's father, who passed through as a cook. A third person who passed through would make the pattern feel mechanical.
 
@@ -162,7 +164,7 @@ Every step that decides story or character stops for you before the next begins.
 | # | Step | What it produces | Your part |
 | --- | --- | --- | --- |
 | 0 | Package 11 | The region standard moved into `docs/SPEC.md`; `tests/regions.test.ts` runs the contract over all three regions | None |
-| 1 | Framing decisions | Section 3.1 to 3.5 answered; a decisions entry | **Decide** |
+| 1 | Framing decisions | 3.1 to 3.4 decided (entry 107); 3.5, 3.6 and the faint line still open | **Decide** |
 | 2 | Research dossier | Anchor and time zone, spots, 50 to 80 species long-listed, 30-odd chosen, runs and seasons, the legend's sources, and a section on the town's people, history and economy (as the river's dossier has) | Read the people section |
 | 3 | Story brief | `research/alaska/story.md`: the thread stage by stage, the legend's arc, named fish, how the people connect, the list's fourth line, reason in, and the river's new reason out | **Review and change** |
 | 4 | The cast | You pick roles from §3.6 or your own, with notes like the ones you gave for the river (decision 103); then voice sheets with sample lines | **Pick, then review the sheets** |

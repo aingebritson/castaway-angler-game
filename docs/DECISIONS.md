@@ -643,6 +643,15 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - The Rocky Point French grunt record had a duplicate FishBase entry, now removed; its night feeding was already cited to the Florida Museum.
     - No game values changed, and the validator no longer warns about pending references.
 
+## Region 3: Alaska (planning, 7 December 2026)
+
+107. **Alaska's framing** (Andy's answers of 7 December 2026, on `docs/ALASKA-PLAN.md` section 3).
+    - **Two real seasons.** Winter has fishing of its own and the salmon runs arrive in summer, on the real calendar. Research must show winter can carry a full season; if it cannot, Andy hears so before the build commits (plan section 6).
+    - **The theme is staying and leaving.** People who came north and stayed, seasonal workers who leave every September, and the Dena'ina who were always there. The castaway, who keeps leaving places, is asked whether they will stop.
+    - **The legend is a giant halibut**, a female, the first "she" among the legends. A king salmon can be a named fish.
+    - **The fourth line comes from a magazine clipping** folded in the tin: a huge fish on an Alaskan dock, with a skipper named in the caption. The Alaska link is that person or their family, and someone in town has the same photograph on the wall.
+    - Still open for Andy: how the faint line is read on the river (plan 3.4), what the castaway wants now (3.5) and the cast (3.6).
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
