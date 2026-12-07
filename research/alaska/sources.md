@@ -1,0 +1,100 @@
+# Alaska sources
+
+Accessed 7 December 2026. "Read" means the document's text was read (PDFs were downloaded and their text extracted). "Search excerpt" means only a search result's summary was seen, not the page itself. Order of trust when sources conflict follows `docs/SPEC.md` section 12: agencies first, then FishBase and IUCN, records, occurrence databases, then guides and news.
+
+## Agencies: Alaska Department of Fish and Game (ADF&G)
+
+### Area guides (read)
+
+- ADF&G Division of Sport Fish (April 2022). [Kenai Peninsula Area run timing](https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf) (sheet with salmon identification). Run timing for the Kenai, Russian, Kasilof, Anchor, Deep Creek, Ninilchik, Cook Inlet salt water, Homer Spit, Seldovia Slough; razor clams closed on the east-side beaches every year.
+- ADF&G Division of Sport Fish (2022). [Fishing the Kenai River](https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf). The 1985 record; early and late king runs; sonar at river miles 14 (kings, large fish over 34 in) and 19.5 (sockeye); >20,000 sockeye a day at a good peak; even-year pinks; coho timing; rainbow trout, Dolly Varden, lake trout; drift and back-trolling methods; the raised-net "fish on" signal; public access sites.
+- ADF&G Division of Sport Fish (2020). [Kenai Peninsula run timing](https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/kenrun.pdf) (older sheet; used for the Anchor River steelhead and pink timing conflicts).
+- ADF&G Division of Sport Fish (2006). [Kenai River brochure](https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/kenairiver.pdf): lake trout harvest (about 3,300 a year).
+- ADF&G Division of Sport Fish (2024). [Fishing in the Kachemak Bay Area](https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf). Feeder kings all year; Nick Dudiak Fishing Lagoon (stocked since 1984); coho, sockeye (China Poot, Tutka), pinks; halibut (100–300 lb commonly caught; 50–200 ft; 8–32 oz weights; anchoring); rockfish species and deepwater release; Dolly Varden; king crab, Dungeness and shrimp closed, Tanner crab season; hardshell clams closed; east-side razor clams closed since 2015; wildlife list.
+- ADF&G Division of Sport Fish (2017). [Kachemak Bay and Homer](https://www.adfg.alaska.gov/static/fishing/pdfs/sport/byarea/southcentral/kachemakbay.pdf). Availability table (halibut March to late September; Tanner crab mid-July to mid-March, older); Halibut Cove Lagoon and Seldovia stocked kings; cockles at Mud Bay; clamming on −2 ft tides; Seldovia tide station.
+- ADF&G (undated). [Stocked Lakes on the Kenai Peninsula](https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf). Johnson, Centennial, Encelewski, Quintin and Roque lakes in the Kasilof area; species behaviour through the ice.
+- ADF&G (undated). [Ice Fishing](https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/icefish.pdf). Best fishing right after freeze-up; uneven ice thickness.
+
+### Regulations (read)
+
+- ADF&G (2026). Southcentral Alaska Sport Fishing Regulations: [Cook Inlet and Kachemak Bay salt waters](https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf) (pp. 67–69: king salmon summer and winter fisheries; halibut 1 Feb–31 Dec; rockfish; lingcod; sharks; snagging; Fishing Hole; Steller sea lion buffer), [Kenai Peninsula fresh waters](https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf) (pp. 60–66: king closures; Anchor River, Deep Creek, Ninilchik, Kasilof seasons; burbot, lake trout, grayling; northern pike), [Kenai River](https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf) (pp. 44–59: drift-only Mondays; gear by season; State Parks boat rules: 50 hp, 21 ft, motor-free reaches), [Shellfish](https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf) (pp. 81–84: Tanner crab 1 Oct–28 Feb with permit; king crab, Dungeness, shrimp closed; clams; octopus and squid open).
+- ADF&G (2026). [Corrected Kasilof River emergency order](https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/CORRECTED_Kasilof%20EO%202026.pdf) (read): hatchery kings 1 May–15 August.
+- ADF&G emergency orders, 2026: [EO 2-KS-1-7-26, Kenai late-run kings closed](https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/EO%202-KS-1-7-26%20Kenai%20LR%20Kings%20Closed.pdf) and [EO 2-KS-1-8-26, Kenai early-run kings closed](https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/EO%202-KS-1-8-26%20Kenai%20ER%20Kings%20Closed.pdf) (search excerpts: dates, goals, 12,718 forecast, catch-and-release prohibited).
+- [5 AAC 75.015, Sale of sport-caught fish unlawful](https://regulations.justia.com/states/alaska/title-5/part-2/chapter-75/article-1/section-5-aac-75-015) (search excerpt).
+
+### Research and history (read)
+
+- ADF&G Division of Commercial Fisheries (October 1999; published 2002). [Collapsed or recovering shellfish fisheries in the state of Alaska](https://www.adfg.alaska.gov/FedAidPDFs/RIR.1J.2002.06.pdf). Regional Information Report 1J02-06, preliminary report to the Board of Fisheries (the dossier calls it the 1999 report). Cook Inlet king crab (landings from 1937; Southern District closed since 1981–82; survey catches), Tanner crab (closed since 1995), Dungeness, shrimp (closures 1986, 1997); causes of collapse.
+- US Fish and Wildlife Service (2021). [Fish of the Week! King Salmon of Kachemak Bay](https://www.fws.gov/sites/default/files/documents/10%20Kachemak%20Bay%20Kings%20Transcript.pdf) (podcast transcript with ADF&G area managers): feeder kings 99.8% from outside Cook Inlet (2014–18 genetics); two-ocean fish about 10–15 lb; no coho or sockeye in winter; the winter tournament; herring, flashers, hoochies.
+
+- ADF&G (2020). [Fishery Management Report 20-10](https://www.adfg.alaska.gov/FedAidPDFs/FMR20-10.pdf) (read by the reviewer): no red king crab in the Kachemak Bay survey since 2005; sport and personal-use king crab closed since 1985 (5 AAC 77.514).
+- ADF&G. [Lingcod species page](https://www.adfg.alaska.gov/index.cfm?adfg=lingcod.main) (read by the reviewer): the male guards the egg nest.
+- ADF&G. Burbot species page and the Region 2 leaflet on setlining burbot through the ice (read by the reviewer): the only freshwater cod-family fish in North America; Kenai Peninsula lakes, none named near Homer.
+
+### Agency pages (search excerpts unless noted)
+
+- ADF&G news releases and Board of Fisheries documents on Kenai sockeye forecasts (2026), the 2024–25 Tanner crab season (1 Oct–28 Feb; 3 a day, 20 a year, 1 pot), the east-side set-net closures (2025, 2026), and the 2024 dogfish proposal.
+- [KBBI: Tanner crab sport fishery returns to Kachemak Bay (2017)](https://www.kbbi.org/news/2017-08-16/tanner-crab-sport-fishery-to-return-to-kachemak-bay); [KBBI: Dungeness subsistence fishery opens in Cook Inlet (2025)](https://www.kbbi.org/local-news/2025-07-02/dungeness-crab-subsistence-fishery-opens-in-cook-inlet).
+
+## Agencies: federal and international
+
+- NOAA Fisheries. [Pacific halibut species page](https://www.fisheries.noaa.gov/species/pacific-halibut) (read by a fetch agent): up to 8 ft and 500 lb; oldest 55; males smaller; maturity; 500,000–4 million eggs; winter spawning on the slope; diet; eye migration; "barn doors".
+- International Pacific Halibut Commission. [Pacific halibut stock status and biology](https://www.iphc.int/research/pacific-halibut-stock-status-biology/) (read by a fetch agent): 8 ft, 500 lb; 500 lb fish usually over 30; females grow faster, mature later (~11 years); spawning November–March at 600 to over 1,600 ft; diet including 7-inch crabs. Sex ratio of the commercial catch from the IPHC stock assessments [2020](https://iphc.int/uploads/pdf/sa/2020/iphc-2020-sa-01.pdf) and [2021](https://www.iphc.int/uploads/pdf/sa/2021/iphc-2021-sa-01.pdf) (read by the reviewer): 82%, 80% and 78% female in 2017–2019, 65–92% by region.
+- Pacific Fishery Management Council. Pacific halibut background page (archived 2012; read by the reviewer): egg numbers by body weight.
+- NOAA Fisheries. [Sport halibut fishing in Alaska](https://www.fisheries.noaa.gov/alaska/resources-fishing/sport-halibut-fishing-alaska) and the [2026 charter halibut regulations summary](https://www.fisheries.noaa.gov/s3/2026-03/2026-charter-halibut-reg-faqs-akro.pdf) (read): Area 3A two fish, one ≤27 in; Wednesday and summer Tuesday closures; one trip a day.
+- USGS. Loher and Seitz; Seitz et al. (2006–07) halibut satellite tagging (search excerpts): no single migration pattern; offshore timing August to January. [NPS: satellite tags and Pacific halibut](https://www.nps.gov/articles/understandingpacifichalibut.htm) (search excerpt).
+- NOAA Fisheries. [Arrowtooth flounder species page](https://www.fisheries.noaa.gov/species/arrowtooth-flounder) (read by the reviewer): also called arrowtooth halibut; spawns over the slope in winter.
+- NOAA Fisheries (2026). [Cook Inlet beluga stock assessment](https://www.fisheries.noaa.gov/s3/2026-04/beluga-whale-delphinapterus-leucas-cook-inlet-stock.pdf) (read by the reviewer): 331 is the weighted estimate from the 2016, 2018 and 2022 surveys.
+- NOAA Fisheries. [New abundance estimate for endangered Cook Inlet beluga whales](https://fisheries.noaa.gov/feature-story/new-abundance-estimate-endangered-cook-inlet-beluga-whales) and the 2024 stock assessment (search excerpts): 331 (290–386); ESA endangered 2008; ~1,300 in 1979 to ~279 in 2018. [Marine Mammal Commission](https://www.mmc.gov/priority-topics/species-of-concern/cook-inlet-beluga-whale/).
+- University of Alaska Fairbanks. [Belugas absent from Kenai River during peak fishing season](https://www.uaf.edu/news/belugas-absent-from-kenai-river-during-peak-fishing-season.php) and [New research on belugas in Kenai River](https://uaf.edu/news/archives/news-archives-2010-2021/new-research-on-belugas-in-kenai-river.php) (search excerpts): river miles 3–4; fall feeding; 1930s groups of 50.
+- Kenai National Wildlife Refuge, Refuge Notebook columns in the Peninsula Clarion: [Fishing with bears](https://www.peninsulaclarion.com/sports/refuge-notebook-fishing-with-bears); [Tales of a federal wildlife officer](https://www.peninsulaclarion.com/sports/tales-of-a-federal-wildlife-officer-brown-bears-at-russian-river) (search excerpts): fish attract bears; 12-ft stringer rule at the confluence.
+- US Army Cold Regions Research and Engineering Laboratory. [Tidal range table, Cook Inlet](https://coldregionsresearch.tpub.com/TR-01-10/TR-01-100064.htm) (search excerpt): Homer 15.7 ft mean, 18.1 ft diurnal. NOAA tide station 9455557 (Homer), controlled from Seldovia (search excerpt).
+- Bureau of Land Management. [History of homesteading](https://www.blm.gov/sites/default/files/docs/2023-07/PublicRoom_HistoryofHomesteading_Brochure_508.pdf) (search excerpt): most Alaska homesteads after WWII; veterans' preference.
+- Library of Congress. [*The Homer Homesteader*](https://www.loc.gov/item/sn97060092) (search excerpt): first issue 1944.
+- Alaska Department of Labor (2019; 2001). Seafood processing recruitment notices (search excerpts).
+
+## FishBase and occurrence data
+
+- FishBase. [*Beringraja binoculata*, big skate](https://www.fishbase.se/summary/Beringraja-binoculata.html) (read by the reviewer): 244 cm; up to seven embryos per egg case. iNaturalist big skate records near Homer (via GBIF).
+
+- GBIF occurrence API, queried 7 December 2026 for each candidate species in the box 59.2–60.8°N, 152.4–150.0°W (Kachemak Bay north to Kenai), with coordinates; counts and months as given in the dossier's long list. `https://api.gbif.org/v1/occurrence/search?scientificName=<name>&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month`. GBIF reflects where and when observers go.
+- Robards, M. D., Piatt, J. F., Kettle, A. B. and Abookire, A. A. (1999). [Temporal and geographic variation in fish communities of lower Cook Inlet, Alaska](https://www.usgs.gov/publications/temporal-and-geographic-variation-fish-communities-lower-cook-inlet-alaska). *Fishery Bulletin* 97: 962–977. Abstract only: at least 52 nearshore species, 50 in Kachemak Bay; sand lance 71% of individuals; catches peak May–August. The species table was not reached (the NOAA PDF timed out).
+- Abookire, A. A., Piatt, J. F. and Robards, M. D. (2000). [Nearshore fish distributions in an Alaskan estuary](https://www.usgs.gov/publications/nearshore-fish-distributions-alaskan-estuary-relation-stratification-temperature-and). *Estuarine, Coastal and Shelf Science* 51 (abstract only).
+
+## Records
+
+- [IGFA: 20 Enduring IGFA World Records](https://igfa.org/?p=79022) (search excerpt): Les Anderson's 97 lb 4 oz (44.11 kg) Chinook, Kenai River, 17 May 1985; Jack Tragis' 459 lb (208.2 kg) Pacific halibut, Dutch Harbor, 11 June 1996.
+- [Alaska Sports Hall of Fame: Les Anderson's king salmon](https://alaskasportshall.org/inductee/les-andersons-king-salmon/); [ADN: 31 years ago the Kenai River yielded the biggest king salmon ever caught (2016)](https://adn.com/adventure/2016/05/17/31-years-ago-kenai-river-yielded-biggest-king-salmon-ever-caught) (search excerpts): early-run fish; fight length disputed (40 minutes or over an hour).
+- [ADN: Our mysteriously shrinking Kenai king salmon (2017)](https://adn.com/alaska-life/we-alaskans/2017/02/25/our-mysteriously-shrinking-kenai-king-salmon) (title and excerpt only).
+
+## News and guides (medium or low confidence)
+
+- Les Palmer (1998; repr. 2016). [An Outdoor View: The big one that got away](https://www.peninsulaclarion.com/life/an-outdoor-view-the-big-one-that-got-away). *Peninsula Clarion* (read by a fetch agent): the lost Cook Inlet giant; the 379 lb derby fish of 1996; shooting and harpooning rules.
+- Craig Medred (2014). [No world record: 482-pound halibut](https://www.adn.com/fishing/article/no-world-record-482-pound-halibut-caught-southeast-alaska-jaw-dropper/2014/07/07/). *ADN* (read): IGFA rules; danger of thrashing fish; the 533 lb estimate.
+- ADN (2019). ["Now I know why they shoot them"](https://adn.com/outdoors-adventure/fishing/2019/08/24/now-i-know-why-they-shoot-them-texas-fisherman-lands-8-foot-halibut-near-kodiak-island) (read): 96-inch fish near Kodiak.
+- David Bayes (2016). [Do-it-yourself Homer halibut](https://www.fishalaskamagazine.com/do-it-yourself-homer-halibut/). *Fish Alaska* (read): tides and currents; anchoring at slack; named grounds; shooting technique.
+- ADN; Peninsula Clarion; Homer News: [the final Homer Jackpot Halibut Derby (2019)](https://www.adn.com/outdoors-adventure/fishing/2019/09/20/north-dakota-man-wins-final-homer-jackpot-halibut-derby/), derby records and history (search excerpts).
+- Homer Winter King Salmon Tournament coverage: [KBBI 2024](https://www.kbbi.org/local-news/2024-03-28/2024-homer-winter-king-salmon-tournament); [Peninsula Clarion 2026](https://www.peninsulaclarion.com/2026/04/10/ardenia-catches-winning-winter-king/); [Alaska Public Media 2023](https://alaskapublic.org/news/2023-03-30/homer-salmon-tournament-boosts-local-economy-amid-uncertain-future-for-kenai-kings) (search excerpts).
+- Kenai king and set-net closures: [Alaska Public Media 2026](https://alaskapublic.org/news/environment/2026-02-11/state-closes-kenai-river-sport-king-fishery-limits-kasilof-king-sport-fishery); [setnetters turn to seining (2024)](https://alaskapublic.org/2024/08/01/cook-inlet-setnetters-turn-to-seining-in-effort-to-save-east-side-fishery); [beach seine tests (2025)](https://alaskapublic.org/news/environment/2025-07-18/setnetters-revive-beach-seine-tests-amid-shuttered-fishery); [fishermen sue (2022)](https://alaskapublic.org/news/2022-07-26/cook-inlet-fishermen-sue-over-set-net-closures) (search excerpts).
+- Kenai sockeye 2026: [ADN](https://www.adn.com/outdoors-adventure/fishing/2026/07/23/waiting-on-bated-breath-kenais-late-run-sockeye-salmon-are-slow-to-arrive/); [KBBI](https://www.kbbi.org/2026-07-24/sockeye-slow-to-arrive-on-kenai-river) (search excerpts). [2025: a record run of Kenai sockeye](https://mgfalaska.com/kenai-peninsula-fishing-locations/kenai-river/2025-a-record-run-of-kenai-sockeye/) (guide; excerpt).
+- Hooligan: [Peninsula Clarion: Hunting for hooligan](https://www.peninsulaclarion.com/news/hunting-for-hooligan/); [ADN: springtime belugas chasing hooligan (2014)](https://adn.com/wildlife/article/springtime-belugas-return-cook-inlet-chasing-hooligan-and-attracting-scientists/2014/04/28) (search excerpts).
+- Bears: [Spokesman-Review (2008)](https://www.spokesman.com/stories/2008/aug/17/anglers-learn-not-to-string-grizzlies-along/); [ADN (2012)](https://www.adn.com/outdoors/article/read-those-russian-river-bear-attack-stories-caution-skepticism/2012/12/03/); [Fox News: bear steals fisherman's catch (2020)](https://www.foxnews.com/great-outdoors/bear-steals-catch-off-fishermans-line-alaska) (search excerpts).
+- Salmon shark near Homer: Homer News (26 February 2015). [What big teeth you have](https://homernews.com/?p=10011) (read by the reviewer): no place in the bay or season given.
+- Lingcod: [FishingBooker: Kachemak Bay lingcod](https://fishingbooker.com/fish/lingcod/us/kachemak-bay) (search excerpt; guide marketing).
+- Killer whales and longlines: [Alaska Public Media (2017)](https://www.alaskapublic.org/2017/06/30/longliners-say-killer-whales-stealing-fish-more-persistent-than-ever/) (search excerpt).
+
+## People, history and economy
+
+- Wikipedia (read by a fetch agent): [Homer, Alaska](https://en.wikipedia.org/wiki/Homer,_Alaska); [Homer Spit](https://en.wikipedia.org/wiki/Homer_Spit); [Ninilchik](https://en.wikipedia.org/wiki/Ninilchik,_Alaska); [Seldovia](https://en.wikipedia.org/wiki/Seldovia,_Alaska); [Kenai](https://en.wikipedia.org/wiki/Kenai,_Alaska); [Dena'ina](https://en.wikipedia.org/wiki/Dena%27ina); [Nikolaevsk](https://en.wikipedia.org/wiki/Nikolaevsk,_Alaska). Wikipedia is not a preferred source; facts that become game text should be confirmed in its cited sources.
+- Wikipedia (search excerpts): [Voznesenka](https://en.wikipedia.org/wiki/Voznesenka,_Alaska); [Kachemak Selo](https://en.wikipedia.org/wiki/Kachemak_Selo,_Alaska).
+- Renee Gross (2019). [What happened to Kachemak Bay shellfish?](https://alaskapublic.org/xx-statewide-news/2019-04-09/what-happened-to-kachemak-bay-shellfish) Alaska Public Media (read by a fetch agent).
+- ADN (2009). [Crab comeback in Kachemak Bay](https://www.adn.com/alaska-news/article/crab-comeback-kachemak-bay/2009/02/22/) (search excerpt). State of Alaska (1975). [Kachemak Bay, a status report](https://www.govinfo.gov/content/pkg/CZIC-gc59-a4-k33-1975/xml/CZIC-gc59-a4-k33-1975.xml) (search excerpt).
+- Kenaitze Indian Tribe. [Tribal fishery](https://www.kenaitze.org/tribal-fishery) (refused the fetch, 403); [Tribe celebrates opening of the 2016 Educational Fishery](https://www.kenaitze.org/putting-the-net-in-the-water/); [CIRI: KIT celebrates opening of 2017 Educational Fishery](https://www.ciri.com/?p=37015) (search excerpts).
+- Peninsula Clarion on the Ninilchik Traditional Council's subsistence gillnets (search excerpts).
+- Anchorage Museum. [Dena'ina word list](https://anchoragemuseum.org/from-home/listen) (search excerpt): stickleback harvest before the salmon. Kenai Peninsula College [Dena'ina language site](https://kpc.alaska.edu/academics/special-programs/denaina-language-site/) (not read).
+- Smokey Bay Air. [Daily flights](https://smokeybayair.com/daily-flights.html) (search excerpt); a 2017 travel blog on mail days; the [April 2025 accident record](https://aviation-safety.net/wikibase/503302) (search excerpts).
+- Homer News and Peninsula Clarion homesteader family histories (search excerpts).
+
+## Daylight
+
+- Computed with `suncalc` (the game's own sun code, `import { getTimes } from 'suncalc'`) for 59.6425°N 151.5483°W, time zone America/Anchorage, on the dates in the dossier's table, 7 December 2026.
