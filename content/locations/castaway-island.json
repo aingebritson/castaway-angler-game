@@ -477,8 +477,8 @@
           {
             "title": "FishBase: Ocyurus chrysurus",
             "url": "https://www.fishbase.se/summary/Ocyurus-chrysurus.html",
-            "accessed": "pending-review",
-            "supports": "yellowtail snapper school above the bottom and feed in the water column"
+            "accessed": "2026-12-07",
+            "supports": "usually seen well above the bottom, often in aggregations; feeds on plankton and bottom animals, mainly at night"
           }
         ]
       },
@@ -517,8 +517,8 @@
           {
             "title": "FishBase: Caranx ruber",
             "url": "https://www.fishbase.se/summary/Caranx-ruber.html",
-            "accessed": "pending-review",
-            "supports": "bar jacks hunt small fish in schools over reefs"
+            "accessed": "2026-12-07",
+            "supports": "usually in schools; common in clear insular waters and on coral reefs; feeds on fishes, shrimps and other invertebrates (the birds are a game reading)"
           }
         ]
       },
@@ -547,8 +547,8 @@
           {
             "title": "FishBase: Lutjanus apodus",
             "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
-            "accessed": "pending-review",
-            "supports": "schoolmasters feed on small fish and crustaceans in shallow water over rock and reef"
+            "accessed": "2026-12-07",
+            "supports": "adults in shallow, clear coastal waters over coral reefs; feed on fishes, shrimps, crabs and other invertebrates"
           }
         ]
       }
@@ -685,8 +685,14 @@
           {
             "title": "FishBase: Albula vulpes",
             "url": "https://www.fishbase.se/summary/Albula-vulpes.html",
-            "accessed": "pending-review",
-            "supports": "bonefish feed head-down on the bottom in shallow water, often showing their tails"
+            "accessed": "2026-12-07",
+            "supports": "adults in shallow coastal waters, estuaries and bays over sand and mud; prey picked from the bottom"
+          },
+          {
+            "title": "Florida Museum species profile: Albula vulpes",
+            "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/",
+            "accessed": "2026-12-07",
+            "supports": "feeds on bottom prey, often in water under 30 cm, rooting with its snout; a photo shows bonefish tailing on shallow flats"
           }
         ]
       },
@@ -724,8 +730,14 @@
           {
             "title": "FishBase: Megalops atlanticus",
             "url": "https://www.fishbase.se/summary/Megalops-atlanticus.html",
-            "accessed": "pending-review",
-            "supports": "tarpon roll at the surface to gulp air"
+            "accessed": "2026-12-07",
+            "supports": "obligate air-breather that fills its swim bladder directly with air"
+          },
+          {
+            "title": "Florida Museum species profile: Megalops atlanticus",
+            "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/",
+            "accessed": "2026-12-07",
+            "supports": "adults still roll and gulp air at the surface, even in oxygen-rich water; coastal waters, bays, estuaries and mangrove-lined lagoons"
           }
         ]
       }
@@ -750,8 +762,14 @@
           {
             "title": "FishBase: Sphyraena barracuda",
             "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-            "accessed": "pending-review",
-            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+            "accessed": "2026-12-07",
+            "supports": "diurnal and solitary, sometimes in small groups (it does not mention taking hooked fish)"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       }

@@ -145,12 +145,6 @@
         "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/french-grunt/",
         "accessed": "2026-11-17",
         "supports": "nocturnal; schools on reefs by day and scavenges sand flats and seagrass at night"
-      },
-      {
-        "title": "FishBase: Haemulon flavolineatum",
-        "url": "https://www.fishbase.se/summary/Haemulon-flavolineatum.html",
-        "accessed": "pending-review",
-        "supports": "phase: forms schools by day and feeds at night"
       }
     ],
     "designNotes": "Rests here by day and leaves to feed over sand and seagrass at night, so it is met mostly in daylight here and at night in channels and grass beds. Changed on 6 December 2026 for variety at the first spot (improvement spec 11.7): night raised from 0.6 to 0.9, since grunts rest in schools on the reef by day and spread out over sand and grass to feed at night. Night eased from 0.9 to 0.8 on 6 December 2026: they spread out over the sand to feed, away from the rocks at the point."

@@ -628,6 +628,21 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **What the castaway wants after the river** waits for the next region's build, where the list's faint line gets its region and its fish.
     - **The castaway never names the storm or the ship.** The voice sheet (`research/castaway.md`) adds it to "Never says". No text in the game names either today.
 
+106. **The 42 pending source references are checked** (research, 7 December 2026). They backed the water events and takers added in the fishing-moment work, plus one Rocky Point occurrence. No cited page fully supported its claim as written, so each `supports` now says only what its page says, and each is dated.
+    - Better sources were added where the page fell short:
+      - The Florida Museum on tarpon rolling to gulp air and bonefish tailing.
+      - NOAA and McCallister et al. (2025, ICES) on bull sharks, barracuda and goliath grouper taking hooked fish.
+      - Wikipedia on piranhas eating catches and scavenging.
+      - *Zoologia* (2012) on botos stealing fish from nets. This is a search excerpt; SciELO did not respond.
+      - Águas Amazônicas on matrinxã fruit and the apapá's diet.
+      - The AFS abstract on arapaima breathing.
+      - Goulding and Carvalho on tambaqui fruit.
+      - An outfitter's page on payara in rapids.
+      - IGFA on peacock bass feeding.
+    - Where nothing supports a detail, the supports text says so. Birds over jacks, cero and wahoo are a game reading.
+    - The Rocky Point French grunt record had a duplicate FishBase entry, now removed; its night feeding was already cited to the Florida Museum.
+    - No game values changed, and the validator no longer warns about pending references.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.

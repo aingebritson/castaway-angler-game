@@ -224,8 +224,8 @@
           {
             "title": "FishBase: Caranx hippos",
             "url": "https://www.fishbase.se/summary/Caranx-hippos.html",
-            "accessed": "pending-review",
-            "supports": "jacks hunt baitfish in fast schools near the surface, where seabirds feed over them"
+            "accessed": "2026-12-07",
+            "supports": "forms fast-moving schools; feeds on smaller fish, shrimp and other invertebrates (the birds are a game reading)"
           }
         ]
       },
@@ -265,14 +265,14 @@
           {
             "title": "Salt Water Sportsman: sundown snook",
             "url": "https://www.saltwatersportsman.com/?p=50910",
-            "accessed": "pending-review",
-            "supports": "snook feed on bait along light and shadow lines at docks after dark"
+            "accessed": "2026-12-07",
+            "supports": "snook feed at night around lit docks, and much of the best fishing is at the edges of dock lights (2007)"
           },
           {
             "title": "Sport Fishing: tarpon fishing in Miami at night",
             "url": "https://www.sportfishingmag.com/?p=44462",
-            "accessed": "pending-review",
-            "supports": "tarpon feed on bait at the surface under lights at night"
+            "accessed": "2026-12-07",
+            "supports": "juvenile tarpon feed at night at docks and bridges on shrimp that rise toward the lights, waiting in the shadows and taking them at the shadow line (2019)"
           }
         ]
       },
@@ -311,8 +311,8 @@
           {
             "title": "Salt Water Sportsman: sundown snook",
             "url": "https://www.saltwatersportsman.com/?p=50910",
-            "accessed": "pending-review",
-            "supports": "dock lights at night draw bait, and snook and other predators feed at the edge of the light"
+            "accessed": "2026-12-07",
+            "supports": "dock lights attract baitfish; snook feed around lit docks at night, the biggest holding in the shadows around the light (2007)"
           }
         ]
       },
@@ -351,8 +351,8 @@
           {
             "title": "FishBase: Lutjanus apodus",
             "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
-            "accessed": "pending-review",
-            "supports": "schoolmasters school by day in the shelter of reefs, mangroves and other structure"
+            "accessed": "2026-12-07",
+            "supports": "sometimes forms resting aggregations by day, often near the shelter of corals; juveniles over mud in lagoons and mangroves"
           }
         ]
       },
@@ -382,8 +382,8 @@
           {
             "title": "FishBase: Harengula jaguana",
             "url": "https://www.fishbase.se/summary/Harengula-jaguana.html",
-            "accessed": "pending-review",
-            "supports": "scaled sardines school near the surface in coastal waters, where predators feed on them"
+            "accessed": "2026-12-07",
+            "supports": "forms schools in coastal waters, usually at 1-5 m (FishBase calls it the scaled herring)"
           }
         ]
       }
@@ -408,8 +408,14 @@
           {
             "title": "FishBase: Sphyraena barracuda",
             "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-            "accessed": "pending-review",
-            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+            "accessed": "2026-12-07",
+            "supports": "diurnal and solitary, sometimes in small groups (it does not mention taking hooked fish)"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       },
@@ -431,8 +437,20 @@
           {
             "title": "FishBase: Carcharhinus leucas",
             "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
-            "accessed": "pending-review",
-            "supports": "bull sharks come into harbours and creeks and take hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "goes far up rivers and into hypersaline bays and coastal lagoons; adults often near estuaries"
+          },
+          {
+            "title": "NOAA Fisheries (2026): 100 years of shark depredation in recreational fisheries",
+            "url": "https://www.fisheries.noaa.gov/feature-story/new-scientific-study-tracks-trends-100-years-shark-depredation-recreational-fisheries",
+            "accessed": "2026-12-07",
+            "supports": "depredation is a shark biting or stealing a fish hooked by an angler; bull and sandbar sharks are the two species most often involved"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       }
@@ -554,8 +572,14 @@
           {
             "title": "FishBase: Megalops atlanticus",
             "url": "https://www.fishbase.se/summary/Megalops-atlanticus.html",
-            "accessed": "pending-review",
-            "supports": "tarpon gulp air at the surface and live in mangrove creeks and lagoons"
+            "accessed": "2026-12-07",
+            "supports": "inhabits coastal waters, bays, estuaries, mangrove-lined lagoons and rivers; obligate air-breather that fills its swim bladder with air"
+          },
+          {
+            "title": "Florida Museum species profile: Megalops atlanticus",
+            "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/",
+            "accessed": "2026-12-07",
+            "supports": "adults still roll and gulp air at the surface, even in oxygen-rich water; coastal waters, bays, estuaries and mangrove-lined lagoons"
           }
         ]
       },
@@ -583,8 +607,8 @@
           {
             "title": "FishBase: Centropomus undecimalis",
             "url": "https://www.fishbase.se/summary/Centropomus-undecimalis.html",
-            "accessed": "pending-review",
-            "supports": "snook hunt small fish along mangrove edges"
+            "accessed": "2026-12-07",
+            "supports": "also found in mangrove areas; eats fishes (gobies, mojarras, anchovies) and crustaceans"
           }
         ]
       }
@@ -609,8 +633,14 @@
           {
             "title": "FishBase: Sphyraena barracuda",
             "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-            "accessed": "pending-review",
-            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+            "accessed": "2026-12-07",
+            "supports": "diurnal and solitary, sometimes in small groups (it does not mention taking hooked fish)"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       },
@@ -632,8 +662,20 @@
           {
             "title": "FishBase: Carcharhinus leucas",
             "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
-            "accessed": "pending-review",
-            "supports": "bull sharks come into harbours and creeks and take hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "goes far up rivers and into hypersaline bays and coastal lagoons; adults often near estuaries"
+          },
+          {
+            "title": "NOAA Fisheries (2026): 100 years of shark depredation in recreational fisheries",
+            "url": "https://www.fisheries.noaa.gov/feature-story/new-scientific-study-tracks-trends-100-years-shark-depredation-recreational-fisheries",
+            "accessed": "2026-12-07",
+            "supports": "depredation is a shark biting or stealing a fish hooked by an angler; bull and sandbar sharks are the two species most often involved"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       }
@@ -773,8 +815,8 @@
           {
             "title": "FishBase: Scomberomorus regalis",
             "url": "https://www.fishbase.se/summary/Scomberomorus-regalis.html",
-            "accessed": "pending-review",
-            "supports": "cero feed on schooling baitfish near the surface over reefs"
+            "accessed": "2026-12-07",
+            "supports": "most abundant in clear water around coral reefs, occasionally in schools; eats clupeoids such as Harengula, Jenkinsia and Opisthonema"
           }
         ]
       },
@@ -813,8 +855,8 @@
           {
             "title": "FishBase: Ocyurus chrysurus",
             "url": "https://www.fishbase.se/summary/Ocyurus-chrysurus.html",
-            "accessed": "pending-review",
-            "supports": "yellowtail snapper school above the bottom and feed in the water column"
+            "accessed": "2026-12-07",
+            "supports": "usually seen well above the bottom, often in aggregations; feeds on plankton and bottom animals, mainly at night"
           }
         ]
       }
@@ -840,8 +882,14 @@
           {
             "title": "FishBase: Sphyraena barracuda",
             "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-            "accessed": "pending-review",
-            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+            "accessed": "2026-12-07",
+            "supports": "diurnal and solitary, sometimes in small groups (it does not mention taking hooked fish)"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       },
@@ -859,8 +907,14 @@
           {
             "title": "FishBase: Epinephelus itajara",
             "url": "https://www.fishbase.se/summary/Epinephelus-itajara.html",
-            "accessed": "pending-review",
-            "supports": "goliath grouper take fish hooked near their reefs and wrecks"
+            "accessed": "2026-12-07",
+            "supports": "keeps to a refuge cave or wreck; eats crustaceans, especially spiny lobster, turtles and fishes"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       }
@@ -984,8 +1038,14 @@
           {
             "title": "FishBase: Albula vulpes",
             "url": "https://www.fishbase.se/summary/Albula-vulpes.html",
-            "accessed": "pending-review",
-            "supports": "bonefish feed head-down on the bottom in shallow water, often showing their tails"
+            "accessed": "2026-12-07",
+            "supports": "adults in shallow coastal waters, estuaries and bays over sand and mud; prey picked from the bottom"
+          },
+          {
+            "title": "Florida Museum species profile: Albula vulpes",
+            "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/",
+            "accessed": "2026-12-07",
+            "supports": "feeds on bottom prey, often in water under 30 cm, rooting with its snout; a photo shows bonefish tailing on shallow flats"
           }
         ]
       },
@@ -1023,8 +1083,14 @@
           {
             "title": "FishBase: Megalops atlanticus",
             "url": "https://www.fishbase.se/summary/Megalops-atlanticus.html",
-            "accessed": "pending-review",
-            "supports": "tarpon roll at the surface to gulp air"
+            "accessed": "2026-12-07",
+            "supports": "obligate air-breather that fills its swim bladder directly with air"
+          },
+          {
+            "title": "Florida Museum species profile: Megalops atlanticus",
+            "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/",
+            "accessed": "2026-12-07",
+            "supports": "adults still roll and gulp air at the surface, even in oxygen-rich water; coastal waters, bays, estuaries and mangrove-lined lagoons"
           }
         ]
       },
@@ -1063,8 +1129,8 @@
           {
             "title": "FishBase: Acanthocybium solandri",
             "url": "https://www.fishbase.se/summary/Acanthocybium-solandri.html",
-            "accessed": "pending-review",
-            "supports": "wahoo and mackerels hunt schooling fish near the surface offshore"
+            "accessed": "2026-12-07",
+            "supports": "an oceanic, near-surface species, often solitary or in small loose groups; eats fish and squid (the birds are a game reading)"
           }
         ]
       }
@@ -1089,8 +1155,14 @@
           {
             "title": "FishBase: Sphyraena barracuda",
             "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-            "accessed": "pending-review",
-            "supports": "barracuda strike hooked and struggling fish, often taking them off an angler's line"
+            "accessed": "2026-12-07",
+            "supports": "diurnal and solitary, sometimes in small groups (it does not mention taking hooked fish)"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       },
@@ -1113,8 +1185,20 @@
           {
             "title": "FishBase: Carcharhinus leucas",
             "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html",
-            "accessed": "pending-review",
-            "supports": "bull sharks come into harbours and creeks and take hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "goes far up rivers and into hypersaline bays and coastal lagoons; adults often near estuaries"
+          },
+          {
+            "title": "NOAA Fisheries (2026): 100 years of shark depredation in recreational fisheries",
+            "url": "https://www.fisheries.noaa.gov/feature-story/new-scientific-study-tracks-trends-100-years-shark-depredation-recreational-fisheries",
+            "accessed": "2026-12-07",
+            "supports": "depredation is a shark biting or stealing a fish hooked by an angler; bull and sandbar sharks are the two species most often involved"
+          },
+          {
+            "title": "McCallister et al. (2025): a citizen-science approach to shark depredation in Florida's recreational fisheries, ICES Journal of Marine Science 82(2)",
+            "url": "https://academic.oup.com/icesjms/article/82/2/fsaf013/8005058",
+            "accessed": "2026-12-07",
+            "supports": "bull and sandbar sharks were the depredating sharks most often identified; anglers also named non-shark depredators of hooked fish: dolphins 6.6%, barracuda 5.3%, goliath grouper 1.3% (the results section was read in summary)"
           }
         ]
       }

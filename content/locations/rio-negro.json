@@ -212,8 +212,14 @@
           {
             "title": "FishBase: Pellona castelnaeana",
             "url": "https://www.fishbase.se/summary/Pellona-castelnaeana.html",
-            "accessed": "pending-review",
-            "supports": "the Amazon pellona hunts small fish in open water"
+            "accessed": "2026-12-07",
+            "supports": "pelagic in rivers (no diet text)"
+          },
+          {
+            "title": "Águas Amazônicas: apapás",
+            "url": "https://en.aguasamazonicas.org/fish/apapas",
+            "accessed": "2026-12-07",
+            "supports": "apapá feed mostly on small fish and shrimp; P. castelnaeana is caught mostly in the open water of floodplain lakes and river channels"
           }
         ]
       },
@@ -252,8 +258,14 @@
           {
             "title": "FishBase: Serrasalmus rhombeus",
             "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
-            "accessed": "pending-review",
-            "supports": "black piranhas gather quickly at fish scraps and carrion"
+            "accessed": "2026-12-07",
+            "supports": "a carnivore feeding on small fish, crabs, mammals, lizards and insects"
+          },
+          {
+            "title": "Wikipedia: Piranha",
+            "url": "https://en.wikipedia.org/wiki/Piranha",
+            "accessed": "2026-12-07",
+            "supports": "piranhas will often scavenge, and readily feed on bodies of the dead"
           }
         ]
       }
@@ -278,8 +290,14 @@
           {
             "title": "Wikipedia: Amazon river dolphin",
             "url": "https://en.wikipedia.org/wiki/Amazon_river_dolphin",
-            "accessed": "pending-review",
-            "supports": "river dolphins take fish from fishers' lines and nets"
+            "accessed": "2026-12-07",
+            "supports": "threats include incidental catch in fishing lines (it does not say dolphins take fish from lines)"
+          },
+          {
+            "title": "Zoologia (2012): conflict between fishermen and Amazon river dolphins in Manacapuru, Amazonas",
+            "url": "https://doi.org/10.1590/S1984-46702012000500005",
+            "accessed": "2026-12-07",
+            "supports": "dolphins are prone to damaging fishing gear and stealing (and possibly damaging) fish from the nets (search excerpt of the DOAJ record; SciELO did not respond)"
           }
         ]
       }
@@ -420,8 +438,14 @@
           {
             "title": "FishBase: Cichla temensis",
             "url": "https://www.fishbase.se/summary/Cichla-temensis.html",
-            "accessed": "pending-review",
-            "supports": "peacock bass hunt small fish in the shallows by day"
+            "accessed": "2026-12-07",
+            "supports": "feeds mainly on small fish, especially characins under 10 cm; deeper lagoon edges and sandy and rocky river banks"
+          },
+          {
+            "title": "IGFA: King of the Jungle, giant peacock bass on fly",
+            "url": "https://igfa.org/?p=66250",
+            "accessed": "2026-12-07",
+            "supports": "peacock bass feed hardest from 9 am to 3 pm on warm sunny days; big fish on main-river sandbars early and late; they hold on fallen trees and structure"
           }
         ]
       },
@@ -449,8 +473,14 @@
           {
             "title": "FishBase: Brycon amazonicus",
             "url": "https://www.fishbase.se/summary/Brycon-amazonicus.html",
-            "accessed": "pending-review",
-            "supports": "matrinxã eat fruit and seeds that fall into flooded forest"
+            "accessed": "2026-12-07",
+            "supports": "an important food fish (no diet text)"
+          },
+          {
+            "title": "Águas Amazônicas: matrinxã",
+            "url": "https://en.aguasamazonicas.org/fish/matrinxa",
+            "accessed": "2026-12-07",
+            "supports": "adults are omnivores with a preference for fruits and seeds (it does not mention the flooded forest)"
           }
         ]
       }
@@ -472,8 +502,14 @@
           {
             "title": "FishBase: Serrasalmus rhombeus",
             "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
-            "accessed": "pending-review",
-            "supports": "piranhas bite pieces out of hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "a carnivore feeding on small fish, crabs, mammals, lizards and insects"
+          },
+          {
+            "title": "Wikipedia: Piranha",
+            "url": "https://en.wikipedia.org/wiki/Piranha",
+            "accessed": "2026-12-07",
+            "supports": "fishers find them a nuisance because they steal bait, eat catches and damage gear"
           }
         ]
       },
@@ -497,8 +533,14 @@
           {
             "title": "Wikipedia: Amazon river dolphin",
             "url": "https://en.wikipedia.org/wiki/Amazon_river_dolphin",
-            "accessed": "pending-review",
-            "supports": "river dolphins take fish from fishers' lines and nets"
+            "accessed": "2026-12-07",
+            "supports": "threats include incidental catch in fishing lines (it does not say dolphins take fish from lines)"
+          },
+          {
+            "title": "Zoologia (2012): conflict between fishermen and Amazon river dolphins in Manacapuru, Amazonas",
+            "url": "https://doi.org/10.1590/S1984-46702012000500005",
+            "accessed": "2026-12-07",
+            "supports": "dolphins are prone to damaging fishing gear and stealing (and possibly damaging) fish from the nets (search excerpt of the DOAJ record; SciELO did not respond)"
           }
         ]
       }
@@ -654,8 +696,14 @@
           {
             "title": "FishBase: Cichla temensis",
             "url": "https://www.fishbase.se/summary/Cichla-temensis.html",
-            "accessed": "pending-review",
-            "supports": "peacock bass hunt small fish in the shallows by day"
+            "accessed": "2026-12-07",
+            "supports": "feeds mainly on small fish, especially characins under 10 cm; deeper lagoon edges and sandy and rocky river banks"
+          },
+          {
+            "title": "IGFA: King of the Jungle, giant peacock bass on fly",
+            "url": "https://igfa.org/?p=66250",
+            "accessed": "2026-12-07",
+            "supports": "peacock bass feed hardest from 9 am to 3 pm on warm sunny days; big fish on main-river sandbars early and late; they hold on fallen trees and structure"
           }
         ]
       },
@@ -694,8 +742,14 @@
           {
             "title": "FishBase: Arapaima gigas",
             "url": "https://www.fishbase.se/summary/Arapaima-gigas.html",
-            "accessed": "pending-review",
-            "supports": "arapaima must surface to breathe air every few minutes"
+            "accessed": "2026-12-07",
+            "supports": "obligate air-breather; rises to the surface and gulps air with a noisy, distinctive gulp"
+          },
+          {
+            "title": "Determining breathing frequency of Arapaima for improved fishery management in the Amazon (AFS 2016 abstract)",
+            "url": "https://afs.confex.com/afs/2016/webprogram/Paper25504.html",
+            "accessed": "2026-12-07",
+            "supports": "radio-tagged adults breathed on average every 16 minutes (search excerpt)"
           }
         ]
       }
@@ -716,8 +770,14 @@
           {
             "title": "FishBase: Serrasalmus rhombeus",
             "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
-            "accessed": "pending-review",
-            "supports": "piranhas bite pieces out of hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "a carnivore feeding on small fish, crabs, mammals, lizards and insects"
+          },
+          {
+            "title": "Wikipedia: Piranha",
+            "url": "https://en.wikipedia.org/wiki/Piranha",
+            "accessed": "2026-12-07",
+            "supports": "fishers find them a nuisance because they steal bait, eat catches and damage gear"
           }
         ]
       }
@@ -847,8 +907,14 @@
           {
             "title": "FishBase: Colossoma macropomum",
             "url": "https://www.fishbase.se/summary/Colossoma-macropomum.html",
-            "accessed": "pending-review",
-            "supports": "tambaqui eat fruit and seeds that fall into flooded forest"
+            "accessed": "2026-12-07",
+            "supports": "adults stay in flooded forests for the first five months of the flood, eating fruits and grains"
+          },
+          {
+            "title": "Goulding and Carvalho (1982): life history and management of the tambaqui, Revista Brasileira de Zoologia",
+            "url": "https://scielo.br/j/rbzool/a/gQRV47qdG65ttvNgnDzb6cd/?lang=en",
+            "accessed": "2026-12-07",
+            "supports": "adults enter the flooded forests of blackwater, clearwater and whitewater rivers to eat fruit and seeds"
           }
         ]
       }
@@ -869,8 +935,14 @@
           {
             "title": "FishBase: Serrasalmus rhombeus",
             "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
-            "accessed": "pending-review",
-            "supports": "piranhas bite pieces out of hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "a carnivore feeding on small fish, crabs, mammals, lizards and insects"
+          },
+          {
+            "title": "Wikipedia: Piranha",
+            "url": "https://en.wikipedia.org/wiki/Piranha",
+            "accessed": "2026-12-07",
+            "supports": "fishers find them a nuisance because they steal bait, eat catches and damage gear"
           }
         ]
       }
@@ -999,8 +1071,14 @@
           {
             "title": "FishBase: Hydrolycus armatus",
             "url": "https://www.fishbase.se/summary/Hydrolycus-armatus.html",
-            "accessed": "pending-review",
-            "supports": "payara hunt small fish in fast water and the eddies below rapids"
+            "accessed": "2026-12-07",
+            "supports": "freshwater and pelagic (no diet or habitat text)"
+          },
+          {
+            "title": "Acute Angling: payara species guide",
+            "url": "https://acuteangling.com/payara-species-guide",
+            "accessed": "2026-12-07",
+            "supports": "payara are pure piscivores of rapids, eddies, deep channels and current seams, hunting baitfish in fast water (an outfitter's page)"
           }
         ]
       }
@@ -1021,8 +1099,14 @@
           {
             "title": "FishBase: Serrasalmus rhombeus",
             "url": "https://www.fishbase.se/summary/Serrasalmus-rhombeus.html",
-            "accessed": "pending-review",
-            "supports": "piranhas bite pieces out of hooked fish"
+            "accessed": "2026-12-07",
+            "supports": "a carnivore feeding on small fish, crabs, mammals, lizards and insects"
+          },
+          {
+            "title": "Wikipedia: Piranha",
+            "url": "https://en.wikipedia.org/wiki/Piranha",
+            "accessed": "2026-12-07",
+            "supports": "fishers find them a nuisance because they steal bait, eat catches and damage gear"
           }
         ]
       }
