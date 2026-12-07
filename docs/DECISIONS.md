@@ -718,6 +718,18 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **His road: California, Dutch Harbor, then Homer.** No source documents Filipino plant workers in Homer. Kodiak and Dutch Harbor are largely Filipino, and most Filipino plant workers today arrive by way of other states. He came through a cousin in California, worked seven years in Dutch Harbor's plants, and moved to the small Homer plant two years ago. His Homer years are an invention, disclosed. The nearest Filipino community is Kodiak, where he goes for Simbang Gabi in December.
     - His voice sheet is written: Rodel Bautista (placeholder), with three errands (a fish under the midnight sun, a white king, the box home).
 
+112. **Alaska's fishing design** (step 5 of the Alaska plan, 7 December 2026; Claude's calls, for Andy to skim). The design is `research/alaska/fishing.md`.
+    - **The runs are the signature.** Each run is a curve over the real calendar by the day. Each year draws its own strength and timing, the same for every player, and pinks keep the two-year clock. The Kenai's sonar count is posted on the Spit and read in Marlys's daily word. The Kenai kings are counted and seen rolling, and never bite.
+    - **No tide engine.** The moon stands for the tide (big tides at new and full, neaps at the half-moons). Tide waits for the Great Barrier Reef.
+    - **"Bright fish fetch more" is dropped.** No source supports it, and selling is already a departure.
+    - **Five spots:** the Spit, the Bay, the River, Anchor Point and the Lake. The Lake is a disclosed composite. The winter arrival rests on the harbour floats, with a cheap skiff as the fallback.
+    - **The Hatch Cover's duel** is tuned to the Bishop's ratio (1.13 on the big-game rig): about 100 s, and the pinnacle can cut the line.
+    - **Augie stays ashore on Wednesdays**, when charter anglers may not keep halibut. That is how Marlys's "Alone" errand works.
+    - **Tanner crab opens every winter** in the game; the real openings depend on the survey. This is disclosed in the guide.
+    - **The king crab is gone from the pots.** None has been caught in the bay survey since 2005.
+    - **Steelhead and rainbow are two records** with one scientific name.
+    - **Five small changes to the approved errand drafts** are listed in the design's section 11, for Andy.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
