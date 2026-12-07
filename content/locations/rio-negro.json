@@ -67,17 +67,17 @@
           "label": "Seu Bené",
           "glyph": "👴",
           "ref": "bene",
-          "showIf": "quest:joelma-1|took:bene-1"
+          "showIf": "quest:raimundo-1|took:bene-1"
         },
         {
           "id": "prado",
           "kind": "npc",
           "x": 0.5,
           "y": 0.72,
-          "label": "Dr Prado",
-          "glyph": "👩‍🔬",
+          "label": "Luísa Prado",
+          "glyph": "👩🏽",
           "ref": "prado",
-          "showIf": "quest:raimundo-2"
+          "showIf": "quest:raimundo-2|took:prado-1"
         }
       ]
     }

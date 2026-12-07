@@ -535,6 +535,18 @@ Two or three smaller named individuals per region, between the big legends: one 
 
 ## 14. Work package 10: rewrite the Rio Negro
 
+**Status: done, 7 December 2026.** Built:
+
+- the five river people as scenes, with remarks, topics, 22 errands of the river's own shapes, and Rádio Raimundo's daily word by the water;
+- Raimundo in the canoe by day;
+- letters both ways, with days in the post;
+- 20 river thoughts;
+- Old Gold's full arc at the fallen tree;
+- two named fish, the Neighbour and the Dentist;
+- the writing lint switched to strict, and clean for all three regions.
+
+`docs/DECISIONS.md` entry 104 says where the build differs from the text below. Tests are in `tests/river.test.ts`.
+
 Same engine and house rules as package 6, with a cast that is not the Cayes again.
 
 | Person | Direction | A line for the voice |
@@ -543,12 +555,14 @@ Same engine and house rules as package 6, with a cast that is not the Cayes agai
 | Joelma | Ran guided trips for foreign anglers before opening the shop. Sport-fishing culture, client stories, a rival guide downriver. | "My clients fly eighteen hours to stand where you're standing. Then they cry. Bankers, crying. Don't tell them I said." |
 | Seu Bené | Fishes for food, not sport. A big family and a loud porch. Talks in specific days, not sayings. | "My granddaughter, the small one, wants to be a doctor in Manaus. Doctors eat jaraqui too. I told her." |
 | Dr Luísa Prado | Works with the communities that manage the pirarucu; practical, tired and funny. Her errands are with fishers, not for a database. | "Every year we count pirarucu by their breaths. Twenty minutes a lake. I'll teach you. It's harder than it sounds, and more boring." |
-| Dona Socorro | Fold into someone else's story, or give her a chain of her own; no shop-only people. | |
+| Dona Socorro | Bené's wife, cold to outsiders and slow to warm; her errands are her warming (decisions entry 103). No shop-only people. | |
 
 - **Errand shapes of the river's own**, none repeating the Cayes: fish with Raimundo at dawn; bring jauari fruit for the tambaqui when the forest floods; count pirarucu breaths with Prado (a sighting count); a festival or family meal for Bené; a client trip for Joelma. No "catch five and sell", "three at night" or "any trophy".
 - Remarks, topics, letters to and from the Cayes, and a daily word from Raimundo, all as in package 6.
 - River thoughts that react to the new beats.
 - **Old Gold** (section 13.3) and the river's named fish (section 13.4), moved here from package 9 (decisions entry 101). The canoe question is settled here too.
+
+*Andy's notes on the cast, the canoe and the daily word are in decisions entry 103, and supersede the directions in the table above where they differ.*
 
 **Acceptance.** The voice test passes for the river and across both towns (no Rio line mistaken for a Cayes one); the writing lint is strict and clean for all three regions; Old Gold passes the legend test and validator; the river has at least two named fish.
 
@@ -639,7 +653,7 @@ None of these block package 1. Packages that need an answer say so.
 - [x] **Old Gold** (package 9): in package 9, or with the river's rewrite. *Package 10, with the river's named fish (decisions entry 101).*
 - [x] **Named fish art** (package 9): a portrait each, or the species art. *Species art in a plainer frame (decisions entry 101).*
 - [x] **The list's length** (package 9): lines for regions not yet built, or only the three. *Three for now; each region's line comes with it (decisions entry 101).*
-- [ ] **Companions** (package 7): Raimundo always in the canoe, or hired per trip. *Tobias rides first, at the Town Pier (decisions entry 98); the canoe waits for package 10.*
-- [ ] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96); the river's still open.*
+- [x] **Companions** (package 7): Raimundo always in the canoe, or hired per trip. *Tobias rides first, at the Town Pier (decisions entry 98). Raimundo rides in the canoe by day once met, with no fee, and goes home at dark (decisions entry 103).*
+- [x] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96), Raimundo on the river (decisions entry 103).*
 - [ ] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers.
-- [ ] **Dona Socorro** (package 10): her own story, or folded into another person's.
+- [x] **Dona Socorro** (package 10): her own story, or folded into another person's. *Both: she is Bené's wife, with errands of her own (decisions entry 103).*

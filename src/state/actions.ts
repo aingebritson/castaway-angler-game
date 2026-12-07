@@ -13,6 +13,7 @@ import {
 import { type Rng, chance, makeRng, weighted } from '../sim/rng';
 import { type SunInfo, moonIndex, sunInfo } from '../sim/time';
 import { craftCheck, nodeOpen, pickProvisions, recipeView, refreshNode, resolveTrap, soakPhases, tablePick } from '../sim/world';
+import { companionHere } from './companions';
 import { noteObs } from './known';
 import { hearOf, legendBites, legendLanded, legendLost } from './legends';
 import { teach } from './lessons';
@@ -502,7 +503,7 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   } else if (isPB && (bite.grade === 'large' || bite.grade === 'trophy' || bite.grade === 'record')) {
     log(s, ctx, 'pb', `New best ${sp.commonName.toLowerCase()}: ${formatLength(bite.lengthCm)}${bite.grade !== 'large' ? `, a ${bite.grade}` : ''}.`, { speciesId: sp.id });
   }
-  onCatchQuests(s, ctx, bite, phase);
+  onCatchQuests(s, ctx, bite, phase, zoneId, source);
   return {
     speciesId: sp.id, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, isNew, isPB: isPB && !isNew,
     releaseOnly: sp.conservation.releaseOnly, source, locationId: s.locationId, legendaryId: bite.legendaryId,
@@ -608,6 +609,7 @@ export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string
   if (!legend) {
     countEvent(s, `taken:${loc.regionId}`);
     countEvent(s, `taken:${takerId}`);
+    onTakenQuests(s, ctx, takerId, zoneId);
   }
   useBait(s, ctx);
   // Seen, in the place it hunts: the guide learns where, if not yet what it is like on the line.
@@ -623,9 +625,11 @@ export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string
 /** A water event shows for the first time: the castaway notes it. */
 export function waterEventSeen(s: GameState, ctx: Ctx, eventId: string): GameEvent[] {
   const key = `event:${s.locationId}/${eventId}`;
-  if (s.flags[key]) return [];
   const ev = ctx.content.locations[s.locationId]?.events.find((e) => e.id === eventId);
   if (!ev) return [];
+  // Every sighting counts for an errand that counts them; only the first is news.
+  onSightQuests(s, ctx, eventId, ev.kind);
+  if (s.flags[key]) return [];
   s.flags[key] = true;
   countEvent(s, `event:${ev.kind}`);
   log(s, ctx, 'sighting', ev.first);
@@ -643,7 +647,10 @@ export function stolenBait(s: GameState, ctx: Ctx): GameEvent[] {
 export function landJunk(s: GameState, ctx: Ctx, itemId: string): GameEvent[] {
   const events: GameEvent[] = [];
   const it = ctx.content.items[itemId];
-  if (itemId !== 'message-bottle' && itemId !== 'crate') events.push(toast(`Not a fish: ${it?.name.toLowerCase() ?? itemId}.`, it?.glyph));
+  if (itemId !== 'message-bottle' && itemId !== 'crate') {
+    events.push(toast(`Not a fish: ${it?.name.toLowerCase() ?? itemId}.`, it?.glyph));
+    onJunkQuests(s, ctx);
+  }
   gain(s, ctx, itemId, 1, events);
   return events;
 }
@@ -953,7 +960,20 @@ export function runningQuests(s: GameState, ctx: Ctx) {
   return activeQuests(s, ctx);
 }
 
-function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase): void {
+/** Is this person in the boat now (a companion here, in this zone, at this hour)? */
+function aboard(s: GameState, ctx: Ctx, personId: string | undefined, zoneId: string): boolean {
+  return !personId || companionHere(s, ctx, zoneId)?.personId === personId;
+}
+
+/** Was it taken on that lure, or that rod, if the errand names one? */
+function onGear(s: GameState, g: { lure?: string; rod?: string }, source: Reveal['source']): boolean {
+  if (g.lure && (source !== 'rod' || s.rig.method !== 'lure' || s.rig.lure !== g.lure)) return false;
+  if (g.rod && (source !== 'rod' || s.rig.rod !== g.rod)) return false;
+  return true;
+}
+
+function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase, zoneId: string, source: Reveal['source']): void {
+  const regionId = ctx.content.locations[s.locationId]?.regionId;
   for (const { quest, save } of activeQuests(s, ctx)) {
     const g = quest.goal;
     if (g.type === 'catch') {
@@ -961,19 +981,76 @@ function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase): vo
       if (g.minCm && bite.lengthCm < g.minCm) continue;
       if (g.phase && g.phase !== phase) continue;
       if (g.locationId && g.locationId !== s.locationId) continue;
+      if (!aboard(s, ctx, g.with, zoneId) || !onGear(s, g, source)) continue;
+      if (g.distinctZones) {
+        const where = `${s.locationId}/${zoneId}`;
+        save.seen ??= [];
+        if (save.seen.includes(where)) continue;
+        save.seen.push(where);
+      }
       bump(s, ctx, quest.id, g.count);
     } else if (g.type === 'catchAny') {
       if (g.locationId && g.locationId !== s.locationId) continue;
+      if (g.regionId && g.regionId !== regionId) continue;
       if (g.phase && g.phase !== phase) continue;
       if (g.grade && !gradeAtLeast(bite.grade, g.grade as Grade)) continue;
+      if (g.maxGrade && gradeAtLeast(bite.grade, g.maxGrade as Grade) && bite.grade !== g.maxGrade) continue;
       if (g.moon && !g.moon.includes(moonIndex(ctx.now))) continue;
+      if (!aboard(s, ctx, g.with, zoneId) || !onGear(s, g, source)) continue;
       if (g.distinct) {
         save.seen ??= [];
         if (save.seen.includes(bite.speciesId)) continue;
         save.seen.push(bite.speciesId);
       }
       bump(s, ctx, quest.id, g.count);
+    } else if (g.type === 'slam') {
+      if (!g.speciesIds.includes(bite.speciesId)) continue;
+      // The day starts again at the first of the set landed on a new local day.
+      const day = sunAt(ctx, s.locationId).local.dayKey;
+      if (save.day !== day) {
+        save.day = day;
+        save.seen = [];
+        save.progress = 0;
+      }
+      save.seen ??= [];
+      if (save.seen.includes(bite.speciesId)) continue;
+      save.seen.push(bite.speciesId);
+      bump(s, ctx, quest.id, g.speciesIds.length);
     }
+  }
+}
+
+/** A predator took the fish on the line. */
+function onTakenQuests(s: GameState, ctx: Ctx, takerId: string, zoneId: string): void {
+  for (const { quest } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'taken') continue;
+    if (g.takerId && g.takerId !== takerId) continue;
+    if (!aboard(s, ctx, g.with, zoneId)) continue;
+    bump(s, ctx, quest.id, g.count);
+  }
+}
+
+/** A water event came up where the player could see it. */
+function onSightQuests(s: GameState, ctx: Ctx, eventId: string, kind: string): void {
+  for (const { quest } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'sight') continue;
+    if (g.locationId && g.locationId !== s.locationId) continue;
+    if (g.eventId && g.eventId !== eventId) continue;
+    if (g.kind && g.kind !== kind) continue;
+    bump(s, ctx, quest.id, g.count);
+  }
+}
+
+/** Rubbish came up on the line. */
+function onJunkQuests(s: GameState, ctx: Ctx): void {
+  const regionId = ctx.content.locations[s.locationId]?.regionId;
+  for (const { quest } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'junk') continue;
+    if (g.regionId && g.regionId !== regionId) continue;
+    bump(s, ctx, quest.id, g.count);
   }
 }
 

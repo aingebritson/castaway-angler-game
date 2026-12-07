@@ -47,7 +47,12 @@ export function currentQuest(s: GameState, content: Content, personId: string): 
 
 /** The fish that would go toward a `deliverFish` goal: from the basket and the larder. */
 export function fishFor(s: GameState, g: Extract<QuestGoal, { type: 'deliverFish' }>): KeptFish[] {
-  return [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.minCm || f.lengthCm >= g.minCm)).slice(0, g.count);
+  const fit = [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.minCm || f.lengthCm >= g.minCm));
+  if (!g.kinds) return fit.slice(0, g.count);
+  // A table of several kinds: one of each kind first, then the rest; not enough kinds, nothing to give.
+  const firsts = fit.filter((f, i) => fit.findIndex((x) => x.speciesId === f.speciesId) === i);
+  if (firsts.length < g.kinds) return [];
+  return [...firsts, ...fit.filter((f) => !firsts.includes(f))].slice(0, g.count);
 }
 
 /** Errands whose fish goes to this person: carried in, it changes hands now, and the errand waits to be reported. */
@@ -208,6 +213,11 @@ export function checkLetters(s: GameState, ctx: Ctx): GameEvent[] {
   if (ctx.content.locations[s.locationId]?.kind !== 'port') return [];
   for (const l of ctx.content.letters) {
     if (s.letters[l.id] || !whenHolds(l.when, s, ctx, scopeOf(l.from))) continue;
+    if (l.after) {
+      // A reply: posted the first time the news is seen to hold, delivered once the days have passed.
+      const posted = ((s.mail ??= {})[l.id] ??= ctx.now);
+      if (ctx.now - posted < l.after * 86400e3) continue;
+    }
     s.letters[l.id] = { at: ctx.now };
     const from = ctx.content.people[l.from]?.name ?? 'Someone';
     const events = l.reward ? applyReward(s, ctx, l.reward, from) : [];

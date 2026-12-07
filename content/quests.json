@@ -933,39 +933,47 @@
     "id": "raimundo-1",
     "personId": "raimundo",
     "order": 1,
-    "title": "Off the planks",
-    "offer": "Before I take anyone out, I watch them fish. Catch five fish off the floating houses, and sell them to Dona Socorro.",
-    "goal": {
-      "type": "catchAny",
-      "count": 5,
-      "distinct": false,
-      "locationId": "mariua-waterfront"
-    },
-    "progressText": "Fish caught at the Town Waterfront",
-    "done": [
+    "title": "Show me your hands",
+    "offer": [
       {
-        "say": "You can fish. Your casting is terrible, but you can fish."
+        "say": "Nobody gets my canoe until I’ve watched them fish. Not tourists, not bankers, not my own grandson."
       },
       {
-        "say": "The surubim, the spotted tiger catfish, comes up to the edge of the current at night, even off the town.",
+        "say": "Fish off the waterfront there, where I can see you from my seat. Three fish, Belize, and don’t look at me while you cast; I make people nervous."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 3,
+      "distinct": false,
+      "locationId": "mariua-waterfront",
+      "with": "raimundo"
+    },
+    "progressText": "Catch three fish off the waterfront, with Raimundo watching",
+    "done": [
+      {
+        "say": "Your cast is terrible and your hands are good. Hands you can’t teach, so the canoe is yours, for six hundred reais and a lecture."
+      },
+      {
+        "say": "A surubim comes up to the edge of the current at night, right off the town. Spotted like a jaguar, and twice as rude.",
         "rumour": "caparari-night"
       },
       {
-        "say": "Dourada belong to the muddy rivers, but now and then one comes up the Negro. Look in the deep hole under the falls, with a live fish on the bottom.",
+        "say": "And now and then a dourada strays up from the muddy rivers, and sits deep under the falls, upriver, if it comes at all. A live fish on the bottom, if you want him.",
         "rumour": "dourada-hole"
       }
     ],
     "reward": {
       "coins": 40,
-      "rumours": [
-        "caparari-night",
-        "dourada-hole"
-      ],
       "items": [
         {
           "item": "earthworm",
           "qty": 10
         }
+      ],
+      "rumours": [
+        "caparari-night",
+        "dourada-hole"
       ]
     }
   },
@@ -973,24 +981,38 @@
     "id": "raimundo-2",
     "personId": "raimundo",
     "order": 2,
-    "title": "A boat of your own",
-    "offer": "Nobody gets anywhere here without a canoe. I have one. It is a good one, with a rabeta that only stops when it wants to.",
-    "goal": {
-      "type": "have",
-      "item": "canoe"
-    },
-    "progressText": "Buy the canoe at the boat landing",
-    "done": [
+    "title": "Rádio Raimundo",
+    "offer": [
       {
-        "say": "Now you can go anywhere. Not upriver, not yet. But anywhere. There is a biologist in town who will want to meet you."
+        "say": "Tomorrow, the main river at first light. Rádio Raimundo broadcasts live from your canoe, and the fish come up to listen."
       },
       {
-        "say": "When the water drops, from September to the year’s end, the big tucunaré crowd into the lagoons with nowhere else to go.",
+        "say": "Two fish at dawn, with me aboard. Once the sun is up they get clever, and so do I, but later."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 2,
+      "distinct": false,
+      "locationId": "rio-channel",
+      "phase": "dawn",
+      "with": "raimundo"
+    },
+    "progressText": "Catch two fish on the main river at dawn, with Raimundo aboard",
+    "done": [
+      {
+        "say": "Did you see the mist come off the water? Ten thousand mornings I’ve seen it, and I’m still not bored, and I’m bored of everything."
+      },
+      {
+        "say": "When the water drops, September to the end of the year, the big tucunaré get squeezed into the lagoons with nowhere else to go. Like a bus in Manaus.",
         "rumour": "temensis-low"
+      },
+      {
+        "say": "Same time tomorrow? No, tomorrow I sleep."
       }
     ],
     "reward": {
-      "coins": 0,
+      "coins": 50,
       "rumours": [
         "temensis-low"
       ]
@@ -1000,26 +1022,34 @@
     "id": "raimundo-3",
     "personId": "raimundo",
     "order": 3,
-    "title": "Tucunaré",
-    "offer": "Take the canoe to the island lagoon and catch me a butterfly peacock. Watch the water while you are there; you will see something you do not believe.",
+    "title": "The fallen tree",
+    "offer": [
+      {
+        "say": "Today, the lagoon. Inside lives the butterfly tucunaré, the little one with a spot on its tail like an eye."
+      },
+      {
+        "say": "Catch me one in there, with me in the canoe, and I’ll show you something I show everybody and nobody believes."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "cichla-orinocensis",
       "count": 1,
-      "locationId": "rio-lagoon"
+      "locationId": "rio-lagoon",
+      "with": "raimundo"
     },
-    "progressText": "Catch a butterfly peacock bass at the Island Lagoon",
+    "progressText": "Catch a butterfly peacock bass in the lagoon, with Raimundo aboard",
     "done": [
       {
-        "say": "Did you see it come up? The pirarucu. They used to fill that lagoon."
+        "say": "Ali. No, there, at the mouth, where the old tree lies in the water with its arms up like a drowned man asking for a beer."
       },
       {
-        "say": "The pirarucu are easiest to find as the water drops and the lagoon shrinks, September to December. They must be let go: they are counted, every one.",
-        "rumour": "arapaima-low"
-      },
-      {
-        "say": "He lies under the fallen tree in the mouth of the lagoon, where the water goes deep.",
+        "say": "The gold one lies under that fallen tree, at the mouth of the lagoon, where the water goes deep. Forty years I’ve pointed, and everyone looks at the other tree.",
         "clue": "old-gold:where"
+      },
+      {
+        "say": "And the pirarucu: easiest to find when the river falls and the lagoon shrinks, September to December. They come up to breathe, so watch for the roll.",
+        "rumour": "arapaima-low"
       }
     ],
     "reward": {
@@ -1036,27 +1066,39 @@
     "id": "raimundo-4",
     "personId": "raimundo",
     "order": 4,
-    "title": "Upriver",
-    "offer": "The real fish are two days up the tributaries, at the rapids. You need a river boat for that, with a cook and hammocks. I know a man who will sell one.",
-    "goal": {
-      "type": "have",
-      "item": "riverboat"
-    },
-    "progressText": "Buy a river boat at the boat landing",
-    "done": [
+    "title": "The boto’s share",
+    "offer": [
       {
-        "say": "Now you are a real expedition. Watch the rocks below the falls, and do not swim in the plunge pool."
+        "say": "You don’t believe me about the boto. I see it in your face, Belize; you have a very honest face, it’s a problem."
       },
       {
-        "say": "Payara live in the fast water upriver, below the rapids. You will not meet one off the town.",
+        "say": "Fish the waterfront or the main river with me aboard, until he takes one off your line. Then you’ll believe me, and owe me an apology and a coffee."
+      }
+    ],
+    "goal": {
+      "type": "taken",
+      "count": 1,
+      "takerId": "inia-geoffrensis",
+      "with": "raimundo"
+    },
+    "progressText": "Lose a fish to the boto, with Raimundo aboard",
+    "done": [
+      {
+        "say": "You see? You see?"
+      },
+      {
+        "say": "Half a fish and a smile. Nobody ever says it, Raimundo, you were right."
+      },
+      {
+        "say": "Upriver, where the boto doesn’t go, there are payara in the fast water below the rapids, with teeth like nails through a plank.",
         "rumour": "payara-rapids"
       },
       {
-        "say": "The jaú lies in the deep hole under the falls, upriver, and comes out at night.",
+        "say": "The jaú lies in the deep hole under the falls and comes out at night.",
         "rumour": "jau-hole"
       },
       {
-        "say": "The jandiá lies on the rocks all day. It comes out at first light, at dusk and through the night.",
+        "say": "The jandiá sits on the rocks all day and comes out at first light and at dusk. For all of them you need the riverboat; don’t faint, I’d have to fish you out.",
         "rumour": "jundia-rocks"
       }
     ],
@@ -1070,38 +1112,118 @@
     }
   },
   {
+    "id": "raimundo-5",
+    "personId": "raimundo",
+    "order": 5,
+    "title": "Upriver",
+    "offer": [
+      {
+        "say": "The riverboat, Belize: six thousand reais, and worth every one, because I’m the one who sold her to you. Buy her, and take me upriver to the rapids."
+      },
+      {
+        "say": "Two fish in the fast water, with me aboard. I’ll hold the coffee, and you hold everything else."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 2,
+      "distinct": false,
+      "locationId": "rapids",
+      "with": "raimundo"
+    },
+    "progressText": "Catch two fish at the rapids, with Raimundo aboard",
+    "done": [
+      {
+        "say": "We didn’t go over. I’m very calm about it, look at me, very calm."
+      },
+      {
+        "say": "Belize, I’ll tell you something. Forty years in a canoe, and I never learned to swim."
+      },
+      {
+        "say": "Everybody knows, and everybody lets me think they don’t, and I let them let me."
+      },
+      {
+        "say": "Don’t tell Bené I told you. He likes keeping it for me."
+      }
+    ],
+    "reward": {
+      "coins": 200
+    }
+  },
+  {
+    "id": "raimundo-6",
+    "personId": "raimundo",
+    "order": 6,
+    "title": "The forest that swims",
+    "offer": [
+      {
+        "say": "When the river comes up, the forest floods, and you paddle between the treetops with the monkeys looking down as if you owed them money."
+      },
+      {
+        "say": "Two fish in the igapó, me aboard, once the water lets us in. In the dry months there’s no forest to fish, so we wait."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 2,
+      "distinct": false,
+      "locationId": "igapo",
+      "with": "raimundo"
+    },
+    "progressText": "Catch two fish in the flooded forest, with Raimundo aboard",
+    "done": [
+      {
+        "say": "Fish in the trees, Belize! My grandmother said the river goes to visit the forest, and the fish come along to eat the furniture."
+      },
+      {
+        "say": "Davi says he’ll never be a guide. Maybe you take him out one day, and maybe he listens to a foreigner; he never listens to me."
+      },
+      {
+        "say": "You’re not a tourist any more. You’re a nuisance, like the rest of us, and welcome."
+      }
+    ],
+    "reward": {
+      "coins": 250
+    }
+  },
+  {
     "id": "joelma-1",
     "personId": "joelma",
     "order": 1,
-    "title": "Your first tucunaré",
-    "offer": "You cannot sell lures for a fish nobody has caught. Bring me a butterfly peacock, any size, from anywhere on the river.",
+    "title": "The prop",
+    "offer": [
+      {
+        "say": "Everyone wants a tucunaré. Start with the butterfly one, the small one, on a prop bait."
+      },
+      {
+        "say": "My prop bait, from my shop: seventy reais. I don’t give anything away, and that’s why I have three boats."
+      },
+      {
+        "say": "Rip it along the edge of the main river or across the lagoon, and hold on."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "cichla-orinocensis",
-      "count": 1
+      "count": 1,
+      "lure": "prop-bait"
     },
-    "progressText": "Catch a butterfly peacock bass",
+    "progressText": "Catch a butterfly peacock bass on Joelma’s prop bait",
     "done": [
       {
-        "say": "There. Now you are ruined for every other fish. Take this; you will need it for the big ones."
+        "say": "On my prop. Good; now you’ll tell everyone where you bought it."
       },
       {
-        "say": "Rip a prop bait across the top, past a fallen tree. The açu cannot stand the noise. Bait it with a sardinha if you must.",
+        "say": "For the big one, the açu, rip the prop past a fallen tree; he can’t stand the noise. Some put a sardinha on behind it.",
         "rumour": "temensis-prop"
       },
       {
-        "say": "Sink a matapi by the floating houses with a scrap of fish in it, leave it overnight, and you will have prawns for the catfish.",
+        "say": "And sink a matapi, a prawn trap, by the floating houses overnight with a scrap of fish in it. Prawns by morning, and I sell those too.",
         "rumour": "prawn-matapi"
       }
     ],
     "reward": {
       "coins": 30,
-      "items": [
-        {
-          "item": "prop-bait",
-          "qty": 1
-        }
-      ],
       "rumours": [
         "temensis-prop",
         "prawn-matapi"
@@ -1112,41 +1234,47 @@
     "id": "joelma-2",
     "personId": "joelma",
     "order": 2,
-    "title": "Live bait",
-    "offer": "The big fish here eat sardinha. Buy a cast net from me, throw it under the floating houses, and come back with live sardinha.",
-    "goal": {
-      "type": "have",
-      "item": "live-sardinha"
-    },
-    "progressText": "Catch live sardinha with a cast net",
-    "done": [
+    "title": "The slam",
+    "offer": [
       {
-        "say": "Now you have the bait every predator in the river wants. Use it upriver."
+        "say": "A surgeon from Houston has booked me for March. He wants the slam: all three tucunaré, the açu, the butterfly and the monoculus, in one day."
       },
       {
-        "say": "A payara takes a heavy jig or a live sardinha worked through the run, best at first and last light.",
+        "say": "I want to know it can be done this season before I take his money. Do it for me, the three of them between sunrise and dark, and tell me where."
+      }
+    ],
+    "goal": {
+      "type": "slam",
+      "speciesIds": [
+        "cichla-temensis",
+        "cichla-orinocensis",
+        "cichla-monoculus"
+      ]
+    },
+    "progressText": "Catch all three peacock bass in one day",
+    "done": [
+      {
+        "say": "All three in a day: I’ve done it eleven times. Wanderley has done it twice, and one of those he only says, so once."
+      },
+      {
+        "say": "For the rapids: payara take a heavy jig or a live sardinha through the run, at first and last light. My clients lose a lot of jigs.",
         "rumour": "payara-live"
       },
       {
-        "say": "Bait for a piraíba is a whole fish, a big one, on a hook you could hang a coat on. The lines go out at sunset and come in at daybreak.",
+        "say": "Piraíba want a whole fish, a big one, on a hook you could hang a coat on. Lines go out at sunset.",
         "rumour": "piraiba-live"
       },
       {
-        "say": "A jandiá wants a fish, live or in a chunk, dropped into the slack water behind the boulders or down into the hole under the falls.",
-        "rumour": "jundia-live"
-      },
-      {
-        "say": "If you hook an aramaçá on a live sardinha after dark, let it go. There are hardly any left.",
-        "rumour": "aramaca-release"
+        "say": "They live on the bottom of the main river, twenty metres down where it runs deepest. You’ll want a fish finder; I sell those.",
+        "rumour": "piraiba-deep"
       }
     ],
     "reward": {
-      "coins": 30,
+      "coins": 150,
       "rumours": [
         "payara-live",
         "piraiba-live",
-        "jundia-live",
-        "aramaca-release"
+        "piraiba-deep"
       ]
     }
   },
@@ -1154,30 +1282,41 @@
     "id": "joelma-3",
     "personId": "joelma",
     "order": 3,
-    "title": "Açu",
-    "offer": "The speckled peacock, the tucunaré-açu: that is why anglers fly here from the other side of the world. Catch one over sixty centimetres, and let it go.",
+    "title": "On top",
+    "offer": [
+      {
+        "say": "Now the açu, the speckled one, sixty centimetres or more, on a popper. On top, chugged loud, so the client sees the explosion."
+      },
+      {
+        "say": "Use whatever popper you like. If you’d like to catch something, use mine."
+      }
+    ],
     "goal": {
       "type": "catch",
       "speciesId": "cichla-temensis",
       "count": 1,
-      "minCm": 60
+      "minCm": 60,
+      "lure": "popper"
     },
-    "progressText": "Catch a speckled peacock bass over 60 cm",
+    "progressText": "Catch a speckled peacock bass of 60 cm or more on a popper",
     "done": [
       {
-        "say": "Sixty! You will lie about it for the rest of your life. Everybody does."
+        "say": "Sixty-plus on top! You’ll add ten centimetres before the plane lands, like all my clients."
       },
       {
-        "say": "There is a pirarara in the deep water at the mouth of the lagoon. There is always one. Cut bait, on the bottom.",
+        "say": "Last October I had my surgeon on the lagoon, and something took his popper like a car going off a bridge. Both hooks came back straight."
+      },
+      {
+        "say": "That’s what Old Gold wants: noise on the surface, a big popper chugged hard across the top.",
+        "clue": "old-gold:bait"
+      },
+      {
+        "say": "There’s always a pirarara in the deep water at the lagoon mouth. Cut bait, on the bottom.",
         "rumour": "redtail-mouth"
       },
       {
-        "say": "The big catfish crowd into the holes when the water is low, October to December. That is when a dourada turns up, if one ever does.",
+        "say": "And the big catfish crowd into the holes at low water, October to December. That’s when a dourada turns up, if one ever does.",
         "rumour": "dourada-low"
-      },
-      {
-        "say": "He wants noise on the surface. A big popper, chugged hard across the top.",
-        "clue": "old-gold:bait"
       }
     ],
     "reward": {
@@ -1201,31 +1340,43 @@
     "id": "joelma-4",
     "personId": "joelma",
     "order": 4,
-    "title": "Eyes under the water",
-    "offer": "The giants live where you cannot see: twenty metres down in the channel, and in the holes below the falls. Buy a fish finder and you will know where to drop a bait.",
+    "title": "The giant",
+    "offer": [
+      {
+        "say": "My banker from São Paulo wants a fish bigger than himself. He is not a small banker."
+      },
+      {
+        "say": "Catch me a piraíba, so I know where they’re lying this year. Then I’ll know where to put him, and he’ll know who to thank."
+      }
+    ],
     "goal": {
-      "type": "have",
-      "item": "fish-finder"
+      "type": "catch",
+      "speciesId": "brachyplatystoma-filamentosum",
+      "count": 1,
+      "locationId": "rio-channel"
     },
-    "progressText": "Buy a fish finder",
+    "progressText": "Catch a piraíba in the main river",
     "done": [
       {
-        "say": "Now you will see them. Seeing them is not the same as landing them."
+        "say": "Look at it. My banker will stand beside that and pretend it isn’t bigger than him."
       },
       {
-        "say": "The piraíba lives on the bottom of the main channel, twenty metres down where the river runs deepest. You need a finder to know where.",
-        "rumour": "piraiba-deep"
-      },
-      {
-        "say": "You will never find a jaú’s hole by looking at the water. The lodge boats find them with sonar, and drop a whole fish down.",
+        "say": "You’ll never find a jaú’s hole by looking at the water. The lodge boats find them with sonar and drop a whole fish on their heads.",
         "rumour": "jau-finder"
+      },
+      {
+        "say": "And the jandiá wants a fish, live or in a chunk, dropped behind the boulders where the water goes slack.",
+        "rumour": "jundia-live"
+      },
+      {
+        "say": "Here: that’s what I pay my guides for a day. Don’t tell Raimundo what I pay my guides."
       }
     ],
     "reward": {
-      "coins": 100,
+      "coins": 400,
       "rumours": [
-        "piraiba-deep",
-        "jau-finder"
+        "jau-finder",
+        "jundia-live"
       ]
     }
   },
@@ -1233,29 +1384,39 @@
     "id": "bene-1",
     "personId": "bene",
     "order": 1,
-    "title": "Who eats jaraqui",
-    "offer": "There is a saying: whoever eats jaraqui never leaves. Bring me one. Throw a cast net under the planks; they do not take a hook.",
+    "title": "Do you eat jaraqui?",
+    "offer": [
+      {
+        "say": "Tonight we’re fourteen for supper, and the jaraqui are running past the floating houses in schools, silver, with black stripes on the tail."
+      },
+      {
+        "say": "Bring me three, and you eat with us. In this house supper costs a fish or a story, and you don’t look as if you have a story yet."
+      }
+    ],
     "goal": {
       "type": "deliverFish",
       "speciesId": "semaprochilodus-insignis",
-      "count": 1
+      "count": 3
     },
-    "progressText": "Bring Seu Bené a jaraqui",
+    "progressText": "Bring Bené three jaraqui for supper",
     "done": [
       {
-        "say": "Grilled on the fire, with farinha. Now you will never leave. Sit, I will tell you about the fish I have seen."
+        "think": "Grilled jaraqui on the porch, with farinha and pepper, fourteen of Bené’s family and a dog. Nobody asked who I was until the plates were empty."
       },
       {
-        "say": "The poraquê hunts at night along the lagoon edge. Do not reach into the roots for your line.",
+        "say": "Now you’ve eaten jaraqui, so you’ll never leave. Don’t argue; my father tried."
+      },
+      {
+        "say": "The poraquê hunts at night along the lagoon edge. Don’t reach into the roots for your line, or you’ll light up like Christmas.",
         "rumour": "eel-night"
       },
       {
-        "say": "Tambaqui crack palm fruit like nuts. Fish a jauari under the trees where they are dropping, and hold on.",
+        "say": "And the tambaqui crack palm fruit like nuts. Fish a jauari fruit under the trees where they’re dropping, and hold on.",
         "rumour": "tambaqui-fruit"
       }
     ],
     "reward": {
-      "coins": 20,
+      "coins": 40,
       "rumours": [
         "eel-night",
         "tambaqui-fruit"
@@ -1266,34 +1427,40 @@
     "id": "bene-2",
     "personId": "bene",
     "order": 2,
-    "title": "The river at night",
-    "offer": "The river is a different place at night. The catfish come up. Catch three fish after dark, anywhere.",
-    "goal": {
-      "type": "catchAny",
-      "count": 3,
-      "distinct": false,
-      "phase": "night"
-    },
-    "progressText": "Fish caught at night",
-    "done": [
+    "title": "Sunday",
+    "offer": [
       {
-        "say": "You see? At night the river belongs to the bigger mouths."
+        "say": "On Sunday the whole family comes, the ones from Manaus too, and my Socorro cooks as if the river were ending."
       },
       {
-        "say": "Pirarara feed in the evening and at night. In the daytime you will catch more piranha than pirarara.",
+        "say": "Bring me four fish, of three kinds at least. One kind of fish is a supper; three kinds is a Sunday."
+      }
+    ],
+    "goal": {
+      "type": "deliverFish",
+      "count": 4,
+      "kinds": 3
+    },
+    "progressText": "Bring Bené four fish of three kinds for Sunday lunch",
+    "done": [
+      {
+        "say": "Look at that table. Quinhapira hot enough to make Raimundo cry, beiju, three kinds of fish, and nobody sitting still."
+      },
+      {
+        "say": "Pirarara feed in the evening and at night. In the daytime you’ll catch more piranha than pirarara.",
         "rumour": "redtail-night"
       },
       {
-        "say": "A surubim wants a live sardinha after dark. It ambushes them where the sand drops off.",
+        "say": "A surubim wants a live sardinha after dark, where the sand drops off.",
         "rumour": "caparari-live"
       },
       {
-        "say": "When the beaches are out, a cuiu-cuiu will take a worm off the sand. Mind the plates on its sides; they cut like a saw.",
+        "say": "And when the beaches are out, a cuiu-cuiu will take a worm off the sand. Mind the plates on its sides; they cut.",
         "rumour": "cuiu-beach"
       }
     ],
     "reward": {
-      "coins": 35,
+      "coins": 60,
       "rumours": [
         "redtail-night",
         "caparari-live",
@@ -1305,30 +1472,39 @@
     "id": "bene-3",
     "personId": "bene",
     "order": 3,
-    "title": "Something to remember",
-    "offer": "Everyone catches fish. Catch me one worth remembering: a trophy, the kind you see twice in a year.",
-    "goal": {
-      "type": "catchAny",
-      "count": 1,
-      "distinct": false,
-      "grade": "trophy"
-    },
-    "progressText": "Catch a trophy-grade fish",
-    "done": [
+    "title": "Tucunaré for the small ones",
+    "offer": [
       {
-        "say": "That one you will tell your grandchildren about. I was the same."
+        "say": "The great-grandchildren want tucunaré, the big speckled one, because their friends in Manaus say they’ve eaten it."
       },
       {
-        "say": "Tambaqui go into the forest with the flood and feed there through the high water, June to August. At low water they are gone from here.",
+        "say": "Two of them, for the small ones. Not your biggest; Joelma will want those for her photographs."
+      }
+    ],
+    "goal": {
+      "type": "deliverFish",
+      "speciesId": "cichla-temensis",
+      "count": 2
+    },
+    "progressText": "Bring Bené two speckled peacock bass for the children",
+    "done": [
+      {
+        "say": "My father liked tucunaré best of all, and fished for it at midday, when nobody sensible goes out."
+      },
+      {
+        "say": "He said the gold one feeds in the heat of the day, when the sun is high, and doesn’t stir for the dawn.",
+        "clue": "old-gold:when"
+      },
+      {
+        "say": "Tambaqui go into the forest with the flood and feed there through the high water, June to August. At low water they’re gone from here.",
         "rumour": "tambaqui-high"
       },
       {
-        "say": "In the heat of the day, when the sun is high. He doesn't stir for the dawn.",
-        "clue": "old-gold:when"
+        "say": "Eat, eat. The small ones have started without us."
       }
     ],
     "reward": {
-      "coins": 100,
+      "coins": 80,
       "rumours": [
         "tambaqui-high"
       ],
@@ -1341,60 +1517,156 @@
     "id": "bene-4",
     "personId": "bene",
     "order": 4,
-    "title": "Pirarara",
-    "offer": "One more. The pirarara, the redtail catfish. I lost one at the lagoon mouth when I was twenty, and I have not stopped thinking about it. Catch one.",
+    "title": "The Cardinal’s supper",
+    "offer": [
+      {
+        "say": "In January, the festival, and Rosa dances for the Cardinal. Every night they rehearse, thirty children, and every night after, they eat at my house."
+      },
+      {
+        "say": "One big fish, eighty centimetres or more, any kind that’s good to eat. A big fish feeds thirty dancers; a small one feeds Raimundo."
+      }
+    ],
     "goal": {
-      "type": "catch",
-      "speciesId": "phractocephalus-hemioliopterus",
-      "count": 1
+      "type": "deliverFish",
+      "count": 1,
+      "minCm": 80
     },
-    "progressText": "Catch a redtail catfish",
+    "progressText": "Bring Bené one fish of 80 cm or more for the dancers",
     "done": [
       {
-        "say": "Red tail, yellow belly, a head like a shovel. Yes. That is the one. Thank you."
+        "say": "Thirty children and one fish, and not a bone left. Rosa says the Cardinal will win because of you, but don’t tell Raimundo."
       },
       {
-        "say": "The cuiu-cuiu go about in schools over the mud of the lagoon, sucking up whatever is soft. Put a worm on the bottom and wait.",
-        "rumour": "cuiu-mud"
-      },
-      {
-        "say": "The aramaçá lies deep in the channel all day. At night it comes up the drop to hunt, round as a cart wheel.",
+        "say": "The aramaçá lies deep in the main river all day and comes up the drop at night, round as a cartwheel.",
         "rumour": "aramaca-night"
+      },
+      {
+        "say": "Come on the night of the festival. Wear red, or at least blue."
       }
     ],
     "reward": {
-      "coins": 300,
+      "coins": 150,
       "rumours": [
-        "cuiu-mud",
         "aramaca-night"
       ]
+    }
+  },
+  {
+    "id": "bene-5",
+    "personId": "bene",
+    "order": 5,
+    "title": "Fruit for the Neighbour",
+    "offer": [
+      {
+        "say": "When the forest floods, the jauari palms drop their fruit into the water, and the tambaqui come to eat it."
+      },
+      {
+        "say": "Bring me four, from the igapó. I’m too old to paddle in among the trees now, and there’s somebody there I like to feed."
+      }
+    ],
+    "goal": {
+      "type": "deliver",
+      "item": "jauari-fruit",
+      "qty": 4
+    },
+    "progressText": "Gather four jauari fruit in the flooded forest for Bené",
+    "done": [
+      {
+        "say": "Good, good. Now sit, and I’ll tell you about the Neighbour."
+      },
+      {
+        "say": "Where our old house stood, before we moved into town in 1982, there’s a jauari palm at the forest edge. Under it, when the forest floods, lives a tambaqui as big as a pig.",
+        "clue": "the-neighbour:where"
+      },
+      {
+        "say": "The children named him the Neighbour, because he’s eaten that palm’s fruit every high water since they were small. Throw him a jauari fruit and he’ll take it.",
+        "clue": "the-neighbour:bait"
+      },
+      {
+        "say": "You may catch him, and look at him, and put him back. He’s family."
+      }
+    ],
+    "reward": {
+      "coins": 60,
+      "clues": [
+        "the-neighbour:where",
+        "the-neighbour:bait"
+      ]
+    }
+  },
+  {
+    "id": "bene-6",
+    "personId": "bene",
+    "order": 6,
+    "title": "Eighty",
+    "offer": [
+      {
+        "say": "I was born on the ninth of March 1947, a Sunday, in the bottom of a canoe, and soon I’ll be eighty. They’re all coming, every child and grandchild, and the great-grandchildren too."
+      },
+      {
+        "say": "Bring me a tambaqui for the table, sixty centimetres or more, from the flooded forest. Any tambaqui but the Neighbour; the children would never forgive us."
+      }
+    ],
+    "goal": {
+      "type": "deliverFish",
+      "speciesId": "colossoma-macropomum",
+      "count": 1,
+      "minCm": 60
+    },
+    "progressText": "Bring Bené a tambaqui of 60 cm or more for his eightieth",
+    "done": [
+      {
+        "think": "Forty-one people on a porch built for twelve, a tambaqui roasted whole, and Raimundo making a speech nobody had asked for."
+      },
+      {
+        "say": "When they took the photograph, my Socorro put her hand on your shoulder. Everyone saw it, and nobody said a word."
+      },
+      {
+        "say": "You’re family now, and don’t argue. In this house that’s decided at the table, and the table has decided."
+      }
+    ],
+    "reward": {
+      "coins": 300
     }
   },
   {
     "id": "prado-1",
     "personId": "prado",
     "order": 1,
-    "title": "Let them go",
-    "offer": "Sport fishing in Amazonas is catch and release: that is the law, and it is why there are still big fish here. Show me. Release two butterfly peacocks.",
-    "goal": {
-      "type": "release",
-      "speciesId": "cichla-orinocensis",
-      "count": 2
-    },
-    "progressText": "Release two butterfly peacock bass",
-    "done": [
+    "title": "Twenty minutes",
+    "offer": [
       {
-        "say": "Gently, wet hands, back in the water. You would be surprised how many people cannot do that."
+        "say": "Come to the lagoon for the count. We watch the water for twenty minutes and count every pirarucu that rolls up to breathe."
       },
       {
-        "say": "The piabeiros scoop cardinals from the forest streams with a fine hand net. There is a stream into the island lagoon.",
+        "say": "Four rolls, counted properly, with your own eyes. It’s dull work and it matters, and I’ll bring coffee."
+      }
+    ],
+    "goal": {
+      "type": "sight",
+      "count": 4,
+      "eventId": "pirarucu-rollers",
+      "locationId": "rio-lagoon"
+    },
+    "progressText": "Count four pirarucu rolling at the lagoon",
+    "done": [
+      {
+        "say": "Four, katu. The fishers’ count has the lagoon at twenty-two this year, each one a fish nobody ate."
+      },
+      {
+        "say": "The piabeiros scoop cardinal tetras out of the forest streams with a fine hand net. There’s a stream into the lagoon, if you want to see how it’s done.",
         "rumour": "cardinal-net"
+      },
+      {
+        "say": "And if you ever hook an aramaçá, the round ray, let it go. There are hardly any left, and we’d like to keep the ones there are.",
+        "rumour": "aramaca-release"
       }
     ],
     "reward": {
       "coins": 60,
       "rumours": [
-        "cardinal-net"
+        "cardinal-net",
+        "aramaca-release"
       ]
     }
   },
@@ -1402,27 +1674,42 @@
     "id": "prado-2",
     "personId": "prado",
     "order": 2,
-    "title": "Piaba",
-    "offer": "This town lives partly on cardinal tetras, caught by hand in the forest streams and flown to aquariums all over the world. When people earn from the fish, they keep the forest. Bring me two bags.",
-    "goal": {
-      "type": "deliver",
-      "item": "cardinal-tetras",
-      "qty": 2
-    },
-    "progressText": "Bring Dr Prado two bags of cardinal tetras",
-    "done": [
+    "title": "Where the big ones lie",
+    "offer": [
       {
-        "say": "Bright as neon, every one. These go to the project tank."
+        "say": "The communities want to run trips of their own one day, as they do on the Marié. For that we need to know where the big tucunaré lie as the water drops."
       },
       {
-        "say": "An electric eel comes up to breathe, like the pirarucu. It will take a worm or a scrap of fish in the shallows after dark.",
+        "say": "Catch a speckled one in three different waters: a beach, a channel edge, a lagoon mouth, wherever. Tell me where, and I’ll do the rest."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "cichla-temensis",
+      "count": 3,
+      "distinctZones": true
+    },
+    "progressText": "Catch a speckled peacock bass in three different waters",
+    "done": [
+      {
+        "say": "Three waters. Put them beside what the fishers know, and the picture is simple: as the river falls, the big ones leave the forest and crowd into the lagoons."
+      },
+      {
+        "say": "As the water drops and lies low, September to November, the lagoon is cut off and crowded. That’s when the old gold one is there to be had.",
+        "clue": "old-gold:season"
+      },
+      {
+        "say": "An electric eel comes up to breathe like the pirarucu, and will take a worm in the shallows. Count it if you like, but don’t touch it.",
         "rumour": "eel-margin"
       }
     ],
     "reward": {
-      "coins": 80,
+      "coins": 120,
       "rumours": [
         "eel-margin"
+      ],
+      "clues": [
+        "old-gold:season"
       ]
     }
   },
@@ -1430,34 +1717,171 @@
     "id": "prado-3",
     "personId": "prado",
     "order": 3,
-    "title": "The açu goes back",
-    "offer": "Catch a speckled peacock bass and release it. I want to know where the big ones are this year.",
+    "title": "The ice machine",
+    "offer": [
+      {
+        "say": "Here is the problem. Fish don’t keep, so the fishers sell to the buyer’s boat at the buyer’s price, the same day, whatever he offers."
+      },
+      {
+        "say": "An ice machine for the association changes that, and we have most of the money."
+      },
+      {
+        "say": "I hate asking for the rest, so I’ll ask quickly: four hundred reais, if you can."
+      }
+    ],
     "goal": {
-      "type": "release",
-      "speciesId": "cichla-temensis",
-      "count": 1
+      "type": "pay",
+      "coins": 400
     },
-    "progressText": "Release a speckled peacock bass",
-    "done": "Noted, measured, released. The breeding fish are what keep this river famous.",
+    "progressText": "Put 400 reais toward the association’s ice machine",
+    "done": [
+      {
+        "say": "Thank you. I’ll write it in the book, and Socorro reads the book, so she’ll know it was you."
+      },
+      {
+        "say": "It doesn’t make you a member. It makes you someone who helped, and around here people remember that longer."
+      },
+      {
+        "say": "Now go fishing before I find you a meeting to sit in."
+      }
+    ],
     "reward": {
-      "coins": 150
+      "flags": [
+        "ice-machine"
+      ]
     }
   },
   {
-    "id": "prado-4",
-    "personId": "prado",
-    "order": 4,
-    "title": "Pirarucu",
-    "offer": "The arapaima. The pirarucu. It was fished nearly to nothing; now the communities manage it and count it every year. If you ever have one on, bring it to the side of the boat and let it go.",
+    "id": "socorro-1",
+    "personId": "socorro",
+    "order": 1,
+    "title": "What they leave",
+    "offer": [
+      {
+        "say": "You want something to do? Fine."
+      },
+      {
+        "say": "The hotel boats leave line in the trees and lures in the water. Bring out three pieces of what your people leave in my river."
+      },
+      {
+        "say": "Don’t bring me a fish. I’ve got fish."
+      }
+    ],
     "goal": {
-      "type": "release",
-      "speciesId": "arapaima-gigas",
-      "count": 1
+      "type": "junk",
+      "count": 3,
+      "regionId": "rio-negro"
     },
-    "progressText": "Release an arapaima",
-    "done": "Two hundred kilos of fish that breathes air, back in its lake. Thank you. That one is in my count.",
+    "progressText": "Bring three pieces of rubbish out of the river",
+    "done": [
+      {
+        "say": "Three. You brought it out."
+      },
+      {
+        "say": "Most don’t bother."
+      },
+      {
+        "say": "Here, for your trouble. Don’t spend it at Joelma’s."
+      },
+      {
+        "think": "She didn’t smile. She also didn’t turn her back, which I gathered was much the same thing, or the start of it."
+      }
+    ],
     "reward": {
-      "coins": 500
+      "coins": 20
+    }
+  },
+  {
+    "id": "socorro-2",
+    "personId": "socorro",
+    "order": 2,
+    "title": "What people eat",
+    "offer": [
+      {
+        "say": "Everybody brings me their biggest fish so I’ll say it’s big. I don’t care."
+      },
+      {
+        "say": "Catch me four ordinary fish, the size people eat, the kind nobody photographs. On this river."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 4,
+      "distinct": false,
+      "regionId": "rio-negro",
+      "maxGrade": "average"
+    },
+    "progressText": "Catch four fish of ordinary size on the river",
+    "done": [
+      {
+        "say": "Four. Ordinary."
+      },
+      {
+        "say": "Good."
+      },
+      {
+        "say": "Pescada, jaraqui, whatever’s running. That’s what this town eats every day, and nobody crosses an ocean for it."
+      },
+      {
+        "say": "The cuiu-cuiu go in schools over the lagoon mud; a worm on the bottom. Ugly fish, good soup.",
+        "rumour": "cuiu-mud"
+      }
+    ],
+    "reward": {
+      "coins": 30,
+      "rumours": [
+        "cuiu-mud"
+      ]
+    }
+  },
+  {
+    "id": "socorro-3",
+    "personId": "socorro",
+    "order": 3,
+    "title": "Without the shop",
+    "offer": [
+      {
+        "say": "Joelma’s lures, Joelma’s line, Joelma’s boat."
+      },
+      {
+        "say": "Can you fish without her?"
+      },
+      {
+        "say": "Two fish on that bamboo rod of yours, the one you made yourself. Like my father did."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 2,
+      "distinct": false,
+      "regionId": "rio-negro",
+      "rod": "bamboo-rod"
+    },
+    "progressText": "Catch two fish on the river with the bamboo rod",
+    "done": [
+      {
+        "say": "Two, on a bamboo stick and a string. That’s how my father fed us."
+      },
+      {
+        "think": "She pulled a chair out from the table with her foot, and took a small hand net down from a nail behind the stall."
+      },
+      {
+        "say": "My mother’s. Thirty years in the igarapés with it, catching cardinals for buyers who sold them abroad."
+      },
+      {
+        "say": "Now the cardinals come from farms, and nobody pays anybody. Take it."
+      },
+      {
+        "say": "Sit down; you’re letting the flies in."
+      }
+    ],
+    "reward": {
+      "items": [
+        {
+          "item": "dip-net",
+          "qty": 1
+        }
+      ]
     }
   },
   {

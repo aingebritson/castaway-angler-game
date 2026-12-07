@@ -1,7 +1,8 @@
 /**
  * A word of the day (improvement spec 10.2): once a local day, a person says
  * what the water is doing. The lines are templates in the person's own voice
- * (`Person.daily`), filled from the moon, the hour, and a kind the player has
+ * (`Person.daily`), chosen by the tide or, on a river, by where the water
+ * stands this month, and filled from the moon, the hour, and a kind the player has
  * already caught that is in season here now, so they never name an animal the
  * player has not met. Some days the word carries a rumour not yet heard.
  */
@@ -9,6 +10,7 @@ import type { Content } from '../content/assemble';
 import type { Beat, Daily } from '../content/schema';
 import { type Rng, pick, weighted } from '../sim/rng';
 import { moonIndex } from '../sim/time';
+import { waterLevel } from '../sim/water';
 import { dailySeed } from '../sim/world';
 import { type Ctx, sunAt } from './actions';
 import type { GameState } from './state';
@@ -66,7 +68,10 @@ export function dailyWord(s: GameState, ctx: Ctx, personId: string, daily: Daily
   const moon = moonIndex(ctx.now);
   const season = inSeason(s, ctx.content, loc.regionId, sun.local.month, rng);
   const slots = { moon: MOON_WORDS[moon], phase: PHASE_WORDS[sun.phase], fish: season?.fish, place: season?.place };
-  const lines = (BIG_TIDE.includes(moon) ? daily.big : daily.small).map((t) => fillDaily(t, slots)).filter((x): x is string => !!x);
+  // A river runs on its water, not the moon: where it stands this month picks the lines.
+  const level = daily.water ? waterLevel(ctx.content, loc.regionId, sun.local.month) : null;
+  const pool = (level && daily.water?.[level]) || (BIG_TIDE.includes(moon) ? daily.big : daily.small) || [];
+  const lines = pool.map((t) => fillDaily(t, slots)).filter((x): x is string => !!x);
   if (!lines.length) return null;
   const beats: Beat[] = [{ say: pick(rng, lines) }];
   if (rng.next() < 1 / daily.rumourEvery) {

@@ -9,14 +9,13 @@
  * validate` prints its summary.
  */
 import type { Content } from '../../src/content/assemble';
-import type { Beat, LessonCond } from '../../src/content/schema';
+import { type Beat, type LessonCond, dailyTemplates } from '../../src/content/schema';
 
 /**
- * Shared phrases between people are warnings until the Cayes and the Rio are
- * rewritten (packages 6 and 10). Then this becomes true, and they fail the
- * build.
+ * On since package 10, when the Cayes and the Rio were both rewritten: every
+ * finding but the likely sayings (a person judges those) fails the build.
  */
-export const WRITING_STRICT = false;
+export const WRITING_STRICT = true;
 
 /** Who the castaway is, and who wrote the pages in the bottles. */
 export const CASTAWAY = 'me';
@@ -75,6 +74,8 @@ export interface WritingReport {
   leaks: Leak[];
   /** Errands whose offer and done scenes together fall outside 60 to 200 words. */
   errands: { quest: string; words: number }[];
+  /** Beats over two sentences or 35 words (rule 8). The pages are the other castaway's, and exempt. */
+  long: { speaker: string; where: string; text: string }[];
 }
 
 const SENTENCE_WORDS = 35;
@@ -261,7 +262,7 @@ export function gatherLines(content: Content): Line[] {
     // Word-of-the-day templates, with their slots as plain words.
     if (p.daily) {
       const plain = (t: string) => t.replace(/\{(\w+)\}/g, (_, k: string) => k.toLowerCase());
-      for (const [kind, list] of [['big', p.daily.big], ['small', p.daily.small], ['rumour', p.daily.rumour]] as const) {
+      for (const [kind, list] of [...dailyTemplates(p.daily), ['rumour', p.daily.rumour] as [string, string[]]]) {
         list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base }));
       }
     }
@@ -293,7 +294,13 @@ export function gatherLines(content: Content): Line[] {
   // A companion's bubbles while the player fishes beside them.
   for (const c of content.companions) {
     const k = c.when ? fromWhen(content, self(c.personId), c.when) : self(c.personId);
-    for (const [cue, list] of Object.entries(c.lines)) list.forEach((t) => out.push({ speaker: c.personId, text: t, where: `companion ${c.id} ${cue}`, known: k }));
+    for (const [cue, list] of Object.entries(c.lines)) {
+      // A cue for a legend or named fish is said once he is on the line, and by then his name is known:
+      // a legend writes it on the water at the duel, and a named fish bites only once heard of.
+      const id = cue.split(':')[1];
+      const kc = id && content.legendaries[id] ? merge(known({ people: k.people, legends: k.legends, regions: k.regions }), known({ legends: [id] })) : k;
+      list.forEach((t) => out.push({ speaker: c.personId, text: t, where: `companion ${c.id} ${cue}`, known: kc }));
+    }
   }
   for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when));
   // What the castaway thinks the first time a water event shows.
@@ -373,6 +380,7 @@ export function lintWriting(content: Content): WritingReport {
   for (const l of lines) bySpeaker.set(l.speaker, [...(bySpeaker.get(l.speaker) ?? []), l]);
   const sayings: WritingReport['sayings'] = [];
   const speakers: SpeakerStats[] = [];
+  const long: WritingReport['long'] = [];
   for (const [speaker, ls] of bySpeaker) {
     const lens: number[] = [];
     let longBeats = 0;
@@ -380,7 +388,10 @@ export function lintWriting(content: Content): WritingReport {
     for (const l of ls) {
       const ss = sentences(l.text);
       ss.forEach((s) => lens.push(words(s).length));
-      if (l.speaker !== EARLIER && (ss.length > 2 || words(l.text).length > SENTENCE_WORDS)) longBeats++;
+      if (l.speaker !== EARLIER && (ss.length > 2 || words(l.text).length > SENTENCE_WORDS)) {
+        longBeats++;
+        long.push({ speaker: l.speaker, where: l.where, text: l.text });
+      }
       for (const s of ss) {
         if (!isSaying(s)) continue;
         sayings.push({ speaker, where: l.where, sentence: s });
@@ -451,10 +462,21 @@ export function lintWriting(content: Content): WritingReport {
     if (n < ERRAND_WORDS[0] || n > ERRAND_WORDS[1]) errands.push({ quest: q.id, words: n });
   }
 
-  return { speakers, sayings, shared, repeats, leaks, errands };
+  return { speakers, sayings, shared, repeats, leaks, errands, long };
+}
+
+/** What fails the build once WRITING_STRICT is on: everything the lint finds but the likely sayings. */
+export function strictErrors(r: WritingReport): string[] {
+  return [
+    ...r.shared.map((x) => `"${x.phrase}" is said by both ${x.a.speaker} (${x.a.where}) and ${x.b.speaker} (${x.b.where})`),
+    ...r.repeats.map((x) => `"${x.phrase}" is said twice by ${x.a.speaker} (${x.a.where} and ${x.b.where})`),
+    ...r.leaks.map((x) => `${x.name} is named by ${x.speaker} in ${x.where} before the player can know the name`),
+    ...r.errands.map((x) => `errand ${x.quest} runs ${x.words} words, outside ${ERRAND_WORDS.join(' to ')}`),
+    ...r.long.map((x) => `${x.speaker} in ${x.where}: a beat over two sentences or ${SENTENCE_WORDS} words`),
+  ];
 }
 
 /** One line for `npm run validate`. */
 export function writingSummary(r: WritingReport): string {
-  return `writing: ${r.speakers.length} speakers; ${r.shared.length} phrases shared between speakers, ${r.repeats.length} repeated by one, ${r.sayings.length} likely sayings, ${r.leaks.length} names shown too early, ${r.errands.length} errands outside ${ERRAND_WORDS.join(' to ')} words (npm run lint:writing)`;
+  return `writing: ${r.speakers.length} speakers; ${r.shared.length} phrases shared between speakers, ${r.repeats.length} repeated by one, ${r.sayings.length} likely sayings, ${r.leaks.length} names shown too early, ${r.errands.length} errands outside ${ERRAND_WORDS.join(' to ')} words, ${r.long.length} long beats (npm run lint:writing)`;
 }

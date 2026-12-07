@@ -10,7 +10,7 @@ import { weightFor } from '../src/sim/catch';
 import { type Ctx, type GameEvent, type Reveal, addItem, has, keepFish, recordCatch, travel } from '../src/state/actions';
 import { KIT, canPreserve, donate, museumWants, preserve, preserveKept, wingSpecies, wings } from '../src/state/museum';
 import { acceptQuest, currentQuest, questReady, turnIn } from '../src/state/port';
-import { type GameState, SAVE_VERSION, migrate, newGame } from '../src/state/state';
+import { type GameState, migrate, newGame } from '../src/state/state';
 import { checkLetters, talk } from '../src/state/talk';
 
 const { content } = loadContentNode();
@@ -108,7 +108,7 @@ describe("Castillo's letters", () => {
     expect(s.letters['first-specimen']).toBeDefined();
   });
 
-  it('the Rio Negro wing is finished, paid and its clue learned without leaving the river', () => {
+  it("the Rio Negro wing is finished and paid without leaving the river, and carries no clue", () => {
     const s = arrive();
     addItem(s, KIT, 1);
     travel(s, ctx, 'porto-mariua');
@@ -130,7 +130,8 @@ describe("Castillo's letters", () => {
     checkLetters(s, ctx);
     const events = checkLetters(s, ctx);
     expect(events.some((e) => e.type === 'scene' && e.scene.key === `letter:wing-${RIO}`)).toBe(true);
-    expect(s.clues).toContain('old-gold:season');
+    // The river's season is Luísa Prado's census now (spec 13.3), so no clue has to come from the museum.
+    expect(s.clues).not.toContain('old-gold:season');
     expect(s.coins).toBe(coins + content.letters.find((l) => l.id === `wing-${RIO}`)!.reward!.coins!);
     // Once on the river, the player never left it.
     expect(s.trips[RIO].backAt).toBe(NOW);
@@ -149,7 +150,7 @@ describe("Castillo's letters", () => {
 describe('saves from before the kit', () => {
   it('a save that has donated gets the kit by post, and is not paid twice for a finished wing', () => {
     const s = arrive() as unknown as Record<string, any>;
-    s.v = SAVE_VERSION - 1;
+    s.v = 4;
     delete s.people;
     s.guide['haemulon-plumierii'] = { state: 'caught', count: 1, released: 0, cells: {}, rumours: [], obs: {}, donated: true };
     s.flags.donated = true;
@@ -170,7 +171,7 @@ describe('saves from before the kit', () => {
 
   it('a save that never donated is left alone', () => {
     const s = arrive() as unknown as Record<string, any>;
-    s.v = SAVE_VERSION - 1;
+    s.v = 4;
     const m = migrate(JSON.parse(JSON.stringify(s)), NOW);
     expect(m.quests['castillo-1']).toBeUndefined();
     expect(m.flags['kit-by-post']).toBeUndefined();
@@ -181,10 +182,10 @@ describe('the validator', () => {
   it("refuses a wing with no letter, and a wing's clue the letter does not say", () => {
     const files = readContentFiles() as Record<string, any>;
     files['letters.json'] = files['letters.json'].filter((l: { id: string }) => l.id !== 'wing-belize-cayes');
-    const rio = files['letters.json'].find((l: { id: string }) => l.id === 'wing-rio-negro');
-    rio.scene = rio.scene.filter((b: { clue?: string }) => !b.clue);
+    const island = files['letters.json'].find((l: { id: string }) => l.id === 'wing-castaway-island');
+    island.scene = island.scene.filter((b: { clue?: string }) => !b.clue);
     const errs = assembleContent(files).issues.errors;
     expect(errs.some((e) => e.includes('no letter "wing-belize-cayes"'))).toBe(true);
-    expect(errs.some((e) => e.includes('legendary old-gold') && e.includes('season'))).toBe(true);
+    expect(errs.some((e) => e.includes('ironjaw') && e.includes('season'))).toBe(true);
   });
 });

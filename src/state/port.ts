@@ -177,6 +177,7 @@ export function fillOrder(s: GameState, ctx: Ctx, orderId: string): GameEvent[] 
 
 export function goalCount(q: Quest): number {
   const g = q.goal;
+  if (g.type === 'slam') return g.speciesIds.length;
   return 'count' in g ? g.count : 'qty' in g ? g.qty : 1;
 }
 
@@ -192,6 +193,7 @@ export function questReady(s: GameState, q: Quest): boolean {
   const g = q.goal;
   if (g.type === 'have') return has(s, g.item) || !!s.everHeld[g.item];
   if (g.type === 'deliver') return (s.inventory[g.item] ?? 0) >= g.qty;
+  if (g.type === 'pay') return s.coins >= g.coins;
   // A fish for someone else is handed over at their door; the errand is ready once it has been.
   if (g.type === 'deliverFish') return !g.to && deliverable(s, q).length >= g.count;
   return false;
@@ -214,6 +216,7 @@ export function turnIn(s: GameState, ctx: Ctx, questId: string): GameEvent[] {
   if (!q || !questReady(s, q)) return [];
   const g = q.goal;
   if (g.type === 'deliver') takeItem(s, g.item, g.qty);
+  if (g.type === 'pay') s.coins -= g.coins;
   if (g.type === 'deliverFish' && !g.to) {
     const give = new Set(deliverable(s, q).map((f) => f.uid));
     s.creel = s.creel.filter((f) => !give.has(f.uid));

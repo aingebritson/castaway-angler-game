@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import type { LessonCond, Remark } from '../src/content/schema';
-import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, words } from '../scripts/lib/writing';
+import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, strictErrors, words } from '../scripts/lib/writing';
 
 const { content } = loadContentNode();
 const delphine = content.people.delphine;
@@ -58,7 +58,8 @@ describe('shared phrases', () => {
     delphine.remarks = [remark(`Tobias always says it. ${tobias}`)];
     const r = lintWriting(content);
     expect(r.shared.some((x) => [x.a.speaker, x.b.speaker].sort().join() === 'delphine,tobias')).toBe(true);
-    expect(WRITING_STRICT).toBe(false);
+    expect(WRITING_STRICT).toBe(true);
+    expect(strictErrors(r).some((e) => e.includes('delphine') && e.includes('tobias'))).toBe(true);
   });
 });
 

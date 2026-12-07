@@ -256,12 +256,16 @@
       {
         "item": "canoe",
         "price": 600,
-        "once": true
+        "once": true,
+        "requiresQuest": "raimundo-1",
+        "lockedNote": "Not yet, Belize: first I watch you fish, then you buy my canoe. That’s the order of things."
       },
       {
         "item": "riverboat",
         "price": 6000,
-        "once": true
+        "once": true,
+        "requiresQuest": "raimundo-4",
+        "lockedNote": "The riverboat is for upriver, and upriver comes after the boto. Soon, Belize."
       }
     ]
   }

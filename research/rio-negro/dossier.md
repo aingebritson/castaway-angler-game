@@ -499,3 +499,49 @@ Thirty-four fish is at the top of the 25–35 range. The rarity column is a firs
 - **Step 5:** done. Old Gold is built (DECISIONS 74) and can be kept.
 - **Step 8:** done; see "Simulator and rarity targets". The region meets the species quota after the four new rare species.
 - **Hydrology:** done; the Barcelos gauge from Chao (2001). The SGB station table is still unread.
+
+## The town's people, its money and its fisheries (package 10, 6 December 2026)
+
+Researched for the river's cast (decisions entry 103), so that Porto Mariuá's people are written from sources. Porto Mariuá is the game's town; Mariuá is the old name of the settlement that became Barcelos, seat of the Captaincy of Rio Negro from 1757 (Melo 2009, search excerpt). Sources are in `sources.md` under "People and economy".
+
+### Who lives on the middle Rio Negro
+
+- **Indigenous country.** The upper and middle Rio Negro is largely Indigenous. FUNAI's 2024 study for the lower Rio Negro and Rio Caurés, in the Barcelos municipality, names Baré, Tukano, Baniwa, Arapaso, Piratapuia, Macuxi and Tikuna people (contents page only seen). The Médio Rio Negro I Indigenous Land is inside the municipality (ISA).
+- **The Baré** came from the Xié and the upper Rio Negro and have since moved into many Rio Negro towns (search excerpt). Their own Arawakan language was lost around 1950; today they speak **Nheengatu** (the old *língua geral*, a Tupi-based lingua franca spread by colonial missionaries) and Portuguese. Counts differ: IBGE 2022 gives 34,624 Baré in Amazonas (journal excerpt), SESAI 2014 gave 11,472. Nheengatu is spoken mainly around São Gabriel da Cachoeira, by Baniwa, Baré and Warekena people.
+- **Nheengatu words the game may use**, sourced: *katu*, good (the language's name is *nhẽẽga* "language" + *katu* "good"); *purãga ara*, good morning (FAPESP). Nothing else is used until a source is read; no invented ceremony or belief.
+- **Ribeirinho** families (riverside people of mixed descent) live from fishing and manioc gardens. A 2023 study of Rio Negro riverside families found a diet of fish and farinha moving toward processed food.
+
+### Food
+
+- **Quinhapira**: the Rio Negro's most typical dish, a very hot fish broth with pepper and tucupi, eaten with beiju; in the upper Rio Negro communities it is eaten in the morning and again in the late afternoon after fishing or the garden, every family sharing the dishes each woman made (IRD report; Portal Amazônia; National Geographic Brasil). **Farinha** (manioc flour) is central, more so now than beiju; a big cuia scoops farinha or holds **chibé** (farinha and water).
+- **Jaraqui**: "Quem come jaraqui não sai mais daqui", whoever eats jaraqui never leaves, is a Manaus saying, and the jaraqui is recognised as cultural heritage of Amazonas (Portal Amazônia; a 2020 geography article reads it as belonging built through experience). It is a Manaus saying, so a river person can quote it as one.
+
+### Money: piaba, then sport fishing
+
+- **The piaba trade.** Barcelos was the centre of the wild ornamental-fish trade: cardinal tetras caught by hand by *piabeiros* in the forest streams. At its height it was about 60% of cash income in Barcelos and Santa Isabel and employed roughly 10,000 people (SciELO; Discover). It has declined steeply, undercut by cardinal tetras farmed in Asia; many piabeiros have had to find other work or leave for Manaus (Atlas Obscura; NPR 2026). Project Piaba (founded 1991) argued "buy a fish, save a tree": income from the fish keeps the forest standing.
+- **The festival.** The Festival do Peixe Ornamental de Barcelos, every January since 1994, is the town's main party: two teams, the **Cardinal** (red and blue) and the **Acará-Disco** (discus; black and yellow), compete with choreographed dances and floats in the **Piabódromo** (Centro Cultural Esportivo Mariuá). It is intangible cultural heritage of Amazonas.
+- **Sport fishing.** Barcelos calls itself the international capital of freshwater sport fishing, on the speckled peacock bass records. One study counted 3,219 sport anglers in the 2013/14 season; another about 8,400 for the Negro basin in 2018 and 2019. It is the municipality's main structured tourism (UEA 2025), and sport fishing in Amazonas is catch-and-release by decree (Decree 31.151 of 2011). Fishery yields and peacock bass sizes are reported to be falling in the middle Negro.
+- **Who gets the money.** A 2024 UFAM dissertation on shared fishing grounds in the middle Rio Negro reports fishers' monthly income below one minimum wage, against about six for sport-fishing business owners; many fishers combine fishing with farming or work as guides. Conflicts between subsistence, commercial food fishing and sport fishing come in the dry season, when the fishing grounds overlap, and communities defend their lakes informally (Bafuana case study). A 2015 dissertation studied bringing riverside communities into sport-fishing services; older people were less open to it.
+- **An Indigenous-led model.** On the Marié, inside the Médio Rio Negro I Indigenous Land, a catch-and-release operation runs in partnership with 15 Indigenous communities, supported by ISA, FUNAI and Ibama, with reported fish survival above 99.5% (ISA's own account). A 14 kg speckled peacock bass from there was submitted as a world record in 2017.
+
+### Counting pirarucu
+
+- **The count.** Pirarucu breathe air and must surface every 10 to 20 minutes, so trained fishers count them at the surface, lake by lake, in a fixed watch. The method was developed in Mamirauá by a local fisher and a researcher, and has been used since 1999; Brazil recognises it for setting quotas, up to 30% of the adults counted in protected areas (AP; CITES case study; National Geographic). Group counts come within about 10% of the true number, single counters less reliably (Castello 2004, abstract). A 2021 radio-tracking study found some fish wait longer than 20 minutes, and argues for refining the window.
+- **In Barcelos.** The Unini River Extractive Reserve, in the municipality, has managed pirarucu under a participatory plan since 2011; numbers have risen in the reserve and the state, matching what the community fishers say (*Acta Limnologica Brasiliensia*; ICMBio). Pirarucu is one of the reserve's main incomes.
+
+### The flooded forest
+
+- **Jauari** (*Astrocaryum jauari*), a spiny palm of the Rio Negro igapó, drops its fruit in step with high water, about 1.6 t of fruit per hectare; at least 16 kinds of fish gnaw or swallow it and spread the seeds (Piedade, Parolin and Junk 2006, Anavilhanas). Smith (2015) names the tambaqui among the fruit-eating fish that make the palm part of the human diet. The study names fish in general, so "tambaqui eats jauari" rests on Smith.
+
+### The boto
+
+- The **boto encantado**: a river dolphin that comes ashore as a young man in white, at a festa (often said to be the June festas), and wears a hat to hide his blowhole. It is ribeirinho folklore across the Amazon (Vasconcelos and Süssekind; a UEA thesis). Most English sources are popular sites; the Brazilian academic ones are the ones to cite. In the game it is talked about, joked about and half believed, never shown as true.
+
+### What this gives the cast
+
+| Person | From the sources |
+| --- | --- |
+| Raimundo | A guide who also fishes for food; boto stories; the dry-season overlap of hotel boats and local lakes, which he jokes about |
+| Joelma | Sport-fishing business: the income gap (six minimum wages against under one); catch-and-release by decree; clients who fly in |
+| Bené and Socorro | A ribeirinho household: quinhapira, farinha, chibé; the jaraqui saying; Socorro's family were piabeiros, ruined by farmed tetras; the festival, where a granddaughter dances for the Cardinal |
+| Prado | The pirarucu count, community management in the Unini reserve, the Marié model; Baré on her mother's side, with Nheengatu from her grandmother (*purãga ara*) |

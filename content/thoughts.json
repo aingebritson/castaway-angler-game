@@ -5,7 +5,7 @@
     "regionId": "castaway-island",
     "lines": [
       "A fishing rod. The ship’s old rod, with line still on the reel and a rusty hook on the end.",
-      "Not a boat. Not a radio. A fishing rod.",
+      "Not a boat, not a radio. A fishing rod.",
       "Well. I am hungry, and it is what I have."
     ],
     "when": [
@@ -60,7 +60,8 @@
     "regionId": "castaway-island",
     "lines": [
       "Somebody else was here.",
-      "Somebody else woke up on this beach, and on their third day they were already making knives. They wrote it down, corked it in a bottle and let the tide have it. For whoever came next.",
+      "Somebody else woke up on this beach, and on their third day they were already making knives.",
+      "They wrote it down, corked it in a bottle and let the tide have it. For whoever came next.",
       "For me, I suppose."
     ],
     "when": [
@@ -96,7 +97,7 @@
     "lines": [
       "Still here.",
       "I half expected to wake up on a ship’s deck with someone shaking me. Instead: sand fleas, the same old rod, and the tide going out.",
-      "The fish do not know I am stranded. They just keep biting. I may as well keep fishing."
+      "The fish do not know I am stranded; they just keep biting. I may as well keep fishing."
     ],
     "when": [
       [
@@ -266,7 +267,7 @@
     "order": 15,
     "regionId": "castaway-island",
     "lines": [
-      "A real rod. All right: a long cane with a line on it. But it bends like a real one, and it throws like one.",
+      "A real rod; all right, a long cane with a line on it. But it bends like a real one, and it throws like one.",
       "The reef edge, then."
     ],
     "when": [
@@ -377,7 +378,8 @@
     "regionId": "castaway-island",
     "lines": [
       "A hundred fish.",
-      "If anyone ever asks what I did on the island, that is the answer. I fished. I kept fishing. And every one of them got me a little further off this beach."
+      "If anyone ever asks what I did on the island, that is the answer. I fished.",
+      "I kept fishing. And every one of them got me a little further off this beach."
     ],
     "when": [
       [
@@ -411,7 +413,7 @@
     "order": 23,
     "regionId": "castaway-island",
     "lines": [
-      "A hull. It floats. I sat on it in the lagoon for an hour, just to be sure.",
+      "A hull, and it floats. I sat on it in the lagoon for an hour, just to be sure.",
       "It is the best thing I have ever made."
     ],
     "when": [
@@ -466,7 +468,7 @@
     "order": 25,
     "regionId": "belize-cayes",
     "lines": [
-      "People. Noise. Somebody frying fish on a cart and shouting about it.",
+      "People, noise. Somebody frying fish on a cart and shouting about it.",
       "I stood on the pier a long time, just listening to voices that were not mine.",
       "A man in a cap with an anchor on it watched me tie up the raft from the boatyard, and did not stop watching."
     ],
@@ -503,7 +505,7 @@
     "regionId": "belize-cayes",
     "lines": [
       "Delphine weighed my fish on a brass scale and counted coins into my hand. I turned one over for a long time.",
-      "Then she looked at the bone hook on my line and laughed. “Marisol’s,” she said, nodding up the street. “Before you embarrass yourself.”"
+      "Then she looked at the bone hook on my line and laughed. “Marisol’s,” she said, nodding up the street, “before you embarrass yourself.”"
     ],
     "when": [
       [
@@ -632,8 +634,8 @@
     "order": 34,
     "regionId": "belize-cayes",
     "lines": [
-      "“He came in on a raft, like you,” Tobias said at last. “Before Alvarez was born. He fished this pier until he was too old to.”",
-      "He did not say the man’s name, and I did not ask. Two days’ sail, the last page said. He made it."
+      "“He came in on a raft, like you, before Alvarez was born,” Tobias said at last. “He fished this pier until he was too old to.”",
+      "He did not say the man’s name, and I did not ask. Two days’ sail, the last page said, and he made it."
     ],
     "when": [
       [
@@ -661,7 +663,7 @@
     "regionId": "rio-negro",
     "lines": [
       "Black water, white sand, and a town of floating houses tied to the bank like boats that forgot to leave.",
-      "An old boatman sat on an upturned canoe at the landing and watched me come ashore with my bag, the way Alvarez did. Every harbour has one."
+      "An old man sat on an upturned canoe at the landing, laughing before I reached him. I think it was at my bag."
     ],
     "when": [
       [
@@ -677,8 +679,8 @@
     "order": 36,
     "regionId": "rio-negro",
     "lines": [
-      "Raimundo will not take anyone upriver until he has watched them fish. Fair. Alvarez said the same, in fewer words.",
-      "Dona Socorro buys fish at the floating market, he says. Tetras too, by the bag, for aquariums I will never see."
+      "Raimundo won’t sell me a canoe until he has watched me fish, and he means to watch from a chair.",
+      "Alvarez had the same rule about a boat, and said it in nine words. Raimundo took twenty minutes and a coffee."
     ],
     "when": [
       [
@@ -695,8 +697,8 @@
     "order": 37,
     "regionId": "rio-negro",
     "lines": [
-      "Socorro paid me in reais and sent me up the planks to the Casa do Pescador.",
-      "“Tell Joelma I sent you,” she said. “She will still overcharge you.”"
+      "Paid in reais now. What the fish woman gave me for a tucunaré wouldn’t buy one lure in the tackle shop.",
+      "I’ll write to Delphine about her. Delphine will want to know how anyone sells fish without talking."
     ],
     "when": [
       [
@@ -712,8 +714,8 @@
     "order": 38,
     "regionId": "rio-negro",
     "lines": [
-      "Socorro keeps a board too: tambaqui for a restaurant in Manaus, jaraqui for anyone, always jaraqui.",
-      "Same as the Cayes. Some things travel."
+      "Raimundo watched me land three and pronounced me fit for his canoe, at six hundred reais.",
+      "There’s an orders board by the market, the same as Delphine’s. Some things travel."
     ],
     "when": [
       [
@@ -727,11 +729,11 @@
   },
   {
     "id": "the-count",
-    "order": 39,
+    "order": 52,
     "regionId": "rio-negro",
     "lines": [
-      "A canoe with an outboard that only stops when it wants to. The river is mine, as far as the fuel goes.",
-      "A woman with a waterproof notebook was waiting at the landing. Raimundo had told her about me before I had told him my name."
+      "Every morning Raimundo reads the river out to anyone in earshot, and calls it Rádio Raimundo. So does everyone else.",
+      "A woman with a clipboard was waiting at the landing when we came in, and already knew my name. Rádio Raimundo has a wide audience."
     ],
     "when": [
       [
@@ -748,32 +750,32 @@
     "order": 40,
     "regionId": "rio-negro",
     "lines": [
-      "An old man on the next floating house watched me carry the tucunaré up the planks, spots and all.",
-      "“Do you eat jaraqui?” he called across. I said I did not know. He said that could be fixed."
+      "Bené wants three jaraqui for supper, and I don’t know what a jaraqui looks like.",
+      "Everyone I ask laughs first, then tells me in great detail."
     ],
     "when": [
       [
         {
           "type": "quest",
-          "quest": "joelma-1",
-          "done": true
+          "quest": "bene-1",
+          "done": false
         }
       ]
     ]
   },
   {
     "id": "it-breathes",
-    "order": 41,
+    "order": 53,
     "regionId": "rio-negro",
     "lines": [
-      "In the island lagoon something came up beside the canoe to breathe: a red-edged back longer than the canoe, a gulp of air like a bucket emptied, and gone.",
-      "Raimundo says they used to fill that lagoon. Now they are counted, one by one, and coming back."
+      "Something came up beside the canoe to breathe: a red-edged back longer than the canoe, and a gulp like a bucket emptied.",
+      "Luísa counted it without looking up. I wrote the count out for Dr Reyes, who will want the method more than the fish."
     ],
     "when": [
       [
         {
           "type": "quest",
-          "quest": "raimundo-3",
+          "quest": "prado-1",
           "done": true
         }
       ]
@@ -784,8 +786,8 @@
     "order": 42,
     "regionId": "rio-negro",
     "lines": [
-      "Whoever eats jaraqui never leaves, Bené says. I ate it, grilled, with farinha, on his porch in the dark.",
-      "I wrote to Alvarez that night, since he asked for a story: a river the colour of coffee, an old man who has fished it for sixty years, and a lagoon mouth where something gold is supposed to live. Tobias will want to hear the last part."
+      "Whoever eats jaraqui never leaves, Bené says. I ate it grilled, with farinha, on his porch, at a table for fourteen.",
+      "I wrote to Alvarez that night: a coffee river, an old man who has fished it sixty years, and a lagoon where something gold is supposed to live."
     ],
     "when": [
       [
@@ -934,8 +936,8 @@
     "order": 50,
     "regionId": "rio-negro",
     "lines": [
-      "On this river even the fish on my line is not safe. Something took it a metre from the bank and left me the head.",
-      "I wrote it down with the fish I did land. It seemed only fair to count both."
+      "The boto took my fish a metre from the canoe, then came up pink and grinning to show me.",
+      "I wrote it to Marisol, who will want the length of the fish before she hears about the thief."
     ],
     "when": [
       [
@@ -964,6 +966,207 @@
         {
           "type": "pages",
           "min": 6
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-shop",
+    "order": 39,
+    "regionId": "rio-negro",
+    "lines": [
+      "The shop up the planks has air conditioning, a framed magazine cover, and prices I read twice.",
+      "Joelma learned the river as Raimundo’s deckhand, he says. She says she learned it in spite of him."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "joelma-1",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-tree",
+    "order": 41,
+    "regionId": "rio-negro",
+    "lines": [
+      "Raimundo pointed at a fallen tree at the lagoon mouth and said nothing for a whole minute. For him, that is a speech.",
+      "Then he said forty years, and laughed, and wouldn’t tell me forty years of what."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "raimundo-3",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-shut-door",
+    "order": 54,
+    "regionId": "rio-negro",
+    "lines": [
+      "Socorro’s door stayed shut through Sunday lunch. Bené carried a plate through it and came back without the plate.",
+      "Nobody remarked on it, so I didn’t either. Raimundo ate her share of the beiju and called it a kindness."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "bene-2",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-cook-named",
+    "order": 55,
+    "regionId": "rio-negro",
+    "lines": [
+      "The cook on the list was Bené’s father, Zé. He came home from the boats in 1955 and never left the river again.",
+      "I wrote to Tobias tonight. The cook on his father’s list has a name now, and a son who feeds fourteen."
+    ],
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "the-cook"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "what-they-leave",
+    "order": 56,
+    "regionId": "rio-negro",
+    "lines": [
+      "Socorro sent me after what the river collects: bottles, a cooler lid, a hotel boat’s flip-flop.",
+      "She didn’t say thank you. She didn’t turn her back, either, and I’m learning that’s much the same."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "socorro-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-chair",
+    "order": 57,
+    "regionId": "rio-negro",
+    "lines": [
+      "A chair at Socorro’s table, and her mother’s net to keep.",
+      "When I told Bené, he went quiet, then laughed until he had to sit down."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "socorro-3",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "gold-seen",
+    "order": 58,
+    "regionId": "rio-negro",
+    "lines": [
+      "The gold fish on the list is real. I’ve seen enough of him to be sure, and Raimundo has gone quiet, which takes some doing.",
+      "The list only had him by hearsay. I have him in my own hand now, with the date."
+    ],
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "old-gold",
+          "stage": "seen"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "gold-lost",
+    "order": 59,
+    "regionId": "rio-negro",
+    "lines": [
+      "I had him for a minute and a half. Then the tree had him, and then nobody did.",
+      "Bené will tell me his father lost him too. I expect that will be a comfort tomorrow."
+    ],
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "lost:old-gold",
+          "min": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "gold-landed",
+    "order": 60,
+    "regionId": "rio-negro",
+    "lines": [
+      "I’ve put my pencil under the third line, in a river its writer never saw.",
+      "I’ll write to Tobias tonight, and Delphine will have to read it to him twice."
+    ],
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "old-gold",
+          "stage": "landed"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "one-more-morning",
+    "order": 61,
+    "regionId": "rio-negro",
+    "lines": [
+      "Bené’s eightieth, my own chair at Socorro’s, and the gold one in my hand. I could go home now.",
+      "Bené warned me about the jaraqui on the first night. I’m beginning to think he meant it."
+    ],
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "old-gold",
+          "stage": "landed"
+        },
+        {
+          "type": "quest",
+          "quest": "bene-6",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-canoe",
+    "order": 62,
+    "regionId": "rio-negro",
+    "lines": [
+      "Raimundo sold me his canoe with a speech about her that was longer than she is.",
+      "She drifts left, he warned me, and then he warned me about himself."
+    ],
+    "when": [
+      [
+        {
+          "type": "held",
+          "item": "canoe"
         }
       ]
     ]

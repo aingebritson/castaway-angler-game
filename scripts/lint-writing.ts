@@ -1,10 +1,10 @@
 /**
  * npm run lint:writing: the writing lint's full report (docs/WRITING.md).
- * Warnings only, until WRITING_STRICT is turned on after packages 6 and 10;
- * `--strict` tries it early.
+ * Strict since package 10 (WRITING_STRICT): any finding but a likely saying
+ * fails it.
  */
 import { loadContentNode } from '../src/content/loadNode';
-import { CASTAWAY, EARLIER, WRITING_STRICT, lintWriting, writingSummary } from './lib/writing';
+import { CASTAWAY, EARLIER, WRITING_STRICT, lintWriting, strictErrors, writingSummary } from './lib/writing';
 
 const { content } = loadContentNode();
 const r = lintWriting(content);
@@ -27,9 +27,11 @@ section('Phrases one speaker repeats', r.repeats.map((x) => `"${x.phrase}": ${wh
 section('Likely sayings, for a person to judge', r.sayings.map((x) => `${who(x.speaker)} (${x.where}): ${short(x.sentence)}`));
 section('Names the player may not know yet when the line shows', r.leaks.map((x) => `${x.name} (${x.kind}), said by ${who(x.speaker)} in ${x.where}: ${short(x.text)}`));
 section('Errands outside 60 to 200 words (offer and done together)', r.errands.map((x) => `${x.quest}: ${x.words} words`));
+section('Beats over two sentences or 35 words (rule 8)', r.long.map((x) => `${who(x.speaker)} (${x.where}): ${short(x.text)}`));
 
 console.log(`\n${writingSummary(r)}`);
-if (strict && r.shared.length) {
-  console.error(`\n${r.shared.length} phrase(s) shared between speakers.`);
+const errors = strict ? strictErrors(r) : [];
+if (errors.length) {
+  console.error(`\n${errors.length} writing error(s) under the strict lint.`);
   process.exit(1);
 }

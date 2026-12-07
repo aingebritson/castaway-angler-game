@@ -357,6 +357,27 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     } else if (q.handover) err(`${where}: a handover scene is only for a fish taken to another person`);
     if (q.handover) checkScene(q.handover, `${where} handover`);
     if (g.type === 'heard' && !people[g.personId]?.topics.some((t) => t.id === g.topic)) err(`${where}: ${g.personId} has no topic "${g.topic}"`);
+    // Fishing with someone: they must ride somewhere, and wherever the errand is fished.
+    if ((g.type === 'catch' || g.type === 'catchAny' || g.type === 'taken') && g.with) {
+      if (!people[g.with]) err(`${where}: missing person "${g.with}"`);
+      const rides = companions.filter((c) => c.personId === g.with);
+      if (!rides.length) err(`${where}: ${g.with} is not a companion anywhere, so nothing can be fished with them`);
+      const at = 'locationId' in g ? g.locationId : undefined;
+      if (at && !rides.some((c) => c.locationId === at)) err(`${where}: ${g.with} does not ride at ${at}`);
+    }
+    if (g.type === 'catch' || g.type === 'catchAny') [g.lure, g.rod].forEach((i) => i && needItem(i, where));
+    if (g.type === 'catchAny' && g.regionId && !regions[g.regionId]) err(`${where}: missing region "${g.regionId}"`);
+    if (g.type === 'catchAny' && g.maxGrade && !['small', 'average', 'large', 'trophy', 'record'].includes(g.maxGrade)) err(`${where}: unknown grade "${g.maxGrade}"`);
+    if (g.type === 'taken' && g.takerId) {
+      needSpecies(g.takerId, where);
+      if (!Object.values(locations).some((l) => l.takers.some((t) => t.speciesId === g.takerId))) err(`${where}: ${g.takerId} takes fish nowhere`);
+    }
+    if (g.type === 'slam') g.speciesIds.forEach((sp) => needSpecies(sp, where));
+    if (g.type === 'sight') {
+      const evs = Object.values(locations).filter((l) => !g.locationId || l.id === g.locationId).flatMap((l) => l.events);
+      if (!evs.some((e) => (!g.eventId || e.id === g.eventId) && (!g.kind || e.kind === g.kind))) err(`${where}: no water event matches this sighting goal`);
+    }
+    if (g.type === 'junk' && g.regionId && !regions[g.regionId]) err(`${where}: missing region "${g.regionId}"`);
     q.reward.items?.forEach((i) => needItem(i.item, where));
     q.reward.rumours?.forEach((r) => !rumours[r] && err(`${where}: missing rumour "${r}"`));
     q.reward.recipes?.forEach((r) => !recipes[r] && err(`${where}: missing recipe "${r}"`));
@@ -392,13 +413,16 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     }
     if (p.daily) {
       const slots = new Set(['moon', 'fish', 'place', 'phase']);
-      for (const t of [...p.daily.big, ...p.daily.small]) {
-        for (const m of t.matchAll(/\{(\w+)\}/g)) if (!slots.has(m[1].toLowerCase())) err(`${where} daily: unknown slot "{${m[1]}}" in "${t}"`);
+      const sets = S.dailyTemplates(p.daily);
+      for (const [, list] of sets) {
+        for (const t of list) for (const m of t.matchAll(/\{(\w+)\}/g)) if (!slots.has(m[1].toLowerCase())) err(`${where} daily: unknown slot "{${m[1]}}" in "${t}"`);
       }
       // A day must always have something to say, with no kind caught yet.
-      for (const [tide, list] of [['big', p.daily.big], ['small', p.daily.small]] as const) {
-        if (!list.some((t) => !/\{(fish|place)\}/i.test(t))) err(`${where} daily: every ${tide}-tide line names a caught fish, so a player who has caught none hears nothing: add one that does not`);
+      for (const [tide, list] of sets) {
+        if (!list.some((t) => !/\{(fish|place)\}/i.test(t))) err(`${where} daily: every ${tide} line names a caught fish, so a player who has caught none hears nothing: add one that does not`);
       }
+      // Water lines are for a river: the person's region must have a water calendar.
+      if (p.daily.water && !regions[locations[p.locationId]?.regionId ?? '']?.water) err(`${where} daily: water lines, but the region has no flood pulse`);
     }
   }
   // Every museum wing has the curator's letter, sent once the wing is finished: it pays, and says the wing's clue.
@@ -469,6 +493,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (id && (kind === 'legend' || (kind === 'lost' && !['snapped', 'pulled', 'spooled', 'cut'].includes(id)))) {
         if (!legendaries[id]) err(`${where} cue ${cue}: unknown legend "${id}"`);
       } else if (kind === 'land' && id && !['new', 'small', 'large', 'trophy', 'record'].includes(id) && !legendaries[id]) needSpecies(id, `${where} cue ${cue}`);
+      else if (kind === 'event' && loc && !loc.events.some((e) => e.kind === id || e.id === id)) err(`${where} cue ${cue}: no water event of that kind or id happens here`);
     }
     if (!c.lines.land && !c.lines.arrive) issues.warnings.push(`${where}: no "land" or "arrive" lines, so it may never speak`);
   }

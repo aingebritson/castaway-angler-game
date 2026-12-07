@@ -209,15 +209,17 @@ describe('first port', () => {
     sellAllFish(s, ctx);
     expect(thought()).toEqual(['reais']);
     expect(town()).toEqual(['landing', 'market', 'tackle']);
+    expect(town()).not.toContain('bene');
     s.quests['raimundo-1'].state = 'done';
     expect(thought()).toEqual(['the-rio-board']);
-    expect(town()).toContain('board');
+    // Raimundo has watched you fish: the canoe, the board and Bené's porch open together. Luísa waits for the dawn trip.
+    expect(town()).toEqual(['bene', 'board', 'landing', 'market', 'tackle']);
+    acceptQuest(s, ctx, 'joelma-1');
+    expect(thought()).toEqual(['the-shop']);
+    acceptQuest(s, ctx, 'bene-1');
+    expect(thought()).toEqual(['do-you-eat-jaraqui']);
     s.quests['raimundo-2'] = { state: 'done', progress: 1 };
     expect(thought()).toEqual(['the-count']);
     expect(town()).toContain('prado');
-    expect(town()).not.toContain('bene');
-    s.quests['joelma-1'] = { state: 'done', progress: 1 };
-    expect(thought()).toEqual(['do-you-eat-jaraqui']);
-    expect(town()).toContain('bene');
   });
 });

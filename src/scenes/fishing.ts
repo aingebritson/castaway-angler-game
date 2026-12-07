@@ -770,7 +770,7 @@ export class Fishing {
       const x = ow ? clamp(fitX(this.fit, range(this.fx, lerp(ow.near[0], ow.far[0], k), lerp(ow.near[1], ow.far[1], k))), 0.06, 0.94) : range(this.fx, 0.2, 0.8);
       this.events.push({ def, x, d, age: 0, life: duration(def, this.fx), seed: this.fx.next() * 1000 });
       this.host.store.run(waterEventSeen, def.id);
-      if (this.phase !== 'fight') this.speak([`event:${def.kind}`]);
+      if (this.phase !== 'fight') this.speak([`event:${def.id}`, `event:${def.kind}`]);
     }
   }
 

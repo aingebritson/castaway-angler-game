@@ -118,6 +118,10 @@ describe('getting there', () => {
     expect(locationOpen(s, at(LOW), 'rio-lagoon')).toBe(false);
     expect(nextGoal(s, content)?.where).toBe('porto-mariua');
     expect(regionOpen(s, at(LOW), 'belize-cayes')).toBe(true);
+    // Raimundo sells his canoe only once he has watched you fish (raimundo-1).
+    buy(s, at(LOW), 'landing', 'canoe');
+    expect(locationOpen(s, at(LOW), 'rio-lagoon')).toBe(false);
+    s.quests['raimundo-1'] = { state: 'done', progress: 3 };
     buy(s, at(LOW), 'landing', 'canoe');
     expect(locationOpen(s, at(LOW), 'rio-lagoon')).toBe(true);
     expect(locationOpen(s, at(LOW), 'rapids')).toBe(false);

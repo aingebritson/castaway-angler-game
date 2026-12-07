@@ -531,6 +531,97 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Writing**: the lint gathers the list lines and `story.landed`. The new and reworded lines keep it at its baseline of 6 shared phrases and 1 repeated, all in Rio Negro text that package 10 rewrites.
     - **Art**: the `legend/<id>` portrait rule and prompt cover tier `legend` only, so Andy's pass stays at three.
 
+103. **Before package 10: the river's cast, the canoe and the daily word** (Andy's answers of 6 December 2026). His notes on the cast are directions, with freedom to adjust, as in entry 96. Package 10 writes them up as `research/rio-negro/story.md` and `research/rio-negro/people.md`, which supersede the sketches in improvement spec 14.
+    - **The cast**:
+        - **Seu Raimundo** has a strong sense of humour. He is lighthearted, friendly and gregarious, and keeps the game from getting too serious.
+        - **Joelma** is the best guide in the business, and she knows it, and so do her clients. They are very rich, and she has made herself rich too, at least by the standards of a small Amazon sport-fishing town.
+        - **Seu Bené** is warm, open and welcoming. His family is big, and he will make it a little bigger for anyone who shows a little kindness. Kindness is not common in the rich, cutthroat world of sport angling.
+        - **Dr Luísa Prado** could have been a standout academic and chose instead to be a tireless community organiser. She left home for her education and came back, because she cares about the people and the river.
+        - **Dona Socorro** is Bené's wife. She dislikes foreigners for what they represent, though she knows their money and angling tourism keep the town going. She is cold to outsiders, and warms slowly, only to people who show they care about the locals and not just the biggest catch.
+    - **Bené and Socorro share one house**: his open door and her closed one. The player eats at Bené's table long before Socorro speaks to them. Her errands are her warming, earned by what the player does for the town rather than for a trophy. Written so that her dislike is understood, not a caricature. Joelma, local and made rich by foreigners, is a third view in the same argument.
+    - **Raimundo rides in the canoe** by day at the river's canoe spots once the player has met him, with no fee. He goes home at dark, so night on the river is the castaway's alone.
+    - **The river's daily word** is Raimundo's: river and weather talk, with jokes.
+    - **The town has mixed roots**, Baré among them, as Barcelos and the upper Rio Negro are largely Indigenous country. One of the cast is plainly of Baré descent, written lightly and only from what sources support, with nothing invented about ceremony or belief. The themes in Andy's sketches (who the river and its fish are for, the money sport fishing brings and what it costs) get sources too: the dossier gains notes on the town's people, the sport-fishing economy and community fisheries management before the cast is written.
+    - Claude's calls, unless Andy objects:
+        - **The river's link to the list**: Bené's late father was the cook off the banana boat in 1953 who told the earlier castaway about Old Gold, mirroring Tobias's father.
+        - **Named fish**: one of Bené's, and one more chosen from the dossier.
+        - **Portuguese**: a sprinkling of words and names, never a whole sentence the player has to translate.
+        - **Letters** go both ways between the Cayes and the river.
+
+104. **The Rio Negro rewritten, with Old Gold (work package 10, 7 December 2026).** Built as spec section 14 says, with entry 103's cast and the departures below. The story brief and the voice sheets are `research/rio-negro/story.md` and `research/rio-negro/people.md`. The dossier gains a section on the town's people, money and fisheries, with its sources. Errand goals are in `src/state/actions.ts`, letters in `src/state/talk.ts`, and the tests in `tests/river.test.ts`.
+    - **The cast as written**:
+        - **Seu Raimundo** calls the castaway "Belize", runs the morning news as Rádio Raimundo, and has a joke for everything except the boto.
+        - **Joelma** owns the Casa do Pescador and prices everything in reais, out loud.
+        - **Seu Bené** talks in dates and meals, and his table seats fourteen.
+        - **Luísa Prado** is Baré on her mother's side, with two sourced Nheengatu words (*purãga ara*, *katu*) and nothing about ceremony or belief. She left a doctorate in its third year, so she is Luísa Prado, not Dr: a departure from entry 103 that follows Andy's note ("could have been a standout academic"). The hotspot is labelled "Luísa Prado", and Raimundo calls her Doutora to annoy her.
+        - **Dona Socorro** sells fish at the floating market and buys the castaway's without looking at them. Her three errands warm her to a chair at her table.
+    - **22 errands, none of them a Cayes shape** (spec 14):
+
+      | Person | Errands |
+      | --- | --- |
+      | Raimundo (6) | three fish at the waterfront, two at dawn in the channel, a butterfly peacock at the fallen tree, a fish the boto takes, two at the rapids, two in the igapó: all with him aboard |
+      | Joelma (4) | a butterfly peacock on her prop bait; all three peacock bass in one local day; a 60 cm speckled peacock on a popper; a piraíba in the channel |
+      | Bené (6) | three jaraqui; four fish of three kinds for Sunday lunch; two speckled peacock for the small ones; one fish of 80 cm for the Cardinal's supper (the Cardinal is a team at the town's ornamental fish festival); four jauari fruit; a 60 cm tambaqui for his eightieth |
+      | Prado (3) | the pirarucu count, four sightings of the rollers at the lagoon; three speckled peacock from three different waters; 400 reais for the ice machine |
+      | Socorro (3) | three pieces of rubbish out of the river; four fish no better than average; two fish on the bamboo rod |
+
+        - New goal fields: `with` (a companion aboard), `lure`, `rod`, `distinctZones`, `regionId` and `maxGrade` on catch goals, and `kinds` on `deliverFish`. New goals: `taken`, `slam`, `sight`, `junk`, `pay`. The test checks that no two river errands share a shape.
+        - Gates: the canoe is for sale after raimundo-1 and the riverboat after raimundo-4. Bené's door opens after raimundo-1 and Prado's after raimundo-2.
+        - **Raimundo watches first**: he will not sell the canoe until he has watched three fish landed. Spec 14 said "not a harbourmaster who watches you fish". He does watch, from the canoe beside you, and the castaway's thought makes it his joke on Alvarez's rule. After that he is a companion, as the spec asks.
+    - **Raimundo in the canoe**: a companion at all five river spots at dawn, day and dusk, once met. He goes home at dark.
+        - Each spot has lines for the water events that happen there.
+        - New companion cue `event:<event id>`, said before the event kind's own cue. The igapó's fruit fall is of kind `boil` and needed lines of its own.
+        - The validator checks that a cue's event happens at that spot.
+        - He has lines for Old Gold hooked, landed and lost at the lagoon, and for the Neighbour and the Dentist landed.
+    - **The daily word** is Rádio Raimundo. It is picked by where the river's water stands this month (`Person.daily.water`), not by the moon.
+    - **Remarks and topics**: 13 to 15 remarks and 5 or 6 topics each, including five remarks on Old Gold per person.
+    - **The cook**: Bené's topic "The cook off a banana boat" opens once bene-1 is done and the list has told of the gold fish.
+        - His father Zé cooked on the banana boats from 1950 and came home on 14 June 1955.
+        - The topic sets the flag `the-cook`, which brings a thought and Tobias's letter.
+        - **Added (Andy to confirm)**: Tobias was five in 1953 and remembers the cook coming to the raft with a parrot that swore in Spanish.
+    - **Old Gold**, a 95 cm speckled peacock bass. He can be kept, as the kind is not protected.
+        - Clues: *where* from raimundo-3, *when* from bene-3, *bait* from joelma-3, and *season* from prado-2, her census of where the big ones lie (spec 13.3). Castillo's wing letter no longer carries a clue: Tobias visits the wing instead.
+        - Signs: a boil under the fallen tree at dawn, day or dusk (teaches *where*); a noon jump (*when*); a crowded shadow in the open lagoon at falling and low water (*season*); a follow on the lure (*bait*); and a take.
+        - **Departure**: his signs come by daylight only, not at any hour as the legend test in spec 16.1 has it, because a peacock bass feeds by day. The test asks for a sign within 10 minutes at dawn, day or dusk, in any month.
+        - With everything holding he is hooked in about 7 minutes of fishing in season (September to November), and in about 133 out of it.
+        - **His fight**: stamina ×2.5; a run, jumps, a dive into the fallen tree on the right (pull ×1.5) to steer him out of, and a last dive (pull ×0.8).
+            - On the river master popper rig he is landed 94% of the time in about 87 s when steered, and 37% when not. On the skipper's popper rig the rate is 75%, and he spools it about a fifth of the time.
+            - The tree dive first came halfway through the fight. Unsteered, that let him be landed only 3% of the time, so it moved later.
+    - **Named fish**, both from people:
+
+      | Fish | Kind | Where | Bait | Told by | Fight |
+      | --- | --- | --- | --- | --- | --- |
+      | The Neighbour | tambaqui, 100 cm | under the jauari palm at the igapó's forest edge, when the forest is flooded | jauari fruit | Bené (bene-5) | pull ×0.5: on the skipper's fruit rig 95% in about 42 s steered, 2% not, as he makes for the timber |
+      | The Dentist | payara, 105 cm | the plunge pool below the rapids | live sardinha | Joelma's topic | pull ×0.8: on the skipper's live rig 100% in about 17 s |
+
+        - The Neighbour's pull went from ×0.8 to ×0.6 to ×0.5, because he kept spooling the skipper's rig.
+    - **Letters both ways** gain `after` (days in the post). A letter is posted the first time its conditions hold, as `mail` in the save, and delivered at a town once the days have passed, one per action.
+
+      | Letter | When it is posted | Days |
+      | --- | --- | --- |
+      | `alvarez-reply` | bene-1 done | 3 |
+      | `delphine-river` | the first fish sold on the river | 3 |
+      | `marisol-river` | a fish taken by the boto | 2 |
+      | `reyes-river` | prado-1 done | 2 |
+      | `tobias-cook` | the cook flag | 2 |
+      | `tobias-gold` | Old Gold landed (with Delphine's postscript) | 2 |
+
+        - Castillo's wing letter is rewritten, so all six Cayes people write to the river.
+    - **20 river thoughts**: the arrival, the five introductions, the beats as they come, Old Gold's stages, and leaving. The ones about Old Gold do not name him, since they can hold before his name is known.
+    - **The writing lint is strict** (`WRITING_STRICT`). It fails on shared phrases, repeats, names shown too early, errands outside 60–200 words, and a new check: beats over two sentences or 35 words (rule 8).
+        - All three regions are clean on every count, down from entry 102's 6 shared phrases and 1 repeat.
+        - 16 older beats on the island and in the Cayes were folded to two sentences.
+        - The river voyage is trimmed, and "nine days" is dropped as unsourced.
+        - A companion cue naming a legend now counts his name as known.
+    - **The voice test** (spec 16.4):
+        - The river alone: 93.2%, lowest Raimundo at 89.7%.
+        - Both towns, 1,045 lines in two halves: 91.8%, lowest Bené at 81.2%. 11 Rio lines were taken for Cayes speakers. They were rewritten, and a retest got 10 of the 11 right. The eleventh, Joelma's, was rewritten again, and in a 40-line blind retest it was right, with no line taken for the other town (36 of 40 overall).
+        - One Cayes line, a Tobias companion line, was taken for Raimundo in the first retest. That direction is outside the acceptance, and the line is unchanged.
+    - **Old saves**: save version 6. The river's errands are rewritten under the old ids, so a v5 save drops its river quest records and those people's offer and done marks. The fish, gear, coins, clues, flags and the canoe it earned all stay. The player starts the river's errands again, and the people still know them.
+    - **Fixed in the playtest**:
+        - The `the-rio-board` thought said the canoe was sold at raimundo-1. The sale is now its own thought, `the-canoe`, on holding the canoe.
+        - Socorro's meeting said she weighed and paid. She only looks at the fish now.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -552,4 +643,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - The Cayes (entry 97): errand goals `sell`, `orders`, `lose` and `heard`; `donate` gains `speciesId` and `regionId`; `catchAny.moon`; `deliverFish.to` with `Quest.handover`. `Remark.unless`, `Topic.reward`, `Person.ready` (the line when an errand is ready to report), `Person.daily` (`big`, `small`, `rumour`, `rumourEvery`), `Shop.stock.requiresQuest`. Items `ships-bell` and `tobacco-tin`. Counters `trip:`, `catch:`, `landed:`, `lost:` and `lostBig`. Save: `people[id].daily` { day, line }, with no version bump.
 - The fishing moment (entry 98): `Location.events` (`WaterEvent`: id, kind, zone, when, every, lasts, boost, first, sources), `Location.takers` (`Taker`: speciesId, zones, phases, preyCm, perS, sources), `Zone.structure`, `scene.openWater`; `Species.fight.seeksCover`; `Occurrence.minCm`; `balance.power.autoLandRarities`; `balance.fight` gains `hold`, `holdFrom`, `holdUntil`, `steer`, `steerStrain`, `coverAt`, `coverS`, `coverDrift`. `Companion` (new, `content/companions.json`): id, personId, locationId, zones, phases, when, lines by cue.
 - The story spine (entry 102): `Legendary.tier` (`legend` or `named`, default `legend`), `Legendary.list` (order, line, heard); a legend spawn's empty `phases`, `months` or `rig` means any; `story.landed`, with `keep` and `kept` optional; clue `sourceQuestId` may be `page:<id>` or `person:<id>`; `Page.clues`; `Item.reads` (`list`); companion cues `legend:<id>`, `land:<legend id>` and `lost:<id>`. Counter `landed:<legend>:<person>`.
+- The Rio Negro (entry 104): errand goals `taken`, `slam`, `sight`, `junk` and `pay`; catch goals gain `with`, `lure`, `rod`, `distinctZones`, `regionId` and `maxGrade`; `deliverFish.kinds`. `Letter.after` (days in the post). `Person.daily.water` (lines by water level, instead of `big` and `small`). Companion cue `event:<event id>`. Save version 6 adds `mail` (when each delayed letter was posted).
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

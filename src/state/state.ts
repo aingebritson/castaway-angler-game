@@ -6,7 +6,7 @@ import type { Grade } from '../sim/catch';
 import type { NodeSave, TrapSave } from '../sim/world';
 import { inferObs } from './known';
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 export interface KeptFish {
   uid: number;
@@ -105,8 +105,10 @@ export interface RackSlot {
 export interface QuestSave {
   state: 'active' | 'ready' | 'done';
   progress: number;
-  /** Species already counted toward a "distinct" goal. */
+  /** Species (or places, for `distinctZones`) already counted toward a "distinct" goal. */
   seen?: string[];
+  /** The local day a slam is being fished on. */
+  day?: string;
 }
 
 export interface OrderSave {
@@ -180,6 +182,8 @@ export interface GameState {
   people: Record<string, PersonSave>;
   /** Letters delivered (and read: the card opens on delivery), by id. */
   letters: Record<string, { at: number }>;
+  /** A letter that takes time in the post: when its conditions were first seen to hold. */
+  mail?: Record<string, number>;
   /** When the player last left, and last came back to, each region. */
   trips: Record<string, { leftAt?: number; backAt?: number }>;
   settings: { sound: boolean; haptics: boolean };
@@ -276,6 +280,16 @@ const MIGRATIONS: Record<number, Migration> = {
       letters[`wing-${region}`] ??= { at };
       castillo.heard.push(`remark:party-${region}`);
     }
+  },
+  5: (s) => {
+    // Package 10 rewrote the river's errands under the same ids (decisions entry 104). A save from before
+    // starts them again; what it earned stays (fish, gear, coins, clues, the canoe), and the people still
+    // know the player.
+    const RIVER = ['raimundo', 'joelma', 'bene', 'prado', 'socorro'];
+    const quests = (s.quests ?? {}) as Record<string, QuestSave>;
+    for (const id of Object.keys(quests)) if (RIVER.some((p) => id.startsWith(`${p}-`))) delete quests[id];
+    const people = (s.people ?? {}) as Record<string, PersonSave>;
+    for (const p of RIVER) if (people[p]) people[p].heard = people[p].heard.filter((k) => !/^(offer|done):/.test(k));
   },
 };
 

@@ -506,7 +506,7 @@
     "id": "old-gold",
     "speciesId": "cichla-temensis",
     "name": "Old Gold",
-    "lore": "A speckled peacock bass in his gold: the spots long gone, three bars as dark as charcoal, a hump on his head like a closed fist. Every low water the guides at Barcelos swear he has boiled under the fallen tree at the mouth of the lagoon, and every low water somebody's popper comes back with the hooks straightened.",
+    "lore": "A speckled peacock bass in his gold: the spots long gone, three bars as dark as charcoal, a hump on his head like a closed fist. Every low water the guides at Porto Mariuá swear he has boiled under the fallen tree at the mouth of the lagoon, and every low water somebody’s popper comes back with the hooks straightened.",
     "lengthCm": 95,
     "spawn": {
       "locationId": "rio-lagoon",
@@ -543,16 +543,205 @@
       {
         "dimension": "season",
         "text": "As the water drops and then lies low, September to November, when the lagoon is cut off and crowded.",
-        "sourceQuestId": "museum:rio-negro"
+        "sourceQuestId": "prado-2"
       }
     ],
     "fight": {
-      "staminaMult": 2.5
+      "staminaMult": 2.5,
+      "phases": [
+        {
+          "archetype": "runner",
+          "until": 0.72,
+          "say": "He has the popper and he’s going, straight for the deep water under the tree."
+        },
+        {
+          "archetype": "jumper",
+          "until": 0.45,
+          "say": "Up he comes, all gold, shaking the popper like a dog with a rag."
+        },
+        {
+          "archetype": "bulldog",
+          "until": 0.15,
+          "cover": {
+            "side": "right",
+            "kind": "timber",
+            "pull": 1.5
+          },
+          "say": "He’s turned into the branches of the fallen tree. Steer him out before the line wraps."
+        },
+        {
+          "archetype": "bulldog",
+          "until": 0,
+          "energy": 0.3,
+          "cover": {
+            "side": "right",
+            "kind": "timber",
+            "pull": 0.8
+          },
+          "say": "One more dive for the tree, out of nowhere."
+        }
+      ]
     },
     "list": {
       "order": 3,
       "heard": true,
       "line": "Gold fish, fist on the head. River like coffee, somewhere in Brazil. A cook off a banana boat, '53. Never went."
+    },
+    "signs": [
+      {
+        "id": "boil",
+        "kind": "swirl",
+        "zone": "lagoon-mouth",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.1,
+        "first": [
+          "Under the dead tree lying across the lagoon mouth, the water bulged, then broke open in a swirl as wide as the canoe.",
+          "Something gold turned over in it, slow as a door closing, and was gone."
+        ],
+        "teaches": "where",
+        "taught": "Deep water under the fallen tree, where the lagoon meets the river. That is his house."
+      },
+      {
+        "id": "noon",
+        "kind": "jump",
+        "zone": "lagoon-mouth",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "day"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.06,
+        "first": [
+          "At midday, with the sun straight overhead and every other fish asleep, something came half out of the water at the mouth.",
+          "It fell back like a bucket dropped down a well."
+        ],
+        "teaches": "when",
+        "taught": "Midday, with the sun high and nobody else out. That is when he feeds."
+      },
+      {
+        "id": "crowded",
+        "kind": "shadow",
+        "zone": "open-lagoon",
+        "when": [
+          [
+            {
+              "type": "water",
+              "levels": [
+                "falling",
+                "low"
+              ]
+            },
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.08,
+        "first": [
+          "A bar of white sand had shut the lagoon off from the river, and the water inside was dark with fish.",
+          "Among the shadows was one far bigger than the rest, with a hump on its head like a closed fist."
+        ],
+        "teaches": "season",
+        "taught": "Low water, the lagoon shut off and crowded, and him among them. This is his season."
+      },
+      {
+        "id": "follow",
+        "kind": "follow",
+        "zone": "lagoon-mouth",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.3,
+        "first": [
+          "Behind the lure came a gold shape with three dark bars and a head like a fist, close enough to touch.",
+          "It followed the lure right up to the canoe, looked at me, and turned away unhurried."
+        ],
+        "teaches": "bait",
+        "taught": "It was the noise he came up for. A popper, loud across the top: he wants a racket."
+      },
+      {
+        "id": "takes",
+        "kind": "takes",
+        "zone": "lagoon-mouth",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.2,
+        "first": [
+          "The {fish} was halfway in when the water beneath it opened like a trapdoor.",
+          "The line came back with half a fish on it and the hook pulled straight. Something gold sank back toward the tree."
+        ]
+      }
+    ],
+    "story": {
+      "lost": [
+        [
+          "He came up once beside the canoe before the hooks went: gold all over, three bars like charcoal, and the hump on his head like a fist.",
+          "Both hooks came back opened out. Now I know how the surgeon from Houston felt."
+        ],
+        [
+          "Into the tree again, and the tree kept him.",
+          "Raimundo says the tree is on his side. I am starting to agree."
+        ],
+        [
+          "By now I have his pattern: the run, the dive into the branches, the jumps, and the last dive when I think it is over.",
+          "Next time I get him clear of the branches sooner, and keep him clear."
+        ]
+      ],
+      "landed": "Two old tears at the corner of his jaw, healed white, where somebody’s hooks were straightened.",
+      "keep": "Keep him, and he hangs on the wall in his gold, and the guides stop swearing about the fallen tree.",
+      "release": "Let him go, and his length goes on a plaque. Next low water somebody’s popper comes back straightened, and the story goes on.",
+      "kept": [
+        "A cook told a man on a raft about him in 1953, and the man wrote him down and never came. I came.",
+        "The lagoon mouth is only a fallen tree now. Bené says it always was."
+      ],
+      "released": [
+        "I held him by the tree until he could breathe on his own, and he went back under the branches as if I had interrupted his lunch.",
+        "The third line on the list is done. I think the man on the raft would have let him go too, and laughed."
+      ],
+      "again": [
+        "Old Gold again, with my hook’s mark beside the old ones.",
+        "He slid back beneath the tree. We are on speaking terms now."
+      ]
     }
   },
   {
@@ -805,6 +994,122 @@
       "again": [
         "The Harbourmaster again, with one more hook in his lip, and it is mine.",
         "Back he goes. I have paid my mooring fee."
+      ]
+    }
+  },
+  {
+    "id": "the-neighbour",
+    "speciesId": "colossoma-macropomum",
+    "tier": "named",
+    "name": "The Neighbour",
+    "lore": "A tambaqui as big as a pig under the jauari palm where Bené’s old house stood, at the edge of the flooded forest. He has eaten the fruit off that palm every high water for as long as Bené’s grandchildren can remember, and they named him.",
+    "lengthCm": 100,
+    "spawn": {
+      "locationId": "igapo",
+      "zone": "forest-edge",
+      "phases": [],
+      "months": [],
+      "rig": [
+        "fruit"
+      ],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "Under the jauari palm at the forest edge, where Bené’s old house stood, when the forest is flooded.",
+        "sourceQuestId": "bene-5"
+      },
+      {
+        "dimension": "bait",
+        "text": "A jauari fruit: he has eaten them off that palm all his life.",
+        "sourceQuestId": "bene-5"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5,
+      "pullMult": 0.5
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "The Neighbour took the fruit, rolled over once like a barrel, and the line went slack.",
+          "I think he was only being polite."
+        ]
+      ],
+      "landed": "Broad and dark as a cooking pot, with teeth like a person’s and a belly full of jauari.",
+      "keep": "Keep him, and the palm by Bené’s old house drops its fruit for nobody.",
+      "release": "Let him go, and he goes back under the palm to wait for the next fruit, as he always has.",
+      "kept": [
+        "The Neighbour, on the wall. I have not told the children.",
+        "Bené said something about a long life, and then said it again."
+      ],
+      "released": [
+        "He sank back under the palm without a backward look, the way a neighbour goes home.",
+        "The fruit is still falling. He will be there for it."
+      ],
+      "again": [
+        "The Neighbour again, no more surprised than last time.",
+        "Back under the palm he went. He knows the way."
+      ]
+    }
+  },
+  {
+    "id": "the-dentist",
+    "speciesId": "hydrolycus-armatus",
+    "tier": "named",
+    "name": "The Dentist",
+    "lore": "A payara in the plunge pool below the rapids, with fangs as long as a finger. A dentist from Rio lost three lures to him in one morning, and Joelma’s clients have called him the Dentist ever since.",
+    "lengthCm": 105,
+    "spawn": {
+      "locationId": "rapids",
+      "zone": "plunge-pool",
+      "phases": [],
+      "months": [],
+      "rig": [
+        "livefish"
+      ],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "In the plunge pool below the rapids.",
+        "sourceQuestId": "person:joelma"
+      },
+      {
+        "dimension": "bait",
+        "text": "A live sardinha. Lures he only laughs at.",
+        "sourceQuestId": "person:joelma"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5,
+      "pullMult": 0.8
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "The Dentist came out of the plunge pool in one long silver leap and bit through the line on the way down.",
+          "I saw both fangs from the boat."
+        ]
+      ],
+      "landed": "Two fangs in his lower jaw as long as my finger, fitting into holes in his upper lip, and a look of professional interest.",
+      "keep": "Keep him, and Joelma’s client gets the jaw for the wall of his surgery.",
+      "release": "Put him back, and the plunge pool keeps its Dentist, booked three clients deep for next season.",
+      "kept": [
+        "The Dentist, on the wall, smiling at nobody in particular.",
+        "Joelma has told her client already. He wants a photograph of the teeth."
+      ],
+      "released": [
+        "He went back into the white water like a knife into a drawer.",
+        "The plunge pool is open for appointments."
+      ],
+      "again": [
+        "The Dentist again. He remembered me, I think, and was not impressed.",
+        "Into the rapids again. Same time next season."
       ]
     }
   }

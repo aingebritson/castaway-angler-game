@@ -531,12 +531,23 @@ export const Legendary = z.object({
 });
 
 const QuestGoal = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('catch'), speciesId: id, count: z.number().int().positive().default(1), minCm: z.number().optional(), phase: z.enum(PHASES).optional(), locationId: id.optional() }),
-  /** `moon`: only on these moons (0 new to 4 full and back), as a legend's spawn has them. */
-  z.object({ type: z.literal('catchAny'), count: z.number().int().positive(), distinct: z.boolean().default(false), locationId: id.optional(), phase: z.enum(PHASES).optional(), grade: z.string().optional(), moon: z.array(z.number().int().min(0).max(7)).min(1).optional() }),
+  /**
+   * `with`: only fish landed with that person in the boat (a companion here now). `lure` and `rod`: on that
+   * lure, or that rod. `distinctZones`: each one from a zone not yet counted.
+   */
+  z.object({
+    type: z.literal('catch'), speciesId: id, count: z.number().int().positive().default(1), minCm: z.number().optional(), phase: z.enum(PHASES).optional(), locationId: id.optional(),
+    with: id.optional(), lure: id.optional(), rod: id.optional(), distinctZones: z.boolean().optional(),
+  }),
+  /** `moon`: only on these moons (0 new to 4 full and back), as a legend's spawn has them. `grade` is the least, `maxGrade` the most. */
+  z.object({
+    type: z.literal('catchAny'), count: z.number().int().positive(), distinct: z.boolean().default(false), locationId: id.optional(), regionId: id.optional(), phase: z.enum(PHASES).optional(),
+    grade: z.string().optional(), maxGrade: z.string().optional(), moon: z.array(z.number().int().min(0).max(7)).min(1).optional(), with: id.optional(),
+    lure: id.optional(), rod: id.optional(),
+  }),
   z.object({ type: z.literal('deliver'), item: id, qty: z.number().int().positive() }),
   /** With `to`, the fish goes to another person: it changes hands when the player next opens them, and the errand's `handover` scene plays there. */
-  z.object({ type: z.literal('deliverFish'), speciesId: id.optional(), count: z.number().int().positive(), minCm: z.number().optional(), to: id.optional() }),
+  z.object({ type: z.literal('deliverFish'), speciesId: id.optional(), count: z.number().int().positive(), minCm: z.number().optional(), to: id.optional(), /** At least this many kinds among them. */ kinds: z.number().int().min(2).optional() }),
   z.object({ type: z.literal('release'), speciesId: id, count: z.number().int().positive() }),
   z.object({ type: z.literal('have'), item: id }),
   z.object({ type: z.literal('visit'), locationId: id }),
@@ -554,6 +565,16 @@ const QuestGoal = z.discriminatedUnion('type', [
   z.object({ type: z.literal('lose'), count: z.number().int().positive(), locationId: id.optional(), minCm: z.number().optional() }),
   /** The player has asked another person about a topic. */
   z.object({ type: z.literal('heard'), personId: id, topic: id }),
+  /** Fish taken off the line by a predator (`takerId`, or any) while the errand runs; `with` as for `catch`. */
+  z.object({ type: z.literal('taken'), count: z.number().int().positive().default(1), takerId: id.optional(), with: id.optional() }),
+  /** Every one of these kinds landed within one local day, while the errand runs. */
+  z.object({ type: z.literal('slam'), speciesIds: z.array(id).min(2) }),
+  /** Water events seen while the errand runs: every sighting counts, not only the first. */
+  z.object({ type: z.literal('sight'), count: z.number().int().positive(), kind: z.string().optional(), eventId: id.optional(), locationId: id.optional() }),
+  /** Rubbish brought up on the line while the errand runs, in a region or anywhere. */
+  z.object({ type: z.literal('junk'), count: z.number().int().positive(), regionId: id.optional() }),
+  /** Coins put toward something, paid on handing in. */
+  z.object({ type: z.literal('pay'), coins: z.number().int().positive() }),
 ]);
 
 const Reward = z.object({
@@ -623,14 +644,21 @@ export const Topic = z.object({
  */
 export const Daily = z.object({
   /** On the big tides, around the new and the full moon. */
-  big: z.array(z.string().min(10)).min(1),
+  big: z.array(z.string().min(10)).min(1).optional(),
   /** On the small tides, around the half moons. */
-  small: z.array(z.string().min(10)).min(1),
+  small: z.array(z.string().min(10)).min(1).optional(),
+  /** On a river, by where the water stands this month: used instead of the tides. */
+  water: z.object({
+    rising: z.array(z.string().min(10)).min(1),
+    high: z.array(z.string().min(10)).min(1),
+    falling: z.array(z.string().min(10)).min(1),
+    low: z.array(z.string().min(10)).min(1),
+  }).optional(),
   /** Said before a rumour not yet heard, on the days he has one. The rumour's own words follow. */
   rumour: z.array(z.string().min(10)).min(1),
   /** One day in this many carries a rumour. */
   rumourEvery: z.number().int().min(2).default(3),
-});
+}).refine((d) => !!d.water || (!!d.big && !!d.small), { message: 'a daily word needs big and small tide lines, or water lines' });
 
 export const Quest = z.object({
   id,
@@ -670,10 +698,11 @@ export const Person = z.object({
  * What a companion can react to while the player fishes (spec section 11.5):
  * arrive, wait, cast:long, bite:missed, land, land:new, land:<grade>,
  * land:<species id>, lost, lost:<snapped|pulled|spooled|cut>, taken,
- * event:<water event kind>, legend. A legend's own: legend:<id> as he is
- * hooked, land:<id> as he comes in, lost:<id> as he goes.
+ * event:<water event kind>, event:<water event id> (said before the kind's
+ * line, for an event that needs its own words), legend. A legend's own:
+ * legend:<id> as he is hooked, land:<id> as he comes in, lost:<id> as he goes.
  */
-export const COMPANION_CUES = /^(arrive|wait|cast:long|bite:missed|land|land:new|land:(small|large|trophy|record)|land:[a-z0-9-]+|lost|lost:[a-z0-9-]+|taken|event:(birds|boil|tailing|school|rollers|nervous)|legend|legend:[a-z0-9-]+)$/;
+export const COMPANION_CUES = /^(arrive|wait|cast:long|bite:missed|land|land:new|land:(small|large|trophy|record)|land:[a-z0-9-]+|lost|lost:[a-z0-9-]+|taken|event:[a-z0-9-]+|legend|legend:[a-z0-9-]+)$/;
 
 /**
  * A person who keeps the player company in a fishing scene, speaking in short
@@ -700,6 +729,8 @@ export const Letter = z.object({
   when: z.array(z.array(LessonCond)).min(1),
   scene: Scene,
   reward: Reward.optional(),
+  /** Days in the post: it arrives this long after its conditions first hold (seen from a town). */
+  after: z.number().positive().optional(),
 });
 
 export const Shop = z.object({
@@ -825,6 +856,15 @@ export type Scene = z.infer<typeof Scene>;
 export type Remark = z.infer<typeof Remark>;
 export type Topic = z.infer<typeof Topic>;
 export type Daily = z.infer<typeof Daily>;
+
+/** Every template in a daily word, by name: the tides, or the water levels. For checks that read them all. */
+export function dailyTemplates(daily: Daily): [string, string[]][] {
+  const out: [string, string[]][] = [];
+  if (daily.big) out.push(['big', daily.big]);
+  if (daily.small) out.push(['small', daily.small]);
+  if (daily.water) for (const [level, list] of Object.entries(daily.water)) out.push([level, list]);
+  return out;
+}
 export type Letter = z.infer<typeof Letter>;
 export type Shop = z.infer<typeof Shop>;
 export type Balance = z.infer<typeof Balance>;

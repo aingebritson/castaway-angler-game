@@ -187,5 +187,364 @@
         "Same reef, same fish, same old man watching. Go again, boy."
       ]
     }
+  },
+  {
+    "id": "raimundo-mariua-waterfront",
+    "personId": "raimundo",
+    "locationId": "mariua-waterfront",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "lines": {
+      "arrive": [
+        "I’ll sit here on the planks. You fish, Belize; I’ll criticise.",
+        "Pois é, the waterfront. Watch for the boto; he watches for you."
+      ],
+      "wait": [
+        "Patience, Belize. The fish are discussing you.",
+        "Rádio Raimundo, live from the canoe: nothing is happening. Back after the break.",
+        "My grandson would be on his phone by now. You’re doing very well.",
+        "Ali, the branch! No, the other branch."
+      ],
+      "cast:long": [
+        "Ê, Belize! Did you want to fish, or visit Colombia?",
+        "Beautiful cast. Wasted on that water, but beautiful."
+      ],
+      "bite:missed": [
+        "Too soon! Or too late, one of the two.",
+        "He’ll tell all his friends about that one."
+      ],
+      "land": [
+        "Who taught you? Don’t say Joelma.",
+        "Into the canoe. Mind my coffee.",
+        "Pois é, a fish! Rádio Raimundo will hear of this."
+      ],
+      "land:new": [
+        "A new one! Look at its face; it’s as surprised as you are.",
+        "Never caught one of those? Now you’ll never stop talking about it."
+      ],
+      "land:large": [
+        "Ê, that’s a fish! Half the canoe, well, a third.",
+        "Good fish. Tonight, at the bar, it’ll be bigger."
+      ],
+      "land:trophy": [
+        "My heart, Belize! Joelma will want a photograph.",
+        "That one goes on Rádio Raimundo tomorrow, first thing."
+      ],
+      "land:serrasalmus-rhombeus": [
+        "Piranha. Mind your fingers; I need mine for pointing."
+      ],
+      "land:cichla-temensis": [
+        "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
+      ],
+      "land:semaprochilodus-insignis": [
+        "Jaraqui! Bené will be pleased; Bené is always pleased."
+      ],
+      "lost": [
+        "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
+        "That one gets longer each time I tell it, and I’m telling it tonight."
+      ],
+      "taken": [
+        "The boto, you see? Thief!",
+        "There goes the boto, with your fish and my reputation."
+      ],
+      "event:boil": [
+        "Ali, ali, there, where it boiled! No, the other boil."
+      ],
+      "event:nervous": [
+        "Something’s chasing them. Something bigger than both of us, Belize."
+      ]
+    }
+  },
+  {
+    "id": "raimundo-rio-channel",
+    "personId": "raimundo",
+    "locationId": "rio-channel",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "lines": {
+      "arrive": [
+        "The main river, Belize. Ali, the edge, where the dark water meets the darker water.",
+        "Mind the sandbars. They move, and they don’t tell anybody."
+      ],
+      "wait": [
+        "Patience, Belize. The fish are discussing you.",
+        "Rádio Raimundo, live from the canoe: nothing is happening. Back after the break.",
+        "My grandson would be on his phone by now. You’re doing very well.",
+        "Ali, the branch! No, the other branch."
+      ],
+      "cast:long": [
+        "Ê, Belize! Did you want to fish, or visit Colombia?",
+        "Beautiful cast. Wasted on that water, but beautiful."
+      ],
+      "bite:missed": [
+        "Too soon! Or too late, one of the two.",
+        "He’ll tell all his friends about that one."
+      ],
+      "land": [
+        "Who taught you? Don’t say Joelma.",
+        "Into the canoe. Mind my coffee.",
+        "Pois é, a fish! Rádio Raimundo will hear of this."
+      ],
+      "land:new": [
+        "A new one! Look at its face; it’s as surprised as you are.",
+        "Never caught one of those? Now you’ll never stop talking about it."
+      ],
+      "land:large": [
+        "Ê, that’s a fish! Half the canoe, well, a third.",
+        "Good fish. Tonight, at the bar, it’ll be bigger."
+      ],
+      "land:trophy": [
+        "My heart, Belize! Joelma will want a photograph.",
+        "That one goes on Rádio Raimundo tomorrow, first thing."
+      ],
+      "land:serrasalmus-rhombeus": [
+        "Piranha. Mind your fingers; I need mine for pointing."
+      ],
+      "land:cichla-temensis": [
+        "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
+      ],
+      "land:semaprochilodus-insignis": [
+        "Jaraqui! Bené will be pleased; Bené is always pleased."
+      ],
+      "lost": [
+        "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
+        "That one gets longer each time I tell it, and I’m telling it tonight."
+      ],
+      "taken": [
+        "The boto, you see? Thief!",
+        "There goes the boto, with your fish and my reputation."
+      ],
+      "event:boil": [
+        "Ali, ali, there, where it boiled! No, the other boil."
+      ],
+      "event:school": [
+        "Fruit falling, fish eating. The whole forest is a restaurant today."
+      ]
+    }
+  },
+  {
+    "id": "raimundo-rio-lagoon",
+    "personId": "raimundo",
+    "locationId": "rio-lagoon",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "lines": {
+      "arrive": [
+        "Quiet now. The lagoon hears everything, like my sister.",
+        "Ali, the lagoon mouth, the old tree. No, the other one; everybody looks at the wrong one."
+      ],
+      "wait": [
+        "Patience, Belize. The fish are discussing you.",
+        "Rádio Raimundo, live from the canoe: nothing is happening. Back after the break.",
+        "My grandson would be on his phone by now. You’re doing very well.",
+        "Ali, the branch! No, the other branch."
+      ],
+      "cast:long": [
+        "Ê, Belize! Did you want to fish, or visit Colombia?",
+        "Beautiful cast. Wasted on that water, but beautiful."
+      ],
+      "bite:missed": [
+        "Too soon! Or too late, one of the two.",
+        "He’ll tell all his friends about that one."
+      ],
+      "land": [
+        "Who taught you? Don’t say Joelma.",
+        "Into the canoe. Mind my coffee.",
+        "Pois é, a fish! Rádio Raimundo will hear of this."
+      ],
+      "land:new": [
+        "A new one! Look at its face; it’s as surprised as you are.",
+        "Never caught one of those? Now you’ll never stop talking about it."
+      ],
+      "land:large": [
+        "Ê, that’s a fish! Half the canoe, well, a third.",
+        "Good fish. Tonight, at the bar, it’ll be bigger."
+      ],
+      "land:trophy": [
+        "My heart, Belize! Joelma will want a photograph.",
+        "That one goes on Rádio Raimundo tomorrow, first thing."
+      ],
+      "land:serrasalmus-rhombeus": [
+        "Piranha. Mind your fingers; I need mine for pointing."
+      ],
+      "land:cichla-temensis": [
+        "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
+      ],
+      "land:semaprochilodus-insignis": [
+        "Jaraqui! Bené will be pleased; Bené is always pleased."
+      ],
+      "lost": [
+        "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
+        "That one gets longer each time I tell it, and I’m telling it tonight."
+      ],
+      "taken": [
+        "The boto, you see? Thief!",
+        "There goes the boto, with your fish and my reputation."
+      ],
+      "event:boil": [
+        "Ali, ali, there, where it boiled! No, the other boil."
+      ],
+      "event:rollers": [
+        "Pirarucu, breathing. Count him; Luísa would want you to count him."
+      ],
+      "legend:old-gold": [
+        "It’s him, Belize, the gold one! Hold on, hold on, I’ll pray, and I’m not very good at it!"
+      ],
+      "land:old-gold": [
+        "Forty years I’ve pointed at that tree, forty years! And somebody believed me."
+      ],
+      "lost:old-gold": [
+        "He’s gone. Sit down, Belize; I need to sit down too, and I’m already sitting."
+      ]
+    }
+  },
+  {
+    "id": "raimundo-igapo",
+    "personId": "raimundo",
+    "locationId": "igapo",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "lines": {
+      "arrive": [
+        "Mind the branches, Belize, and the monkeys. Mostly the monkeys.",
+        "Paddle slow. In here the trees are the riverbank and the riverbank is a tree."
+      ],
+      "wait": [
+        "Patience, Belize. The fish are discussing you.",
+        "Rádio Raimundo, live from the canoe: nothing is happening. Back after the break.",
+        "My grandson would be on his phone by now. You’re doing very well.",
+        "Ali, the branch! No, the other branch."
+      ],
+      "cast:long": [
+        "Ê, Belize! Did you want to fish, or visit Colombia?",
+        "Beautiful cast. Wasted on that water, but beautiful."
+      ],
+      "bite:missed": [
+        "Too soon! Or too late, one of the two.",
+        "He’ll tell all his friends about that one."
+      ],
+      "land": [
+        "Who taught you? Don’t say Joelma.",
+        "Into the canoe. Mind my coffee.",
+        "Pois é, a fish! Rádio Raimundo will hear of this."
+      ],
+      "land:new": [
+        "A new one! Look at its face; it’s as surprised as you are.",
+        "Never caught one of those? Now you’ll never stop talking about it."
+      ],
+      "land:large": [
+        "Ê, that’s a fish! Half the canoe, well, a third.",
+        "Good fish. Tonight, at the bar, it’ll be bigger."
+      ],
+      "land:trophy": [
+        "My heart, Belize! Joelma will want a photograph.",
+        "That one goes on Rádio Raimundo tomorrow, first thing."
+      ],
+      "land:serrasalmus-rhombeus": [
+        "Piranha. Mind your fingers; I need mine for pointing."
+      ],
+      "land:cichla-temensis": [
+        "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
+      ],
+      "land:semaprochilodus-insignis": [
+        "Jaraqui! Bené will be pleased; Bené is always pleased."
+      ],
+      "lost": [
+        "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
+        "That one gets longer each time I tell it, and I’m telling it tonight."
+      ],
+      "taken": [
+        "The boto, you see? Thief!",
+        "There goes the boto, with your fish and my reputation."
+      ],
+      "event:igapo-fruit": [
+        "Hear that? Fruit on the water, and something under it with its mouth open."
+      ],
+      "land:the-neighbour": [
+        "The Neighbour! Bené will cry, and then he’ll make me cry, and then we’ll eat."
+      ]
+    }
+  },
+  {
+    "id": "raimundo-rapids",
+    "personId": "raimundo",
+    "locationId": "rapids",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "lines": {
+      "arrive": [
+        "Hold the rope, hold the rod, hold your breath. I’m holding all three.",
+        "Upriver! If we go over, remember: you swim for both of us."
+      ],
+      "wait": [
+        "Patience, Belize. The fish are discussing you.",
+        "Rádio Raimundo, live from the canoe: nothing is happening. Back after the break.",
+        "My grandson would be on his phone by now. You’re doing very well.",
+        "Ali, the branch! No, the other branch."
+      ],
+      "cast:long": [
+        "Ê, Belize! Did you want to fish, or visit Colombia?",
+        "Beautiful cast. Wasted on that water, but beautiful."
+      ],
+      "bite:missed": [
+        "Too soon! Or too late, one of the two.",
+        "He’ll tell all his friends about that one."
+      ],
+      "land": [
+        "Who taught you? Don’t say Joelma.",
+        "Into the canoe. Mind my coffee.",
+        "Pois é, a fish! Rádio Raimundo will hear of this."
+      ],
+      "land:new": [
+        "A new one! Look at its face; it’s as surprised as you are.",
+        "Never caught one of those? Now you’ll never stop talking about it."
+      ],
+      "land:large": [
+        "Ê, that’s a fish! Half the canoe, well, a third.",
+        "Good fish. Tonight, at the bar, it’ll be bigger."
+      ],
+      "land:trophy": [
+        "My heart, Belize! Joelma will want a photograph.",
+        "That one goes on Rádio Raimundo tomorrow, first thing."
+      ],
+      "land:serrasalmus-rhombeus": [
+        "Piranha. Mind your fingers; I need mine for pointing."
+      ],
+      "land:cichla-temensis": [
+        "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
+      ],
+      "land:semaprochilodus-insignis": [
+        "Jaraqui! Bené will be pleased; Bené is always pleased."
+      ],
+      "lost": [
+        "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
+        "That one gets longer each time I tell it, and I’m telling it tonight."
+      ],
+      "taken": [
+        "The boto, you see? Thief!",
+        "There goes the boto, with your fish and my reputation."
+      ],
+      "event:boil": [
+        "Ali, ali, there, where it boiled! No, the other boil."
+      ],
+      "land:the-dentist": [
+        "The Dentist! Show me his teeth; no, from there, I believe you from there."
+      ]
+    }
   }
 ]

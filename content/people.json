@@ -1080,7 +1080,7 @@
             "say": "Saw him. Length?"
           },
           {
-            "say": "Measure the shadow against something next time: a rock, a gull, the wreck. Need a number. Stories, I have forty-three."
+            "say": "Measure the shadow against something next time: a rock, a gull, the wreck. I need a number; stories, I have forty-three."
           }
         ]
       },
@@ -1098,7 +1098,7 @@
         "priority": 9,
         "scene": [
           {
-            "say": "Ironjaw, second time on my slip. Same scar, same jaw, one more hook. Board says once. Changing it to twice."
+            "say": "Ironjaw, second time on my slip: same scar, same jaw, one more hook. Board says once; changing it to twice."
           }
         ]
       }
@@ -1801,13 +1801,13 @@
         "priority": 10,
         "scene": [
           {
-            "say": "You read it, then? No. Don't read it to me, boy; I know what he write."
+            "say": "You read it, then? No, don't read it to me, boy; I know what he write."
           },
           {
             "think": "I read him the second line anyway. He made me read it twice."
           },
           {
-            "say": "The boy did right. He write that? Sixty-eight, and he write that, and he put it in his pocket."
+            "say": "The boy did right: he write that? Sixty-eight, and he write that, and he put it in his pocket."
           },
           {
             "think": "He watched the harbour until the pier lamp came on. Then he said it was a fine evening, and it was."
@@ -2411,7 +2411,7 @@
             "say": "You saw Old Ironjaw? Tobias told Reyes and Reyes told me before you even had your hat off, so don’t look surprised."
           },
           {
-            "say": "Everybody sees him once, eh-heh. It’s the second time that costs you a boat. Grunts are a dollar fifty today."
+            "say": "Everybody sees him once, eh-heh; it’s the second time that costs you a boat. Grunts are a dollar fifty today."
           }
         ]
       },
@@ -2988,7 +2988,10 @@
         "priority": 7,
         "scene": [
           {
-            "say": "You saw him? How long, roughly, and was there a scar, and did he come up for air or just hang there? Sorry. Sorry, I’m writing it down."
+            "say": "You saw him? How long, roughly, and was there a scar, and did he come up for air or just hang there?"
+          },
+          {
+            "say": "Sorry. Sorry, I’m writing it down."
           },
           {
             "say": "If he has a scar across the back, he’s in a report from 1983, and if he’s the fish in that report, he’s far too old, and I love him already."
@@ -3785,50 +3788,1914 @@
     "name": "Seu Raimundo",
     "role": "Boatman and guide",
     "glyph": "🧑‍🦱",
-    "visualNotes": "A riverside man of the middle Rio Negro in his sixties, lean and sun-dark, short grey hair, a faded red cap, a sleeveless shirt and a boat-pole over one shoulder, sitting easy on the gunwale of a wooden canoe.",
-    "meet": "Belize? By the sea? Then you have never seen water this colour. Sit, sit. Everyone who comes here wants a canoe and a tucunaré.",
+    "visualNotes": "A riverside man of the middle Rio Negro, sixty-three, lean and sun-dark, short grey hair under a faded red cap, a sleeveless shirt, a boat-pole over one shoulder and a wide grin with one tooth missing, sitting easy on the gunwale of a wooden canoe and pointing at something off the picture.",
+    "meet": [
+      {
+        "say": "Belize! By the sea, with the blue water and the white boats?"
+      },
+      {
+        "say": "Then you have never seen water like this. Put your hand in; you lose sight of it at the wrist."
+      },
+      {
+        "say": "Raimundo. Guide, boatman, and the best-looking man on this landing, now that the boto has gone upriver."
+      },
+      {
+        "say": "Everyone who comes here wants two things, a canoe and a tucunaré. The tucunaré is easy; the canoe, I have to like you first."
+      }
+    ],
     "idle": [
-      "The river goes up ten metres every year and comes down again. You learn to keep your house on legs.",
-      "Low water is for fishing. High water is for waiting, and for tambaqui."
+      "Ali, ali, by the log. No, the other log; everybody sees the first log.",
+      "Forty years on this river, and not once in the water. People call it skill.",
+      "The outboard starts when it likes, like my grandson. Both of them cost me money."
+    ],
+    "ready": "Pois é, Belize, tell me. Don’t make it smaller than it was; I’ll make it bigger myself later.",
+    "daily": {
+      "water": {
+        "rising": [
+          "Bom dia, Porto Mariuá, Rádio Raimundo here. Water rising, beaches drowning, and every fish in the river moving house.",
+          "Rádio Raimundo, good morning. The water comes up a hand a day, Belize, so tie your canoe on a long rope.",
+          "Water rising, {fish} on the move at {place}. Rádio Raimundo says go {phase}, and Rádio Raimundo is never wrong, or nearly never."
+        ],
+        "high": [
+          "Rádio Raimundo, bom dia: high water, the forest full of fish, the fish full of fruit. Bad week for fishermen, good week for tambaqui.",
+          "The river is up in the trees, Belize, says Rádio Raimundo. If you see a fish in a tree, don’t be surprised; be quick.",
+          "High water. Rádio Raimundo recommends {place} {phase} for {fish}, and the boto agrees, and the boto never agrees with me."
+        ],
+        "falling": [
+          "Bom dia, Porto Mariuá: water falling, beaches coming up, tucunaré coming out of the forest hungry. Rádio Raimundo is a happy man.",
+          "Rádio Raimundo, good news only: the water is going down, and the fish have to come down with it.",
+          "Water falling, and the {fish} at {place} know it, so go {phase}. Rádio Raimundo has spoken, and now he needs a coffee."
+        ],
+        "low": [
+          "Bom dia from Rádio Raimundo: low water, white beaches, lagoons cut off and crowded. If you can’t catch a fish this week, Belize, take up football.",
+          "Rádio Raimundo, the low-water report: the botos are walking. Fish the deep holes and the lagoon mouths.",
+          "Low water. Try {place} {phase}; the {fish} are there, and so are the hotel boats, like ants on a sugar bowl."
+        ]
+      },
+      "rumour": [
+        "And now the news from upriver, which Rádio Raimundo had from a man who had it from a fish.",
+        "Exclusive, Belize, nobody else has this, except Bené. Bené has everything first.",
+        "A word from our sponsor, the bar on the corner, where I heard this last night."
+      ],
+      "rumourEvery": 3
+    },
+    "remarks": [
+      {
+        "id": "the-canoe",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "canoe"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She pulls to the left, the canoe, and so do I after a beer. Treat her kindly and she’ll bring you home."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "bene-supper",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You ate with the old man! Did he tell you about the parrot that swore in Spanish?"
+          },
+          {
+            "say": "I taught it Portuguese, worse words, and Socorro took it to the priest. True story, mostly."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "joelma-prop",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Seventy reais for a prop bait! At sixteen she bailed my canoe for a fried fish and a ride home."
+          },
+          {
+            "say": "Now she has three boats and I have one, and mine leaks. Life is a comedian, Belize."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "doutora",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "prado-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You counted with the Doutora? She hates it when I call her that, so I call her that."
+          },
+          {
+            "say": "Don’t tell her she’s right about the lakes. She knows already, and it goes to her head."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "socorro-asked",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Socorro gave you an errand? Belize, in forty years she has asked me for one thing: to wipe my feet."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "boto-took",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "taken:inia-geoffrensis",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The boto took one off you? I told you: thief by day, and by night a dancer in a white suit."
+          },
+          {
+            "say": "With a hat, to hide the hole in his head. I’ve seen the hat; I’ve never seen him take it off."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:rio-negro",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost a big one, Belize? Good, now it’s a story."
+          },
+          {
+            "say": "By Friday I’ll have it as long as the canoe, and by Christmas you’ll have gone in after it."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A trophy! Take it to Joelma for the brochure, and don’t let her put her own face next to it; she’ll try."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "festival",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-4",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Bené told you about the Cardinal? The Cardinal wins because Bené’s family is half the town."
+          },
+          {
+            "say": "The Acará-Disco wins because it’s better: black and yellow, Belize. This year, you’ll see, like every year."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "neighbour",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-5",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "So he told you about the Neighbour. I’ve seen that tambaqui, and he looked at me like I owed him rent."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "gold-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You saw him at the tree? Forty years I point at that tree, Belize, and you’re the first one who looked where I was pointing."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had the gold one on? My heart, my hat, my whole canoe!"
+          },
+          {
+            "say": "Tell me again, Belize, and slower."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He straightened you too? Then you’re in the club: Joelma is president, Bené’s father founded it, and I make the coffee."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-landed",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold:raimundo",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The gold one, and the whole landing knows! My cousin says I was there, and I say yes, and I’ll say yes until I believe it."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "gold-landed-with",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold:raimundo",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Forty years I pointed at that tree, and somebody believed me."
+          },
+          {
+            "say": "I’m not crying, Belize. It’s the river; it gets in the eyes."
+          }
+        ],
+        "priority": 9
+      }
+    ],
+    "topics": [
+      {
+        "id": "boto",
+        "label": "The boto",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "The boto? Pink, smiles all day, steals your fish, and at night, my grandmother said, he comes ashore to the dances as a young man in a white suit."
+          },
+          {
+            "say": "Wears a hat, so nobody sees the hole in the top of his head. Then he dances with your daughter, and in the morning, gone."
+          },
+          {
+            "say": "I don’t believe it. I also don’t go to the dances by the river, but that’s my knees."
+          }
+        ],
+        "again": "White suit, Belize. And a hat."
+      },
+      {
+        "id": "joelma",
+        "label": "Joelma",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "raimundo-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Joelma came to my canoe at sixteen and asked for work. I said girls don’t pilot boats, and she said, watch me."
+          },
+          {
+            "say": "I’m still watching. Three boats, a lodge, a house in Manaus."
+          },
+          {
+            "say": "In high season I work for her, and she pays me well, and that’s the worst part."
+          }
+        ],
+        "again": "Watch me, she said. So I watched."
+      },
+      {
+        "id": "bene",
+        "label": "Seu Bené",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The old man and I fished together forty years. He talks, I listen, then I tell his stories better than he does, and he lets me."
+          },
+          {
+            "say": "His father was a ship’s cook once, out on the sea. Ask him, and bring a chair; it’s a long story."
+          }
+        ],
+        "again": "Bring a chair."
+      },
+      {
+        "id": "festival",
+        "label": "The festival",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "raimundo-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Every January the whole town goes to the Piabódromo for the ornamental fish festival. Two teams, the Cardinal and the Acará-Disco, with dances and floats."
+          },
+          {
+            "say": "Bené’s family dances for the Cardinal, red and blue. I’m Acará-Disco, black and yellow, and every year I lose with great dignity."
+          }
+        ],
+        "again": "Black and yellow. Great dignity."
+      },
+      {
+        "id": "gold-one",
+        "label": "The gold one",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Joelma calls him Old Gold, for the brochure. We call him the gold one, and he doesn’t answer to either."
+          },
+          {
+            "say": "I’ll show you where he lives, but not today. First the lagoon has to like you."
+          }
+        ],
+        "again": "The lagoon decides, Belize. Not me."
+      },
+      {
+        "id": "grandson",
+        "label": "Your grandson",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "raimundo-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Davi, fifteen. He wants a motorbike and a job in Manaus."
+          },
+          {
+            "say": "I said, Davi, the river is the best job in the world. He said, then why are you poor?"
+          },
+          {
+            "say": "Very clever boy. Gets it from his grandmother."
+          }
+        ],
+        "again": "Motorbike, Manaus. Very clever boy."
+      }
     ]
   },
   {
     "id": "joelma",
     "locationId": "porto-mariua",
     "name": "Joelma",
-    "role": "Tackle seller",
+    "role": "Guide, and owner of the Casa do Pescador",
     "glyph": "👩‍🦰",
-    "visualNotes": "A Brazilian woman in her thirties who runs the tackle shop and guides anglers: curly dark hair tied back, a sun hat pushed up, a fishing shirt with rolled sleeves, a pair of pliers on her belt and a peacock-bass lure hooked through one buttonhole.",
-    "meet": "You want peacock bass. Everyone wants peacock bass. Good: I sell peacock bass lures.",
+    "visualNotes": "A Brazilian woman of forty-six, the best fishing guide on the river and well off: curly dark hair tied back, expensive sunglasses pushed up, a small gold watch, a crisp fishing shirt with her lodge's logo, rolled sleeves, a pair of pliers on her belt and a peacock-bass lure hooked through one buttonhole. Confident, amused, standing behind a well-stocked counter.",
+    "meet": [
+      {
+        "say": "You’re the one from Belize with the bag and no boat. Raimundo told me before you’d tied up."
+      },
+      {
+        "say": "Joelma. I guide, I sell tackle, and I own the floating lodge you passed on the way in, the white one with the satellite dish."
+      },
+      {
+        "say": "My clients fly eighteen hours to fish with me and wait a year for the dates. You can buy a lure today, lucky you."
+      }
+    ],
     "idle": [
-      "Worms for the little fish, sardinha for the big ones, and noise on top for tucunaré.",
-      "Here the sport fish go back in the water. The law says so, and so do I."
+      "Worms for the little fish, sardinha for the big ones, noise on top for tucunaré. The advice is free; the lures are not.",
+      "Sport fish go back in the water here. The law says so, and so do I, and my clients pay me to say it nicely.",
+      "Wanderley downriver will tell you he’s the best guide on the Rio Negro. He’s the second best; he was trained by the best."
+    ],
+    "ready": "Show me: length, place, what it took. My clients lie about all three, so you have a low bar.",
+    "remarks": [
+      {
+        "id": "canoe",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "canoe"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He sold you the canoe. He made me bail that canoe for a year before he let me steer it, and it leaks in the same place now."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "bene-table",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You ate at Bené’s; everybody eats at Bené’s. Socorro won’t have me in the house, so I send fish over with a boy."
+          },
+          {
+            "say": "She gives them to the neighbours, I know. I send them anyway."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "socorro-rubbish",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Socorro had you picking rubbish out of the river. My clients’ rubbish, I suppose she told you."
+          },
+          {
+            "say": "She’s not wrong. I’d rather she were wrong; it would be cheaper."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "marie",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "prado-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Luísa wants the communities to run their own trips, like the Marié communities. Good for them, bad for me."
+          },
+          {
+            "say": "I’ll survive. I have three boats and a very good accountant."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A trophy. My clients would pay for that photograph, and some of them would pay to have their own face in it."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "record",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "record",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A record? Write down the line, the lure and the minute; the magazines always want the minute."
+          }
+        ],
+        "priority": 5
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:rio-negro",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "What line were you on? Something cheap, I expect; my braid is three thousand two hundred reais, and my clients don’t tell stories like that."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "dentist-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-dentist",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You kept the Dentist! My client will want the jaw; he’s a dentist, of course he wants the jaw."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "dentist-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-dentist",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had the Dentist on the line and put him back? Fine by me: he’s booked for next season, three clients deep."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You’ve seen him. You have the face my clients get after the first follow, as if somebody stole their wallet and they’re glad."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had him on? Tell me it was my popper."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Hooks straightened? Welcome to the club; my surgeon in Houston sends me a photograph of his bent hooks every Christmas."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He’s back under his tree? Good: next October I’ll have six clients in front of it, and they’ll all believe."
+          },
+          {
+            "say": "I won’t say who showed them. Business is business."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "gold-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You kept him. I’ll be honest: it’s bad for business."
+          },
+          {
+            "say": "It’s also the biggest speckled peacock I have ever seen, and I’ve seen all of them."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "paid-like-a-guide",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-4",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "If you ever want work, I have a boat with no guide in it from October. That’s not a compliment; it’s an offer, which is better."
+          }
+        ],
+        "priority": 2
+      }
+    ],
+    "topics": [
+      {
+        "id": "clients",
+        "label": "Your clients",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "A surgeon from Houston, a banker from São Paulo, and a man from Osaka who weighs everything, the lunch included."
+          },
+          {
+            "say": "They want a trophy, a photograph and a story for the club. I give them all three, and they book again before the plane takes off."
+          }
+        ],
+        "again": "Trophy, photograph, story."
+      },
+      {
+        "id": "wanderley",
+        "label": "Wanderley",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Wanderley learned everything he knows by watching me. Then he opened a lodge downriver and painted it the same colour as mine."
+          },
+          {
+            "say": "His clients catch fish; mine catch the fish. There’s a difference, and they pay for it."
+          }
+        ],
+        "again": "Same colour as mine. Imagine."
+      },
+      {
+        "id": "raimundo",
+        "label": "Raimundo",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "raimundo-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I was sixteen. Raimundo said a girl couldn’t pilot a hotel boat, so I piloted one for nine years, and he came to the party when I bought my first."
+          },
+          {
+            "say": "Now he works for me in the high season. I pay him more than he ever paid me, and he hates it, and I adore him."
+          }
+        ],
+        "again": "He hates it. I adore him."
+      },
+      {
+        "id": "old-gold",
+        "label": "Old Gold",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The guides called him ouro velho, the old gold. He went into the brochure as Old Gold, and October was booked two years ahead."
+          },
+          {
+            "say": "I lost him last October with my surgeon from Houston. Both hooks straightened, and a grown man crying in my boat."
+          }
+        ],
+        "again": "Both hooks straightened."
+      },
+      {
+        "id": "dentist",
+        "label": "The Dentist",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A dentist from Rio lost three lures to one payara in a single morning, in the plunge pool below the rapids. He said the fish had better teeth than his patients.",
+            "clue": "the-dentist:where"
+          },
+          {
+            "say": "Lures, he laughs at. Put a live sardinha down in front of him, and keep your fingers out of his face.",
+            "clue": "the-dentist:bait"
+          }
+        ],
+        "again": "Live sardinha, and mind your fingers.",
+        "reward": {
+          "clues": [
+            "the-dentist:where",
+            "the-dentist:bait"
+          ]
+        }
+      },
+      {
+        "id": "daughter",
+        "label": "Your family",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "My father fished from a canoe with a hand line, like everybody’s father. My daughter is at school in São Paulo, and she doesn’t fish at all."
+          },
+          {
+            "say": "Somewhere in between was me, with three boats and a lodge, and I paid for all of it."
+          }
+        ],
+        "again": "All of it, gladly. São Paulo isn’t cheap, and neither am I."
+      }
     ]
   },
   {
     "id": "bene",
     "locationId": "porto-mariua",
     "name": "Seu Bené",
-    "role": "Old fisherman",
+    "role": "Fisherman",
     "glyph": "👴",
-    "visualNotes": "An old riverside fisherman in his late seventies, small and wiry, brown skin creased by sun, a few white whiskers, a straw hat with a frayed brim, mending a cast net on his knees.",
-    "meet": "Sixty years on this river and it still surprises me. Sit down. Do you eat jaraqui?",
+    "visualNotes": "An old riverside fisherman of seventy-nine, small and wiry, brown skin creased by sun, a few white whiskers, a straw hat with a frayed brim, sitting on the porch of a floating house with a cast net across his knees and a great-grandchild leaning on his shoulder, mid-laugh.",
+    "meet": [
+      {
+        "say": "You there, with the bag! Do you eat jaraqui?"
+      },
+      {
+        "say": "No? Then you’re new here, and I’m Benedito, Bené to everybody; my house is the one with the noise coming out of it."
+      },
+      {
+        "say": "Come up the steps and mind the third one. Supper is at seven, and there are fourteen of us tonight, so one more is nothing."
+      }
+    ],
     "idle": [
-      "The boto takes the fish off your line if you let him. He is cleverer than both of us.",
-      "When the beaches come up, the big fish come with them. Wait for the water to drop."
+      "My granddaughter, the small one, wants to be a doctor in Manaus. Doctors eat jaraqui too, I told her.",
+      "The boto takes the fish off your line if you let him. He’s cleverer than both of us, and better-looking than Raimundo.",
+      "When the beaches come up, the big fish come with them. Wait for the water to drop, and come and eat while you wait."
+    ],
+    "ready": "Sit, sit, and tell me while it’s hot. Rosa, bring a cup for our guest.",
+    "remarks": [
+      {
+        "id": "sunday",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Sunday was good, wasn’t it? My Socorro cooked for you and said she didn’t, and you thanked her, and she pretended not to hear."
+          },
+          {
+            "say": "That’s a start. With me it took eleven months."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "rehearsal",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-4",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Rosa danced at the rehearsal last night, and the Cardinal’s float caught fire, a little. Nobody was hurt, and Raimundo laughed until he cried."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "rubbish",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You fished rubbish from the river for my Socorro? Thirty-four years married and I never thought of that."
+          },
+          {
+            "say": "She told me at supper, and she nearly smiled. I’ve seen her nearly smile four times."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "the-chair",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "There’s a chair at our table now with nobody’s name on it. Socorro put it there, and it’s yours."
+          },
+          {
+            "say": "Don’t make a fuss about it, or she’ll take it away again."
+          }
+        ],
+        "priority": 6
+      },
+      {
+        "id": "the-lake",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "prado-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You counted with Luísa. She’s right about my lake, and I’ve fished it since the August of 1961, the week the president resigned."
+          },
+          {
+            "say": "I go to her meetings and sit at the back, so I can leave early. I never leave early."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:rio-negro",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost a big one? Sit down and eat; nothing is any good on an empty stomach."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A trophy! In 1968, the Thursday before Carnival, I caught a pirarara longer than this porch, and nobody believes me, because nobody was there."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "gold-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You’ve seen him? My father would have given a lot to hear that."
+          },
+          {
+            "say": "I saw him once, the September of 1974, when the lagoon was cut off and the water so low you could walk to it. Gold, with his fist up."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had him on? Sit down, sit down; Rosa, a glass of water, and one for me."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He took the hooks? He took my father’s in 1950 and mine in 1974."
+          },
+          {
+            "say": "You’re in good company, and most of the company is dead. Come on Sunday; there’s tambaqui."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let him go, good. Somewhere on this river tonight a boy will hear about him, the way I did, on a porch, from my father."
+          },
+          {
+            "say": "My father would have liked you very much. He’d have told you so twice, at supper and again at breakfast."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "gold-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You kept him. My father, God keep him, was a vain man; he’d have wanted him on a wall."
+          },
+          {
+            "say": "My Socorro is not speaking to anyone about it. Give her a day or two."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "neighbour-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-neighbour",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You caught the Neighbour and put him back? Then he’s under the palm tonight, eating my fruit, and all is well."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "neighbour-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-neighbour",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You kept the Neighbour. Well, he had a long life and a full belly."
+          },
+          {
+            "say": "Say nothing at the table; the children named him."
+          }
+        ],
+        "priority": 7
+      }
+    ],
+    "topics": [
+      {
+        "id": "jaraqui",
+        "label": "Jaraqui",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Eat jaraqui and you never leave, they say in Manaus, and my father said it about himself."
+          },
+          {
+            "say": "He went as far as the sea and came back for a plate of it, grilled, with farinha and pepper. Anything else is just a fish."
+          }
+        ],
+        "again": "Grilled, with farinha."
+      },
+      {
+        "id": "family",
+        "label": "Your family",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Seven children, nineteen grandchildren, three great-grandchildren, and Raimundo, who eats here more than any of them."
+          },
+          {
+            "say": "Rosa, the small one, dances for the Cardinal and means to be a doctor. She’ll be both, and she’ll come home on Sundays."
+          }
+        ],
+        "again": "Seven, nineteen, three, and Raimundo."
+      },
+      {
+        "id": "raimundo",
+        "label": "Seu Raimundo",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Raimundo has been on this river forty years and can’t swim a stroke. Everybody knows, and we let him think nobody does."
+          },
+          {
+            "say": "Don’t tell him I told you. He thinks it’s a secret, and he’s happier that way."
+          }
+        ],
+        "again": "Not a stroke. Don’t tell him."
+      },
+      {
+        "id": "socorro",
+        "label": "Dona Socorro",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "My first wife, Graça, died in the March of 1990. Socorro came the next day with a pot of quinhapira, and kept coming, and in 1992 we married."
+          },
+          {
+            "say": "She doesn’t like foreigners. She hasn’t decided about you yet; she took her time with me too."
+          }
+        ],
+        "again": "Give her time."
+      },
+      {
+        "id": "the-cook",
+        "label": "The cook off a banana boat",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            },
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "think": "I read Bené the list’s third line, the one about the gold fish and the cook. He put his fork down."
+          },
+          {
+            "say": "That was my father. Zé, they called him, Zé the cook; he cooked on the banana boats from 1950, up to the Caribbean and back."
+          },
+          {
+            "say": "He came home on the fourteenth of June 1955, a Tuesday, with a sea bag and a parrot that swore only in Spanish. I was eight."
+          },
+          {
+            "say": "He said that in a town on that coast he met a man who lived off a raft and wrote down every fish anyone told him about, with the date."
+          },
+          {
+            "say": "My father told him about the gold one, and said that man would come one day to see it."
+          },
+          {
+            "say": "He never came. Now you’ve come instead."
+          }
+        ],
+        "again": "He said someone would come. He was usually right.",
+        "reward": {
+          "flags": [
+            "the-cook"
+          ]
+        }
+      }
     ]
   },
   {
     "id": "prado",
     "locationId": "porto-mariua",
-    "name": "Dr Luísa Prado",
-    "role": "Fisheries biologist",
-    "glyph": "👩‍🔬",
-    "visualNotes": "Dr Luísa Prado, a Brazilian fisheries biologist in her forties, short black hair, glasses pushed up on her head, a field shirt with a research-project patch, a clipboard and a fish-measuring board under one arm.",
-    "meet": "You are the angler from the coast. Good. I count fish for a living, and I need people who know how to let them go.",
+    "name": "Luísa Prado",
+    "role": "Community organiser",
+    "glyph": "👩🏽",
+    "visualNotes": "A Baré woman in her forties from the middle Rio Negro, short black hair, glasses pushed up on her head, a mobile phone in one hand and a battered clipboard in the other, a plain T-shirt and a fishers' association cap; tired, quick-eyed and about to laugh.",
+    "meet": [
+      {
+        "say": "Purãga ara. Good morning, in my grandmother’s Nheengatu."
+      },
+      {
+        "say": "You must be Raimundo’s foreigner; he’s told the whole association about your hands."
+      },
+      {
+        "say": "Luísa Prado. I organise the fishers’ association: the pirarucu count, the lake agreements, the meetings nobody wants and everybody comes to."
+      },
+      {
+        "say": "And please don’t call me Doutora. Raimundo does it to annoy me, and it works."
+      }
+    ],
     "idle": [
-      "The pirarucu were nearly gone from these lakes. Now the communities count them every year, and there are more.",
-      "A cardinal tetra in an aquarium in Tokyo probably came through this town."
+      "Every year we count pirarucu by their breaths, twenty minutes a lake. It’s harder than it sounds, and more boring.",
+      "A cardinal tetra in a German aquarium probably came through this town, once. Now they come from farms in Asia, and the piabeiros come to my meetings.",
+      "First we count, then we argue, then we vote. Then we argue about the vote."
+    ],
+    "ready": "Tell me, and slowly; I’m writing it down for the association. We write everything down.",
+    "remarks": [
+      {
+        "id": "canoe",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "canoe"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Raimundo will say his canoe drifts left. It’s Raimundo who drifts left; the canoe is fine."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "porch",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You ate at Bené’s, so you’ve met half the association already. The other half are his cousins."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "socorro-word",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Socorro gave you something to do? She has been to every meeting since 2014 and never said a word in one."
+          },
+          {
+            "say": "I’d give a great deal for one word. She knows it, which is why she doesn’t."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "joelma-marie",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Joelma is good, the best on the river. On the Marié the communities run their own trips, and the money stays upriver."
+          },
+          {
+            "say": "Joelma would like me to stop saying that. I’m going to keep saying it, politely."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "ice-on",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "ice-machine"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The ice machine came up on the boat from Manaus. Twenty-two fishers came to look at it, and Socorro switched it on."
+          },
+          {
+            "say": "Nobody said anything for a minute, then everybody did, at once. That’s a meeting, around here."
+          }
+        ],
+        "priority": 6
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:rio-negro",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost a big one? Write down where and when for the association’s book; it’s the only comfort we have."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A trophy, in water with an agreement? Then the agreement works, and I’ll say so at the meeting, and they’ll pretend not to be pleased."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "count-done",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "prado-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "When I was a girl there wasn’t a pirarucu left in that lagoon. When my grandmother was a girl there were too many to count, and nobody tried."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "gold-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You’ve seen the old gold one. Bené will tell you it’s the fish his father saw, but a peacock bass doesn’t live seventy years."
+          },
+          {
+            "say": "So it’s a name, handed from one big fish to the next, like a hat. Don’t tell Bené I said so at his own table."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You hooked him? Then he’s real enough to break a line, whatever I say about hats."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He’s gone again, and that’s good, in a way. A fish that size makes thousands of little ones, and the little ones are what this town eats."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let him go; thank you. I’ll put it in the count notes, and nobody will read them, and it will still be true."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "gold-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You kept him: your fish, your choice. At the next meeting we’ll count how many fish he made before you met him, and then we’ll argue about it."
+          }
+        ],
+        "priority": 9
+      }
+    ],
+    "topics": [
+      {
+        "id": "grandmother",
+        "label": "Your grandmother",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "My grandmother came down from the Xié as a girl. Baré, my mother’s side; she spoke Nheengatu, and Portuguese only to the priest and the shopkeeper."
+          },
+          {
+            "say": "I know about forty words of hers. Katu means good, and I use it for everything, and she’d laugh at me."
+          }
+        ],
+        "again": "Katu. Good."
+      },
+      {
+        "id": "came-back",
+        "label": "Why you came back",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "I left for Manaus at seventeen and got as far as the third year of a doctorate. Then the association asked me to help with the pirarucu plan, for one year."
+          },
+          {
+            "say": "That was 2014. Some people here think the city beat me."
+          },
+          {
+            "say": "The city didn’t beat me. I liked it here better."
+          }
+        ],
+        "again": "I chose this. I’d choose it again."
+      },
+      {
+        "id": "count",
+        "label": "The count",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Pirarucu breathe air, so every ten or twenty minutes each one has to come up. We sit at a lake in pairs and count every roll for twenty minutes."
+          },
+          {
+            "say": "The fishers who’ve done it for years come within one in ten of the true number. I’m worse; Bené is better, and he’ll tell you."
+          }
+        ],
+        "again": "Twenty minutes a lake, every roll."
+      },
+      {
+        "id": "lake",
+        "label": "The lake agreement",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "prado-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Some lakes we fish, some we keep, and some we fish only after the count. Bené’s old lake is a keeping lake now."
+          },
+          {
+            "say": "He’s fished it since 1961, and he comes to the meetings and sits at the back."
+          },
+          {
+            "say": "He’s not wrong to be angry, and he’s not wrong to come."
+          }
+        ],
+        "again": "Angry, at the back, and there."
+      },
+      {
+        "id": "old-gold",
+        "label": "Old Gold",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Every generation here has its gold one. Peacock bass don’t live seventy years, so the river hands the name to the next big one, like a hat."
+          },
+          {
+            "say": "Bené says it’s the same fish. I don’t argue with Bené at his own table, or anywhere else, really."
+          }
+        ],
+        "again": "Like a hat."
+      }
     ]
   },
   {
@@ -3837,11 +5704,492 @@
     "name": "Dona Socorro",
     "role": "Fishmonger",
     "glyph": "👩‍🍳",
-    "visualNotes": "A Brazilian woman in her fifties who runs a stall on the floating market: a broad smile, hair under a bright headscarf, an apron over a flowered dress, a scale hanging beside her and a basket of silver fish.",
-    "meet": "Fish? I buy fish. Jaraqui, pescada, tucunaré, whatever you bring. Tetras too, for the aquarium buyers.",
+    "visualNotes": "A Brazilian riverside woman of sixty-six who keeps a fish stall at the floating market: grey hair under a dark headscarf, a straight back and a level, unimpressed look, an apron over a plain dress, a hanging scale beside her and a basket of silver fish. Not smiling.",
+    "meet": [
+      {
+        "say": "Fish. Put them there."
+      },
+      {
+        "say": "Don’t tell me where you caught them."
+      },
+      {
+        "say": "Socorro. I buy, I sell."
+      },
+      {
+        "say": "I don’t chat."
+      },
+      {
+        "think": "She looked at the fish in my basket, not at me, and went back to her scale."
+      }
+    ],
     "idle": [
-      "The boto comes for the scraps every morning. He thinks the stall is his.",
-      "Big catfish sell well. Pirarara, less so: some people say it is bad luck."
+      "Jaraqui, pescada, tucunaré, whatever’s fresh. Tetras, if anybody still wanted them.",
+      "The hotel boats go past without stopping. They bring their own fish, imagine.",
+      "Take your photograph, then. That’s what you came for."
+    ],
+    "ready": "Well. Show me.",
+    "remarks": [
+      {
+        "id": "my-table",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You ate at my table. Bené invites everybody."
+          },
+          {
+            "say": "That’s not the same as me."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "canoe",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "canoe"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Raimundo sold you a canoe. He sells one to every foreigner."
+          },
+          {
+            "say": "Most of them sink."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "seventy",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You bought from her. Seventy reais for one lure."
+          },
+          {
+            "say": "My mother fed four of us a week on less."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "brought-it-out",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "That rubbish. Nobody else bothered, in thirty years."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "small-fish",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Small fish. That’s what people eat."
+          },
+          {
+            "say": "Remember it when you’re home."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "ice",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "ice-machine"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Luísa says the ice was you. Fine."
+          },
+          {
+            "say": "The buyers are angry. Good."
+          },
+          {
+            "say": "It hums like a hotel boat. I like it anyway."
+          }
+        ],
+        "priority": 6
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:rio-negro",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost one. It’ll live."
+          },
+          {
+            "say": "Better than most."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "rio-negro"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Big. Take it to Joelma."
+          },
+          {
+            "say": "She’ll hang it on her wall."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "belize",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-3",
+              "done": true
+            },
+            {
+              "type": "quest",
+              "quest": "bene-6",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Belize. Your chair."
+          },
+          {
+            "say": "Sit before Raimundo takes it."
+          },
+          {
+            "think": "It was the first time she had used my name, if it is my name. It seems to be, now."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "So you’ve seen their gold fish. They all want him."
+          },
+          {
+            "say": "None of them eats him."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "gold-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Bené says the gold one was on your line."
+          },
+          {
+            "say": "He talked about it through the whole of supper. I let him."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He got away. Good."
+          },
+          {
+            "say": "Now they’ll all come back next year and pay again."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "gold-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You kept him to hang on a wall. A fish that size feeds this whole street for two days."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "gold-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "old-gold",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let him go. Bené cried, the old fool, and then he ate three plates."
+          },
+          {
+            "say": "Sit. There’s fish, the kind that gets eaten."
+          }
+        ],
+        "priority": 9
+      }
+    ],
+    "topics": [
+      {
+        "id": "market",
+        "label": "The market",
+        "when": [
+          []
+        ],
+        "scene": [
+          {
+            "say": "Mornings, the canoes come in and I buy. Afternoons, the buyers’ boats from Manaus, paying less every year."
+          },
+          {
+            "say": "The hotel boats don’t stop. They bring their fish frozen, from Manaus, to a fishing town."
+          }
+        ],
+        "again": "Frozen. To a fishing town."
+      },
+      {
+        "id": "bene",
+        "label": "Seu Bené",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "bene-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Bené feeds everybody. Somebody in that house has to count the farinha."
+          },
+          {
+            "say": "Thirty-four years. Don’t ask him about it in front of me; he cries."
+          }
+        ],
+        "again": "Somebody counts the farinha."
+      },
+      {
+        "id": "joelma",
+        "label": "Joelma",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "joelma-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I knew her father: a canoe, a hand line, fish for the pot."
+          },
+          {
+            "say": "Now she sells the river to people who fly home."
+          },
+          {
+            "say": "She sends a boy over with fish. I give them to the neighbours."
+          }
+        ],
+        "again": "The neighbours eat well."
+      },
+      {
+        "id": "foreigners",
+        "label": "Foreigners",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You want to know why. Your money keeps this town alive."
+          },
+          {
+            "say": "I know that. I can count."
+          },
+          {
+            "say": "That’s the part I don’t forgive."
+          },
+          {
+            "say": "Not you. That."
+          }
+        ],
+        "again": "Not you. That."
+      },
+      {
+        "id": "mother",
+        "label": "Your mother",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "socorro-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She went into the igarapés before light with a hand net and came out at noon with a basin of red and blue. Thirty years of it."
+          },
+          {
+            "say": "The buyers sent them to Germany, Japan, anywhere. Then the farms in Asia learned to breed them, and the buyers stopped coming up the river."
+          },
+          {
+            "say": "She died in 2011, still waiting for one of them to come back."
+          },
+          {
+            "say": "Now you know. Eat."
+          }
+        ],
+        "again": "Thirty years of red and blue."
+      }
     ]
   }
 ]

@@ -117,11 +117,10 @@
         "say": "The Rio Negro wing is complete, which I never expected to write. The museum owes you one thousand three hundred and twenty dollars, enclosed."
       },
       {
-        "say": "A sailor off a Brazilian freighter came to see it, of all people, and when he saw your tucunaré he described Old Gold to me."
+        "say": "Tobias walked up to see it, which he has not done since 1989. He stood in front of your tucunaré for a quarter of an hour and said nothing at all."
       },
       {
-        "say": "When the river falls and stays low, from September to November, and the lagoon is cut off and crowded. He drew me a map of it on a napkin.",
-        "clue": "old-gold:season"
+        "say": "Then he said his father would have liked the colour of it. I have written that on the label, with the date."
       }
     ],
     "reward": {
@@ -191,22 +190,6 @@
           "type": "quest",
           "quest": "bene-1",
           "done": true
-        },
-        {
-          "type": "away",
-          "days": 14
-        }
-      ],
-      [
-        {
-          "type": "quest",
-          "quest": "bene-1",
-          "done": true
-        },
-        {
-          "type": "quest",
-          "quest": "bene-2",
-          "done": true
         }
       ]
     ],
@@ -215,11 +198,145 @@
         "say": "Your letter came on the mail boat, three days late because her engine is older than I am. I have read it four times, and Tobias has had it read to him twice."
       },
       {
-        "say": "A coffee river, an old fisherman of sixty years’ standing, and something gold in a lagoon mouth. Tobias went very quiet at the last part."
+        "say": "You describe a river the colour of coffee, a fisherman of sixty years’ standing, and a gold fish that nobody has landed. Tobias went very quiet at the last of those."
       },
       {
         "say": "He says the gold fish is an old story on this coast, older than you would think. He would say no more than that, which for Tobias is a great deal."
       }
-    ]
+    ],
+    "after": 3
+  },
+  {
+    "id": "delphine-river",
+    "from": "delphine",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "sold:rio-negro"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "A fish woman who won’t talk? Eh-heh, I’d like to meet her, and we’d have nothing to say to each other and say it all day."
+      },
+      {
+        "say": "Tobias says she’s right not to trust you, and then on Thursday he said she was wrong, so that’s Tobias for you."
+      },
+      {
+        "say": "Abena wants to know if they jar fish on the river, Marisol wants your numbers, and snook’s four dollars a pound this week. The whole town misses you, which you didn’t hear from me."
+      }
+    ],
+    "after": 3
+  },
+  {
+    "id": "marisol-river",
+    "from": "marisol",
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "taken:rio-negro",
+          "min": 1
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Your letter: one page, three fish, one dolphin. Pink, you say; Reyes says that’s right, and that they steal."
+      },
+      {
+        "say": "Boto: up to two and a half metres. Your fish: no length given."
+      },
+      {
+        "say": "Length first next time, then the thief. Board’s unchanged since you left, and your column’s still chalked."
+      }
+    ],
+    "after": 2
+  },
+  {
+    "id": "reyes-river",
+    "from": "reyes",
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "prado-1",
+          "done": true
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "You counted pirarucu as they came up to breathe, lake by lake, and the fishers’ counts come within a tenth of the true number? Who worked that out, and how, and can I come?"
+      },
+      {
+        "say": "Sorry, sorry, that’s three questions, and my mother says four. I read it out to her on Sunday and she was quiet for so long I thought the line had dropped."
+      },
+      {
+        "say": "A study in 2021 radio-tagged some and found a few stay down longer than twenty minutes, so we don’t know quite how many there are. Isn’t that wonderful?"
+      },
+      {
+        "say": "Tell Luísa a woman in Belize with a cooler of tags would like her method, and her notebook, and her funding if she has any to spare."
+      }
+    ],
+    "after": 2
+  },
+  {
+    "id": "tobias-cook",
+    "from": "tobias",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "the-cook"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Delphine writing again, so blame her spelling again. Cook got a name now: Zé, and a boy of his own with a big table."
+      },
+      {
+        "say": "I was five, boy, maybe six; Delphine say five. A man came up to the raft with his kit on his shoulder and a bird that cursed in Spanish."
+      },
+      {
+        "say": "Papa gave him fry jack and wrote all night. The bird bit me, and Papa wrote that down too."
+      },
+      {
+        "say": "Tell the son his father’s fish still on the list, third line, waiting. Old man hear, young man go."
+      }
+    ],
+    "after": 2
+  },
+  {
+    "id": "tobias-gold",
+    "from": "tobias",
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "old-gold",
+          "stage": "landed"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Delphine read me your letter three times, and the third time I made her go slow. All gold, you say, with three black bars, and a head on him like a fist."
+      },
+      {
+        "say": "Papa heard of that fish in ’53 and never went. Seventy years, seventy-three, Delphine say, and you went."
+      },
+      {
+        "say": "Fish found, fish fought, line drawn through. Papa would have liked you, boy; I say it now so Delphine can write it down."
+      },
+      {
+        "say": "He cried, and told me not to write that, so I’m writing it small. Snapper’s two dollars.",
+        "who": "delphine"
+      }
+    ],
+    "after": 2
   }
 ]
