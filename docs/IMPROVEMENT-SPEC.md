@@ -84,7 +84,7 @@ What "better" means, and how each is checked.
 | 7 | The fishing moment ✔︎ | Engine, balance, art | — | Water events, steering, takers, fights that matter, companions |
 | 8 | The legend arc, with Old Ironjaw ✔︎ | Engine, content | 3, 6, 7 | Ironjaw met on the island, named in port, signed, duelled and remembered |
 | 9 | The story spine: the list, the Bishop, named fish ✔︎ | Content, small engine | 8 | The Bishop has his full arc; named fish on the island and in the Cayes |
-| 10 | Rewrite: the Rio Negro, with Old Gold | Content | 3, 5, 7, 8 | No clones; Raimundo rides in the canoe; distinct errand shapes; Old Gold's full arc; the river's named fish |
+| 10 | Rewrite: the Rio Negro, with Old Gold ✔︎ | Content | 3, 5, 7, 8 | No clones; Raimundo rides in the canoe; distinct errand shapes; Old Gold's full arc; the river's named fish |
 | 11 | Region standard into the spec | Docs, tests | all | `docs/SPEC.md` updated; region contract test passes for all three regions |
 
 Packages 1, 2, 5 and 7 have no dependencies and can move earlier if a session has room. A ✔︎ marks a package that is built; its section says what is still to check in play.
@@ -655,5 +655,5 @@ None of these block package 1. Packages that need an answer say so.
 - [x] **The list's length** (package 9): lines for regions not yet built, or only the three. *Three for now; each region's line comes with it (decisions entry 101).*
 - [x] **Companions** (package 7): Raimundo always in the canoe, or hired per trip. *Tobias rides first, at the Town Pier (decisions entry 98). Raimundo rides in the canoe by day once met, with no fee, and goes home at dark (decisions entry 103).*
 - [x] **Daily word** (packages 6 and 10): Tobias and Raimundo, or others. *Tobias in the Cayes (decisions entry 96), Raimundo on the river (decisions entry 103).*
-- [ ] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers.
+- [x] **Gear prices** (package 1): the proposal in section 5, or the sim's numbers. *The sim's numbers, as built (decisions entries 91 and 105).*
 - [x] **Dona Socorro** (package 10): her own story, or folded into another person's. *Both: she is Bené's wife, with errands of her own (decisions entry 103).*

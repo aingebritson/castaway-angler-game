@@ -578,7 +578,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **The cook**: Bené's topic "The cook off a banana boat" opens once bene-1 is done and the list has told of the gold fish.
         - His father Zé cooked on the banana boats from 1950 and came home on 14 June 1955.
         - The topic sets the flag `the-cook`, which brings a thought and Tobias's letter.
-        - **Added (Andy to confirm)**: Tobias was five in 1953 and remembers the cook coming to the raft with a parrot that swore in Spanish.
+        - **Added, and confirmed by Andy (entry 105)**: Tobias was five in 1953 and remembers the cook coming to the raft with a parrot that swore in Spanish.
     - **Old Gold**, a 95 cm speckled peacock bass. He can be kept, as the kind is not protected.
         - Clues: *where* from raimundo-3, *when* from bene-3, *bait* from joelma-3, and *season* from prado-2, her census of where the big ones lie (spec 13.3). Castillo's wing letter no longer carries a clue: Tobias visits the wing instead.
         - Signs: a boil under the fallen tree at dawn, day or dusk (teaches *where*); a noon jump (*when*); a crowded shadow in the open lagoon at falling and low water (*season*); a follow on the lure (*bait*); and a take.
@@ -621,6 +621,12 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Fixed in the playtest**:
         - The `the-rio-board` thought said the canoe was sold at raimundo-1. The sale is now its own thought, `the-canoe`, on holding the canoe.
         - Socorro's meeting said she weighed and paid. She only looks at the fish now.
+
+105. **After package 10: prices, the river's calls and the castaway** (Andy's answers of 7 December 2026).
+    - **Gear prices** come from the balance simulator, as entry 91 set them, not from the improvement spec's first proposal. Nothing changes in content. Improvement spec 18's last open decision is closed.
+    - **Package 10's calls stand**: Tobias remembering the cook at the raft in 1953, Old Gold's signs by daylight only, and Raimundo watching three fish before he sells the canoe (entry 104).
+    - **What the castaway wants after the river** waits for the next region's build, where the list's faint line gets its region and its fish.
+    - **The castaway never names the storm or the ship.** The voice sheet (`research/castaway.md`) adds it to "Never says". No text in the game names either today.
 
 ## Schema additions (spec section 11)
 
