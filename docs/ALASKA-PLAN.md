@@ -171,7 +171,7 @@ Every step that decides story or character stops for you before the next begins.
 | 3 | Story brief ✔︎ | `research/alaska/story.md`: the thread stage by stage, the legend's arc, named fish, how the people connect, the list's fourth line, reason in, and the river's new reason out | **Review and change** |
 | 4 | The cast ✔︎ | Roles picked (entry 109); four voice sheets in `research/alaska/people.md`, approved by Andy on 7 December 2026 (entries 110 and 111) | **Review the sheets** |
 | 5 | Fishing design ✔︎ | `research/alaska/fishing.md` (decisions entry 112): the runs and the count, five spots, events, takers, the Hatch Cover's duel numbers, named fish, gear and boats, the errand goals, and the engine list for step 6 | **Skim**, and check its section 11 (five small changes to approved drafts) |
-| 6 | Engine | The runs (and tide, if chosen), with tests | None |
+| 6 | Engine ✔︎ | The runs, the count, world conditions by date, weekday and hour, seasonal and locked zones, takers with months, a size limit, white flesh, and the new errand goals, with tests (decisions entry 113). The count board, the guide's run marks and the salmon head come with step 7 | None |
 | 7 | Build and write | Locations, occurrences, people, errands, letters (the Cayes and the river write to Alaska, and back), thoughts, the legend arc, the river's new ending | None |
 | 8 | Writing review | Voice test for Alaska and across three towns, house rules, conditions checked | **Read the key scenes**: each first meeting, the legend landing, the ending |
 | 9 | Art prompts | Scenes, specimens, portraits, the legend's portrait, the map | Make the art |

@@ -16,6 +16,23 @@ export interface LocalTime {
   minutesOfDay: number;
   /** "YYYY-MM-DD" in the local calendar. */
   dayKey: string;
+  /** 0 = Sunday. */
+  weekday: number;
+  /** 1 = 1 January, counted on a calendar without 29 February, so a date has the same number every year. */
+  dayOfYear: number;
+}
+
+const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+
+/** Day of the year for a month (0 = January) and day, on a calendar without 29 February. */
+export function dayOfYear(month: number, day: number): number {
+  return MONTH_START[month] + Math.min(day, month === 1 ? 28 : 31);
+}
+
+/** "MM-DD" as a day of the year. */
+export function mmddDay(mmdd: string): number {
+  const [m, d] = mmdd.split('-').map(Number);
+  return dayOfYear(m - 1, d);
 }
 
 export interface TimePlace {
@@ -49,6 +66,8 @@ export function localTime(epochMs: number, tz: string): LocalTime {
     year: parts.year, month: parts.month - 1, day: parts.day, hour, minute: parts.minute,
     minutesOfDay: hour * 60 + parts.minute,
     dayKey: `${parts.year}-${pad(parts.month)}-${pad(parts.day)}`,
+    weekday: new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay(),
+    dayOfYear: dayOfYear(parts.month - 1, parts.day),
   };
 }
 

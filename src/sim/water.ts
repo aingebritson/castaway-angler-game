@@ -5,6 +5,7 @@
  */
 import type { Content } from '../content/assemble';
 import type { Location, WaterLevel, Zone } from '../content/schema';
+import { type World, whenWorld } from './events';
 
 /** Where the water stands in a region this month, or null for regions without a flood pulse. */
 export function waterLevel(content: Content, regionId: string, month: number): WaterLevel | null {
@@ -16,9 +17,9 @@ export function zoneExists(zone: Zone, level: WaterLevel | null): boolean {
   return !zone.water || (level != null && zone.water.includes(level));
 }
 
-/** The zones of a location as they stand at this water level. */
-export function zonesAt(loc: Location, level: WaterLevel | null): Zone[] {
-  return loc.zones.filter((z) => zoneExists(z, level));
+/** The zones of a location as they stand at this water level and, given the world, in this season. */
+export function zonesAt(loc: Location, level: WaterLevel | null, w?: World): Zone[] {
+  return loc.zones.filter((z) => zoneExists(z, level) && (!z.when || !w || whenWorld(z.when, w)));
 }
 
 /** The background art for this water level, falling back to the scene's own. */

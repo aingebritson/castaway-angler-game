@@ -17,6 +17,8 @@ export interface KeptFish {
   at: number;
   locationId: string;
   smoked?: boolean;
+  /** Found when it was kept and cleaned, for a kind with white-fleshed fish among it. */
+  flesh?: 'white' | 'red';
 }
 
 export interface PersonalBest {
@@ -109,6 +111,8 @@ export interface QuestSave {
   seen?: string[];
   /** The local day a slam is being fished on. */
   day?: string;
+  /** When the errand was taken, for one that must be done within hours of it. */
+  since?: number;
 }
 
 export interface OrderSave {

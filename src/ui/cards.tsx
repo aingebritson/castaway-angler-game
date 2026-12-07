@@ -30,7 +30,7 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
         <div>
           {reveal.isNew && <span class="banner new">New species</span>}
           {reveal.isPB && <span class="banner pb">Personal best</span>}
-          {reveal.releaseOnly && <span class="banner prot">Protected</span>}
+          {reveal.releaseOnly && <span class="banner prot">{reveal.limitCm ? `Over ${formatLength(reveal.limitCm)}: goes back` : 'Protected'}</span>}
         </div>
         <div class="art"><FishArt speciesId={sp.id} width={280} /></div>
         <h2>{sp.commonName}</h2>
@@ -55,7 +55,7 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
           </>
         ) : reveal.releaseOnly ? (
           <>
-            <p class="muted">{sp.conservation.note ?? 'A protected species.'} It goes back; the field guide keeps the record.</p>
+            <p class="muted">{reveal.limitCm && !sp.conservation.releaseOnly ? `Over the size limit here (${formatLength(reveal.limitCm)}).` : sp.conservation.note ?? 'A protected species.'} It goes back; the field guide keeps the record.</p>
             <div class="actions"><button class="btn" onClick={() => act(releaseFish)}>Release</button></div>
           </>
         ) : (

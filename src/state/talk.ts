@@ -50,9 +50,25 @@ export function currentQuest(s: GameState, content: Content, personId: string, c
   return null;
 }
 
+/** Are these fish enough for the goal: its count, or its weight? */
+export function enoughFish(g: Extract<QuestGoal, { type: 'deliverFish' }>, fish: KeptFish[]): boolean {
+  return g.kg ? fish.length > 0 : fish.length >= g.count;
+}
+
 /** The fish that would go toward a `deliverFish` goal: from the basket and the larder. */
 export function fishFor(s: GameState, g: Extract<QuestGoal, { type: 'deliverFish' }>): KeptFish[] {
-  const fit = [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.minCm || f.lengthCm >= g.minCm));
+  const fit = [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.speciesIds || g.speciesIds.includes(f.speciesId)) && (!g.minCm || f.lengthCm >= g.minCm));
+  // By weight: the biggest first, until the box is full; not enough, nothing to give.
+  if (g.kg) {
+    const out: KeptFish[] = [];
+    let g8 = 0;
+    for (const f of [...fit].sort((a, b) => b.weightG - a.weightG)) {
+      if (g8 >= g.kg * 1000) break;
+      out.push(f);
+      g8 += f.weightG;
+    }
+    return g8 >= g.kg * 1000 ? out : [];
+  }
   if (!g.kinds) return fit.slice(0, g.count);
   // A table of several kinds: one of each kind first, then the rest; not enough kinds, nothing to give.
   const firsts = fit.filter((f, i) => fit.findIndex((x) => x.speciesId === f.speciesId) === i);
@@ -67,7 +83,7 @@ function handovers(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
     const g = quest.goal;
     if (g.type !== 'deliverFish' || g.to !== personId) continue;
     const fish = fishFor(s, g);
-    if (fish.length < g.count) continue;
+    if (!enoughFish(g, fish)) continue;
     const give = new Set(fish.map((f) => f.uid));
     s.creel = s.creel.filter((f) => !give.has(f.uid));
     s.larder = s.larder.filter((f) => !give.has(f.uid));

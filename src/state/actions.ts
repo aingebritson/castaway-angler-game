@@ -4,14 +4,17 @@
  * No browser APIs here: this file runs in Node for tests and the simulator.
  */
 import type { Content } from '../content/assemble';
-import type { GatherNode, Hotspot, Item, Location, Phase } from '../content/schema';
+import type { GatherNode, Hotspot, Item, Location, Phase, QuestGoal } from '../content/schema';
+import { type World, whenWorld } from '../sim/events';
+import { runCount } from '../sim/runs';
 import {
   type Bite, type Boost, type CatchCtx, type FishBite, type Grade, type Rig, type WaitPlan,
   type Cruiser, type SightReaction,
   baitType, candidatePool, fishValue, formatLength, legendChance, legendaryBite, planWait, resolveBite, resolveHandCatch, sightReaction, sizeClass,
 } from '../sim/catch';
 import { type Rng, chance, makeRng, weighted } from '../sim/rng';
-import { type SunInfo, moonIndex, sunInfo } from '../sim/time';
+import { type SunInfo, mmddDay, moonIndex, sunInfo } from '../sim/time';
+import { waterLevel } from '../sim/water';
 import { craftCheck, nodeOpen, pickProvisions, recipeView, refreshNode, resolveTrap, soakPhases, tablePick } from '../sim/world';
 import { companionHere } from './companions';
 import { noteObs } from './known';
@@ -19,7 +22,7 @@ import { hearOf, legendBites, legendLanded, legendLost } from './legends';
 import { teach } from './lessons';
 import { type SceneMsg, leaving } from './talk';
 import { zonesNow } from './travel';
-import type { GameState, GuideEntry, JournalKind, KeptFish } from './state';
+import type { GameState, GuideEntry, JournalKind, KeptFish, QuestSave } from './state';
 
 export interface Ctx {
   content: Content;
@@ -36,6 +39,8 @@ export interface Reveal {
   isNew: boolean;
   isPB: boolean;
   releaseOnly: boolean;
+  /** Over this place's size limit, in cm: it goes back, though its kind is not protected. */
+  limitCm?: number;
   source: 'rod' | 'hand' | 'trap' | 'net';
   locationId: string;
   legendaryId?: string;
@@ -309,7 +314,7 @@ export function gather(s: GameState, ctx: Ctx, hotspotId: string): GameEvent[] {
   if (def.handZone) {
     if (sun.phase === 'night' && isDark(s, ctx) && def.handZone !== 'swash') return [toast('Too dark to see what I am reaching for.', '🌑', 'warn')];
     const rig = rigOf(s, ctx.content) ?? bareHands(ctx.content);
-    const cctx: CatchCtx = { content: ctx.content, locationId: loc.id, zoneId: def.handZone, phase: sun.phase, month: sun.local.month, rig, method: def.method ?? 'hand' };
+    const cctx: CatchCtx = { content: ctx.content, locationId: loc.id, zoneId: def.handZone, phase: sun.phase, month: sun.local.month, local: sun.local, rig, method: def.method ?? 'hand' };
     const reveal = withRng(s, (rng) => {
       const pickd = weighted(rng, candidatePool(cctx), (c) => c.weight);
       if (!pickd) return null;
@@ -390,7 +395,7 @@ export function catchCtx(s: GameState, ctx: Ctx, zoneId: string, method: CatchCt
   if (!rig) return null;
   const sun = sunAt(ctx, s.locationId);
   return {
-    content: ctx.content, locationId: s.locationId, zoneId, phase: sun.phase, month: sun.local.month, rig, method,
+    content: ctx.content, locationId: s.locationId, zoneId, phase: sun.phase, month: sun.local.month, local: sun.local, rig, method,
     dark: isDark(s, ctx), moon: moonIndex(ctx.now), finder: finderTier(s, ctx.content),
   };
 }
@@ -414,6 +419,7 @@ export function beginCast(s: GameState, ctx: Ctx, zoneId: string, power = 0.5, b
   if (c.phase === 'night') countEvent(s, 'nightCast');
   s.stats.castsSinceBottle++;
   s.zonesSeen[`${s.locationId}/${zoneId}`] = true;
+  if (c.finder) onScanQuests(s, ctx, zoneId);
   const plan = withRng(s, (rng) => planWait(c, rng));
   // A page is waiting: this cast brings it in, without keeping anyone waiting.
   if (s.stage) return { ...plan, active: true, waitS: Math.min(plan.waitS, 3), nibbles: 0 };
@@ -440,6 +446,8 @@ export function rollBite(s: GameState, ctx: Ctx, zoneId: string, boost?: Boost):
     // Until the first catch, the water is kind: a fish, small enough to land, with time to strike.
     for (let i = 0; i < 8 && s.stats.catches === 0 && !(bite.kind === 'fish' && bite.outcome !== 'overmatched'); i++) bite = resolveBite(c, rng);
     if (s.stats.catches === 0 && bite.kind === 'fish') bite = { ...bite, hookWindowS: Math.max(2.2, bite.hookWindowS * 1.8) };
+    // Taken in a water event while it lasted, for errands that ask for one.
+    if (boost && bite.kind === 'fish') bite = { ...bite, inEvent: true };
     return bite;
   });
 }
@@ -504,9 +512,12 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
     log(s, ctx, 'pb', `New best ${sp.commonName.toLowerCase()}: ${formatLength(bite.lengthCm)}${bite.grade !== 'large' ? `, a ${bite.grade}` : ''}.`, { speciesId: sp.id });
   }
   onCatchQuests(s, ctx, bite, phase, zoneId, source);
+  // A size limit at this place: a Kenai rainbow over 41 cm goes back, though a lake's may be kept.
+  const limitCm = (ctx.content.occByLocation[s.locationId] ?? []).find((o) => o.speciesId === sp.id && o.keepMaxCm != null)?.keepMaxCm;
+  const overLimit = limitCm != null && bite.lengthCm > limitCm;
   return {
     speciesId: sp.id, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, isNew, isPB: isPB && !isNew,
-    releaseOnly: sp.conservation.releaseOnly, source, locationId: s.locationId, legendaryId: bite.legendaryId,
+    releaseOnly: sp.conservation.releaseOnly || overLimit, ...(overLimit ? { limitCm } : {}), source, locationId: s.locationId, legendaryId: bite.legendaryId,
     bagged: sp.gathersAs, value: fishValue(sp, bite.grade, ctx.content.balance), prevBestCm,
   };
 }
@@ -710,14 +721,24 @@ export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: 'bait
 
 export function keepFish(s: GameState, ctx: Ctx, r: Reveal): GameEvent[] {
   const sp = ctx.content.species[r.speciesId];
-  if (sp.conservation.releaseOnly) return releaseFish(s, ctx, r);
+  if (sp.conservation.releaseOnly || r.releaseOnly) return releaseFish(s, ctx, r);
   if (s.creel.length >= creelLimit(s, ctx.content)) {
     countEvent(s, 'creelFull');
     return [toast('The basket is full. Release it, or clean, smoke or sell what is in it.', '🧺', 'warn')];
   }
-  s.creel.push({ uid: s.nextUid++, speciesId: r.speciesId, lengthCm: r.lengthCm, weightG: r.weightG, grade: r.grade, at: ctx.now, locationId: r.locationId });
+  const f: KeptFish = { uid: s.nextUid++, speciesId: r.speciesId, lengthCm: r.lengthCm, weightG: r.weightG, grade: r.grade, at: ctx.now, locationId: r.locationId };
+  const events: GameEvent[] = [{ type: 'sfx', id: 'keep' }];
+  // A king is red or white inside, and nobody knows which until it is cleaned.
+  const fixed = r.legendaryId ? ctx.content.legendaries[r.legendaryId]?.flesh : undefined;
+  if (sp.flesh || fixed) {
+    f.flesh = fixed ?? (withRng(s, (rng) => rng.next()) < sp.flesh!.white ? 'white' : 'red');
+    countEvent(s, `flesh:${f.flesh}`);
+    if (f.flesh === 'white') events.push(toast(`Cleaned it, and the meat is white as halibut. A white ${sp.commonName.toLowerCase()}.`, '🐟'));
+  }
+  s.creel.push(f);
   countEvent(s, 'kept');
-  return [{ type: 'sfx', id: 'keep' }];
+  onKeepQuests(s, ctx, f);
+  return events;
 }
 
 export function creelLimit(s: GameState, content: Content): number {
@@ -838,7 +859,7 @@ export function trapZone(content: Content, locationId: string, zones = content.l
 }
 
 export function trapSet(s: GameState, ctx: Ctx, trapItemId: string, baitId: string | null): GameEvent[] {
-  const zoneId = trapZone(ctx.content, s.locationId, zonesNow(ctx, s.locationId));
+  const zoneId = trapZone(ctx.content, s.locationId, zonesNow(ctx, s.locationId, s));
   if (!zoneId) return [toast('Nowhere to set a trap here.', '🪤', 'warn')];
   if (s.traps.some((t) => t.locationId === s.locationId)) return [toast('There is already a trap down here.', '🪤')];
   if (!takeItem(s, trapItemId)) return [toast('No trap to set.', '🪤', 'warn')];
@@ -976,16 +997,101 @@ function onGear(s: GameState, g: { lure?: string; rod?: string }, source: Reveal
   return true;
 }
 
+type CatchGoal = Extract<QuestGoal, { type: 'catch' | 'catchAny' }>;
+
+/** The world where the player is now, for an errand's `when`. */
+function worldHere(s: GameState, ctx: Ctx): World {
+  const sun = sunAt(ctx, s.locationId);
+  const loc = ctx.content.locations[s.locationId];
+  return { phase: sun.phase, month: sun.local.month, water: loc ? waterLevel(ctx.content, loc.regionId, sun.local.month) : null, moon: moonIndex(ctx.now), local: sun.local };
+}
+
+/** A run's posted count today: yesterday's figure at the sonar, or null for a run nobody counts. */
+export function postedCount(ctx: Ctx, runId: string, locationId: string): number | null {
+  for (const r of Object.values(ctx.content.regions)) {
+    const run = r.runs?.find((x) => x.id === runId);
+    if (!run) continue;
+    const local = sunAt(ctx, locationId).local;
+    return local.dayOfYear > 1 ? runCount(run, local.year, local.dayOfYear - 1) : runCount(run, local.year - 1, 365);
+  }
+  return null;
+}
+
+/** How a fish came to hand, as an errand's `method` names it. */
+function methodOf(s: GameState, source: Reveal['source']): string {
+  return source === 'rod' ? s.rig.method : source;
+}
+
+/** The catch fields Alaska's errands add (`CatchMore` in the schema), checked as the fish is landed. */
+function catchMoreHolds(s: GameState, ctx: Ctx, g: CatchGoal, save: QuestSave, bite: FishBite, zoneId: string, source: Reveal['source']): boolean {
+  if (g.alone && companionHere(s, ctx, zoneId)) return false;
+  if (g.zoneId && g.zoneId !== zoneId) return false;
+  if (g.method && methodOf(s, source) !== g.method) return false;
+  if (g.minKg && bite.weightG < g.minKg * 1000) return false;
+  if (g.inEvent && !bite.inEvent) return false;
+  if (g.withinH && (save.since == null || ctx.now - save.since > g.withinH * 3600_000)) return false;
+  if (g.when && !whenWorld(g.when, worldHere(s, ctx))) return false;
+  if (g.countOver && (postedCount(ctx, g.countOver.run, s.locationId) ?? 0) <= g.countOver.over) return false;
+  if (g.daysOpen) {
+    const zone = ctx.content.locations[s.locationId]?.zones.find((z) => z.id === zoneId);
+    const opens = zone?.when?.flat().find((c) => c.type === 'date');
+    if (!opens || opens.type !== 'date') return false;
+    const since = (sunAt(ctx, s.locationId).local.dayOfYear - mmddDay(opens.from) + 365) % 365;
+    if (since >= g.daysOpen) return false;
+  }
+  return true;
+}
+
+/** Zones fished with a finder aboard: each one counts once toward reading the water. */
+function onScanQuests(s: GameState, ctx: Ctx, zoneId: string): void {
+  for (const { quest, save } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if (g.type !== 'scan' || (g.locationId && g.locationId !== s.locationId)) continue;
+    const where = `${s.locationId}/${zoneId}`;
+    save.seen ??= [];
+    if (save.seen.includes(where)) continue;
+    save.seen.push(where);
+    bump(s, ctx, quest.id, g.count);
+  }
+}
+
+/** A fish kept: errands that count only what is kept, and those that want it white. */
+function onKeepQuests(s: GameState, ctx: Ctx, f: KeptFish): void {
+  for (const { quest } of activeQuests(s, ctx)) {
+    const g = quest.goal;
+    if ((g.type !== 'catch' && g.type !== 'catchAny') || !(g.kept || g.flesh)) continue;
+    if (g.type === 'catch' && g.speciesId !== f.speciesId) continue;
+    if (g.type === 'catchAny' && g.speciesIds && !g.speciesIds.includes(f.speciesId)) continue;
+    if (g.locationId && g.locationId !== f.locationId) continue;
+    if (g.type === 'catch' && g.minCm && f.lengthCm < g.minCm) continue;
+    if (g.minKg && f.weightG < g.minKg * 1000) continue;
+    if (g.flesh && f.flesh !== g.flesh) continue;
+    if (g.when && !whenWorld(g.when, worldHere(s, ctx))) continue;
+    bump(s, ctx, quest.id, g.count);
+  }
+}
+
 function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase, zoneId: string, source: Reveal['source']): void {
   const regionId = ctx.content.locations[s.locationId]?.regionId;
   for (const { quest, save } of activeQuests(s, ctx)) {
     const g = quest.goal;
-    if (g.type === 'catch') {
+    if (g.type === 'legend') {
+      if (bite.legendaryId === g.id) questMet(s, ctx, quest.id);
+    } else if (g.type === 'catch') {
       if (g.speciesId !== bite.speciesId) continue;
       if (g.minCm && bite.lengthCm < g.minCm) continue;
       if (g.phase && g.phase !== phase) continue;
       if (g.locationId && g.locationId !== s.locationId) continue;
       if (!aboard(s, ctx, g.with, zoneId) || !onGear(s, g, source)) continue;
+      if (g.kept || g.flesh || !catchMoreHolds(s, ctx, g, save, bite, zoneId, source)) continue;
+      if (g.eachBait) {
+        const bait = source === 'rod' && s.rig.method === 'bait' ? s.rig.bait : null;
+        save.seen ??= [];
+        if (!bait || !g.eachBait.includes(bait) || save.seen.includes(bait)) continue;
+        save.seen.push(bait);
+        bump(s, ctx, quest.id, g.eachBait.length);
+        continue;
+      }
       if (g.distinctZones) {
         const where = `${s.locationId}/${zoneId}`;
         save.seen ??= [];
@@ -995,6 +1101,8 @@ function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase, zon
       bump(s, ctx, quest.id, g.count);
     } else if (g.type === 'catchAny') {
       if (g.locationId && g.locationId !== s.locationId) continue;
+      if (g.speciesIds && !g.speciesIds.includes(bite.speciesId)) continue;
+      if (g.kept || g.flesh || !catchMoreHolds(s, ctx, g, save, bite, zoneId, source)) continue;
       if (g.regionId && g.regionId !== regionId) continue;
       if (g.phase && g.phase !== phase) continue;
       if (g.grade && !gradeAtLeast(bite.grade, g.grade as Grade)) continue;

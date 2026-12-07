@@ -117,17 +117,18 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
   const b = content.balance;
   const range = castRange(rig);
   const water = waterLevel(content, loc.regionId, sun.local.month);
-  const zones = zonesAt(loc, water).filter((z) => z.cast && (!opts.zoneId || z.id === opts.zoneId));
+  const season: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at), local: sun.local };
+  const zones = zonesAt(loc, water, season).filter((z) => z.cast && (!opts.zoneId || z.id === opts.zoneId));
   const reports: ZoneReport[] = [];
 
   for (const [zi, zone] of zones.entries()) {
     const rng = makeRng((opts.seed ?? 1) + zi * 7919);
     const reachable = range >= zone.minCastRange;
     const ctx: CatchCtx = {
-      content, locationId: loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, rig,
+      content, locationId: loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local, rig,
       method: method === 'sight' ? 'sight' : rig.method, moon: moonIndex(opts.at), finder: opts.finder ?? 0,
     };
-    const world: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at) };
+    const world: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at), local: sun.local };
     // A bot that reads the water casts into an event whenever one is showing.
     const events = opts.events === false ? [] : eventsFor(loc, zone.id, world);
     const rates = events.map((e) => ({ e, ...eventRate(e) }));
@@ -217,7 +218,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       }
       // A predator hunting here may take the fish before it is in.
       if (won) {
-        const takers = takersFor(loc, zone.id, sun.phase, bite.lengthCm, sp.id);
+        const takers = takersFor(loc, zone.id, sun.phase, bite.lengthCm, sp.id, world);
         const p = 1 - takers.reduce((q, t) => q * Math.pow(1 - t.perS, secs), 1);
         if (takers.length && rng.next() < p) {
           won = false;
@@ -256,6 +257,6 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
   return {
     locationName: loc.name, rigLabel: preset.label, water, phase: sun.phase, month: sun.local.month, localTime: `${sun.local.dayKey} ${hh}:${mm}`,
     power: rigPower(rig), range, zones: reports,
-    eventsPerHour: opts.events === false ? 0 : zonesAt(loc, water).reduce((n, z) => n + eventsFor(loc, z.id, { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at) }).reduce((m, e) => m + eventRate(e).perHour, 0), 0),
+    eventsPerHour: opts.events === false ? 0 : zonesAt(loc, water, season).reduce((n, z) => n + eventsFor(loc, z.id, { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at), local: sun.local }).reduce((m, e) => m + eventRate(e).perHour, 0), 0),
   };
 }

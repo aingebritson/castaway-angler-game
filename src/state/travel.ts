@@ -4,7 +4,8 @@
  */
 import type { Content } from '../content/assemble';
 import type { Condition, WaterLevel, Zone } from '../content/schema';
-import { displayTz, localTime } from '../sim/time';
+import { type World } from '../sim/events';
+import { displayTz, localTime, moonIndex, sunInfo } from '../sim/time';
 import { nextWater, waterLevel, zonesAt } from '../sim/water';
 import type { Ctx } from './actions';
 import type { GameState } from './state';
@@ -42,6 +43,7 @@ function holds(s: GameState, ctx: Ctx, u: Condition, regionId: string): boolean 
       const w = waterNow(ctx, regionId);
       return w != null && u.levels.includes(w);
     }
+    case 'item': return has(s, u.item);
   }
 }
 
@@ -57,19 +59,26 @@ export function locationOpen(s: GameState, ctx: Ctx, locationId: string): boolea
 
 /**
  * A closed place shows on the map only when you can see why: it needs a better boat, or
- * other water. One waiting on something not yet learned stays off the map until it opens,
+ * other water, or an item it says it wants. One waiting on something not yet learned stays off the map until it opens,
  * like a resource not yet found.
  */
 export function onMap(s: GameState, ctx: Ctx, locationId: string): boolean {
   const l = ctx.content.locations[locationId];
   if (!l) return false;
-  return l.unlock.every((u) => u.type === 'boat' || u.type === 'water' || holds(s, ctx, u, l.regionId));
+  return l.unlock.every((u) => u.type === 'boat' || u.type === 'water' || (u.type === 'item' && !!u.why) || holds(s, ctx, u, l.regionId));
 }
 
-/** The zones a location has right now, as the flood pulse leaves them. */
-export function zonesNow(ctx: Ctx, locationId: string): Zone[] {
+/**
+ * The zones a location has right now: as the flood pulse leaves them, open in this season (a river mouth
+ * from its opening day, a lake's ice), and, given the player, only those they can reach.
+ */
+export function zonesNow(ctx: Ctx, locationId: string, s?: GameState): Zone[] {
   const loc = ctx.content.locations[locationId];
-  return loc ? zonesAt(loc, waterNow(ctx, loc.regionId)) : [];
+  if (!loc) return [];
+  const sun = sunInfo(ctx.now, loc, ctx.deviceTz, ctx.content.balance);
+  const water = waterNow(ctx, loc.regionId);
+  const w: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(ctx.now), local: sun.local };
+  return zonesAt(loc, water, w).filter((z) => !s || !z.unlock || z.unlock.every((u) => holds(s, ctx, u, loc.regionId)));
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -86,6 +95,7 @@ export function lockReason(s: GameState, ctx: Ctx, locationId: string): string |
       return `Not at this water. ${l.name} is only there when the river is ${u.levels.join(' or ')}${next ? `; that comes again about ${MONTHS[next.month]}` : ''}.`;
     }
     if (u.type === 'boat') return 'Too far for what I have to float in. The boatyard has something that would reach it.';
+    if (u.type === 'item' && u.why) return u.why;
     return 'Out of reach for now.';
   }
   return null;

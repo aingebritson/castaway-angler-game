@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { EVENT_TAGS, boosted } from '../sim/catch';
 import { gearLadderIssues } from './ladder';
 import * as S from './schema';
+import { mmddDay } from '../sim/time';
 
 export interface Content {
   balance: S.Balance;
@@ -295,6 +296,22 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       const marked = thoughts.filter((t) => t.regionId === r.id && t.marks === m);
       if (marked.length > 1) err(`${where}: ${marked.length} thoughts mark the ${m}; one is enough`);
     }
+    // The runs: real fish, real places, a peak inside the run, and a fishable run that has fish to bring.
+    for (const run of r.runs ?? []) {
+      const rw = `${where} run ${run.id}`;
+      const loc = locations[run.locationId];
+      if (!species[run.speciesId]) err(`${rw}: missing species "${run.speciesId}"`);
+      if (!loc) err(`${rw}: missing location "${run.locationId}"`);
+      else {
+        if (loc.regionId !== r.id) err(`${rw}: location "${loc.id}" is not in this region`);
+        for (const z of run.zones) if (!loc.zones.some((x) => x.id === z)) err(`${rw}: location ${loc.id} has no zone "${z}"`);
+        const occ = (occByLocation[loc.id] ?? []).find((o) => o.speciesId === run.speciesId);
+        if (run.fishable && !run.zones.every((z) => occ?.zones.includes(z))) err(`${rw}: a fishable run needs an occurrence of ${run.speciesId} in each of its zones`);
+        if (!run.fishable && occ && run.zones.some((z) => occ.zones.includes(z))) err(`${rw}: a closed run's fish must not bite in its zones`);
+      }
+      const [a, p, e] = [run.start, run.peak, run.end].map(mmddDay);
+      if (!(a < p && p < e)) err(`${rw}: start, peak and end must come in that order within one year`);
+    }
   }
 
   for (const r of Object.values(recipes)) {
@@ -317,6 +334,17 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     }
   }
   for (const loc of Object.values(locations)) for (const u of loc.unlock) if (u.type === 'lesson' && !lessonIds.has(u.lesson)) err(`location ${loc.id}: unknown lesson "${u.lesson}"`);
+  // Items a place or a zone waits on must exist; a zone that waits on the world must still leave the place a bank to cast from.
+  for (const loc of Object.values(locations)) {
+    for (const u of loc.unlock) if (u.type === 'item' && !items[u.item]) err(`location ${loc.id}: unlock names missing item "${u.item}"`);
+    for (const z of loc.zones) for (const u of z.unlock ?? []) {
+      if (u.type === 'item' && !items[u.item]) err(`location ${loc.id} zone ${z.id}: unlock names missing item "${u.item}"`);
+      if (u.type === 'lesson' && !lessonIds.has(u.lesson)) err(`location ${loc.id} zone ${z.id}: unknown lesson "${u.lesson}"`);
+    }
+    if (loc.kind === 'spot' && loc.zones.some((z) => z.cast) && !loc.zones.some((z) => z.cast && !z.when && !z.unlock)) {
+      issues.warnings.push(`location ${loc.id}: every castable zone is seasonal or locked; some days there may be nowhere to cast`);
+    }
+  }
   let lastPageLesson = -1;
   for (const p of pages) {
     if (p.lesson) {
@@ -392,6 +420,17 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (g.type === 'junk' && g.regionId && !regions[g.regionId]) err(`${where}: missing region "${g.regionId}"`);
     if (g.type === 'craft' && !Object.values(recipes).some((r) => r.output.item === g.item)) err(`${where}: no recipe makes "${g.item}", so it cannot be made by hand`);
     if (g.type === 'list' && !Object.values(items).some((i) => i.reads === 'list')) err(`${where}: there is no list to pencil`);
+    // Alaska's catch fields: real baits, runs, zones and kinds; a named fish that exists.
+    if (g.type === 'catch' || g.type === 'catchAny') {
+      if (g.type === 'catch') g.eachBait?.forEach((i) => needItem(i, where));
+      if (g.type === 'catchAny') g.speciesIds?.forEach((sp) => needSpecies(sp, where));
+      if (g.countOver && !Object.values(regions).some((r) => r.runs?.some((x) => x.id === g.countOver!.run && x.count))) err(`${where}: no counted run "${g.countOver.run}"`);
+      if (g.zoneId && !Object.values(locations).some((l) => (!g.locationId || l.id === g.locationId) && l.zones.some((z) => z.id === g.zoneId))) err(`${where}: no zone "${g.zoneId}"${g.locationId ? ` at ${g.locationId}` : ''}`);
+      if (g.daysOpen && !Object.values(locations).some((l) => (!g.locationId || l.id === g.locationId) && l.zones.some((z) => (!g.zoneId || z.id === g.zoneId) && z.when?.flat().some((c) => c.type === 'date')))) err(`${where}: daysOpen, but no zone here opens on a date`);
+      if (g.flesh && g.type === 'catch' && !species[g.speciesId]?.flesh) err(`${where}: ${g.speciesId} has no flesh share to roll`);
+    }
+    if (g.type === 'legend' && !legendaries[g.id]) err(`${where}: missing legend or named fish "${g.id}"`);
+    if (g.type === 'deliverFish') g.speciesIds?.forEach((sp) => needSpecies(sp, where));
     if (q.when) checkWhen(q.when, where, true);
     q.reward.items?.forEach((i) => needItem(i.item, where));
     q.reward.rumours?.forEach((r) => !rumours[r] && err(`${where}: missing rumour "${r}"`));

@@ -71,6 +71,8 @@ export function holds(c: LessonCond, s: GameState, ctx: Ctx, base?: Base, scope?
       return fishKinds(s, ctx.content) >= c.min;
     case 'phase':
       return c.phases.includes(sunAt(ctx, s.locationId).phase);
+    case 'weekday':
+      return c.days.includes(sunAt(ctx, s.locationId).local.weekday);
     case 'at':
       return s.locationId === c.location;
     case 'hookless':

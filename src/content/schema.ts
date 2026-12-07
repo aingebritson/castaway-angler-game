@@ -52,6 +52,8 @@ export const Species = z.object({
   /** Placeholder colours until specimen art arrives. */
   tint: z.object({ body: z.string(), accent: z.string().optional() }).optional(),
   conservation: z.object({ iucn: z.string(), releaseOnly: z.boolean(), note: z.string().optional() }),
+  /** The share of this kind with white flesh (white king salmon), found out when one is kept and cleaned. */
+  flesh: z.object({ white: z.number().min(0).max(1) }).optional(),
   baseValue: z.number().min(0),
   /** Creatures picked up by hand that go into the bag as an item (bait) rather than the creel. */
   gathersAs: z.object({ item: id, qty: z.number().int().positive() }).optional(),
@@ -73,6 +75,8 @@ export const Occurrence = z.object({
   minGear: z.object({ rodTier: z.number().optional(), requiresFinder: z.boolean().optional() }).optional(),
   /** Only fish at least this long come here: migrating adults, say, while the young keep to the backwaters. */
   minCm: z.number().optional(),
+  /** Fish longer than this must go back here (a size limit, like the Kenai's for rainbows), though their kind may be kept elsewhere. */
+  keepMaxCm: z.number().positive().optional(),
   conditions: z.object({
     moon: z.array(z.number()).optional(),
     tide: z.array(z.number()).optional(),
@@ -90,6 +94,8 @@ export const Condition = z.discriminatedUnion('type', [
   z.object({ type: z.literal('chart'), chart: id }),
   /** Only reachable while the region's water stands at one of these levels (the flood pulse). */
   z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
+  /** Only with this item owned: a drift boat, an ice auger, a skiff someone lent. */
+  z.object({ type: z.literal('item'), item: id, /** Why, in the castaway's words, while it is missing. */ why: z.string().min(10).optional() }),
 ]);
 
 export const GatherNode = z.object({
@@ -125,10 +131,29 @@ export const Hotspot = z.object({
   hideIf: z.string().optional(),
 });
 
+/** A day of the year, "MM-DD". */
+export const MMDD = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/, 'a date is "MM-DD"');
+
+/** Conditions on the world, not the player: the hour, the month, the river, the moon. */
+export const WorldCond = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
+  /** 0 = January, in the location's calendar. */
+  z.object({ type: z.literal('month'), months: z.array(z.number().int().min(0).max(11)).min(1) }),
+  z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
+  /** Moon index 0 (new) to 7. */
+  z.object({ type: z.literal('moon'), moons: z.array(z.number().int().min(0).max(7)).min(1) }),
+  /** Between two dates, both included, "MM-DD"; a window that ends before it starts runs over the new year. */
+  z.object({ type: z.literal('date'), from: MMDD, to: MMDD }),
+  /** Days of the week, 0 = Sunday, in the location's calendar. */
+  z.object({ type: z.literal('weekday'), days: z.array(z.number().int().min(0).max(6)).min(1) }),
+  /** Local clock hours: from the start of `from` to the start of `to`; a window past midnight wraps. */
+  z.object({ type: z.literal('hours'), from: z.number().int().min(0).max(23), to: z.number().int().min(0).max(24) }),
+]);
+
 /** Cover a hooked fish runs for (improvement spec 11.2). */
 export const Structure = z.object({
   side: z.enum(['left', 'right', 'both']),
-  kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks']),
+  kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks', 'kelp']),
   pull: z.number().positive().max(3),
 });
 
@@ -145,18 +170,12 @@ export const Zone = z.object({
   water: z.array(z.enum(WATER)).min(1).optional(),
   /** Cover a hooked fish runs for: which side of the fight it lies on, what it is, and how hard it draws a fish that seeks it. */
   structure: Structure.optional(),
+  /** Only while the world allows (any group, all holding): a river's open season, a lake's ice. */
+  when: z.array(z.array(WorldCond).min(1)).optional(),
+  /** Only once the player meets all of these: a boat only one person has, say. */
+  unlock: z.array(Condition).optional(),
 });
 
-
-/** Conditions on the world, not the player: the hour, the month, the river, the moon. */
-export const WorldCond = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
-  /** 0 = January, in the location's calendar. */
-  z.object({ type: z.literal('month'), months: z.array(z.number().int().min(0).max(11)).min(1) }),
-  z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
-  /** Moon index 0 (new) to 7. */
-  z.object({ type: z.literal('moon'), moons: z.array(z.number().int().min(0).max(7)).min(1) }),
-]);
 
 /**
  * A short-lived thing on the water to read and act on (spec section 11.1).
@@ -184,6 +203,8 @@ export const Taker = z.object({
   speciesId: id,
   zones: z.array(id).min(1),
   phases: z.array(z.enum(PHASES)).optional(),
+  /** Any one group, all holding: the months a bear is awake, say. None: all year. */
+  when: z.array(z.array(WorldCond).min(1)).optional(),
   /** Lengths of hooked fish it goes for, in cm. */
   preyCm: z.tuple([z.number().positive(), z.number().positive()]),
   /** Chance per second of fight. About one fight in fifty where it hunts. */
@@ -228,6 +249,32 @@ export const Location = z.object({
   }),
 });
 
+/**
+ * A run of fish (Alaska's signature, research/alaska/fishing.md section 1): a curve over the real calendar that
+ * brings one species to some zones, building from `start` to `peak` and fading to `end`. While a run holds its
+ * zones, its weight there replaces the occurrence's month weight. Each year draws its own strength and timing.
+ */
+export const Run = z.object({
+  id,
+  /** "late-run sockeye", for the count board and the guide. */
+  name: z.string(),
+  speciesId: id,
+  locationId: id,
+  zones: z.array(id).min(1),
+  start: MMDD,
+  peak: MMDD,
+  end: MMDD,
+  /** The weight multiplier at an ordinary peak. */
+  height: z.number().positive(),
+  /** Strength in odd years against even ones: pinks run strong in even years. */
+  oddYears: z.number().min(0).max(1).optional(),
+  /** A run the sonar counts: its daily figure at an ordinary peak, and what is counted ("large kings"). */
+  count: z.object({ peak: z.number().positive(), label: z.string(), /** The daily word's slot for yesterday's figure: {kings}, {reds}. Runs sharing a slot add. */ slot: z.string().regex(/^[a-z]+$/) }).optional(),
+  /** False for a run that is counted and seen but closed to all fishing: it never bites. */
+  fishable: z.boolean().default(true),
+  sources: z.array(SourceRef).min(1, 'every run needs a source'),
+});
+
 export const Region = z.object({
   id,
   name: z.string(),
@@ -243,6 +290,8 @@ export const Region = z.object({
   water: z.array(z.enum(WATER)).length(12).optional(),
   /** What each water level means here, in a line, for the map. */
   waterNotes: z.partialRecord(z.enum(WATER), z.string()).optional(),
+  /** Runs of fish on the real calendar (the signature in Alaska). */
+  runs: z.array(Run).optional(),
   /** The one mechanic new to this region, in a line (the region contract, docs/SPEC.md section 14). Never shown in the game. */
   signature: z.string().min(10),
   /**
@@ -331,6 +380,8 @@ const BaseCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('held'), item: id }),
   z.object({ type: z.literal('kinds'), min: z.number() }),
   z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
+  /** Days of the week where the player is, 0 = Sunday: a skipper who stays ashore on Wednesdays. */
+  z.object({ type: z.literal('weekday'), days: z.array(z.number().int().min(0).max(6)).min(1) }),
   z.object({ type: z.literal('at'), location: id }),
   /** No hook left to fish with: the player must never be stuck. */
   z.object({ type: z.literal('hookless') }),
@@ -491,6 +542,8 @@ export const Legendary = z.object({
   lengthCm: z.number(),
   /** What marks him out from his kind, for his painting. */
   visualNotes: z.string().optional(),
+  /** His flesh, whatever his kind's share: the Ghost is always white. */
+  flesh: z.enum(['white', 'red']).optional(),
   /** His line on the other castaway's list, in his hand (improvement spec 13.1). Reading it, the castaway has heard of him. */
   list: z.object({
     order: z.number().int().min(1),
@@ -540,6 +593,28 @@ export const Legendary = z.object({
   }).optional(),
 });
 
+/**
+ * Conditions a catch errand may add (Alaska, research/alaska/fishing.md section 8), on top of its own:
+ * `alone`, with no companion aboard; `countOver`, on a day a run's posted count (yesterday's) is over a figure;
+ * `method`, how it was taken; `daysOpen`, within so many days of its zone's season opening; `when`, while the world
+ * allows (a weekday, the small hours); `withinH`, within so many hours of taking the errand; `zoneId`, in that zone;
+ * `minKg`, at least that heavy; `inEvent`, caught in a water event while it lasted; `kept`, counted when kept, not
+ * when landed; `flesh`, kept and cleaned, and found white (or red).
+ */
+const CatchMore = {
+  alone: z.boolean().optional(),
+  countOver: z.object({ run: id, over: z.number().positive() }).optional(),
+  method: z.enum(METHODS).optional(),
+  daysOpen: z.number().int().positive().optional(),
+  when: z.array(z.array(WorldCond).min(1)).optional(),
+  withinH: z.number().positive().optional(),
+  zoneId: id.optional(),
+  minKg: z.number().positive().optional(),
+  inEvent: z.boolean().optional(),
+  kept: z.boolean().optional(),
+  flesh: z.enum(['white', 'red']).optional(),
+};
+
 const QuestGoal = z.discriminatedUnion('type', [
   /**
    * `with`: only fish landed with that person in the boat (a companion here now). `lure` and `rod`: on that
@@ -548,16 +623,25 @@ const QuestGoal = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('catch'), speciesId: id, count: z.number().int().positive().default(1), minCm: z.number().optional(), phase: z.enum(PHASES).optional(), locationId: id.optional(),
     with: id.optional(), lure: id.optional(), rod: id.optional(), distinctZones: z.boolean().optional(),
+    /** One on each of these baits: a bet settled. The count is the number of baits. */
+    eachBait: z.array(id).min(2).optional(),
+    ...CatchMore,
   }),
   /** `moon`: only on these moons (0 new to 4 full and back), as a legend's spawn has them. `grade` is the least, `maxGrade` the most. */
   z.object({
     type: z.literal('catchAny'), count: z.number().int().positive(), distinct: z.boolean().default(false), locationId: id.optional(), regionId: id.optional(), phase: z.enum(PHASES).optional(),
     grade: z.string().optional(), maxGrade: z.string().optional(), moon: z.array(z.number().int().min(0).max(7)).min(1).optional(), with: id.optional(),
-    lure: id.optional(), rod: id.optional(),
+    lure: id.optional(), rod: id.optional(), speciesIds: z.array(id).min(1).optional(),
+    ...CatchMore,
   }),
   z.object({ type: z.literal('deliver'), item: id, qty: z.number().int().positive() }),
   /** With `to`, the fish goes to another person: it changes hands when the player next opens them, and the errand's `handover` scene plays there. */
-  z.object({ type: z.literal('deliverFish'), speciesId: id.optional(), count: z.number().int().positive(), minCm: z.number().optional(), to: id.optional(), /** At least this many kinds among them. */ kinds: z.number().int().min(2).optional() }),
+  z.object({
+    type: z.literal('deliverFish'), speciesId: id.optional(), count: z.number().int().positive(), minCm: z.number().optional(), to: id.optional(),
+    /** At least this many kinds among them. */ kinds: z.number().int().min(2).optional(),
+    /** By weight instead of by count: kept fish of these kinds (any, if not given) weighing this much in all. A box to fly home. */
+    kg: z.number().positive().optional(), speciesIds: z.array(id).min(1).optional(),
+  }),
   z.object({ type: z.literal('release'), speciesId: id, count: z.number().int().positive() }),
   z.object({ type: z.literal('have'), item: id }),
   z.object({ type: z.literal('visit'), locationId: id }),
@@ -589,6 +673,10 @@ const QuestGoal = z.discriminatedUnion('type', [
   z.object({ type: z.literal('craft'), item: id, qty: z.number().int().positive() }),
   /** Lines of the other castaway's list with the player's pencil under them: a fish on it landed, or hooked and lost. */
   z.object({ type: z.literal('list'), count: z.number().int().positive() }),
+  /** Zones fished with a fish finder aboard, each counted once: reading the water. */
+  z.object({ type: z.literal('scan'), count: z.number().int().positive(), locationId: id.optional() }),
+  /** A legend or named fish landed, now or before. */
+  z.object({ type: z.literal('legend'), id }),
 ]);
 
 const Reward = z.object({
@@ -654,7 +742,7 @@ export const Topic = z.object({
  * local day. Templates are filled from the place and the day; a slot that cannot
  * be filled rules its template out. Slots: {moon} (new, thin, half, fat, full),
  * {fish} and {place} (a kind the player has caught, in season here now, and where),
- * {phase} (morning, day, evening, night).
+ * {phase} (morning, day, evening, night), and with `count`, each counted run's slot.
  */
 export const Daily = z.object({
   /** On the big tides, around the new and the full moon. */
@@ -668,6 +756,11 @@ export const Daily = z.object({
     falling: z.array(z.string().min(10)).min(1),
     low: z.array(z.string().min(10)).min(1),
   }).optional(),
+  /**
+   * The count (Alaska): read on the days a counted run passed the sonar yesterday, instead of the tides. Each counted
+   * run fills its slot ({kings}, {reds}) with yesterday's figure; a template whose slot's run is out is ruled out.
+   */
+  count: z.array(z.string().min(10)).min(1).optional(),
   /** Said before a rumour not yet heard, on the days he has one. The rumour's own words follow. */
   rumour: z.array(z.string().min(10)).min(1),
   /** One day in this many carries a rumour. */
@@ -845,6 +938,7 @@ export type GatherNode = z.infer<typeof GatherNode>;
 export type Hotspot = z.infer<typeof Hotspot>;
 export type Zone = z.infer<typeof Zone>;
 export type WaterEvent = z.infer<typeof WaterEvent>;
+export type Run = z.infer<typeof Run>;
 export type Taker = z.infer<typeof Taker>;
 export type WorldCond = z.infer<typeof WorldCond>;
 export type Sign = z.infer<typeof Sign>;
@@ -881,6 +975,7 @@ export function dailyTemplates(daily: Daily): [string, string[]][] {
   const out: [string, string[]][] = [];
   if (daily.big) out.push(['big', daily.big]);
   if (daily.small) out.push(['small', daily.small]);
+  if (daily.count) out.push(['count', daily.count]);
   if (daily.water) for (const [level, list] of Object.entries(daily.water)) out.push([level, list]);
   return out;
 }

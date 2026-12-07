@@ -283,7 +283,7 @@ Each piece is small, and none touches the fight. The runs are the only real syst
 
 ## 11. For Andy: changes to what you approved
 
-Small, and all on the fishing side. Say if any of them is wrong.
+Small, and all on the fishing side. *Andy approved all five, 7 December 2026 (decisions entry 112).*
 
 1. **Marlys's opening day** is on a Monday or Thursday in July (the set-net's old opening days), not one date a year, and her catch is any salmon, not a sockeye: sockeye barely bite in salt water.
 2. **Augie doesn't charter on Wednesdays**, because Fish and Game won't let charter clients keep halibut that day. That is when the castaway fishes alone, which is Marlys's first errand.

@@ -130,7 +130,7 @@ export class Engine {
     const loc = this.loc!;
     const ctx = this.store.ctx();
     this.info.water = waterNow(ctx, loc.regionId);
-    const now = { ...loc, zones: zonesNow(ctx, loc.id) };
+    const now = { ...loc, zones: zonesNow(ctx, loc.id, this.store.state) };
     const castable = now.zones.some((z) => z.cast);
     // starts on the painter's horizon; frame() refits it once the art has loaded
     this.fishing = castable ? new Fishing(now, this.painter!.horizon, { store: this.store, audio: this.audio, ...this.host }) : null;

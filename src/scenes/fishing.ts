@@ -485,7 +485,7 @@ export class Fishing {
     const { store } = this.host;
     // A barracuda or a shark hunting here may take the fish on its way in (spec section 11.4).
     const sun = sunAt(store.ctx(), this.loc.id);
-    this.takers = takersFor(this.loc, this.cast.zoneId, sun.phase, bite.lengthCm, bite.speciesId);
+    this.takers = takersFor(this.loc, this.cast.zoneId, sun.phase, bite.lengthCm, bite.speciesId, this.world());
     if (bite.outcome === 'auto') {
       this.landFrom = { ...this.floatPos };
       this.landT = 0;
@@ -728,7 +728,7 @@ export class Fishing {
     const { store } = this.host;
     const ctx = store.ctx();
     const sun = sunAt(ctx, this.loc.id);
-    const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, this.loc.regionId, sun.local.month), moon: moonIndex(ctx.now) };
+    const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, this.loc.regionId, sun.local.month), moon: moonIndex(ctx.now), local: sun.local };
     this.worldAt = { t: this.t, w };
     return w;
   }
@@ -880,7 +880,7 @@ export class Fishing {
   private spawn(kinds: Array<'sight' | 'sighting'>, zone: Zone, rare = false): void {
     const { store } = this.host;
     const sun = sunAt(store.ctx(), this.loc.id);
-    const c = drawCruiser({ content: store.content, locationId: this.loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month }, this.fx, kinds);
+    const c = drawCruiser({ content: store.content, locationId: this.loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local }, this.fx, kinds);
     if (!c) return;
     const sp = store.content.species[c.speciesId];
     const idx = this.zones.indexOf(zone);
@@ -1851,7 +1851,7 @@ export class Fishing {
     if (finderTier(s, store.content) > 0) {
       const sun = sunAt(store.ctx(), this.loc.id);
       for (const z of this.zones) {
-        const r = finderReadout({ content: store.content, locationId: this.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month }, (id) => s.guide[id]?.state === 'caught');
+        const r = finderReadout({ content: store.content, locationId: this.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month, local: sun.local }, (id) => s.guide[id]?.state === 'caught');
         text[z.id] = r.kinds ? ` · finder: ${r.kinds} kind${r.kinds > 1 ? 's' : ''} below${r.unknown ? `, ${r.unknown} new` : ''}` : ' · finder: nothing below';
       }
     }

@@ -5,6 +5,8 @@
 import type { Content } from '../content/assemble';
 import type { Balance, ClueDimension, Item, Legendary, Method, Occurrence, Phase, Rarity, Species } from '../content/schema';
 import { type Rng, chance, clamp, lerp, normCdf, normal, range, weighted } from './rng';
+import { runWeight } from './runs';
+import type { LocalTime } from './time';
 
 export interface Rig {
   rod: Item;
@@ -28,6 +30,8 @@ export interface CatchCtx {
   phase: Phase;
   /** 0 = January, in the location's calendar. */
   month: number;
+  /** The local date, for the runs; without it a run fish keeps to its occurrence's months. */
+  local?: LocalTime;
   rig: Rig;
   method: Method;
   /** Night without a light: the float is hard to read. */
@@ -86,6 +90,8 @@ export interface FishBite {
   tooBig?: boolean;
   /** How rare it is here: only the commonest fish land on their own. Common when not given. */
   rarity?: Rarity;
+  /** Taken with the bait in a water event while it lasted. */
+  inEvent?: boolean;
 }
 
 export type Bite =
@@ -135,16 +141,20 @@ function affinityFor(occ: Occurrence, ctx: CatchCtx): number {
 }
 
 /** Presence weight: is the species here now, regardless of what the player offers? */
-export function presenceWeight(occ: Occurrence, ctx: Pick<CatchCtx, 'content' | 'phase' | 'month'>): number {
-  return ctx.content.balance.rarityWeights[occ.rarity] * occ.phaseMod[ctx.phase] * (occ.monthMod[ctx.month] ?? 1);
+export function presenceWeight(occ: Occurrence, ctx: PresenceCtx): number {
+  const run = ctx.local && ctx.zoneId ? runWeight(ctx.content, occ.locationId, ctx.zoneId, occ.speciesId, ctx.local.year, ctx.local.dayOfYear) : null;
+  return ctx.content.balance.rarityWeights[occ.rarity] * occ.phaseMod[ctx.phase] * (run ?? occ.monthMod[ctx.month] ?? 1);
 }
+
+/** What presence needs: the place, the hour and the month, and the date where a run may bring the fish. */
+export type PresenceCtx = Pick<CatchCtx, 'content' | 'phase' | 'month' | 'local'> & { zoneId?: string };
 
 /**
  * What a fish finder shows under one zone right now: how many kinds are down
  * there at this hour and month, whatever the rig, and how many of them are
  * not yet in the field guide. Sighting-only animals do not show on a finder.
  */
-export function finderReadout(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month'>, known: (speciesId: string) => boolean): { kinds: number; unknown: number } {
+export function finderReadout(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month' | 'local'>, known: (speciesId: string) => boolean): { kinds: number; unknown: number } {
   const ids = new Set<string>();
   for (const occ of ctx.content.occByLocation[ctx.locationId] ?? []) {
     if (!occ.zones.includes(ctx.zoneId)) continue;
@@ -320,7 +330,7 @@ export interface Cruiser {
 }
 
 /** A silhouette for a sight zone: who is cruising here now, whatever the rig. */
-export function drawCruiser(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month'>, rng: Rng, kinds: Array<'sight' | 'sighting'> = ['sight']): Cruiser | null {
+export function drawCruiser(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month' | 'local'>, rng: Rng, kinds: Array<'sight' | 'sighting'> = ['sight']): Cruiser | null {
   const occs = (ctx.content.occByLocation[ctx.locationId] ?? []).filter((o) => {
     if (!o.zones.includes(ctx.zoneId)) return false;
     const sp = ctx.content.species[o.speciesId];

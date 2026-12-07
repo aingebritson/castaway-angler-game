@@ -2,6 +2,7 @@
  * The castaway's next thought. Derived from state every time, never stored, so
  * the player can never be left without a way forward.
  */
+import { goalCount } from './port';
 import type { Content } from '../content/assemble';
 import { fishKinds, has, raftStatus } from './actions';
 import { nextLesson } from './lessons';
@@ -54,7 +55,7 @@ function portGoal(s: GameState, content: Content): Goal | null {
   if (active) {
     const q = content.quests[active[0]];
     const g = q.goal;
-    const n = g.type === 'slam' ? g.speciesIds.length : 'count' in g ? g.count : 1;
+    const n = goalCount(q);
     return { text: `${content.people[q.personId].name}: ${q.progressText.toLowerCase()}${n > 1 ? ` (${Math.min(active[1].progress, n)} of ${n})` : ''}.`, where: 'locationId' in g ? g.locationId : undefined, key: `quest:${active[0]}`, nudge: null };
   }
   const local = Object.values(content.people).filter((p) => content.locations[p.locationId]?.regionId === here);

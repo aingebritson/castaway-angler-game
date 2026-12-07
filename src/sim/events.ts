@@ -5,6 +5,7 @@
  */
 import type { Location, Phase, Taker, WaterEvent, WaterLevel, WorldCond } from '../content/schema';
 import { type Rng, range } from './rng';
+import { type LocalTime, mmddDay } from './time';
 
 /** The world at one instant, as events and takers see it. */
 export interface World {
@@ -12,6 +13,20 @@ export interface World {
   month: number;
   water: WaterLevel | null;
   moon: number;
+  /** The local date and clock, for date, weekday and hour conditions; without it they never hold. */
+  local?: LocalTime;
+}
+
+/** Is a day of the year inside a "MM-DD" window, both ends included? Windows that end before they start run over the new year. */
+export function inDates(day: number, from: string, to: string): boolean {
+  const a = mmddDay(from);
+  const b = mmddDay(to);
+  return a <= b ? day >= a && day <= b : day >= a || day <= b;
+}
+
+/** Is a local hour inside [from, to)? A window past midnight wraps. */
+export function inHours(hour: number, from: number, to: number): boolean {
+  return from <= to ? hour >= from && hour < to : hour >= from || hour < to;
 }
 
 export function worldHolds(c: WorldCond, w: World): boolean {
@@ -24,6 +39,12 @@ export function worldHolds(c: WorldCond, w: World): boolean {
       return !!w.water && c.levels.includes(w.water);
     case 'moon':
       return c.moons.includes(w.moon);
+    case 'date':
+      return !!w.local && inDates(w.local.dayOfYear, c.from, c.to);
+    case 'weekday':
+      return !!w.local && c.days.includes(w.local.weekday);
+    case 'hours':
+      return !!w.local && inHours(w.local.hour, c.from, c.to);
   }
 }
 
@@ -53,9 +74,10 @@ export function firstWait(e: WaterEvent, rng: Rng): number {
 export const nextWait = (e: WaterEvent, rng: Rng): number => range(rng, e.every[0], e.every[1]);
 export const duration = (e: WaterEvent, rng: Rng): number => range(rng, e.lasts[0], e.lasts[1]);
 
-/** Predators hunting this zone now that would go for a hooked fish this long. */
-export function takersFor(loc: Location, zoneId: string, phase: Phase, lengthCm: number, onLine?: string): Taker[] {
-  return loc.takers.filter((t) => t.zones.includes(zoneId) && (!t.phases || t.phases.includes(phase)) && lengthCm >= t.preyCm[0] && lengthCm <= t.preyCm[1] && t.speciesId !== onLine);
+/** Predators hunting this zone now that would go for a hooked fish this long. One with world conditions hunts only when `w` is given and they hold. */
+export function takersFor(loc: Location, zoneId: string, phase: Phase, lengthCm: number, onLine?: string, w?: World): Taker[] {
+  return loc.takers.filter((t) => t.zones.includes(zoneId) && (!t.phases || t.phases.includes(phase)) && (!t.when || (!!w && whenWorld(t.when, w)))
+    && lengthCm >= t.preyCm[0] && lengthCm <= t.preyCm[1] && t.speciesId !== onLine);
 }
 
 /** Does one of them take the fish in this slice of the fight? Returns the taker, or null. */

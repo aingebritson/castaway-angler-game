@@ -12,7 +12,7 @@ import { type Ctx, type GameEvent, addItem, bump, has, log, questMet, runningQue
 import { checkListGoals } from './legends';
 import { checkDonateGoals } from './museum';
 import type { GameState, KeptFish, OrderSave } from './state';
-import { applyReward, currentQuest, fishFor, hear, sceneText } from './talk';
+import { applyReward, currentQuest, enoughFish, fishFor, hear, sceneText } from './talk';
 import type { Quest } from '../content/schema';
 
 export { currentQuest };
@@ -179,6 +179,8 @@ export function fillOrder(s: GameState, ctx: Ctx, orderId: string): GameEvent[] 
 export function goalCount(q: Quest): number {
   const g = q.goal;
   if (g.type === 'slam') return g.speciesIds.length;
+  if (g.type === 'catch' && g.eachBait) return g.eachBait.length;
+  if (g.type === 'deliverFish' && g.kg) return 1;
   return 'count' in g ? g.count : 'qty' in g ? g.qty : 1;
 }
 
@@ -198,20 +200,21 @@ export function questReady(s: GameState, q: Quest): boolean {
   if (g.type === 'deliver') return (s.inventory[g.item] ?? 0) >= g.qty;
   if (g.type === 'pay') return s.coins >= g.coins;
   // A fish for someone else is handed over at their door; the errand is ready once it has been.
-  if (g.type === 'deliverFish') return !g.to && deliverable(s, q).length >= g.count;
+  if (g.type === 'deliverFish') return !g.to && enoughFish(g, deliverable(s, q));
   return false;
 }
 
 export function acceptQuest(s: GameState, ctx: Ctx, questId: string): GameEvent[] {
   const q = ctx.content.quests[questId];
   if (!q || s.quests[questId]) return [];
-  s.quests[questId] = { state: 'active', progress: 0 };
+  s.quests[questId] = { state: 'active', progress: 0, since: ctx.now };
   log(s, ctx, 'quest', `${ctx.content.people[q.personId].name}: “${q.title}”. ${q.progressText}.`);
   // Goals met by what is already so: the museum's shelves, a topic already asked.
   checkDonateGoals(s, ctx);
   checkListGoals(s, ctx);
   const g = q.goal;
   if (g.type === 'heard' && s.people[g.personId]?.heard.includes(`topic:${g.topic}`)) questMet(s, ctx, q.id);
+  if (g.type === 'legend' && (s.legends?.[g.id]?.landed ?? 0) > 0) questMet(s, ctx, q.id);
   return [{ type: 'sfx', id: 'page' }];
 }
 
