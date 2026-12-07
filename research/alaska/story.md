@@ -34,7 +34,7 @@ The closures are the ground everyone stands on (dossier: "the fish that went awa
 - **The crab is gone.**
 - **The set-net beaches are empty.**
 
-Nobody in Homer agrees on why, and the game does not take a side. The matriarch blames the state. The skipper blames warm water, greedy cod and a banana that came aboard in '81. The worker has never seen it any other way.
+Nobody in Homer agrees on why, and the game does not take a side. The matriarch blames the state. The skipper blames warm water, greedy cod and a banana that came aboard in '79. The worker has never seen it any other way.
 
 ## Stage by stage
 
