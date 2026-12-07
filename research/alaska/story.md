@@ -81,7 +81,7 @@ The four routes from people come one from each person. Each clue also has a sign
 
 | Fish | Kind | Where and how | Teller |
 | --- | --- | --- | --- |
-| The Ghost | A white king (white-fleshed Chinook) | The trolling bluffs in the bay, in winter (September to March, the winter king season), on a herring | The worker. He has only ever cared about one fish: the white king he cut open on the line two winters ago, bigger than any tournament winner, flesh white as halibut. The skipper says there's a bigger one out there and he knows where. Whether a king is white is only known on the card, when it is cleaned |
+| The Ghost | A white king (white-fleshed Chinook) | The trolling bluffs in the bay, in winter (September to March, the winter king season), on a herring | The worker. He has only ever cared about one fish: the white king he cut open on the dock two winters ago, for a tournament boat, bigger than any tournament winner, flesh white as halibut. The skipper says there's a bigger one out there and he knows where. Whether a king is white is only known on the card, when it is cleaned |
 | The Senator | A rainbow trout | The middle Kenai, at the boulder below the rapids, on a bead or fly, all year. Never by bait in autumn, when bait is banned | The pilot. The only thing in Alaska she would miss. Named for a man who promised to fix the airstrip in 2015 and was never seen again. Catch him, look, let him go |
 
 A third named fish is optional. A Fishing Hole king, returning stocked to the Spit in June, could be the matriarch's: her grandson used to fish there before he moved to Anchorage. She has the daily word and the moon clue already, so it is not needed.
