@@ -44,7 +44,7 @@ Nobody in Homer agrees on why, and the game does not take a side. The matriarch 
 | Arrival | A commuter flight to Anchorage, then the pilot's small plane down the Peninsula to Homer: the castaway's first look at the bay from the air. In winter it is dark by four; in summer the sun is still up at eleven. The pilot is the first person met and the last seen | The pilot |
 | The Spit | The Fishing Hole and the harbour floats; the first fish. The charter shack with the photograph on the wall: the same photograph. The skipper will not let a banana on his boat, and asks if the castaway has one | The skipper |
 | The beach | The matriarch's set-net camp: nets on the rack, the skiff on its trailer, four summers dry. She reads the count every morning, kings first, and swears at it | The matriarch |
-| The plant | The processing plant on the Spit, and the worker on the line, who has gutted salmon for six seasons and never caught one | The worker |
+| The plant | The processing plant on the Spit, and the worker on the line: nine years of cutting fish, Dutch Harbor and then Homer, and he has never caught one | The worker |
 | The letter | Once the castaway has shown the skipper the clipping, he shows them the letter: the crossed sevens. The castaway writes to Tobias and Castillo, and their answers arrive by the pilot | The skipper; Tobias and Castillo by letter |
 | The river | Up the road to the Kenai: the drift boat, the bears, the count's kings rolling past, untouchable. The pilot's rainbow trout at the boulder | The pilot |
 | The bay | The skipper in the boat (the companion), the ledge, slack water, the fish finder | The skipper |
@@ -62,7 +62,7 @@ A female Pacific halibut, about 2.4 m, 200 kg and thirty-odd years old *(Andy)*,
 | --- | --- | --- |
 | Where: the ledge by the pinnacle, off the bluffs | The skipper, wrapped in so much story that the player must sort out which part is the place. The part about his cousin's dentures is not | **Shadow**: on the fish finder over the ledge, a mark the size of a door |
 | Moon: neap tides, the half-moons, when the water barely runs | The matriarch, from her tide book. Forty years of openings set by the tide, and she knows when water stands still | **Takes**: on a slack tide at the quarter moon, a cod being reeled up from the ledge is taken by something that does not let go until it does |
-| Season: best June to August; never in January, when halibut is closed | The worker: the biggest halibut come across the plant's tables in June, July and August, and none in winter | **Swirl**: in summer, birds working herring over the ledge, and a broad back turning under them. Big halibut do leave the bottom for herring (IPHC); showing one at the surface is a game reading |
+| Season: best June to August; never in January, when halibut is closed | The worker, who cuts charter fish on the dock for cash between shifts: the biggest halibut come across the cleaning tables in June, July and August, and none in winter | **Swirl**: in summer, birds working herring over the ledge, and a broad back turning under them. Big halibut do leave the bottom for herring (IPHC); showing one at the surface is a game reading |
 | Bait: a whole octopus, or a big salmon head | The pilot, who flies boxes of octopus bait out to the villages across the bay for the halibut season | **Follow**: on a jig worked off the bottom, a great flat shape follows it up and turns away |
 
 The four routes from people come one from each person. Each clue also has a sign, and there are four kinds of sign: shadow, takes, swirl and follow. Nothing needs another region.
@@ -92,7 +92,7 @@ A third named fish is optional. A Fishing Hole king, returning stocked to the Sp
 | --- | --- | --- |
 | The matriarch | The skipper: friends since the crab years, two people a fishery left behind, who argue every morning about the count | The worker: "They come up, they take it home, they don't come back" |
 | The skipper | The matriarch, who is the only one allowed to call his stories what they are | The pilot, who has seen the bay from the air every day for eleven years and has never seen anything the size of a door |
-| The pilot | The worker: she flies him in every May and out every September, and these are the best two flights of the year | The matriarch, who says "next year" back to her every time she says it |
+| The pilot | The worker: she flies him to Anchorage each December on his way to Kodiak for Simbang Gabi, and someday she will fly him out for good | The matriarch, who says "next year" back to her every time she says it |
 | The worker | The pilot | The skipper, who will not have him on the boat because he eats bananas on the line at the plant |
 
 Offstage, and talked about (rule 4):
@@ -135,7 +135,7 @@ Andy's answers to the draft's ten choices, all as recommended (decisions entry 1
 4. **The choice at the boat.** The skipper has the harpoon in hand: "Your fish. Your call." No gun is ever shown.
 5. **Keeping her settles it.** The ear stone says thirty-one: she was never his fish ("Then she's the daughter. Same thing."). Letting her go leaves it open.
 6. **The skipper offers the boat and the shack.** The matriarch's silent asking stays, as a remark.
-7. **The worker is from the Philippines, and is in Homer all year**: salmon in summer, cod in winter, each season his last. Both wait on research: Homer's plant workforce and whether the plant runs in winter (dossier question 12). If the winter plant is not supported, this comes back to Andy.
+7. **The worker is from the Philippines, and is in Homer all year**: cod at the Spit plant January to March, sockeye June to August, and odd work on the dock in the gaps, because two flights home cost more than the gap. Each season is his last. His past, disclosed: by way of California, years in Dutch Harbor's plants, then Homer (decisions entry 111).
 8. **The pilot is a woman and the worker a man.** Placeholder names: Marlys Halvorsen, 79 (the matriarch); Augie Brandt, 84 (the skipper); Kit Delaney, 41 (the pilot); the worker's name comes with the research.
 9. **The skipper's superstitions** (bananas, whistling aboard, leaving port on a Friday) stay light: the others' jokes about him, never the game's own belief.
 10. **The daily word is the matriarch's.** In season it is the count, kings first, with her opinion; in winter, the tide book and the ice.

@@ -16,7 +16,7 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 - **Marlys** argues. Flat statements, then a question aimed at someone who is not there ("the State", "Juneau", "the Board"). Orders given while working, with no "please".
 - **Augie** tells. Long, present-tense stories ("So it's '76, and I'm on the crane…"), with exact figures for things nobody could know, and a real fact next to an invented one.
 - **Kit** hedges. Chains of conditions ("if the ceiling lifts, if the wind lays down"), short and wry, trailing off with "anyway".
-- **The worker** counts: hours, shifts, days to the flight, and what the money will buy at home. Written once the research is in.
+- **Rodel** counts: hours, shifts, days to the flight, and what each becomes at home. Deadpan, the shortest sentences of the four.
 
 ---
 
@@ -98,7 +98,7 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 | How they talk | In chains of conditions, like a forecast: "If the ceiling lifts by ten, and the wind lays down, and nobody's mailed a refrigerator again…" Short, quick, wry, and mostly at her own expense. A few flying words, always clear in context: ceiling, legs, the strip, grounded. Trails off with "anyway" when something gets close. Mean sentence length around 10 words |
 | Never says | "Home" about Homer: Homer is "here", Missoula is "home". "Forever", "settle" or "definitely". Anything about a crash, ever |
 | The castaway | At first, a passenger: she flies them in on the first page. Then a fellow drifter, the only other person in town who is obviously passing through. She is the one who knows they will leave before they do, and flies them out |
-| Ties | Warm: the worker, whom she flies in each May and out each September; the best two flights of the year. Friction: Marlys, who says "next year" back to her every time she says it |
+| Ties | Warm: the worker, whom she flies to Anchorage each December on his way to Kodiak for Simbang Gabi; the flight she does not want to make is the one that takes him home for good. Friction: Marlys, who says "next year" back to her every time she says it |
 | Their legend | She has flown over the bay every day for eleven years and never seen a fish the size of a door, and tells Augie so. She holds the *bait*: she flies boxes of octopus bait out to the villages for the halibut season, and knows what the people who fish for their suppers use |
 | Arc | Her errands are trips that must end before the weather does, and her own fish, the Senator, at the boulder on the Kenai. At the end the plane is for sale, the castaway leaves on it, and the game does not say whether she buys it |
 
@@ -119,15 +119,37 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 
 ---
 
-## The worker
+## Rodel Bautista
 
-*Waiting on research* (dossier question 12, asked 7 December 2026): Homer's plants, whether one runs in winter, and Filipino workers in Alaska seafood processing past and present. Andy's direction (entries 109 and 110): a Filipino man at a plant on the Spit, in Homer all year, salmon in summer and cod in winter, saying every season is his last. He is there for money to send or take home, and he does not care about Homer. He shows the commercial fishing industry. His sheet, his name and his errand shapes are written once the research is in.
+| Field | |
+| --- | --- |
+| Who | Rodel Bautista, 36 (placeholder name). Cuts fish at the plant on the Spit: Pacific cod January to March, sockeye June to August. In the gaps he works odd shifts on the dock, and on days off cuts charter clients' fish for cash. He stays through the gaps because two flights home cost more than the gap. Came by way of a cousin in California, seven years in Dutch Harbor's plants, then Homer two years ago for $20 an hour and a road out. Rents a room in town. The only Filipino in Homer, as far as he knows. Found on the cleaning tables at the end of the dock, in raingear, or at the plant door at six, morning or evening |
+| Wants | To finish the second floor of his mother's house at home, the concrete one, and fly back for good before his son is old enough to stop asking when |
+| Sore about | His son, born while he was in Dutch Harbor, who calls him "the man on the phone". The cold, which he jokes about so he doesn't have to talk about it. Being asked whether he likes Alaska |
+| How they talk | He counts: hours, shifts, days to the flight. Then he turns the count into what it becomes at home: "Fourteen hours today. That's the stairs." Deadpan, not theatrical; his jokes are flat statements left for you to notice. Polite forms of address: "Ma'am Marlys", "Sir Augie", "Kuya" to the castaway once they are friends. A few Tagalog words, always clear in context (*sige*, *ay*, *pasalubong*; to check against sources before use). Mean sentence length around 8 words |
+| Never says | That Alaska is beautiful. "Home" about Homer: he calls it "the plant" or "work", never "here". A complaint about the pay to anyone who sets it. "Adventure". He does say "This is my last season", every season |
+| The castaway | At first, a puzzle: someone not from here, with no job, who fishes for fun in the cold. "You fish? For fun? Here?" After the white king, the only person he has told about the house. By the end, the one person he says goodbye to properly |
+| Ties | Warm: Kit, who flies him to Anchorage each December on his way to Kodiak and Simbang Gabi, and who is the only other person in town obviously not staying. Friction: Augie, who will not have him on the boat because he eats bananas on the line. Marlys says the outside workers take it home and don't come back, and he says yes, ma'am, that's where the money lives |
+| Their legend | The Hatch Cover is a story Augie sells to tourists by the seat. But he holds her *season*: on the dock's cleaning tables the biggest halibut come in June, July and August, and none in winter. His own fish is the Ghost, the white king he cut open on the line two winters ago, bigger than any tournament winner |
+| Arc | His errands are about what the money is for: a fish under the midnight sun after a night shift, a white king to see whether it is white, and the box of fish he flies home. With the box full, he goes, on Kit's plane, the only one of the four who leaves with what he came for |
 
-Notes ahead of it:
-- **His habit** is counting: hours, shifts, days to the flight, and what each will buy at home. He counts in what a thing becomes (a month of a niece's school, a roof), never in prices the way Joelma does, and never to boast.
-- **He is the one who gets what he came for.** He is honest that Homer is a paycheque, and the others are not honest about why they stay.
-- **His story elements:** the box he takes home (shipping your own catch is lawful, decisions entry 109); the Ghost, the white king he cut open on the line, the only fish he has ever cared about; and six seasons gutting salmon without ever catching one.
-- **Words:** a few Tagalog words where natural, always clear in context, chosen from sources, never a sentence to translate (rule 7).
+**Sample lines**
+
+1. "Fourteen hours today. That's the stairs. Tomorrow, if the fish come, the railing."
+2. "Ma'am Marlys says I take the money home. Yes, ma'am. That's where the money lives."
+3. "Nine years I cut salmon. Thousands. I never caught one. You catch them, I cut them. Very fair system."
+
+**The disclosure** (decisions entry 111): no source documents Filipino plant workers in Homer itself. His road through California and Dutch Harbor follows the sources (most Filipino plant workers today come by way of other states; Dutch Harbor's shore plants are largely Filipino), and his years in Homer are an invention, disclosed like the other departures.
+
+**Errand shapes** (a draft)
+
+| Order | Errand | Shape | Goal type |
+| --- | --- | --- | --- |
+| 1 | Off shift | A fish between midnight and three in the morning, in June, when it never quite gets dark, after his night shift | `catchAny` with `hours` (new: local clock hours) |
+| 2 | Is it white | A king salmon in winter, kept and cleaned, that turns out white-fleshed. Kings are rolled red or white when caught; most are red | `catch` with `flesh` (new) |
+| 3 | The box | A box of fillets to fly home: 20 kg of kept sockeye and halibut, cleaned and frozen. Then he leaves | `ship` (new: kept fish by weight, of named kinds) |
+
+Three errands, like Socorro on the river. His remarks carry the rest: the house, the son, the count of days, the December trip to Kodiak.
 
 ---
 
@@ -149,3 +171,6 @@ For the fishing design (plan step 5) and the engine (step 6) to confirm:
 | `within` | Kit 1 | Hours from taking the errand |
 | `inEvent` | Kit 2 | Caught in a water event while it lasts |
 | `named` | Kit 4 | A named fish landed |
+| `hours` | Rodel 1 | Caught between local clock hours |
+| `flesh` | Rodel 2 | A king rolled white-fleshed (new species detail) |
+| `ship` | Rodel 3 | Kept fish of named kinds, by weight |

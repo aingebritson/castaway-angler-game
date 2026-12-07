@@ -713,6 +713,11 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - The pilot is a woman. Placeholder names: Marlys Halvorsen (the matriarch), Augie Brandt (the skipper), Kit Delaney (the pilot).
     - The skipper's superstitions stay light. The daily word is the matriarch's: the count in season, the tide book and the ice in winter.
 
+111. **Alaska's seasonal worker, after research** (Andy's answers of 7 December 2026, on dossier question 12).
+    - **In Homer all year by staying through the gaps.** The one sourced winter plant on the Spit works Pacific cod January to March and sockeye June to August. In the gaps he takes odd work on the dock (custom processing for charter clients, to source), because two flights home cost more than the gap. Each season is his "last", until the end of his story, when he flies home with the money.
+    - **His road: California, Dutch Harbor, then Homer.** No source documents Filipino plant workers in Homer. Kodiak and Dutch Harbor are largely Filipino, and most Filipino plant workers today arrive by way of other states. He came through a cousin in California, worked seven years in Dutch Harbor's plants, and moved to the small Homer plant two years ago. His Homer years are an invention, disclosed. The nearest Filipino community is Kodiak, where he goes for Simbang Gabi in December.
+    - His voice sheet is written: Rodel Bautista (placeholder), with three errands (a fish under the midnight sun, a white king, the box home).
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
