@@ -770,6 +770,12 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
         - Augie is again the old man who lost the legend long ago (Tobias's father and the Bishop); Rodel keeps the market (Delphine, Socorro); Augie's crane echoes Tobias's "One for the wall".
     - **Already in the game, all regions:** a legend's "hooked" remarks almost never show, because every hook ends at once in a loss or a landing, which hides them.
 
+117. **Andy's calls on the writing review** (8 December 2026, on entry 116's five points; all as recommended).
+    - **Rodel's "Off shift" stays**, as a rule 9 exception: it is the midnight sun, set by the clock, not the night phase.
+    - **Kit's opening test stays**, as a pattern: every town opens with a test of the newcomer, each with its own condition.
+    - **The Hatch Cover keeps Augie's hook**, her proof; the line that set her hook beside the castaway's ("my hook's mark sits beside the rusted one"), which echoed Old Ironjaw, is cut.
+    - **The echoed roles and the crane errand stay.** All of these are listed in `docs/WRITING.md` section 6, Known exceptions.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
