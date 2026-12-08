@@ -909,7 +909,7 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
 
-Subject: Augie Brandt, charter skipper in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A white American man of eighty-four, a former king-crab skipper: big, stooped shoulders, a white beard trimmed square, a faded red ball cap with a crab on it, a wool shirt with the sleeves rolled, enormous scarred hands. Certain, amused, telling a story.
+Subject: Augie Brandt, charter skipper in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A white American man of eighty-four, a former king-crab skipper: big, stooped shoulders, a white beard trimmed square, a faded green ball cap with a king crab on it, a wool shirt with the sleeves rolled, enormous scarred hands. Certain, amused, telling a story.
 ```
 
 ## portrait/marlys
@@ -933,7 +933,7 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
 
-Subject: Rodel Bautista, fish cutter in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A Filipino man of thirty-six who cuts fish at a processing plant: slim, black hair under a knit cap, orange rubber raingear and white rubber boots, a long fillet knife in a gloved hand, at a steel cleaning table on a dock. Deadpan, tired eyes, a small private smile.
+Subject: Rodel Bautista, fish cutter in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A Filipino man of thirty-six who cuts fish at a processing plant: slim, black hair under a white hairnet, orange rubber raingear and white rubber boots, a long fillet knife in a gloved hand, at a steel cleaning table on a dock. Deadpan, tired eyes, a small private smile.
 ```
 
 # Legends

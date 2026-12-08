@@ -662,7 +662,7 @@
     "name": "Marisol",
     "role": "Tackle seller",
     "glyph": "👩‍🔧",
-    "visualNotes": "A Belizean woman in her early forties who runs the tackle shop: tan skin, a thick dark braid over one shoulder, reading glasses pushed up on her head, small silver earrings shaped like fish hooks, and a sleeveless khaki work shirt with pliers clipped to the pocket. A sceptical, knowing half-smile.",
+    "visualNotes": "A Belizean woman of forty-two who runs the tackle shop and has never fished: tan skin, a thick dark braid over one shoulder, reading glasses on a cord round her neck, small silver earrings shaped like fish hooks, a sleeveless khaki work shirt with a pencil stub in the pocket, and a weigh slip held up between two fingers as if checking someone's number. Lips pressed together, sceptical, not smiling.",
     "meet": [
       {
         "say": "Bamboo rod, bone hook, coconut cord, no swivel. Haven’t seen that rig since my grandmother’s."
@@ -2011,7 +2011,7 @@
     "name": "Delphine",
     "role": "Fishmonger",
     "glyph": "👩‍🍳",
-    "visualNotes": "A Garifuna Belizean woman in her fifties who runs the fish market: strong and sturdy, dark-brown skin, hair tied up in a bright patterned head wrap, gold hoop earrings, and a rubber apron over a T-shirt. Brisk and shrewd: one eyebrow raised, a businesslike smile.",
+    "visualNotes": "A Garifuna Belizean woman of sixty-one who runs the fish market: strong and sturdy, dark-brown skin, hair tied up in a bright patterned head wrap, gold hoop earrings, and a rubber apron over a T-shirt. Talking, mouth open mid-sentence, leaning in as if passing on news, one eyebrow raised.",
     "meet": [
       {
         "say": "So you’re the raft! Alvarez told Marisol, Marisol told her sister, her sister told me this morning, and here you are already, smaller than I heard."
@@ -4328,7 +4328,7 @@
     "name": "Joelma",
     "role": "Guide, and owner of the Casa do Pescador",
     "glyph": "👩‍🦰",
-    "visualNotes": "A Brazilian woman of forty-six, the best fishing guide on the river and well off: curly dark hair tied back, expensive sunglasses pushed up, a small gold watch, a crisp fishing shirt with her lodge's logo, rolled sleeves, a pair of pliers on her belt and a peacock-bass lure hooked through one buttonhole. Confident, amused, standing behind a well-stocked counter.",
+    "visualNotes": "A Brazilian woman of forty-six, the best fishing guide on the river and well off: curly dark hair tied back, expensive sunglasses hooked on her collar, a small gold watch, a crisp fishing shirt with her lodge's logo, rolled sleeves, a pair of pliers on her belt and a peacock-bass lure hooked through one buttonhole. Confident, amused, standing behind a well-stocked counter.",
     "meet": [
       {
         "say": "You’re the one from Belize with the bag and no boat. Raimundo told me before you’d tied up."
@@ -5352,7 +5352,7 @@
     "name": "Luísa Prado",
     "role": "Community organiser",
     "glyph": "👩🏽",
-    "visualNotes": "A Baré woman in her forties from the middle Rio Negro, short black hair, glasses pushed up on her head, a mobile phone in one hand and a battered clipboard in the other, a plain T-shirt and a fishers' association cap; tired, quick-eyed and about to laugh.",
+    "visualNotes": "A Baré woman in her forties from the middle Rio Negro, short black hair, plain glasses on her nose, a mobile phone in one hand and a battered clipboard in the other, a plain T-shirt and a fishers' association cap; tired, quick-eyed and about to laugh.",
     "meet": [
       {
         "say": "Purãga ara. Good morning, in my grandmother’s Nheengatu."
@@ -6831,7 +6831,7 @@
     "name": "Augie Brandt",
     "role": "Charter skipper",
     "glyph": "👴",
-    "visualNotes": "A white American man of eighty-four, a former king-crab skipper: big, stooped shoulders, a white beard trimmed square, a faded red ball cap with a crab on it, a wool shirt with the sleeves rolled, enormous scarred hands. Certain, amused, telling a story.",
+    "visualNotes": "A white American man of eighty-four, a former king-crab skipper: big, stooped shoulders, a white beard trimmed square, a faded green ball cap with a king crab on it, a wool shirt with the sleeves rolled, enormous scarred hands. Certain, amused, telling a story.",
     "meet": [
       {
         "think": "The charter shack had a hand-painted sign, AUGIE’S, and on the wall inside, in a frame gone yellow, was the photograph from my clipping."
@@ -7883,7 +7883,7 @@
     "name": "Rodel Bautista",
     "role": "Fish cutter",
     "glyph": "🧑🏽",
-    "visualNotes": "A Filipino man of thirty-six who cuts fish at a processing plant: slim, black hair under a knit cap, orange rubber raingear and white rubber boots, a long fillet knife in a gloved hand, at a steel cleaning table on a dock. Deadpan, tired eyes, a small private smile.",
+    "visualNotes": "A Filipino man of thirty-six who cuts fish at a processing plant: slim, black hair under a white hairnet, orange rubber raingear and white rubber boots, a long fillet knife in a gloved hand, at a steel cleaning table on a dock. Deadpan, tired eyes, a small private smile.",
     "meet": [
       {
         "think": "On the last cleaning table a man in orange raingear was cutting a halibut in three strokes, like opening a letter."
