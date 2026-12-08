@@ -209,5 +209,13 @@
   "portrait/augie": "portrait__augie.webp",
   "portrait/kit": "portrait__kit.webp",
   "portrait/marlys": "portrait__marlys.webp",
-  "portrait/rodel": "portrait__rodel.webp"
+  "portrait/rodel": "portrait__rodel.webp",
+  "map/alaska": "map__alaska.webp",
+  "scene/anchor-point": "scene__anchor-point.webp",
+  "scene/homer": "scene__homer.webp",
+  "scene/kachemak-bay": "scene__kachemak-bay.webp",
+  "scene/kenai-river": "scene__kenai-river.webp",
+  "scene/the-lake-ice": "scene__the-lake-ice.webp",
+  "scene/the-lake": "scene__the-lake.webp",
+  "scene/the-spit": "scene__the-spit.webp"
 }
