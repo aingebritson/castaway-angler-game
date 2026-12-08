@@ -205,5 +205,9 @@
   "specimen/plagioscion-squamosissimus": "specimen__plagioscion-squamosissimus.webp",
   "specimen/podocnemis-erythrocephala": "specimen__podocnemis-erythrocephala.webp",
   "specimen/potamotrygon-motoro": "specimen__potamotrygon-motoro.webp",
-  "item/jauari-fruit": "item__jauari-fruit.webp"
+  "item/jauari-fruit": "item__jauari-fruit.webp",
+  "portrait/augie": "portrait__augie.webp",
+  "portrait/kit": "portrait__kit.webp",
+  "portrait/marlys": "portrait__marlys.webp",
+  "portrait/rodel": "portrait__rodel.webp"
 }
