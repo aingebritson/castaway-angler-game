@@ -705,7 +705,8 @@
             "requiresTool": "hooligan-net"
           }
         }
-      ]
+      ],
+      "view": "river"
     },
     "events": [
       {
@@ -1141,7 +1142,11 @@
           0.7
         ]
       },
-      "hotspots": []
+      "hotspots": [],
+      "zoneBackgrounds": {
+        "through-ice": "scene/the-lake-ice"
+      },
+      "view": "lake"
     },
     "events": [],
     "takers": []

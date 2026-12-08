@@ -56,6 +56,10 @@ Glass-green and turquoise shallows, ultramarine deep water, black volcanic rock,
 
 Set from the first river batch, 29 November 2026. Blackwater: amber and see-through like strong tea in the shallows, deepening to near-black with mirror reflections; bright white sand; dense rainforest greens on the far bank; clear blue sky. Accents: weathered painted wood on the stilt houses (ochre yellow, rust red, faded sky blue) and the orange of fallen fruit. The far bank is the river's horizon: set the top of the `waterPolygon` where the far bank meets the water, not where the trees meet the sky, and at the rapids put it at the foot of the falls, since nobody casts above them.
 
+## Alaska palette (Kachemak Bay)
+
+Set before the first Alaska batch, December 2026; revise it from what that batch shows. Cold and clear, not the tropics: green-grey water near shore going to slate blue offshore; snow on the Kenai Mountains across the bay with glaciers running down toward the water; grey gravel beaches of rounded stones, dark spruce, pale cottonwood and white birch; a pale northern sky. The Kenai is glacier water: opaque milky turquoise, fast, with standing waves and seams, never clear. The Lake is still, dark and clear, with the trees reflected. Accents: rust red and faded blue on boats and sheds, orange raingear, red salmon. The sea scenes (Homer, the Spit, the Bay, Anchor Point) set the top of the `waterPolygon` at the far shore under the mountains, not the mountain tops. On the Kenai set it where the far bank meets the water. The Lake has two paintings, open water (`scene/the-lake`) and under ice (`scene/the-lake-ice`), which must share one view: set the line once, at the far shore, and check the hole in the ice sits in the water on the winter one.
+
 ## Workflow
 
 1. `npm run art:prompts` writes `art/prompts.md` with a ready-to-paste prompt for every asset still on a placeholder.

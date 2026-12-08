@@ -179,6 +179,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!regions[loc.regionId]) err(`location ${loc.id}: missing region "${loc.regionId}"`);
     for (const z of loc.zones) if (!junk[z.junkTable]) err(`location ${loc.id}: zone ${z.id} missing junk table "${z.junkTable}"`);
     for (const z of loc.sightZones) if (!loc.zones.some((lz) => lz.id === z)) err(`location ${loc.id}: sight zone "${z}" is not a zone`);
+    for (const z of Object.keys(loc.scene.zoneBackgrounds ?? {})) if (!loc.zones.some((lz) => lz.id === z)) err(`location ${loc.id}: zone background "${z}" is not a zone`);
     for (const h of loc.scene.hotspots) {
       const where = `location ${loc.id} hotspot ${h.id}`;
       if (h.kind === 'gather' && !h.node) err(`${where}: gather hotspot needs a node`);

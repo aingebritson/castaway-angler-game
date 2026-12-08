@@ -242,6 +242,10 @@ export const Location = z.object({
     painter: z.string(),
     /** Art for one water level, where the river changes the view (beaches out at low water). */
     backgrounds: z.partialRecord(z.enum(WATER), z.string()).optional(),
+    /** What the painting looks out over, for the art prompts: the sea (the default), across a river, or across a lake. A flood-pulse region's places are rivers. */
+    view: z.enum(['sea', 'river', 'lake']).optional(),
+    /** Art for while a seasonal zone is open, where it changes the view (the lake under ice). */
+    zoneBackgrounds: z.record(id, z.string()).optional(),
     waterPolygon: z.array(z.array(z.number()).length(2)),
     /**
      * Where open water lies across the art (image x, 0..1), far out and close in, for water events to show

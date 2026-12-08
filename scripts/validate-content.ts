@@ -16,7 +16,7 @@ const manifest: Record<string, string> = existsSync(manifestPath) ? JSON.parse(r
 const wanted: string[] = [
   ...Object.keys(content.species).map((id) => `specimen/${id}`),
   ...Object.keys(content.items).map((id) => `item/${id}`),
-  ...Object.values(content.locations).map((l) => l.scene.background),
+  ...Object.values(content.locations).flatMap((l) => [l.scene.background, ...Object.values(l.scene.zoneBackgrounds ?? {})]),
   ...Object.keys(content.people).map((id) => `portrait/${id}`),
   ...Object.values(content.legendaries).filter((l) => l.tier === 'legend').map((l) => `legend/${l.id}`),
 ];

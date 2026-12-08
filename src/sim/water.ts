@@ -23,8 +23,9 @@ export function zonesAt(loc: Location, level: WaterLevel | null, w?: World): Zon
 }
 
 /** The background art for this water level, falling back to the scene's own. */
-export function backgroundAt(loc: Location, level: WaterLevel | null): string {
-  return (level && loc.scene.backgrounds?.[level]) || loc.scene.background;
+export function backgroundAt(loc: Location, level: WaterLevel | null, zones: readonly string[] = []): string {
+  const byZone = Object.entries(loc.scene.zoneBackgrounds ?? {}).find(([z]) => zones.includes(z))?.[1];
+  return byZone || (level && loc.scene.backgrounds?.[level]) || loc.scene.background;
 }
 
 /**

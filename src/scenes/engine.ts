@@ -186,7 +186,7 @@ export class Engine {
     const p = { g, W, H, t: this.t, L, info: this.info };
 
     g.globalAlpha = 1;
-    const bg = assetImage(backgroundAt(loc, this.info.water));
+    const bg = assetImage(backgroundAt(loc, this.info.water, this.info.zones));
     this.applyFit(bg ? coverFit(W, H, bg.width, bg.height) : null);
     if (bg) {
       // real art: cover-fit, then shade for the hour

@@ -8,7 +8,665 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Scenes
 
+## scene/homer
+
+Save as `art/inbox/scene__homer.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: Homer, fishing town at the end of the road, on a gravel spit into Kachemak Bay. Charter shacks on stilts along the boardwalk, a harbour full of boats, a fish plant with its doors open and a crane on the dock for hanging halibut. Across the bay, glaciers.
+
+Show these where the game places its tap targets: plant dock at middle left, orders board at middle centre, tackle counter at middle right and boat lot at lower right. Keep the lower left and lower centre of the image plain and uncluttered; the game draws objects there itself.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. Homer, fishing town at the end of the road, on a gravel spit into Kachemak Bay. Showing plant dock, orders board, tackle counter and boat lot. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
+## scene/the-spit
+
+Save as `art/inbox/scene__the-spit.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: The Spit, gravel spit, a stocked lagoon and the harbour floats. Four miles of gravel into the bay. The Fishing Hole is a lagoon the city dug and stocks with kings and coho; the harbour floats are open all year, with a bait shop that never seems to close.
+
+Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then The Fishing Hole (A lagoon dug out of the gravel and stocked with kings and coho. Fished when a run is in; between runs, empty water), harbour floats (Between the boats in the harbour, all year. Something is always under the floats) and the beach (The Spit's outer shore: steep gravel, a fast drop-off and the whole bay in front of it) toward the horizon. The water gets steadily deeper and bluer with distance: clear and pale at the bottom of the image, deepest blue along the horizon. This is a cold northern bay, not the tropics: green-grey water near the shore, slate blue in the distance; across the bay, snow-covered mountains with glaciers coming down to the water; grey gravel beaches and dark spruce. Clear, cool, pale northern light. Show these where the game places its tap targets: mud flat at lower left and float edge at middle right.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. The Spit, gravel spit, a stocked lagoon and the harbour floats. View from the shore out to sea, mud flat in the foreground, then The Fishing Hole, harbour floats and the beach farther out, deep blue sea and a straight horizon a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
+## scene/kachemak-bay
+
+Save as `art/inbox/scene__kachemak-bay.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: The Bay, open bay: trolling bluffs, a halibut ledge, a rocky south shore. Kachemak Bay from your own skiff: the bluffs for trolling, a ledge by a pinnacle where the bottom drops away, kelp and rock along the south shore, and pot buoys on the old crab ground.
+
+Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then south shore (Rock and kelp under the mountains. Rockfish, greenlings and lingcod), the bluffs (Under the clay bluffs, where the kings feed along the edge all year. Trolling water) and the ledge (A ledge by a pinnacle, fifty to two hundred feet down. The finder shows the bottom fall away) toward the horizon. The water gets steadily deeper and bluer with distance: clear and pale at the bottom of the image, deepest blue along the horizon. This is a cold northern bay, not the tropics: green-grey water near the shore, slate blue in the distance; across the bay, snow-covered mountains with glaciers coming down to the water; grey gravel beaches and dark spruce. Clear, cool, pale northern light. Keep the middle right of the image plain and uncluttered; the game draws objects there itself.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. The Bay, open bay: trolling bluffs, a halibut ledge, a rocky south shore. View from the shore out to sea, then south shore, the bluffs and the ledge farther out, deep blue sea and a straight horizon a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
+## scene/kenai-river
+
+Save as `art/inbox/scene__kenai-river.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: The Kenai, glacier-green river, from the lake outlet down to the tide. The Kenai, an hour and a half up the road: water the colour of a swimming pool, from the glacier, running hard. Drift boats, bears on the gravel bars, and the sonar counting every fish that comes in.
+
+Seen from the bank or a boat, looking out over the river. A straight far bank of forest runs across the image about a third of the way down; above it is sky. Depth runs from near to far: the bottom of the frame is the nearest water, then lower river (Below Soldotna, where the tide reaches. The runs come through here first), middle river (From the lake down to Soldotna, with a boulder below the rapids that everybody knows) and upper river (The outlet of Skilak Lake. Drift only, no motors) toward the far bank. This is a glacier river: opaque, milky turquoise water running fast with standing waves and seams, grey gravel bars of rounded stones, a far bank of dark spruce and pale cottonwood, and snowy mountains behind. Clear, cool, pale northern light. Show these where the game places its tap targets: bank at lower left.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. The Kenai, glacier-green river, from the lake outlet down to the tide. View from the bank across the river, bank in the foreground, then lower river, middle river and upper river farther out, fast river water and a straight far bank of forest a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
+## scene/anchor-point
+
+Save as `art/inbox/scene__anchor-point.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: Anchor Point, river mouth, open beach and the nearshore water off it. The most westerly road in North America ends on a beach where tractors launch boats into the surf. The Anchor River comes out across the gravel, and in the game the nearshore water off the beach stands in for Marlys's family site up the coast.
+
+Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then Anchor River mouth (The river where it crosses the beach. Open from the 16th of July to the end of October), the beach (Grey sand and gravel, and the whole inlet in front of it. Thin fishing in winter) and nearshore (The water off the beach, a skiff's length out. Marlys's water, in the game) toward the horizon. The water gets steadily deeper and bluer with distance: clear and pale at the bottom of the image, deepest blue along the horizon. This is a cold northern bay, not the tropics: green-grey water near the shore, slate blue in the distance; across the bay, snow-covered mountains with glaciers coming down to the water; grey gravel beaches and dark spruce. Clear, cool, pale northern light.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. Anchor Point, river mouth, open beach and the nearshore water off it. View from the shore out to sea, then Anchor River mouth, the beach and nearshore farther out, deep blue sea and a straight horizon a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
+## scene/the-lake
+
+Save as `art/inbox/scene__the-lake.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: The Lake, a stocked lake in the spruce, fished open in summer and through the ice in winter. A lake off the road near Kasilof, stocked with rainbows, char and coho. Open water from late April; through the ice from mid-December. Between, the ice is unsafe and nobody goes out. The game's lake is a composite of the real stocked lakes, and has no name.
+
+Seen from the shore, looking out over the lake. A straight far shore of forest runs across the image about a third of the way down; above it is sky. This is a small lake in the northern forest: still, dark, clear water with the trees reflected in it, a far shore of black spruce and white birch, and low hills behind. Clear, cool, pale northern light.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. The Lake, a stocked lake in the spruce, fished open in summer and through the ice in winter. View from the shore across a lake, still lake water and a straight far shore of forest a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
+## scene/the-lake-ice
+
+Save as `art/inbox/scene__the-lake-ice.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: The Lake, a stocked lake in the spruce, fished open in summer and through the ice in winter. A lake off the road near Kasilof, stocked with rainbows, char and coho. Open water from late April; through the ice from mid-December. Between, the ice is unsafe and nobody goes out. The game's lake is a composite of the real stocked lakes, and has no name.
+
+Season: this image is the same place at another time of year. A hole in the ice and a bucket to sit on. From mid-December to about the 20th of March. The water is frozen over and white with snow, with a hole augered in the ice near the bottom of the image; snow on the spruce; low winter sun. Same view, same far shore and same tap spots as `scene/the-lake`; only the season differs.
+
+Seen from the shore, looking out over the lake. A straight far shore of forest runs across the image about a third of the way down; above it is sky. This is a small lake in the northern forest in winter: the lake frozen flat and white under snow, a far shore of black spruce and white birch heavy with snow, and low hills behind. Clear, cold, low northern light.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, cold northern colours, grey-green water, snowy mountains and glaciers, dark spruce, pale clear northern sky. The Lake, a stocked lake in the spruce, fished open in summer and through the ice in winter. View from the shore across a lake, the lake frozen and white with snow, an augered hole in the ice, snow on the spruce, low winter sun and a straight far shore of forest a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
 # Specimens
+
+## specimen/hippoglossus-stenolepis
+
+Save as `art/inbox/specimen__hippoglossus-stenolepis.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pacific halibut (Hippoglossus stenolepis). Large diamond-shaped right-eyed flatfish; eyed side olive to dark brown with pale mottling; blind side white; slightly forked to crescent tail; lateral line arched high over the pectoral fin.
+```
+
+## specimen/oncorhynchus-tshawytscha
+
+Save as `art/inbox/specimen__oncorhynchus-tshawytscha.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: King salmon (Chinook) (Oncorhynchus tshawytscha). Large silvery salmon with a blue-green back; small black spots on the back and on both lobes of the tail; black gums at the base of the teeth; spawning fish turn dark red to brown.
+```
+
+## specimen/oncorhynchus-nerka
+
+Save as `art/inbox/specimen__oncorhynchus-nerka.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Sockeye salmon (red) (Oncorhynchus nerka). Streamlined silver salmon with a steel-blue back and no large black spots; fine speckling only; spawners bright red with an olive-green head and a hooked jaw in males.
+```
+
+## specimen/oncorhynchus-kisutch
+
+Save as `art/inbox/specimen__oncorhynchus-kisutch.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Coho salmon (silver) (Oncorhynchus kisutch). Bright silver salmon with a metallic blue back; small black spots on the back and the upper lobe of the tail only; white gums; spawners turn red with a dark back and a hooked snout.
+```
+
+## specimen/oncorhynchus-gorbuscha
+
+Save as `art/inbox/specimen__oncorhynchus-gorbuscha.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pink salmon (humpy) (Oncorhynchus gorbuscha). Small silver salmon with large oval black spots on the back and the whole tail; very small scales; spawning males with a high hump and hooked jaws, brownish above, pale below.
+```
+
+## specimen/oncorhynchus-keta
+
+Save as `art/inbox/specimen__oncorhynchus-keta.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Chum salmon (dog) (Oncorhynchus keta). Large salmon, silver-grey at sea with fine black speckling and no large spots; spawners olive with vertical purple and green calico bars; males with big canine teeth and a hooked snout.
+```
+
+## specimen/oncorhynchus-mykiss
+
+Save as `art/inbox/specimen__oncorhynchus-mykiss.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Rainbow trout (Oncorhynchus mykiss). Trout with a greenish back, silvery sides and a pink to red band along the lateral line; black spots over the back, dorsal and tail; square-cut tail.
+```
+
+## specimen/oncorhynchus-mykiss-steelhead
+
+Save as `art/inbox/specimen__oncorhynchus-mykiss-steelhead.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Steelhead (Oncorhynchus mykiss). Long silver trout, steel-blue back, faint pink band, small black spots on back and tail; grows darker and redder with time in fresh water.
+```
+
+## specimen/salvelinus-malma
+
+Save as `art/inbox/specimen__salvelinus-malma.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Dolly Varden (Salvelinus malma). Slender char with an olive to dark back and pale yellow, pink or red spots on the sides; white leading edges on the lower fins; silvery when fresh from the sea.
+```
+
+## specimen/salvelinus-alpinus
+
+Save as `art/inbox/specimen__salvelinus-alpinus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Arctic char (Salvelinus alpinus). Char with a dark olive back, silvery to orange sides with pale pink or cream spots, white leading edges on the lower fins; spawners red-orange below.
+```
+
+## specimen/salvelinus-namaycush
+
+Save as `art/inbox/specimen__salvelinus-namaycush.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Lake trout (Salvelinus namaycush). Long char, grey-green with dense pale worm-like spots over the body and fins; deeply forked tail; no red spots.
+```
+
+## specimen/lota-lota
+
+Save as `art/inbox/specimen__lota-lota.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Burbot (Lota lota). Elongate eel-like cod with a single barbel on the chin; long second dorsal and anal fins reaching a rounded tail; mottled olive and brown.
+```
+
+## specimen/thaleichthys-pacificus
+
+Save as `art/inbox/specimen__thaleichthys-pacificus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Eulachon (hooligan) (Thaleichthys pacificus). Slender smelt, silvery with a brownish back, fine teeth, an adipose fin and fine ridges on the gill covers; spawning males with rough tubercles.
+```
+
+## specimen/clupea-pallasii
+
+Save as `art/inbox/specimen__clupea-pallasii.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pacific herring (Clupea pallasii). Small silvery fish with a blue-green back, no lateral line, a single short dorsal fin mid-back and a deeply forked tail.
+```
+
+## specimen/gadus-macrocephalus
+
+Save as `art/inbox/specimen__gadus-macrocephalus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pacific cod (Gadus macrocephalus). Cod with three dorsal fins and two anal fins, a long chin barbel, brown to grey mottling above, pale below, and a pale lateral line.
+```
+
+## specimen/gadus-chalcogrammus
+
+Save as `art/inbox/specimen__gadus-chalcogrammus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Walleye pollock (Gadus chalcogrammus). Slender cod with three dorsal fins, a projecting lower jaw, a tiny or absent chin barbel, large eyes, olive-brown back and silver sides.
+```
+
+## specimen/eleginus-gracilis
+
+Save as `art/inbox/specimen__eleginus-gracilis.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Saffron cod (Eleginus gracilis). Small cod with three dorsals and two anals, a short chin barbel, a projecting upper jaw, brownish-olive back and yellowish sides speckled dark.
+```
+
+## specimen/ophiodon-elongatus
+
+Save as `art/inbox/specimen__ophiodon-elongatus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Lingcod (Ophiodon elongatus). Elongate greenling with a huge mouth full of fangs, a long continuous dorsal fin notched in the middle, brown to grey with copper or dark blotches.
+```
+
+## specimen/hexagrammos-decagrammus
+
+Save as `art/inbox/specimen__hexagrammos-decagrammus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Kelp greenling (Hexagrammos decagrammus). Elongate greenling with a long notched dorsal fin; males grey-brown with irregular bright blue spots on the head and front; females with dense reddish-brown to golden spots.
+```
+
+## specimen/hexagrammos-stelleri
+
+Save as `art/inbox/specimen__hexagrammos-stelleri.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Whitespotted greenling (Hexagrammos stelleri). Small elongate greenling, olive to brown with many small white spots, a dark band through the eye and a notched dorsal fin.
+```
+
+## specimen/sebastes-melanops
+
+Save as `art/inbox/specimen__sebastes-melanops.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Black rockfish (Sebastes melanops). Rockfish with a dark grey to black back, grey mottled sides and white belly; spiny dorsal; large mouth; dark spots on the dorsal fin.
+```
+
+## specimen/sebastes-variabilis
+
+Save as `art/inbox/specimen__sebastes-variabilis.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Dusky rockfish (Sebastes variabilis). Rockfish, olive-brown to dusky with paler blotches and a pale belly; spiny dorsal; large mouth; fins brownish.
+```
+
+## specimen/sebastes-ruberrimus
+
+Save as `art/inbox/specimen__sebastes-ruberrimus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Yelloweye rockfish (Sebastes ruberrimus). Deep-bodied rockfish, orange-red to red-orange all over, bright yellow eye, spiny dorsal with black tips in adults; young with two pale stripes.
+```
+
+## specimen/myoxocephalus-polyacanthocephalus
+
+Save as `art/inbox/specimen__myoxocephalus-polyacanthocephalus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Great sculpin (Myoxocephalus polyacanthocephalus). Large sculpin with a broad flat head, a huge mouth, long preopercular spines, two dorsal fins, dark mottled olive-brown above, pale below.
+```
+
+## specimen/hemilepidotus-hemilepidotus
+
+Save as `art/inbox/specimen__hemilepidotus-hemilepidotus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Red Irish lord (Hemilepidotus hemilepidotus). Stout sculpin with a big head, mottled red, brown, black and white; bands of scales along the back and the lateral line; spiny first dorsal notched.
+```
+
+## specimen/leptocottus-armatus
+
+Save as `art/inbox/specimen__leptocottus-armatus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pacific staghorn sculpin (Leptocottus armatus). Sculpin with a grey-green to olive back, a yellowish belly, a black spot at the back of the first dorsal fin and an antler-like preopercular spine.
+```
+
+## specimen/platichthys-stellatus
+
+Save as `art/inbox/specimen__platichthys-stellatus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Starry flounder (Platichthys stellatus). Flounder, eyed side dark olive-brown with rough star-shaped plates; dorsal, anal and tail fins boldly barred dark and orange-white.
+```
+
+## specimen/lepidopsetta-bilineata
+
+Save as `art/inbox/specimen__lepidopsetta-bilineata.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Southern rock sole (Lepidopsetta bilineata). Right-eyed flatfish, eyed side brown to grey with darker mottling, a high arched lateral line with a short branch over the head; blind side white.
+```
+
+## specimen/atheresthes-stomias
+
+Save as `art/inbox/specimen__atheresthes-stomias.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Arrowtooth flounder (Atheresthes stomias). Elongate right-eyed flatfish with a large mouth and arrow-shaped teeth; eyed side grey-brown and rough; blind side white to grey.
+```
+
+## specimen/squalus-suckleyi
+
+Save as `art/inbox/specimen__squalus-suckleyi.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pacific spiny dogfish (Squalus suckleyi). Slender grey shark with white spots on the sides, two dorsal fins each with a spine in front, no anal fin, and a pointed snout.
+```
+
+## specimen/beringraja-binoculata
+
+Save as `art/inbox/specimen__beringraja-binoculata.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Big skate (Beringraja binoculata). Large skate, diamond-shaped disc wider than long, olive-brown above with a dark ocellus on each pectoral fin, a long snout and a short tail with thorns.
+```
+
+## specimen/lamna-ditropis
+
+Save as `art/inbox/specimen__lamna-ditropis.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Salmon shark (Lamna ditropis). Heavy spindle-shaped shark, dark grey to black above, white below with dark blotches, a conical snout, a crescent tail and a keel on the tail stalk.
+```
+
+## specimen/chionoecetes-bairdi
+
+Save as `art/inbox/specimen__chionoecetes-bairdi.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Tanner crab (Chionoecetes bairdi). Spider crab with a rounded, slightly flattened orange-brown carapace, long slender legs, and the claws of males noticeably larger.
+```
+
+## specimen/enteroctopus-dofleini
+
+Save as `art/inbox/specimen__enteroctopus-dofleini.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Giant Pacific octopus (Enteroctopus dofleini). Large reddish-brown octopus with loose wrinkled skin, small paddle-like flaps, eight long arms with two rows of suckers; pales or darkens instantly.
+```
+
+## specimen/metacarcinus-magister
+
+Save as `art/inbox/specimen__metacarcinus-magister.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Dungeness crab (Metacarcinus magister). Broad oval crab, wider than long, purplish-brown above, cream below; claws with white tips; serrated front edge of the shell.
+```
+
+## specimen/clinocardium-nuttallii
+
+Save as `art/inbox/specimen__clinocardium-nuttallii.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Nuttall's cockle (Clinocardium nuttallii). Heart-shaped clam with strong radiating ribs, grey-brown to buff shell, about as high as it is long.
+```
+
+## specimen/mytilus-trossulus
+
+Save as `art/inbox/specimen__mytilus-trossulus.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, seen from directly above with the head pointing left, any legs, antennae, arms, fins or flippers spread symmetrically and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: body outline, the number and arrangement of legs, arms or fins, and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Pacific blue mussel (Mytilus trossulus). Elongate wedge-shaped mussel, blue-black to brown, smooth, pointed at the hinge end, with byssal threads.
+```
+
+## specimen/delphinapterus-leucas
+
+Save as `art/inbox/specimen__delphinapterus-leucas.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Cook Inlet beluga (Delphinapterus leucas). Stocky white whale with a rounded melon, a short beak, no dorsal fin (a low ridge instead) and a flexible neck; young are grey.
+```
+
+## specimen/megaptera-novaeangliae
+
+Save as `art/inbox/specimen__megaptera-novaeangliae.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Humpback whale (Megaptera novaeangliae). Large dark baleen whale with very long white-edged flippers, knobs on the head, a small humped dorsal fin, and a tail fluke patterned black and white underneath.
+```
+
+## specimen/orcinus-orca
+
+Save as `art/inbox/specimen__orcinus-orca.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Orca (killer whale) (Orcinus orca). Large black dolphin with a white eye patch, white belly and a grey saddle behind a tall dorsal fin (very tall and straight in males).
+```
+
+## specimen/enhydra-lutris
+
+Save as `art/inbox/specimen__enhydra-lutris.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Sea otter (Enhydra lutris). Dark brown otter with a pale grey head, floating on its back; webbed hind feet like flippers; a short thick tail.
+```
+
+## specimen/phoca-vitulina
+
+Save as `art/inbox/specimen__phoca-vitulina.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Harbour seal (Phoca vitulina). Plump spotted seal, grey to brown with dark spots, a round dog-like head with a short muzzle, V-shaped nostrils, and no ear flaps.
+```
+
+## specimen/ursus-arctos
+
+Save as `art/inbox/specimen__ursus-arctos.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
+
+Subject: Brown bear (Ursus arctos). Big humped bear, brown to blond, with a dished face, short round ears and long front claws.
+```
 
 # Items
 
@@ -48,7 +706,235 @@ A single item icon, three-quarter view, centred, filling about 75 percent of the
 Subject: Tobacco tin. A dented tobacco tin from Tobias’s shirt pocket. Inside, one folded sheet in a hand that crosses its sevens. A small flat oval tobacco tin, dented and rubbed bare at the corners, its paint worn to a faint red and gold, the lid slightly open on a folded, soft-edged sheet of paper.
 ```
 
+## item/herring
+
+Save as `art/inbox/item__herring.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Frozen herring. A whole herring, frozen in a block of twelve. Kings, halibut and nearly everything else in the bay will take one. A slim silver Pacific herring, frost on its scales, from a cardboard flat of frozen bait.
+```
+
+## item/octopus-bait
+
+Save as `art/inbox/item__octopus-bait.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Octopus. A whole small octopus, frozen. Big bait for big halibut: the little fish can't get it off the hook. A whole small frozen octopus, pale pink-brown, curled on itself, in a clear bait bag.
+```
+
+## item/salmon-head
+
+Save as `art/inbox/item__salmon-head.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Salmon head. The head off a salmon you cleaned. Halibut come a long way for the smell of one. The head and collar of a salmon, cut cleanly behind the gills, silver and red, on a big circle hook.
+```
+
+## item/bead
+
+Save as `art/inbox/item__bead.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Bead. A plastic bead the colour of a salmon egg, pegged above a bare hook. Kenai rainbows live on eggs in the fall. A single translucent orange-pink plastic bead, the size of a salmon egg, pegged on the line above a small bare hook.
+```
+
+## item/salmon-fly
+
+Save as `art/inbox/item__salmon-fly.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Salmon fly. A sparse, bright fly on a heavy hook. Drifted low through the run, it finds sockeye that never meant to bite. A sparse salmon fly tied with a few strands of bright pink and green on a heavy black hook, with a small weight above it.
+```
+
+## item/flasher
+
+Save as `art/inbox/item__flasher.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Flasher. A long chrome blade that rolls on the troll and a hoochie behind it. Kings come to the flash. A long rectangular chrome trolling flasher with a pink plastic squid hoochie on a leader behind it.
+```
+
+## item/halibut-weight
+
+Save as `art/inbox/item__halibut-weight.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Halibut weight. Two pounds of lead on a spreader bar. Holds the bait on the bottom when the tide runs, where the halibut are. A heavy cannonball-shaped lead weight on a wire spreader bar, with a swivel and a leader.
+```
+
+## item/ice-auger
+
+Save as `art/inbox/item__ice-auger.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Ice auger. A hand auger with a blade like a corkscrew. Six inches of hole through the lake ice, and your arms for a week. A hand-cranked ice auger: a long steel spiral blade with a cutting head, a crank handle at the top, red paint worn off.
+```
+
+## item/bay-skiff
+
+Save as `art/inbox/item__bay-skiff.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Skiff. An eighteen-foot aluminium skiff with an outboard that starts on the third pull. The bay, the bluffs and the ledge. An 18-foot welded aluminium skiff, dented and dull grey, with a small console, a 50 hp outboard and two rod holders.
+```
+
+## item/drift-boat
+
+Save as `art/inbox/item__drift-boat.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Drift boat. A high-sided wooden drift boat with oars and no motor, on a trailer. The Kenai, from the lake down. A McKenzie-style drift boat: high flared sides, pointed bow and stern, varnished wood with green paint, long oars, on a road trailer.
+```
+
+## item/marlys-skiff
+
+Save as `art/inbox/item__marlys-skiff.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Marlys’s skiff. A set-net skiff, heavy and flat, with a roller on the bow for picking net. Lent, not given, and she wants it back clean. A heavy open aluminium set-net skiff, scuffed, with a wide flat bow and a net roller, on a rusty trailer with flat tyres pumped up.
+```
+
+## item/seine-twine
+
+Save as `art/inbox/item__seine-twine.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Seine twine. A spool of tarred twine for mending seine mesh, and a plastic needle already loaded. A spool of black tarred net twine with a green plastic netting needle loaded with twine.
+```
+
+## item/mended-seine
+
+Save as `art/inbox/item__mended-seine.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Mended beach seine. Marlys’s beach seine, every hole closed. Ready for an opening. Made by hand from seine twine: marlys’s beach seine, every hole closed with tarred twine. A long green beach seine net bundled on a plywood rack, with white cork floats along the top and lead line along the bottom, freshly mended in black twine.
+```
+
+## item/alaska-passage
+
+Save as `art/inbox/item__alaska-passage.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Ticket north. Manaus to Anchorage by way of three airports, then a seat in a small plane down the Kenai Peninsula to Homer. Good both ways. A printed airline itinerary folded in three, with a handwritten note clipped to it giving a bush pilot's phone number and the word HOMER underlined.
+```
+
+## item/hooligan-net
+
+Save as `art/inbox/item__hooligan-net.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Hooligan net. A long-handled dip net with fine mesh. Swept through the current off the bank in spring, it comes up with hooligan. A long aluminium-handled dip net with a round hoop and a deep bag of fine green mesh.
+```
+
 # Portraits
+
+## portrait/kit
+
+Save as `art/inbox/portrait__kit.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
+
+Subject: Kit Delaney, bush pilot in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A white American woman of forty-one, a bush pilot: short sandy hair under a wool watch cap, a weathered face with sun lines at the eyes, a canvas work jacket over a hooded sweatshirt, a headset round her neck. Wry half-smile, looking at the sky rather than the viewer.
+```
+
+## portrait/augie
+
+Save as `art/inbox/portrait__augie.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
+
+Subject: Augie Brandt, charter skipper in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A white American man of eighty-four, a former king-crab skipper: big, stooped shoulders, a white beard trimmed square, a faded red ball cap with a crab on it, a wool shirt with the sleeves rolled, enormous scarred hands. Certain, amused, telling a story.
+```
+
+## portrait/marlys
+
+Save as `art/inbox/portrait__marlys.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
+
+Subject: Marlys Halvorsen, set-netter in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A white American woman of seventy-nine, a set-net fisher: short grey hair, a lined, wind-burned face and pale eyes, a man’s flannel coat over a hooded sweatshirt, brown rubber boots, a tide book in one hand and a thermos cup in the other. Unsmiling, sharp.
+```
+
+## portrait/rodel
+
+Save as `art/inbox/portrait__rodel.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A head-and-shoulders portrait, facing slightly left, friendly and natural. The game shows it small, cropped to a circle around the face, so keep the face large and centred in the frame. Keep the rendering simple: flat washes, a few lines for age, no fine wrinkles or sketchy hatching, and a clean, even ink outline like the fish reference image. A soft plain watercolour wash background that reaches all four corners, with no white paper showing. Square 1024 x 1024.
+
+Subject: Rodel Bautista, fish cutter in Homer, a fishing town at the end of the road, on a gravel spit into Kachemak Bay. A Filipino man of thirty-six who cuts fish at a processing plant: slim, black hair under a knit cap, orange rubber raingear and white rubber boots, a long fillet knife in a gloved hand, at a steel cleaning table on a dock. Deadpan, tired eyes, a small private smile.
+```
 
 # Legends
 
@@ -61,7 +947,7 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
 
-Subject: Old Ironjaw, a legendary great barracuda (Sphyraena barracuda), 160 cm. A great barracuda that has hung off the drop-off at Rocky Point for longer than the wreck has been on the reef. His lower jaw is crusted with the rust of other people's hooks. A very old, very large great barracuda: long and heavy through the shoulders, darker grey-green on the back than a young fish, the black blotches on his lower flank faded almost away. His underslung lower jaw juts with long teeth, and four or five old rusted hooks hang from it, one trailing a frayed end of line. A pale, healed scar runs across his back behind the first dorsal fin, and the edges of his tail are worn. Behind him: the water at Rocky Point, drop-off.
+Subject: Old Ironjaw, a legendary great barracuda (Sphyraena barracuda), 160 cm. A great barracuda that has hung off the drop-off at Rocky Point for longer than the wreck has been on the reef. His lower jaw is crusted with the rust of other people's hooks. A very old, very large great barracuda: long and heavy through the shoulders, darker grey-green on the back than a young fish, the black blotches on his lower flank faded almost away. His underslung lower jaw juts with long teeth, and four or five old rusted hooks hang from it, one trailing a frayed end of line. A pale, healed scar runs across his back behind the first dorsal fin, and the edges of his tail are worn. In the background: the water at Rocky Point, drop-off.
 ```
 
 ## legend/the-bishop
@@ -73,7 +959,7 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
 
-Subject: The Bishop, a legendary tarpon (Megalops atlanticus), 236 cm. A tarpon older than the town pier, silver gone to pewter, a scar across his gill plate. Port Esperanza has argued about him for sixty years. Nobody has ever brought him to a boat. A very old, very large tarpon: silver gone to pewter along the back, scales as big as saucers with dark edges, and a pale healed scar across the gill plate. An old plastic dart tag sits in his back just below the dorsal fin, its streamer bleached from orange nearly to white. The long last ray of his dorsal fin is frayed at the tip. Behind him: the water at The Cut, channel mouth.
+Subject: The Bishop, a legendary tarpon (Megalops atlanticus), 236 cm. A tarpon older than the town pier, silver gone to pewter, a scar across his gill plate. Port Esperanza has argued about him for sixty years. Nobody has ever brought him to a boat. A very old, very large tarpon: silver gone to pewter along the back, scales as big as saucers with dark edges, and a pale healed scar across the gill plate. An old plastic dart tag sits in his back just below the dorsal fin, its streamer bleached from orange nearly to white. The long last ray of his dorsal fin is frayed at the tip. In the background: the water at The Cut, channel mouth.
 ```
 
 ## legend/old-gold
@@ -85,9 +971,35 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
 
-Subject: Old Gold, a legendary speckled peacock bass (Cichla temensis), 95 cm. A speckled peacock bass in his gold: the spots long gone, three bars as dark as charcoal, a hump on his head like a closed fist. Every low water the guides at Barcelos swear he has boiled under the fallen tree at the mouth of the lagoon, and every low water somebody's popper comes back with the hooks straightened. Elongate, deep-shouldered cichlid; three broad dark vertical bars; black ocellus ringed in gold on the tail base; red eye; young fish and some adults spotted with pale dots; breeding fish golden-yellow with a hump on the head. Behind him: the water at Island Lagoon, lagoon mouth.
+Subject: Old Gold, a legendary speckled peacock bass (Cichla temensis), 95 cm. A speckled peacock bass in his gold: the spots long gone, three bars as dark as charcoal, a hump on his head like a closed fist. Every low water the guides at Porto Mariuá swear he has boiled under the fallen tree at the mouth of the lagoon, and every low water somebody’s popper comes back with the hooks straightened. Elongate, deep-shouldered cichlid; three broad dark vertical bars; black ocellus ringed in gold on the tail base; red eye; young fish and some adults spotted with pale dots; breeding fish golden-yellow with a hump on the head. In the background: the water at Island Lagoon, lagoon mouth.
+```
+
+## legend/hatch-cover
+
+Save as `art/inbox/legend__hatch-cover.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A portrait of one legendary old fish, full body, side profile facing left, a little larger than life in the frame and centred, with every mark of his age and history painted clearly. Landscape 1536 x 1024, painted edge to edge with no white paper margin: behind him a soft, darker watercolour wash of his own water, deepening toward the bottom, with no other fish, no hooks or line except those in his jaw, and no people. Anatomy must be exact for the species; his size shows in his heavy body and worn fins, not in any other change to the species' shape.
+
+Subject: The Hatch Cover, a legendary Pacific halibut (Hippoglossus stenolepis), 220 cm. A Pacific halibut as big as a hatch cover off a crab boat, olive-grey above and white below, who lies on the ledge by the pinnacle in Kachemak Bay. Augie Brandt lost her beside his boat in 1976 and has told it every morning since. An enormous female Pacific halibut, broad as a door: olive-grey-brown eyed side mottled with pale blotches and old white scars, both eyes on the right side, a heavy jaw with an old rusted hook in the lip, a crescent tail; white blind side. In the background: the water at The Bay, the ledge.
 ```
 
 # Maps
+
+## map/alaska
+
+Save as `art/inbox/map__alaska.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A hand-painted chart of a small region, seen from directly above like a naturalist's field map, in the same ink-and-watercolour style. Nearly square, 1024 x 1075, painted edge to edge with no border, no compass rose, no legend, no text, no labels, no pins and no route lines. Water is flat washes in its own true colour, deepening with depth; land is simple shapes with a few trees, rocks or buildings drawn small. Keep the places listed below clear and open, because the game draws a pin on each.
+
+Subject: a map of Kachemak Bay. Homer, Alaska, at the end of the road: a gravel spit four miles into a bay with glaciers on the far side, halibut on the bottom and salmon coming home up every river.
+
+Places, by where the game puts their pins: Homer (fishing town at the end of the road, on a gravel spit into Kachemak Bay) at middle centre, 48% across and 60% down; The Spit (gravel spit, a stocked lagoon and the harbour floats) at lower centre, 50% across and 72% down; The Bay (open bay: trolling bluffs, a halibut ledge, a rocky south shore) at lower centre, 62% across and 82% down; The Kenai (glacier-green river, from the lake outlet down to the tide) at upper centre, 52% across and 12% down; Anchor Point (river mouth, open beach and the nearshore water off it) at middle left, 14% across and 46% down; The Lake (a stocked lake in the spruce, fished open in summer and through the ice in winter) at upper centre, 60% across and 30% down.
+```
 
 # Rods
