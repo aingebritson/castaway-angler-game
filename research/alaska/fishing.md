@@ -290,6 +290,12 @@ Each piece is small, and none touches the fight. The runs are the only real syst
 - the bear's rate;
 - the Hatch Cover's duel numbers above.
 
+## 10a. Andy's calls after step 4 (7 December 2026, decisions entry 114)
+
+1. **Marlys's beach** is on the Ninilchik–Kasilof beach, inside the real closure. Anchor Point's nearshore zone stands for it in the game, disclosed like the Lake.
+2. **Her seine errand** is the fallback: a `craft`, mending the seine the Board allowed in May 2026, which never fished because the king forecast fell short.
+3. **The night quota** is relaxed for Alaska to the sourced fish (burbot, and spiny dogfish's mild lean; lake trout at dusk), disclosed. No biases are invented.
+
 ## 11. For Andy: changes to what you approved
 
 Small, and all on the fishing side. *Andy approved all five, 7 December 2026 (decisions entry 112).*

@@ -739,6 +739,12 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **A fish over a place's size limit** goes back, with the limit on its card.
     - **Not yet built, coming with the content (step 7):** the count board hotspot, the guide's "running now" mark, and the salmon head from cleaning a kept salmon.
 
+114. **Alaska after research step 4** (Andy's answers of 7 December 2026, all as recommended, on dossier questions 9, 15 and 16).
+    - **Marlys's beach is between Ninilchik and Kasilof**, where the set nets really have been closed since 2023 (the Upper Subdistrict, 5 AAC 21.200). Anchor Point, in the open Lower Subdistrict, is the game's spot; its nearshore zone stands for her beach, disclosed.
+    - **Her seine errand is mending a seine that never fished.** The Board allowed set-netters a beach seine on 1 May 2026, only above a late-run king forecast of 14,250; 2026's was 12,718, and no seine fished. The errand is a `craft`.
+    - **The night and dawn-or-dusk quota is relaxed for Alaska** to the fish with a source: 2 night and 3 dawn or dusk, against 4 and 4. Almost no night in summer is part of the place. Disclosed.
+    - White kings came out at about one in five (step 4), so Rodel's errand runs as drafted.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.

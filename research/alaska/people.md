@@ -24,7 +24,7 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 
 | Field | |
 | --- | --- |
-| Who | Marlys Halvorsen, 79. Holds her family's set-net permit for a site on the east-side beach up the road, shut since 2023. Her parents homesteaded in 1947, the year she was born. Found at her truck on the Spit at dawn with the tide book and the count, or mending net in her garage on the bluff with the door up in any weather |
+| Who | Marlys Halvorsen, 79. Holds her family's set-net permit for a site on the east-side beach between Ninilchik and Kasilof, shut since 2023 (in the game, Anchor Point's nearshore water stands for it, disclosed; decisions entry 114). Her parents homesteaded in 1947, the year she was born. Found at her truck on the Spit at dawn with the tide book and the count, or mending net in her garage on the bluff with the door up in any weather |
 | Wants | To set her nets on her family's beach one more summer, legally, and to tell the Board of Fisheries to its face what four closed summers cost |
 | Sore about | That her children will not take the permit. That people in Anchorage say the set-netters killed the kings. That she may be the last Halvorsen on that beach, and she knows it |
 | How they talk | Plain, flat, Western. Statements, then a question at someone who is not there: "You tell me how that works, because Juneau sure won't." Gives orders while she works ("Hold that. Taut."), with no "please". Words of the trade: openings, the permit, picking, the count, the Board, Fish and Game. Mild oaths: "for crying out loud", "hell". Counts openings by year, which is how she remembers years ("We fished thirty-one openings in '87"). Mean sentence length around 11 words |
@@ -48,7 +48,7 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 | --- | --- | --- | --- |
 | 1 | Alone | A halibut over 90 cm landed with nobody aboard: no charter, no companion | `catch` with `alone` (new) |
 | 2 | The count | A sockeye on the Kenai on a day the count is over 20,000 | `catch` with `countOver` (new; reads the run) |
-| 3 | The new rules | A haul of the beach seine with her, the gear the Board allowed in 2026, in July | `seine` (new) |
+| 3 | The new rules | Mend the beach seine the Board allowed in May 2026, which never fished: the king forecast fell short, so the opening never came. She has it mended anyway (decisions entry 114) | `craft` |
 | 4 | The Dollies | Three Dolly Varden at the Anchor River mouth in its first week open | `catchAny` with `opening` (new: the first days of a spot's season) |
 | 5 | Off the trailer | Any fish from her skiff, which has not been wet in four summers | `catchAny` with `from` (new: a particular boat) |
 | 6 | Opening day | On the day her family's opening used to come, a sockeye from her skiff off the east-side beach, while she watches from the sand | `catch` with `from` and `date` (new) |
