@@ -546,5 +546,108 @@
         "The Dentist! Show me his teeth; no, from there, I believe you from there."
       ]
     }
+  },
+  {
+    "id": "augie-kachemak-bay",
+    "personId": "augie",
+    "locationId": "kachemak-bay",
+    "phases": [
+      "dawn",
+      "day",
+      "dusk"
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "augie-1",
+          "done": true
+        },
+        {
+          "type": "weekday",
+          "days": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    ],
+    "lines": {
+      "arrive": [
+        "Anchor’s down, more or less. Don’t whistle.",
+        "Smell that? That’s nothing, which means a good day."
+      ],
+      "wait": [
+        "In ’74 we’d have had forty pots up by now.",
+        "Patience. A halibut lies there thinking about it for a week.",
+        "The tide book says they bite on the flood. The tide book doesn’t fish."
+      ],
+      "cast:long": [
+        "That one landed in Seldovia.",
+        "Nice cast. Wasted on the wrong water, but nice."
+      ],
+      "bite:missed": [
+        "Too quick. Let him eat it.",
+        "You struck like a man with a train to catch."
+      ],
+      "land": [
+        "In the boat. Mind my coffee.",
+        "That’ll eat.",
+        "Keep the bung in and the fish out of my lap."
+      ],
+      "land:new": [
+        "New one? Write it down; Marlys won’t believe you either.",
+        "First of those I’ve seen in your hands. Not the last."
+      ],
+      "land:large": [
+        "Now that’s a fish. In 1976 it’d have been bait, but it’s a fish.",
+        "Good fish. By supper it’ll be bigger."
+      ],
+      "land:trophy": [
+        "Hold it up. I want the whole harbour to see what my passenger caught.",
+        "That’s a crane fish, near enough. Near enough."
+      ],
+      "land:hippoglossus-stenolepis": [
+        "Chicken: a little halibut, good eating. One of her great-grandchildren, maybe.",
+        "Barn door, that one. Well, a shed door."
+      ],
+      "land:oncorhynchus-tshawytscha": [
+        "A king, red or white, we’ll see at the table. I say red; I always say red."
+      ],
+      "land:sebastes-ruberrimus": [
+        "Yelloweye, older than your parents, probably. Treat him with respect."
+      ],
+      "lost": [
+        "Gone, and the rod was too high. I’m not saying, I’m just saying.",
+        "That one’ll be forty pounds by the time it reaches the café."
+      ],
+      "lost:snapped": [
+        "Snapped on the pinnacle. It’s sharp, and so’s my tongue, but I’ll hold it."
+      ],
+      "event:birds": [
+        "Birds, there, on the bait! Get on them before they’re done.",
+        "See the gulls working? Under that’s lunch for something big."
+      ],
+      "legend": [
+        "That’s not a halibut. That’s the bottom of the bay moving.",
+        "Dead weight. Don’t pump her yet; she’ll move when she wants."
+      ],
+      "legend:hatch-cover": [
+        "That’s her, fifty years on. Don’t you dare horse it.",
+        "Keep her off the pinnacle! Left, kid, left!"
+      ],
+      "land:hatch-cover": [
+        "Fifty years, kid. Fifty years, and there she is.",
+        "Your fish, your call. I’m only holding the harpoon so it doesn’t roll about."
+      ],
+      "lost:hatch-cover": [
+        "She did it to me, too, on the same rock. Same smile, if a fish smiles.",
+        "That’s how she went in ’76. Exactly like that."
+      ]
+    }
   }
 ]

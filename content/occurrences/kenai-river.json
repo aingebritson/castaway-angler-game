@@ -1,0 +1,625 @@
+[
+  {
+    "speciesId": "oncorhynchus-nerka",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "lure",
+      "net"
+    ],
+    "affinity": {
+      "fly": 1.5,
+      "bead": 0.5,
+      "spoon": 0.3,
+      "net": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "late-run sockeye enter early July, peak late July; most anglers fish from shore when sockeye run"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Russian River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Russian_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "sockeye travel very close to shore"
+      },
+      {
+        "title": "Alaska Public Media (22 July 2016): Anglers get more chance at Kenai sockeye",
+        "url": "https://alaskapublic.org/news/2016-07-22/anglers-get-more-chance-at-kenai-sockeye",
+        "accessed": "2026-12-07",
+        "supports": "ADF&G: in dirtier water sockeye hug the shoreline as they migrate; the dipnet fishery at the mouth"
+      },
+      {
+        "title": "Wikipedia: Kenai, Alaska",
+        "url": "https://en.wikipedia.org/wiki/Kenai,_Alaska",
+        "accessed": "2026-12-07",
+        "supports": "the July personal-use dipnet fishery at the Kenai's mouth, Alaska residents only"
+      }
+    ],
+    "designNotes": "The run \"kenai-sockeye\" sets the weight on its days. Sockeye \"barely bite\": the fly stands for flossing. The net is the July dipnet at the mouth, which is for Alaska residents only; a disclosed departure if the castaway may use it."
+  },
+  {
+    "speciesId": "oncorhynchus-gorbuscha",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.5,
+      0.3,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "lure",
+      "net"
+    ],
+    "affinity": {
+      "spoon": 1.3,
+      "fly": 1.0,
+      "bead": 0.8,
+      "net": 0.6
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pinks mid-July through August, even years strong; pools below riffles and mainstem close to shore"
+      }
+    ],
+    "designNotes": "The run \"kenai-pinks\" sets the weight on its days. Pinks also come up in the dipnet."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river",
+      "upper-river"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      1.5,
+      1.5,
+      1,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "cutfish": 0.8,
+      "herring": 1.0,
+      "shrimp": 0.8,
+      "spoon": 1.4,
+      "fly": 1.0,
+      "bead": 0.8
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "coho late July to early October; roe on the bottom or spinners; coho use the entire river"
+      }
+    ],
+    "designNotes": "The run \"kenai-coho\" sets the weight on its days. Bait is banned above some reaches in parts of the season; not modelled."
+  },
+  {
+    "speciesId": "platichthys-stellatus",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.5,
+      0.8,
+      1,
+      1.2,
+      1.5,
+      1.2,
+      1,
+      0.8,
+      0.4,
+      0.3
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "flounder common to the intertidal Kenai"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Platichthys stellatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Platichthys%20stellatus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "21 records in the box"
+      }
+    ]
+  },
+  {
+    "speciesId": "salvelinus-malma",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.6,
+      1.2,
+      1.2,
+      1.2,
+      0.8,
+      0.5,
+      0.5
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "cutfish": 0.8,
+      "herring": 0.8,
+      "shrimp": 0.8,
+      "worm": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "sea-run Dolly Varden enter in early July, into September; residents all year"
+      }
+    ]
+  },
+  {
+    "speciesId": "thaleichthys-pacificus",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0.5,
+      1.5,
+      0.5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "net"
+    ],
+    "affinity": {
+      "net": 1.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Peninsula Clarion: Hunting for hooligan",
+        "url": "https://www.peninsulaclarion.com/news/hunting-for-hooligan/",
+        "accessed": "2026-12-07",
+        "supports": "hooligan by dip net, mostly May (search excerpt)"
+      }
+    ],
+    "designNotes": "The run \"kenai-hooligan\" sets the weight on its days."
+  },
+  {
+    "speciesId": "oncorhynchus-mykiss",
+    "locationId": "kenai-river",
+    "zones": [
+      "middle-river",
+      "upper-river"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8,
+      1.2,
+      1.5,
+      1.5,
+      1.2,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.6,
+      "fly": 1.3,
+      "spoon": 0.8,
+      "plug": 0.8
+    },
+    "keepMaxCm": 41,
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "trophy wild rainbows, year-round residents; \"off-season\" fly fishing; Middle River Skilak to Naptowne Rapids"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai River",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf",
+        "accessed": "2026-12-07",
+        "supports": "one a day under 16 in; bait banned 16 September to 31 December"
+      }
+    ],
+    "designNotes": "Lure only here (beads and flies), standing in for the Kenai's gear rules. Fall weighted up: the dossier's \"fall is the best trout time\" (ADF&G guide). Kept only under 41 cm."
+  },
+  {
+    "speciesId": "salvelinus-malma",
+    "locationId": "kenai-river",
+    "zones": [
+      "middle-river",
+      "upper-river"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "cutfish": 0.8,
+      "herring": 0.8,
+      "shrimp": 0.8,
+      "worm": 0.9
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "resident Dollies all year; preferred areas Naptowne Rapids up to Skilak Lake, and Skilak inlet up to Kenai Lake"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-nerka",
+    "locationId": "kenai-river",
+    "zones": [
+      "middle-river"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "fly": 1.5,
+      "bead": 0.5,
+      "spoon": 0.3
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "late-run sockeye"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Russian River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Russian_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "sockeye travel very close to shore"
+      }
+    ],
+    "designNotes": "The run \"kenai-sockeye\" sets the weight on its days."
+  },
+  {
+    "speciesId": "salvelinus-namaycush",
+    "locationId": "kenai-river",
+    "zones": [
+      "upper-river"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 0.9,
+      "dusk": 1.3,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0.6,
+      1.5,
+      0.5,
+      0,
+      0,
+      0.5,
+      1.5,
+      1,
+      0
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "spoon": 1.3,
+      "plug": 1.2,
+      "jig": 1.0,
+      "fly": 0.8,
+      "bead": 0.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "lake trout in shallower areas and lake outlets in fall and spring; little known; few caught in summer"
+      },
+      {
+        "title": "FishBase: Salvelinus namaycush",
+        "url": "https://www.fishbase.se/summary/Salvelinus-namaycush.html",
+        "accessed": "2026-12-07",
+        "supports": "spawning mostly at night, peak between dusk and 9 or 10 pm; fish return to the beds in late afternoon"
+      }
+    ],
+    "designNotes": "At the Skilak outlet only. The dusk lean rests on FishBase's autumn spawning behaviour, not on feeding; low weight in summer."
+  },
+  {
+    "speciesId": "delphinapterus-leucas",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0.3
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0.6,
+      1.5,
+      0.8,
+      0,
+      0,
+      0.8,
+      1,
+      0.3,
+      0
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Beluga whale",
+        "url": "https://www.fisheries.noaa.gov/species/beluga-whale",
+        "accessed": "2026-12-07",
+        "supports": "up to 16 ft; diet of fish including salmon, eulachon, cod; social; return to summer areas; Cook Inlet population endangered"
+      },
+      {
+        "title": "NOAA Fisheries (2026): Cook Inlet beluga stock assessment",
+        "url": "https://www.fisheries.noaa.gov/s3/2026-04/beluga-whale-delphinapterus-leucas-cook-inlet-stock.pdf",
+        "accessed": "2026-12-07",
+        "supports": "331 whales (weighted estimate)"
+      }
+    ],
+    "designNotes": "Sighting only. Belugas follow the hooligan into the lower river in spring and feed there in fall; absent at the height of the summer fishery (UAF)."
+  },
+  {
+    "speciesId": "ursus-arctos",
+    "locationId": "kenai-river",
+    "zones": [
+      "middle-river",
+      "upper-river"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 0.8,
+      "dusk": 1.3,
+      "night": 0.2
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      1,
+      1.2,
+      1.5,
+      1.5,
+      0.8,
+      0.1,
+      0
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Brown bear species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=brownbear.main",
+        "accessed": "2026-12-07",
+        "supports": "up to 1,500 lb; salmon, berries, grasses; 40 mph; healthy populations"
+      },
+      {
+        "title": "Kenai National Wildlife Refuge, Refuge Notebook: Fishing with bears",
+        "url": "https://www.peninsulaclarion.com/sports/refuge-notebook-fishing-with-bears",
+        "accessed": "2026-12-07",
+        "supports": "bears drawn to wounded or flopping fish; 12-ft stringer rule (search excerpt)"
+      }
+    ],
+    "designNotes": "Sighting only; the same bear is the river's taker (locations/alaska.json). Awake about April to November; on the river with the salmon."
+  }
+]

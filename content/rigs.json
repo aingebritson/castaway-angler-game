@@ -226,5 +226,82 @@
     "reel": "spinning-reel",
     "lure": "popper",
     "method": "lure"
+  },
+  {
+    "id": "alaska-arrival",
+    "label": "Alaska arrival: graphite rod, braid, spinning reel, steel hook, herring",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "hook": "steel-hook",
+    "bait": "herring",
+    "method": "bait"
+  },
+  {
+    "id": "alaska-halibut",
+    "label": "Halibut: offshore rod, braid, large hook, octopus, halibut weight",
+    "rod": "offshore-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "hook": "steel-hook-large",
+    "bait": "octopus-bait",
+    "sinker": "halibut-weight",
+    "method": "bait"
+  },
+  {
+    "id": "alaska-big",
+    "label": "Big game: big-game rod and line, lever reel, large hook, salmon head, halibut weight",
+    "rod": "big-game-rod",
+    "line": "big-game-line",
+    "reel": "lever-reel",
+    "hook": "steel-hook-large",
+    "bait": "salmon-head",
+    "sinker": "halibut-weight",
+    "method": "bait"
+  },
+  {
+    "id": "alaska-troll",
+    "label": "Troll: graphite rod, braid, spinning reel, flasher",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "lure": "flasher",
+    "method": "lure"
+  },
+  {
+    "id": "alaska-bead",
+    "label": "Kenai bead: graphite rod, braid, spinning reel, bead",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "lure": "bead",
+    "method": "lure"
+  },
+  {
+    "id": "alaska-fly",
+    "label": "Kenai fly: graphite rod, braid, spinning reel, salmon fly",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "lure": "salmon-fly",
+    "method": "lure"
+  },
+  {
+    "id": "alaska-spoon",
+    "label": "Spoon: graphite rod, braid, spinning reel, spoon",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "lure": "spoon",
+    "method": "lure"
+  },
+  {
+    "id": "alaska-jig",
+    "label": "Jig: graphite rod, braid, spinning reel, jig",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "lure": "jig",
+    "method": "lure"
   }
 ]

@@ -14,6 +14,7 @@ import { type Light, css, lightFor } from './light';
 import { PAINTERS, type Painter, type SceneInfo } from './painters';
 import './paintersCayes';
 import './paintersRio';
+import './paintersAlaska';
 import { backgroundAt } from '../sim/water';
 import { waterNow, zonesNow } from '../state/travel';
 import type { WaterLevel } from '../content/schema';
@@ -47,6 +48,7 @@ export class Engine {
       rackSlots: 3,
       moon: 0,
       water: null,
+      zones: [],
     };
     this.resize();
     store.subscribe(() => { if (this.lightAge > 0.3) this.lightAge = 99; });
@@ -131,6 +133,7 @@ export class Engine {
     const ctx = this.store.ctx();
     this.info.water = waterNow(ctx, loc.regionId);
     const now = { ...loc, zones: zonesNow(ctx, loc.id, this.store.state) };
+    this.info.zones = now.zones.map((z) => z.id);
     const castable = now.zones.some((z) => z.cast);
     // starts on the painter's horizon; frame() refits it once the art has loaded
     this.fishing = castable ? new Fishing(now, this.painter!.horizon, { store: this.store, audio: this.audio, ...this.host }) : null;
@@ -169,8 +172,10 @@ export class Engine {
       this.lightAge = 0;
       this.audio.ambient(SEA_LEVEL[loc.scene.painter] ?? 0.6, this.light.night);
       // the month turned (or the debug clock moved): the river may have risen or fallen
+      // or the date moved a seasonal zone (a lake's ice, a river mouth's opening)
       const water: WaterLevel | null = waterNow(ctx, loc.regionId);
-      if (water !== this.info.water) {
+      const zones = zonesNow(ctx, loc.id, s).map((z) => z.id);
+      if (water !== this.info.water || zones.join() !== this.info.zones.join()) {
         this.fishing?.reset();
         this.build();
         this.fitKey = '';

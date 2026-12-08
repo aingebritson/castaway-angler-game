@@ -1,0 +1,2697 @@
+[
+  {
+    "id": "hippoglossus-stenolepis",
+    "commonName": "Pacific halibut",
+    "scientificName": "Hippoglossus stenolepis",
+    "kind": "fish",
+    "family": "Pleuronectidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 90,
+      "max": 200,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0041857,
+      "b": 3.246
+    },
+    "recordNote": "The IGFA all-tackle record is 208.2 kg (459 lb), from Dutch Harbor in 1996, also the Alaska record. FishBase lists 363 kg. The game stops ordinary halibut at 200 cm; its legend is bigger.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.35,
+      "stamina": 80,
+      "seeksCover": false
+    },
+    "silhouette": "permit",
+    "tint": {
+      "body": "#5b5440",
+      "accent": "#f2efe6"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Season 1 February to 31 December. Unguided anglers keep two a day of any size; charter clients keep two, one no more than 27 in, and none on Wednesdays (2026)."
+    },
+    "baseValue": 40,
+    "description": "The flatfish Homer is built on: a broad, right-eyed halibut, olive-brown on top and white below, that lies on the bottom of the bay and rises for herring and sand lance. Small ones are \"chickens\"; the big ones are females, and the biggest are shot or harpooned before they come aboard.",
+    "facts": [
+      "Both eyes end up on the right side; the eyed side is dark and the blind side white.",
+      "Females grow faster and larger than males; the commercial catch is about eight in ten female.",
+      "The oldest halibut on record was 55 years old.",
+      "Most adults leave the bay for deep water along the continental slope to spawn in winter."
+    ],
+    "visualNotes": "Large diamond-shaped right-eyed flatfish; eyed side olive to dark brown with pale mottling; blind side white; slightly forked to crescent tail; lateral line arched high over the pectoral fin.",
+    "sources": [
+      {
+        "title": "FishBase: Hippoglossus stenolepis",
+        "url": "https://www.fishbase.se/summary/Hippoglossus-stenolepis.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 258 cm TL (male/unsexed) and 267 cm (female), largest published weight 363 kg, maximum age 55; summer movement to 27-274 m; IUCN LC, assessed 5 November 2020 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "IPHC: length-net weight relationship for Pacific halibut",
+        "url": "https://www.iphc.int/?p=1699",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b from IPHC's standard length to net weight relation, W(lb, net) = 6.921e-6 L(cm)^3.246, converted to round grams by dividing by 0.75 (search excerpt of the IPHC calculator page and annual report). 271 kg at 255 cm, +30% against 208.2 kg (the IGFA record (255 cm)); 315 kg at 267 cm, -13% against 363 kg (FishBase's largest weight (267 cm)). FishBase's eastern Bering Sea set (a 0.00746, b 3.093, 22-143 cm, n 1830) gives 207 kg at 255 cm, within 1% of the IGFA record, but only 98 kg at 200 cm; the IPHC set is kept because the fishing design's ladder, legend and crane errand were sized on it"
+      },
+      {
+        "title": "FishBase length-weight table: Hippoglossus stenolepis",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=514&GenusName=Hippoglossus&SpeciesName=stenolepis&fc=440",
+        "accessed": "2026-12-07",
+        "supports": "eastern Bering Sea set a 0.00746, b 3.093 (TL 22-143 cm, n 1830), the check set for the IPHC relation"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "halibut of 100-300 lb commonly caught; 50-200 ft near drop-offs and pinnacles; herring, octopus, squid and salmon heads as bait; 8-32 oz weights"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "season 1 February to 31 December; bag limits; charter rules"
+      },
+      {
+        "title": "NOAA Fisheries: Pacific halibut",
+        "url": "https://www.fisheries.noaa.gov/species/pacific-halibut",
+        "accessed": "2026-12-07",
+        "supports": "up to 8 ft and 500 lb; oldest 55; winter spawning offshore; eye migration"
+      },
+      {
+        "title": "IGFA: 20 enduring IGFA world records",
+        "url": "https://igfa.org/?p=79022",
+        "accessed": "2026-12-07",
+        "supports": "all-tackle record 208.2 kg (459 lb), 8 ft 4.5 in, Dutch Harbor, 11 June 1996 (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "oncorhynchus-tshawytscha",
+    "commonName": "King salmon (Chinook)",
+    "scientificName": "Oncorhynchus tshawytscha",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 70,
+      "max": 105,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01047,
+      "b": 3.04
+    },
+    "recordNote": "The all-tackle record is 44.11 kg (97 lb 4 oz), from the Kenai River in 1985. Winning winter kings at Homer weigh about 11-12 kg. The game stops ordinary kings at 105 cm (about 14.6 kg), below the Ghost.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.6,
+      "stamina": 30
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#6f7f86",
+      "accent": "#2b3236"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Kenai River kings, both runs, were closed to all fishing in 2026, catch-and-release included. Legal kings near Homer are the stocked Fishing Hole fish and the feeder kings of the bay (winter fishery 1 September to 31 March)."
+    },
+    "flesh": {
+      "white": 0.2
+    },
+    "baseValue": 60,
+    "description": "The biggest Pacific salmon, called king in Alaska. The kings caught in Kachemak Bay are mostly \"feeders\": immature fish from rivers far away, fattening in the bay all year, trolled with herring behind a flasher. A few have white flesh, and anglers prize them for it.",
+    "facts": [
+      "Almost all feeder kings caught in Cook Inlet salt water come from rivers outside Cook Inlet (99.8% in a 2014-18 genetic study, as ADF&G staff reported).",
+      "White kings cannot express the red pigment in their flesh; they are otherwise the same fish.",
+      "The Kenai River gave the all-tackle record king, 44.11 kg, in 1985.",
+      "Like all Pacific salmon, a king spawns once and dies."
+    ],
+    "visualNotes": "Large silvery salmon with a blue-green back; small black spots on the back and on both lobes of the tail; black gums at the base of the teeth; spawning fish turn dark red to brown.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus tshawytscha",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-tshawytscha.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 150 cm TL, common length 70 cm TL, largest published weight 61.4 kg, maximum age 9; IUCN LC, assessed 18 September 2020 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 43.2 kg at 150 cm, -30% against 61.4 kg (FishBase's largest weight (150 cm)); 40.6 kg at 147 cm, -8% against 44.11 kg (the IGFA record (taken as about 147 cm))). FishBase's own table has only a single fish and a three-fish SL set"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "feeder kings in open water of the bay all year, 10 to more than 50 lb; the Fishing Hole's stocked kings mid-May to early July; herring, flashers"
+      },
+      {
+        "title": "USFWS (2021): Fish of the Week! King salmon of Kachemak Bay (transcript, with ADF&G area staff)",
+        "url": "https://www.fws.gov/sites/default/files/documents/10%20Kachemak%20Bay%20Kings%20Transcript.pdf",
+        "accessed": "2026-12-07",
+        "supports": "feeder kings 99.8% from outside Cook Inlet (2014-18); white kings caught \"occasionally around Homer\", more common in some British Columbia rivers; Cook Inlet kings mostly not white"
+      },
+      {
+        "title": "Homer News (27 March 2019): Eagle River woman is first to win Winter King Salmon Tournament",
+        "url": "https://www.homernews.com/?p=26677",
+        "accessed": "2026-12-07",
+        "supports": "volunteers weighed in 180 winter kings, 37 of them white (21%), in the 2019 tournament"
+      },
+      {
+        "title": "Homer News (30 March 2017): Johnson wins Winter King with 25.65-pound beauty",
+        "url": "https://www.homernews.com/?p=8193",
+        "accessed": "2026-12-07",
+        "supports": "2017 tournament: 110 king catches and 27 white king catches (20-25%, depending on whether the 110 includes the whites)"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "winter fishery 1 September to 31 March; summer rules south of Bluff Point"
+      },
+      {
+        "title": "IGFA: 20 enduring IGFA world records",
+        "url": "https://igfa.org/?p=79022",
+        "accessed": "2026-12-07",
+        "supports": "all-tackle record 44.11 kg (97 lb 4 oz), Kenai River, Les Anderson, 17 May 1985 (search excerpt)"
+      }
+    ],
+    "cleanGives": "salmon-head"
+  },
+  {
+    "id": "oncorhynchus-nerka",
+    "commonName": "Sockeye salmon (red)",
+    "scientificName": "Oncorhynchus nerka",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 60,
+      "max": 84,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01047,
+      "b": 3.04
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.3,
+      "stamina": 12
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#7f9aa8",
+      "accent": "#2e3d47"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 25,
+    "description": "The red salmon of the Kenai's great July run, counted by sonar every day. In salt water it is a bright, plain-silver fish that eats plankton and seldom takes a bait; in the river it hugs the bank, and anglers lift it on a fly drifted past its mouth.",
+    "facts": [
+      "The Kenai's late run enters in early July and peaks in the last two weeks of the month; the sonar counted 4.3 million in 2025.",
+      "Sockeye travel very close to shore, often behind anglers who wade too far out (ADF&G).",
+      "Young sockeye spend one or two years in a lake before going to sea.",
+      "Spawning sockeye turn bright red with a green head."
+    ],
+    "visualNotes": "Streamlined silver salmon with a steel-blue back and no large black spots; fine speckling only; spawners bright red with an olive-green head and a hooked jaw in males.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus nerka",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-nerka.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 84 cm TL, common length 45 cm (male) and 58 cm (female), largest published weight 7.7 kg, maximum age 8; one to two years in a lake; IUCN LC, assessed 24 November 2010 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 7.41 kg at 84 cm, -4% against 7.7 kg (FishBase's largest weight)); the table has only single fish and a three-fish SL set"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "late run enters early July, peaks late July; sonar at river mile 19.5"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Russian River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Russian_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "sockeye travel very close to shore; anglers wade or cast too far out"
+      },
+      {
+        "title": "ADF&G Fish Counts: Kenai River late-run sockeye (river mile 19)",
+        "url": "https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=40&SpeciesID=420",
+        "accessed": "2026-12-07",
+        "supports": "daily and cumulative counts 2023-2026: season totals 2.35 million (2023), 1.93 million (2024), 4.29 million (2025), 1.11 million (2026, preliminary)"
+      }
+    ],
+    "cleanGives": "salmon-head"
+  },
+  {
+    "id": "oncorhynchus-kisutch",
+    "commonName": "Coho salmon (silver)",
+    "scientificName": "Oncorhynchus kisutch",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 65,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01047,
+      "b": 3.04
+    },
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.6,
+      "stamina": 16
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#9db0ba",
+      "accent": "#34444c"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 30,
+    "description": "The silver salmon of late summer and autumn, the acrobat of the five. Coho push into the Fishing Hole, the Kenai and the Anchor River from July to October, and show themselves by jumping; landlocked coho are stocked in Peninsula lakes and caught through the ice.",
+    "facts": [
+      "ADF&G tells anglers to look for a concentration of \"jumpers\" to find coho.",
+      "On the Kenai, coho arrive in late July and keep coming into October.",
+      "Some young coho never go to sea; FishBase calls them residuals.",
+      "The Fishing Hole's coho are stocked: they return to the lagoon looking for a stream that is not there."
+    ],
+    "visualNotes": "Bright silver salmon with a metallic blue back; small black spots on the back and the upper lobe of the tail only; white gums; spawners turn red with a dark back and a hooked snout.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus kisutch",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-kisutch.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 108 cm TL, common length 71 cm, largest published weight 15.2 kg, maximum age 5; residuals; IUCN LC, assessed 27 July 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 15.9 kg at 108 cm, +5% against 15.2 kg (FishBase's largest weight (108 cm)))"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "coho arrive in late July, more early to mid-August through early October"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Fishing Hole coho mid-July to mid-August; Spit tip mid-July to mid-September; jumpers in Mud Bay"
+      },
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River coho early August to mid-September"
+      },
+      {
+        "title": "ADF&G: Stocked lakes on the Kenai Peninsula",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf",
+        "accessed": "2026-12-07",
+        "supports": "landlocked coho stocked in Kenai Peninsula lakes; fished through the ice"
+      }
+    ],
+    "cleanGives": "salmon-head"
+  },
+  {
+    "id": "oncorhynchus-gorbuscha",
+    "commonName": "Pink salmon (humpy)",
+    "scientificName": "Oncorhynchus gorbuscha",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 35,
+      "common": 50,
+      "max": 70,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01148,
+      "b": 3.08
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.1,
+      "stamina": 8
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#a9b4b8",
+      "accent": "#3b4448"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 8,
+    "description": "The smallest and most numerous salmon, on a strict two-year clock: every pink is two years old when it spawns, so even and odd years are separate populations, and on the Kenai the even years are the big ones. Bright in salt water, it humps and darkens fast in the river.",
+    "facts": [
+      "Pinks on the Kenai are \"highest on even-numbered years\" (ADF&G).",
+      "Males grow a tall hump on the back as they near spawning.",
+      "Pinks spoil quickly in fresh water; ADF&G says they are best caught fresh in the lower river."
+    ],
+    "visualNotes": "Small silver salmon with large oval black spots on the back and the whole tail; very small scales; spawning males with a high hump and hooked jaws, brownish above, pale below.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus gorbuscha",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-gorbuscha.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 76 cm TL, common length 50.5 cm, largest published weight 7.0 kg, maximum age 3 (two-year cycle); IUCN LC, assessed 23 July 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 7.13 kg at 76 cm, +2% against 7.0 kg (FishBase's largest weight (76 cm)))"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pinks mid-July through August; highest on even-numbered years; best fished fresh in the lower river"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pinks in Mud Bay mid-July to late August"
+      },
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Spit and south-shore pinks late June to mid-August (2022 sheet)"
+      }
+    ],
+    "cleanGives": "salmon-head"
+  },
+  {
+    "id": "oncorhynchus-keta",
+    "commonName": "Chum salmon (dog)",
+    "scientificName": "Oncorhynchus keta",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 50,
+      "common": 65,
+      "max": 100,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01445,
+      "b": 3.1
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.6,
+      "stamina": 22
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#9aa6a0",
+      "accent": "#4d5a3f"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 15,
+    "description": "The fifth salmon, scarce in Kachemak Bay and seldom fished for. A big, heavy-shouldered fish, silver at sea; in fresh water it turns olive with purple calico bars, and the males grow long canine teeth.",
+    "facts": [
+      "Spawning chum show calico bars of green and purple; the males' teeth earn the name dog salmon.",
+      "FishBase gives chum to a metre and 18 kg.",
+      "ADF&G lists all five salmon in Kachemak Bay; chum are the scarcest near Homer."
+    ],
+    "visualNotes": "Large salmon, silver-grey at sea with fine black speckling and no large spots; spawners olive with vertical purple and green calico bars; males with big canine teeth and a hooked snout.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus keta",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-keta.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 100 cm FL, common length 58 cm TL, largest published weight 18.1 kg, maximum age 7; IUCN LC, assessed 23 July 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 22.9 kg at 100 cm, +27% against 18.1 kg (FishBase's largest weight (100 cm)))"
+      },
+      {
+        "title": "ADF&G (2017): Kachemak Bay and Homer",
+        "url": "https://www.adfg.alaska.gov/static/fishing/pdfs/sport/byarea/southcentral/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "chum present in Kachemak Bay (all five salmon listed)"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Oncorhynchus keta",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Oncorhynchus%20keta&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "3 records in the box"
+      }
+    ],
+    "cleanGives": "salmon-head"
+  },
+  {
+    "id": "oncorhynchus-mykiss",
+    "commonName": "Rainbow trout",
+    "scientificName": "Oncorhynchus mykiss",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 45,
+      "max": 90,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00933,
+      "b": 3.03
+    },
+    "recordNote": "FishBase's largest is 123 cm and 25.9 kg. Kenai trophies run to about 80 cm; the game stops ordinary rainbows at 90 cm.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.5,
+      "stamina": 14
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#8c9a7a",
+      "accent": "#c0606a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "On the Kenai, one a day under 16 in (41 cm); bigger fish go back. Catch-and-release in Cook Inlet salt water and in the Anchor River, Deep Creek, Ninilchik and Kasilof. Stocked lake rainbows may be kept."
+    },
+    "baseValue": 30,
+    "description": "The trout that stays home. Wild Kenai rainbows live their whole lives in the river and grow big on salmon eggs and flesh; anglers drift beads that look like eggs. The same species is stocked in Peninsula lakes as catchables and taken through the ice.",
+    "facts": [
+      "Rainbow trout and steelhead are one species: a steelhead is a rainbow that went to sea.",
+      "Most Kenai rainbows are year-round residents of the river (ADF&G).",
+      "Only rainbows under 16 inches may be kept on the Kenai."
+    ],
+    "visualNotes": "Trout with a greenish back, silvery sides and a pink to red band along the lateral line; black spots over the back, dorsal and tail; square-cut tail.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus mykiss",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-mykiss.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 123 cm TL, common length 60 cm, largest published weight 25.9 kg, maximum age 11; IUCN LC, assessed 28 July 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 20.1 kg at 123 cm, -23% against 25.9 kg (FishBase's largest weight (123 cm))). The Sacramento River FL set (a 0.0101, b 3.063, 32.5-69.1 cm, n 484) was the alternative"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "trophy wild rainbow trout, mostly year-round residents; small numbers of steelhead documented"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai River",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Kenai rainbow trout: one a day, under 16 in; bait banned 16 September to 31 December"
+      },
+      {
+        "title": "ADF&G: Stocked lakes on the Kenai Peninsula",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf",
+        "accessed": "2026-12-07",
+        "supports": "rainbow trout stocked in Johnson and other Kasilof-area lakes; through the ice"
+      }
+    ]
+  },
+  {
+    "id": "oncorhynchus-mykiss-steelhead",
+    "commonName": "Steelhead",
+    "scientificName": "Oncorhynchus mykiss",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 50,
+      "common": 70,
+      "max": 100,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00933,
+      "b": 3.03
+    },
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.7,
+      "stamina": 26
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#b8c2c4",
+      "accent": "#c07a80"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": true,
+      "note": "Catch-and-release only in the Anchor River and all Cook Inlet waters the game uses. The same species as the rainbow trout record."
+    },
+    "baseValue": 0,
+    "description": "The sea-run form of the rainbow trout: it goes to sea like a salmon, comes back to the Anchor River in autumn bright and hard, and, unlike a salmon, may live to spawn again. Every one caught near Homer goes back.",
+    "facts": [
+      "Steelhead and rainbow trout are one species, Oncorhynchus mykiss; anglers and the law treat them apart.",
+      "The Anchor River's steelhead come in September and October (ADF&G 2022 sheet).",
+      "In the Anchor River, steelhead and rainbows are catch-and-release only."
+    ],
+    "visualNotes": "Long silver trout, steel-blue back, faint pink band, small black spots on back and tail; grows darker and redder with time in fresh water.",
+    "sources": [
+      {
+        "title": "FishBase: Oncorhynchus mykiss",
+        "url": "https://www.fishbase.se/summary/Oncorhynchus-mykiss.html",
+        "accessed": "2026-12-07",
+        "supports": "same species as the rainbow trout record (one scientific name, two records, by the fishing design); length-weight a and b as for the rainbow (10.7 kg at 100 cm, +9% against 9.8 kg (a 10 kg check fish (no steelhead weight read for the area)))"
+      },
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River steelhead September-October; catch-and-release"
+      },
+      {
+        "title": "ADF&G (2020): Kenai Peninsula run timing",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/kenrun.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River steelhead mid-August to early November (older sheet)"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai Peninsula fresh waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf",
+        "accessed": "2026-12-07",
+        "supports": "rainbow trout and steelhead catch-and-release in the Anchor River, Deep Creek, Ninilchik and Kasilof"
+      }
+    ]
+  },
+  {
+    "id": "salvelinus-malma",
+    "commonName": "Dolly Varden",
+    "scientificName": "Salvelinus malma",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 40,
+      "max": 80,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00589,
+      "b": 3.04
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.2,
+      "stamina": 8
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#7d8a7a",
+      "accent": "#e08a5a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 12,
+    "description": "The char of every water near Homer: resident in the Kenai all year, and sea-run along the Spit in early summer. In the river it follows the salmon and eats their eggs; sea-run Dollies go back up in July and spend the winter in Kenai and Skilak lakes.",
+    "facts": [
+      "Sea-run Dolly Varden overwinter in Kenai and Skilak lakes and go back to sea in April (ADF&G).",
+      "Along the Homer Spit, Dollies run from mid-May to mid-July.",
+      "A char, not a trout: its spots are pale on a dark body, not dark on a pale one."
+    ],
+    "visualNotes": "Slender char with an olive to dark back and pale yellow, pink or red spots on the sides; white leading edges on the lower fins; silvery when fresh from the sea.",
+    "sources": [
+      {
+        "title": "FishBase: Salvelinus malma",
+        "url": "https://www.fishbase.se/summary/Salvelinus-malma.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 127 cm TL, common length 37.5 cm, largest published weight 18.3 kg; IUCN LC, assessed 18 September 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 14.6 kg at 127 cm, -20% against 18.3 kg (FishBase's largest weight (127 cm))). Alaska FL sets in the table (Barter Island, n 398) were the alternative"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "resident and sea-run Dolly Varden; sea-run fish enter in early July and overwinter in Kenai and Skilak lakes, leaving in April"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Dolly Varden mid-May to mid-July along the outer beach of the Spit"
+      },
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River Dolly Varden, July to October"
+      }
+    ]
+  },
+  {
+    "id": "salvelinus-alpinus",
+    "commonName": "Arctic char",
+    "scientificName": "Salvelinus alpinus",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 35,
+      "max": 60,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.00776,
+      "b": 3.05
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.2,
+      "stamina": 8
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#6f7a6a",
+      "accent": "#e86a4a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Stocked in some Kenai Peninsula lakes."
+    },
+    "baseValue": 15,
+    "description": "A cold-water char stocked in a few Peninsula lakes, where it holds deeper than the trout and is caught through the ice in winter. Spawning fish turn deep red below.",
+    "facts": [
+      "Arctic char are stocked in Island Lake on the Kenai Peninsula (ADF&G).",
+      "FishBase gives a maximum age of 40 years for the species.",
+      "The game's Lake is a composite: no single stocked lake near Homer gets rainbows, char and coho together."
+    ],
+    "visualNotes": "Char with a dark olive back, silvery to orange sides with pale pink or cream spots, white leading edges on the lower fins; spawners red-orange below.",
+    "sources": [
+      {
+        "title": "FishBase: Salvelinus alpinus",
+        "url": "https://www.fishbase.se/summary/Salvelinus-alpinus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 107 cm TL, common length 40 cm, largest published weight 15.0 kg, maximum age 40; IUCN LC, assessed 29 August 2023 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Salvelinus alpinus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=247&GenusName=Salvelinus&SpeciesName=alpinus&fc=76",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: FL set from coastal waters of the Arctic National Wildlife Refuge, Alaska, 1988, n 500; 12 kg at 107 cm, -20% against 15.0 kg (FishBase's largest weight (107 cm, taken as FL)). The Bayesian set (a 0.00708, b 3.03) gives -33%"
+      },
+      {
+        "title": "ADF&G: Stocked lakes on the Kenai Peninsula",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Arctic char stocked in Island Lake; species behaviour through the ice"
+      },
+      {
+        "title": "ADF&G: Ice fishing",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/icefish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "ice fishing for stocked char; best right after freeze-up"
+      }
+    ]
+  },
+  {
+    "id": "salvelinus-namaycush",
+    "commonName": "Lake trout",
+    "scientificName": "Salvelinus namaycush",
+    "kind": "fish",
+    "family": "Salmonidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 60,
+      "max": 100,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00832,
+      "b": 3.02
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.4,
+      "stamina": 25
+    },
+    "silhouette": "tarpon",
+    "tint": {
+      "body": "#6b705e",
+      "accent": "#d8d2b0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 45,
+    "description": "A big char of deep, cold lakes. Wild lake trout live in Skilak and Kenai lakes and come up to the shallows and the outlets in spring and autumn; little is known about them, and few are caught in summer.",
+    "facts": [
+      "ADF&G says little is known about the lake trout of Skilak and Kenai lakes.",
+      "In spring and fall they may be found in shallow water and at the lake outlets.",
+      "FishBase gives a maximum age of 50 years."
+    ],
+    "visualNotes": "Long char, grey-green with dense pale worm-like spots over the body and fins; deeply forked tail; no red spots.",
+    "sources": [
+      {
+        "title": "FishBase: Salvelinus namaycush",
+        "url": "https://www.fishbase.se/summary/Salvelinus-namaycush.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 150 cm TL, common length 50 cm, largest published weight 32.7 kg, maximum age 50; spawning mostly at night, returning to the beds in the late afternoon; IUCN LC, assessed 5 September 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 31 kg at 150 cm, -5% against 32.7 kg (FishBase's largest weight (150 cm)))"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "lake trout wild residents of Skilak and Kenai lakes; shallower areas and outlets in fall and spring; little known"
+      },
+      {
+        "title": "ADF&G (2006): Kenai River brochure",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/kenairiver.pdf",
+        "accessed": "2026-12-07",
+        "supports": "about 3,300 lake trout harvested a year from Kenai and Skilak lakes"
+      }
+    ]
+  },
+  {
+    "id": "lota-lota",
+    "commonName": "Burbot",
+    "scientificName": "Lota lota",
+    "kind": "fish",
+    "family": "Lotidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 50,
+      "max": 90,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00417,
+      "b": 3.19
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.2,
+      "stamina": 12
+    },
+    "silhouette": "eel",
+    "tint": {
+      "body": "#6a6040",
+      "accent": "#c8b98a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Two a day on the Kenai Peninsula, no size limit (2026); Hidden Lake is closed to burbot."
+    },
+    "baseValue": 20,
+    "description": "The only freshwater member of the cod family in North America: a long, mottled, whiskered fish that lies on the lake bottom by day and hunts at night. Anglers take it through the ice on set lines in the dark.",
+    "facts": [
+      "Burbot feed mostly at night (ADF&G).",
+      "It is the only freshwater cod in North America.",
+      "It spawns in midwinter under the ice."
+    ],
+    "visualNotes": "Elongate eel-like cod with a single barbel on the chin; long second dorsal and anal fins reaching a rounded tail; mottled olive and brown.",
+    "sources": [
+      {
+        "title": "FishBase: Lota lota",
+        "url": "https://www.fishbase.se/summary/Lota-lota.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 152 cm TL, common length 40 cm, largest published weight 34.0 kg, maximum age 20; \"crepuscular and nocturnal\"; IUCN LC, assessed 28 May 2022 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Lota lota",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=310&GenusName=Lota&SpeciesName=lota&fc=505",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: TL set from Chequamegon Bay, Lake Superior, 1998-2001, n 146; 38 kg at 152 cm, +12% against 34.0 kg (FishBase's largest weight (152 cm)). The Bayesian set gives -32% and the Yenisei set -41%"
+      },
+      {
+        "title": "ADF&G: Burbot species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=burbot.main",
+        "accessed": "2026-12-07",
+        "supports": "feeding mostly at night; the only freshwater cod in North America"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai Peninsula fresh waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf",
+        "accessed": "2026-12-07",
+        "supports": "burbot bag limit on the Kenai Peninsula; Hidden Lake closed to burbot"
+      }
+    ]
+  },
+  {
+    "id": "thaleichthys-pacificus",
+    "commonName": "Eulachon (hooligan)",
+    "scientificName": "Thaleichthys pacificus",
+    "kind": "fish",
+    "family": "Osmeridae",
+    "lengthCm": {
+      "min": 12,
+      "common": 20,
+      "max": 25,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00372,
+      "b": 3.17
+    },
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "sardine",
+    "tint": {
+      "body": "#b9c2c4",
+      "accent": "#5c6a70"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 2,
+    "description": "A small smelt that runs up the Kenai in spring, the first run of the year, in millions in a strong year. It is so oily that a dried one was once lit as a candle. Taken in dip nets, and followed in by belugas and gulls.",
+    "facts": [
+      "Eulachon feed only at sea; they stop eating when they come into fresh water to spawn (FishBase).",
+      "The Kenai's hooligan run comes mostly in May.",
+      "Cook Inlet belugas chase the hooligan in spring."
+    ],
+    "visualNotes": "Slender smelt, silvery with a brownish back, fine teeth, an adipose fin and fine ridges on the gill covers; spawning males with rough tubercles.",
+    "sources": [
+      {
+        "title": "FishBase: Thaleichthys pacificus",
+        "url": "https://www.fishbase.se/summary/Thaleichthys-pacificus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 34 cm TL, common length 20 cm, maximum age 5; feeds only at sea; IUCN LC, assessed 1 March 2012 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 0.1 kg at 25 cm, +0% against 0.1 kg (a 100 g check (no weight given; the dossier's \"6-8 oz\" from local news is not confirmed)); FishBase gives no largest weight to check against, and its only table row is three fish)"
+      },
+      {
+        "title": "Peninsula Clarion: Hunting for hooligan",
+        "url": "https://www.peninsulaclarion.com/news/hunting-for-hooligan/",
+        "accessed": "2026-12-07",
+        "supports": "the Kenai's hooligan run in May, by dip net (search excerpt)"
+      },
+      {
+        "title": "ADN (2014): springtime belugas return to Cook Inlet chasing hooligan",
+        "url": "https://adn.com/wildlife/article/springtime-belugas-return-cook-inlet-chasing-hooligan-and-attracting-scientists/2014/04/28",
+        "accessed": "2026-12-07",
+        "supports": "belugas follow the hooligan in spring (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "clupea-pallasii",
+    "commonName": "Pacific herring",
+    "scientificName": "Clupea pallasii",
+    "kind": "fish",
+    "family": "Clupeidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 22,
+      "max": 30,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00603,
+      "b": 3.13
+    },
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "sardine",
+    "tint": {
+      "body": "#c6ccd0",
+      "accent": "#3c5866"
+    },
+    "conservation": {
+      "iucn": "DD",
+      "releaseOnly": false
+    },
+    "baseValue": 2,
+    "description": "The bait fish of the North Pacific, and the bait at Homer: kings, halibut and birds all follow it. Herring school in the bay and around the harbour and are jigged on strings of small bare hooks.",
+    "facts": [
+      "Seldovia's name means Herring Bay; herring were abundant there until early twentieth-century overfishing.",
+      "In salt water, herring may be jigged on up to 15 unbaited hooks on one line (2026 rules).",
+      "IUCN lists the species as data deficient."
+    ],
+    "visualNotes": "Small silvery fish with a blue-green back, no lateral line, a single short dorsal fin mid-back and a deeply forked tail.",
+    "sources": [
+      {
+        "title": "FishBase: Clupea pallasii",
+        "url": "https://www.fishbase.se/summary/Clupea-pallasii.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 46 cm TL, common length 25 cm SL, maximum age 19; coastal and schooling; IUCN DD, assessed 21 February 2019 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 0.253 kg at 30 cm, +1% against 0.25 kg (a 250 g check (no weight given)); FishBase gives no largest weight)"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "herring and smelt may be taken on up to 15 unbaited hooks on a single line in salt water"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "herring the most popular halibut bait"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Clupea pallasii",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Clupea%20pallasii&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "6 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "gadus-macrocephalus",
+    "commonName": "Pacific cod",
+    "scientificName": "Gadus macrocephalus",
+    "kind": "fish",
+    "family": "Gadidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 55,
+      "max": 100,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00724,
+      "b": 3.1
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.1,
+      "stamina": 10
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#9a8a62",
+      "accent": "#d8cfb0"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false
+    },
+    "baseValue": 15,
+    "description": "A heavy-headed cod with a chin barbel, caught over the bay's ledges and from the tip of the Spit. It moves deeper to spawn in late autumn and winter and comes back into shallower water after.",
+    "facts": [
+      "Pacific cod move into deeper water to spawn from late summer to midwinter, then inshore to 30-60 m (FishBase).",
+      "ADF&G lists Pacific cod at the tip of the Homer Spit from spring to fall.",
+      "One Spit fish plant works cod from January to March."
+    ],
+    "visualNotes": "Cod with three dorsal fins and two anal fins, a long chin barbel, brown to grey mottling above, pale below, and a pale lateral line.",
+    "sources": [
+      {
+        "title": "FishBase: Gadus macrocephalus",
+        "url": "https://www.fishbase.se/summary/Gadus-macrocephalus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 119 cm TL, largest published weight 22.7 kg, maximum age 25; seasonal movement deeper to spawn; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 19.7 kg at 119 cm, -13% against 22.7 kg (FishBase's largest weight (119 cm)))"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Pacific cod at the end of the Homer Spit, spring to fall"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Pacific cod in the Kachemak Bay area"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Gadus macrocephalus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gadus%20macrocephalus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "48 records in the box, mostly May to August, one in December"
+      }
+    ]
+  },
+  {
+    "id": "gadus-chalcogrammus",
+    "commonName": "Walleye pollock",
+    "scientificName": "Gadus chalcogrammus",
+    "kind": "fish",
+    "family": "Gadidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 45,
+      "max": 80,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0118,
+      "b": 2.85
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.0,
+      "stamina": 6
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#8c8a70",
+      "accent": "#d0ccb4"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false
+    },
+    "baseValue": 6,
+    "description": "A slim, big-eyed cod of mid-water, the commonest bottom catch in the bay and at the Spit tip, and good halibut bait. It rises off the bottom at night.",
+    "facts": [
+      "Pollock make daily vertical migrations (FishBase).",
+      "FishBase recommends the fishery name Theragra chalcogramma alongside Gadus chalcogrammus.",
+      "ADF&G lists walleye pollock at the tip of the Homer Spit from spring to fall."
+    ],
+    "visualNotes": "Slender cod with three dorsal fins, a projecting lower jaw, a tiny or absent chin barbel, large eyes, olive-brown back and silver sides.",
+    "sources": [
+      {
+        "title": "FishBase: Gadus chalcogrammus",
+        "url": "https://www.fishbase.se/summary/Gadus-chalcogrammus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 91 cm TL, largest published weight 3.9 kg, maximum age 28; diurnal vertical migrations; IUCN not evaluated (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Gadus chalcogrammus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=318&GenusName=Gadus&SpeciesName=chalcogrammus&fc=0",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: female FL set from the western Bering Sea, 1990 and 1995-98, 24-80 cm, n 4978; 4.52 kg at 91 cm, +16% against 3.9 kg (FishBase's largest weight (91 cm)). The Bayesian set gives +40% and the 1994 Gulf of Alaska set +31%"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "walleye pollock at the end of the Homer Spit, spring to fall"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Gadus chalcogrammus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gadus%20chalcogrammus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "54 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "eleginus-gracilis",
+    "commonName": "Saffron cod",
+    "scientificName": "Eleginus gracilis",
+    "kind": "fish",
+    "family": "Gadidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 28,
+      "max": 45,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00617,
+      "b": 3.08
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 0.9,
+      "stamina": 4
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#a08a4c",
+      "accent": "#e0c870"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false
+    },
+    "baseValue": 4,
+    "description": "A small, yellow-sided cod of shallow coastal water and estuaries. Unlike the bigger cods it comes inshore in winter to spawn, under the ice where there is ice, and moves offshore to feed in summer.",
+    "facts": [
+      "Saffron cod come inshore in winter to spawn and go offshore in summer to feed (FishBase).",
+      "They spawn over sand and pebbles in 2-10 m of water.",
+      "It is a cod of the far north, from the Sea of Japan to the Chukchi Sea."
+    ],
+    "visualNotes": "Small cod with three dorsals and two anals, a short chin barbel, a projecting upper jaw, brownish-olive back and yellowish sides speckled dark.",
+    "sources": [
+      {
+        "title": "FishBase: Eleginus gracilis",
+        "url": "https://www.fishbase.se/summary/Eleginus-gracilis.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 55 cm TL, largest published weight 1.3 kg, maximum age 15; inshore in winter to spawn and offshore in summer; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.41 kg at 55 cm, +9% against 1.3 kg (FishBase's largest weight (55 cm))); the Alaska sets in the table (Norton Sound, Chukchi) span only 8-35 cm"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Eleginus gracilis",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Eleginus%20gracilis&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "12 records in the box, May to October"
+      }
+    ]
+  },
+  {
+    "id": "ophiodon-elongatus",
+    "commonName": "Lingcod",
+    "scientificName": "Ophiodon elongatus",
+    "kind": "fish",
+    "family": "Hexagrammidae",
+    "lengthCm": {
+      "min": 60,
+      "common": 90,
+      "max": 130,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0133,
+      "b": 3.0
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.8,
+      "stamina": 40
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#7a6a4c",
+      "accent": "#b8a070"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Season 1 July to 31 December; one a day, at least 35 in (89 cm) with the head on."
+    },
+    "baseValue": 50,
+    "description": "A long, big-mouthed ambusher of rocky bottoms, all teeth, that grabs a hooked rockfish on the way up. The male guards the egg nest; the season does not open until July, after nesting.",
+    "facts": [
+      "The male lingcod guards the egg nest until the eggs hatch (ADF&G).",
+      "A kept lingcod must be at least 35 inches long with its head on.",
+      "Its flesh is sometimes blue-green, and turns white when cooked."
+    ],
+    "visualNotes": "Elongate greenling with a huge mouth full of fangs, a long continuous dorsal fin notched in the middle, brown to grey with copper or dark blotches.",
+    "sources": [
+      {
+        "title": "FishBase: Ophiodon elongatus",
+        "url": "https://www.fishbase.se/summary/Ophiodon-elongatus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 152 cm TL, largest published weight 59.1 kg, maximum age 25; near rocks, inshore to 427 m; IUCN not evaluated (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Ophiodon elongatus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=509&GenusName=Ophiodon&SpeciesName=elongatus&fc=0",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: the table's single 133 cm fish (b fixed at 3.0); 46.7 kg at 152 cm, -21% against 59.1 kg (FishBase's largest weight (152 cm)). The Bayesian body-shape set gives -58% and the one study -36%"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "lingcod 1 July to 31 December, one a day, 35 in minimum"
+      },
+      {
+        "title": "ADF&G: Lingcod species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=lingcod.main",
+        "accessed": "2026-12-07",
+        "supports": "the male guards the egg nest"
+      }
+    ]
+  },
+  {
+    "id": "hexagrammos-decagrammus",
+    "commonName": "Kelp greenling",
+    "scientificName": "Hexagrammos decagrammus",
+    "kind": "fish",
+    "family": "Hexagrammidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 35,
+      "max": 50,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00832,
+      "b": 3.13
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.2,
+      "stamina": 6
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#8a6a4a",
+      "accent": "#5a8ab0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 8,
+    "description": "A rock-and-kelp fish of the bay's shores, where male and female look like different species: the male grey-brown with blue spots, the female covered in reddish-brown freckles.",
+    "facts": [
+      "Males and females are coloured so differently they were once thought to be two species.",
+      "It lives in rocky inshore areas and kelp beds (FishBase).",
+      "FishBase gives a maximum age of 18 years."
+    ],
+    "visualNotes": "Elongate greenling with a long notched dorsal fin; males grey-brown with irregular bright blue spots on the head and front; females with dense reddish-brown to golden spots.",
+    "sources": [
+      {
+        "title": "FishBase: Hexagrammos decagrammus",
+        "url": "https://www.fishbase.se/summary/Hexagrammos-decagrammus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 61 cm TL, largest published weight 2.1 kg, maximum age 18; rocky inshore areas and kelp beds; IUCN LC, assessed 2 December 2019 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.73 kg at 50 cm, -18% against 2.1 kg (FishBase's largest weight (taken at the game's 50 cm cap))). At FishBase's 61 cm the set gives 3.2 kg, +54% against 2.1 kg, and no table set does better, so the game stops kelp greenling at 50 cm"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hexagrammos decagrammus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hexagrammos%20decagrammus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "9 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "hexagrammos-stelleri",
+    "commonName": "Whitespotted greenling",
+    "scientificName": "Hexagrammos stelleri",
+    "kind": "fish",
+    "family": "Hexagrammidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 28,
+      "max": 45,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00692,
+      "b": 3.16
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.0,
+      "stamina": 4
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#6e6450",
+      "accent": "#e8e4d8"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false
+    },
+    "baseValue": 5,
+    "description": "The small greenling of docks, rocks and eelgrass around Homer, freckled with white. It takes almost any bait dropped beside a piling.",
+    "facts": [
+      "It ranges from the intertidal zone to 175 m (FishBase).",
+      "Small white spots scatter over its brown sides, which gives it its name."
+    ],
+    "visualNotes": "Small elongate greenling, olive to brown with many small white spots, a dark band through the eye and a notched dorsal fin.",
+    "sources": [
+      {
+        "title": "FishBase: Hexagrammos stelleri",
+        "url": "https://www.fishbase.se/summary/Hexagrammos-stelleri.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 48 cm TL, largest published weight 1.6 kg; intertidal to 175 m; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.42 kg at 48 cm, -11% against 1.6 kg (FishBase's largest weight (48 cm)))"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hexagrammos stelleri",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hexagrammos%20stelleri&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "22 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "sebastes-melanops",
+    "commonName": "Black rockfish",
+    "scientificName": "Sebastes melanops",
+    "kind": "fish",
+    "family": "Sebastidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 40,
+      "max": 60,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01,
+      "b": 3.09
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.3,
+      "stamina": 8
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#3e4248",
+      "accent": "#8a8e94"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Pelagic rockfish: two a day (2026)."
+    },
+    "baseValue": 10,
+    "description": "The most common rockfish in Kachemak Bay: a dark, schooling rockfish that feeds in mid-water over rocky reefs and kelp, and comes up to a jig or a fly near the surface.",
+    "facts": [
+      "ADF&G calls the black rockfish the most common rockfish in Kachemak Bay.",
+      "Adults live both off and on the bottom and form schools (FishBase).",
+      "Black rockfish may live 50 years."
+    ],
+    "visualNotes": "Rockfish with a dark grey to black back, grey mottled sides and white belly; spiny dorsal; large mouth; dark spots on the dorsal fin.",
+    "sources": [
+      {
+        "title": "FishBase: Sebastes melanops",
+        "url": "https://www.fishbase.se/summary/Sebastes-melanops.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 63 cm TL, largest published weight 4.8 kg, maximum age 50; schooling, on and off the bottom; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 3.63 kg at 63 cm, -24% against 4.8 kg (FishBase's largest weight (63 cm)))"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "black rockfish the most common in Kachemak Bay; pelagic limits; deepwater release"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pelagic rockfish two a day"
+      }
+    ]
+  },
+  {
+    "id": "sebastes-variabilis",
+    "commonName": "Dusky rockfish",
+    "scientificName": "Sebastes variabilis",
+    "kind": "fish",
+    "family": "Sebastidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 38,
+      "max": 50,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0088,
+      "b": 3.11
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.3,
+      "stamina": 8
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#6a5a4c",
+      "accent": "#a8948a"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Pelagic rockfish: two a day (2026)."
+    },
+    "baseValue": 14,
+    "description": "A brown, schooling rockfish of the outer bay beyond Point Pogibshi, caught over rocky banks in deeper water than the black rockfish.",
+    "facts": [
+      "ADF&G lists dusky rockfish outside Point Pogibshi.",
+      "FishBase gives a maximum age of 50 years.",
+      "Dusky rockfish usually live at 100-300 m."
+    ],
+    "visualNotes": "Rockfish, olive-brown to dusky with paler blotches and a pale belly; spiny dorsal; large mouth; fins brownish.",
+    "sources": [
+      {
+        "title": "FishBase: Sebastes variabilis",
+        "url": "https://www.fishbase.se/summary/Sebastes-variabilis.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy (light dusky rockfish), maximum length 43.1 cm SL, maximum age 50, usually 100-300 m; IUCN not evaluated (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Sebastes variabilis",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=63583&GenusName=Sebastes&SpeciesName=variabilis&fc=573",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: mixed-sex FL set from the Gulf of Alaska, 1996-2003, n 1581; 1.69 kg at 50 cm, -15% against 2.0 kg (a 2 kg check (no weight given)); FishBase gives no largest weight"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "dusky rockfish outside Point Pogibshi"
+      }
+    ]
+  },
+  {
+    "id": "sebastes-ruberrimus",
+    "commonName": "Yelloweye rockfish",
+    "scientificName": "Sebastes ruberrimus",
+    "kind": "fish",
+    "family": "Sebastidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 50,
+      "max": 90,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01,
+      "b": 3.09
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.4,
+      "stamina": 20
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#d0582c",
+      "accent": "#f0d040"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Nonpelagic rockfish: one a day, and none kept from 1 April to 30 June (2026). A deepwater release device must be aboard."
+    },
+    "baseValue": 30,
+    "description": "A big, orange-red rockfish of deep rocky reefs with bright yellow eyes, one of the longest-lived fish there is. Brought up from depth, its swim bladder swells; released fish are sent back down on a weight.",
+    "facts": [
+      "FishBase gives a maximum age of 118 years.",
+      "Yelloweye are commoner outside Point Pogibshi than inside the bay (ADF&G).",
+      "No yelloweye may be kept from 1 April to 30 June."
+    ],
+    "visualNotes": "Deep-bodied rockfish, orange-red to red-orange all over, bright yellow eye, spiny dorsal with black tips in adults; young with two pale stripes.",
+    "sources": [
+      {
+        "title": "FishBase: Sebastes ruberrimus",
+        "url": "https://www.fishbase.se/summary/Sebastes-ruberrimus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 104 cm TL, largest published weight 17.8 kg, maximum age 118; rocky reefs and boulder fields; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 17.1 kg at 104 cm, -4% against 17.8 kg (FishBase's largest weight (104 cm)))"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "yelloweye outside Pogibshi; deepwater release"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nonpelagic rockfish one a day; no yelloweye retention 1 April to 30 June; deepwater release device"
+      }
+    ]
+  },
+  {
+    "id": "myoxocephalus-polyacanthocephalus",
+    "commonName": "Great sculpin",
+    "scientificName": "Myoxocephalus polyacanthocephalus",
+    "kind": "fish",
+    "family": "Cottidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 45,
+      "max": 75,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0123,
+      "b": 3.08
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.0,
+      "stamina": 8
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#5e5440",
+      "accent": "#c8bc90"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false
+    },
+    "baseValue": 4,
+    "description": "A big-headed, wide-mouthed sculpin of sand and mud from the intertidal down, the size of a small dog at its largest. It lies still on the bottom and swallows what comes close.",
+    "facts": [
+      "Great sculpin reach 80 cm and 9 kg (FishBase).",
+      "It is one of the predators that gather around schools of sand lance.",
+      "It lives from the intertidal zone to about 240 m."
+    ],
+    "visualNotes": "Large sculpin with a broad flat head, a huge mouth, long preopercular spines, two dorsal fins, dark mottled olive-brown above, pale below.",
+    "sources": [
+      {
+        "title": "FishBase: Myoxocephalus polyacanthocephalus",
+        "url": "https://www.fishbase.se/summary/Myoxocephalus-polyacanthocephalus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 80 cm TL, largest published weight 9.0 kg, maximum age 17; intertidal to 244 m on sand and mud; IUCN not evaluated (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Myoxocephalus polyacanthocephalus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=4121&GenusName=Myoxocephalus&SpeciesName=polyacanthocephalus&fc=277",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: mixed-sex TL set from the western Bering Sea, 39-79 cm, n 347; 8.94 kg at 80 cm, -1% against 9.0 kg (FishBase's largest weight (80 cm))"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Myoxocephalus polyacanthocephalus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Myoxocephalus%20polyacanthocephalus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "52 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "hemilepidotus-hemilepidotus",
+    "commonName": "Red Irish lord",
+    "scientificName": "Hemilepidotus hemilepidotus",
+    "kind": "fish",
+    "family": "Hemilepidotidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 30,
+      "max": 50,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00447,
+      "b": 3.09
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 0.9,
+      "stamina": 4
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#b04a30",
+      "accent": "#e8d0a0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 3,
+    "description": "A gaudy sculpin of rocky shores, mottled red, brown and white to vanish against encrusted rock. A bait-stealer on the Spit and the bay's reefs.",
+    "facts": [
+      "It lives near shore in rocky areas, from the intertidal to 275 m (FishBase).",
+      "ADF&G lists Irish lords at the tip of the Homer Spit from spring to fall."
+    ],
+    "visualNotes": "Stout sculpin with a big head, mottled red, brown, black and white; bands of scales along the back and the lateral line; spiny first dorsal notched.",
+    "sources": [
+      {
+        "title": "FishBase: Hemilepidotus hemilepidotus",
+        "url": "https://www.fishbase.se/summary/Hemilepidotus-hemilepidotus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 51 cm TL, largest published weight 1.1 kg; usually near shore in rocky areas; IUCN LC, assessed 29 November 2023 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 0.845 kg at 51 cm, -23% against 1.1 kg (FishBase's largest weight (51 cm)))"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Irish lords and sculpins at the end of the Homer Spit, spring to fall"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hemilepidotus hemilepidotus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hemilepidotus%20hemilepidotus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "42 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "leptocottus-armatus",
+    "commonName": "Pacific staghorn sculpin",
+    "scientificName": "Leptocottus armatus",
+    "kind": "fish",
+    "family": "Cottidae",
+    "lengthCm": {
+      "min": 10,
+      "common": 22,
+      "max": 40,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01047,
+      "b": 3.19
+    },
+    "fight": {
+      "archetype": "thrasher",
+      "strengthFactor": 0.8,
+      "stamina": 3
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#7a7a5e",
+      "accent": "#e0c040"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 2,
+    "description": "A small grey-green sculpin of bays, estuaries and river mouths, with an antler-shaped spine on each gill cover. It takes every bait meant for something else.",
+    "facts": [
+      "A branched spine on each gill cover, like a stag's antler, gives it its name.",
+      "It is common near shore, especially in bays and estuaries, and enters fresh water (FishBase)."
+    ],
+    "visualNotes": "Sculpin with a grey-green to olive back, a yellowish belly, a black spot at the back of the first dorsal fin and an antler-like preopercular spine.",
+    "sources": [
+      {
+        "title": "FishBase: Leptocottus armatus",
+        "url": "https://www.fishbase.se/summary/Leptocottus-armatus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 46 cm TL, common length 35.5 cm TL, maximum age 10; bays and estuaries; IUCN LC, assessed 1 March 2012 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.35 kg at 40 cm, +35% against 1.0 kg (a 1 kg check (no weight given; the set looks heavy for a staghorn)); FishBase gives no largest weight)"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Leptocottus armatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Leptocottus%20armatus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "27 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "platichthys-stellatus",
+    "commonName": "Starry flounder",
+    "scientificName": "Platichthys stellatus",
+    "kind": "fish",
+    "family": "Pleuronectidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 40,
+      "max": 75,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00813,
+      "b": 3.09
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.0,
+      "stamina": 8,
+      "seeksCover": false
+    },
+    "silhouette": "permit",
+    "tint": {
+      "body": "#5a5440",
+      "accent": "#f0a030"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 8,
+    "description": "The flounder of beaches, harbours and the tidal Kenai, with bold dark and orange bars on its fins. It can face either way: some are right-eyed, some left.",
+    "facts": [
+      "Starry flounder come into very shallow water and estuaries in summer and move deeper in winter (FishBase).",
+      "It can go into fresh water; ADF&G mentions flounder in the tidal Kenai.",
+      "FishBase gives a maximum age of 42 years."
+    ],
+    "visualNotes": "Flounder, eyed side dark olive-brown with rough star-shaped plates; dorsal, anal and tail fins boldly barred dark and orange-white.",
+    "sources": [
+      {
+        "title": "FishBase: Platichthys stellatus",
+        "url": "https://www.fishbase.se/summary/Platichthys-stellatus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 91 cm TL, common length 57.5 cm, largest published weight 9.1 kg, maximum age 42; shallow and estuarine in summer, deeper in winter; IUCN LC, assessed 5 November 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 9.19 kg at 91 cm, +1% against 9.1 kg (FishBase's largest weight (91 cm)))"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "starry flounder at the end of the Homer Spit, spring to fall"
+      },
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "flounder common to the intertidal Kenai"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Platichthys stellatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Platichthys%20stellatus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "21 records in the box, 15 in July"
+      }
+    ]
+  },
+  {
+    "id": "lepidopsetta-bilineata",
+    "commonName": "Southern rock sole",
+    "scientificName": "Lepidopsetta bilineata",
+    "kind": "fish",
+    "family": "Pleuronectidae",
+    "lengthCm": {
+      "min": 18,
+      "common": 32,
+      "max": 50,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00912,
+      "b": 3.08
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 0.9,
+      "stamina": 4,
+      "seeksCover": false
+    },
+    "silhouette": "permit",
+    "tint": {
+      "body": "#6a5e48",
+      "accent": "#c8b890"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 6,
+    "description": "A small, rough-backed sole of sand and gravel bottoms in the bay, a common bycatch of anglers fishing for halibut and cod.",
+    "facts": [
+      "Adults live over sand and gravel to 339 m (FishBase).",
+      "The northern rock sole, a near twin, lives in the same waters; the game uses the southern species."
+    ],
+    "visualNotes": "Right-eyed flatfish, eyed side brown to grey with darker mottling, a high arched lateral line with a short branch over the head; blind side white.",
+    "sources": [
+      {
+        "title": "FishBase: Lepidopsetta bilineata",
+        "url": "https://www.fishbase.se/summary/Lepidopsetta-bilineata.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 58 cm TL (60 cm female), largest published weight 1.8 kg, maximum age 26; sand and gravel to 339 m; IUCN LC, assessed 13 August 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.56 kg at 50 cm, -13% against 1.8 kg (FishBase's largest weight (taken at the game's 50 cm cap))). At 60 cm every set overshoots 1.8 kg by 38-68%, so the game stops rock sole at 50 cm"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Lepidopsetta bilineata",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lepidopsetta%20bilineata&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "11 records in the box (7 for L. polyxystra)"
+      }
+    ]
+  },
+  {
+    "id": "atheresthes-stomias",
+    "commonName": "Arrowtooth flounder",
+    "scientificName": "Atheresthes stomias",
+    "kind": "fish",
+    "family": "Pleuronectidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 50,
+      "max": 75,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00851,
+      "b": 3.034
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.0,
+      "stamina": 8,
+      "seeksCover": false
+    },
+    "silhouette": "permit",
+    "tint": {
+      "body": "#7a7060",
+      "accent": "#d8d0c0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 6,
+    "description": "A big-mouthed, sharp-toothed flatfish of deep soft bottoms, called arrowtooth halibut, and one of the most abundant fish in the Gulf of Alaska. In the bay it is a deep-water catch.",
+    "facts": [
+      "Some call it arrowtooth halibut, for its arrow-shaped teeth (NOAA).",
+      "In winter it goes down over the continental slope to spawn (NOAA)."
+    ],
+    "visualNotes": "Elongate right-eyed flatfish with a large mouth and arrow-shaped teeth; eyed side grey-brown and rough; blind side white to grey.",
+    "sources": [
+      {
+        "title": "FishBase: Atheresthes stomias",
+        "url": "https://www.fishbase.se/summary/Atheresthes-stomias.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 84 cm TL, common length 50 cm, largest published weight 8.6 kg, maximum age 23; soft bottoms 18-950 m; IUCN LC, assessed 13 August 2020 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Atheresthes stomias",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=517&GenusName=Atheresthes&SpeciesName=stomias&fc=440",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: mixed-sex TL set from the eastern Bering Sea, 23-79 cm; 5.86 kg at 84 cm, -32% against 8.6 kg (FishBase's largest weight (84 cm)). No set in the table comes within 30% of the 8.6 kg largest weight (Gulf of Alaska set -44%); kept as the Alaska set over the fish's range"
+      },
+      {
+        "title": "NOAA Fisheries: Arrowtooth flounder",
+        "url": "https://www.fisheries.noaa.gov/species/arrowtooth-flounder",
+        "accessed": "2026-12-07",
+        "supports": "also called arrowtooth halibut; spawns over the slope in winter"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Atheresthes stomias",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Atheresthes%20stomias&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "5 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "squalus-suckleyi",
+    "commonName": "Pacific spiny dogfish",
+    "scientificName": "Squalus suckleyi",
+    "kind": "fish",
+    "family": "Squalidae",
+    "lengthCm": {
+      "min": 50,
+      "common": 80,
+      "max": 120,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00396,
+      "b": 3.004
+    },
+    "fight": {
+      "archetype": "thrasher",
+      "strengthFactor": 1.0,
+      "stamina": 10
+    },
+    "silhouette": "shark",
+    "tint": {
+      "body": "#6a7078",
+      "accent": "#e8e8e0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Five a day (2026)."
+    },
+    "baseValue": 2,
+    "description": "A small grey shark with a venomous spine in front of each dorsal fin, travelling in packs. Halibut anglers in the bay call it a pest, and its numbers have risen fast in Cook Inlet.",
+    "facts": [
+      "Each dorsal fin has a mildly venomous spine at its front edge.",
+      "A 2024 proposal to the Board of Fisheries said dogfish numbers had risen rapidly in Cook Inlet and Kachemak Bay.",
+      "Survey trawls catch more of them by day than by night, which may mean they leave the bottom at night."
+    ],
+    "visualNotes": "Slender grey shark with white spots on the sides, two dorsal fins each with a spine in front, no anal fin, and a pointed snout.",
+    "sources": [
+      {
+        "title": "FishBase: Squalus suckleyi",
+        "url": "https://www.fishbase.se/summary/Squalus-suckleyi.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 140 cm TL; benthopelagic, 15-1244 m; IUCN LC, assessed 13 March 2016 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Squalus suckleyi",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=65869&GenusName=Squalus&SpeciesName=suckleyi&fc=13",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: the table's one set, North Puget Sound, n 279; 6.98 kg at 120 cm, -13% against 8.0 kg (an 8 kg check (no weight given)); FishBase gives no largest weight. The Bayesian set gives 27.6 kg at 140 cm, implausible for the species"
+      },
+      {
+        "title": "Orlov et al. (2012): Scientia Marina, spiny dogfish in the North Pacific",
+        "url": "https://doaj.org/article/7a8b130a0d1b441ca552f684bcadce68",
+        "accessed": "2026-12-07",
+        "supports": "S. suckleyi catches considerably larger by day than by night in long-term surveys, possibly from diel vertical migration (search excerpt)"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "spiny dogfish five a day"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Squalus suckleyi",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Squalus%20suckleyi&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "8 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "beringraja-binoculata",
+    "commonName": "Big skate",
+    "scientificName": "Beringraja binoculata",
+    "kind": "fish",
+    "family": "Rajidae",
+    "lengthCm": {
+      "min": 60,
+      "common": 120,
+      "max": 200,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00675,
+      "b": 3.0
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.0,
+      "stamina": 40,
+      "seeksCover": false
+    },
+    "silhouette": "ray",
+    "tint": {
+      "body": "#6a6250",
+      "accent": "#2a2a2a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 12,
+    "description": "The bay's biggest skate, a broad brown diamond with an eyespot on each wing, lying on soft bottom and taking a halibut bait. It can grow to about eight feet.",
+    "facts": [
+      "A big skate can grow to 244 cm (FishBase).",
+      "One egg case can hold up to seven young skates (FishBase).",
+      "Each wing carries a dark eyespot ringed in pale."
+    ],
+    "visualNotes": "Large skate, diamond-shaped disc wider than long, olive-brown above with a dark ocellus on each pectoral fin, a long snout and a short tail with thorns.",
+    "sources": [
+      {
+        "title": "FishBase: Beringraja binoculata",
+        "url": "https://www.fishbase.se/summary/Beringraja-binoculata.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 244 cm TL, common length 180 cm, largest published weight 91 kg; usually 3-110 m; up to seven embryos per egg case; IUCN LC, assessed 22 October 2024 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Beringraja binoculata",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=2556&GenusName=Beringraja&SpeciesName=binoculata&fc=19",
+        "accessed": "2026-12-07",
+        "supports": "length-weight a and b: the table's single 183 cm fish (b fixed at 3.0); 98.1 kg at 244 cm, +8% against 91 kg (FishBase's largest weight (244 cm)). The Bayesian set gives +85%"
+      },
+      {
+        "title": "iNaturalist via GBIF: big skate near Homer",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Beringraja%20binoculata&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "7 records in Kachemak Bay, June to September"
+      }
+    ]
+  },
+  {
+    "id": "lamna-ditropis",
+    "commonName": "Salmon shark",
+    "scientificName": "Lamna ditropis",
+    "kind": "fish",
+    "family": "Lamnidae",
+    "lengthCm": {
+      "min": 150,
+      "common": 180,
+      "max": 240,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00933,
+      "b": 3.04
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.15,
+      "stamina": 90
+    },
+    "silhouette": "shark",
+    "tint": {
+      "body": "#3a4048",
+      "accent": "#e8e8e8"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Sharks other than dogfish: one a day, two a year (2026)."
+    },
+    "baseValue": 70,
+    "description": "A stocky, warm-bodied relative of the great white that hunts salmon in cold northern water. One was hooked by a Homer charter captain; in the bay it is a rare, heavy, fast fish.",
+    "facts": [
+      "Salmon sharks keep their bodies warmer than the water around them.",
+      "You may keep one shark a day and two a year in these waters.",
+      "FishBase gives 305 cm and 175 kg as the largest."
+    ],
+    "visualNotes": "Heavy spindle-shaped shark, dark grey to black above, white below with dark blotches, a conical snout, a crescent tail and a keel on the tail stalk.",
+    "sources": [
+      {
+        "title": "FishBase: Lamna ditropis",
+        "url": "https://www.fishbase.se/summary/Lamna-ditropis.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum length 305 cm TL, common length 180 cm, largest published weight 175 kg, maximum age 27; seasonally migratory; IUCN LC, assessed 6 November 2018 (as shown on FishBase); length-weight a and b (Bayesian TL estimate, the table has none; 161 kg at 240 cm, -8% against 175 kg (FishBase's largest weight (taken at the game's 240 cm cap))). At 305 cm the set gives 333 kg, so the game stops salmon sharks at 240 cm"
+      },
+      {
+        "title": "Homer News (26 February 2015): What big teeth you have",
+        "url": "https://homernews.com/?p=10011",
+        "accessed": "2026-12-07",
+        "supports": "a Homer charter captain hooked a salmon shark; no place or season given"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "sharks other than spiny dogfish one a day, two a year"
+      }
+    ]
+  },
+  {
+    "id": "chionoecetes-bairdi",
+    "commonName": "Tanner crab",
+    "scientificName": "Chionoecetes bairdi",
+    "kind": "crustacean",
+    "family": "Oregoniidae",
+    "lengthCm": {
+      "min": 8,
+      "common": 12,
+      "max": 15,
+      "measure": "CW"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "crab",
+    "tint": {
+      "body": "#c06a3a",
+      "accent": "#f0d8b0"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Cook Inlet and Kachemak Bay: 1 October to 28 February, by permit, males only, at least 4.5 in wide including spines, and only when the survey allows an opening. The game opens it every winter."
+    },
+    "baseValue": 20,
+    "description": "A long-legged spider crab of the bay's deep muddy water, the only crab that may be potted near Homer. Its season opens in winter, and only in years when the survey finds enough of them.",
+    "facts": [
+      "Tanner crabs may live to about 14 years (ADF&G).",
+      "Females mate in the soft-shell condition, held by the male after moulting.",
+      "Only whole crab may be taken off a boat."
+    ],
+    "visualNotes": "Spider crab with a rounded, slightly flattened orange-brown carapace, long slender legs, and the claws of males noticeably larger.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Chionoecetes bairdi",
+        "url": "https://www.sealifebase.se/summary/Chionoecetes-bairdi.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum size 15 cm CW, maximum age 12, 9-466 m on muddy shelf bottom; IUCN not evaluated"
+      },
+      {
+        "title": "ADF&G: Tanner crab species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=tannercrab.main",
+        "accessed": "2026-12-07",
+        "supports": "mature males 1-4 lb; maximum age about 14; females moult and mate soft-shelled"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Tanner crab 1 October to 28 February, permit and harvest report; only whole crab off a vessel"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Tanner crab most common in the bay's deepest water"
+      }
+    ]
+  },
+  {
+    "id": "enteroctopus-dofleini",
+    "commonName": "Giant Pacific octopus",
+    "scientificName": "Enteroctopus dofleini",
+    "kind": "cephalopod",
+    "family": "Enteroctopodidae",
+    "lengthCm": {
+      "min": 10,
+      "common": 30,
+      "max": 60,
+      "measure": "ML"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "octopus",
+    "tint": {
+      "body": "#a04a3a",
+      "accent": "#e8a090"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Open all year with no limits as \"other shellfish\" in Cook Inlet and Kachemak Bay (2026)."
+    },
+    "baseValue": 15,
+    "description": "The biggest octopus in the world, living in dens under rocks and pilings, given away by the shells piled at the door. Halibut anglers prize it as bait, and it turns up in crab pots.",
+    "facts": [
+      "It is thought to live only three to five years (ADF&G).",
+      "A female guards her eggs for up to six months and dies when they hatch.",
+      "Arms may span 16 feet (ADF&G)."
+    ],
+    "visualNotes": "Large reddish-brown octopus with loose wrinkled skin, small paddle-like flaps, eight long arms with two rows of suckers; pales or darkens instantly.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Enteroctopus dofleini",
+        "url": "https://www.sealifebase.se/summary/Enteroctopus-dofleini.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, mantle length to at least 60 cm, total length 300 cm, common weight 2-10 kg, largest 272 kg; low intertidal to 180 m; IUCN LC, assessed 28 July 2014"
+      },
+      {
+        "title": "ADF&G: Giant Pacific octopus species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=giantpacificoctopus.main",
+        "accessed": "2026-12-07",
+        "supports": "22-110 lb; lifespan 3-5 years; dens and middens; eggs guarded up to six months"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "other shellfish including octopus open all year, no limits"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Enteroctopus dofleini",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Enteroctopus%20dofleini&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "82 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "metacarcinus-magister",
+    "commonName": "Dungeness crab",
+    "scientificName": "Metacarcinus magister",
+    "kind": "crustacean",
+    "family": "Cancridae",
+    "lengthCm": {
+      "min": 12,
+      "common": 17,
+      "max": 22.5,
+      "measure": "CW"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "crab",
+    "tint": {
+      "body": "#8a5a4a",
+      "accent": "#e8c8a0"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": true,
+      "note": "Closed to sport and personal use in Cook Inlet and Kachemak Bay (2026). One that comes up in a Tanner pot goes back."
+    },
+    "baseValue": 0,
+    "description": "A broad, purple-brown crab of sandy bottoms and eelgrass, once fished in the bay and now closed to anglers. It still turns up in Tanner crab pots.",
+    "facts": [
+      "Dungeness crab are closed to sport and personal use in all of Southcentral Alaska.",
+      "A Cook Inlet subsistence fishery reopened in 2025 after Dungeness showed up as bycatch in Tanner pots."
+    ],
+    "visualNotes": "Broad oval crab, wider than long, purplish-brown above, cream below; claws with white tips; serrated front edge of the shell.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Metacarcinus magister",
+        "url": "https://www.sealifebase.se/summary/Metacarcinus-magister.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum 22.5 cm CW (16 cm female), maximum age 10; estuaries, sand and eelgrass, 0-360 m; IUCN not evaluated"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Dungeness crab closed to sport and personal use"
+      },
+      {
+        "title": "KBBI (2025): Dungeness crab subsistence fishery opens in Cook Inlet",
+        "url": "https://www.kbbi.org/local-news/2025-07-02/dungeness-crab-subsistence-fishery-opens-in-cook-inlet",
+        "accessed": "2026-12-07",
+        "supports": "Dungeness as bycatch in Tanner pots; subsistence reopened 2025 (search excerpt)"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Metacarcinus magister",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Metacarcinus%20magister&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "108 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "clinocardium-nuttallii",
+    "commonName": "Nuttall's cockle",
+    "scientificName": "Clinocardium nuttallii",
+    "kind": "mollusc",
+    "family": "Cardiidae",
+    "lengthCm": {
+      "min": 4,
+      "common": 8,
+      "max": 14,
+      "measure": "SH"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "conch",
+    "tint": {
+      "body": "#c8b088",
+      "accent": "#7a6040"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Not named in the 2026 tables, so it falls under \"other shellfish\", open all year with no limits; but the east-side Cook Inlet beaches from the Kenai River to the tip of the Spit are closed to all clamming. Only commercially dug clams are tested for paralytic shellfish poison."
+    },
+    "baseValue": 2,
+    "description": "A ribbed, heart-shaped clam that lives just under the surface of sandy mud and can hop away on its foot. Dug at low tide on Mud Bay at the base of the Spit.",
+    "facts": [
+      "Cockles live at the surface and can leap away using their muscular foot.",
+      "ADF&G warns that only commercially harvested clams are tested for paralytic shellfish poison."
+    ],
+    "visualNotes": "Heart-shaped clam with strong radiating ribs, grey-brown to buff shell, about as high as it is long.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Clinocardium nuttallii",
+        "url": "https://www.sealifebase.se/summary/Clinocardium-nuttallii.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum 14 cm shell height, maximum age 18; intertidal sand and gravel, 0-200 m; IUCN not evaluated"
+      },
+      {
+        "title": "ADF&G (2017): Kachemak Bay and Homer",
+        "url": "https://www.adfg.alaska.gov/static/fishing/pdfs/sport/byarea/southcentral/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "cockles at Mud Bay east of the Spit; clamming on tides below -2.0 ft"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "butter and littleneck clams closed; other shellfish open, no limits; east-side beaches from the Kenai River mouth to the tip of the Homer Spit closed to all clamming unless opened by emergency order; China Poot and Peterson Bay closures"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "only commercially harvested clams are tested for paralytic shellfish poison"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Clinocardium nuttallii",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Clinocardium%20nuttallii&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "66 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "mytilus-trossulus",
+    "commonName": "Pacific blue mussel",
+    "scientificName": "Mytilus trossulus",
+    "kind": "mollusc",
+    "family": "Mytilidae",
+    "lengthCm": {
+      "min": 2,
+      "common": 5,
+      "max": 9,
+      "measure": "SH"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "conch",
+    "tint": {
+      "body": "#2a3040",
+      "accent": "#6a7aa0"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Open all year with no limits as \"other shellfish\" (2026). Not tested for paralytic shellfish poison."
+    },
+    "baseValue": 1,
+    "description": "The blue-black mussel that crusts every rock, piling and float in the harbour, holding on by threads. Easy to pick, and risky to eat untested.",
+    "facts": [
+      "Mussels hold on with tough byssal threads.",
+      "Only commercially harvested shellfish are tested for paralytic shellfish poison in Kachemak Bay (ADF&G)."
+    ],
+    "visualNotes": "Elongate wedge-shaped mussel, blue-black to brown, smooth, pointed at the hinge end, with byssal threads.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Mytilus trossulus",
+        "url": "https://www.sealifebase.se/summary/Mytilus-trossulus.html",
+        "accessed": "2026-12-07",
+        "supports": "taxonomy, maximum 9 cm; benthic in sheltered areas; IUCN not evaluated"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "other shellfish open all year, no limits"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "only commercially harvested clams are tested for paralytic shellfish poison"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Mytilus trossulus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Mytilus%20trossulus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "303 records in the box"
+      }
+    ]
+  },
+  {
+    "id": "delphinapterus-leucas",
+    "commonName": "Cook Inlet beluga",
+    "scientificName": "Delphinapterus leucas",
+    "kind": "sighting",
+    "family": "Monodontidae",
+    "lengthCm": {
+      "min": 300,
+      "common": 400,
+      "max": 490,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "dolphin",
+    "tint": {
+      "body": "#f0f0ea",
+      "accent": "#a8b0b0"
+    },
+    "conservation": {
+      "iucn": "not checked",
+      "releaseOnly": true,
+      "note": "The Cook Inlet population is endangered under the US Endangered Species Act (2008); about 331 whales. A reason to record it, never to fish near it."
+    },
+    "baseValue": 0,
+    "description": "A small white whale without a dorsal fin, the canary of the sea for its calls. Cook Inlet's belugas are their own population, down from about a thousand to a few hundred; they follow the hooligan up the Kenai in spring and feed at its mouth in autumn.",
+    "facts": [
+      "Belugas return to the same summer areas every year (NOAA).",
+      "Cook Inlet belugas chase the hooligan in spring and gather near the Kenai's mouth in fall.",
+      "They mostly stay away from the Kenai during the peak of the sockeye fishery."
+    ],
+    "visualNotes": "Stocky white whale with a rounded melon, a short beak, no dorsal fin (a low ridge instead) and a flexible neck; young are grey.",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Beluga whale",
+        "url": "https://www.fisheries.noaa.gov/species/beluga-whale",
+        "accessed": "2026-12-07",
+        "supports": "up to 16 ft; diet of fish including salmon, eulachon, cod; social; return to summer areas; Cook Inlet population endangered"
+      },
+      {
+        "title": "NOAA Fisheries (2026): Cook Inlet beluga stock assessment",
+        "url": "https://www.fisheries.noaa.gov/s3/2026-04/beluga-whale-delphinapterus-leucas-cook-inlet-stock.pdf",
+        "accessed": "2026-12-07",
+        "supports": "331 whales (weighted estimate)"
+      },
+      {
+        "title": "UAF: Belugas absent from Kenai River during peak fishing season",
+        "url": "https://www.uaf.edu/news/belugas-absent-from-kenai-river-during-peak-fishing-season.php",
+        "accessed": "2026-12-07",
+        "supports": "river miles 3-4; fall feeding; absent during peak sockeye (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "megaptera-novaeangliae",
+    "commonName": "Humpback whale",
+    "scientificName": "Megaptera novaeangliae",
+    "kind": "sighting",
+    "family": "Balaenopteridae",
+    "lengthCm": {
+      "min": 1100,
+      "common": 1400,
+      "max": 1800,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "dolphin",
+    "tint": {
+      "body": "#30343a",
+      "accent": "#e8e8e8"
+    },
+    "conservation": {
+      "iucn": "not checked",
+      "releaseOnly": true,
+      "note": "Four of fourteen populations are endangered under the US Endangered Species Act; protected under the Marine Mammal Protection Act."
+    },
+    "baseValue": 0,
+    "description": "A long-finned baleen whale that summers in Kachemak Bay, blowing, breaching and slapping the water. Groups herd fish with curtains of bubbles.",
+    "facts": [
+      "Humpbacks filter-feed on krill and small fish (NOAA).",
+      "Groups blow bubble nets to herd fish (NOAA); in Kachemak Bay itself this is not yet sourced.",
+      "ADF&G lists humpbacks as residents or frequent visitors of the bay."
+    ],
+    "visualNotes": "Large dark baleen whale with very long white-edged flippers, knobs on the head, a small humped dorsal fin, and a tail fluke patterned black and white underneath.",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Humpback whale",
+        "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+        "accessed": "2026-12-07",
+        "supports": "up to about 60 ft and 40 tons; krill and small fish; bubble-net feeding; ESA status by population"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "humpback whales residents or frequent visitors of the bay"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Megaptera novaeangliae",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Megaptera%20novaeangliae&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "1,186 records in the box, peak in July"
+      }
+    ]
+  },
+  {
+    "id": "orcinus-orca",
+    "commonName": "Orca (killer whale)",
+    "scientificName": "Orcinus orca",
+    "kind": "sighting",
+    "family": "Delphinidae",
+    "lengthCm": {
+      "min": 550,
+      "common": 700,
+      "max": 980,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "dolphin",
+    "tint": {
+      "body": "#101214",
+      "accent": "#f4f4f0"
+    },
+    "conservation": {
+      "iucn": "not checked",
+      "releaseOnly": true,
+      "note": "Protected under the Marine Mammal Protection Act."
+    },
+    "baseValue": 0,
+    "description": "The black-and-white dolphin of the bay, travelling in family pods. Some eat only fish, mostly salmon; others hunt seals and porpoises.",
+    "facts": [
+      "Resident killer whales eat only fish, mainly salmon; transients eat marine mammals (NOAA).",
+      "Pods are a few to 20 or more closely related whales.",
+      "Killer whales take fish off commercial longlines in the Gulf of Alaska."
+    ],
+    "visualNotes": "Large black dolphin with a white eye patch, white belly and a grey saddle behind a tall dorsal fin (very tall and straight in males).",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Killer whale",
+        "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+        "accessed": "2026-12-07",
+        "supports": "up to 32 ft; residents eat fish, transients mammals; pods; coordinated hunting"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "orca whales residents or frequent visitors of the bay"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Orcinus orca",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Orcinus%20orca&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "184 records in the box, peak in July"
+      }
+    ]
+  },
+  {
+    "id": "enhydra-lutris",
+    "commonName": "Sea otter",
+    "scientificName": "Enhydra lutris",
+    "kind": "sighting",
+    "family": "Mustelidae",
+    "lengthCm": {
+      "min": 100,
+      "common": 130,
+      "max": 150,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "otter",
+    "tint": {
+      "body": "#5a4030",
+      "accent": "#c8b8a0"
+    },
+    "conservation": {
+      "iucn": "not checked",
+      "releaseOnly": true,
+      "note": "The southwest Alaska population is threatened under the US Endangered Species Act; the Southcentral population is stable (ADF&G)."
+    },
+    "baseValue": 0,
+    "description": "A floating otter that lies on its back in the harbour and the bay all year, cracking crabs and clams on its chest, often with a rock.",
+    "facts": [
+      "Sea otters have the densest fur of any mammal and no blubber (ADF&G).",
+      "They eat urchins, crabs and clams, and use rocks as tools.",
+      "GBIF has sea otter records near Homer in every month of the year."
+    ],
+    "visualNotes": "Dark brown otter with a pale grey head, floating on its back; webbed hind feet like flippers; a short thick tail.",
+    "sources": [
+      {
+        "title": "ADF&G: Sea otter species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=seaotter.main",
+        "accessed": "2026-12-07",
+        "supports": "up to 5 ft; 50-100 lb; urchins, crabs, clams; tools; dense fur; southwest stock threatened"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Enhydra lutris",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Enhydra%20lutris&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "1,278 records in the box, all months"
+      }
+    ]
+  },
+  {
+    "id": "phoca-vitulina",
+    "commonName": "Harbour seal",
+    "scientificName": "Phoca vitulina",
+    "kind": "sighting",
+    "family": "Phocidae",
+    "lengthCm": {
+      "min": 120,
+      "common": 160,
+      "max": 185,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "otter",
+    "tint": {
+      "body": "#7a7a72",
+      "accent": "#3a3a36"
+    },
+    "conservation": {
+      "iucn": "not checked",
+      "releaseOnly": true,
+      "note": "Protected under the Marine Mammal Protection Act."
+    },
+    "baseValue": 0,
+    "description": "A spotted seal of the harbour and the Fishing Hole, resting on floats and beaches and following the salmon into the lagoon on the tide. Anglers there say the seals do better than they do.",
+    "facts": [
+      "Harbour seals eat mainly fish, shellfish and crustaceans (NOAA).",
+      "They can sleep underwater, coming up about every 30 minutes.",
+      "They follow salmon into the Homer Spit's fishing lagoon."
+    ],
+    "visualNotes": "Plump spotted seal, grey to brown with dark spots, a round dog-like head with a short muzzle, V-shaped nostrils, and no ear flaps.",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Harbor seal",
+        "url": "https://www.fisheries.noaa.gov/species/harbor-seal",
+        "accessed": "2026-12-07",
+        "supports": "5-6 ft; 180-285 lb; fish, shellfish and crustaceans; rest on rocks and beaches"
+      },
+      {
+        "title": "Wikipedia: Homer Spit",
+        "url": "https://en.wikipedia.org/wiki/Homer_Spit",
+        "accessed": "2026-12-07",
+        "supports": "harbor seals often enter the fishing lagoon to chase salmon"
+      },
+      {
+        "title": "Homer News (9 June 2021): Reeling 'Em In, Nick Varney",
+        "url": "https://www.homernews.com/?p=38288",
+        "accessed": "2026-12-07",
+        "supports": "seals in the Fishing Hole during the king run; \"the seals did just fine\""
+      },
+      {
+        "title": "Homer News (30 July 2015): Summertime spots to see the Spit's wild things",
+        "url": "https://homernews.com/?p=17906",
+        "accessed": "2026-12-07",
+        "supports": "seals in the harbor, sometimes hauled out on the dock"
+      }
+    ]
+  },
+  {
+    "id": "ursus-arctos",
+    "commonName": "Brown bear",
+    "scientificName": "Ursus arctos",
+    "kind": "sighting",
+    "family": "Ursidae",
+    "lengthCm": {
+      "min": 150,
+      "common": 200,
+      "max": 280,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "otter",
+    "tint": {
+      "body": "#5a3e28",
+      "accent": "#c8a070"
+    },
+    "conservation": {
+      "iucn": "not checked",
+      "releaseOnly": true,
+      "note": "Alaska's bear populations are healthy (ADF&G). On the Kenai, a bear that gets fish from people is more likely to come back to people."
+    },
+    "baseValue": 0,
+    "description": "The bear of the Kenai's banks in salmon season, after the same fish the anglers want, and quick to learn that a splashing hooked fish is an easy meal.",
+    "facts": [
+      "Brown bears can run in short bursts at 40 mph (ADF&G).",
+      "Their common foods include salmon, berries, grasses and sedges.",
+      "At the Kenai-Russian confluence, a stringer of fish must stay within 12 feet of the angler."
+    ],
+    "visualNotes": "Big humped bear, brown to blond, with a dished face, short round ears and long front claws.",
+    "sources": [
+      {
+        "title": "ADF&G: Brown bear species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=brownbear.main",
+        "accessed": "2026-12-07",
+        "supports": "up to 1,500 lb; salmon, berries, grasses; 40 mph; healthy populations"
+      },
+      {
+        "title": "Kenai National Wildlife Refuge, Refuge Notebook: Fishing with bears",
+        "url": "https://www.peninsulaclarion.com/sports/refuge-notebook-fishing-with-bears",
+        "accessed": "2026-12-07",
+        "supports": "bears drawn to wounded or flopping fish; 12-ft stringer rule (search excerpt)"
+      },
+      {
+        "title": "Wikipedia: Brown bear",
+        "url": "https://en.wikipedia.org/wiki/Brown_bear",
+        "accessed": "pending-review",
+        "supports": "length range (to confirm; the ADF&G page gives no length)"
+      }
+    ]
+  }
+]

@@ -54,6 +54,8 @@ export const Species = z.object({
   conservation: z.object({ iucn: z.string(), releaseOnly: z.boolean(), note: z.string().optional() }),
   /** The share of this kind with white flesh (white king salmon), found out when one is kept and cleaned. */
   flesh: z.object({ white: z.number().min(0).max(1) }).optional(),
+  /** An item had from cleaning one, besides the cut bait and bones: a salmon's head, for halibut. */
+  cleanGives: id.optional(),
   baseValue: z.number().min(0),
   /** Creatures picked up by hand that go into the bag as an item (bait) rather than the creel. */
   gathersAs: z.object({ item: id, qty: z.number().int().positive() }).optional(),
@@ -118,7 +120,8 @@ export const GatherNode = z.object({
 
 export const Hotspot = z.object({
   id,
-  kind: z.enum(['gather', 'station', 'pickup', 'npc', 'shop', 'board', 'market', 'museum']),
+  /** `count`: the board where the run counts are chalked up each morning (Alaska). */
+  kind: z.enum(['gather', 'station', 'pickup', 'npc', 'shop', 'board', 'market', 'museum', 'count']),
   x: z.number().min(0).max(1),
   y: z.number().min(0).max(1),
   label: z.string(),
@@ -550,6 +553,8 @@ export const Legendary = z.object({
     line: z.string().min(10),
     /** Under the rule: a fish he only heard of and never chased. Above it, the fish that beat him. */
     heard: z.boolean().default(false),
+    /** Too faint to read until this flag is set: a line nobody could make out until a phone's camera did. */
+    faint: z.string().optional(),
   }).optional(),
   /** Regions whose people know him and talk about him; his spawn's region when not given. */
   regions: z.array(id).min(1).optional(),

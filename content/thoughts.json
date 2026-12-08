@@ -1156,8 +1156,7 @@
           "done": true
         }
       ]
-    ],
-    "marks": "leaving"
+    ]
   },
   {
     "id": "the-canoe",
@@ -1211,5 +1210,246 @@
       ]
     ],
     "marks": "leaving"
+  },
+  {
+    "id": "homer-arrival",
+    "order": 70,
+    "regionId": "alaska",
+    "marks": "arrival",
+    "lines": [
+      "Homer: the road stops here, on a gravel spit four miles into a bay, with glaciers on the far side and halibut on the bottom.",
+      "I have a faint line in pencil, a magazine clipping, and the name of a skipper who might be dead."
+    ],
+    "when": [
+      [
+        {
+          "type": "visited",
+          "region": "alaska"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-clipping",
+    "order": 71,
+    "regionId": "alaska",
+    "lines": [
+      "The photograph on Augie’s wall is the one in my clipping. The young man by the crane is him.",
+      "He isn’t dead. He’s eighty-four, and he wants to know if I whistle."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "augie-1",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "kit-passing",
+    "order": 72,
+    "regionId": "alaska",
+    "lines": [
+      "Kit has been leaving next year for eleven years.",
+      "She looked at me the first day the way people look at a clock."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "kit-1",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "marlys-count",
+    "order": 73,
+    "regionId": "alaska",
+    "lines": [
+      "Marlys reads the count every morning and fishes none of it.",
+      "I asked her why she reads it, and she looked at me as if I’d asked why she breathes."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "marlys-1",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "rodel-stairs",
+    "order": 74,
+    "regionId": "alaska",
+    "lines": [
+      "Rodel counts in hours and turns them into stairs.",
+      "He’s cut more salmon than anybody I know, and caught none of them."
+    ],
+    "when": [
+      [
+        {
+          "type": "quest",
+          "quest": "rodel-1",
+          "done": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "kings-rolling",
+    "order": 75,
+    "regionId": "alaska",
+    "lines": [
+      "The kings go up the Kenai every summer, and the sonar counts each one, and nobody may touch them.",
+      "The whole town is standing on the bank of something that went away."
+    ],
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "event:rollers",
+          "min": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-sevens",
+    "order": 76,
+    "regionId": "alaska",
+    "lines": [
+      "A line through every seven. Castillo will want to know that.",
+      "The only letter he ever posted, and it was about a fish. Tobias won’t be surprised, and he’ll cry anyway."
+    ],
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "raft-letter"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "hatch-heard",
+    "order": 77,
+    "regionId": "alaska",
+    "lines": [
+      "The Hatch Cover: Augie’s word for her, written down in pencil by the raft man, who never came.",
+      "Fifty years is too long for a halibut, Marlys says. Thirty is not."
+    ],
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "hatch-cover",
+          "stage": "heard"
+        },
+        {
+          "type": "visited",
+          "region": "alaska"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "hatch-lost",
+    "order": 78,
+    "regionId": "alaska",
+    "lines": [
+      "She didn’t run. She sat, and then she chose when to move, and then she chose to leave.",
+      "Augie says I’m in good company. I think he means himself."
+    ],
+    "when": [
+      [
+        {
+          "type": "count",
+          "key": "lost:hatch-cover",
+          "min": 1
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-boat",
+    "order": 79,
+    "regionId": "alaska",
+    "lines": [
+      "Augie offered me his boat and his shack. Marlys said nothing, which is how she asks.",
+      "It’s the first place I’ve thought about staying. That is probably how it starts."
+    ],
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "augie-offer"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-clean-page",
+    "order": 80,
+    "regionId": "alaska",
+    "marks": "leaving",
+    "lines": [
+      "Rodel flew out with his box. Kit says the plane is for sale; she says it the way she says next year.",
+      "I took a clean page from the back of the notebook and headed it the way he headed his. A list of my own."
+    ],
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "hatch-cover",
+          "stage": "landed"
+        },
+        {
+          "type": "quest",
+          "quest": "rodel-3",
+          "done": true
+        }
+      ],
+      [
+        {
+          "type": "legend",
+          "id": "hatch-cover",
+          "stage": "hooked"
+        },
+        {
+          "type": "quest",
+          "quest": "augie-6",
+          "done": true
+        },
+        {
+          "type": "quest",
+          "quest": "rodel-3",
+          "done": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-ticket-north",
+    "order": 63,
+    "regionId": "rio-negro",
+    "marks": "leaving",
+    "lines": [
+      "A ticket north, from Joelma’s counter, and a fourth line on the list that only a telephone could read.",
+      "Bené says there’s snow there all year. Raimundo says there’s no such thing as snow."
+    ],
+    "when": [
+      [
+        {
+          "type": "held",
+          "item": "alaska-passage"
+        }
+      ]
+    ]
   }
 ]

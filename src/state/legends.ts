@@ -29,7 +29,7 @@ export function legendReached(s: GameState, content: Content, id: string, stage:
     case 'heard':
       return !!r?.heardAt || (r?.hooked ?? 0) > 0 || s.clues.some((c) => c.startsWith(`${id}:`))
         || content.pages.some((p) => p.names.includes(id) && !!p.lesson && s.lessons.includes(p.lesson))
-        || (!!leg.list && listHeld(s, content));
+        || (!!leg.list && listHeld(s, content) && listReadable(s, leg));
     case 'seen':
       return Object.values(r?.signs ?? {}).some((n) => n > 0);
     case 'known':
@@ -46,10 +46,15 @@ export function listHeld(s: GameState, content: Content): boolean {
   return Object.values(content.items).some((i) => i.reads === 'list' && s.everHeld[i.id]);
 }
 
-/** The list, line by line in his order, with what has become of each fish since. */
+/** A line of the list that can be read: not one still too faint, waiting on a flag. */
+export function listReadable(s: GameState, leg: Legendary): boolean {
+  return !!leg.list && (!leg.list.faint || !!s.flags[leg.list.faint]);
+}
+
+/** The list, line by line in his order, with what has become of each fish since. Faint lines are left out until they can be read. */
 export function listLines(s: GameState, content: Content): { leg: Legendary; line: string; rec: LegendSave | undefined }[] {
   return Object.values(content.legendaries)
-    .filter((l) => l.list)
+    .filter((l) => l.list && listReadable(s, l))
     .sort((a, b) => a.list!.order - b.list!.order)
     .map((leg) => ({ leg, line: leg.list!.line, rec: s.legends?.[leg.id] }));
 }
@@ -192,10 +197,15 @@ export function legendLost(s: GameState, ctx: Ctx, legendId: string): GameEvent[
   return [{ type: 'thought', lines }];
 }
 
-/** May he be kept? Not one of a protected kind: a tarpon goes back, however long the town has waited for him. */
+/**
+ * May he be kept? Not one of a protected kind: a tarpon goes back, however long the town has waited for him. Nor
+ * one over his water's size limit: a Kenai rainbow over 41 cm goes back, the Senator with him.
+ */
 export function legendKeepable(content: Content, id: string): boolean {
   const leg = content.legendaries[id];
-  return !!leg && !content.species[leg.speciesId]?.conservation.releaseOnly;
+  if (!leg || content.species[leg.speciesId]?.conservation.releaseOnly) return false;
+  const limit = (content.occByLocation[leg.spawn.locationId] ?? []).find((o) => o.speciesId === leg.speciesId && o.zones.includes(leg.spawn.zone) && o.keepMaxCm != null)?.keepMaxCm;
+  return limit == null || leg.lengthCm <= limit;
 }
 
 /** Kept: his story ends here, on the wall and in the museum. */

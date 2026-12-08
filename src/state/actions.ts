@@ -816,11 +816,13 @@ export function cleanFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
   if (!has(s, 'stone-knife') && !has(s, 'fillet-knife')) return [toast('I need a knife to clean fish.', '🔪', 'warn')];
   const i = s.creel.findIndex((f) => f.uid === uid);
   if (i < 0) return [];
-  s.creel.splice(i, 1);
+  const [fish] = s.creel.splice(i, 1);
   countEvent(s, 'cleaned');
   const events: GameEvent[] = [{ type: 'sfx', id: 'craft' }];
   gain(s, ctx, 'cut-bait', ctx.content.balance.camp.cleanBait, events);
   gain(s, ctx, 'fish-bone', ctx.content.balance.camp.cleanBones, events);
+  const extra = ctx.content.species[fish.speciesId]?.cleanGives;
+  if (extra) gain(s, ctx, extra, 1, events);
   return events;
 }
 

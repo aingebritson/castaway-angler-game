@@ -191,6 +191,6 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
 it('the newest region is the only one excused a way out', () => {
   // Each region but the newest is the way in to the one after it, checked above as that region's reason to come.
   expect(REGIONS.every((r, i) => r.order === i)).toBe(true);
-  // A tripwire for the next region: once it exists, the river owes a reason to go on (docs/ALASKA-PLAN.md, section 1).
-  expect(NEWEST.id, 'a region was added: give the Rio Negro its reason to go on in its story brief and a leaving thought, then name the new region here').toBe('rio-negro');
+  // A tripwire for the next region: once it exists, Kachemak Bay owes a reason to go on (the river's was written in Alaska plan step 7).
+  expect(NEWEST.id, 'a region was added: give Kachemak Bay its reason to go on in its story brief and a leaving thought, then name the new region here').toBe('alaska');
 });

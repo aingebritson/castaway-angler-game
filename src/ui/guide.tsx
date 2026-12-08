@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Content } from '../content/assemble';
 import type { Phase, Species } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
+import { runStage } from '../sim/runs';
 import { MONTH_NAMES, MOON_NAMES, displayTz, formatClock, formatDate, localTime, moonIndex } from '../sim/time';
 import { type Here, placeState, setNote, sunAt, togglePin } from '../state/actions';
 import { nextGoal } from '../state/goals';
@@ -300,6 +301,12 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
   };
   const tz = displayTz(c.locations[e.pb?.locationId ?? s.locationId], store.ctx().deviceTz);
   const isSighting = sp.kind === 'sighting';
+  // Alaska's runs: where this fish is running now, in the region the player is in.
+  const here = sunAt(store.ctx(), s.locationId).local;
+  const running = (c.regions[c.locations[s.locationId].regionId]?.runs ?? [])
+    .filter((r) => r.speciesId === speciesId && r.fishable)
+    .map((r) => ({ r, stage: runStage(r, here.year, here.dayOfYear) }))
+    .filter((x) => x.stage);
   return (
     <Sheet title={caught ? sp.commonName : e.state === 'sighted' ? 'Unknown animal' : 'A rumour'} sub={caught ? sp.scientificName : undefined} onClose={onClose} tall
       tabs={<Tab on={false} onClick={onBack}>‹ All entries</Tab>}>
@@ -312,6 +319,7 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
             <span class="pill">{sp.family}</span>
             <span class={`pill ${['VU', 'EN', 'CR', 'NT'].includes(sp.conservation.iucn) ? 'warn' : ''}`}>IUCN {sp.conservation.iucn}</span>
             {sp.conservation.releaseOnly && !isSighting && <span class="pill warn">Release only</span>}
+            {running.map(({ r, stage }) => <span key={r.id} class="pill large">Running now: {c.locations[r.locationId]?.name}, {stage === 'peak' ? 'at its peak' : stage}</span>)}
           </div>
           <p class="quote" style={{ fontSize: '16px' }}>{sp.description}</p>
           <ul class="facts">{sp.facts.map((f, i) => <li key={i}>{f}</li>)}</ul>

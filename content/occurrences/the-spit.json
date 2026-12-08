@@ -1,0 +1,1413 @@
+[
+  {
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "the-spit",
+    "zones": [
+      "fishing-hole"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.5,
+      0.5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.4,
+      "cutfish": 1.1,
+      "shrimp": 1.1,
+      "squid": 0.8,
+      "spoon": 1.2,
+      "fly": 0.6
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "stocked Chinook mid-May to early July; lures, cured eggs or herring under a bobber; best an hour either side of high tide, as water flows in"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "stocked since 1984; show mid-May, peak mid-June, gone by early July"
+      },
+      {
+        "title": "City of Homer: Fishing lagoon",
+        "url": "https://www.cityofhomer-ak.gov/recreation/fishing-lagoon",
+        "accessed": "2026-12-07",
+        "supports": "kings return mid-May to early July"
+      }
+    ],
+    "designNotes": "The run \"fishing-hole-kings\" sets the weight on its days; the month weights here are its shape for the guide."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "the-spit",
+    "zones": [
+      "fishing-hole"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.6,
+      1.5,
+      0.8,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.0,
+      "shrimp": 1.0,
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "stocked coho mid-July to mid-August"
+      },
+      {
+        "title": "City of Homer: Fishing lagoon",
+        "url": "https://www.cityofhomer-ak.gov/recreation/fishing-lagoon",
+        "accessed": "2026-12-07",
+        "supports": "an early run of coho mid-July to early August and a late run early August to mid-September"
+      }
+    ],
+    "designNotes": "The run \"fishing-hole-coho\" sets the weight on its days. The city gives a late run to mid-September, ADF&G's shore sheet ends in mid-August; the design takes the later date."
+  },
+  {
+    "speciesId": "salvelinus-malma",
+    "locationId": "the-spit",
+    "zones": [
+      "fishing-hole"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "cutfish": 0.8,
+      "herring": 0.8,
+      "shrimp": 0.8,
+      "worm": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Dolly Varden mid-May to mid-July along the outer beach"
+      }
+    ],
+    "designNotes": "ADF&G places the Dollies on the outer beach; the lagoon's share is the design's, at medium confidence."
+  },
+  {
+    "speciesId": "leptocottus-armatus",
+    "locationId": "the-spit",
+    "zones": [
+      "fishing-hole"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Leptocottus armatus",
+        "url": "https://www.fishbase.se/summary/Leptocottus-armatus.html",
+        "accessed": "2026-12-07",
+        "supports": "common near shore, especially in bays and estuaries"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Leptocottus armatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Leptocottus%20armatus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "27 records in the box"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-gorbuscha",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.6,
+      1.5,
+      1.2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.0,
+      "herring": 0.7,
+      "cutfish": 0.6
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Spit pinks late June to mid-August"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pinks in Mud Bay mid-July to late August; look for jumpers"
+      }
+    ],
+    "designNotes": "The run \"spit-pinks\" sets the weight on its days, with odd years weak. The beach stands for the Spit's outer shore, its tip and Mud Bay together."
+  },
+  {
+    "speciesId": "salvelinus-malma",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "cutfish": 0.8,
+      "herring": 0.8,
+      "shrimp": 0.8,
+      "worm": 0.9
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Dolly Varden mid-May to mid-July along the outer beach, at the Spit tip and in Mud Bay"
+      }
+    ],
+    "designNotes": "The run \"spit-dollies\" sets the weight on its days."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.6,
+      1.5,
+      1,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.0,
+      "shrimp": 1.0,
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "coho at the Spit tip mid-July to mid-September and in Mud Bay mid-July to late August"
+      }
+    ]
+  },
+  {
+    "speciesId": "platichthys-stellatus",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.5,
+      0.7,
+      1,
+      1.1,
+      1.2,
+      1.1,
+      1,
+      0.7,
+      0.4,
+      0.3
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "starry flounder at the Spit tip, spring to fall"
+      },
+      {
+        "title": "FishBase: Platichthys stellatus",
+        "url": "https://www.fishbase.se/summary/Platichthys-stellatus.html",
+        "accessed": "2026-12-07",
+        "supports": "shallow water in summer, deeper in winter"
+      }
+    ]
+  },
+  {
+    "speciesId": "gadus-chalcogrammus",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.5,
+      0.6,
+      0.8,
+      0.9,
+      0.9,
+      0.9,
+      0.8,
+      0.6,
+      0.5,
+      0.3
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "walleye pollock at the Spit tip, spring to fall; herring on a surf rig; fish-waste outfall draws bottom fish"
+      }
+    ]
+  },
+  {
+    "speciesId": "gadus-macrocephalus",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.6,
+      0.6,
+      0.7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.7,
+      0.6
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Pacific cod at the Spit tip, spring to fall; deep water just offshore"
+      }
+    ]
+  },
+  {
+    "speciesId": "hemilepidotus-hemilepidotus",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Irish lords and sculpins at the Spit tip, spring to fall"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hemilepidotus hemilepidotus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hemilepidotus%20hemilepidotus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "42 records in the box"
+      }
+    ],
+    "designNotes": "ADF&G says \"Irish lords\"; the red Irish lord stands for them (the yellow Irish lord was cut in the dossier)."
+  },
+  {
+    "speciesId": "hippoglossus-stenolepis",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      1.5,
+      1.5,
+      1.2,
+      0.5,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "herring": 1.5,
+      "octopus": 1.6,
+      "salmonhead": 1.5,
+      "squid": 1.2,
+      "cutfish": 1.1,
+      "livefish": 1.2,
+      "jig": 0.9,
+      "sinker": 1.4
+    },
+    "minCm": 40,
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "halibut at the Spit tip in summer, from the gravel beach"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.4,
+      "cutfish": 1.1,
+      "shrimp": 1.1,
+      "squid": 0.8,
+      "spoon": 1.2,
+      "fly": 0.6
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "feeder Chinook at the Spit tip all year"
+      }
+    ],
+    "designNotes": "One of the few sourced winter shore fish at the Spit."
+  },
+  {
+    "speciesId": "clupea-pallasii",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "jig": 1.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "herring may be taken on up to 15 unbaited hooks on one line"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "herring the most popular bait"
+      }
+    ],
+    "designNotes": "A string of small jigs. No source names herring at the Spit's shore by month; kept all year at medium."
+  },
+  {
+    "speciesId": "clinocardium-nuttallii",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "hand"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2017): Kachemak Bay and Homer",
+        "url": "https://www.adfg.alaska.gov/static/fishing/pdfs/sport/byarea/southcentral/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "cockles at Mud Bay, east of the Spit; clamming best on tides below -2.0 ft"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "cockles fall under \"other shellfish\", open, no limits; east-side Cook Inlet beaches from the Kenai River mouth to the tip of the Homer Spit closed to all clamming unless opened by emergency order"
+      }
+    ],
+    "designNotes": "Dug only on the Mud Bay side of the Spit's base. Whether ADF&G's east-side closure (\"to the tip of the Homer Spit\") reaches Mud Bay is not stated; read it as the Cook Inlet shore. Confirm with ADF&G before shipping."
+  },
+  {
+    "speciesId": "hexagrammos-stelleri",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hexagrammos stelleri",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hexagrammos%20stelleri&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "22 records in the box"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nothing in ADF&G's Homer shore sheet names the harbour floats; its Spit-tip list (pollock, cod, flounder, Irish lords, sculpins) is \"spring - fall\""
+      }
+    ],
+    "designNotes": "Winter at the floats is a disclosed medium-confidence choice (dossier question 3): no source gives winter shore fishing from Homer's harbour floats."
+  },
+  {
+    "speciesId": "hexagrammos-decagrammus",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Hexagrammos decagrammus",
+        "url": "https://www.fishbase.se/summary/Hexagrammos-decagrammus.html",
+        "accessed": "2026-12-07",
+        "supports": "rocky inshore areas and kelp beds"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nothing in ADF&G's Homer shore sheet names the harbour floats; its Spit-tip list (pollock, cod, flounder, Irish lords, sculpins) is \"spring - fall\""
+      }
+    ]
+  },
+  {
+    "speciesId": "myoxocephalus-polyacanthocephalus",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Myoxocephalus polyacanthocephalus",
+        "url": "https://www.fishbase.se/summary/Myoxocephalus-polyacanthocephalus.html",
+        "accessed": "2026-12-07",
+        "supports": "intertidal to 244 m on sand and mud"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Myoxocephalus polyacanthocephalus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Myoxocephalus%20polyacanthocephalus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "52 records in the box"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nothing in ADF&G's Homer shore sheet names the harbour floats; its Spit-tip list (pollock, cod, flounder, Irish lords, sculpins) is \"spring - fall\""
+      }
+    ],
+    "designNotes": "Night bias dropped: no source found for great sculpin feeding at night."
+  },
+  {
+    "speciesId": "eleginus-gracilis",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1.5,
+      1.5,
+      1.3,
+      1,
+      0.6,
+      0.4,
+      0.4,
+      0.4,
+      0.6,
+      1,
+      1.3,
+      1.5
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Eleginus gracilis",
+        "url": "https://www.fishbase.se/summary/Eleginus-gracilis.html",
+        "accessed": "2026-12-07",
+        "supports": "adults inshore during winter to spawn, offshore in summer to feed"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Eleginus gracilis",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Eleginus%20gracilis&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "12 records in the box, May to October"
+      }
+    ],
+    "designNotes": "The winter fish of the floats, on FishBase's inshore winter spawning. Night bias dropped: no diel source found."
+  },
+  {
+    "speciesId": "leptocottus-armatus",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Leptocottus armatus",
+        "url": "https://www.fishbase.se/summary/Leptocottus-armatus.html",
+        "accessed": "2026-12-07",
+        "supports": "common near shore in bays and estuaries"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nothing in ADF&G's Homer shore sheet names the harbour floats; its Spit-tip list (pollock, cod, flounder, Irish lords, sculpins) is \"spring - fall\""
+      }
+    ]
+  },
+  {
+    "speciesId": "gadus-chalcogrammus",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.6,
+      0.3
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nothing in ADF&G's Homer shore sheet names the harbour floats; its Spit-tip list (pollock, cod, flounder, Irish lords, sculpins) is \"spring - fall\""
+      }
+    ]
+  },
+  {
+    "speciesId": "platichthys-stellatus",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.5,
+      0.8,
+      1,
+      1.2,
+      1.5,
+      1.2,
+      1,
+      0.8,
+      0.4,
+      0.3
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "nothing in ADF&G's Homer shore sheet names the harbour floats; its Spit-tip list (pollock, cod, flounder, Irish lords, sculpins) is \"spring - fall\""
+      }
+    ]
+  },
+  {
+    "speciesId": "clupea-pallasii",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "jig": 1.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "herring may be taken on up to 15 unbaited hooks on one line in salt water"
+      }
+    ],
+    "designNotes": "The \"herring under the floats\" event boosts it. Herring at the harbour as a sight is still unsourced."
+  },
+  {
+    "speciesId": "enteroctopus-dofleini",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "hand"
+    ],
+    "affinity": {},
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "octopus open all year, no limits"
+      },
+      {
+        "title": "ADF&G: Giant Pacific octopus species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=giantpacificoctopus.main",
+        "accessed": "2026-12-07",
+        "supports": "dens in crevices and holes; middens of shells"
+      }
+    ],
+    "designNotes": "Taken by hand at the floats, as the design asks; no source places octopus dens at Homer's harbour."
+  },
+  {
+    "speciesId": "mytilus-trossulus",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "hand"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "other shellfish open all year, no limits"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Mytilus trossulus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Mytilus%20trossulus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "303 records in the box"
+      }
+    ],
+    "designNotes": "Mussels growing on the floats are assumed (they foul any piling); the PSP warning goes in the guide."
+  },
+  {
+    "speciesId": "enhydra-lutris",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0.2
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Sea otter species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=seaotter.main",
+        "accessed": "2026-12-07",
+        "supports": "up to 5 ft; 50-100 lb; urchins, crabs, clams; tools; dense fur; southwest stock threatened"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Enhydra lutris",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Enhydra%20lutris&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "1,278 records in the box, all months"
+      }
+    ],
+    "designNotes": "Sighting only."
+  },
+  {
+    "speciesId": "phoca-vitulina",
+    "locationId": "the-spit",
+    "zones": [
+      "harbour-floats"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0.5
+    },
+    "monthMod": [
+      0.6,
+      0.6,
+      0.6,
+      0.8,
+      1,
+      1.2,
+      1.2,
+      1.2,
+      1,
+      0.8,
+      0.6,
+      0.6
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Harbor seal",
+        "url": "https://www.fisheries.noaa.gov/species/harbor-seal",
+        "accessed": "2026-12-07",
+        "supports": "5-6 ft; 180-285 lb; fish, shellfish and crustaceans; rest on rocks and beaches"
+      },
+      {
+        "title": "Wikipedia: Homer Spit",
+        "url": "https://en.wikipedia.org/wiki/Homer_Spit",
+        "accessed": "2026-12-07",
+        "supports": "harbor seals often enter the fishing lagoon to chase salmon"
+      }
+    ],
+    "designNotes": "Sighting only."
+  }
+]

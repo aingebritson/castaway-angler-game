@@ -16,6 +16,8 @@ export interface SceneInfo {
   moon: number;
   /** The flood pulse, for river scenes: where the water stands this month. */
   water: 'low' | 'rising' | 'high' | 'falling' | null;
+  /** The zones open here now: a lake under ice, a river mouth in its season. */
+  zones: string[];
 }
 
 export interface P {

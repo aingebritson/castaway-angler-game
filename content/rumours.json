@@ -827,5 +827,211 @@
       "bait:crab"
     ],
     "source": "The castaway's journal"
+  },
+  {
+    "id": "halibut-ledge",
+    "speciesId": "hippoglossus-stenolepis",
+    "dimension": "where",
+    "text": "Big halibut lie on the ledge by the pinnacle in the bay, fifty to two hundred feet down, in summer.",
+    "fillsCells": [
+      "zone:kachemak-bay/ledge",
+      "month:5",
+      "month:6",
+      "month:7"
+    ],
+    "source": "Augie Brandt"
+  },
+  {
+    "id": "halibut-octopus",
+    "speciesId": "hippoglossus-stenolepis",
+    "dimension": "bait",
+    "text": "Big halibut want a big bait: a whole octopus or a salmon’s head, held on the bottom.",
+    "fillsCells": [
+      "bait:octopus",
+      "bait:salmonhead"
+    ],
+    "source": "Augie Brandt"
+  },
+  {
+    "id": "king-bluffs",
+    "speciesId": "oncorhynchus-tshawytscha",
+    "dimension": "where",
+    "text": "Feeder kings are in the bay all year, on the trolling water under the bluffs.",
+    "fillsCells": [
+      "zone:kachemak-bay/bluffs"
+    ],
+    "source": "Marlys Halvorsen"
+  },
+  {
+    "id": "king-winter",
+    "speciesId": "oncorhynchus-tshawytscha",
+    "dimension": "when",
+    "text": "The winter kings are in the bay from September to March.",
+    "fillsCells": [
+      "month:8",
+      "month:9",
+      "month:10",
+      "month:11",
+      "month:0",
+      "month:1",
+      "month:2"
+    ],
+    "source": "Augie Brandt"
+  },
+  {
+    "id": "chum-summer",
+    "speciesId": "oncorhynchus-keta",
+    "dimension": "when",
+    "text": "Chum pass along the bluffs in July and August.",
+    "fillsCells": [
+      "zone:kachemak-bay/bluffs",
+      "month:6",
+      "month:7"
+    ],
+    "source": "Marlys Halvorsen"
+  },
+  {
+    "id": "chum-spoon",
+    "speciesId": "oncorhynchus-keta",
+    "dimension": "bait",
+    "text": "Chum hit a spoon or a herring trolled slowly.",
+    "fillsCells": [
+      "bait:spoon",
+      "bait:herring"
+    ],
+    "source": "Rodel Bautista"
+  },
+  {
+    "id": "shark-bluffs",
+    "speciesId": "lamna-ditropis",
+    "dimension": "where",
+    "text": "Salmon sharks hunt along the bluffs, following the salmon.",
+    "fillsCells": [
+      "zone:kachemak-bay/bluffs"
+    ],
+    "source": "Augie Brandt"
+  },
+  {
+    "id": "shark-herring",
+    "speciesId": "lamna-ditropis",
+    "dimension": "bait",
+    "text": "A salmon shark will take a whole herring meant for a king.",
+    "fillsCells": [
+      "bait:herring"
+    ],
+    "source": "Augie Brandt"
+  },
+  {
+    "id": "yelloweye-rock",
+    "speciesId": "sebastes-ruberrimus",
+    "dimension": "where",
+    "text": "Yelloweye live deep on the rock of the bay’s south shore.",
+    "fillsCells": [
+      "zone:kachemak-bay/south-shore"
+    ],
+    "source": "Rodel Bautista"
+  },
+  {
+    "id": "yelloweye-jig",
+    "speciesId": "sebastes-ruberrimus",
+    "dimension": "bait",
+    "text": "Yelloweye come to a jig worked slowly on the bottom.",
+    "fillsCells": [
+      "bait:jig"
+    ],
+    "source": "Rodel Bautista"
+  },
+  {
+    "id": "ling-summer",
+    "speciesId": "ophiodon-elongatus",
+    "dimension": "when",
+    "text": "Lingcod may be kept only from July; before that they guard their eggs.",
+    "fillsCells": [
+      "month:6",
+      "month:7",
+      "month:8",
+      "month:9",
+      "month:10",
+      "month:11"
+    ],
+    "source": "Rodel Bautista"
+  },
+  {
+    "id": "ling-rocks",
+    "speciesId": "ophiodon-elongatus",
+    "dimension": "where",
+    "text": "Lingcod lie in the kelp and rock of the south shore and come up for a herring.",
+    "fillsCells": [
+      "zone:kachemak-bay/south-shore",
+      "bait:herring"
+    ],
+    "source": "Rodel Bautista"
+  },
+  {
+    "id": "steelhead-fall",
+    "speciesId": "oncorhynchus-mykiss-steelhead",
+    "dimension": "when",
+    "text": "Steelhead come into the Anchor River in September and October. All go back.",
+    "fillsCells": [
+      "zone:anchor-point/river-mouth",
+      "month:8",
+      "month:9"
+    ],
+    "source": "Marlys Halvorsen"
+  },
+  {
+    "id": "steelhead-spoon",
+    "speciesId": "oncorhynchus-mykiss-steelhead",
+    "dimension": "bait",
+    "text": "Steelhead in the Anchor River mouth take a spoon or a bead.",
+    "fillsCells": [
+      "bait:spoon",
+      "bait:bead"
+    ],
+    "source": "Kit Delaney"
+  },
+  {
+    "id": "laketrout-outlet",
+    "speciesId": "salvelinus-namaycush",
+    "dimension": "where",
+    "text": "Lake trout come down out of Skilak Lake to the head of the Kenai in spring and fall.",
+    "fillsCells": [
+      "zone:kenai-river/upper-river",
+      "month:4",
+      "month:9"
+    ],
+    "source": "Kit Delaney"
+  },
+  {
+    "id": "laketrout-dusk",
+    "speciesId": "salvelinus-namaycush",
+    "dimension": "when",
+    "text": "Lake trout at the Skilak outlet feed best at dusk.",
+    "fillsCells": [
+      "phase:dusk"
+    ],
+    "source": "Kit Delaney"
+  },
+  {
+    "id": "burbot-night",
+    "speciesId": "lota-lota",
+    "dimension": "when",
+    "text": "Burbot come up under the lake ice at night.",
+    "fillsCells": [
+      "zone:the-lake/through-ice",
+      "phase:night"
+    ],
+    "source": "Kit Delaney"
+  },
+  {
+    "id": "burbot-bait",
+    "speciesId": "lota-lota",
+    "dimension": "bait",
+    "text": "Burbot take herring or cut fish on the bottom.",
+    "fillsCells": [
+      "bait:herring",
+      "bait:cutfish"
+    ],
+    "source": "Kit Delaney"
   }
 ]

@@ -511,5 +511,22 @@
     "known": "discover",
     "blurb": "Five smoked fish of at least three kinds.",
     "special": "provisions"
+  },
+  {
+    "id": "mended-seine",
+    "tier": 1,
+    "inputs": [
+      {
+        "item": "seine-twine",
+        "qty": 3
+      }
+    ],
+    "tools": [],
+    "output": {
+      "item": "mended-seine",
+      "qty": 1
+    },
+    "known": "taught",
+    "blurb": "Marlys’s beach seine, every hole closed with tarred twine."
   }
 ]

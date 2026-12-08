@@ -1112,5 +1112,387 @@
         "Into the rapids again. Same time next season."
       ]
     }
+  },
+  {
+    "id": "hatch-cover",
+    "speciesId": "hippoglossus-stenolepis",
+    "name": "The Hatch Cover",
+    "lore": "A Pacific halibut as big as a hatch cover off a crab boat, olive-grey above and white below, who lies on the ledge by the pinnacle in Kachemak Bay. Augie Brandt lost her beside his boat in 1976 and has told it every morning since.",
+    "lengthCm": 220,
+    "visualNotes": "An enormous female Pacific halibut, broad as a door: olive-grey-brown eyed side mottled with pale blotches and old white scars, both eyes on the right side, a heavy jaw with an old rusted hook in the lip, a crescent tail; white blind side.",
+    "spawn": {
+      "locationId": "kachemak-bay",
+      "zone": "ledge",
+      "phases": [
+        "dawn",
+        "day",
+        "dusk"
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rig": [
+        "octopus",
+        "salmonhead"
+      ],
+      "moon": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "chancePerCast": 0.1
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "On the ledge by the pinnacle, off the bluffs, where the bottom drops from fifty feet to two hundred.",
+        "sourceQuestId": "person:augie"
+      },
+      {
+        "dimension": "moon",
+        "text": "On the small tides, the half moons, when the ledge barely runs. Never on the big ones.",
+        "sourceQuestId": "person:marlys"
+      },
+      {
+        "dimension": "season",
+        "text": "In summer, May to September and best June to August. The halibut season’s shut in winter, and she’s gone deep.",
+        "sourceQuestId": "person:rodel"
+      },
+      {
+        "dimension": "bait",
+        "text": "Not herring. A whole octopus, or a salmon’s head.",
+        "sourceQuestId": "person:kit"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.35,
+      "pullMult": 1.16,
+      "phases": [
+        {
+          "archetype": "bulldog",
+          "until": 0.75,
+          "cover": {
+            "side": "left",
+            "kind": "rocks",
+            "pull": 1.2
+          },
+          "say": "Dead weight, like hooking the bay itself, and the line grinding toward the pinnacle. Steer her off it."
+        },
+        {
+          "archetype": "diver",
+          "until": 0.5,
+          "say": "She moves at last, and it’s down: everything I’ve gained, back to the bottom."
+        },
+        {
+          "archetype": "bulldog",
+          "until": 0.18,
+          "say": "The long raise. Pump and wind, pump and wind, two hundred feet of it."
+        },
+        {
+          "archetype": "thrasher",
+          "until": 0,
+          "energy": 0.35,
+          "say": "At the boat she wakes up all at once, and the skiff is far too small."
+        }
+      ]
+    },
+    "list": {
+      "order": 4,
+      "heard": true,
+      "faint": "listFourth",
+      "line": "Halibut, Homer, Alaska, the one in the picture. Skipper says that is the small one; the big one he calls the Hatch Cover. Wrote to him ’77. Never went."
+    },
+    "signs": [
+      {
+        "id": "door",
+        "kind": "shadow",
+        "zone": "ledge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "after": [
+          [
+            {
+              "type": "held",
+              "item": "fish-finder"
+            }
+          ]
+        ],
+        "perMinute": 0.12,
+        "first": [
+          "On the finder, over the ledge, a mark lay on the bottom that didn’t move: as wide as the skiff, and flat as a door.",
+          "Then the bottom under it lifted, and the mark was gone."
+        ],
+        "teaches": "where",
+        "taught": "A mark as big as a door, where the ledge drops off beside the pinnacle. That is where she lies."
+      },
+      {
+        "id": "rising",
+        "kind": "shadow",
+        "zone": "ledge",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "after": [
+          [
+            {
+              "type": "held",
+              "item": "fish-finder"
+            }
+          ]
+        ],
+        "perMinute": 0.06,
+        "first": [
+          "The finder showed a great flat mark rise off the bottom toward my bait, hang beside it, and sink back without touching it."
+        ],
+        "teaches": "bait",
+        "taught": "A big bait that smells is what she rose to: octopus, or the head of a salmon."
+      },
+      {
+        "id": "slack",
+        "kind": "takes",
+        "zone": "ledge",
+        "when": [
+          [
+            {
+              "type": "moon",
+              "moons": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.15,
+        "first": [
+          "The {fish} was coming up off the ledge on slack water when the line went solid, as if I’d hooked the bay.",
+          "It held for a slow count of ten and let go. What came up was half a fish."
+        ],
+        "teaches": "moon",
+        "taught": "Slack water on a half moon, and something on the ledge took my fish whole. She feeds when the tide stands still."
+      },
+      {
+        "id": "under-birds",
+        "kind": "swirl",
+        "zone": "ledge",
+        "when": [
+          [
+            {
+              "type": "month",
+              "months": [
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "perMinute": 0.06,
+        "first": [
+          "Under the birds over the ledge, a broad brown back turned over slowly, as wide as the skiff’s deck, and a white side flashed.",
+          "Every bird on the water lifted off together."
+        ],
+        "teaches": "season",
+        "taught": "Summer, birds on the herring over the ledge, and her back under them. June to August is her time."
+      },
+      {
+        "id": "follow",
+        "kind": "follow",
+        "zone": "ledge",
+        "perMinute": 0.2,
+        "first": [
+          "Behind the jig, coming up out of the green, a great flat shape followed it almost to the boat.",
+          "She looked at the jig, then at me, out of the top of her head, and slid back down."
+        ]
+      }
+    ],
+    "story": {
+      "lost": [
+        [
+          "Before the line parted she showed herself beside the skiff: grey as a slate roof, with a rusted hook in her lip.",
+          "Augie said nothing for a long time. Then he said that was his hook."
+        ],
+        [
+          "The pinnacle again. She knows exactly where it is, and exactly how long my line is.",
+          "Marlys says go back on the next small tides. Augie says the same, louder."
+        ],
+        [
+          "Dead weight, the dive, the long raise, and then the wake-up at the boat. I know her pattern now.",
+          "Next time I keep her off the rock in the first minute, and save my arms for the end."
+        ]
+      ],
+      "landed": "A big J-hook rusted into the corner of her jaw, a kind nobody has made in forty years.",
+      "keep": "Keep her, and she hangs on the Spit crane where Augie’s fish hung in 1976, and the plant reads her age from her ear bone.",
+      "release": "Let her go, and she sinks back to the ledge, and Augie goes on believing she is his.",
+      "kept": [
+        "Thirty-one years, the plant says, from her ear stone. She was never his fish.",
+        "The daughter, he says, and the same thing.",
+        "Fifty years after the raft man’s letter, somebody came."
+      ],
+      "released": [
+        "I held her alongside until her gills worked, and she went down the way she came up: slowly, as if she had somewhere better to be.",
+        "The fourth line has my pencil under it. Augie cried, and told me it was the wind."
+      ],
+      "again": [
+        "The Hatch Cover again. My hook’s mark sits beside the rusted one now.",
+        "She sank to the ledge again. Augie has started telling it as our story."
+      ]
+    }
+  },
+  {
+    "id": "the-ghost",
+    "speciesId": "oncorhynchus-tshawytscha",
+    "tier": "named",
+    "name": "The Ghost",
+    "lore": "A winter king off the bluffs, bigger than any tournament winner, whose flesh is white as halibut. A tournament boat brought one like him to Rodel’s table two winters ago and wouldn’t weigh him in.",
+    "lengthCm": 110,
+    "flesh": "white",
+    "visualNotes": "A big, deep-bodied winter Chinook salmon, bright silver with fine black spots on the back and both lobes of the tail, black gums, and a faintly pale, ghostly sheen.",
+    "spawn": {
+      "locationId": "kachemak-bay",
+      "zone": "bluffs",
+      "phases": [],
+      "months": [
+        8,
+        9,
+        10,
+        11,
+        0,
+        1,
+        2
+      ],
+      "rig": [],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "Trolling under the bluffs in the bay.",
+        "sourceQuestId": "person:rodel"
+      },
+      {
+        "dimension": "season",
+        "text": "In winter, September to March, when the winter kings are in.",
+        "sourceQuestId": "person:rodel"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "A king as long as my arm and then some, bright as a new coin, jumped once off the bluffs and threw the hook.",
+          "Rodel will say I dreamed it. He’ll be pleased."
+        ]
+      ],
+      "landed": "A winter king, thick across the back, so bright he looks pale. Nobody will know what he is inside until the knife.",
+      "keep": "Keep him, and Rodel cleans him on the dock, and the whole Spit sees that the Ghost is white.",
+      "release": "Let him go, and he’s a story nobody believes, which is how Rodel likes his stories.",
+      "kept": [
+        "White all through, like halibut, like snow. Rodel stood at his table a long time without a word, which for Rodel is a speech.",
+        "He took a picture for his son."
+      ],
+      "released": [
+        "He sank away under the bluffs like a light switched off.",
+        "Now there are two people in Homer nobody believes."
+      ],
+      "again": [
+        "The Ghost again, under the bluffs. Still bright.",
+        "He went back down. I’ll tell Rodel; he won’t believe me either."
+      ]
+    }
+  },
+  {
+    "id": "the-senator",
+    "speciesId": "oncorhynchus-mykiss",
+    "tier": "named",
+    "name": "The Senator",
+    "lore": "A rainbow trout below the big boulder on the middle Kenai, fat on the salmon’s eggs. Kit named him for a man who promised to fix the airstrip in 2015 and was never seen again.",
+    "lengthCm": 80,
+    "visualNotes": "A huge, deep Kenai rainbow trout: a broad crimson band down the side, gill plates flushed red, heavy black spotting over an olive back, and a hooked jaw.",
+    "spawn": {
+      "locationId": "kenai-river",
+      "zone": "middle-river",
+      "phases": [],
+      "months": [],
+      "rig": [
+        "bead",
+        "fly"
+      ],
+      "chancePerCast": 0.05
+    },
+    "clues": [
+      {
+        "dimension": "where",
+        "text": "Below the big boulder under the rapids on the middle Kenai, in the soft water.",
+        "sourceQuestId": "person:kit"
+      },
+      {
+        "dimension": "bait",
+        "text": "A bead or a fly. Never bait.",
+        "sourceQuestId": "person:kit"
+      }
+    ],
+    "fight": {
+      "staminaMult": 1.5
+    },
+    "signs": [],
+    "story": {
+      "lost": [
+        [
+          "A rainbow as long as my forearm came out from behind the boulder, jumped twice in a flash of red, and was gone downstream.",
+          "Kit will be glad. She’d hate it if he were easy."
+        ]
+      ],
+      "landed": "A crimson band from gill to tail, a jaw like a hook, and three old flies in a row along his lip.",
+      "release": "He goes back: on the Kenai a rainbow over forty-one centimetres is let go, and nobody would keep the Senator anyway.",
+      "released": [
+        "I kept him facing upstream behind the boulder until he swam off, back to his seat in the soft water.",
+        "He’s still there, Kit. Still fat, still ignoring everybody."
+      ],
+      "again": [
+        "The Senator again, a little fatter.",
+        "Back behind the boulder, in session."
+      ]
+    }
   }
 ]

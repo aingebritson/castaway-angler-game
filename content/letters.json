@@ -338,5 +338,190 @@
       }
     ],
     "after": 2
+  },
+  {
+    "id": "wing-alaska",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "wing:alaska"
+        }
+      ]
+    ],
+    "scene": [
+      {
+        "say": "Your Kachemak Bay wing is finished. One thousand five hundred dollars enclosed, counted twice and then once more, because it was a lot."
+      },
+      {
+        "say": "The halibut skin had to come by air in a box marked FRAGILE, which it is not. The postmaster asked me what was inside, and I told him."
+      },
+      {
+        "say": "He has been to see it three times since. He says it is the biggest thing that ever came through his office."
+      }
+    ],
+    "reward": {
+      "coins": 1500
+    }
+  },
+  {
+    "id": "tobias-letter",
+    "from": "tobias",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "raft-letter"
+        },
+        {
+          "type": "visited",
+          "region": "alaska"
+        }
+      ]
+    ],
+    "after": 4,
+    "scene": [
+      {
+        "say": "Delphine has read your letter to me twice, and I made her do it a third time. Papa wrote to a man in Alaska, in 1977, about a fish."
+      },
+      {
+        "say": "He never told me. He never wrote to anybody, boy; he wrote letters and kept them in a box."
+      },
+      {
+        "say": "Castillo has the box."
+      },
+      {
+        "say": "One he posted. One, in his whole life, and to a stranger, about a fish."
+      },
+      {
+        "say": "That is Papa all over."
+      },
+      {
+        "who": "delphine",
+        "say": "He went quiet after that and then laughed for a long time. I’m writing it the way he said it."
+      },
+      {
+        "who": "delphine",
+        "say": "Snapper’s three dollars now."
+      }
+    ]
+  },
+  {
+    "id": "castillo-sevens",
+    "from": "castillo",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "raft-letter"
+        },
+        {
+          "type": "visited",
+          "region": "alaska"
+        }
+      ]
+    ],
+    "after": 6,
+    "scene": [
+      {
+        "say": "You say the skipper keeps the letter in his wheelhouse in a plastic sleeve, and that the sevens are crossed."
+      },
+      {
+        "say": "They would be. Every seven in the box of his unposted letters is crossed, too; I have checked them all, which took an afternoon."
+      },
+      {
+        "say": "If the skipper would allow it, I should very much like a photograph for the museum. I would hang it beside his list."
+      }
+    ]
+  },
+  {
+    "id": "bene-snow",
+    "from": "bene",
+    "when": [
+      [
+        {
+          "type": "visited",
+          "region": "alaska"
+        }
+      ]
+    ],
+    "after": 5,
+    "scene": [
+      {
+        "say": "Belize! Joelma says you are in Alaska, where it is cold all year and the fish are as big as canoes."
+      },
+      {
+        "say": "I don’t believe the second part."
+      },
+      {
+        "say": "The Cardinal lost to the Ornamental again. Raimundo says it was rigged."
+      },
+      {
+        "say": "It was, a little."
+      },
+      {
+        "say": "Rosa writes at the bottom that the list looked better on her phone than on paper, and that you owe her a photograph of snow."
+      }
+    ]
+  },
+  {
+    "id": "raimundo-snow",
+    "from": "raimundo",
+    "when": [
+      [
+        {
+          "type": "visited",
+          "region": "alaska"
+        }
+      ]
+    ],
+    "after": 9,
+    "scene": [
+      {
+        "say": "Joelma reads me your letter at the landing. Snow, you say."
+      },
+      {
+        "say": "Falling from the sky, white, cold, every day in winter."
+      },
+      {
+        "say": "Belize, I have lived on this river sixty years, and I have never seen snow, and I don’t believe in it."
+      },
+      {
+        "say": "Send me some. If it arrives, I’ll believe."
+      },
+      {
+        "say": "Rádio Raimundo will report."
+      }
+    ]
+  },
+  {
+    "id": "tobias-hatch",
+    "from": "tobias",
+    "when": [
+      [
+        {
+          "type": "legend",
+          "id": "hatch-cover",
+          "stage": "landed"
+        }
+      ]
+    ],
+    "after": 3,
+    "scene": [
+      {
+        "say": "Delphine read me the part about the halibut four times. A fish as wide as a door, she says you say, and an old hook in her lip."
+      },
+      {
+        "say": "Papa wrote to that skipper in ’77 and asked how big she was. Now the skipper knows I know, and Papa knows, wherever he is."
+      },
+      {
+        "say": "Four lines on the list, boy, and your pencil under all four. What a man does after that, I couldn’t tell you."
+      },
+      {
+        "who": "delphine",
+        "say": "He says you’ll think of something. He says it like a question."
+      }
+    ]
   }
 ]

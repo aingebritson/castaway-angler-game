@@ -244,6 +244,12 @@
         "item": "braid-line",
         "price": 3200,
         "once": true
+      },
+      {
+        "item": "alaska-passage",
+        "price": 3000,
+        "once": true,
+        "requiresFlag": "alaskaFlight"
       }
     ]
   },
@@ -266,6 +272,119 @@
         "once": true,
         "requiresQuest": "raimundo-4",
         "lockedNote": "The riverboat is for upriver, and upriver comes after the boto. Soon, Belize."
+      }
+    ]
+  },
+  {
+    "id": "spit-tackle",
+    "locationId": "homer",
+    "name": "Tackle counter",
+    "stock": [
+      {
+        "item": "herring",
+        "price": 2
+      },
+      {
+        "item": "octopus-bait",
+        "price": 8
+      },
+      {
+        "item": "steel-hook",
+        "price": 6
+      },
+      {
+        "item": "steel-hook-large",
+        "price": 12
+      },
+      {
+        "item": "bead",
+        "price": 15
+      },
+      {
+        "item": "salmon-fly",
+        "price": 20
+      },
+      {
+        "item": "spoon",
+        "price": 30
+      },
+      {
+        "item": "jig",
+        "price": 35
+      },
+      {
+        "item": "flasher",
+        "price": 60
+      },
+      {
+        "item": "hooligan-net",
+        "price": 90,
+        "once": true
+      },
+      {
+        "item": "halibut-weight",
+        "price": 40,
+        "once": true
+      },
+      {
+        "item": "crab-pot",
+        "price": 380,
+        "once": true
+      },
+      {
+        "item": "ice-auger",
+        "price": 450,
+        "once": true
+      },
+      {
+        "item": "fish-finder",
+        "price": 3200,
+        "once": true
+      },
+      {
+        "item": "offshore-rod",
+        "price": 7500,
+        "once": true
+      },
+      {
+        "item": "lever-reel",
+        "price": 6000,
+        "once": true,
+        "requiresItem": "offshore-rod",
+        "lockedNote": "Lever reels are behind the counter, for people who own a rod that can carry one."
+      },
+      {
+        "item": "big-game-rod",
+        "price": 16000,
+        "once": true,
+        "requiresItem": "offshore-rod",
+        "lockedNote": "The big rods go to people who've fished the offshore one first. House rule, the card on the rack says."
+      },
+      {
+        "item": "big-game-line",
+        "price": 6000,
+        "once": true,
+        "requiresItem": "offshore-rod",
+        "lockedNote": "Big-game line comes with a big-game rod, or after an offshore one."
+      }
+    ]
+  },
+  {
+    "id": "spit-boats",
+    "locationId": "homer",
+    "name": "Boat lot",
+    "stock": [
+      {
+        "item": "bay-skiff",
+        "price": 3000,
+        "once": true
+      },
+      {
+        "item": "drift-boat",
+        "price": 4500,
+        "once": true,
+        "requiresQuest": "marlys-1",
+        "lockedNote": "A drift boat on a trailer, FOR SALE, and a note on the windshield: ask Marlys. She sold it for a friend, and she says who it goes to."
       }
     ]
   }

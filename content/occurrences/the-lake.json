@@ -1,0 +1,223 @@
+[
+  {
+    "speciesId": "oncorhynchus-mykiss",
+    "locationId": "the-lake",
+    "zones": [
+      "open-water",
+      "through-ice"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "worm": 1.3,
+      "shrimp": 1.0,
+      "cutfish": 0.8,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "bead": 1.0,
+      "jig": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Stocked lakes on the Kenai Peninsula",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf",
+        "accessed": "2026-12-07",
+        "supports": "rainbow trout stocked in Johnson Lake and others; through the ice"
+      },
+      {
+        "title": "ADF&G: Ice fishing",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/icefish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "best right after freeze-up"
+      }
+    ],
+    "designNotes": "The Lake is a disclosed composite (dossier question 13): rainbows, char and coho are each stocked in different Kasilof-area lakes."
+  },
+  {
+    "speciesId": "salvelinus-alpinus",
+    "locationId": "the-lake",
+    "zones": [
+      "open-water",
+      "through-ice"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "worm": 1.3,
+      "shrimp": 1.0,
+      "cutfish": 0.8,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "bead": 1.0,
+      "jig": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Stocked lakes on the Kenai Peninsula",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Arctic char stocked in Island Lake; deeper water through the ice"
+      }
+    ],
+    "designNotes": "The Lake is a disclosed composite (dossier question 13): rainbows, char and coho are each stocked in different Kasilof-area lakes."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "the-lake",
+    "zones": [
+      "open-water",
+      "through-ice"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "worm": 1.3,
+      "shrimp": 1.0,
+      "cutfish": 0.8,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "bead": 1.0,
+      "jig": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Stocked lakes on the Kenai Peninsula",
+        "url": "https://www.adfg.alaska.gov/static-sf/Region2/pdfpubs/KPstockedlakesweb.pdf",
+        "accessed": "2026-12-07",
+        "supports": "landlocked coho fingerlings stocked in Centennial and other lakes"
+      }
+    ],
+    "designNotes": "The Lake is a disclosed composite (dossier question 13): rainbows, char and coho are each stocked in different Kasilof-area lakes. Landlocked coho use the coho record."
+  },
+  {
+    "speciesId": "lota-lota",
+    "locationId": "the-lake",
+    "zones": [
+      "through-ice"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 0.5,
+      "dusk": 1.4,
+      "night": 1.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "herring": 1.4,
+      "worm": 1.0,
+      "shrimp": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "ADF&G: Burbot species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=burbot.main",
+        "accessed": "2026-12-07",
+        "supports": "feeding mostly at night"
+      },
+      {
+        "title": "FishBase: Lota lota",
+        "url": "https://www.fishbase.se/summary/Lota-lota.html",
+        "accessed": "2026-12-07",
+        "supports": "crepuscular and nocturnal"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai Peninsula fresh waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf",
+        "accessed": "2026-12-07",
+        "supports": "burbot bag limit on the Kenai Peninsula"
+      }
+    ],
+    "designNotes": "Burbot in a lake near Homer or Kasilof is not sourced (dossier question 14); disclosed."
+  }
+]

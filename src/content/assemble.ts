@@ -203,7 +203,8 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       for (const t of ev.boost.tags ?? []) if (!EVENT_TAGS[t]) err(`${where}: unknown tag "${t}" (known: ${Object.keys(EVENT_TAGS).join(', ')})`);
       if (!ev.boost.species?.length && !ev.boost.tags?.length) err(`${where}: boosts nothing`);
       const carried = (occByLocation[loc.id] ?? []).filter((o) => o.zones.includes(ev.zone) && species[o.speciesId] && boosted(ev.boost, species[o.speciesId]));
-      if (!carried.length) err(`${where}: no fish in ${ev.zone} is one it carries`);
+      // A boost of ×1 carries nothing on purpose: a sight, like kings rolling past where nobody may fish for them.
+      if (!carried.length && ev.boost.mult > 1) err(`${where}: no fish in ${ev.zone} is one it carries`);
     }
     for (const t of loc.takers) {
       const where = `location ${loc.id} taker ${t.speciesId}`;
@@ -305,9 +306,9 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       else {
         if (loc.regionId !== r.id) err(`${rw}: location "${loc.id}" is not in this region`);
         for (const z of run.zones) if (!loc.zones.some((x) => x.id === z)) err(`${rw}: location ${loc.id} has no zone "${z}"`);
-        const occ = (occByLocation[loc.id] ?? []).find((o) => o.speciesId === run.speciesId);
-        if (run.fishable && !run.zones.every((z) => occ?.zones.includes(z))) err(`${rw}: a fishable run needs an occurrence of ${run.speciesId} in each of its zones`);
-        if (!run.fishable && occ && run.zones.some((z) => occ.zones.includes(z))) err(`${rw}: a closed run's fish must not bite in its zones`);
+        const occ = (occByLocation[loc.id] ?? []).filter((o) => o.speciesId === run.speciesId);
+        if (run.fishable && !run.zones.every((z) => occ.some((o) => o.zones.includes(z)))) err(`${rw}: a fishable run needs an occurrence of ${run.speciesId} in each of its zones`);
+        if (!run.fishable && run.zones.some((z) => occ.some((o) => o.zones.includes(z)))) err(`${rw}: a closed run's fish must not bite in its zones`);
       }
       const [a, p, e] = [run.start, run.peak, run.end].map(mmddDay);
       if (!(a < p && p < e)) err(`${rw}: start, peak and end must come in that order within one year`);
@@ -466,7 +467,9 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       }
     }
     if (p.daily) {
-      const slots = new Set(['moon', 'fish', 'place', 'phase']);
+      // The count's slots are the counted runs' own, in this person's region ({kings}, {reds}).
+      const home = regions[locations[p.locationId]?.regionId ?? ''];
+      const slots = new Set(['moon', 'fish', 'place', 'phase', ...(home?.runs ?? []).flatMap((r) => (r.count ? [r.count.slot] : []))]);
       const sets = S.dailyTemplates(p.daily);
       for (const [, list] of sets) {
         for (const t of list) for (const m of t.matchAll(/\{(\w+)\}/g)) if (!slots.has(m[1].toLowerCase())) err(`${where} daily: unknown slot "{${m[1]}}" in "${t}"`);
@@ -552,7 +555,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!c.lines.land && !c.lines.arrive) issues.warnings.push(`${where}: no "land" or "arrive" lines, so it may never speak`);
   }
 
-  legendRules(legendaries, { locations, people, quests, letters, regions, species }, checkWhen, issues);
+  legendRules(legendaries, { locations, people, quests, letters, regions, species, occByLocation }, checkWhen, issues);
   // The other castaway's list: one line per legend, in order, and something to read it in.
   const listed = Object.values(legendaries).filter((l) => l.list);
   for (const l of listed) if (l.tier !== 'legend') err(`named fish ${l.id}: has a line on the list, which is for legends`);
@@ -579,7 +582,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
  */
 function legendRules(
   legendaries: Record<string, S.Legendary>,
-  c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region>; species: Record<string, S.Species> },
+  c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region>; species: Record<string, S.Species>; occByLocation: Record<string, S.Occurrence[]> },
   checkWhen: (when: S.LessonCond[][], where: string, personal: boolean) => void,
   issues: Issues,
 ): void {
@@ -612,7 +615,8 @@ function legendRules(
       if (from && !regions.includes(from)) err(`${where}: clue "${clue.dimension}" comes from ${from}, outside his regions`);
     }
     // A protected kind goes back, so it has no keeping; any other kind is a choice with a story either way.
-    const keepable = !c.species[l.speciesId]?.conservation.releaseOnly;
+    const limit = (c.occByLocation[l.spawn.locationId] ?? []).find((o) => o.speciesId === l.speciesId && o.zones.includes(l.spawn.zone) && o.keepMaxCm != null)?.keepMaxCm;
+    const keepable = !c.species[l.speciesId]?.conservation.releaseOnly && (limit == null || l.lengthCm <= limit);
     if (l.story && keepable && (!l.story.keep || !l.story.kept)) err(`${where}: no words for keeping him`);
     if (l.story && !keepable && (l.story.keep || l.story.kept)) err(`${where}: words for keeping him, but his kind always goes back`);
     const speaks = (when: S.LessonCond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>

@@ -4805,6 +4805,38 @@
           }
         ],
         "again": "All of it, gladly. São Paulo isn’t cheap, and neither am I."
+      },
+      {
+        "id": "flights",
+        "label": "A flight north",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "listFourth"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Alaska? I book flights for my clients every week."
+          },
+          {
+            "say": "Manaus to Miami, to Seattle, to Anchorage. Three days, with luck."
+          },
+          {
+            "say": "From Anchorage there’s a small plane down to Homer. I’ll put the ticket behind the counter for you."
+          },
+          {
+            "say": "Take a coat. Not that coat; a real one."
+          }
+        ],
+        "again": "Your ticket’s behind the counter.",
+        "reward": {
+          "flags": [
+            "alaskaFlight"
+          ]
+        }
       }
     ]
   },
@@ -5276,6 +5308,39 @@
         "reward": {
           "flags": [
             "the-cook"
+          ]
+        }
+      },
+      {
+        "id": "the-list",
+        "label": "Rosa’s telephone",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:old-gold",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Bring the list, Belize. Rosa has a telephone with better eyes than mine."
+          },
+          {
+            "think": "Rosa laid the list on the porch rail, photographed it and turned the picture until the paper went white and the pencil went black."
+          },
+          {
+            "think": "Under the third line was a fourth, too faint to read on paper. Folded behind the list, all along, was a magazine clipping."
+          },
+          {
+            "say": "A fish on a crane, and snow on the mountains! Rosa, look, that’s a country where they fish through holes in the ice."
+          }
+        ],
+        "again": "Rosa’s telephone sees everything.",
+        "reward": {
+          "flags": [
+            "listFourth"
           ]
         }
       }
@@ -6189,6 +6254,2139 @@
           }
         ],
         "again": "Thirty years of red and blue."
+      }
+    ]
+  },
+  {
+    "id": "kit",
+    "locationId": "homer",
+    "name": "Kit Delaney",
+    "role": "Bush pilot",
+    "glyph": "🧑‍✈️",
+    "visualNotes": "A white American woman of forty-one, a bush pilot: short sandy hair under a wool watch cap, a weathered face with sun lines at the eyes, a canvas work jacket over a hooded sweatshirt, a headset round her neck. Wry half-smile, looking at the sky rather than the viewer.",
+    "meet": [
+      {
+        "think": "At Anchorage a woman in a wool hat stood by the fence with a cardboard sign: BELIZE?, question mark and all."
+      },
+      {
+        "say": "You’re my passenger? Kit."
+      },
+      {
+        "say": "If the ceiling holds and the wind lays down, we’re in Homer in an hour."
+      },
+      {
+        "say": "Sit up front. If you’re going to be sick, the bag’s under the seat, and if you’re not, look left."
+      },
+      {
+        "think": "Below us the bay opened up, grey water and white mountains, with a gravel spit lying out into it like a dropped pencil."
+      },
+      {
+        "say": "That’s Homer. End of the road."
+      },
+      {
+        "say": "People drive down it and forget to turn around."
+      },
+      {
+        "say": "Not me. I’m leaving next year."
+      },
+      {
+        "say": "Anyway."
+      }
+    ],
+    "idle": [
+      "If the fog burns off by noon I’ve got mail for Seldovia and a crate of live chickens for Nanwalek.",
+      "Missoula called again: my mother, not the town. Same question, though.",
+      "I’m in the café window if anybody needs a plane, or the strip, or the hangar. Small town."
+    ],
+    "ready": "Well? If you’ve got it, show me before the weather does.",
+    "remarks": [
+      {
+        "id": "skiff",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "bay-skiff"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You bought a skiff. People who are leaving don’t buy skiffs."
+          },
+          {
+            "say": "I’d know. I’ve priced four."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "drift-boat",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "drift-boat"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Marlys let you have the drift boat? She’s been sitting on that thing for three summers, waiting for somebody she liked."
+          },
+          {
+            "say": "Huh. Congratulations, I guess."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "alaska"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I saw your fish from the air this morning. Well, I saw a crowd on the plant dock."
+          },
+          {
+            "say": "Down here, that’s the same as a newspaper."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:alaska",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost a big one? The bay keeps a few back."
+          },
+          {
+            "say": "If it didn’t, Augie would have nothing to talk about."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "bear",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "taken:ursus-arctos",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "A bear took your fish off the line? On the Kenai that’s a rite of passage."
+          },
+          {
+            "say": "If he didn’t take you with it, it was a good day."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "rodel-gone",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I flew Rodel to Anchorage this morning, with his box on his knees the whole way."
+          },
+          {
+            "say": "He didn’t look back once. I looked back for him."
+          }
+        ],
+        "priority": 6
+      },
+      {
+        "id": "the-offer",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-6",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Augie’s telling the whole café you’re taking his boat."
+          },
+          {
+            "say": "If you are, I’m the last to know, and I fly the mail."
+          }
+        ],
+        "priority": 6
+      },
+      {
+        "id": "senator-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-senator",
+              "stage": "landed"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "He’s still at the boulder? Good."
+          },
+          {
+            "say": "Then I don’t have to go and check."
+          },
+          {
+            "say": "If I ever do leave, he’s the one I’ll miss. Don’t tell anybody."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "hatch-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Augie’s been on the radio: you found his door on the finder. I’ve flown over that ledge three thousand times."
+          },
+          {
+            "say": "If she’s there, she’s been hiding from me personally."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "hatch-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had her on? Augie hasn’t been off the radio since."
+          },
+          {
+            "say": "Half the bay heard. The other half was Augie."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The pinnacle got her? That’s how he says he lost her, too."
+          },
+          {
+            "say": "I’m starting to believe him, which worries me."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I flew over the Spit this morning and there she was on the crane. You could see her from five hundred feet."
+          },
+          {
+            "say": "I’ll stop telling Augie there’s nothing in that bay."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "hatch-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let her go. Augie told me twice, and then went quiet."
+          },
+          {
+            "say": "Eleven years I’ve said there’s nothing down there. I’ll say it more quietly now."
+          }
+        ],
+        "priority": 9
+      }
+    ],
+    "topics": [
+      {
+        "id": "the-run",
+        "label": "Flying the bay",
+        "scene": [
+          {
+            "say": "Seldovia, Port Graham, Nanwalek. No roads to any of them, so it’s me, the boat, or walking across a glacier."
+          },
+          {
+            "say": "Mail, groceries, people, once a coffin. Six legs a day if the weather lets me."
+          }
+        ],
+        "again": "Six legs a day."
+      },
+      {
+        "id": "missoula",
+        "label": "Missoula",
+        "scene": [
+          {
+            "say": "Missoula’s home. My mother’s there, and my sister, and a river with trout in it."
+          },
+          {
+            "say": "I came up for one summer in 2015. Don’t do the math out loud."
+          },
+          {
+            "say": "I keep meaning to go home and fish it. Anyway."
+          }
+        ],
+        "again": "Don’t do the math."
+      },
+      {
+        "id": "the-plane",
+        "label": "The plane",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "kit-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She isn’t mine. She’s the owner’s, and he’s seventy and wants to sell."
+          },
+          {
+            "say": "If I bought her I’d have a payment, and a hangar, and a reason. That’s three reasons too many."
+          },
+          {
+            "say": "He’s asked me twice. I said next year."
+          }
+        ],
+        "again": "I said next year."
+      },
+      {
+        "id": "rodel",
+        "label": "Rodel",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-1",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Every December I fly Rodel up to Anchorage. He goes on to Kodiak for the dawn masses before Christmas."
+          },
+          {
+            "say": "He’s the only other person here who’s obviously not staying."
+          },
+          {
+            "say": "One of these Decembers he won’t come back. I’m not looking forward to that flight."
+          }
+        ],
+        "again": "One of these Decembers."
+      },
+      {
+        "id": "the-senator",
+        "label": "The Senator",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "kit-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "There’s a rainbow on the middle Kenai I call the Senator, after a man who swore in 2015 he’d fix our airstrip."
+          },
+          {
+            "say": "He holds below the big boulder under the rapids, in the soft water, and lets the river bring him lunch.",
+            "clue": "the-senator:where"
+          },
+          {
+            "say": "Beads, or a fly. Never bait."
+          },
+          {
+            "say": "He’s seen every egg cluster on the Peninsula.",
+            "clue": "the-senator:bait"
+          }
+        ],
+        "again": "The boulder, and a bead or a fly.",
+        "reward": {
+          "clues": [
+            "the-senator:where",
+            "the-senator:bait"
+          ]
+        }
+      },
+      {
+        "id": "octopus",
+        "label": "Octopus bait",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Augie’s door? From the air, I’ve never seen anything bigger than a skiff down there."
+          },
+          {
+            "say": "But every May I fly boxes of frozen octopus out to the villages. That’s what the people who fish for their supper put down."
+          },
+          {
+            "say": "Not herring, for the big ones. A whole octopus, or a salmon head if they have one.",
+            "clue": "hatch-cover:bait"
+          }
+        ],
+        "again": "Octopus. Or a head.",
+        "reward": {
+          "clues": [
+            "hatch-cover:bait"
+          ]
+        }
+      },
+      {
+        "id": "anchor",
+        "label": "Anchor Point",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "kit-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "My mechanic fishes the Anchor River mouth every fall, when the steelhead come in."
+          },
+          {
+            "say": "He swears by a spoon, or a bead if the water’s low and clear. Lets every one go, and tells me about each of them.",
+            "rumour": "steelhead-spoon"
+          }
+        ],
+        "again": "Spoon or bead.",
+        "reward": {
+          "rumours": [
+            "steelhead-spoon"
+          ]
+        }
+      },
+      {
+        "id": "the-lake",
+        "label": "The lake",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "kit-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "There’s lake trout up at the Skilak outlet, where the river starts, in spring and fall. They come down out of the lake.",
+            "rumour": "laketrout-outlet"
+          },
+          {
+            "say": "The guides go after them at dusk. I’ve watched them from the air and never once gone down.",
+            "rumour": "laketrout-dusk"
+          }
+        ],
+        "again": "The Skilak outlet, at dusk.",
+        "reward": {
+          "rumours": [
+            "laketrout-outlet",
+            "laketrout-dusk"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "augie",
+    "locationId": "homer",
+    "name": "Augie Brandt",
+    "role": "Charter skipper",
+    "glyph": "👴",
+    "visualNotes": "A white American man of eighty-four, a former king-crab skipper: big, stooped shoulders, a white beard trimmed square, a faded red ball cap with a crab on it, a wool shirt with the sleeves rolled, enormous scarred hands. Certain, amused, telling a story.",
+    "meet": [
+      {
+        "think": "The charter shack had a hand-painted sign, AUGIE’S, and on the wall inside, in a frame gone yellow, was the photograph from my clipping."
+      },
+      {
+        "say": "You’re looking at my fish. Four hundred and twelve pounds dressed, at eleven minutes past four, the ninth of August, 1976."
+      },
+      {
+        "say": "That’s the little one. The big one came up beside the boat and looked at me with both eyes on one side, and went back down."
+      },
+      {
+        "say": "I gave her a name. I’ll tell you it when I know you don’t whistle on boats."
+      },
+      {
+        "say": "And no bananas aboard. You got a banana on you?"
+      }
+    ],
+    "idle": [
+      "Used to be you could walk across this harbour on crab boats. Now you could set a pot from here to Seldovia and bring up a boot.",
+      "Charter’s full Thursday with dentists from Ohio. Lovely people, but they whistle.",
+      "Marlys was here at six with the count, and we had words. Same words as yesterday."
+    ],
+    "ready": "Well, don’t stand there dripping. Let’s see it.",
+    "remarks": [
+      {
+        "id": "skiff",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "bay-skiff"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You bought that skiff on the lot. She’ll get you to the ledge and back if you don’t argue with her."
+          },
+          {
+            "say": "I had one just like it in ’58. Sank it on a Friday, which is why I don’t leave port on a Friday."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "wednesday",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-1",
+              "done": true
+            },
+            {
+              "type": "weekday",
+              "days": [
+                3
+              ]
+            }
+          ]
+        ],
+        "once": false,
+        "scene": [
+          {
+            "say": "It’s Wednesday. No charter keeps a halibut on a Wednesday, so I’m ashore."
+          },
+          {
+            "say": "Go fish alone. Marlys says it’s good for you."
+          }
+        ],
+        "priority": 1
+      },
+      {
+        "id": "banana",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-1",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You’ve been talking to the plant fellow. Nice young man."
+          },
+          {
+            "say": "Eats bananas on the cutting line."
+          },
+          {
+            "say": "He’s not setting foot on my boat with that habit, and I’ve told him so in writing."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "alaska"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Saw your fish on the plant scale. Not bad."
+          },
+          {
+            "say": "In ’74 that’s what we used for bait."
+          },
+          {
+            "say": "I’m joking. In ’74 we’d have used half of it."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:alaska",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost one? Course you did."
+          },
+          {
+            "say": "You were holding the rod too high."
+          },
+          {
+            "say": "I wasn’t there. I can tell from here."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "hatch-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You saw her: a mark like a door that didn’t move. That’s her, kid."
+          },
+          {
+            "say": "Fifty years she’s been lying on that ledge waiting for somebody who’d listen."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "hatch-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had her on. Don’t tell me, I know: dead weight, like you’d hooked the bay itself."
+          },
+          {
+            "say": "Then she moves when she wants to, and not before."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The pinnacle took her? She’s done it to better men than you."
+          },
+          {
+            "say": "Well. To one better man: me, August ’76."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She’s on the crane where mine hung. Half the Spit came down to see."
+          },
+          {
+            "say": "Plant fellow counted the rings in her ear bone: thirty-one. So she’s not mine."
+          },
+          {
+            "say": "Then she’s the daughter. Same thing."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "hatch-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let her go. Down she goes, with my hook’s grandson still in her lip."
+          },
+          {
+            "say": "Good. Now I can go on telling it, and so can you."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "ghost",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-ghost",
+              "stage": "landed"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The plant fellow’s white king, landed? There’s a bigger one, you know."
+          },
+          {
+            "say": "Off the bluffs in ’88."
+          },
+          {
+            "say": "Thirty-two kilos. I let him go because he looked at me funny."
+          }
+        ],
+        "priority": 6
+      }
+    ],
+    "topics": [
+      {
+        "id": "the-photograph",
+        "label": "The photograph",
+        "scene": [
+          {
+            "say": "So it’s ’76, and I’m on the crane at the dock, and she comes up beside the boat, flat and grey and wide as a door."
+          },
+          {
+            "say": "Grey on top, white below, and she looks at me sideways, the way they do. Then my line parts on the pinnacle."
+          },
+          {
+            "say": "The fellow from the magazine took the picture of the small one. Nobody photographs what gets away."
+          }
+        ],
+        "again": "Nobody photographs those."
+      },
+      {
+        "id": "her-name",
+        "label": "Her name",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I called her the Hatch Cover, because that’s how big she was: a hatch cover off a crab boat."
+          },
+          {
+            "say": "Marlys says no halibut lives fifty years. Marlys says a lot of things."
+          }
+        ],
+        "again": "Big as the hatch on a crab boat."
+      },
+      {
+        "id": "the-ledge",
+        "label": "Where she lies",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "My cousin Lars had false teeth that whistled when he talked. Lost them over the side in ’79 and never fished again."
+          },
+          {
+            "say": "She lies on the ledge by the pinnacle, off the bluffs, where the bottom drops from fifty feet to two hundred.",
+            "clue": "hatch-cover:where"
+          },
+          {
+            "say": "Every big halibut in this bay lies on that ledge in summer, flat on the bottom with both eyes up.",
+            "rumour": "halibut-ledge"
+          },
+          {
+            "say": "Lars was a good man. The teeth are still down there."
+          }
+        ],
+        "again": "Off the bluffs. The pinnacle.",
+        "reward": {
+          "clues": [
+            "hatch-cover:where"
+          ],
+          "rumours": [
+            "halibut-ledge"
+          ]
+        }
+      },
+      {
+        "id": "crab",
+        "label": "King crab",
+        "scene": [
+          {
+            "say": "In ’73 there were fifty-six boats out of this harbour fishing king crab. I ran one of them, the Northern Dawn."
+          },
+          {
+            "say": "In ’83 I sold her for a pickup and a charter licence, because the crab were gone."
+          },
+          {
+            "say": "Warm water, the scientists say. Cod eating the babies."
+          },
+          {
+            "say": "A banana that came aboard in ’79. Take your pick."
+          }
+        ],
+        "again": "Take your pick."
+      },
+      {
+        "id": "marlys",
+        "label": "Marlys",
+        "scene": [
+          {
+            "say": "Marlys and I have had the same argument every morning since 1971: the count, the Board, the weather, my stories."
+          },
+          {
+            "say": "She’s the only one allowed to call them what they are. Anybody else, I’d put ashore."
+          }
+        ],
+        "again": "Only her."
+      },
+      {
+        "id": "the-letter",
+        "label": "The letter",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "think": "He took a plastic sleeve down from the wheelhouse window. Inside was an airmail letter, stamped British Honduras, 1977."
+          },
+          {
+            "say": "A man in Belize wrote to ask how big she was, where she lay and what she ate. Every seven in it has a line through it."
+          },
+          {
+            "say": "I wrote back. Told him everything."
+          },
+          {
+            "say": "He never came."
+          },
+          {
+            "think": "I knew the hand. I had a list in a tin written in it, and a box of his unsent letters waiting in a museum."
+          }
+        ],
+        "again": "Crossed, every one.",
+        "reward": {
+          "flags": [
+            "raft-letter"
+          ]
+        }
+      },
+      {
+        "id": "sharks",
+        "label": "Salmon sharks",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-5",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Salmon sharks come along the bluffs after the salmon in summer. Eight, nine feet, and warm-blooded, if you can believe it.",
+            "rumour": "shark-bluffs"
+          },
+          {
+            "say": "Troll a whole herring for kings out there and sooner or later one of them takes it instead.",
+            "rumour": "shark-herring"
+          },
+          {
+            "say": "Then it takes your line, your reel and your afternoon."
+          }
+        ],
+        "again": "Line, reel, afternoon.",
+        "reward": {
+          "rumours": [
+            "shark-bluffs",
+            "shark-herring"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marlys",
+    "locationId": "homer",
+    "name": "Marlys Halvorsen",
+    "role": "Set-netter",
+    "glyph": "👵",
+    "visualNotes": "A white American woman of seventy-nine, a set-net fisher: short grey hair, a lined, wind-burned face and pale eyes, a man’s flannel coat over a hooded sweatshirt, brown rubber boots, a tide book in one hand and a thermos cup in the other. Unsmiling, sharp.",
+    "meet": [
+      {
+        "think": "A woman in rubber boots and a man’s flannel coat sat on the tailgate of a pickup, a tide book in one hand and a coffee in the other."
+      },
+      {
+        "say": "Count’s on the board by the tackle counter, if you want it. I read it every morning."
+      },
+      {
+        "say": "Haven’t fished it in four summers."
+      },
+      {
+        "say": "Marlys Halvorsen. My dad homesteaded up the beach in ’47, and I’ve been on it since."
+      },
+      {
+        "say": "You’re with Augie? Then you’ve heard about his fish."
+      },
+      {
+        "say": "Believe half, and don’t ask me which half."
+      }
+    ],
+    "idle": [
+      "Board meets in Anchorage in February, and I’ll be there. They’ll wish I wasn’t.",
+      "Hold that end taut. You’ve fished, I can tell, just not anywhere cold.",
+      "Thirty-one openings in ’87. Picked till our hands bled and called it a good year."
+    ],
+    "ready": "Well? Don’t make me ask.",
+    "daily": {
+      "count": [
+        "Kings past the sonar yesterday: {kings}, and that’s the number they shut my beach over. You tell me how that works.",
+        "Kings, {kings}. Write it down and mail it to Juneau, because they sure won’t read it off a board.",
+        "{kings} kings through the counter. In ’87 we’d have called that a slow tide and gone home for lunch.",
+        "Sockeye, {reds} yesterday. The dipnetters will be standing three deep at the mouth, and me on a tailgate.",
+        "{reds} reds through the counter. Fish the lower river along the bank where they push, and spare me the details.",
+        "Kings {kings}, reds {reds}: one they’re proud of, and one they shut us down over. Guess which."
+      ],
+      "big": [
+        "Big tides this week. Water runs like a river out there, and nothing big lies still on a tide like that.",
+        "New moon, big water: Mud Bay goes bare to the cockles at the bottom of it. Take a shovel, and don’t get stuck.",
+        "Full moon tides. The Fishing Hole fills and empties like a bathtub; fish it on the flood or don’t bother."
+      ],
+      "small": [
+        "Small tides this week. The water barely moves, and the halibut lie flat and eat what comes by.",
+        "Neaps. A good week for the ledge, if anybody asked me, which nobody does.",
+        "Half moon, slack water. My dad picked nets by hand on tides like this, all day, singing."
+      ],
+      "rumour": [
+        "Somebody on the dock said a thing this morning. I’m passing it on without believing it.",
+        "Heard one at the plant door. Take it for what it cost me."
+      ]
+    },
+    "remarks": [
+      {
+        "id": "skiff",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "bay-skiff"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Bought yourself a skiff. Augie’ll tell you it’s a fine boat."
+          },
+          {
+            "say": "It’s a boat. Keep the bung in."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "rodel",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-1",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You’ve been at the plant dock. The Filipino boy who cuts?"
+          },
+          {
+            "say": "They come up, they take it home, they don’t come back. I don’t blame him."
+          },
+          {
+            "say": "I’m just saying."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "rodel-gone",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-3",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The plant boy’s gone home with his box. Didn’t say goodbye to me."
+          },
+          {
+            "say": "Well. I didn’t go down to the strip either."
+          }
+        ],
+        "priority": 6
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "alaska"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "I saw your fish. Big."
+          },
+          {
+            "say": "Don’t let Augie tell it for you. He’ll add forty pounds and a storm."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:alaska",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost one. Happens."
+          },
+          {
+            "say": "My husband lost a king in ’78 that he talked about till 2009. Don’t do that."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "the-offer",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-6",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Augie offered you the boat."
+          },
+          {
+            "think": "She didn’t ask what I’d said. She waited, the way she waited for the count, and then went back to her net."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "hatch-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "So you saw something big on the finder. Fine."
+          },
+          {
+            "say": "There are big halibut."
+          },
+          {
+            "say": "It’s not his. They don’t live fifty years."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "hatch-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You hooked something on the ledge that you couldn’t lift. Half the harbour heard about it on the radio."
+          },
+          {
+            "say": "He’s going to be insufferable for a week. Thanks."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost her on the rock. That’s what the pinnacle’s for."
+          },
+          {
+            "say": "Go back on the neaps. Don’t tell Augie I said so."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She’s on the crane, and her ear stone says thirty-one."
+          },
+          {
+            "say": "Fifty years I told him. Now she’s the daughter, he tells me, and I can’t even argue."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "hatch-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let her go. Well, that’s one way to keep a man happy."
+          },
+          {
+            "say": "He’ll tell it till he dies. I’ll correct it till I do."
+          }
+        ],
+        "priority": 9
+      }
+    ],
+    "topics": [
+      {
+        "id": "the-count",
+        "label": "The count",
+        "scene": [
+          {
+            "say": "Sonar on the Kenai counts every king and red that comes in. Fish and Game puts the number up every morning."
+          },
+          {
+            "say": "The kings have been too low four summers running, so they shut the river to kings, and my beach with it, because we catch kings by accident."
+          },
+          {
+            "say": "I read it anyway. You don’t stop reading the paper because the news is bad."
+          }
+        ],
+        "again": "Bad news is still news."
+      },
+      {
+        "id": "the-beach",
+        "label": "Her beach",
+        "scene": [
+          {
+            "say": "Our site’s up the beach between Ninilchik and Kasilof. Dad set nets there in ’48, with a team of horses."
+          },
+          {
+            "say": "My husband and I fished it from ’71. He died in 2009 on the beach in July, which is how he wanted it."
+          },
+          {
+            "say": "The kids are in Anchorage and Oregon. They won’t take the permit."
+          },
+          {
+            "say": "I’m not asking twice."
+          }
+        ],
+        "again": "I’m not asking twice."
+      },
+      {
+        "id": "kings",
+        "label": "Kings",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marlys-1",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You want a king, go troll under the bluffs. Feeder kings, there all year, and they don’t count against anybody.",
+            "rumour": "king-bluffs"
+          },
+          {
+            "say": "Chum come through out there in July and August, too. Big ugly things."
+          },
+          {
+            "say": "Augie calls them dogs.",
+            "rumour": "chum-summer"
+          },
+          {
+            "say": "Leave the river kings be. Even the sonar’s tired of counting them."
+          }
+        ],
+        "again": "Troll the bluffs.",
+        "reward": {
+          "rumours": [
+            "king-bluffs",
+            "chum-summer"
+          ]
+        }
+      },
+      {
+        "id": "the-board",
+        "label": "The Board",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marlys-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The Board of Fisheries sits in Anchorage and decides who eats. Seven people."
+          },
+          {
+            "say": "I’ve known three of them since they were in diapers."
+          },
+          {
+            "say": "In February I’ll stand up and tell them what four closed summers cost. Three minutes, they give you."
+          },
+          {
+            "say": "I can say a lot in three minutes."
+          }
+        ],
+        "again": "Three minutes."
+      },
+      {
+        "id": "augie",
+        "label": "Augie",
+        "scene": [
+          {
+            "say": "Augie and I have argued every morning since ’71. It’s the most reliable thing in this town."
+          },
+          {
+            "say": "His crab boat went in ’83. He tells people he sold her."
+          },
+          {
+            "say": "He cried on the dock. I was there."
+          }
+        ],
+        "again": "I saw him cry."
+      },
+      {
+        "id": "tides",
+        "label": "The tides",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Augie’s fish. A halibut doesn’t live fifty years, and I tell him so every morning."
+          },
+          {
+            "say": "Forty years my openings were set by the tide. I know when water stands still."
+          },
+          {
+            "say": "If I were wasting a summer on her, I’d go on the small tides, the half moons, when the ledge barely runs. Never on the big ones.",
+            "clue": "hatch-cover:moon"
+          },
+          {
+            "say": "I don’t believe a word of the rest."
+          }
+        ],
+        "again": "Neaps. Half moons.",
+        "reward": {
+          "clues": [
+            "hatch-cover:moon"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "rodel",
+    "locationId": "homer",
+    "name": "Rodel Bautista",
+    "role": "Fish cutter",
+    "glyph": "🧑🏽",
+    "visualNotes": "A Filipino man of thirty-six who cuts fish at a processing plant: slim, black hair under a knit cap, orange rubber raingear and white rubber boots, a long fillet knife in a gloved hand, at a steel cleaning table on a dock. Deadpan, tired eyes, a small private smile.",
+    "meet": [
+      {
+        "think": "On the last cleaning table a man in orange raingear was cutting a halibut in three strokes, like opening a letter."
+      },
+      {
+        "say": "You fish? For fun?"
+      },
+      {
+        "say": "Here?"
+      },
+      {
+        "say": "Rodel. I cut."
+      },
+      {
+        "say": "Nine years cutting, two of them in Homer. Fourteen hours today."
+      },
+      {
+        "say": "That’s the stairs, at home. Tomorrow, if the fish come, the railing."
+      }
+    ],
+    "idle": [
+      "Cod in winter, reds in summer, and in between whatever’s on the dock. Stopping costs money.",
+      "Days to the flight: I know the number, but I don’t say it. Bad luck, Sir Augie says.",
+      "My son asks on the phone if it snows here. I say only on Tuesdays."
+    ],
+    "ready": "Okay. Show me.",
+    "remarks": [
+      {
+        "id": "skiff",
+        "when": [
+          [
+            {
+              "type": "held",
+              "item": "bay-skiff"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You bought a boat. A boat costs money every day, even sitting."
+          },
+          {
+            "say": "At home that’s a roof. Just saying."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "banana",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "augie-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Sir Augie lets you on his boat? He doesn’t let me."
+          },
+          {
+            "say": "Bananas."
+          },
+          {
+            "say": "I eat one at ten o’clock on the line. Potassium."
+          },
+          {
+            "say": "He wrote me a letter about it."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "marlys",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "marlys-1",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Ma’am Marlys says I take the money home. Yes, ma’am."
+          },
+          {
+            "say": "That’s where the money lives."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "trophy",
+        "when": [
+          [
+            {
+              "type": "caught",
+              "grade": "trophy",
+              "region": "alaska"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Big fish. I cut bigger."
+          },
+          {
+            "say": "Nine years, you see everything."
+          },
+          {
+            "say": "But I never caught one. Very fair system: you catch, I cut."
+          }
+        ],
+        "priority": 3
+      },
+      {
+        "id": "lost-big",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lostBig:alaska",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost one? Good."
+          },
+          {
+            "say": "One less to cut."
+          },
+          {
+            "say": "Joke. Sorry."
+          },
+          {
+            "say": "Long shift."
+          }
+        ],
+        "priority": 2
+      },
+      {
+        "id": "december",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "In December Ma’am Kit flies me to Anchorage, then I go to Kodiak for Simbang Gabi. Nine masses before dawn."
+          },
+          {
+            "say": "Nine dawns in a row with people who sound like home. Then I come back to work."
+          }
+        ],
+        "priority": 4
+      },
+      {
+        "id": "hatch-seen",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "sign:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "seen"
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "hooked"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Sir Augie tells the dock you found his big halibut. He tells the tourists the same, every summer."
+          },
+          {
+            "say": "This time he tells me. So maybe."
+          }
+        ],
+        "priority": 7
+      },
+      {
+        "id": "hatch-hooked",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "hooked:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ],
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The whole dock is talking. You had the big one on, they say, and it took you round the boat."
+          },
+          {
+            "say": "I am cutting cod. Nobody tells the cod stories."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-lost",
+        "when": [
+          [
+            {
+              "type": "count",
+              "key": "lost:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "unless": [
+          [
+            {
+              "type": "count",
+              "key": "landed:hatch-cover",
+              "min": 1
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Lost. Okay."
+          },
+          {
+            "say": "She’ll be there next summer. Fish don’t have flights."
+          },
+          {
+            "say": "I’m joking. A little."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "hatch-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "She came over my table. A hundred and sixty-five kilos."
+          },
+          {
+            "say": "I took the ear bone for the biologist: thirty-one rings."
+          },
+          {
+            "say": "Thirty-one years on the ledge. More than me in this country, and I’m counting."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "hatch-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let her go. A hundred and sixty kilos, back in the water."
+          },
+          {
+            "say": "At home my mother would say you’re crazy. Here, I think maybe you’re right."
+          }
+        ],
+        "priority": 9
+      },
+      {
+        "id": "ghost-kept",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-ghost",
+              "stage": "landed",
+              "fate": "kept"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You caught the Ghost and kept him. I cut him myself."
+          },
+          {
+            "say": "White all through, like I said."
+          },
+          {
+            "say": "Now somebody else has seen it. Now it’s true."
+          }
+        ],
+        "priority": 8
+      },
+      {
+        "id": "ghost-released",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-ghost",
+              "stage": "landed",
+              "fate": "released"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You let the Ghost go. Then nobody will believe you either."
+          },
+          {
+            "say": "Welcome. Now there are two of us."
+          }
+        ],
+        "priority": 8
+      }
+    ],
+    "topics": [
+      {
+        "id": "the-house",
+        "label": "The house",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "My mother’s house, in Batangas. Concrete, two floors."
+          },
+          {
+            "say": "The first floor is done. The second floor is Alaska."
+          },
+          {
+            "say": "Cod season is the walls. Red season is the stairs."
+          },
+          {
+            "say": "Charter fish on the dock is the railing, slowly."
+          },
+          {
+            "say": "When the roof is on, I go home. Last season, this one."
+          }
+        ],
+        "again": "Then the roof."
+      },
+      {
+        "id": "son",
+        "label": "His son",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-2",
+              "done": false
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "My son is seven. He was born when I was in Dutch Harbor."
+          },
+          {
+            "say": "He doesn’t call me Papa. He calls me the man on the phone."
+          },
+          {
+            "say": "It’s funny. I tell everybody, so it stays funny."
+          }
+        ],
+        "again": "Not Papa."
+      },
+      {
+        "id": "the-road",
+        "label": "How he came",
+        "scene": [
+          {
+            "say": "A cousin in California. Then seven years in Dutch Harbor, in the plants, cutting pollock."
+          },
+          {
+            "say": "Then Homer, for twenty dollars an hour and a road out. In Dutch there’s no road."
+          },
+          {
+            "say": "Only the plane, and the weather."
+          },
+          {
+            "say": "After this one, I go home."
+          }
+        ],
+        "again": "No road in Dutch."
+      },
+      {
+        "id": "halibut-season",
+        "label": "Big halibut",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "hatch-cover",
+              "stage": "heard"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Sir Augie’s big halibut? I don’t know."
+          },
+          {
+            "say": "I know the tables."
+          },
+          {
+            "say": "The biggest halibut come across this dock in June, July and August. None in winter: the season’s shut, and they’ve gone deep.",
+            "clue": "hatch-cover:season"
+          },
+          {
+            "say": "So if she’s real, she’s real in summer. Like the tourists."
+          }
+        ],
+        "again": "June, July and August.",
+        "reward": {
+          "clues": [
+            "hatch-cover:season"
+          ]
+        }
+      },
+      {
+        "id": "the-ghost",
+        "label": "The Ghost",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-2",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The one I told you about. The tournament king, two winters ago."
+          },
+          {
+            "say": "Bigger than the winner, and white inside like snow."
+          },
+          {
+            "say": "The boat said they caught him trolling along the bluffs.",
+            "clue": "the-ghost:where"
+          },
+          {
+            "say": "In winter: September to March, when the winter kings are in. Summer, nobody sees him.",
+            "clue": "the-ghost:season"
+          },
+          {
+            "say": "They didn’t weigh him in. Too white, they said, nobody would pay."
+          },
+          {
+            "say": "I call him the Ghost."
+          }
+        ],
+        "again": "Under the bluffs, in winter.",
+        "reward": {
+          "clues": [
+            "the-ghost:where",
+            "the-ghost:season"
+          ]
+        }
+      },
+      {
+        "id": "rock",
+        "label": "Rockfish",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "rodel-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The charter boats bring yelloweye from the rock on the south shore. Bright orange, deep water."
+          },
+          {
+            "say": "Sir Augie says some are older than him.",
+            "rumour": "yelloweye-rock"
+          },
+          {
+            "say": "They jig for them slow on the bottom. You can tell from the jigs left in their mouths.",
+            "rumour": "yelloweye-jig"
+          },
+          {
+            "say": "Lingcod too, from the same rock, but only from July. Before July they guard the eggs, and Fish and Game says leave them.",
+            "rumour": "ling-summer"
+          }
+        ],
+        "again": "The south shore rock.",
+        "reward": {
+          "rumours": [
+            "yelloweye-rock",
+            "yelloweye-jig",
+            "ling-summer"
+          ]
+        }
       }
     ]
   }

@@ -123,5 +123,30 @@
         "weight": 1
       }
     ]
+  },
+  {
+    "id": "alaska-junk",
+    "entries": [
+      {
+        "item": "rope",
+        "weight": 4
+      },
+      {
+        "item": "driftwood",
+        "weight": 4
+      },
+      {
+        "item": "plank",
+        "weight": 2
+      },
+      {
+        "item": "crate",
+        "weight": 1
+      },
+      {
+        "item": "message-bottle",
+        "weight": 1
+      }
+    ]
   }
 ]

@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "homer",
+    "name": "Homer",
+    "kind": "port",
+    "habitat": "Fishing town at the end of the road, on a gravel spit into Kachemak Bay",
+    "blurb": "Charter shacks on stilts along the boardwalk, a harbour full of boats, a fish plant with its doors open and a crane on the dock for hanging halibut. Across the bay, glaciers.",
+    "regionId": "alaska",
+    "lat": 59.6037,
+    "lon": -151.4157,
+    "tz": "America/Anchorage",
+    "unlock": [],
+    "zones": [],
+    "sightZones": [],
+    "map": {
+      "x": 0.48,
+      "y": 0.6
+    },
+    "scene": {
+      "background": "scene/homer",
+      "painter": "homer",
+      "waterPolygon": [],
+      "hotspots": [
+        {
+          "id": "market",
+          "kind": "market",
+          "x": 0.17,
+          "y": 0.5,
+          "label": "Plant dock",
+          "glyph": "🐟",
+          "ref": "rodel",
+          "showIf": "took:rodel-1|flag:sold:alaska|quest:kit-1"
+        },
+        {
+          "id": "board",
+          "kind": "board",
+          "x": 0.5,
+          "y": 0.47,
+          "label": "Orders board",
+          "glyph": "📋",
+          "showIf": "quest:kit-1|flag:filledOrder:alaska"
+        },
+        {
+          "id": "count",
+          "kind": "count",
+          "x": 0.35,
+          "y": 0.47,
+          "label": "Count board",
+          "glyph": "🔢"
+        },
+        {
+          "id": "tackle",
+          "kind": "shop",
+          "x": 0.82,
+          "y": 0.47,
+          "label": "Tackle counter",
+          "glyph": "🎣",
+          "ref": "spit-tackle"
+        },
+        {
+          "id": "boats",
+          "kind": "shop",
+          "x": 0.86,
+          "y": 0.7,
+          "label": "Boat lot",
+          "glyph": "🚤",
+          "ref": "spit-boats"
+        },
+        {
+          "id": "kit",
+          "kind": "npc",
+          "x": 0.1,
+          "y": 0.72,
+          "label": "Kit Delaney",
+          "glyph": "🧑‍✈️",
+          "ref": "kit"
+        },
+        {
+          "id": "augie",
+          "kind": "npc",
+          "x": 0.32,
+          "y": 0.72,
+          "label": "Augie Brandt",
+          "glyph": "👴",
+          "ref": "augie"
+        },
+        {
+          "id": "marlys",
+          "kind": "npc",
+          "x": 0.52,
+          "y": 0.72,
+          "label": "Marlys Halvorsen",
+          "glyph": "👵",
+          "ref": "marlys",
+          "showIf": "took:kit-1|took:augie-1|took:marlys-1"
+        },
+        {
+          "id": "rodel",
+          "kind": "npc",
+          "x": 0.7,
+          "y": 0.72,
+          "label": "Rodel Bautista",
+          "glyph": "🧑🏽",
+          "ref": "rodel",
+          "showIf": "quest:kit-1|quest:augie-1|took:rodel-1"
+        },
+        {
+          "id": "garage",
+          "kind": "station",
+          "x": 0.62,
+          "y": 0.86,
+          "label": "Marlys’s garage",
+          "glyph": "🪡",
+          "station": "craft",
+          "showIf": "took:marlys-3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "the-spit",
+    "name": "The Spit",
+    "kind": "spot",
+    "habitat": "Gravel spit, a stocked lagoon and the harbour floats",
+    "blurb": "Four miles of gravel into the bay. The Fishing Hole is a lagoon the city dug and stocks with kings and coho; the harbour floats are open all year, with a bait shop that never seems to close.",
+    "regionId": "alaska",
+    "lat": 59.6046,
+    "lon": -151.4176,
+    "tz": "America/Anchorage",
+    "unlock": [],
+    "zones": [
+      {
+        "id": "fishing-hole",
+        "name": "The Fishing Hole",
+        "minCastRange": 0,
+        "junkRate": 0.03,
+        "junkTable": "alaska-junk",
+        "blurb": "A lagoon dug out of the gravel and stocked with kings and coho. Fished when a run is in; between runs, empty water.",
+        "structure": {
+          "side": "left",
+          "kind": "rocks",
+          "pull": 1.0
+        },
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "05-10",
+              "to": "07-10"
+            }
+          ],
+          [
+            {
+              "type": "date",
+              "from": "07-20",
+              "to": "09-25"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "spit-beach",
+        "name": "The beach",
+        "minCastRange": 0.35,
+        "junkRate": 0.05,
+        "junkTable": "alaska-junk",
+        "blurb": "The Spit's outer shore: steep gravel, a fast drop-off and the whole bay in front of it."
+      },
+      {
+        "id": "harbour-floats",
+        "name": "Harbour floats",
+        "minCastRange": 0,
+        "junkRate": 0.06,
+        "junkTable": "alaska-junk",
+        "blurb": "Between the boats in the harbour, all year. Something is always under the floats.",
+        "structure": {
+          "side": "right",
+          "kind": "pilings",
+          "pull": 1.0
+        }
+      }
+    ],
+    "sightZones": [
+      "harbour-floats"
+    ],
+    "map": {
+      "x": 0.5,
+      "y": 0.72
+    },
+    "scene": {
+      "background": "scene/the-spit",
+      "painter": "spit",
+      "waterPolygon": [
+        [
+          0,
+          0.3
+        ],
+        [
+          1,
+          0.3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "openWater": {
+        "far": [
+          0.3,
+          0.6
+        ],
+        "near": [
+          0.25,
+          0.65
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "cockles",
+          "kind": "gather",
+          "x": 0.12,
+          "y": 0.86,
+          "label": "Mud flat",
+          "glyph": "🐚",
+          "node": {
+            "handZone": "spit-beach",
+            "max": 3,
+            "regrowMin": 30
+          }
+        },
+        {
+          "id": "floats",
+          "kind": "gather",
+          "x": 0.82,
+          "y": 0.62,
+          "label": "Float edge",
+          "glyph": "🦪",
+          "node": {
+            "handZone": "harbour-floats",
+            "max": 3,
+            "regrowMin": 20
+          }
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "hole-push",
+        "kind": "school",
+        "zone": "fishing-hole",
+        "every": [
+          200,
+          420
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-tshawytscha",
+            "oncorhynchus-kisutch"
+          ],
+          "mult": 2.5
+        },
+        "first": "The tide turned into the Fishing Hole and brought fish with it: backs and tails pushing up the channel past the rocks, all at once.",
+        "sources": [
+          {
+            "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+            "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+            "accessed": "2026-12-07",
+            "supports": "the best lagoon fishing is around high tide, as water flows in; kings and salmon off the Spit's tip"
+          }
+        ]
+      },
+      {
+        "id": "spit-gulls",
+        "kind": "birds",
+        "zone": "spit-beach",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "05-01",
+              "to": "09-30"
+            }
+          ]
+        ],
+        "every": [
+          150,
+          330
+        ],
+        "lasts": [
+          25,
+          55
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-gorbuscha",
+            "oncorhynchus-kisutch",
+            "salvelinus-malma",
+            "clupea-pallasii"
+          ],
+          "mult": 2.5
+        },
+        "first": "Gulls came down screaming off the end of the Spit, all onto one patch of water. Under them the bait was boiling, and under the bait something was eating it.",
+        "sources": [
+          {
+            "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+            "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+            "accessed": "2026-12-07",
+            "supports": "look for feeding gulls: kings and coho feed on the bait fish the birds are working; halibut on 50 to 200 ft of bottom"
+          },
+          {
+            "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+            "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+            "accessed": "2026-12-07",
+            "supports": "the best lagoon fishing is around high tide, as water flows in; kings and salmon off the Spit's tip"
+          }
+        ]
+      },
+      {
+        "id": "float-herring",
+        "kind": "school",
+        "zone": "harbour-floats",
+        "every": [
+          120,
+          300
+        ],
+        "lasts": [
+          30,
+          70
+        ],
+        "boost": {
+          "species": [
+            "clupea-pallasii",
+            "hexagrammos-stelleri",
+            "hexagrammos-decagrammus"
+          ],
+          "mult": 2
+        },
+        "first": "A shiver of silver went under the float, thousands of little herring turning together, and the greenlings came out from the pilings after them.",
+        "sources": [
+          {
+            "title": "ADF&G: Pacific herring",
+            "url": "https://www.adfg.alaska.gov/index.cfm?adfg=herring.main",
+            "accessed": "2026-12-07",
+            "supports": "herring school in nearshore waters; jigged for bait under Kachemak Bay's sport rules (medium: herring at the harbour floats is not itself sourced)"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "phoca-vitulina",
+        "zones": [
+          "fishing-hole"
+        ],
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "05-01",
+              "to": "09-30"
+            }
+          ]
+        ],
+        "preyCm": [
+          40,
+          100
+        ],
+        "perS": 0.0035,
+        "sources": [
+          {
+            "title": "Homer News (9 June 2021): Reeling 'Em In",
+            "url": "https://www.homernews.com/?p=38288",
+            "accessed": "2026-12-07",
+            "supports": "harbour seals working the lagoon during the king run"
+          },
+          {
+            "title": "Homer News (30 July 2015): Summertime spots to see the Spit's wild things",
+            "url": "https://homernews.com/?p=17906",
+            "accessed": "2026-12-07",
+            "supports": "seals in the harbour"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kachemak-bay",
+    "name": "The Bay",
+    "kind": "spot",
+    "habitat": "Open bay: trolling bluffs, a halibut ledge, a rocky south shore",
+    "blurb": "Kachemak Bay from your own skiff: the bluffs for trolling, a ledge by a pinnacle where the bottom drops away, kelp and rock along the south shore, and pot buoys on the old crab ground.",
+    "regionId": "alaska",
+    "lat": 59.57,
+    "lon": -151.45,
+    "tz": "America/Anchorage",
+    "unlock": [
+      {
+        "type": "item",
+        "item": "bay-skiff",
+        "why": "The bay is too big to fish from the gravel. I need a boat of my own."
+      }
+    ],
+    "zones": [
+      {
+        "id": "bluffs",
+        "name": "The bluffs",
+        "minCastRange": 0.3,
+        "junkRate": 0.02,
+        "junkTable": "alaska-junk",
+        "blurb": "Under the clay bluffs, where the kings feed along the edge all year. Trolling water."
+      },
+      {
+        "id": "ledge",
+        "name": "The ledge",
+        "minCastRange": 0.55,
+        "junkRate": 0.01,
+        "junkTable": "alaska-junk",
+        "blurb": "A ledge by a pinnacle, fifty to two hundred feet down. The finder shows the bottom fall away.",
+        "structure": {
+          "side": "left",
+          "kind": "rocks",
+          "pull": 1.2
+        }
+      },
+      {
+        "id": "south-shore",
+        "name": "South shore",
+        "minCastRange": 0.2,
+        "junkRate": 0.02,
+        "junkTable": "alaska-junk",
+        "blurb": "Rock and kelp under the mountains. Rockfish, greenlings and lingcod.",
+        "structure": {
+          "side": "right",
+          "kind": "kelp",
+          "pull": 1.1
+        }
+      },
+      {
+        "id": "crab-ground",
+        "name": "Crab ground",
+        "minCastRange": 0,
+        "junkRate": 0,
+        "junkTable": "alaska-junk",
+        "blurb": "The old king crab grounds. Pots only.",
+        "cast": false
+      }
+    ],
+    "sightZones": [
+      "bluffs"
+    ],
+    "map": {
+      "x": 0.62,
+      "y": 0.82
+    },
+    "scene": {
+      "background": "scene/kachemak-bay",
+      "painter": "bay",
+      "waterPolygon": [
+        [
+          0,
+          0.34
+        ],
+        [
+          1,
+          0.34
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "openWater": {
+        "far": [
+          0.3,
+          0.75
+        ],
+        "near": [
+          0.25,
+          0.75
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "trap",
+          "kind": "station",
+          "x": 0.88,
+          "y": 0.66,
+          "label": "Pot",
+          "glyph": "🪤",
+          "station": "trap"
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "bluff-birds",
+        "kind": "birds",
+        "zone": "bluffs",
+        "every": [
+          180,
+          420
+        ],
+        "lasts": [
+          25,
+          55
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-tshawytscha",
+            "oncorhynchus-kisutch"
+          ],
+          "mult": 2.5
+        },
+        "first": "A raft of gulls and murres sat on the water off the bluffs, then all of them went up at once and came down diving. Bait balled up under them.",
+        "sources": [
+          {
+            "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+            "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+            "accessed": "2026-12-07",
+            "supports": "look for feeding gulls: kings and coho feed on the bait fish the birds are working; halibut on 50 to 200 ft of bottom"
+          }
+        ]
+      },
+      {
+        "id": "ledge-birds",
+        "kind": "birds",
+        "zone": "ledge",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "06-01",
+              "to": "08-31"
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          25,
+          50
+        ],
+        "boost": {
+          "species": [
+            "hippoglossus-stenolepis",
+            "gadus-chalcogrammus"
+          ],
+          "mult": 2
+        },
+        "first": "Birds working a herring ball right over the ledge. The halibut come up off the bottom for that, two hundred feet up.",
+        "sources": [
+          {
+            "title": "NOAA Fisheries: Pacific halibut",
+            "url": "https://www.fisheries.noaa.gov/species/pacific-halibut",
+            "accessed": "2026-12-07",
+            "supports": "adult halibut feed on fish such as herring and sand lance as well as on the bottom"
+          },
+          {
+            "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+            "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+            "accessed": "2026-12-07",
+            "supports": "look for feeding gulls: kings and coho feed on the bait fish the birds are working; halibut on 50 to 200 ft of bottom"
+          }
+        ]
+      }
+    ],
+    "takers": []
+  },
+  {
+    "id": "kenai-river",
+    "name": "The Kenai",
+    "kind": "spot",
+    "habitat": "Glacier-green river, from the lake outlet down to the tide",
+    "blurb": "The Kenai, an hour and a half up the road: water the colour of a swimming pool, from the glacier, running hard. Drift boats, bears on the gravel bars, and the sonar counting every fish that comes in.",
+    "regionId": "alaska",
+    "lat": 60.49,
+    "lon": -151.06,
+    "tz": "America/Anchorage",
+    "unlock": [
+      {
+        "type": "item",
+        "item": "drift-boat",
+        "why": "The Kenai runs too fast and too deep to wade far. I need a drift boat."
+      }
+    ],
+    "zones": [
+      {
+        "id": "lower-river",
+        "name": "Lower river",
+        "minCastRange": 0.25,
+        "junkRate": 0.03,
+        "junkTable": "alaska-junk",
+        "blurb": "Below Soldotna, where the tide reaches. The runs come through here first.",
+        "structure": {
+          "side": "left",
+          "kind": "timber",
+          "pull": 1.0
+        }
+      },
+      {
+        "id": "middle-river",
+        "name": "Middle river",
+        "minCastRange": 0.3,
+        "junkRate": 0.02,
+        "junkTable": "alaska-junk",
+        "blurb": "From the lake down to Soldotna, with a boulder below the rapids that everybody knows.",
+        "structure": {
+          "side": "right",
+          "kind": "rocks",
+          "pull": 1.1
+        }
+      },
+      {
+        "id": "upper-river",
+        "name": "Upper river",
+        "minCastRange": 0.35,
+        "junkRate": 0.02,
+        "junkTable": "alaska-junk",
+        "blurb": "The outlet of Skilak Lake. Drift only, no motors.",
+        "structure": {
+          "side": "both",
+          "kind": "rocks",
+          "pull": 1.0
+        }
+      }
+    ],
+    "sightZones": [
+      "lower-river",
+      "middle-river",
+      "upper-river"
+    ],
+    "map": {
+      "x": 0.52,
+      "y": 0.12
+    },
+    "scene": {
+      "background": "scene/kenai-river",
+      "painter": "kenai",
+      "waterPolygon": [
+        [
+          0,
+          0.3
+        ],
+        [
+          1,
+          0.3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "openWater": {
+        "far": [
+          0.2,
+          0.8
+        ],
+        "near": [
+          0.25,
+          0.75
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "hooligan",
+          "kind": "gather",
+          "x": 0.1,
+          "y": 0.8,
+          "label": "Bank",
+          "glyph": "🐟",
+          "node": {
+            "handZone": "lower-river",
+            "method": "net",
+            "max": 4,
+            "regrowMin": 15,
+            "requiresTool": "hooligan-net"
+          }
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "kings-rolling",
+        "kind": "rollers",
+        "zone": "middle-river",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "05-20",
+              "to": "06-28"
+            }
+          ],
+          [
+            {
+              "type": "date",
+              "from": "07-05",
+              "to": "08-12"
+            }
+          ]
+        ],
+        "every": [
+          300,
+          600
+        ],
+        "lasts": [
+          20,
+          40
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-tshawytscha"
+          ],
+          "mult": 1
+        },
+        "first": "A back as broad as a shovel rolled in the middle of the river, then another. Kings, coming home, and nobody may fish for them.",
+        "sources": [
+          {
+            "title": "ADF&G (2022): Fishing the Kenai River",
+            "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+            "accessed": "2026-12-07",
+            "supports": "the king runs and the sonar counts; coho and sockeye timing; boulders and drift fishing in the middle river"
+          }
+        ]
+      },
+      {
+        "id": "reds-push",
+        "kind": "school",
+        "zone": "lower-river",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "07-10",
+              "to": "08-20"
+            }
+          ]
+        ],
+        "every": [
+          150,
+          330
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-nerka"
+          ],
+          "mult": 3
+        },
+        "first": "Sockeye, hundreds of them, pushing upstream right along the bank in water no deeper than my knee. Red backs, green heads, all in a line.",
+        "sources": [
+          {
+            "title": "ADF&G (2022): Fishing the Russian River",
+            "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Russian_River_2022.pdf",
+            "accessed": "2026-12-07",
+            "supports": "sockeye travel very close to shore"
+          },
+          {
+            "title": "ADF&G (2022): Fishing the Kenai River",
+            "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+            "accessed": "2026-12-07",
+            "supports": "the king runs and the sonar counts; coho and sockeye timing; boulders and drift fishing in the middle river"
+          }
+        ]
+      },
+      {
+        "id": "coho-jumpers",
+        "kind": "rollers",
+        "zone": "middle-river",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "08-01",
+              "to": "10-10"
+            }
+          ]
+        ],
+        "every": [
+          180,
+          360
+        ],
+        "lasts": [
+          25,
+          50
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-kisutch"
+          ],
+          "mult": 2.5
+        },
+        "first": "A coho jumped clear in the slack water by the bank, then two more. Jumpers: fresh fish, just in, sitting in the soft water.",
+        "sources": [
+          {
+            "title": "ADF&G (2022): Kenai Peninsula Area run timing",
+            "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+            "accessed": "2026-12-07",
+            "supports": "run timing for the Kenai, the Anchor River and the Homer Spit; look for a concentration of jumpers"
+          }
+        ]
+      },
+      {
+        "id": "hooligan-run",
+        "kind": "birds",
+        "zone": "lower-river",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "04-15",
+              "to": "06-05"
+            }
+          ]
+        ],
+        "every": [
+          200,
+          400
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "thaleichthys-pacificus"
+          ],
+          "mult": 3
+        },
+        "first": "Gulls by the hundred on the lower river, and the water under them thick with little silver fish. The hooligan are in, and the belugas follow them.",
+        "sources": [
+          {
+            "title": "Peninsula Clarion: Hunting for hooligan",
+            "url": "https://www.peninsulaclarion.com/news/hunting-for-hooligan/",
+            "accessed": "2026-12-07",
+            "supports": "hooligan run up the Kenai in spring and are dipped from the bank (search excerpt)"
+          },
+          {
+            "title": "ADN (2014): springtime belugas return to Cook Inlet chasing hooligan",
+            "url": "https://adn.com/wildlife/article/springtime-belugas-return-cook-inlet-chasing-hooligan-and-attracting-scientists/2014/04/28",
+            "accessed": "2026-12-07",
+            "supports": "belugas follow the hooligan in spring (search excerpt)"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "ursus-arctos",
+        "zones": [
+          "middle-river",
+          "upper-river"
+        ],
+        "phases": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "06-01",
+              "to": "10-31"
+            }
+          ]
+        ],
+        "preyCm": [
+          30,
+          90
+        ],
+        "perS": 0.0022,
+        "sources": [
+          {
+            "title": "Peninsula Clarion, Refuge Notebook: Fishing with bears",
+            "url": "https://www.peninsulaclarion.com/sports/refuge-notebook-fishing-with-bears",
+            "accessed": "2026-12-07",
+            "supports": "fish attract bears to anglers on the Kenai; the stringer rule (search excerpt)"
+          },
+          {
+            "title": "Fox News (2020): bear steals fisherman's catch off his line in Alaska",
+            "url": "https://www.foxnews.com/great-outdoors/bear-steals-catch-off-fishermans-line-alaska",
+            "accessed": "2026-12-07",
+            "supports": "a brown bear taking a hooked salmon off a line (search excerpt)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anchor-point",
+    "name": "Anchor Point",
+    "kind": "spot",
+    "habitat": "River mouth, open beach and the nearshore water off it",
+    "blurb": "The most westerly road in North America ends on a beach where tractors launch boats into the surf. The Anchor River comes out across the gravel, and in the game the nearshore water off the beach stands in for Marlys's family site up the coast.",
+    "regionId": "alaska",
+    "lat": 59.776,
+    "lon": -151.866,
+    "tz": "America/Anchorage",
+    "unlock": [],
+    "zones": [
+      {
+        "id": "river-mouth",
+        "name": "Anchor River mouth",
+        "minCastRange": 0.15,
+        "junkRate": 0.03,
+        "junkTable": "alaska-junk",
+        "blurb": "The river where it crosses the beach. Open from the 16th of July to the end of October.",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "07-16",
+              "to": "10-31"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "anchor-beach",
+        "name": "The beach",
+        "minCastRange": 0.3,
+        "junkRate": 0.05,
+        "junkTable": "alaska-junk",
+        "blurb": "Grey sand and gravel, and the whole inlet in front of it. Thin fishing in winter."
+      },
+      {
+        "id": "nearshore",
+        "name": "Nearshore",
+        "minCastRange": 0.5,
+        "junkRate": 0.02,
+        "junkTable": "alaska-junk",
+        "blurb": "The water off the beach, a skiff's length out. Marlys's water, in the game.",
+        "unlock": [
+          {
+            "type": "item",
+            "item": "marlys-skiff",
+            "why": "Only a skiff off the beach reaches the nearshore water, and I don't have one here."
+          }
+        ]
+      }
+    ],
+    "sightZones": [],
+    "map": {
+      "x": 0.14,
+      "y": 0.46
+    },
+    "scene": {
+      "background": "scene/anchor-point",
+      "painter": "anchor",
+      "waterPolygon": [
+        [
+          0,
+          0.34
+        ],
+        [
+          1,
+          0.34
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "openWater": {
+        "far": [
+          0.2,
+          0.6
+        ],
+        "near": [
+          0.2,
+          0.6
+        ]
+      },
+      "hotspots": []
+    },
+    "events": [
+      {
+        "id": "anchor-jumpers",
+        "kind": "rollers",
+        "zone": "river-mouth",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "08-01",
+              "to": "09-20"
+            }
+          ]
+        ],
+        "every": [
+          180,
+          360
+        ],
+        "lasts": [
+          25,
+          50
+        ],
+        "boost": {
+          "species": [
+            "oncorhynchus-kisutch"
+          ],
+          "mult": 2.5
+        },
+        "first": "Coho jumping in the river mouth on the flood, silver as new spoons. They've just come in off the tide.",
+        "sources": [
+          {
+            "title": "ADF&G (2022): Kenai Peninsula Area run timing",
+            "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+            "accessed": "2026-12-07",
+            "supports": "run timing for the Kenai, the Anchor River and the Homer Spit; look for a concentration of jumpers"
+          }
+        ]
+      }
+    ],
+    "takers": []
+  },
+  {
+    "id": "the-lake",
+    "name": "The Lake",
+    "kind": "spot",
+    "habitat": "A stocked lake in the spruce, fished open in summer and through the ice in winter",
+    "blurb": "A lake off the road near Kasilof, stocked with rainbows, char and coho. Open water from late April; through the ice from mid-December. Between, the ice is unsafe and nobody goes out. The game's lake is a composite of the real stocked lakes, and has no name.",
+    "regionId": "alaska",
+    "lat": 60.29,
+    "lon": -151.27,
+    "tz": "America/Anchorage",
+    "unlock": [],
+    "zones": [
+      {
+        "id": "open-water",
+        "name": "Open water",
+        "minCastRange": 0.2,
+        "junkRate": 0.03,
+        "junkTable": "alaska-junk",
+        "blurb": "Clear, cold water and a spruce shore. Open from late April to the end of November.",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "04-25",
+              "to": "11-30"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "through-ice",
+        "name": "Through the ice",
+        "minCastRange": 0,
+        "junkRate": 0.01,
+        "junkTable": "alaska-junk",
+        "blurb": "A hole in the ice and a bucket to sit on. From mid-December to about the 20th of March.",
+        "when": [
+          [
+            {
+              "type": "date",
+              "from": "12-15",
+              "to": "03-20"
+            }
+          ]
+        ],
+        "unlock": [
+          {
+            "type": "item",
+            "item": "ice-auger",
+            "why": "The ice is two feet thick. I need an auger to get through it."
+          }
+        ]
+      }
+    ],
+    "sightZones": [],
+    "map": {
+      "x": 0.6,
+      "y": 0.3
+    },
+    "scene": {
+      "background": "scene/the-lake",
+      "painter": "alaska-lake",
+      "waterPolygon": [
+        [
+          0,
+          0.36
+        ],
+        [
+          1,
+          0.36
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "openWater": {
+        "far": [
+          0.3,
+          0.7
+        ],
+        "near": [
+          0.3,
+          0.7
+        ]
+      },
+      "hotspots": []
+    },
+    "events": [],
+    "takers": []
+  }
+]

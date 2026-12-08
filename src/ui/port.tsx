@@ -1,7 +1,8 @@
 /** Port screens: fish market, shops, the orders board and people. */
 import { useEffect, useState } from 'preact/hooks';
-import type { Hotspot } from '../content/schema';
+import type { Hotspot, Run } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
+import { countsFor, runStage } from '../sim/runs';
 import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
 import { legendsLanded } from '../state/legends';
@@ -11,10 +12,10 @@ import { ask, heardBeats, heardLabel, talk, topicsNow } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
 
-export type PortPanel = { kind: 'npc' | 'shop' | 'board' | 'market' | 'museum'; ref: string };
+export type PortPanel = { kind: 'npc' | 'shop' | 'board' | 'market' | 'museum' | 'count'; ref: string };
 
 export function portHotspot(h: Hotspot): PortPanel | null {
-  if (h.kind === 'npc' || h.kind === 'shop' || h.kind === 'board' || h.kind === 'market' || h.kind === 'museum') return { kind: h.kind, ref: h.ref ?? '' };
+  if (h.kind === 'npc' || h.kind === 'shop' || h.kind === 'board' || h.kind === 'market' || h.kind === 'museum' || h.kind === 'count') return { kind: h.kind, ref: h.ref ?? '' };
   return null;
 }
 
@@ -217,6 +218,55 @@ function Board({ onClose }: { onClose(): void }) {
   );
 }
 
+const STAGE = { building: 'building', peak: 'at its peak', fading: 'fading' } as const;
+
+/**
+ * The count board (Alaska's runs): yesterday's sonar figures, the way the
+ * fish-and-game office posts them each morning, and every run in now.
+ */
+function CountBoard({ onClose }: { onClose(): void }) {
+  const { store } = useGame();
+  const s = useGameState();
+  const c = store.content;
+  const loc = c.locations[s.locationId];
+  const { year, dayOfYear } = sunAt(store.ctx(), s.locationId).local;
+  const [y, d] = dayOfYear > 1 ? [year, dayOfYear - 1] : [year - 1, 365];
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const stageOf = (run: Run) => runStage(run, year, dayOfYear);
+  // The counted runs that are in, or were yesterday; then every other run in now.
+  const counted = countsFor(c, loc.regionId, y, d).filter((x) => x.count > 0 || stageOf(x.run));
+  const running = (c.regions[loc.regionId]?.runs ?? []).filter((run) => !run.count && stageOf(run));
+  return (
+    <Sheet title="The count" sub="Yesterday's sonar figures, posted every morning." onClose={onClose}>
+      {counted.map(({ run, count }) => {
+        const stage = stageOf(run);
+        return (
+          <div class="item" key={run.id}>
+            <div class="grow">
+              <div class="t">{cap(run.name)}</div>
+              <div class="d">{c.locations[run.locationId]?.name} sonar, {run.count?.label}. {stage ? `The run is ${STAGE[stage]}.` : 'The run is over.'}</div>
+            </div>
+            <span class="pill large">{count ? count.toLocaleString('en-US') : '–'}</span>
+          </div>
+        );
+      })}
+      {!counted.length && <p class="quote muted">Nothing on the sonar. The counters go back in the river for the kings in May.</p>}
+      {running.length > 0 && <p class="muted">Also running, not counted:</p>}
+      {running.map((run) => {
+        const stage = stageOf(run);
+        return (
+          <div class="item" key={run.id}>
+            <div class="grow">
+              <div class="t">{cap(run.name)}</div>
+              <div class="d">{c.locations[run.locationId]?.name}, {stage && STAGE[stage]}.</div>
+            </div>
+          </div>
+        );
+      })}
+    </Sheet>
+  );
+}
+
 function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
   const { store } = useGame();
   const s = useGameState();
@@ -311,7 +361,7 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
 export function PortPanels({ panel, onClose }: { panel: PortPanel; onClose(): void }) {
   const { store } = useGame();
   // Whoever is here talks first: their first meeting, or what they have noticed, then the errand they offer.
-  const who = panel.kind === 'shop' ? store.content.shops[panel.ref]?.keeper : panel.kind === 'board' ? undefined : panel.ref;
+  const who = panel.kind === 'shop' ? store.content.shops[panel.ref]?.keeper : panel.kind === 'board' || panel.kind === 'count' ? undefined : panel.ref;
   useEffect(() => {
     if (who) store.run(talk, who);
   }, []);
@@ -319,6 +369,7 @@ export function PortPanels({ panel, onClose }: { panel: PortPanel; onClose(): vo
   if (panel.kind === 'market') return <Market personId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'shop') return <Shop shopId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'board') return <Board onClose={onClose} />;
+  if (panel.kind === 'count') return <CountBoard onClose={onClose} />;
   const p = store.content.people[panel.ref];
   return (
     <Sheet title={p.name} sub={p.role} onClose={onClose}>

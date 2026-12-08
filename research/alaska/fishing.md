@@ -163,10 +163,10 @@ The Hatch Cover's **takes** sign uses the same mechanism: a cod being fought on 
 | Part | Design |
 | --- | --- |
 | Spawn | The Bay, the ledge. May to September (best June to August). Dawn, day and dusk, which in June is all of it. Moon: **not** new or full (moons 1, 2, 3, 5, 6, 7): "never on the big tides". Bait: a whole octopus or a salmon head. Chance per cast 0.1, as for the other legends |
-| Her size | 240 cm and about 215 kg, by IPHC's length–weight formula. The dossier puts real giants at 200 to 230 kg |
+| Her size | 220 cm and about 165 kg, by IPHC's length–weight formula (step 7: cut from 240 cm to meet the legend rule, at most 1.1 times the pool maximum). The dossier puts real giants at 200 to 230 kg |
 | Ordinary halibut | Pool maximum 200 cm (about 120 kg); common around 90 cm (9 kg, the "chickens"). Archetype *diver*: the last dive near the boat is the halibut's chaos at the surface. Does not seek cover. Strength factor 1.35 |
 | Her duel | Four stages (story.md). 1, dead weight: a *bulldog* on the pinnacle (rocks, pull 1.2), to steer off. 2, back to the bottom: a *diver*. 3, the long raise: a *bulldog*, no cover. 4, at the boat: a *thrasher* with a second wind of 0.35. Then the choice, with the harpoon in Augie's hand |
-| Her numbers (sim, this step) | Strength factor 1.35, stamina ×1.5, pull ×1. On the big-game rig, ratio 1.13, the same as the Bishop's 1.14. The bot wins 88%, in about 100 s, and the pinnacle cuts the line in 12%. The Bishop is 94% in 98 s. On the offshore rod she can't be landed (ratio 2.4) |
+| Her numbers (sim, this step) | Strength factor 1.35, stamina ×1.5, pull ×1. On the big-game rig, ratio 1.13, the same as the Bishop's 1.14. The bot wins 88%, in about 100 s, and the pinnacle cuts the line in 12%. The Bishop is 94% in 98 s. On the offshore rod she can't be landed (ratio 2.4). **Step 7:** at 220 cm she needs pull ×1.16 and stamina ×1.35 for the same duel: ratio 1.13, the bot wins 86% in 120 s, 0% on the offshore rod (ratio 2.42); tests/alaska.test.ts |
 | Targets for the test | Ratio 1.05 to 1.2 on the big-game rig; win over 25% (the Bishop's test) and under 95%; 80 to 130 s; under 2% on the offshore rig. A sign within ten minutes at the ledge in daylight in season; hooked within an hour of daylight fishing there with every clue met |
 | Signs | Shadow (the fish finder over the ledge; needs the finder), takes (a cod at slack water), swirl (summer birds over the ledge), follow (a jig worked off the bottom). Four kinds; the contract needs three |
 

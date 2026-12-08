@@ -2144,5 +2144,909 @@
     "reward": {
       "coins": 200
     }
+  },
+  {
+    "id": "kit-1",
+    "personId": "kit",
+    "order": 1,
+    "title": "Before the weather",
+    "offer": [
+      {
+        "say": "There’s a front coming off the inlet, three hours out, if the forecast’s honest, which it never is."
+      },
+      {
+        "say": "Before it lands, go catch me three fish. Anything with fins."
+      },
+      {
+        "say": "Call it a test."
+      },
+      {
+        "say": "If you can fish here in three hours flat, you can fish here. If you can’t, there’s a seat south on Thursday."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 3,
+      "regionId": "alaska",
+      "withinH": 3
+    },
+    "progressText": "Three fish of any kind within three hours of taking it on",
+    "done": [
+      {
+        "say": "Three, with the rain already on the window. Not bad for somebody whose blood’s still in the tropics."
+      },
+      {
+        "say": "You’ll want the count board on the Spit, the plant dock, and a coat that isn’t a joke. In that order."
+      },
+      {
+        "think": "The rain came in sideways as she said it, right on time. She seemed half pleased about that."
+      }
+    ],
+    "reward": {
+      "coins": 80
+    }
+  },
+  {
+    "id": "kit-2",
+    "personId": "kit",
+    "order": 2,
+    "title": "From the air",
+    "offer": [
+      {
+        "say": "From up there I can see the birds working a bait ball long before anybody on the water can."
+      },
+      {
+        "say": "Next time there’s a pile of gulls on the bait, get out there and fish it before it’s gone."
+      },
+      {
+        "say": "I’ll waggle my wings if I see you. If there’s nothing under a waggling plane, it’s somebody else’s plane."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 1,
+      "regionId": "alaska",
+      "inEvent": true
+    },
+    "progressText": "A fish caught under the birds or in a school while it lasts",
+    "done": [
+      {
+        "say": "You fished the birds? I wasn’t sure you’d know what it meant."
+      },
+      {
+        "say": "My first summer, a skipper did that for me. Gave me a coho off it, and I stayed eleven years."
+      },
+      {
+        "say": "Don’t let it happen to you."
+      }
+    ],
+    "reward": {
+      "coins": 120
+    }
+  },
+  {
+    "id": "kit-3",
+    "personId": "kit",
+    "order": 3,
+    "title": "Through the ice",
+    "offer": [
+      {
+        "say": "Eleven winters I’ve meant to go out on the lake with an auger, a bucket and a jig. Every winter something comes up."
+      },
+      {
+        "say": "Usually a refrigerator somebody mailed to Port Graham."
+      },
+      {
+        "say": "You go first. If you come back on top of the ice instead of under it, I’ll believe it’s safe."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 1,
+      "locationId": "the-lake",
+      "zoneId": "through-ice"
+    },
+    "progressText": "A fish through the lake ice, in winter, with an ice auger",
+    "done": [
+      {
+        "say": "You went out. And you came back, which was the part I worried about."
+      },
+      {
+        "say": "Was it a burbot? They come up under the ice at night, the guys at the airstrip say, the only thing in that lake that does.",
+        "rumour": "burbot-night"
+      },
+      {
+        "say": "They fish them on the bottom, with herring or a strip of something dead.",
+        "rumour": "burbot-bait"
+      },
+      {
+        "say": "Next winter, maybe. If I’m here."
+      },
+      {
+        "say": "Which I won’t be."
+      }
+    ],
+    "reward": {
+      "coins": 150,
+      "rumours": [
+        "burbot-night",
+        "burbot-bait"
+      ]
+    }
+  },
+  {
+    "id": "kit-4",
+    "personId": "kit",
+    "order": 4,
+    "title": "The Senator",
+    "when": [
+      [
+        {
+          "type": "clue",
+          "id": "the-senator"
+        }
+      ]
+    ],
+    "offer": [
+      {
+        "say": "Go see the Senator for me. Land him, have a good look, and let him go."
+      },
+      {
+        "say": "Then come back and tell me he’s still there, and still fat, and still ignoring everybody’s bait."
+      },
+      {
+        "say": "It’s a long way to drive for a fish you can’t keep. If you’d keep him, you’re fishing for the wrong reasons."
+      }
+    ],
+    "goal": {
+      "type": "legend",
+      "id": "the-senator"
+    },
+    "progressText": "Land the Senator below the boulder on the middle Kenai, and let him go",
+    "done": [
+      {
+        "say": "He’s still there. Good."
+      },
+      {
+        "say": "Eleven years I’ve meant to drive up and fish for him myself. I never did."
+      },
+      {
+        "say": "I kept him for later."
+      },
+      {
+        "think": "For a moment she looked like someone who had just found out how long later is."
+      }
+    ],
+    "reward": {
+      "coins": 300
+    }
+  },
+  {
+    "id": "augie-1",
+    "personId": "augie",
+    "order": 1,
+    "title": "Find me the ledge",
+    "offer": [
+      {
+        "say": "You’ve got a finder? Good."
+      },
+      {
+        "say": "Run the bay and read me the bottom, three places."
+      },
+      {
+        "say": "Somewhere out there the bottom drops off a ledge beside a pinnacle. I know where."
+      },
+      {
+        "say": "I want to see if you can find it."
+      },
+      {
+        "say": "Fish and Game’ll tell you it’s all on the charts. Charts don’t know what lives there."
+      }
+    ],
+    "goal": {
+      "type": "scan",
+      "count": 3,
+      "locationId": "kachemak-bay"
+    },
+    "progressText": "Three zones of the Bay read with a fish finder aboard",
+    "done": [
+      {
+        "say": "Three readings, and one of them a cliff. That’s my ledge."
+      },
+      {
+        "say": "From now on I ride along, morning, noon or evening, any day but Wednesday."
+      },
+      {
+        "say": "Wednesdays the charter clients can’t keep a halibut, so I stay home and argue with the radio."
+      }
+    ],
+    "reward": {
+      "coins": 150
+    }
+  },
+  {
+    "id": "augie-2",
+    "personId": "augie",
+    "order": 2,
+    "title": "Settle a bet",
+    "offer": [
+      {
+        "say": "Marlys says herring for halibut. I say octopus."
+      },
+      {
+        "say": "Forty years we’ve had it out, and neither of us has proved a thing."
+      },
+      {
+        "say": "Catch me a halibut on each, one on herring and one on octopus, and we’ll see who buys the coffee."
+      },
+      {
+        "say": "Don’t tell her which you tried first. She’ll say it counts."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "hippoglossus-stenolepis",
+      "count": 2,
+      "eachBait": [
+        "herring",
+        "octopus-bait"
+      ]
+    },
+    "progressText": "A halibut on herring and another on octopus",
+    "done": [
+      {
+        "say": "Both. Then it’s a draw, and a draw means she buys, because that’s what we agreed in 1986."
+      },
+      {
+        "say": "Mind you, the big ones want big bait: octopus, or the head off a salmon, and a heavy weight to hold it down.",
+        "rumour": "halibut-octopus"
+      },
+      {
+        "think": "Marlys bought the coffee and said she’d have bought it anyway. Neither of them would say who won."
+      }
+    ],
+    "reward": {
+      "coins": 180,
+      "rumours": [
+        "halibut-octopus"
+      ]
+    }
+  },
+  {
+    "id": "augie-3",
+    "personId": "augie",
+    "order": 3,
+    "title": "The pots",
+    "offer": [
+      {
+        "say": "Tanner crab. Season opens in the fall when the survey says so, and this year the survey says so."
+      },
+      {
+        "say": "Set a pot on the old crab ground and bring me three. Big ones, the kind you’d keep."
+      },
+      {
+        "say": "In ’73 I pulled two hundred pots a day. Three will do."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "chionoecetes-bairdi",
+      "count": 3,
+      "method": "trap"
+    },
+    "progressText": "Three Tanner crab from a pot on the crab ground, in season (October to February)",
+    "done": [
+      {
+        "say": "Three Tanners. Not kings, but they’ve got legs and they taste of something."
+      },
+      {
+        "say": "We’ll boil them in the shack. Marlys brings the butter and complains about the butter."
+      },
+      {
+        "think": "She did. Augie told the story of the Northern Dawn, and she told it back to him with the lies taken out."
+      }
+    ],
+    "reward": {
+      "coins": 200
+    }
+  },
+  {
+    "id": "augie-4",
+    "personId": "augie",
+    "order": 4,
+    "title": "The old ground",
+    "offer": [
+      {
+        "say": "Off the point there’s a spot where we set for king crab in ’79. Forty pots, so full we bent the boom."
+      },
+      {
+        "say": "Set one pot there for me. Just one."
+      },
+      {
+        "say": "Bring me whatever’s in it."
+      },
+      {
+        "say": "I’ll know what it means. You won’t, yet."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 1,
+      "locationId": "kachemak-bay",
+      "method": "trap"
+    },
+    "progressText": "Anything from a pot set on the old king crab ground",
+    "done": [
+      {
+        "say": "No king crab. There never is."
+      },
+      {
+        "say": "I knew there wouldn’t be."
+      },
+      {
+        "say": "We fished them down, all of us. Me with the rest, and faster than most."
+      },
+      {
+        "say": "I don’t tell the tourists that part. Don’t you go telling it either."
+      }
+    ],
+    "reward": {
+      "coins": 150
+    }
+  },
+  {
+    "id": "augie-5",
+    "personId": "augie",
+    "order": 5,
+    "title": "The tournament",
+    "offer": [
+      {
+        "say": "Winter king tournament’s in March. Biggest fish wins a truck, or it did in ’94."
+      },
+      {
+        "say": "Get me a king over ten kilos off the bluffs and keep it. I want it on the plant scale with my name on the ticket."
+      },
+      {
+        "say": "Ten kilos is twenty-two pounds. That wins nothing these days, but I’ll tell it bigger."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "oncorhynchus-tshawytscha",
+      "count": 1,
+      "locationId": "kachemak-bay",
+      "minKg": 10,
+      "kept": true,
+      "when": [
+        [
+          {
+            "type": "month",
+            "months": [
+              2
+            ]
+          }
+        ]
+      ]
+    },
+    "progressText": "A king over 10 kg from the Bay, kept, in March",
+    "done": [
+      {
+        "say": "Ten and a bit. In 1994 that’d have been a truck."
+      },
+      {
+        "say": "The winter kings come in off the Gulf from September and stay till about March. The tournament’s their last day.",
+        "rumour": "king-winter"
+      },
+      {
+        "say": "I’m pinning the ticket on the wall. Better than a truck: a truck rusts."
+      }
+    ],
+    "reward": {
+      "coins": 300,
+      "rumours": [
+        "king-winter"
+      ]
+    }
+  },
+  {
+    "id": "augie-6",
+    "personId": "augie",
+    "order": 6,
+    "title": "The crane",
+    "offer": [
+      {
+        "say": "There’s one thing left a halibut charter is for, and that’s the crane."
+      },
+      {
+        "say": "Bring me a halibut over a hundred kilos, kept, and we’ll hang it on the dock where mine hung in ’76."
+      },
+      {
+        "say": "Herring won’t do it. Big rod, big bait, the ledge."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "hippoglossus-stenolepis",
+      "count": 1,
+      "minKg": 100,
+      "kept": true
+    },
+    "progressText": "A halibut over 100 kg, kept, to hang on the crane",
+    "done": [
+      {
+        "say": "Look at that on the crane. Look at the people looking."
+      },
+      {
+        "say": "I’ve got a boat and a shack and nobody to leave them to. I’d leave them to you."
+      },
+      {
+        "say": "Think about it."
+      },
+      {
+        "think": "He said it to the fish, not to me, and walked back to the shack before I could answer."
+      }
+    ],
+    "reward": {
+      "coins": 600,
+      "flags": [
+        "augie-offer"
+      ]
+    }
+  },
+  {
+    "id": "marlys-1",
+    "personId": "marlys",
+    "order": 1,
+    "title": "Alone",
+    "offer": [
+      {
+        "say": "Augie takes people out and holds their hand. I want to see you fish with nobody holding it."
+      },
+      {
+        "say": "A halibut, ninety centimetres or better, with nobody in the boat but you. Wednesday’s good; he stays home."
+      },
+      {
+        "say": "If you go out in weather, don’t tell me about it. Come back, that’s all."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "hippoglossus-stenolepis",
+      "count": 1,
+      "minCm": 90,
+      "alone": true
+    },
+    "progressText": "A halibut of at least 90 cm with nobody aboard but you",
+    "done": [
+      {
+        "say": "You went out by yourself and came back with that. Huh."
+      },
+      {
+        "say": "There’s a drift boat on the lot, and my name’s on the windshield. I’m selling it for a friend who’s done fishing."
+      },
+      {
+        "say": "It’s yours if you want it. The Kenai’s up the road, and the reds come in July."
+      }
+    ],
+    "reward": {
+      "coins": 150
+    }
+  },
+  {
+    "id": "marlys-2",
+    "personId": "marlys",
+    "order": 2,
+    "title": "The count",
+    "offer": [
+      {
+        "say": "When the reds go over twenty thousand a day at the counter, the whole Peninsula drops what it’s doing and goes to the river."
+      },
+      {
+        "say": "Take the drift boat up the Kenai on a day like that and catch me one. One."
+      },
+      {
+        "say": "I want to hear what it’s like now. I haven’t been in four years."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "oncorhynchus-nerka",
+      "count": 1,
+      "locationId": "kenai-river",
+      "countOver": {
+        "run": "kenai-sockeye",
+        "over": 20000
+      }
+    },
+    "progressText": "A sockeye on the Kenai on a day the count is over 20,000",
+    "done": [
+      {
+        "say": "A red off the Kenai on a twenty-thousand day. My dad would have called that the sound of money."
+      },
+      {
+        "say": "Tell me how the river looked. Slow."
+      },
+      {
+        "say": "I’ve got time."
+      },
+      {
+        "think": "I told her. She listened like someone hearing a song she used to know the words to."
+      },
+      {
+        "say": "Now come to the garage. I’ve got a net for you."
+      }
+    ],
+    "reward": {
+      "coins": 200,
+      "recipes": [
+        "mended-seine"
+      ],
+      "items": [
+        {
+          "item": "seine-twine",
+          "qty": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "marlys-3",
+    "personId": "marlys",
+    "order": 3,
+    "title": "The new rules",
+    "offer": [
+      {
+        "say": "In May the Board said we could fish a beach seine this summer, if the king forecast came in over fourteen thousand. It came in at twelve."
+      },
+      {
+        "say": "So no seine. I’ve got one anyway, with holes you could drive a truck through."
+      },
+      {
+        "say": "Twine’s on the bench. Hold the mesh taut while I tie."
+      },
+      {
+        "say": "Taut."
+      }
+    ],
+    "goal": {
+      "type": "craft",
+      "item": "mended-seine",
+      "qty": 1
+    },
+    "progressText": "Mend Marlys’s beach seine at her garage, with the twine she gave you",
+    "done": [
+      {
+        "say": "There. Every hole closed, for an opening that isn’t coming."
+      },
+      {
+        "say": "You think that’s foolish. Maybe."
+      },
+      {
+        "say": "But if one comes, I’ve got a net."
+      },
+      {
+        "think": "She hung it on the rack beside the others, which were all mended too."
+      }
+    ],
+    "reward": {
+      "coins": 120
+    }
+  },
+  {
+    "id": "marlys-4",
+    "personId": "marlys",
+    "order": 4,
+    "title": "The Dollies",
+    "offer": [
+      {
+        "say": "The Anchor River opens on the sixteenth of July. Opening week, the Dollies stack up in the mouth like cordwood."
+      },
+      {
+        "say": "Three Dollies in the mouth inside that week. My grandson used to do it before breakfast."
+      },
+      {
+        "say": "Then he moved to Anchorage and sold trucks."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 3,
+      "speciesIds": [
+        "salvelinus-malma"
+      ],
+      "locationId": "anchor-point",
+      "zoneId": "river-mouth",
+      "daysOpen": 7
+    },
+    "progressText": "Three Dolly Varden in the Anchor River mouth in its first week open",
+    "done": [
+      {
+        "say": "Three Dollies, opening week. He’d have had five and lied about two."
+      },
+      {
+        "say": "In the fall the steelhead come into that river, September and October. Every one goes back; it’s the law, and it’s right.",
+        "rumour": "steelhead-fall"
+      },
+      {
+        "say": "Take my skiff. On the trailer by the garage."
+      },
+      {
+        "say": "Four summers she’s been dry, and that’s long enough."
+      }
+    ],
+    "reward": {
+      "coins": 150,
+      "rumours": [
+        "steelhead-fall"
+      ],
+      "items": [
+        {
+          "item": "marlys-skiff",
+          "qty": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "marlys-5",
+    "personId": "marlys",
+    "order": 5,
+    "title": "Off the trailer",
+    "offer": [
+      {
+        "say": "Launch her off the beach at Anchor Point and fish the water a skiff’s length out. Any fish."
+      },
+      {
+        "say": "I want to know she still floats."
+      },
+      {
+        "say": "The tractor boys will push you off if you ask nicely. You don’t have to ask me nicely."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 1,
+      "locationId": "anchor-point",
+      "zoneId": "nearshore"
+    },
+    "progressText": "Any fish from Marlys’s skiff, in the nearshore water off Anchor Point",
+    "done": [
+      {
+        "say": "She floats. Didn’t leak?"
+      },
+      {
+        "say": "My husband built that roller on the bow in ’71. Picked a million pounds of fish over it."
+      },
+      {
+        "think": "She didn’t say anything else for a while. Then she asked whether I’d hosed it out."
+      }
+    ],
+    "reward": {
+      "coins": 150
+    }
+  },
+  {
+    "id": "marlys-6",
+    "personId": "marlys",
+    "order": 6,
+    "title": "Opening day",
+    "offer": [
+      {
+        "say": "Our openings were Mondays and Thursdays, seven in the morning to seven at night. Every July of my life, till four summers back."
+      },
+      {
+        "say": "Take the skiff out on a Monday or a Thursday in July and catch a salmon off the beach."
+      },
+      {
+        "say": "I’ll be on the sand with a thermos. Don’t wave."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 1,
+      "speciesIds": [
+        "oncorhynchus-tshawytscha",
+        "oncorhynchus-nerka",
+        "oncorhynchus-kisutch",
+        "oncorhynchus-gorbuscha",
+        "oncorhynchus-keta"
+      ],
+      "locationId": "anchor-point",
+      "zoneId": "nearshore",
+      "when": [
+        [
+          {
+            "type": "weekday",
+            "days": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "month",
+            "months": [
+              6
+            ]
+          }
+        ]
+      ]
+    },
+    "progressText": "A salmon from the skiff off the beach, on a Monday or Thursday in July",
+    "done": [
+      {
+        "say": "A salmon over the roller on an opening day. That’s an opening, near enough."
+      },
+      {
+        "say": "Don’t say anything nice. Help me get her back on the trailer."
+      },
+      {
+        "think": "Her eyes were wet. It was the wind, she told me, twice."
+      }
+    ],
+    "reward": {
+      "coins": 400
+    }
+  },
+  {
+    "id": "rodel-1",
+    "personId": "rodel",
+    "order": 1,
+    "title": "Off shift",
+    "offer": [
+      {
+        "say": "In June the night shift ends at midnight, and outside it’s still light. Nine years I go straight to bed."
+      },
+      {
+        "say": "Catch one fish between midnight and three, in June, so I know what I’m missing."
+      },
+      {
+        "say": "Then I can go to bed and not wonder."
+      }
+    ],
+    "goal": {
+      "type": "catchAny",
+      "count": 1,
+      "regionId": "alaska",
+      "when": [
+        [
+          {
+            "type": "hours",
+            "from": 0,
+            "to": 3
+          },
+          {
+            "type": "month",
+            "months": [
+              5
+            ]
+          }
+        ]
+      ]
+    },
+    "progressText": "Any fish between midnight and 3 a.m. in June",
+    "done": [
+      {
+        "say": "One in the morning, a fish, and the sun just under the mountains. Okay."
+      },
+      {
+        "say": "Now I know."
+      },
+      {
+        "say": "The charter boats say lingcod rise from the kelp on the south shore for a herring. Like a door slamming.",
+        "rumour": "ling-rocks"
+      },
+      {
+        "say": "And chum hit a spoon trolled slow, or a herring. Ugly fish."
+      },
+      {
+        "say": "Good smoked.",
+        "rumour": "chum-spoon"
+      },
+      {
+        "say": "Tomorrow I go to bed anyway. Fourteen hours is fourteen hours."
+      }
+    ],
+    "reward": {
+      "coins": 100,
+      "rumours": [
+        "ling-rocks",
+        "chum-spoon"
+      ]
+    }
+  },
+  {
+    "id": "rodel-2",
+    "personId": "rodel",
+    "order": 2,
+    "title": "Is it white",
+    "offer": [
+      {
+        "say": "Most kings are red inside. One in five, maybe, is white, and you only find out with the knife."
+      },
+      {
+        "say": "Catch kings. Keep them, clean them."
+      },
+      {
+        "say": "When one is white, come and tell me."
+      },
+      {
+        "say": "I want to see it on somebody else’s table, so I know I didn’t dream it."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "oncorhynchus-tshawytscha",
+      "count": 1,
+      "kept": true,
+      "flesh": "white"
+    },
+    "progressText": "A king salmon, kept and cleaned, that turns out white-fleshed",
+    "done": [
+      {
+        "say": "White. Look at that."
+      },
+      {
+        "say": "Like snow inside."
+      },
+      {
+        "say": "I sent my son a picture. He asked why the fish is sick."
+      },
+      {
+        "say": "I said it’s not sick, it’s rare. He said, like you, Papa?"
+      },
+      {
+        "say": "Very funny boy."
+      }
+    ],
+    "reward": {
+      "coins": 250
+    }
+  },
+  {
+    "id": "rodel-3",
+    "personId": "rodel",
+    "order": 3,
+    "title": "The box",
+    "offer": [
+      {
+        "say": "End of the season, I fly home with a box. Frozen fillets, fifty pounds."
+      },
+      {
+        "say": "That’s the pasalubong, the gift from away."
+      },
+      {
+        "say": "Sockeye and halibut, twenty kilos, kept. I pay plant price, which is not much, I know."
+      },
+      {
+        "say": "Then I go. This is my last season."
+      }
+    ],
+    "goal": {
+      "type": "deliverFish",
+      "count": 1,
+      "kg": 20,
+      "speciesIds": [
+        "oncorhynchus-nerka",
+        "hippoglossus-stenolepis"
+      ]
+    },
+    "progressText": "Twenty kilos of kept sockeye and halibut, for Rodel’s box home",
+    "done": [
+      {
+        "say": "Twenty kilos. That’s the box."
+      },
+      {
+        "say": "Ma’am Kit flies Thursday, if the ceiling holds."
+      },
+      {
+        "say": "My mother says the second floor is finished. I’m going to see the stairs."
+      },
+      {
+        "think": "He had said it was his last season, as he said it every season. This time he showed me the ticket."
+      }
+    ],
+    "reward": {
+      "coins": 300
+    }
   }
 ]

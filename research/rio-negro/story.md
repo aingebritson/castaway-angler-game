@@ -83,7 +83,7 @@ Old Gold is the third line, under a line: a fish the raft man only heard of. The
 ## Reason in, reason out
 
 - **In.** The list's third line and Alvarez's river passage: a berth on a freighter to Belém, then the river (thoughts "The list" and "Bearing", package 9).
-- **Out.** Excused while the river is the newest region (decisions entry 101). The faint line on the list stays faint. A letter home to Tobias after Old Gold closes the river's thread.
+- **Out.** Once Old Gold has been hooked, Bené's topic "Rosa's telephone": Rosa photographs the list, the faint fourth line comes up, and the clipping folded behind it shows a fish on a crane under snowy mountains (flag `listFourth`). Joelma's topic "A flight north" then books the ticket (flag `alaskaFlight`), and the Kachemak Bay passage goes on sale at the Casa do Pescador. Leaving thought "A ticket north", once the passage is held. A letter home to Tobias after Old Gold still closes the river's own thread. Written in Alaska plan step 7; until then the river was excused as the newest region (decisions entry 101).
 
 ## What package 10 writes, by person
 

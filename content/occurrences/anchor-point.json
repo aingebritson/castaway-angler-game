@@ -1,0 +1,528 @@
+[
+  {
+    "speciesId": "salvelinus-malma",
+    "locationId": "anchor-point",
+    "zones": [
+      "river-mouth"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.5,
+      1.2,
+      1,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "cutfish": 0.8,
+      "herring": 0.8,
+      "shrimp": 0.8,
+      "worm": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River Dolly Varden, July to October"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai Peninsula fresh waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River open 16 July to 31 October in 2026"
+      }
+    ],
+    "designNotes": "Month by month at Anchor Point is not verified (dossier review)."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "anchor-point",
+    "zones": [
+      "river-mouth"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      1.5,
+      1,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.0,
+      "shrimp": 1.0,
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River coho early August to mid-September"
+      }
+    ],
+    "designNotes": "The run \"anchor-coho\" sets the weight on its days."
+  },
+  {
+    "speciesId": "oncorhynchus-mykiss-steelhead",
+    "locationId": "anchor-point",
+    "zones": [
+      "river-mouth"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.4,
+      1.5,
+      1.5,
+      0,
+      0
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "fly": 1.2,
+      "spoon": 1.0
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River steelhead September to October; catch-and-release"
+      },
+      {
+        "title": "ADF&G (2020): Kenai Peninsula run timing",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/kenrun.pdf",
+        "accessed": "2026-12-07",
+        "supports": "mid-August to early November"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Kenai Peninsula fresh waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf",
+        "accessed": "2026-12-07",
+        "supports": "catch-and-release; the river closes 1 November"
+      }
+    ],
+    "designNotes": "Release-only (species record)."
+  },
+  {
+    "speciesId": "leptocottus-armatus",
+    "locationId": "anchor-point",
+    "zones": [
+      "river-mouth",
+      "anchor-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Leptocottus armatus",
+        "url": "https://www.fishbase.se/summary/Leptocottus-armatus.html",
+        "accessed": "2026-12-07",
+        "supports": "bays and estuaries; enters fresh water"
+      }
+    ]
+  },
+  {
+    "speciesId": "platichthys-stellatus",
+    "locationId": "anchor-point",
+    "zones": [
+      "anchor-beach"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.5,
+      0.8,
+      1,
+      1.2,
+      1.5,
+      1.2,
+      1,
+      0.8,
+      0.4,
+      0.3
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Platichthys stellatus",
+        "url": "https://www.fishbase.se/summary/Platichthys-stellatus.html",
+        "accessed": "2026-12-07",
+        "supports": "very shallow water in summer, deeper in winter"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Platichthys stellatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Platichthys%20stellatus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "21 records in the box"
+      }
+    ]
+  },
+  {
+    "speciesId": "salvelinus-malma",
+    "locationId": "anchor-point",
+    "zones": [
+      "anchor-beach"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0.6,
+      1.2,
+      1.2,
+      1,
+      0.6,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "bead": 1.4,
+      "spoon": 1.2,
+      "fly": 1.1,
+      "cutfish": 0.8,
+      "herring": 0.8,
+      "shrimp": 0.8,
+      "worm": 0.9
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Cook Inlet salt-water Dolly Varden in early summer"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-gorbuscha",
+    "locationId": "anchor-point",
+    "zones": [
+      "anchor-beach",
+      "nearshore"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      1.5,
+      1.2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.0,
+      "herring": 0.7,
+      "cutfish": 0.6
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Cook Inlet salt-water pinks late June to mid-August"
+      }
+    ]
+  },
+  {
+    "speciesId": "hippoglossus-stenolepis",
+    "locationId": "anchor-point",
+    "zones": [
+      "nearshore"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0.3,
+      0.4,
+      0.6,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1,
+      0.7,
+      0.4,
+      0.3
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.5,
+      "octopus": 1.6,
+      "salmonhead": 1.5,
+      "squid": 1.2,
+      "cutfish": 1.1,
+      "livefish": 1.2,
+      "jig": 0.9,
+      "sinker": 1.4
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Wikipedia: Anchor Point, Alaska",
+        "url": "https://en.wikipedia.org/wiki/Anchor_Point,_Alaska",
+        "accessed": "2026-12-07",
+        "supports": "charter operators launch boats from the beach by tractor, May to September (via the dossier)"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "halibut 1 February to 31 December"
+      }
+    ],
+    "designNotes": "Small \"chickens\" nearshore is lore, not sourced; the occurrence uses the species' normal sizes."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "anchor-point",
+    "zones": [
+      "nearshore"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.8,
+      1.5,
+      1,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.0,
+      "shrimp": 1.0,
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.2
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Cook Inlet salt-water coho"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "anchor-point",
+    "zones": [
+      "nearshore"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.8,
+      1,
+      1.2,
+      1.2,
+      1,
+      1,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.5,
+      "flasher": 1.6,
+      "spoon": 1.0,
+      "jig": 0.8,
+      "cutfish": 1.0,
+      "squid": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "south of Bluff Point one king a day in summer; winter fishery in all Cook Inlet salt water"
+      }
+    ],
+    "designNotes": "Gives Marlys's July opening-day errand a third salmon besides pinks and coho."
+  }
+]

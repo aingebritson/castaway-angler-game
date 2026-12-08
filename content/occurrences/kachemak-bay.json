@@ -1,0 +1,1403 @@
+[
+  {
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1.5,
+      1.5,
+      1.5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.5,
+      "flasher": 1.6,
+      "spoon": 1.0,
+      "jig": 0.8,
+      "cutfish": 1.0,
+      "squid": 0.8
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "feeder kings all year, 10 to 50+ lb, trolled"
+      },
+      {
+        "title": "USFWS (2021): Fish of the Week! King salmon of Kachemak Bay (transcript, with ADF&G area staff)",
+        "url": "https://www.fws.gov/sites/default/files/documents/10%20Kachemak%20Bay%20Kings%20Transcript.pdf",
+        "accessed": "2026-12-07",
+        "supports": "herring behind a flasher; winter tournament"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "winter fishery 1 September to 31 March"
+      }
+    ],
+    "designNotes": "The winter fishery months (September to March) are weighted up; the Ghost spawns here."
+  },
+  {
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      1,
+      1.5,
+      1,
+      0.3,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.0,
+      "shrimp": 1.0,
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "coho in the bay in summer"
+      },
+      {
+        "title": "USFWS (2021): Fish of the Week! King salmon of Kachemak Bay (transcript, with ADF&G area staff)",
+        "url": "https://www.fws.gov/sites/default/files/documents/10%20Kachemak%20Bay%20Kings%20Transcript.pdf",
+        "accessed": "2026-12-07",
+        "supports": "no coho or sockeye in winter"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-gorbuscha",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      1.5,
+      1.2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "spoon": 1.4,
+      "fly": 1.0,
+      "flasher": 1.0,
+      "herring": 0.7,
+      "cutfish": 0.6
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Cook Inlet salt-water pinks late June to mid-August"
+      }
+    ]
+  },
+  {
+    "speciesId": "oncorhynchus-keta",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0.3,
+      0,
+      0,
+      0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 0.8,
+      "flasher": 1.2,
+      "spoon": 1.0,
+      "cutfish": 0.6
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "ADF&G (2017): Kachemak Bay and Homer",
+        "url": "https://www.adfg.alaska.gov/static/fishing/pdfs/sport/byarea/southcentral/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "chum in Kachemak Bay"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Oncorhynchus keta",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Oncorhynchus%20keta&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "3 records in the box"
+      }
+    ],
+    "designNotes": "Timing in the bay itself is not sourced; July and August follow the other summer salmon."
+  },
+  {
+    "speciesId": "squalus-suckleyi",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs",
+      "ledge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 0.9,
+      "dusk": 1.2,
+      "night": 1.3
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.3,
+      0.5,
+      1,
+      1.3,
+      1.5,
+      1.5,
+      1.2,
+      0.8,
+      0.5,
+      0.3
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.4,
+      "cutfish": 1.4,
+      "squid": 1.3,
+      "octopus": 0.8,
+      "salmonhead": 1.0,
+      "jig": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Orlov et al. (2012): Scientia Marina, spiny dogfish in the North Pacific",
+        "url": "https://doaj.org/article/7a8b130a0d1b441ca552f684bcadce68",
+        "accessed": "2026-12-07",
+        "supports": "bottom catches larger by day than by night, possibly diel vertical migration (search excerpt)"
+      },
+      {
+        "title": "ADF&G Board of Fisheries 2024 dogfish proposal",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=fisheriesboard.main",
+        "accessed": "2026-12-07",
+        "supports": "numbers have risen rapidly in Cook Inlet and Kachemak Bay (search excerpt, via the dossier)"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Squalus suckleyi",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Squalus%20suckleyi&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "8 records in the box"
+      }
+    ],
+    "designNotes": "Night bias is weak: the only diel source for S. suckleyi is a survey that caught more by day on the bottom, read as rising at night. Summer months from the dossier, low confidence."
+  },
+  {
+    "speciesId": "lamna-ditropis",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.0,
+      "salmonhead": 1.2,
+      "flasher": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Homer News (26 February 2015): What big teeth you have",
+        "url": "https://homernews.com/?p=10011",
+        "accessed": "2026-12-07",
+        "supports": "a Homer charter captain hooked a salmon shark; no place or season"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "sharks other than dogfish one a day, two a year"
+      }
+    ],
+    "designNotes": "Season unknown (the one local report is dated February), so the months are flat."
+  },
+  {
+    "speciesId": "hippoglossus-stenolepis",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0.3,
+      0.4,
+      0.6,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1,
+      0.7,
+      0.4,
+      0.3
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.5,
+      "octopus": 1.6,
+      "salmonhead": 1.5,
+      "squid": 1.2,
+      "cutfish": 1.1,
+      "livefish": 1.2,
+      "jig": 0.9,
+      "sinker": 1.4
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "halibut at 50-200 ft near drop-offs and pinnacles; herring, octopus, squid, salmon heads; 8-32 oz weights"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "season 1 February to 31 December"
+      },
+      {
+        "title": "NOAA Fisheries: Pacific halibut",
+        "url": "https://www.fisheries.noaa.gov/species/pacific-halibut",
+        "accessed": "2026-12-07",
+        "supports": "adults offshore to spawn in winter"
+      }
+    ],
+    "designNotes": "January is 0 (closed). Winter months low (most adults offshore), summer high. The Hatch Cover spawns here."
+  },
+  {
+    "speciesId": "gadus-macrocephalus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Pacific cod in the Kachemak Bay area"
+      },
+      {
+        "title": "FishBase: Gadus macrocephalus",
+        "url": "https://www.fishbase.se/summary/Gadus-macrocephalus.html",
+        "accessed": "2026-12-07",
+        "supports": "deeper water to spawn from late summer to midwinter, inshore to 30-60 m after"
+      }
+    ],
+    "designNotes": "Year-round presence in the bay is not stated outright by any source (dossier review)."
+  },
+  {
+    "speciesId": "gadus-chalcogrammus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Gadus chalcogrammus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gadus%20chalcogrammus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "54 records in the box"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pollock at the Spit tip, spring to fall"
+      }
+    ],
+    "designNotes": "No night bias: FishBase's vertical migration takes pollock off the bottom at night, which a bottom bait would miss as often as meet."
+  },
+  {
+    "speciesId": "atheresthes-stomias",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.4,
+      0.4,
+      0.4,
+      0.7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.7,
+      0.4
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Atheresthes stomias",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Atheresthes%20stomias&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "5 records in the box (2 inside the bay, 1957-58)"
+      },
+      {
+        "title": "NOAA Fisheries: Arrowtooth flounder",
+        "url": "https://www.fisheries.noaa.gov/species/arrowtooth-flounder",
+        "accessed": "2026-12-07",
+        "supports": "winter spawning over the slope"
+      }
+    ]
+  },
+  {
+    "speciesId": "beringraja-binoculata",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.3,
+      0.3,
+      0.3,
+      0.5,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.5,
+      0.3
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "herring": 1.5,
+      "octopus": 1.6,
+      "salmonhead": 1.5,
+      "squid": 1.2,
+      "cutfish": 1.1,
+      "livefish": 1.2,
+      "jig": 0.3,
+      "sinker": 1.4
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "iNaturalist via GBIF: big skate near Homer",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Beringraja%20binoculata&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "7 records in Kachemak Bay, June to September"
+      }
+    ],
+    "designNotes": "A sport-catch source near Homer is still to find; summer months follow the iNaturalist records."
+  },
+  {
+    "speciesId": "hemilepidotus-hemilepidotus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge",
+      "south-shore"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hemilepidotus hemilepidotus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hemilepidotus%20hemilepidotus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "42 records in the box"
+      },
+      {
+        "title": "FishBase: Hemilepidotus hemilepidotus",
+        "url": "https://www.fishbase.se/summary/Hemilepidotus-hemilepidotus.html",
+        "accessed": "2026-12-07",
+        "supports": "rocky areas, intertidal to 275 m"
+      }
+    ]
+  },
+  {
+    "speciesId": "myoxocephalus-polyacanthocephalus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Myoxocephalus polyacanthocephalus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Myoxocephalus%20polyacanthocephalus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "52 records in the box"
+      }
+    ]
+  },
+  {
+    "speciesId": "lepidopsetta-bilineata",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "ledge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Lepidopsetta bilineata",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lepidopsetta%20bilineata&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "11 records in the box"
+      },
+      {
+        "title": "FishBase: Lepidopsetta bilineata",
+        "url": "https://www.fishbase.se/summary/Lepidopsetta-bilineata.html",
+        "accessed": "2026-12-07",
+        "supports": "sand and gravel to 339 m"
+      }
+    ]
+  },
+  {
+    "speciesId": "sebastes-melanops",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "south-shore"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.2,
+      "cutfish": 1.1,
+      "squid": 1.0,
+      "jig": 1.5,
+      "spoon": 1.2,
+      "fly": 1.0
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "black rockfish the most common rockfish in Kachemak Bay"
+      }
+    ]
+  },
+  {
+    "speciesId": "sebastes-variabilis",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "south-shore"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.2,
+      "cutfish": 1.1,
+      "squid": 1.0,
+      "jig": 1.5,
+      "spoon": 1.2,
+      "fly": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "dusky rockfish outside Point Pogibshi"
+      }
+    ],
+    "designNotes": "The south shore stands for the rocky outer bay here."
+  },
+  {
+    "speciesId": "sebastes-ruberrimus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "south-shore"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "octopus": 1.2,
+      "squid": 1.2,
+      "cutfish": 1.2,
+      "jig": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "yelloweye outside Pogibshi; deepwater release"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "no yelloweye retention 1 April to 30 June"
+      }
+    ],
+    "designNotes": "Present all year; the April to June no-retention rule is a keep rule, not a closure, and the schema has no month-by-month release yet."
+  },
+  {
+    "speciesId": "ophiodon-elongatus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "south-shore"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.2,
+      1.2,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "octopus": 1.3,
+      "livefish": 1.5,
+      "cutfish": 1.2,
+      "jig": 1.4,
+      "salmonhead": 1.0
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, Cook Inlet and Kachemak Bay salt waters",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_cookinlet_kachemakbay_saltwater.pdf",
+        "accessed": "2026-12-07",
+        "supports": "lingcod 1 July to 31 December, one a day, 35 in minimum"
+      },
+      {
+        "title": "FishingBooker: Kachemak Bay lingcod",
+        "url": "https://fishingbooker.com/fish/lingcod/us/kachemak-bay",
+        "accessed": "2026-12-07",
+        "supports": "lingcod fished in Kachemak Bay (search excerpt; guide marketing)"
+      }
+    ],
+    "designNotes": "Closed January to June (0). Fish under 35 in (89 cm) must go back; the schema has a keep-max but no keep-min, so step 7 decides (minCm 89 here would hide the smaller fish)."
+  },
+  {
+    "speciesId": "hexagrammos-decagrammus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "south-shore"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "worm": 1.2,
+      "cutfish": 1.1,
+      "herring": 1.1,
+      "squid": 1.0,
+      "crustacean": 1.2,
+      "jig": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Hexagrammos decagrammus",
+        "url": "https://www.fishbase.se/summary/Hexagrammos-decagrammus.html",
+        "accessed": "2026-12-07",
+        "supports": "rocky inshore areas, common on kelp beds"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hexagrammos decagrammus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Hexagrammos%20decagrammus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "9 records in the box"
+      }
+    ]
+  },
+  {
+    "speciesId": "gadus-macrocephalus",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "south-shore"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "herring": 1.3,
+      "cutfish": 1.2,
+      "squid": 1.2,
+      "shrimp": 1.0,
+      "octopus": 1.0,
+      "jig": 1.2,
+      "sinker": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Pacific cod in the bay"
+      }
+    ]
+  },
+  {
+    "speciesId": "chionoecetes-bairdi",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "crab-ground"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1.5,
+      1.2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1.5,
+      1.5
+    ],
+    "methods": [
+      "trap"
+    ],
+    "affinity": {
+      "trap": 1.5,
+      "herring": 1.4,
+      "cutfish": 1.3,
+      "squid": 1.2,
+      "salmonhead": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Tanner crab 1 October to 28 February, permit"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Tanner crab most common in the deepest water of the bay"
+      }
+    ],
+    "designNotes": "Open every October to February in the game; the real season opens only when the survey allows (fishing design section 8)."
+  },
+  {
+    "speciesId": "enteroctopus-dofleini",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "crab-ground"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "trap"
+    ],
+    "affinity": {
+      "trap": 1.0,
+      "crab": 1.5,
+      "herring": 1.0,
+      "cutfish": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "octopus open all year, no limits"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Enteroctopus dofleini",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Enteroctopus%20dofleini&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "82 records in the box"
+      }
+    ]
+  },
+  {
+    "speciesId": "metacarcinus-magister",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "crab-ground"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "trap"
+    ],
+    "affinity": {
+      "trap": 1.0,
+      "herring": 1.2,
+      "cutfish": 1.2,
+      "squid": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, shellfish (pp. 81-84)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_shellfish.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Dungeness closed to sport and personal use"
+      },
+      {
+        "title": "KBBI (2025): Dungeness crab subsistence fishery opens in Cook Inlet",
+        "url": "https://www.kbbi.org/local-news/2025-07-02/dungeness-crab-subsistence-fishery-opens-in-cook-inlet",
+        "accessed": "2026-12-07",
+        "supports": "Dungeness showing up as bycatch in Tanner pots (search excerpt)"
+      }
+    ],
+    "designNotes": "Release-only (species record)."
+  },
+  {
+    "speciesId": "megaptera-novaeangliae",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0
+    },
+    "monthMod": [
+      0,
+      0,
+      0,
+      0.3,
+      1,
+      1.5,
+      1.5,
+      1.2,
+      0.8,
+      0.2,
+      0,
+      0
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Humpback whale",
+        "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+        "accessed": "2026-12-07",
+        "supports": "up to about 60 ft and 40 tons; krill and small fish; bubble-net feeding; ESA status by population"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "humpback whales residents or frequent visitors of the bay"
+      }
+    ],
+    "designNotes": "Sighting only."
+  },
+  {
+    "speciesId": "orcinus-orca",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0
+    },
+    "monthMod": [
+      0.2,
+      0.2,
+      0.2,
+      0.4,
+      0.8,
+      1,
+      1,
+      1,
+      0.6,
+      0.3,
+      0.2,
+      0.2
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "NOAA Fisheries: Killer whale",
+        "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+        "accessed": "2026-12-07",
+        "supports": "up to 32 ft; residents eat fish, transients mammals; pods; coordinated hunting"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "orca whales residents or frequent visitors of the bay"
+      }
+    ],
+    "designNotes": "Sighting only."
+  },
+  {
+    "speciesId": "enhydra-lutris",
+    "locationId": "kachemak-bay",
+    "zones": [
+      "bluffs"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0.2
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "ADF&G: Sea otter species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=seaotter.main",
+        "accessed": "2026-12-07",
+        "supports": "up to 5 ft; 50-100 lb; urchins, crabs, clams; tools; dense fur; southwest stock threatened"
+      },
+      {
+        "title": "GBIF occurrences, Kachemak Bay to Kenai box: Enhydra lutris",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Enhydra%20lutris&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
+        "accessed": "2026-12-07",
+        "supports": "1,278 records in the box, all months"
+      }
+    ],
+    "designNotes": "Sighting only."
+  }
+]

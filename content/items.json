@@ -926,5 +926,192 @@
     "desc": "A dented tobacco tin from Tobias’s shirt pocket. Inside, one folded sheet in a hand that crosses its sevens.",
     "visualNotes": "A small flat oval tobacco tin, dented and rubbed bare at the corners, its paint worn to a faint red and gold, the lid slightly open on a folded, soft-edged sheet of paper.",
     "reads": "list"
+  },
+  {
+    "id": "herring",
+    "name": "Frozen herring",
+    "kind": "bait",
+    "glyph": "🐟",
+    "desc": "A whole herring, frozen in a block of twelve. Kings, halibut and nearly everything else in the bay will take one.",
+    "visualNotes": "A slim silver Pacific herring, frost on its scales, from a cardboard flat of frozen bait.",
+    "bait": {
+      "tags": [
+        "herring",
+        "cutfish"
+      ],
+      "sizeShift": 0.35
+    },
+    "value": 1
+  },
+  {
+    "id": "octopus-bait",
+    "name": "Octopus",
+    "kind": "bait",
+    "glyph": "🐙",
+    "desc": "A whole small octopus, frozen. Big bait for big halibut: the little fish can't get it off the hook.",
+    "visualNotes": "A whole small frozen octopus, pale pink-brown, curled on itself, in a clear bait bag.",
+    "bait": {
+      "tags": [
+        "octopus"
+      ],
+      "sizeShift": 0.9
+    },
+    "value": 2
+  },
+  {
+    "id": "salmon-head",
+    "name": "Salmon head",
+    "kind": "bait",
+    "glyph": "🐟",
+    "desc": "The head off a salmon you cleaned. Halibut come a long way for the smell of one.",
+    "visualNotes": "The head and collar of a salmon, cut cleanly behind the gills, silver and red, on a big circle hook.",
+    "bait": {
+      "tags": [
+        "salmonhead"
+      ],
+      "sizeShift": 0.9
+    }
+  },
+  {
+    "id": "bead",
+    "name": "Bead",
+    "kind": "lure",
+    "glyph": "🔴",
+    "desc": "A plastic bead the colour of a salmon egg, pegged above a bare hook. Kenai rainbows live on eggs in the fall.",
+    "visualNotes": "A single translucent orange-pink plastic bead, the size of a salmon egg, pegged on the line above a small bare hook.",
+    "lure": {
+      "type": "bead",
+      "speedBand": [
+        0.12,
+        0.4
+      ],
+      "sizeShift": 0
+    }
+  },
+  {
+    "id": "salmon-fly",
+    "name": "Salmon fly",
+    "kind": "lure",
+    "glyph": "🪰",
+    "desc": "A sparse, bright fly on a heavy hook. Drifted low through the run, it finds sockeye that never meant to bite.",
+    "visualNotes": "A sparse salmon fly tied with a few strands of bright pink and green on a heavy black hook, with a small weight above it.",
+    "lure": {
+      "type": "fly",
+      "speedBand": [
+        0.18,
+        0.48
+      ],
+      "sizeShift": -0.1
+    }
+  },
+  {
+    "id": "flasher",
+    "name": "Flasher",
+    "kind": "lure",
+    "glyph": "🪩",
+    "desc": "A long chrome blade that rolls on the troll and a hoochie behind it. Kings come to the flash.",
+    "visualNotes": "A long rectangular chrome trolling flasher with a pink plastic squid hoochie on a leader behind it.",
+    "lure": {
+      "type": "flasher",
+      "speedBand": [
+        0.4,
+        0.72
+      ],
+      "sizeShift": 0.5
+    }
+  },
+  {
+    "id": "halibut-weight",
+    "name": "Halibut weight",
+    "kind": "sinker",
+    "glyph": "⚓",
+    "desc": "Two pounds of lead on a spreader bar. Holds the bait on the bottom when the tide runs, where the halibut are.",
+    "visualNotes": "A heavy cannonball-shaped lead weight on a wire spreader bar, with a swivel and a leader.",
+    "sinker": {
+      "rangeBonus": 0.01
+    }
+  },
+  {
+    "id": "ice-auger",
+    "name": "Ice auger",
+    "kind": "tool",
+    "glyph": "🪛",
+    "desc": "A hand auger with a blade like a corkscrew. Six inches of hole through the lake ice, and your arms for a week.",
+    "visualNotes": "A hand-cranked ice auger: a long steel spiral blade with a cutting head, a crank handle at the top, red paint worn off."
+  },
+  {
+    "id": "bay-skiff",
+    "name": "Skiff",
+    "kind": "boat",
+    "glyph": "🚤",
+    "desc": "An eighteen-foot aluminium skiff with an outboard that starts on the third pull. The bay, the bluffs and the ledge.",
+    "visualNotes": "An 18-foot welded aluminium skiff, dented and dull grey, with a small console, a 50 hp outboard and two rod holders.",
+    "boat": {
+      "tier": 1,
+      "waters": [
+        "alaska"
+      ]
+    }
+  },
+  {
+    "id": "drift-boat",
+    "name": "Drift boat",
+    "kind": "boat",
+    "glyph": "🛶",
+    "desc": "A high-sided wooden drift boat with oars and no motor, on a trailer. The Kenai, from the lake down.",
+    "visualNotes": "A McKenzie-style drift boat: high flared sides, pointed bow and stern, varnished wood with green paint, long oars, on a road trailer.",
+    "boat": {
+      "tier": 1,
+      "waters": [
+        "alaska"
+      ]
+    }
+  },
+  {
+    "id": "marlys-skiff",
+    "name": "Marlys’s skiff",
+    "kind": "boat",
+    "glyph": "🚣",
+    "desc": "A set-net skiff, heavy and flat, with a roller on the bow for picking net. Lent, not given, and she wants it back clean.",
+    "visualNotes": "A heavy open aluminium set-net skiff, scuffed, with a wide flat bow and a net roller, on a rusty trailer with flat tyres pumped up.",
+    "boat": {
+      "tier": 1,
+      "waters": [
+        "alaska"
+      ]
+    }
+  },
+  {
+    "id": "seine-twine",
+    "name": "Seine twine",
+    "kind": "material",
+    "glyph": "🧵",
+    "desc": "A spool of tarred twine for mending seine mesh, and a plastic needle already loaded.",
+    "visualNotes": "A spool of black tarred net twine with a green plastic netting needle loaded with twine.",
+    "value": 2
+  },
+  {
+    "id": "mended-seine",
+    "name": "Mended beach seine",
+    "kind": "goods",
+    "glyph": "🥅",
+    "desc": "Marlys’s beach seine, every hole closed. Ready for an opening.",
+    "visualNotes": "A long green beach seine net bundled on a plywood rack, with white cork floats along the top and lead line along the bottom, freshly mended in black twine."
+  },
+  {
+    "id": "alaska-passage",
+    "name": "Ticket north",
+    "kind": "chart",
+    "glyph": "🎫",
+    "desc": "Manaus to Anchorage by way of three airports, then a seat in a small plane down the Kenai Peninsula to Homer. Good both ways.",
+    "visualNotes": "A printed airline itinerary folded in three, with a handwritten note clipped to it giving a bush pilot's phone number and the word HOMER underlined."
+  },
+  {
+    "id": "hooligan-net",
+    "name": "Hooligan net",
+    "kind": "tool",
+    "glyph": "🥅",
+    "desc": "A long-handled dip net with fine mesh. Swept through the current off the bank in spring, it comes up with hooligan.",
+    "visualNotes": "A long aluminium-handled dip net with a round hoop and a deep bag of fine green mesh."
   }
 ]
