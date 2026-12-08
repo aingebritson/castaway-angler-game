@@ -132,3 +132,48 @@ Accessed 7 December 2026. "Read" means the document's text was read (PDFs were d
 - Brian Venua (14 June 2023). [Kodiak Filipino American Association brings back in-person celebration](https://www.kmxt.org/news/2023-06-14/kodiak-filipino-american-association-brings-back-in-person-celebration-for-filipino-independence-day). KMXT (read by a fetch agent).
 - The North Star Catholic (reprinted from Catholic Anchor; date unclear, archived December 2019). [Parish profiles: Saint Mary's](https://northstarcatholic.org/parish-profiles-saint-marys/) (read by a fetch agent).
 - Alaska's News Source (5 October 2026). [Fairbanks hosts first statewide Filipino leadership convening](https://alaskasnewssource.com/2026/10/05/fairbanks-hosts-first-statewide-filipino-leadership-convening/) (search excerpt).
+
+## Research step 4: species, occurrences and runs (added 7 December 2026)
+
+The records in `research/alaska/records/` carry their own sources, each with what it supports. These are the ones step 4 added; the ADF&G guides and regulations above are reused.
+
+### Counts and runs
+
+- ADF&G Division of Sport Fish. Fish Counts: [Kenai River late-run sockeye, river mile 19](https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=40&SpeciesID=420) and [Kenai River early-run king salmon, large fish, river mile 14](https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=72&SpeciesID=411) (read, 2023–2026; 2026 preliminary). Highest days and season totals in the fishing design, section 1. The late-run king page refused automated reading.
+- MGF Alaska (2025). [Kenai River late-run king salmon just meet recovery goal](https://mgfalaska.com/?p=18114) (search excerpt): the 2025 late-run sonar total, 15,015 large kings. A guide site; used only to derive the late-run peak.
+- ADF&G (2022). [Fishing the Russian River](https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Russian_River_2022.pdf) (read): sockeye travel very close to shore.
+- Alaska Public Media (22 July 2016). [Anglers get more chance at Kenai sockeye](https://alaskapublic.org/news/2016-07-22/anglers-get-more-chance-at-kenai-sockeye) (read): ADF&G staff, sockeye hug the shoreline in dirty water.
+- ADF&G. [Shore-based fishing around Homer, Alaska](https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf) (read): the Spit's tip, Mud Bay, the outer beach and the Fishing Hole by species and season; bottom fish "spring – fall"; feeder kings all year; best lagoon fishing around high tide.
+- City of Homer. [Fishing lagoon](https://www.cityofhomer-ak.gov/recreation/fishing-lagoon) (read): kings mid-May to early July; coho in an early and a late run, mid-July to mid-September.
+- City of Homer, Port and Harbor (4 August 2009). [Memorandum 09-102, Fishing Lagoon Improvements](https://www.cityofhomer-ak.gov/sites/default/files/archives/clerk/memo09102.htm) (read): armour rock on the entrance groyne, riprap on the berm, the man-made lagoon of about five acres.
+- Peninsula Clarion. [Hunting for hooligan](https://www.peninsulaclarion.com/news/hunting-for-hooligan/) (search excerpt): the Kenai's hooligan dip-netting, mostly May.
+
+### White kings
+
+- Homer News (27 March 2019). [Eagle River woman is first to win Winter King Salmon Tournament](https://www.homernews.com/?p=26677) (read): 37 white kings of 180 weighed (21%).
+- Homer News (30 March 2017). [Johnson wins Winter King with 25.65-pound beauty](https://www.homernews.com/?p=8193) (read): 27 white kings among the tournament's catch (about 20–25%).
+- USFWS (2021), the Kachemak Bay kings transcript above: white kings caught occasionally around Homer; most Cook Inlet kings are red-fleshed.
+
+### Set nets and seines
+
+- [5 AAC 21.200, Fishing districts, subdistricts, and sections](https://www.law.cornell.edu/regulations/alaska/5-AAC-21.200) (read, Cornell LII): the Upper Subdistrict ends at the Ninilchik small boat harbour; the Anchor Point Section is in the Lower Subdistrict.
+- [5 AAC 21.320, Weekly fishing periods](https://www.law.cornell.edu/regulations/alaska/5-AAC-21.320) (read, Cornell LII): Upper Subdistrict set gillnets 7 a.m. to 7 p.m. Monday and Thursday.
+- Alaska Board of Fisheries (2026). [Regulations adopted at the 1 May 2026 special meeting](https://www.adfg.alaska.gov/static/regulations/fishregulations/pdfs/061726_regs_bof_meeting.pdf) (read): 5 AAC 21.382(g) and (n), set beach seines for S04H permit holders, 20 June to 31 July, above a 14,250 large-king forecast; commissioner's permits below it.
+- KBBI (5 May 2026). [Board of Fish swaps commercial setnets for seines in Kenai king stock of concern plan](https://www.kbbi.org/2026-05-05/board-of-fish-swaps-commercial-setnets-for-seines-in-kenai-king-stock-of-concern-plan) and KBBI (13 May 2026). [State won't offer experimental seine permits to setnetters this year](https://www.kbbi.org/2026-05-13/state-wont-offer-experimental-seine-permits-to-setnetters-this-year) (search excerpts); SeafoodSource, [ADF&G reverses decision to replace traditional set gillnets in Kenai](https://www.seafoodsource.com/news/processing-equipment/adf-g-reverses-decision-to-replace-traditional-set-gillnets-in-kenai) (search excerpt): no seine permits and no seine fishery in 2026.
+
+### Structure on the Kenai (low confidence)
+
+- Alaska Department of Natural Resources (1997). [Kenai River Comprehensive Management Plan](https://dnr.alaska.gov/parks/plans/krsmapln/krsma_1997_complete.pdf) (search excerpt): streamside debris and undercut banks as fish cover.
+- Exxon Valdez Oil Spill Trustee Council. [Kenai Peninsula streambank rehabilitation and protection project](https://evostc.state.ak.us/media/8551/kenai-peninsula-streambank-rehabilitation-and-protection-project_260602.pdf) (search excerpt): cabled spruce and rootwads on Kenai banks.
+
+### Species, weights and behaviour
+
+- FishBase and SeaLifeBase species summaries and length-weight tables for every fish and creature in `species.json` (read; links in each record). Each record's source says which length-weight set was used and how far it falls from FishBase's largest weight or a record.
+- International Pacific Halibut Commission. [Length–net weight relationship](https://www.iphc.int/?p=1699) (search excerpt of the calculator page and annual report): the halibut's weight from length, used for the record.
+- IGFA. [20 enduring IGFA world records](https://igfa.org/?p=79022) (search excerpt): the all-tackle halibut, 459 lb (208.2 kg), Dutch Harbor 1996.
+- GBIF occurrence searches in a box from Kachemak Bay to the Kenai (59.2–60.8°N, 152.4–150.0°W) (read; one link per species in its records): presence and month counts.
+- Orlov et al. (2012). [Spiny dogfish in the North Pacific, *Scientia Marina*](https://doaj.org/article/7a8b130a0d1b441ca552f684bcadce68) (search excerpt): bottom catches larger by day; the only diel source for *Squalus suckleyi*.
+- ADF&G species pages: [burbot](https://www.adfg.alaska.gov/index.cfm?adfg=burbot.main) (feeding mostly at night), [Tanner crab](https://www.adfg.alaska.gov/index.cfm?adfg=tannercrab.main), [giant Pacific octopus](https://www.adfg.alaska.gov/index.cfm?adfg=giantpacificoctopus.main), [sea otter](https://www.adfg.alaska.gov/index.cfm?adfg=seaotter.main), [brown bear](https://www.adfg.alaska.gov/index.cfm?adfg=brownbear.main) (read).
+- NOAA Fisheries species pages: [Pacific halibut](https://www.fisheries.noaa.gov/species/pacific-halibut), [arrowtooth flounder](https://www.fisheries.noaa.gov/species/arrowtooth-flounder), [beluga](https://www.fisheries.noaa.gov/species/beluga-whale), [humpback](https://www.fisheries.noaa.gov/species/humpback-whale), [killer whale](https://www.fisheries.noaa.gov/species/killer-whale), [harbor seal](https://www.fisheries.noaa.gov/species/harbor-seal) (read or search excerpt, as each record says).
+- Homer News (9 June 2021). [Reeling 'Em In](https://www.homernews.com/?p=38288) (read): harbour seals working the lagoon during the king run. Homer News (30 July 2015). [Summertime spots to see the Spit's wild things](https://homernews.com/?p=17906) (read): seals in the harbour. Homer News (26 February 2015). [What big teeth you have](https://homernews.com/?p=10011) (read): a salmon shark hooked by a Homer charter.
+- Wikipedia: [Brown bear](https://en.wikipedia.org/wiki/Brown_bear) (length only; accessed "pending-review" in its record).

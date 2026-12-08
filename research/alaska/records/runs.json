@@ -1,0 +1,323 @@
+[
+  {
+    "id": "kenai-kings-early",
+    "name": "early-run kings",
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river",
+      "upper-river"
+    ],
+    "start": "05-15",
+    "peak": "06-15",
+    "end": "06-30",
+    "height": 1,
+    "count": {
+      "peak": 130,
+      "label": "large kings",
+      "slot": "kings"
+    },
+    "fishable": false,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "early run enters mid-May, peaks mid-June, over by the end of June"
+      },
+      {
+        "title": "ADF&G Fish Counts: Kenai River early-run king salmon (river mile 14, large kings over 34 in)",
+        "url": "https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=72&SpeciesID=411",
+        "accessed": "2026-12-07",
+        "supports": "highest days 170 (13 June 2023), 102 (14 June 2024), 172 (13 June 2025), 114 (14 June 2026, preliminary); totals 1,975, 1,365, 2,541, 1,499 (2023-2026); daily figures for 2023-25 are differences of the cumulative column"
+      },
+      {
+        "title": "ADF&G EO 2-KS-1-8-26: Kenai early-run kings closed",
+        "url": "https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/EO%202-KS-1-8-26%20Kenai%20ER%20Kings%20Closed.pdf",
+        "accessed": "2026-12-07",
+        "supports": "closed to all fishing in 2026, catch-and-release included (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "kenai-kings-late",
+    "name": "late-run kings",
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river",
+      "upper-river"
+    ],
+    "start": "07-01",
+    "peak": "07-22",
+    "end": "08-15",
+    "height": 1,
+    "count": {
+      "peak": 650,
+      "label": "large kings",
+      "slot": "kings"
+    },
+    "fishable": false,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "late run enters early July, best mid to late July"
+      },
+      {
+        "title": "MGF Alaska: Kenai River late-run king salmon just meet recovery goal",
+        "url": "https://mgfalaska.com/?p=18114",
+        "accessed": "2026-12-07",
+        "supports": "the 2025 late run's cumulative sonar estimate was 15,015 large kings on the last counting day (guide site; search excerpt)"
+      },
+      {
+        "title": "ADF&G EO 2-KS-1-7-26: Kenai late-run kings closed",
+        "url": "https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/EO%202-KS-1-7-26%20Kenai%20LR%20Kings%20Closed.pdf",
+        "accessed": "2026-12-07",
+        "supports": "closed to all fishing in 2026; goal 14,250-30,000 large fish; forecast 12,718 (search excerpt)"
+      }
+    ]
+  },
+  {
+    "id": "kenai-sockeye",
+    "name": "late-run sockeye",
+    "speciesId": "oncorhynchus-nerka",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river"
+    ],
+    "start": "07-05",
+    "peak": "07-25",
+    "end": "08-25",
+    "height": 3,
+    "count": {
+      "peak": 120000,
+      "label": "sockeye",
+      "slot": "reds"
+    },
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "late run enters early July, peaks late July, done by late August"
+      },
+      {
+        "title": "ADF&G Fish Counts: Kenai River late-run sockeye (river mile 19)",
+        "url": "https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=40&SpeciesID=420",
+        "accessed": "2026-12-07",
+        "supports": "highest days 195,029 (26 July 2023), 191,328 (17 July 2024), 249,944 (27 July 2025), 171,844 (24 July 2026, preliminary); days over 20,000: 43, 30, 44, 8; days over 50,000: 12, 12, 27, 5; daily figures for 2023-25 are differences of the cumulative column"
+      }
+    ]
+  },
+  {
+    "id": "kenai-coho",
+    "name": "Kenai coho",
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river",
+      "upper-river"
+    ],
+    "start": "07-25",
+    "peak": "08-20",
+    "end": "10-15",
+    "height": 3,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "coho arrive late July, most early to mid-August, through early October"
+      }
+    ]
+  },
+  {
+    "id": "kenai-pinks",
+    "name": "Kenai pinks",
+    "speciesId": "oncorhynchus-gorbuscha",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river",
+      "middle-river"
+    ],
+    "start": "07-15",
+    "peak": "08-10",
+    "end": "08-31",
+    "height": 3,
+    "oddYears": 0.25,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Fishing the Kenai River",
+        "url": "https://adfg.alaska.gov/Static-sf/Region2/pdfpubs/Fishing_the_Kenai_River_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "pinks mid-July through August; highest on even-numbered years"
+      }
+    ]
+  },
+  {
+    "id": "kenai-hooligan",
+    "name": "hooligan",
+    "speciesId": "thaleichthys-pacificus",
+    "locationId": "kenai-river",
+    "zones": [
+      "lower-river"
+    ],
+    "start": "04-10",
+    "peak": "05-15",
+    "end": "06-10",
+    "height": 3,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "Peninsula Clarion: Hunting for hooligan",
+        "url": "https://www.peninsulaclarion.com/news/hunting-for-hooligan/",
+        "accessed": "2026-12-07",
+        "supports": "the Kenai's hooligan run, mostly in May (search excerpt)"
+      },
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "eulachon on the Kenai, April to June"
+      }
+    ]
+  },
+  {
+    "id": "fishing-hole-kings",
+    "name": "Fishing Hole kings",
+    "speciesId": "oncorhynchus-tshawytscha",
+    "locationId": "the-spit",
+    "zones": [
+      "fishing-hole"
+    ],
+    "start": "05-15",
+    "peak": "06-15",
+    "end": "07-05",
+    "height": 3,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Chinook mid-May to early July"
+      },
+      {
+        "title": "ADF&G (2024): Fishing in the Kachemak Bay area",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/kachemakbay.pdf",
+        "accessed": "2026-12-07",
+        "supports": "show mid-May, peak mid-June, gone by early July"
+      }
+    ]
+  },
+  {
+    "id": "fishing-hole-coho",
+    "name": "Fishing Hole coho",
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "the-spit",
+    "zones": [
+      "fishing-hole"
+    ],
+    "start": "07-15",
+    "peak": "08-15",
+    "end": "09-15",
+    "height": 3,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "coho mid-July to mid-August"
+      },
+      {
+        "title": "City of Homer: Fishing lagoon",
+        "url": "https://www.cityofhomer-ak.gov/recreation/fishing-lagoon",
+        "accessed": "2026-12-07",
+        "supports": "early run mid-July to early August; late run early August to mid-September"
+      }
+    ]
+  },
+  {
+    "id": "spit-pinks",
+    "name": "Spit pinks",
+    "speciesId": "oncorhynchus-gorbuscha",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "start": "06-25",
+    "peak": "07-20",
+    "end": "08-15",
+    "height": 3,
+    "oddYears": 0.25,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Spit and south-shore pinks late June to mid-August"
+      },
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Mud Bay pinks mid-July to late August"
+      }
+    ]
+  },
+  {
+    "id": "spit-dollies",
+    "name": "sea-run Dollies",
+    "speciesId": "salvelinus-malma",
+    "locationId": "the-spit",
+    "zones": [
+      "spit-beach"
+    ],
+    "start": "05-15",
+    "peak": "06-15",
+    "end": "07-15",
+    "height": 2,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G: Shore-based fishing around Homer, Alaska",
+        "url": "https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Dolly Varden mid-May to mid-July along the outer beach"
+      }
+    ]
+  },
+  {
+    "id": "anchor-coho",
+    "name": "Anchor River coho",
+    "speciesId": "oncorhynchus-kisutch",
+    "locationId": "anchor-point",
+    "zones": [
+      "river-mouth"
+    ],
+    "start": "08-01",
+    "peak": "08-20",
+    "end": "09-15",
+    "height": 3,
+    "fishable": true,
+    "sources": [
+      {
+        "title": "ADF&G (2022): Kenai Peninsula area run timing",
+        "url": "https://www.adfg.alaska.gov/Static-sf/Region2/pdfpubs/Kenai_Peninsula_Area_2022.pdf",
+        "accessed": "2026-12-07",
+        "supports": "Anchor River coho early August to mid-September"
+      }
+    ]
+  }
+]

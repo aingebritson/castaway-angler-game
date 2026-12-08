@@ -52,9 +52,9 @@ Dates are the dossier's run table (ADF&G 2022 timing sheet and guides). Count fi
 
 | Run | Species | Where | Start · peak · end | Count at the peak | Fishable |
 | --- | --- | --- | --- | --- | --- |
-| Kenai kings, early | King | River: all zones | 15 May · 15 Jun · 30 Jun | about 150 large kings a day (to source) | No |
-| Kenai kings, late | King | River: all zones | 1 Jul · 22 Jul · 15 Aug | about 900 a day (to source) | No |
-| Kenai sockeye | Sockeye | River: lower and middle | 5 Jul · 25 Jul · 25 Aug | about 60,000 a day, so over 20,000 on most days of the last two weeks of July (the dossier: ">20,000 a day at a good peak"; to check) | Yes |
+| Kenai kings, early | King | River: all zones | 15 May · 15 Jun · 30 Jun | 130 large kings a day (step 4) | No |
+| Kenai kings, late | King | River: all zones | 1 Jul · 22 Jul · 15 Aug | 650 a day (step 4, derived) | No |
+| Kenai sockeye | Sockeye | River: lower and middle | 5 Jul · 25 Jul · 25 Aug | 120,000 a day (step 4) | Yes |
 | Kenai coho | Coho | River: all zones | 25 Jul · 20 Aug · 15 Oct | none (not counted by sonar) | Yes |
 | Kenai pinks | Pink | River: lower and middle | 15 Jul · 10 Aug · 31 Aug | none | Yes, by parity |
 | Hooligan | Eulachon | River: lower (net) | 10 Apr · 15 May · 10 Jun | none | Yes |
@@ -63,6 +63,11 @@ Dates are the dossier's run table (ADF&G 2022 timing sheet and guides). Count fi
 | Spit pinks | Pink | Spit: the beach | 25 Jun · 20 Jul · 15 Aug | none | Yes, by parity |
 | Sea-run Dollies | Dolly Varden | Spit: the beach | 15 May · 15 Jun · 15 Jul | none | Yes |
 | Anchor River coho | Coho | Anchor Point: the mouth | 1 Aug · 20 Aug · 15 Sep | none | Yes |
+
+*Step 4, 7 December 2026: the counts, from ADF&G's daily sonar archive (Fish Counts pages).*
+- **Sockeye** (river mile 19): the highest day was 195,029 (26 July 2023), 191,328 (17 July 2024), 249,944 (27 July 2025) and 171,844 (24 July 2026, a poor year of 1.1 million). Days over 20,000 ran 43, 30 and 44 in 2023–25 and 8 in 2026. The design's 60,000 was far too low; 120,000 at the curve's peak, with the year's ×0.6 to ×1.4 and the day's ±30%, gives peaks of about 50,000 to 220,000 and keeps Marlys's "over 20,000" errand easy in late July, as in real years. No errand changes.
+- **Early-run kings** (large kings, river mile 14): highest days 170, 102, 172 and 114 (2023–26), all on 13 or 14 June; season totals 1,365 to 2,541. 130 at the peak fits.
+- **Late-run kings**: ADF&G's daily page refused automated reading, so the peak is derived, not read: the 2025 season total of 15,015 large kings (a guide site quoting the sonar) spread over a 1 July – 15 August curve peaking on 22 July gives about 650 a day at the peak. Low confidence until someone reads the daily page.
 
 Steelhead (Anchor Point, September and October; catch-and-release) and chum (the bay, rare) stay on ordinary month weights, since neither is a run people fish by. The feeder kings in the bay are on month weights too, strongest September to March, when the winter fishery is open.
 
@@ -86,15 +91,15 @@ Five spots. The port is Homer, on the Spit. The River and the Lake are up the ro
 
 | Spot | How you get there | Zones (castable unless marked) | Structure |
 | --- | --- | --- | --- |
-| **The Spit** (arrival) | Open on arrival | **The Fishing Hole**: the stocked lagoon. Kings May to early July, coho July to September, Dollies, staghorn sculpin. **The beach**: the Spit's shore. Pinks, Dollies, coho, starry flounder, herring. **The harbour floats**: greenlings, great sculpin, saffron cod, pollock, octopus by hand, all year | Fishing Hole: *rocks*, the armoured banks (to source). Floats: *pilings*. Beach: none |
+| **The Spit** (arrival) | Open on arrival | **The Fishing Hole**: the stocked lagoon. Kings May to early July, coho July to September, Dollies, staghorn sculpin. **The beach**: the Spit's shore. Pinks, Dollies, coho, starry flounder, herring. **The harbour floats**: greenlings, great sculpin, saffron cod, pollock, octopus by hand, all year | Fishing Hole: *rocks*, the armour-rock groyne at the entrance and the riprapped berm (City of Homer, step 4). Floats: *pilings*. Beach: none |
 | **The Bay** | Your own skiff (new boat) | **The bluffs**: trolling water. Feeder kings all year, coho and pinks in summer, chum, spiny dogfish, salmon shark (epic). **The ledge**: 50 to 200 ft by a pinnacle. Halibut, Pacific cod, pollock, arrowtooth, big skate, Irish lord, great sculpin. The Hatch Cover's water. **The south shore**: rock and kelp. Black, dusky and yelloweye rockfish, lingcod (July to December), kelp greenling. **The crab ground**: not castable, pots only. Tanner crab (October to February), octopus, Dungeness (release) | Ledge: *rocks* (the pinnacle). South shore: *kelp* (a new structure kind). Bluffs: none |
-| **The River** (the Kenai) | The drift boat (new boat) | **The lower river**: tidal, below Soldotna. Sockeye, pinks, coho, starry flounder, Dollies; hooligan by net in spring. **The middle river**: Skilak to Soldotna, with the boulder below the rapids. Rainbow trout, Dollies, coho, sockeye; the Senator. **The upper river**: Skilak outlet, drift only. Rainbow trout, Dollies, lake trout (epic, spring and fall at the outlet) | Lower: *timber*, sweepers along the banks (to source). Middle and upper: *rocks*, boulders (ADF&G) |
-| **Anchor Point** | By road; open on arrival | **The river mouth**: the Anchor River, open 16 July to 31 October (2026 rules). Dollies, coho, steelhead (epic, release). **The beach**: starry flounder, staghorn sculpin, Dollies, pinks; thin in winter. **Nearshore**: off Marlys's beach, reached only in her skiff once she lends it. Halibut "chickens", pinks, coho | River mouth: *timber*, driftwood at the mouth, if step 4 finds a source. Others: none |
+| **The River** (the Kenai) | The drift boat (new boat) | **The lower river**: tidal, below Soldotna. Sockeye, pinks, coho, starry flounder, Dollies; hooligan by net in spring. **The middle river**: Skilak to Soldotna, with the boulder below the rapids. Rainbow trout, Dollies, coho, sockeye; the Senator. **The upper river**: Skilak outlet, drift only. Rainbow trout, Dollies, lake trout (epic, spring and fall at the outlet) | Lower: *timber*, sweepers along the banks (low confidence, step 4). Middle and upper: *rocks*, boulders (ADF&G) |
+| **Anchor Point** | By road; open on arrival | **The river mouth**: the Anchor River, open 16 July to 31 October (2026 rules). Dollies, coho, steelhead (epic, release). **The beach**: starry flounder, staghorn sculpin, Dollies, pinks; thin in winter. **Nearshore**: off Marlys's beach, reached only in her skiff once she lends it. Halibut "chickens", pinks, coho | River mouth: none (step 4 found no source for driftwood). Others: none |
 | **The Lake** | By road; open on arrival | **Open water**: about 25 April to 30 November. Rainbow trout, Arctic char, landlocked coho. **Through the ice**: about 15 December to 20 March, with the ice auger. The same fish, plus burbot at night (rare) | None |
 
 **Counts:**
 - Castable zones: 14.
-- Zones with structure: 7, or 8 if the Anchor River mouth's driftwood is sourced. The contract needs half.
+- Zones with structure: 7 of 14, exactly half, which the contract needs. *Step 4, 7 December 2026:* the Anchor River mouth's driftwood found no source, so it stays without structure. The Fishing Hole's rocks are sourced: the City of Homer's 2009 memo describes armour rock on the entrance-channel groyne and riprap on the berm of the man-made, roughly five-acre lagoon. The lower Kenai's sweepers are not: the Kenai River management plan and the bank restoration projects talk of streamside debris, undercut banks, and cabled spruce and rootwads, but only in search excerpts. Kept, low confidence. If step 7 drops it, the count falls below half and the Anchor River mouth or the beach needs a structure.
 - Spots with water events: four of the five.
 
 **The Lake** is a disclosed composite (dossier question 13). Real stocked lakes near Kasilof each get only some of these fish, so the game's lake is unnamed and the guide says so. Burbot there is disclosed too (question 14).
@@ -103,11 +108,13 @@ Five spots. The port is Homer, on the Spit. The River and the Lake are up the ro
 
 **Marlys's beach.** Her family's set-net site is on the east-side beach. The game puts its water in Anchor Point's nearshore zone. Step 4 checks whether the set-net sections closed in 2023 to 2026 reach that far south. If they don't, the zone is named for the beach up from Anchor Point (toward Ninilchik) and stays in the same spot.
 
+*Step 4, 7 December 2026: they don't, and the fallback doesn't quite fix it.* The closed set nets are the Upper Subdistrict's, whose southern edge is the Ninilchik small boat harbour (5 AAC 21.200); Anchor Point is in the Lower Subdistrict, where drift gillnets had openings in July 2025 and 2026. "Toward Ninilchik" is in the closed water only from Ninilchik north. **For Andy (Marlys's errands 5 and 6 and her story):** name her family's site on the Ninilchik–Kasilof beach and let Anchor Point's nearshore stand for it, disclosed; or keep Anchor Point and give another reason she is off the water. Dossier question 15.
+
 ### The arrival spot in winter
 
 This is the region's weakest point (dossier question 3). The castaway will most likely arrive in winter, and the Spit must still pass the variety rule: four kinds each over 5% of bites, none over 35%.
 - **The plan.** In winter the harbour floats carry the Spit: whitespotted greenling, great sculpin, saffron cod, staghorn sculpin, pollock and starry flounder. GBIF has local records of all of them; step 4 looks for a winter shore source.
-- **If no source turns up:** the floats keep these fish at medium confidence, disclosed.
+- **If no source turns up:** the floats keep these fish at medium confidence, disclosed. *Step 4, 7 December 2026: that is where it landed.* ADF&G's Homer shore sheet covers the Spit's tip "spring – fall" only and never names the floats; FishBase supports saffron cod inshore in winter. The drafts weight saffron cod up December to March and the other float fish slightly down; the feeder king at the Spit tip (rare, all year) is the one sourced winter shore fish. Dossier question 3.
 - **The fallback** is a cheap first skiff sold on arrival, with the bluffs counted as the winter arrival water.
 
 ### Daylight and night
@@ -117,6 +124,8 @@ Homer's real sun gives 6 hours of daylight at the solstice and almost no night f
 - Summer is endless dusk.
 
 The quota of four night-biased fish comes from winter: burbot through the ice, great sculpin and saffron cod at the floats, spiny dogfish at the bluffs. Each needs a night source in step 4; any without one drops to no bias.
+
+*Step 4, 7 December 2026:* only burbot has a source (night ×1.8, dawn and dusk ×1.4, day ×0.5). Spiny dogfish keeps a mild bias (night ×1.3, dusk ×1.2) on a weak source. Great sculpin and saffron cod found none and have no bias. With lake trout's dusk lean at the Skilak outlet, the region has 2 night-biased and 3 dawn or dusk fish against the quota's 4 and 4. Dossier question 9 asks Andy whether to relax it.
 
 Rodel's "Off shift" errand uses clock hours (midnight to three, in June), not the night phase, because in June there is no night.
 
@@ -128,11 +137,11 @@ Three kinds, nine events.
 | --- | --- | --- | --- | --- | --- |
 | The push in the Fishing Hole | school | Fishing Hole | Its kings' and coho's run days | Kings, then coho, ×2.5 | ADF&G: the best lagoon fishing is when the tide runs in or out of the lagoon |
 | Gulls on the bait | birds | Spit beach | May to September | Pinks, coho, Dollies, herring ×2.5 | ADF&G: kings and salmon feed on the bait fish the birds work |
-| Herring under the floats | school | Harbour floats | All year | Herring, greenlings ×2 | ADF&G's herring jig rule (to source as a sight; it is the winter arrival's one event) |
+| Herring under the floats | school | Harbour floats | All year | Herring, greenlings ×2 | ADF&G's herring jig rule. Herring at the harbour as a sight is still unsourced (step 4); kept, medium |
 | Birds on the bluffs | birds | Bay bluffs | All year | Kings, coho ×2.5 | ADF&G: look for feeding gulls |
 | Birds over the ledge | birds | Bay ledge | June to August | Halibut, pollock ×2 | IPHC: adults leave the bottom for sand lance and herring (also the Hatch Cover's swirl sign) |
 | Kings rolling | rollers | River: all zones | The two king runs | Nothing (×1) | The count; ADF&G sonar |
-| The reds' push | school | Lower and middle river | The sockeye run | Sockeye ×3 | To source: sockeye travel close to the bank |
+| The reds' push | school | Lower and middle river | The sockeye run | Sockeye ×3 | ADF&G: sockeye "travel very close to shore" (Russian River guide); in dirty water they hug the shoreline (ADF&G staff to Alaska Public Media, 2016) |
 | Coho jumpers | rollers | River, and the Anchor River mouth | The coho runs | Coho ×2.5 | ADF&G: "Look for a concentration of 'jumpers'" |
 | The hooligan run | birds | Lower river | The hooligan run | Eulachon ×3; belugas often follow it in | Local news; belugas chase hooligan in spring (NOAA) |
 
@@ -143,7 +152,7 @@ Three kinds, nine events.
 | Taker | Where | When | Prey | Rate | Source |
 | --- | --- | --- | --- | --- | --- |
 | Brown bear | River: middle and upper | June to October; dawn, day and dusk | Hooked fish 30 to 90 cm | About one fight in 50 there | Kenai refuge rules and biologists' notes; a 2020 video of a brown bear taking a salmon off a line (dossier) |
-| Harbour seal | The Fishing Hole | May to September | Salmon 40 to 100 cm | About one fight in 60 | Medium: harbour seals chase salmon into the lagoon (Wikipedia; to confirm). Dropped if step 4 finds no better source; the bear alone meets the contract |
+| Harbour seal | The Fishing Hole | May to September | Salmon 40 to 100 cm | About one fight in 60 | Medium: harbour seals in the lagoon during the king run (Homer News, 9 June 2021) and in the harbour (Homer News, 2015); Wikipedia on seals chasing salmon. Kept (step 4) |
 
 Bears sleep in winter. Takers have no months today, so they gain world conditions (engine, below).
 
@@ -216,10 +225,10 @@ The voice sheets list 16 new goals or fields. Most fold into fields on the goals
 | --- | --- |
 | Marlys 1, Alone | `catch` halibut, min 90 cm, `alone` (no companion with you). Easiest on a Wednesday |
 | Marlys 2, The count | `catch` sockeye at the River, `countOver` 20,000 (the run's count that local day) |
-| Marlys 3, The new rules | `catchAny` with `method: net` at Anchor Point's beach, in July (a seine hotspot shown while the errand runs). **The 2026 beach-seine rule is unverified** (dossier); if step 4 can't source it, the errand becomes mending her net for the opening that doesn't come, a `craft` |
+| Marlys 3, The new rules | `catchAny` with `method: net` at Anchor Point's beach, in July (a seine hotspot shown while the errand runs). **The 2026 beach-seine rule is unverified** (dossier); if step 4 can't source it, the errand becomes mending her net for the opening that doesn't come, a `craft`. *Step 4, 7 December 2026: sourced, and it points to the fallback.* The rule exists (Board of Fisheries, 1 May 2026), but it opens only when the late-run king forecast passes 14,250; 2026's was 12,718, no permits were issued, and no seine fished. It is also an Upper Subdistrict fishery, not Anchor Point's. **Flag for Andy** (dossier question 16) |
 | Marlys 4, The Dollies | `catchAny` 3 Dolly Varden at the Anchor River mouth, `daysOpen` 7 (within a week of 16 July) |
 | Marlys 5, Off the trailer | `catchAny` 1 in the nearshore zone (only her skiff goes there) |
-| Marlys 6, Opening day | `catchAny` salmon in the nearshore zone, `when` a Monday or Thursday in July. Those were the east-side set-net's regular opening days (to source). It changes from "on the date" to "on an opening day", and from a sockeye to any salmon, because sockeye barely bite in salt water |
+| Marlys 6, Opening day | `catchAny` salmon in the nearshore zone, `when` a Monday or Thursday in July. Those were the east-side set-net's regular opening days: 7 a.m. to 7 p.m. Monday and Thursday (5 AAC 21.320, confirmed in step 4). It changes from "on the date" to "on an opening day", and from a sockeye to any salmon, because sockeye barely bite in salt water |
 | Augie 1, Find me the ledge | `scan` 3 zones of the Bay with the finder (new goal type) |
 | Augie 2, Settle a bet | `catch` halibut, `eachBait` [herring, octopus] |
 | Augie 3, The pots | `catch` 3 Tanner crab from a pot on the crab ground, in season |
@@ -231,7 +240,7 @@ The voice sheets list 16 new goals or fields. Most fold into fields on the goals
 | Kit 3, Through the ice | `catchAny` 1 at the Lake's ice zone |
 | Kit 4, The Senator | `legend` the-senator landed (new goal type) |
 | Rodel 1, Off shift | `catchAny` 1, `when` hours 0 to 3 local, in June |
-| Rodel 2, Is it white | `catch` king, `kept`, `flesh: white` (see section 6) |
+| Rodel 2, Is it white | `catch` king, `kept`, `flesh: white` (see section 6). *Step 4: the king record's white share is 0.2* (21% of the 2019 winter tournament's kings, about 20–25% in 2017; Homer News), so about one kept king in five is white and the errand runs as drafted |
 | Rodel 3, The box | `deliverFish` sockeye and halibut, `kg` 20, to Rodel |
 
 **Tanner crab every winter.** The real noncommercial season opens only when the survey allows. 2024–25 was open; 2025–26 and 2026–27 were not confirmed (dossier question 8). The game opens it every October to February and the guide says it is "by permit, when the survey allows". Modelling closed winters would add an engine piece and can strand Augie's third errand for a year.
@@ -245,7 +254,7 @@ Step 4 writes the records. These are the design's calls on them:
   - Tanner crab;
   - octopus;
   - Dungeness (release);
-  - cockle and mussel, if ADF&G confirms they are open (dossier question 11). If not, helmet crab is the alternate.
+  - cockle and mussel, if ADF&G confirms they are open (dossier question 11). If not, helmet crab is the alternate. *Step 4, 7 December 2026:* both are open as "other shellfish" (2026 regulations, p. 82); cockles are dug on the Mud Bay side only, since east-side beaches to the Spit's tip are closed to clamming. Helmet crab dropped.
 - **Sightings:**
   - beluga (lower river, with the hooligan in spring and in fall);
   - humpback (the Bay, summer);
