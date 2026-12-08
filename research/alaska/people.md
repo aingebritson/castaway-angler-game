@@ -62,7 +62,7 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 | Who | August "Augie" Brandt, 84. A king-crab skipper in the boom; since 1983, a halibut charter captain. Runs his charters from a plywood shack on the Spit boardwalk with the 1976 photograph on the wall, and keeps the raft man's letter in a plastic sleeve in the wheelhouse. Rides in the bay with the castaway once his first errand is done (the companion) |
 | Wants | To see her once more, and to find someone to take the boat, because he will not sell it to a stranger and has no one else |
 | Sore about | The crab: he fished it down along with everyone else, and he knows it. The deckhand he lost in 1981, whom he never names. That nobody has believed him about 1976 for fifty years |
-| How they talk | A storyteller in the present tense: "So it's '76, and I'm on the crane, and she comes up…" Exact figures for things nobody could know ("four hundred and twelve pounds, dressed, at eleven minutes past four"). A real fact, then an invented one, in the same breath and the same tone. Cites authorities he has never asked: "Fish and Game'll tell you", "it was in the paper". Superstitions announced as rules. Crab and halibut words: pounds, dressed, the grounds, slack, barn door, chickens (small halibut). Mean sentence length around 14 words |
+| How they talk | A storyteller in the present tense: "So it's '76, and I'm on the crane, and she comes up…" Exact figures for things nobody could know ("two hundred and forty-one pounds, dressed, at eleven minutes past four"). A real fact, then an invented one, in the same breath and the same tone. Cites authorities he has never asked: "Fish and Game'll tell you", "it was in the paper". Superstitions announced as rules. Crab and halibut words: pounds, dressed, the grounds, slack, barn door, chickens (small halibut). Mean sentence length around 14 words |
 | Never says | "I don't know", "maybe", or "I was wrong". A saying: he tells stories, never morals. The deckhand's name. "Legend": he says "she". Anything bad about Marlys's family |
 | The castaway | At first, a customer who might whistle on his boat. When they show him the clipping, the first person in fifty years who came believing him before he told it. When they read him the letter's sevens and tell him who wrote it, family, and he offers them the boat |
 | Ties | Warm: Marlys, the only person allowed to call his stories what they are. Friction: Kit, who has flown over the bay every day for eleven years and never seen anything the size of a door, and says so |
@@ -71,7 +71,7 @@ Rhythm across the four, so no two sound alike (rule 3), nor like anyone in the C
 
 **Sample lines**
 
-1. "Four hundred and twelve pounds, dressed, and that was the little one. The big one looked at me. You don't forget a thing that looks at you with both eyes on one side."
+1. "Two hundred and forty-one pounds, dressed, and that was the little one. The big one looked at me. You don't forget a thing that looks at you with both eyes on one side."
 2. "Fifty-six boats out of this harbour in '73, two million pounds of king crab. Now you could set a pot from here to Seldovia and bring up a boot. A left one."
 3. "No bananas on my boat. I'm not superstitious; I'm careful. Superstitious is the fellow who lost his boat off Kodiak in '79 with a hand of bananas in the galley."
 

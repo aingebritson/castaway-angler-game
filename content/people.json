@@ -6298,7 +6298,7 @@
       "Missoula called again: my mother, not the town. Same question, though.",
       "I’m in the café window if anybody needs a plane, or the strip, or the hangar. Small town."
     ],
-    "ready": "Well? If you’ve got it, show me before the weather does.",
+    "ready": "If you’ve got it, show me before the weather does.",
     "remarks": [
       {
         "id": "skiff",
@@ -6316,6 +6316,9 @@
           },
           {
             "say": "I’d know. I’ve priced four."
+          },
+          {
+            "say": "Anyway."
           }
         ],
         "priority": 2
@@ -6332,7 +6335,7 @@
         ],
         "scene": [
           {
-            "say": "Marlys let you have the drift boat? She’s been sitting on that thing for three summers, waiting for somebody she liked."
+            "say": "Marlys let you have the drift boat? She’s been minding it for a friend three summers, waiting for somebody she liked."
           },
           {
             "say": "Huh. Congratulations, I guess."
@@ -6374,7 +6377,7 @@
         ],
         "scene": [
           {
-            "say": "Lost a big one? The bay keeps a few back."
+            "say": "Lost a big one? Up here the water keeps a few back, the way the weather keeps planes."
           },
           {
             "say": "If it didn’t, Augie would have nothing to talk about."
@@ -6398,7 +6401,7 @@
             "say": "A bear took your fish off the line? On the Kenai that’s a rite of passage."
           },
           {
-            "say": "If he didn’t take you with it, it was a good day."
+            "say": "If he didn’t take you with it, and the strip’s dry, it was a good day."
           }
         ],
         "priority": 4
@@ -6425,6 +6428,27 @@
         "priority": 6
       },
       {
+        "id": "senator-landed",
+        "when": [
+          [
+            {
+              "type": "legend",
+              "id": "the-senator",
+              "stage": "landed"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "You had the Senator in your hands? Then he’s in session, and I don’t have to drive up and check."
+          },
+          {
+            "say": "If I ever do leave, he’s the one I’ll miss. Don’t tell anybody."
+          }
+        ],
+        "priority": 7
+      },
+      {
         "id": "the-offer",
         "when": [
           [
@@ -6444,30 +6468,6 @@
           }
         ],
         "priority": 6
-      },
-      {
-        "id": "senator-released",
-        "when": [
-          [
-            {
-              "type": "legend",
-              "id": "the-senator",
-              "stage": "landed"
-            }
-          ]
-        ],
-        "scene": [
-          {
-            "say": "He’s still at the boulder? Good."
-          },
-          {
-            "say": "Then I don’t have to go and check."
-          },
-          {
-            "say": "If I ever do leave, he’s the one I’ll miss. Don’t tell anybody."
-          }
-        ],
-        "priority": 7
       },
       {
         "id": "hatch-seen",
@@ -6498,7 +6498,7 @@
         ],
         "scene": [
           {
-            "say": "Augie’s been on the radio: you found his door on the finder. I’ve flown over that ledge three thousand times."
+            "say": "Augie’s been on the radio: you’ve seen his halibut. I’ve flown over that ledge three thousand times."
           },
           {
             "say": "If she’s there, she’s been hiding from me personally."
@@ -6565,7 +6565,7 @@
         ],
         "scene": [
           {
-            "say": "The pinnacle got her? That’s how he says he lost her, too."
+            "say": "She got away? That’s how he says he lost her, too."
           },
           {
             "say": "I’m starting to believe him, which worries me."
@@ -6609,7 +6609,7 @@
         ],
         "scene": [
           {
-            "say": "You let her go. Augie told me twice, and then went quiet."
+            "say": "So she’s back on the ledge. Augie told it on the radio twice, and then the channel went quiet."
           },
           {
             "say": "Eleven years I’ve said there’s nothing down there. I’ll say it more quietly now."
@@ -6748,7 +6748,7 @@
         ],
         "scene": [
           {
-            "say": "Augie’s door? From the air, I’ve never seen anything bigger than a skiff down there."
+            "say": "Augie’s big halibut? From the air, I’ve never seen anything bigger than a skiff down there."
           },
           {
             "say": "But every May I fly boxes of frozen octopus out to the villages. That’s what the people who fish for their supper put down."
@@ -6758,7 +6758,7 @@
             "clue": "hatch-cover:bait"
           }
         ],
-        "again": "Octopus. Or a head.",
+        "again": "Octopus. Or what’s left of a salmon, if the plant spares one.",
         "reward": {
           "clues": [
             "hatch-cover:bait"
@@ -6807,7 +6807,7 @@
         ],
         "scene": [
           {
-            "say": "There’s lake trout up at the Skilak outlet, where the river starts, in spring and fall. They come down out of the lake.",
+            "say": "There’s lake trout up at the Skilak outlet, where the middle river starts, in spring and fall. They come down out of the lake.",
             "rumour": "laketrout-outlet"
           },
           {
@@ -6815,7 +6815,7 @@
             "rumour": "laketrout-dusk"
           }
         ],
-        "again": "The Skilak outlet, at dusk.",
+        "again": "The Skilak outlet, at dusk, if the road’s open.",
         "reward": {
           "rumours": [
             "laketrout-outlet",
@@ -6837,13 +6837,16 @@
         "think": "The charter shack had a hand-painted sign, AUGIE’S, and on the wall inside, in a frame gone yellow, was the photograph from my clipping."
       },
       {
-        "say": "You’re looking at my fish. Four hundred and twelve pounds dressed, at eleven minutes past four, the ninth of August, 1976."
+        "say": "You’re looking at my fish. Two hundred and forty-one pounds dressed, at eleven minutes past four, the ninth of August, 1976."
       },
       {
         "say": "That’s the little one. The big one came up beside the boat and looked at me with both eyes on one side, and went back down."
       },
       {
         "say": "I gave her a name. I’ll tell you it when I know you don’t whistle on boats."
+      },
+      {
+        "think": "I didn’t say I already knew it. It was written on my list in pencil."
       },
       {
         "say": "And no bananas aboard. You got a banana on you?"
@@ -6854,7 +6857,7 @@
       "Charter’s full Thursday with dentists from Ohio. Lovely people, but they whistle.",
       "Marlys was here at six with the count, and we had words. Same words as yesterday."
     ],
-    "ready": "Well, don’t stand there dripping. Let’s see it.",
+    "ready": "Don’t stand there dripping on my deck. Let’s see it.",
     "remarks": [
       {
         "id": "skiff",
@@ -6868,7 +6871,7 @@
         ],
         "scene": [
           {
-            "say": "You bought that skiff on the lot. She’ll get you to the ledge and back if you don’t argue with her."
+            "say": "That skiff off the lot is yours now? She’ll get you to the ledge and back if you don’t argue with her."
           },
           {
             "say": "I had one just like it in ’58. Sank it on a Friday, which is why I don’t leave port on a Friday."
@@ -6941,13 +6944,10 @@
         ],
         "scene": [
           {
-            "say": "Saw your fish on the plant scale. Not bad."
+            "say": "Your fish on the plant scale: not bad. In ’74 that’s what we used for bait."
           },
           {
-            "say": "In ’74 that’s what we used for bait."
-          },
-          {
-            "say": "I’m joking. In ’74 we’d have used half of it."
+            "say": "Well, half of it. The other half we ate."
           }
         ],
         "priority": 3
@@ -6965,13 +6965,13 @@
         ],
         "scene": [
           {
-            "say": "Lost one? Course you did."
+            "say": "Got off, did it? Course it did."
           },
           {
             "say": "You were holding the rod too high."
           },
           {
-            "say": "I wasn’t there. I can tell from here."
+            "say": "I wasn’t there. I can tell from here, the way I can tell weather."
           }
         ],
         "priority": 2
@@ -7005,7 +7005,10 @@
         ],
         "scene": [
           {
-            "say": "You saw her: a mark like a door that didn’t move. That’s her, kid."
+            "say": "You saw her? Flat and wide, and not moving till she wants to."
+          },
+          {
+            "say": "That’s her, kid."
           },
           {
             "say": "Fifty years she’s been lying on that ledge waiting for somebody who’d listen."
@@ -7072,10 +7075,10 @@
         ],
         "scene": [
           {
-            "say": "The pinnacle took her? She’s done it to better men than you."
+            "say": "She got off? She’s done that to better fishermen than you."
           },
           {
-            "say": "Well. To one better man: me, August ’76."
+            "say": "Well. To one better fisherman: me, August ’76."
           }
         ],
         "priority": 8
@@ -7097,10 +7100,10 @@
             "say": "She’s on the crane where mine hung. Half the Spit came down to see."
           },
           {
-            "say": "Plant fellow counted the rings in her ear bone: thirty-one. So she’s not mine."
+            "say": "The plant counted the rings in her ear bone: thirty-one. So she’s not mine."
           },
           {
-            "say": "Then she’s the daughter. Same thing."
+            "say": "Then she’s the daughter. Same fish, near enough, and the same smile."
           }
         ],
         "priority": 9
@@ -7158,16 +7161,16 @@
         "label": "The photograph",
         "scene": [
           {
-            "say": "So it’s ’76, and I’m on the crane at the dock, and she comes up beside the boat, flat and grey and wide as a door."
+            "say": "So it’s ’76, and I’m out off the bluffs, and she comes up beside the boat, flat and grey and wide as a door."
           },
           {
             "say": "Grey on top, white below, and she looks at me sideways, the way they do. Then my line parts on the pinnacle."
           },
           {
-            "say": "The fellow from the magazine took the picture of the small one. Nobody photographs what gets away."
+            "say": "The fellow from the magazine took the picture of the fish on the crane. The big one wouldn’t hold still for him."
           }
         ],
-        "again": "Nobody photographs those."
+        "again": "She wouldn’t hold still."
       },
       {
         "id": "her-name",
@@ -7178,6 +7181,11 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "heard"
+            },
+            {
+              "type": "quest",
+              "quest": "augie-1",
+              "done": true
             }
           ]
         ],
@@ -7219,7 +7227,7 @@
             "say": "Lars was a good man. The teeth are still down there."
           }
         ],
-        "again": "Off the bluffs. The pinnacle.",
+        "again": "Off the bluffs, by the pinnacle, same as ’76.",
         "reward": {
           "clues": [
             "hatch-cover:where"
@@ -7240,13 +7248,13 @@
             "say": "In ’83 I sold her for a pickup and a charter licence, because the crab were gone."
           },
           {
-            "say": "Warm water, the scientists say. Cod eating the babies."
+            "say": "Warm water, it was in the paper. Cod eating the babies."
           },
           {
             "say": "A banana that came aboard in ’79. Take your pick."
           }
         ],
-        "again": "Take your pick."
+        "again": "Cod, warm water or a banana. Take your pick."
       },
       {
         "id": "marlys",
@@ -7275,13 +7283,13 @@
         ],
         "scene": [
           {
-            "think": "He took a plastic sleeve down from the wheelhouse window. Inside was an airmail letter, stamped British Honduras, 1977."
+            "think": "He took a plastic sleeve down from the wheelhouse window. Inside was an airmail letter, stamped Belize, 1977."
           },
           {
             "say": "A man in Belize wrote to ask how big she was, where she lay and what she ate. Every seven in it has a line through it."
           },
           {
-            "say": "I wrote back. Told him everything."
+            "say": "I wrote back in ’77. Told him everything, the crane and the pounds."
           },
           {
             "say": "He never came."
@@ -7290,10 +7298,42 @@
             "think": "I knew the hand. I had a list in a tin written in it, and a box of his unsent letters waiting in a museum."
           }
         ],
-        "again": "Crossed, every one.",
+        "again": "Every seven crossed, like a man counting fish.",
         "reward": {
           "flags": [
             "raft-letter"
+          ]
+        }
+      },
+      {
+        "id": "who-wrote-it",
+        "label": "Who wrote it",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "raft-letter"
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "think": "I read him the sevens out loud, and told him whose they were: a man who came ashore at Port Esperanza on a raft in 1947, and stayed, and kept a list."
+          },
+          {
+            "think": "His list brought me here. He’s the nearest thing to family I have."
+          },
+          {
+            "say": "So he came after all. Fifty years late, and by way of you, but he came."
+          },
+          {
+            "say": "I’m telling it that way from now on, and don’t you correct me."
+          }
+        ],
+        "again": "He came, by way of you.",
+        "reward": {
+          "flags": [
+            "raft-told"
           ]
         }
       },
@@ -7311,7 +7351,7 @@
         ],
         "scene": [
           {
-            "say": "Salmon sharks come along the bluffs after the salmon in summer. Eight, nine feet, and warm-blooded, if you can believe it.",
+            "say": "Salmon sharks come along the bluffs after the salmon in summer. Nine feet and warm-blooded; ask anybody at Fish and Game.",
             "rumour": "shark-bluffs"
           },
           {
@@ -7322,7 +7362,7 @@
             "say": "Then it takes your line, your reel and your afternoon."
           }
         ],
-        "again": "Line, reel, afternoon.",
+        "again": "One took a line, a reel and an afternoon off me in ’81.",
         "reward": {
           "rumours": [
             "shark-bluffs",
@@ -7356,7 +7396,7 @@
         "say": "You’re with Augie? Then you’ve heard about his fish."
       },
       {
-        "say": "Believe half, and don’t ask me which half."
+        "say": "Believe the part about the crane; the crane’s real."
       }
     ],
     "idle": [
@@ -7364,13 +7404,13 @@
       "Hold that end taut. You’ve fished, I can tell, just not anywhere cold.",
       "Thirty-one openings in ’87. Picked till our hands bled and called it a good year."
     ],
-    "ready": "Well? Don’t make me ask.",
+    "ready": "Don’t make me ask. Hand it here.",
     "daily": {
       "count": [
         "Kings past the sonar yesterday: {kings}, and that’s the number they shut my beach over. You tell me how that works.",
         "Kings, {kings}. Write it down and mail it to Juneau, because they sure won’t read it off a board.",
         "{kings} kings through the counter. In ’87 we’d have called that a slow tide and gone home for lunch.",
-        "Sockeye, {reds} yesterday. The dipnetters will be standing three deep at the mouth, and me on a tailgate.",
+        "Sockeye, {reds} yesterday. In July the dipnetters stand three deep for those, and me on a tailgate.",
         "{reds} reds through the counter. Fish the lower river along the bank where they push, and spare me the details.",
         "Kings {kings}, reds {reds}: one they’re proud of, and one they shut us down over. Guess which."
       ],
@@ -7385,8 +7425,8 @@
         "Half moon, slack water. My dad picked nets by hand on tides like this, all day, singing."
       ],
       "rumour": [
-        "Somebody on the dock said a thing this morning. I’m passing it on without believing it.",
-        "Heard one at the plant door. Take it for what it cost me."
+        "Somebody on the dock said a thing this morning. I don’t believe it, but hell, here it is.",
+        "Heard one at the plant door, waiting on the count. Take it for what it cost me."
       ]
     },
     "remarks": [
@@ -7402,7 +7442,7 @@
         ],
         "scene": [
           {
-            "say": "Bought yourself a skiff. Augie’ll tell you it’s a fine boat."
+            "say": "A skiff. Augie’ll tell you it’s a fine boat."
           },
           {
             "say": "It’s a boat. Keep the bung in."
@@ -7426,10 +7466,7 @@
             "say": "You’ve been at the plant dock. The Filipino boy who cuts?"
           },
           {
-            "say": "They come up, they take it home, they don’t come back. I don’t blame him."
-          },
-          {
-            "say": "I’m just saying."
+            "say": "They come up, they take it home, they don’t come back. We came up in ’47 and stayed, and you tell me what it got us."
           }
         ],
         "priority": 3
@@ -7450,7 +7487,7 @@
             "say": "The plant boy’s gone home with his box. Didn’t say goodbye to me."
           },
           {
-            "say": "Well. I didn’t go down to the strip either."
+            "say": "Hell, I didn’t go down to see him off either. I had net to mend."
           }
         ],
         "priority": 6
@@ -7468,7 +7505,7 @@
         ],
         "scene": [
           {
-            "say": "I saw your fish. Big."
+            "say": "That fish of yours came up the ramp with half the Spit behind it. Hell of a fish."
           },
           {
             "say": "Don’t let Augie tell it for you. He’ll add forty pounds and a storm."
@@ -7489,13 +7526,34 @@
         ],
         "scene": [
           {
-            "say": "Lost one. Happens."
+            "say": "Hold the line taut next time, and stop pumping. That’s how you lose them."
           },
           {
             "say": "My husband lost a king in ’78 that he talked about till 2009. Don’t do that."
           }
         ],
         "priority": 2
+      },
+      {
+        "id": "kit",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "kit-1",
+              "done": true
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Kit tell you she’s leaving next year?"
+          },
+          {
+            "say": "She told me that in 2016. I said next year back to her, and I’ve said it every year since."
+          }
+        ],
+        "priority": 3
       },
       {
         "id": "the-offer",
@@ -7510,7 +7568,7 @@
         ],
         "scene": [
           {
-            "say": "Augie offered you the boat."
+            "say": "Augie offered you the boat, for crying out loud."
           },
           {
             "think": "She didn’t ask what I’d said. She waited, the way she waited for the count, and then went back to her net."
@@ -7547,13 +7605,10 @@
         ],
         "scene": [
           {
-            "say": "So you saw something big on the finder. Fine."
+            "say": "You saw something big on the ledge, and Augie’s already ordering the crane. Hell, there are big halibut."
           },
           {
-            "say": "There are big halibut."
-          },
-          {
-            "say": "It’s not his. They don’t live fifty years."
+            "say": "It’s not his, though. Nothing on that ledge is fifty years old; I’ve cleaned enough halibut to know."
           }
         ],
         "priority": 7
@@ -7590,7 +7645,7 @@
             "say": "You hooked something on the ledge that you couldn’t lift. Half the harbour heard about it on the radio."
           },
           {
-            "say": "He’s going to be insufferable for a week. Thanks."
+            "say": "Augie’ll be insufferable till the count opens. Thanks for that."
           }
         ],
         "priority": 8
@@ -7617,7 +7672,7 @@
         ],
         "scene": [
           {
-            "say": "Lost her on the rock. That’s what the pinnacle’s for."
+            "say": "She got off, for crying out loud. Same ledge, same story."
           },
           {
             "say": "Go back on the neaps. Don’t tell Augie I said so."
@@ -7661,7 +7716,7 @@
         ],
         "scene": [
           {
-            "say": "You let her go. Well, that’s one way to keep a man happy."
+            "say": "Back she went, then. Well, that’s one way to keep a man happy."
           },
           {
             "say": "He’ll tell it till he dies. I’ll correct it till I do."
@@ -7734,7 +7789,7 @@
             "say": "Leave the river kings be. Even the sonar’s tired of counting them."
           }
         ],
-        "again": "Troll the bluffs.",
+        "again": "Troll the bluffs, slow, and keep your hands off the reel.",
         "reward": {
           "rumours": [
             "king-bluffs",
@@ -7765,10 +7820,10 @@
             "say": "In February I’ll stand up and tell them what four closed summers cost. Three minutes, they give you."
           },
           {
-            "say": "I can say a lot in three minutes."
+            "say": "Hell, I can say thirty-one openings in three minutes."
           }
         ],
-        "again": "Three minutes."
+        "again": "Three minutes, and Juneau can listen to every one of them."
       },
       {
         "id": "augie",
@@ -7778,13 +7833,13 @@
             "say": "Augie and I have argued every morning since ’71. It’s the most reliable thing in this town."
           },
           {
-            "say": "His crab boat went in ’83. He tells people he sold her."
+            "say": "His crab boat went in ’83, the year we fished nineteen openings. He tells people he sold her."
           },
           {
-            "say": "He cried on the dock. I was there."
+            "say": "He cried on the dock, and I was there."
           }
         ],
-        "again": "I saw him cry."
+        "again": "I was on that dock in ’83. That’s all."
       },
       {
         "id": "tides",
@@ -7850,7 +7905,7 @@
       }
     ],
     "idle": [
-      "Cod in winter, reds in summer, and in between whatever’s on the dock. Stopping costs money.",
+      "Cod in winter, reds in summer, and in between whatever’s on the dock. Three hundred and twenty days last year.",
       "Days to the flight: I know the number, but I don’t say it. Bad luck, Sir Augie says.",
       "My son asks on the phone if it snows here. I say only on Tuesdays."
     ],
@@ -7868,10 +7923,10 @@
         ],
         "scene": [
           {
-            "say": "You bought a boat. A boat costs money every day, even sitting."
+            "say": "A boat. A boat costs money every day, even sitting."
           },
           {
-            "say": "At home that’s a roof. Just saying."
+            "say": "Thirty days of that is my mother’s stairs."
           }
         ],
         "priority": 2
@@ -7961,16 +8016,10 @@
         ],
         "scene": [
           {
-            "say": "Lost one? Good."
+            "say": "Got away? One less to cut."
           },
           {
-            "say": "One less to cut."
-          },
-          {
-            "say": "Joke. Sorry."
-          },
-          {
-            "say": "Long shift."
+            "say": "I’m on hour thirteen. Everything is funny at hour thirteen."
           }
         ],
         "priority": 2
@@ -8095,10 +8144,10 @@
             "say": "Lost. Okay."
           },
           {
-            "say": "She’ll be there next summer. Fish don’t have flights."
+            "say": "She’ll be there next summer, and so will I."
           },
           {
-            "say": "I’m joking. A little."
+            "say": "My last season, I say, every season. Sir Augie didn’t laugh."
           }
         ],
         "priority": 8
@@ -8142,7 +8191,10 @@
         ],
         "scene": [
           {
-            "say": "You let her go. A hundred and sixty kilos, back in the water."
+            "say": "No crane, then. Sir Augie says she was wider than my cleaning table."
+          },
+          {
+            "say": "I measured the table."
           },
           {
             "say": "At home my mother would say you’re crazy. Here, I think maybe you’re right."
@@ -8170,7 +8222,7 @@
             "say": "White all through, like I said."
           },
           {
-            "say": "Now somebody else has seen it. Now it’s true."
+            "say": "Two winters I told that fish at the table. Now somebody else has seen it, so it’s true."
           }
         ],
         "priority": 8
@@ -8192,7 +8244,7 @@
             "say": "You let the Ghost go. Then nobody will believe you either."
           },
           {
-            "say": "Welcome. Now there are two of us."
+            "say": "Sige. Two of us who let him go, then."
           }
         ],
         "priority": 8
@@ -8247,13 +8299,13 @@
             "say": "My son is seven. He was born when I was in Dutch Harbor."
           },
           {
-            "say": "He doesn’t call me Papa. He calls me the man on the phone."
+            "say": "He doesn’t call me Papa much. He calls me the man on the phone."
           },
           {
             "say": "It’s funny. I tell everybody, so it stays funny."
           }
         ],
-        "again": "Not Papa."
+        "again": "Papa, sometimes."
       },
       {
         "id": "the-road",
@@ -8291,10 +8343,10 @@
             "say": "Sir Augie’s big halibut? I don’t know."
           },
           {
-            "say": "I know the tables."
+            "say": "I know the tables: forty halibut a shift in July."
           },
           {
-            "say": "The biggest halibut come across this dock in June, July and August. None in winter: the season’s shut, and they’ve gone deep.",
+            "say": "The biggest halibut come across this dock in June, July and August. In winter they go deep, and the dock sees none.",
             "clue": "hatch-cover:season"
           },
           {
@@ -8336,10 +8388,7 @@
             "clue": "the-ghost:season"
           },
           {
-            "say": "They didn’t weigh him in. Too white, they said, nobody would pay."
-          },
-          {
-            "say": "I call him the Ghost."
+            "say": "He came in an hour after the weigh-in closed, so nobody signed for him. I call him the Ghost."
           }
         ],
         "again": "Under the bluffs, in winter.",
@@ -8364,7 +8413,7 @@
         ],
         "scene": [
           {
-            "say": "The charter boats bring yelloweye from the rock on the south shore. Bright orange, deep water."
+            "say": "Twelve yelloweye across my table last week, all from the rock on the south shore. Bright orange, deep water."
           },
           {
             "say": "Sir Augie says some are older than him.",
@@ -8379,7 +8428,7 @@
             "rumour": "ling-summer"
           }
         ],
-        "again": "The south shore rock.",
+        "again": "The south shore rock. Twelve last week, I counted.",
         "reward": {
           "rumours": [
             "yelloweye-rock",

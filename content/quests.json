@@ -2158,7 +2158,7 @@
         "say": "Before it lands, go catch me three fish. Anything with fins."
       },
       {
-        "say": "Call it a test."
+        "say": "Call it a test flight."
       },
       {
         "say": "If you can fish here in three hours flat, you can fish here. If you can’t, there’s a seat south on Thursday."
@@ -2211,7 +2211,7 @@
     "progressText": "A fish caught under the birds or in a school while it lasts",
     "done": [
       {
-        "say": "You fished the birds? I wasn’t sure you’d know what it meant."
+        "say": "You got out there while it was boiling? I wasn’t sure you’d know what it meant."
       },
       {
         "say": "My first summer, a skipper did that for me. Gave me a coho off it, and I stayed eleven years."
@@ -2340,7 +2340,7 @@
         "say": "I want to see if you can find it."
       },
       {
-        "say": "Fish and Game’ll tell you it’s all on the charts. Charts don’t know what lives there."
+        "say": "Fish and Game’ll tell you it’s all on the charts. My chart was drawn in 1964 by a man who got seasick."
       }
     ],
     "goal": {
@@ -2538,7 +2538,7 @@
         "rumour": "king-winter"
       },
       {
-        "say": "I’m pinning the ticket on the wall. Better than a truck: a truck rusts."
+        "say": "I’m pinning the ticket on the wall. I won the truck in ’94, and it’s at the bottom of the harbour now."
       }
     ],
     "reward": {
@@ -2553,6 +2553,14 @@
     "personId": "augie",
     "order": 6,
     "title": "The crane",
+    "when": [
+      [
+        {
+          "type": "flag",
+          "flag": "raft-told"
+        }
+      ]
+    ],
     "offer": [
       {
         "say": "There’s one thing left a halibut charter is for, and that’s the crane."
@@ -2577,7 +2585,10 @@
         "say": "Look at that on the crane. Look at the people looking."
       },
       {
-        "say": "I’ve got a boat and a shack and nobody to leave them to. I’d leave them to you."
+        "say": "I’ve got a boat and a shack and nobody to leave them to. Family, you said."
+      },
+      {
+        "say": "I’d leave them to you."
       },
       {
         "say": "Think about it."
@@ -2606,7 +2617,7 @@
         "say": "A halibut, ninety centimetres or better, with nobody in the boat but you. Wednesday’s good; he stays home."
       },
       {
-        "say": "If you go out in weather, don’t tell me about it. Come back, that’s all."
+        "say": "If you go out in weather, don’t tell me about it. I went out in worse in ’71, and nobody told my mother either."
       }
     ],
     "goal": {
@@ -2664,10 +2675,7 @@
         "say": "A red off the Kenai on a twenty-thousand day. My dad would have called that the sound of money."
       },
       {
-        "say": "Tell me how the river looked. Slow."
-      },
-      {
-        "say": "I’ve got time."
+        "say": "Tell me how the river looked. Slow, and the count first."
       },
       {
         "think": "I told her. She listened like someone hearing a song she used to know the words to."
@@ -2745,7 +2753,10 @@
         "say": "Three Dollies in the mouth inside that week. My grandson used to do it before breakfast."
       },
       {
-        "say": "Then he moved to Anchorage and sold trucks."
+        "say": "Then he moved to Anchorage and sold trucks. A Halvorsen, selling trucks."
+      },
+      {
+        "say": "Hell."
       }
     ],
     "goal": {
@@ -2764,7 +2775,10 @@
         "say": "Three Dollies, opening week. He’d have had five and lied about two."
       },
       {
-        "say": "In the fall the steelhead come into that river, September and October. Every one goes back; it’s the law, and it’s right.",
+        "say": "In the fall the steelhead come into that river, September and October. Every one goes back."
+      },
+      {
+        "say": "That’s the law, and for once I’m with Juneau.",
         "rumour": "steelhead-fall"
       },
       {
@@ -2880,7 +2894,7 @@
         "say": "Don’t say anything nice. Help me get her back on the trailer."
       },
       {
-        "think": "Her eyes were wet. It was the wind, she told me, twice."
+        "think": "She didn’t look at me once, all the way up the beach."
       }
     ],
     "reward": {
@@ -2943,7 +2957,7 @@
         "rumour": "chum-spoon"
       },
       {
-        "say": "Tomorrow I go to bed anyway. Fourteen hours is fourteen hours."
+        "say": "Tomorrow I go to bed anyway. Fourteen hours tomorrow, too."
       }
     ],
     "reward": {
@@ -2996,6 +3010,9 @@
       },
       {
         "say": "Very funny boy."
+      },
+      {
+        "think": "Papa, he said. Rodel told it twice, as if he were counting it."
       }
     ],
     "reward": {
@@ -3009,13 +3026,13 @@
     "title": "The box",
     "offer": [
       {
-        "say": "End of the season, I fly home with a box. Frozen fillets, fifty pounds."
+        "say": "End of the season, I fly home with a box. Frozen fillets, twenty kilos."
       },
       {
         "say": "That’s the pasalubong, the gift from away."
       },
       {
-        "say": "Sockeye and halibut, twenty kilos, kept. I pay plant price, which is not much, I know."
+        "say": "Sockeye and halibut, kept. I pay plant price, which is not much, I know."
       },
       {
         "say": "Then I go. This is my last season."

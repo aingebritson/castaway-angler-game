@@ -1162,7 +1162,7 @@
       },
       {
         "dimension": "season",
-        "text": "In summer, May to September and best June to August. The halibut season’s shut in winter, and she’s gone deep.",
+        "text": "In summer, May to September and best June to August. In winter the big ones go deep, and the dock sees none.",
         "sourceQuestId": "person:rodel"
       },
       {
@@ -1347,10 +1347,10 @@
       "lost": [
         [
           "Before the line parted she showed herself beside the skiff: grey as a slate roof, with a rusted hook in her lip.",
-          "Augie said nothing for a long time. Then he said that was his hook."
+          "Augie lost a hook in her in ’76. I’d bet the skiff that was it."
         ],
         [
-          "The pinnacle again. She knows exactly where it is, and exactly how long my line is.",
+          "Gone again. She knows this ledge better than I know my own hands.",
           "Marlys says go back on the next small tides. Augie says the same, louder."
         ],
         [
@@ -1368,7 +1368,7 @@
       ],
       "released": [
         "I held her alongside until her gills worked, and she went down the way she came up: slowly, as if she had somewhere better to be.",
-        "The fourth line has my pencil under it. Augie cried, and told me it was the wind."
+        "The fourth line has my pencil under it. When I told Augie, he went out on the dock and didn’t come back for an hour."
       ],
       "again": [
         "The Hatch Cover again. My hook’s mark sits beside the rusted one now.",
@@ -1381,7 +1381,7 @@
     "speciesId": "oncorhynchus-tshawytscha",
     "tier": "named",
     "name": "The Ghost",
-    "lore": "A winter king off the bluffs, bigger than any tournament winner, whose flesh is white as halibut. A tournament boat brought one like him to Rodel’s table two winters ago and wouldn’t weigh him in.",
+    "lore": "A winter king off the bluffs, bigger than any tournament winner, whose flesh is white as halibut. A tournament boat brought one like him to Rodel’s table two winters ago, an hour too late for the weigh-in.",
     "lengthCm": 110,
     "flesh": "white",
     "visualNotes": "A big, deep-bodied winter Chinook salmon, bright silver with fine black spots on the back and both lobes of the tail, black gums, and a faintly pale, ghostly sheen.",
@@ -1425,15 +1425,15 @@
         ]
       ],
       "landed": "A winter king, thick across the back, so bright he looks pale. Nobody will know what he is inside until the knife.",
-      "keep": "Keep him, and Rodel cleans him on the dock, and the whole Spit sees that the Ghost is white.",
+      "keep": "Keep him, and the plant cleans him on the dock, and the whole Spit sees that the Ghost is white.",
       "release": "Let him go, and he’s a story nobody believes, which is how Rodel likes his stories.",
       "kept": [
-        "White all through, like halibut, like snow. Rodel stood at his table a long time without a word, which for Rodel is a speech.",
-        "He took a picture for his son."
+        "White all through, like halibut, like snow. The whole cleaning line stopped to look.",
+        "Rodel will hear of it before supper, wherever he is."
       ],
       "released": [
         "He sank away under the bluffs like a light switched off.",
-        "Now there are two people in Homer nobody believes."
+        "Now there are two of us nobody believes."
       ],
       "again": [
         "The Ghost again, under the bluffs. Still bright.",
@@ -1487,7 +1487,7 @@
       "release": "He goes back: on the Kenai a rainbow over forty-one centimetres is let go, and nobody would keep the Senator anyway.",
       "released": [
         "I kept him facing upstream behind the boulder until he swam off, back to his seat in the soft water.",
-        "He’s still there, Kit. Still fat, still ignoring everybody."
+        "Still fat, still ignoring everybody, and still in session."
       ],
       "again": [
         "The Senator again, a little fatter.",

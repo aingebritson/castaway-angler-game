@@ -29,7 +29,17 @@
           "label": "Plant dock",
           "glyph": "🐟",
           "ref": "rodel",
-          "showIf": "took:rodel-1|flag:sold:alaska|quest:kit-1"
+          "showIf": "took:rodel-1|flag:sold:alaska|quest:kit-1",
+          "hideIf": "quest:rodel-3"
+        },
+        {
+          "id": "plant-dock",
+          "kind": "market",
+          "x": 0.17,
+          "y": 0.5,
+          "label": "Plant dock",
+          "glyph": "🐟",
+          "showIf": "quest:rodel-3"
         },
         {
           "id": "board",
@@ -102,7 +112,8 @@
           "label": "Rodel Bautista",
           "glyph": "🧑🏽",
           "ref": "rodel",
-          "showIf": "quest:kit-1|quest:augie-1|took:rodel-1"
+          "showIf": "quest:kit-1|quest:augie-1|took:rodel-1",
+          "hideIf": "quest:rodel-3"
         },
         {
           "id": "garage",

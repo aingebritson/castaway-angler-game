@@ -104,7 +104,7 @@ function Market({ personId, onClose }: { personId: string; onClose(): void }) {
   return (
     <Sheet title="Fish market" sub={`◉ ${s.coins} coins`} onClose={onClose} tall
       tabs={<><Tab on={tab === 'fish'} onClick={() => setTab('fish')}>Fish {fish.length}</Tab><Tab on={tab === 'goods'} onClick={() => setTab('goods')}>Goods {goods.length}</Tab></>}>
-      <PersonBlock personId={personId} />
+      {personId && <PersonBlock personId={personId} />}
       {tab === 'fish' && (
         <>
           {fish.length > 0 && <button class="btn gold" style={{ width: '100%', margin: '10px 0' }} onClick={() => store.run(sellAllFish)}>Sell everything for ◉ {total}</button>}

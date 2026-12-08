@@ -579,20 +579,20 @@
     "lines": {
       "arrive": [
         "Anchor’s down, more or less. Don’t whistle.",
-        "Smell that? That’s nothing, which means a good day."
+        "Smell that? Nothing at all means halibut; the Homer News said so in ’82."
       ],
       "wait": [
         "In ’74 we’d have had forty pots up by now.",
         "Patience. A halibut lies there thinking about it for a week.",
-        "The tide book says they bite on the flood. The tide book doesn’t fish."
+        "They bite on the flood, Fish and Game says. Fish and Game never caught a halibut in its life."
       ],
       "cast:long": [
-        "That one landed in Seldovia.",
-        "Nice cast. Wasted on the wrong water, but nice."
+        "That one landed in Seldovia. Kit’ll fly it back with the mail.",
+        "In ’79 I put a herring clean over a crab boat, and the skipper kept it. That one was closer."
       ],
       "bite:missed": [
-        "Too quick. Let him eat it.",
-        "You struck like a man with a train to catch."
+        "Too quick. In ’79 I’d have let him chew on it till Tuesday.",
+        "You struck like you had a train to catch."
       ],
       "land": [
         "In the boat. Mind my coffee.",
@@ -604,16 +604,16 @@
         "First of those I’ve seen in your hands. Not the last."
       ],
       "land:large": [
-        "Now that’s a fish. In 1976 it’d have been bait, but it’s a fish.",
-        "Good fish. By supper it’ll be bigger."
+        "Now that’s a fish. Write the time down; I’ll want it exact for later.",
+        "That one goes in my logbook at twenty-two pounds, and it’s eighteen."
       ],
       "land:trophy": [
-        "Hold it up. I want the whole harbour to see what my passenger caught.",
+        "Hold it up. Whole harbour’s watching, and in ’76 they watched me.",
         "That’s a crane fish, near enough. Near enough."
       ],
       "land:hippoglossus-stenolepis": [
-        "Chicken: a little halibut, good eating. One of her great-grandchildren, maybe.",
-        "Barn door, that one. Well, a shed door."
+        "Halibut. Every one of them could be one of her great-grandchildren.",
+        "Halibut! Bleed it before it beats my deck to pieces."
       ],
       "land:oncorhynchus-tshawytscha": [
         "A king, red or white, we’ll see at the table. I say red; I always say red."
@@ -622,14 +622,14 @@
         "Yelloweye, older than your parents, probably. Treat him with respect."
       ],
       "lost": [
-        "Gone, and the rod was too high. I’m not saying, I’m just saying.",
-        "That one’ll be forty pounds by the time it reaches the café."
+        "Gone, and the rod was too high. Fish and Game says so too.",
+        "That one weighs forty pounds by the time I tell it at the Salty Dawg."
       ],
       "lost:snapped": [
         "Snapped on the pinnacle. It’s sharp, and so’s my tongue, but I’ll hold it."
       ],
       "event:birds": [
-        "Birds, there, on the bait! Get on them before they’re done.",
+        "Birds on the bait, there! Cast under them, and never point a rod at a gull; that’s a rule.",
         "See the gulls working? Under that’s lunch for something big."
       ],
       "legend": [
@@ -645,7 +645,7 @@
         "Your fish, your call. I’m only holding the harpoon so it doesn’t roll about."
       ],
       "lost:hatch-cover": [
-        "She did it to me, too, on the same rock. Same smile, if a fish smiles.",
+        "She did it to me in ’76, on the same ledge, on a Monday. Same smile, if a fish smiles.",
         "That’s how she went in ’76. Exactly like that."
       ]
     }

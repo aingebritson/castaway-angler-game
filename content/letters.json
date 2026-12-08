@@ -504,6 +504,10 @@
           "type": "legend",
           "id": "hatch-cover",
           "stage": "landed"
+        },
+        {
+          "type": "flag",
+          "flag": "raft-told"
         }
       ]
     ],
@@ -513,10 +517,10 @@
         "say": "Delphine read me the part about the halibut four times. A fish as wide as a door, she says you say, and an old hook in her lip."
       },
       {
-        "say": "Papa wrote to that skipper in ’77 and asked how big she was. Now the skipper knows I know, and Papa knows, wherever he is."
+        "say": "Papa wrote to that skipper in ’77 and asked how big she was. Now the skipper knows who wrote, and Papa knows, wherever he is."
       },
       {
-        "say": "Four lines on the list, boy, and your pencil under all four. What a man does after that, I couldn’t tell you."
+        "say": "Four lines on the list, boy, and your pencil under all four. What anybody does after that, I couldn’t tell you."
       },
       {
         "who": "delphine",

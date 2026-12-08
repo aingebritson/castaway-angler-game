@@ -1342,7 +1342,7 @@
     "regionId": "alaska",
     "lines": [
       "The Hatch Cover: Augie’s word for her, written down in pencil by the raft man, who never came.",
-      "Fifty years is too long for a halibut, Marlys says. Thirty is not."
+      "Fifty years is too long for a halibut, maybe. Thirty is not."
     ],
     "when": [
       [
@@ -1352,8 +1352,9 @@
           "stage": "heard"
         },
         {
-          "type": "visited",
-          "region": "alaska"
+          "type": "quest",
+          "quest": "augie-1",
+          "done": false
         }
       ]
     ]
@@ -1381,7 +1382,7 @@
     "order": 79,
     "regionId": "alaska",
     "lines": [
-      "Augie offered me his boat and his shack. Marlys said nothing, which is how she asks.",
+      "Augie offered me his boat and his shack. Marlys hasn’t said a word, which with Marlys is a question.",
       "It’s the first place I’ve thought about staying. That is probably how it starts."
     ],
     "when": [
@@ -1399,8 +1400,8 @@
     "regionId": "alaska",
     "marks": "leaving",
     "lines": [
-      "Rodel flew out with his box. Kit says the plane is for sale; she says it the way she says next year.",
-      "I took a clean page from the back of the notebook and headed it the way he headed his. A list of my own."
+      "Rodel flew out with his box on Kit’s plane. When I go, she’ll fly me too, and then she’ll leave next year.",
+      "I took a clean page from the back of the notebook and headed it the way the raft man headed his. A list of my own."
     ],
     "when": [
       [
@@ -1413,6 +1414,10 @@
           "type": "quest",
           "quest": "rodel-3",
           "done": true
+        },
+        {
+          "type": "flag",
+          "flag": "augie-offer"
         }
       ],
       [
@@ -1441,7 +1446,7 @@
     "marks": "leaving",
     "lines": [
       "A ticket north, from Joelma’s counter, and a fourth line on the list that only a telephone could read.",
-      "Bené says there’s snow there all year. Raimundo says there’s no such thing as snow."
+      "Bené says that up north people stand on frozen lakes to fish. I’ll believe it when I’m standing on one."
     ],
     "when": [
       [

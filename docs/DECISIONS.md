@@ -754,6 +754,22 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Engine pieces finished.** The count board (Homer's hotspot: yesterday's sonar figures and every run in now), the guide's "Running now" mark, and a salmon head from cleaning a kept salmon (`Species.cleanGives`). A legend's list line can stay faint until a flag (`list.faint`). The validator checks a run against all its species' occurrences, lets an event that carries nothing (kings rolling) through, and knows the count's daily slots.
     - **Tests.** `tests/alaska.test.ts`: the Hatch Cover's duel and signs, the big halibut, the Spit's events (20 or more an hour in summer; 13.8 in January), the bear, and the count board's figures.
 
+116. **Alaska's writing review (step 8 of the Alaska plan, 8 December 2026).** Three independent reviewer agents: two blind voice tests and one review of the house rules, conditions and facts. Fixes are in; the key scenes are gathered for Andy in `research/alaska/key-scenes.md`.
+    - **The voice test, Alaska alone** (441 lines): 86.2%. Kit 91.5%, Rodel 87.0%, Augie 85.4%, Marlys 81.8%.
+    - **The voice test, three towns** (669 lines, 45 a speaker at most): 86.1%, lowest Marlys 73.3% and Augie 75.6%. Some misses were real copying: Augie's long-cast and lost-fish lines had the shape of Raimundo's companion lines, Rodel's Ghost line was Raimundo's tree, and "I'm just saying" was shared by three people. About 50 Alaska lines were rewritten to their sheets' marks. A retest on a fresh shuffle got 84.9% (Kit 95.6%, Marlys 86.4%, Augie 73.3%), one line under the bar; Augie's short lines were sharpened again, and a third reviewer on the same lines got 87.3% (Kit 95.6%, Augie 86.7%, Marlys 84.1%, Rodel 82.2%; lowest overall Joelma 75.6%), which passes.
+    - **Conditions and facts fixed:**
+        - Rodel leaves after his last errand: his hotspot and his market are hidden, and a plant dock with no keeper sells fish (the validator lets a market stand without a person).
+        - Augie learns who wrote the letter (new topic "Who wrote it", flag `raft-told`), as his sheet says, and his boat offer (augie-6) and Tobias's hatch letter wait for it.
+        - Hatch Cover remarks no longer assume the finder or the pinnacle; her story lines no longer need Augie aboard; the hatch-heard thought waits for Augie; Augie's first meeting lets the castaway know her name already, from the list; the ending needs the offer first and names the raft man.
+        - Augie's 1976 fish is 241 lb dressed (it outweighed the Hatch Cover at 412); the letter is stamped Belize (renamed in 1973); halibut go deep in winter rather than being "shut"; the Ghost missed the weigh-in rather than being refused for his colour; Rodel's box is twenty kilos throughout; Kit's drift-boat line matches Marlys's.
+        - House rules: no "man" for the castaway; reaction slots no longer share openers; Augie has no sayings; Rodel doesn't explain his jokes; nobody in Alaska cries and blames the wind (Raimundo's beat); Marlys says "next year" back to Kit, the tie the brief asked for.
+    - **For Andy (not changed):**
+        - Rodel's first errand (one fish between midnight and three in June) is an "N fish at night" shape, which Tobias's "The other shift" already uses; rule 9 allows it once.
+        - Kit's first errand (three fish in three hours) is a third opening test, after Alvarez's and Raimundo's.
+        - The Hatch Cover is the third legend with an old hook in her jaw, after Old Ironjaw and the Harbourmaster.
+        - Augie is again the old man who lost the legend long ago (Tobias's father and the Bishop); Rodel keeps the market (Delphine, Socorro); Augie's crane echoes Tobias's "One for the wall".
+    - **Already in the game, all regions:** a legend's "hooked" remarks almost never show, because every hook ends at once in a loss or a landing, which hides them.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
