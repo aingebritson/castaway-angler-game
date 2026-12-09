@@ -793,6 +793,17 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **Prompt changes so these do not come back:** a species or legend whose notes say right-eyed is asked to face right; a rod can carry `Item.handNotes` for its in-hand painting, in place of its icon's notes; a place can carry `scene.look`, its own look in place of its region's and of the sea's clear-blue default.
     - **Kept:** every other scene, the other three legends and maps, the other specimens and portraits. The offshore rod's painted gold lever reel stays although its preset uses a spinning reel: every rod painting carries a fixed reel whatever is rigged (the old rod shows one before the player owns a reel).
     - **The redos are in** (9 December 2026). All nine came back right on the first try and are in the game: the Hatch Cover with two eyes and her head to the right, a ticket with no writing anyone can read, the big-game rod with its lever reel, a bronze small hook and a dark circle hook beside the silver medium one, yellow heavy mono, a threaded bone needle, the brown bear in clean outline, and Anchor Point looking west across silty Cook Inlet at Iliamna. Anchor Point's water line moved to 0.27, where the volcanoes meet the water, and its open water widened to the whole inlet far out (0.08 to 0.92) and the river clear of the fireweed close in (0.4 to 0.95). Its painting still has a gravel bar across the middle distance, as entry 121 says of the first one.
+123. **M3 is built; the playtest is still to come** (9 December 2026, Andy's go-ahead). The Amazon and Alaska are in, every one of the game's assets has its art, and `tests/regions.test.ts` holds all three regions to the region contract. What is left is step 10 of the Alaska plan: Andy plays it.
+    - **Alaska's engine work, logged as content-model defects**, as M3's "done when" asks (the river's were entries 67, 68 and 70). The content could not say these things until the engine learned them (entries 113, 115, 118 and 122):
+        - Fish came and went only by month. A salmon run is days long, differs from year to year and is counted at a sonar. Now `Region.runs`.
+        - A zone could follow the water level (entry 67) but not the date or something the player owns. Now a zone's `when` and `unlock`.
+        - A catch errand could not ask for a time window, the count, a fish kept, or its flesh. Now the errand fields in entry 113.
+        - A kind could not differ within itself (white kings) or be over a legal size. Now `Species.flesh` and `keepMaxCm`.
+        - A kept fish gave nothing back when cleaned. Now `Species.cleanGives` (the salmon head).
+        - A legend's line on the list could not stay faint until a flag. Now `list.faint`.
+        - A place could not change its painting with the season or say what it looks out over. Now `scene.zoneBackgrounds`, `scene.view` and `scene.look`.
+    - **The fish finder stays as built.** Entry 70 left out two things from the spec: silhouettes in deep zones and a second finder tier. No region needs either, so neither is part of M3. They wait for a region that does.
+    - **Every source is checked.** The brown bear's length was the last reference pending review. Wikipedia gives 1 to 2.8 m head and body, so its 150, 200 and 280 cm stand. Six Alaska animals had their IUCN status "not checked" and now show it in the guide. The beluga, humpback whale, harbour seal and brown bear are Least Concern, the orca is Data Deficient and the sea otter is Endangered.
 
 ## Schema additions (spec section 11)
 

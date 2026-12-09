@@ -2376,7 +2376,7 @@
       "accent": "#a8b0b0"
     },
     "conservation": {
-      "iucn": "not checked",
+      "iucn": "LC",
       "releaseOnly": true,
       "note": "The Cook Inlet population is endangered under the US Endangered Species Act (2008); about 331 whales. A reason to record it, never to fish near it."
     },
@@ -2433,7 +2433,7 @@
       "accent": "#e8e8e8"
     },
     "conservation": {
-      "iucn": "not checked",
+      "iucn": "LC",
       "releaseOnly": true,
       "note": "Four of fourteen populations are endangered under the US Endangered Species Act; protected under the Marine Mammal Protection Act."
     },
@@ -2490,7 +2490,7 @@
       "accent": "#f4f4f0"
     },
     "conservation": {
-      "iucn": "not checked",
+      "iucn": "DD",
       "releaseOnly": true,
       "note": "Protected under the Marine Mammal Protection Act."
     },
@@ -2547,7 +2547,7 @@
       "accent": "#c8b8a0"
     },
     "conservation": {
-      "iucn": "not checked",
+      "iucn": "EN",
       "releaseOnly": true,
       "note": "The southwest Alaska population is threatened under the US Endangered Species Act; the Southcentral population is stable (ADF&G)."
     },
@@ -2598,7 +2598,7 @@
       "accent": "#3a3a36"
     },
     "conservation": {
-      "iucn": "not checked",
+      "iucn": "LC",
       "releaseOnly": true,
       "note": "Protected under the Marine Mammal Protection Act."
     },
@@ -2661,7 +2661,7 @@
       "accent": "#c8a070"
     },
     "conservation": {
-      "iucn": "not checked",
+      "iucn": "LC",
       "releaseOnly": true,
       "note": "Alaska's bear populations are healthy (ADF&G). On the Kenai, a bear that gets fish from people is more likely to come back to people."
     },
@@ -2689,8 +2689,8 @@
       {
         "title": "Wikipedia: Brown bear",
         "url": "https://en.wikipedia.org/wiki/Brown_bear",
-        "accessed": "pending-review",
-        "supports": "length range (to confirm; the ADF&G page gives no length)"
+        "accessed": "2026-12-09",
+        "supports": "head-and-body length 1 to 2.8 m; IUCN Least Concern"
       }
     ]
   }
