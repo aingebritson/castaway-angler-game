@@ -317,7 +317,8 @@
     "name": "Bone needle",
     "kind": "tool",
     "glyph": "🪡",
-    "desc": "Slender and eyed. Sews what the knife cuts."
+    "desc": "Slender and eyed. Sews what the knife cuts.",
+    "visualNotes": "A short, thick needle carved from pale bone, with a big eye and a length of brown twine threaded through it, trailing in a loose loop, so it still reads as a needle when shrunk to 32 pixels."
   },
   {
     "id": "campfire",
@@ -471,6 +472,7 @@
     "kind": "line",
     "glyph": "➰",
     "desc": "Thick nylon for fish that go for the rocks.",
+    "visualNotes": "A wide spool of thick, bright yellow nylon line, visibly heavier than the clear mono, with a loose end curling off it. It must look nothing like the clear mono on its dark spool.",
     "line": {
       "strength": 9
     }
@@ -502,6 +504,7 @@
     "kind": "hook",
     "glyph": "🪝",
     "desc": "Sharp and fine. For small mouths.",
+    "visualNotes": "A small, fine-wire bronze J hook, gold-brown rather than silver, with a long thin shank and a tiny eye. It must look nothing like the silver medium J hook: the ingest shows every hook at the same size in the bag, so colour and shape are all that tell them apart.",
     "hook": {
       "minCm": 6,
       "maxCm": 42,
@@ -526,6 +529,7 @@
     "kind": "hook",
     "glyph": "🪝",
     "desc": "A big circle hook for big baits and big fish.",
+    "visualNotes": "A big circle hook in dark black nickel: a thick wire bent almost into a closed circle, the point turned sharply back in toward the shank, and a short shank with its eye. It must look nothing like the silver medium J hook: the ingest shows every hook at the same size in the bag, so colour and shape are all that tell them apart.",
     "hook": {
       "minCm": 45,
       "maxCm": 400,
@@ -719,6 +723,7 @@
     "glyph": "🎣",
     "desc": "A stand-up rod built for fish heavier than you. There is nothing in these waters it cannot hold.",
     "visualNotes": "It must look clearly different from the offshore rod, which is a blue rod with black grips and a gold lever reel. Draw no reel: the reel is a separate item. A massive stand-up rod: a short, very thick black blank with silver roller guides (small wheels instead of rings), a long curved silver aluminium butt ending in a slotted gimbal cap, and a thick white foam foregrip.",
+    "handNotes": "A massive stand-up rod: a short, very thick black blank with silver roller guides (small wheels instead of rings), a thick white foam foregrip, and a long curved silver aluminium butt ending in a slotted gimbal cap. A gold two-speed lever-drag reel (a conventional reel, sitting on top of the rod, not a spinning reel) is clamped on about two-thirds of the way up from the butt. The offshore rod also carries a gold reel, so the rod itself must differ: black, not blue, with roller guides, the white foregrip and the curved silver butt.",
     "rod": {
       "tier": 5,
       "range": 0.99,
@@ -1104,7 +1109,7 @@
     "kind": "chart",
     "glyph": "🎫",
     "desc": "Manaus to Anchorage by way of three airports, then a seat in a small plane down the Kenai Peninsula to Homer. Good both ways.",
-    "visualNotes": "A printed airline itinerary folded in three, with a handwritten note clipped to it giving a bush pilot's phone number and the word HOMER underlined."
+    "visualNotes": "A printed airline itinerary folded in three, with a small handwritten note clipped to it. All the writing on both is suggested by grey lines and squiggles that cannot be read: no letters, words, numbers, airport codes, phone numbers or place names anywhere."
   },
   {
     "id": "hooligan-net",

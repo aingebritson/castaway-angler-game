@@ -4847,6 +4847,10 @@
     "role": "Fisherman",
     "glyph": "👴",
     "visualNotes": "An old riverside fisherman of seventy-nine, small and wiry, brown skin creased by sun, a few white whiskers, a straw hat with a frayed brim, sitting on the porch of a floating house with a cast net across his knees and a great-grandchild leaning on his shoulder, mid-laugh.",
+    "portraitFocus": {
+      "x": 0.42,
+      "y": 0.33
+    },
     "meet": [
       {
         "say": "You there, with the bag! Do you eat jaraqui?"

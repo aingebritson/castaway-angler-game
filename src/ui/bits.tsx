@@ -22,8 +22,13 @@ export function Portrait({ id, size = 54 }: { id: string; size?: number }) {
   const url = assetUrl(`portrait/${id}`);
   const box = { width: `${size}px`, height: `${size}px` };
   if (!url) return <div class="ic" style={{ ...box, fontSize: `${Math.round(size * 0.56)}px` }}>{store.content.people[id]?.glyph}</div>;
-  // the portraits are head and shoulders; zoom in so the face fills the circle
-  return <div class="ic portrait" role="img" aria-label={store.content.people[id]?.name} style={{ ...box, backgroundImage: `url("${url}")` }} />;
+  // the portraits are head and shoulders; zoom in so the face fills the circle. The CSS shows the window
+  // centred on (0.5, 0.43) of the painting; a person whose face sits elsewhere says where, and at 150%
+  // a background position of p centres the window on (p + 1) / 3
+  const focus = store.content.people[id]?.portraitFocus;
+  const at = (f: number) => `${Math.round(Math.min(1, Math.max(0, 3 * f - 1)) * 100)}%`;
+  const pos = focus ? { backgroundPosition: `${at(focus.x)} ${at(focus.y)}` } : {};
+  return <div class="ic portrait" role="img" aria-label={store.content.people[id]?.name} style={{ ...box, ...pos, backgroundImage: `url("${url}")` }} />;
 }
 
 /**

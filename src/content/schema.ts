@@ -244,6 +244,8 @@ export const Location = z.object({
     backgrounds: z.partialRecord(z.enum(WATER), z.string()).optional(),
     /** What the painting looks out over, for the art prompts: the sea (the default), across a river, or across a lake. A flood-pulse region's places are rivers. */
     view: z.enum(['sea', 'river', 'lake']).optional(),
+    /** For the art prompt only: this place's own look, in place of its region's (and of the sea's clear-blue default). */
+    look: z.string().min(10).optional(),
     /** Art for while a seasonal zone is open, where it changes the view (the lake under ice). */
     zoneBackgrounds: z.record(id, z.string()).optional(),
     waterPolygon: z.array(z.array(z.number()).length(2)),
@@ -317,6 +319,8 @@ export const Item = z.object({
   desc: z.string(),
   /** Extra detail for the art prompt only; never shown in the game. */
   visualNotes: z.string().min(10).optional(),
+  /** A rod's in-hand prompt detail, in place of `visualNotes` (which is for its bag icon); never shown in the game. */
+  handNotes: z.string().min(10).optional(),
   /** Something to read in the bag: `list` is the other castaway's list, a line in his hand for each legend. */
   reads: z.literal('list').optional(),
   /** Coins when sold at a market. */
@@ -804,6 +808,8 @@ export const Person = z.object({
   glyph: z.string(),
   /** Detail for the portrait prompt only; never shown in the game. */
   visualNotes: z.string().min(10).optional(),
+  /** Where the face's centre sits in the portrait, as fractions across and down, when it is not where most are. */
+  portraitFocus: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
   /** Played the first time the player opens this person. */
   meet: Scene,
   /** One line at the top when there is nothing new to say. */

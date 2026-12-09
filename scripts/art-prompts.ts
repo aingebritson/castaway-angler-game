@@ -74,7 +74,9 @@ function sceneLayout(l: Location, zonesShown: Location['zones'] = l.zones, froze
   const parts: string[] = [];
   const water = l.scene.waterPolygon;
   const view = viewOf(l);
-  const look = (frozen && LOOK[`${l.regionId}:${view}-ice`]) || LOOK[`${l.regionId}:${view}`];
+  // a place can carry its own look where the region's is wrong for it (Anchor Point faces Cook Inlet, not the bay)
+  const own = frozen ? undefined : l.scene.look;
+  const look = own || (frozen && LOOK[`${l.regionId}:${view}-ice`]) || LOOK[`${l.regionId}:${view}`];
   if (water.length && view !== 'sea') {
     parts.push(view === 'lake'
       ? 'Seen from the shore, looking out over the lake. A straight far shore of forest runs across the image about a third of the way down; above it is sky.'
@@ -90,8 +92,9 @@ function sceneLayout(l: Location, zonesShown: Location['zones'] = l.zones, froze
     const zones = zonesShown.filter((z) => z.cast !== false).sort((a, b) => a.minCastRange - b.minCastRange);
     if (zones.length > 1) {
       const desc = zones.map((z) => (z.blurb ? `${lower(z.name)} (${lower(z.blurb.replace(/\.$/, ''))})` : lower(z.name)));
-      parts.push(`Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then ${list(desc)} toward the horizon. The water gets steadily deeper and bluer with distance: clear and pale at the bottom of the image, deepest blue along the horizon.`);
-    } else {
+      const colour = own ? '' : ' The water gets steadily deeper and bluer with distance: clear and pale at the bottom of the image, deepest blue along the horizon.';
+      parts.push(`Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then ${list(desc)} toward the horizon.${colour}`);
+    } else if (!own) {
       parts.push('The water gets steadily deeper and bluer with distance: clear and pale nearest the shore, deepest blue along the horizon.');
     }
     if (look) parts.push(look);
@@ -143,10 +146,15 @@ const out: string[] = [
 // `npm run art:prompts -- scene/rocky-point` prints just the named assets, art or not, to redo them
 const only = new Set(process.argv.slice(2));
 let n = 0;
-const add = (id: string, kind: keyof typeof TYPE, subject: string, midjourney?: string) => {
+// A right-eyed flatfish shows its eyed side only with its head to the right: "facing left" drew the
+// halibut, the rock sole and the arrowtooth as left-eyed fish
+const rightEyed = (notes?: string) => /right-eyed/i.test(notes ?? '');
+const FACING_RIGHT = 'facing right (it is a right-eyed flatfish: both eyes are on its right side, so its eyed side faces the viewer only when its head points right)';
+const add = (id: string, kind: keyof typeof TYPE, subject: string, midjourney?: string, facingRight = false) => {
   if (only.size ? !only.has(id) : manifest[id]) return;
   n++;
-  out.push(`## ${id}`, '', `Save as \`art/inbox/${id.replace('/', '__')}.png\``, '', '```text', STYLE, '', TYPE[kind], '', subject, '```', '');
+  const type = facingRight ? TYPE[kind].replace('facing left', FACING_RIGHT) : TYPE[kind];
+  out.push(`## ${id}`, '', `Save as \`art/inbox/${id.replace('/', '__')}.png\``, '', '```text', STYLE, '', type, '', subject, '```', '');
   if (midjourney) out.push('Midjourney version (add the reference images as style references):', '', '```text', midjourney, '```', '');
 };
 
@@ -179,7 +187,7 @@ for (const l of Object.values(content.locations)) {
 out.push('# Specimens', '');
 // crabs, lobsters, rays and the like are drawn from above, as the game shows them
 for (const s of Object.values(content.species)) {
-  add(`specimen/${s.id}`, TOP_DOWN.has(s.silhouette) ? 'specimenAbove' : 'specimen', `Subject: ${s.commonName} (${s.scientificName}). ${s.visualNotes}`);
+  add(`specimen/${s.id}`, TOP_DOWN.has(s.silhouette) ? 'specimenAbove' : 'specimen', `Subject: ${s.commonName} (${s.scientificName}). ${s.visualNotes}`, undefined, rightEyed(s.visualNotes));
 }
 out.push('# Items', '');
 // Crafted gear says what it is made from; otherwise image models draw shop-bought tackle
@@ -208,7 +216,7 @@ for (const l of Object.values(content.legendaries).filter((x) => x.tier === 'leg
     `Subject: ${l.name}, a legendary ${fishName(sp.commonName)} (${sp.scientificName}), ${l.lengthCm} cm. ${l.lore}`,
     l.visualNotes ?? sp.visualNotes,
     home ? `In the background: the water at ${home.name}${water ? `, ${lower(water.name)}` : ''}.` : '',
-  ].filter(Boolean).join(' '));
+  ].filter(Boolean).join(' '), undefined, rightEyed(sp.visualNotes));
 }
 
 out.push('# Maps', '');
@@ -223,7 +231,8 @@ for (const r of Object.values(content.regions)) {
 out.push('# Rods', '');
 for (const i of Object.values(content.items)) {
   if (!i.rod) continue;
-  add(`rod/${i.id}`, 'rod', [`Subject: ${i.name}. ${i.desc}`, i.visualNotes].filter(Boolean).join(' '));
+  // the icon's notes can say what the rod in hand must not (the big-game icon has no reel; the rod in hand does)
+  add(`rod/${i.id}`, 'rod', [`Subject: ${i.name}. ${i.desc}`, i.handNotes ?? i.visualNotes].filter(Boolean).join(' '));
 }
 
 mkdirSync(join(root, 'art'), { recursive: true });
