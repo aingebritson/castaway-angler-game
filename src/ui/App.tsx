@@ -199,7 +199,7 @@ export function App() {
   const landing = ending ? landfall(c, loc.regionId) : null;
   const ctx = store.ctx();
   const sun = sunAt(ctx, loc.id);
-  const goal = nextGoal(s, c);
+  const goal = nextGoal(s, ctx);
   const focus = focusHotspots(step);
   const coaching = !!step && step !== 'intro';
   const fishingScene = loc.zones.some((z) => z.cast);
@@ -259,7 +259,7 @@ export function App() {
       </div>
 
       <div class={`hotspots ${busy || phase === 'aiming' || title || step === 'intro' ? 'off' : ''}`}>
-        {loc.scene.hotspots.filter((h) => hotspotVisible(s, h) && (!focus || focus.includes(h.id))).map((h) => {
+        {loc.scene.hotspots.filter((h) => hotspotVisible(s, ctx, h) && (!focus || focus.includes(h.id))).map((h) => {
           let cls = '';
           let count: string | null = null;
           let sub = h.label;

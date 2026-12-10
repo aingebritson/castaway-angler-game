@@ -94,7 +94,7 @@ describe('castaway playthrough', () => {
     fresh.flags.introSeen = true;
     pickup(fresh, ctx(), 'start-rod');
     for (let i = 0; i < 3; i++) gather(fresh, ctx(), 'swash');
-    expect(nextGoal(fresh, content)?.text).toBeTruthy();
+    expect(nextGoal(fresh, ctx())?.text).toBeTruthy();
   });
 
   it('nothing can be made before it is learned', () => {
@@ -120,7 +120,7 @@ describe('castaway playthrough', () => {
 
   it('camp, the grove and the lagoon open as lessons call for them', () => {
     const s = newGame(6, Date.parse(START));
-    const open = (id: string) => content.locations[id].unlock.every((u) => u.type !== 'lesson' || s.lessons.includes(u.lesson));
+    const open = (id: string) => content.locations[id].unlock.every((u) => u.type !== 'know' || s.lessons.includes(u.lesson));
     expect(open('camp') || open('grove') || open('lagoon')).toBe(false);
     s.lessons.push('hooks');
     expect(open('camp')).toBe(true);

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { loadContentNode } from '../src/content/loadNode';
+import { assembleContent } from '../src/content/assemble';
+import { loadContentNode, readContentFiles } from '../src/content/loadNode';
+import { stripResearch } from '../src/content/research';
 import { type CatchCtx, candidatePool, fishPull, gradeFor, rigPower, makeFishBite, planWait, resolveBite, rollLength, sizePercentile, weightFor } from '../src/sim/catch';
 import { simulateFight, startFight, stepFight } from '../src/sim/fight';
 import { hashSeed, makeRng, normCdf, weighted } from '../src/sim/rng';
@@ -22,7 +24,32 @@ describe('content', () => {
   });
   it('every species and occurrence carries a source', () => {
     for (const sp of Object.values(content.species)) expect(sp.sources.length).toBeGreaterThan(0);
-    for (const o of content.occurrences) expect(o.sources.length).toBeGreaterThan(0);
+    for (const o of content.occurrences) expect(o.sources?.length).toBeGreaterThan(0);
+  });
+  it('the content check refuses a record with its research missing', () => {
+    const files = readContentFiles();
+    const occ = files['occurrences/beach.json'] as { sources?: unknown }[];
+    delete occ[0].sources;
+    const sp = files['species/castaway-island.json'] as { sources: { url?: string }[] }[];
+    delete sp[0].sources[0].url;
+    const errs = assembleContent(files).issues.errors;
+    expect(errs.some((e) => e.includes('every occurrence needs a source'))).toBe(true);
+    expect(errs.some((e) => e.includes('needs a url'))).toBe(true);
+  });
+  it('the bundle carries no research, and the game loads from it with no errors', () => {
+    const files = readContentFiles();
+    const lean = Object.fromEntries(Object.entries(files).map(([f, d]) => [f, stripResearch(f, d)]));
+    const size = (x: unknown) => JSON.stringify(x).length;
+    expect(size(lean)).toBeLessThan(size(files) * 0.6);
+    const text = JSON.stringify(lean);
+    for (const k of ['designNotes', 'visualNotes', 'handNotes', 'supports', 'accessed', 'url']) expect(text).not.toContain(`"${k}"`);
+    const { content: game, issues: gameIssues } = assembleContent(lean, { research: false });
+    expect(gameIssues.errors).toEqual([]);
+    expect(Object.keys(game.species)).toEqual(Object.keys(content.species));
+    // The field guide lists a caught fish's sources by title.
+    for (const sp of Object.values(game.species)) expect(sp.sources.map((x) => x.title)).toEqual(content.species[sp.id].sources.map((x) => x.title));
+    // Without research, the check would refuse it.
+    expect(assembleContent(lean).issues.errors.length).toBeGreaterThan(0);
   });
   it('length-weight parameters give a plausible weight at maximum length', () => {
     for (const sp of Object.values(content.species)) {

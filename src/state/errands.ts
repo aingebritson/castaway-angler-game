@@ -3,7 +3,7 @@
  * port.ts. A fish is checked against a catch errand by one matcher, whether it is being landed or kept.
  */
 import type { Phase, QuestGoal } from '../content/schema';
-import { type World, whenWorld } from '../sim/events';
+import { whenWorld } from '../sim/events';
 import { runCount } from '../sim/runs';
 import type { FishBite, Grade } from '../sim/catch';
 import { mmddDay, moonIndex } from '../sim/time';
@@ -11,6 +11,7 @@ import { waterLevel } from '../sim/water';
 import { companionHere } from './companions';
 import type { GameState, KeptFish, QuestSave } from './state';
 import { type Ctx, type Reveal, log, sunAt } from './core';
+import { worldAt } from './conditions';
 
 // ---------- quests (first port onward) ----------
 
@@ -57,13 +58,6 @@ function onGear(s: GameState, g: { lure?: string; rod?: string }, source: Reveal
 
 type CatchGoal = Extract<QuestGoal, { type: 'catch' | 'catchAny' }>;
 
-/** The world where the player is now, for an errand's `when`. */
-function worldHere(s: GameState, ctx: Ctx): World {
-  const sun = sunAt(ctx, s.locationId);
-  const loc = ctx.content.locations[s.locationId];
-  return { phase: sun.phase, month: sun.local.month, water: loc ? waterLevel(ctx.content, loc.regionId, sun.local.month) : null, moon: moonIndex(ctx.now), local: sun.local };
-}
-
 /** A run's posted count today: yesterday's figure at the sonar, or null for a run nobody counts. */
 export function postedCount(ctx: Ctx, runId: string, locationId: string): number | null {
   for (const r of Object.values(ctx.content.regions)) {
@@ -88,7 +82,7 @@ function catchMoreHolds(s: GameState, ctx: Ctx, g: CatchGoal, save: QuestSave, f
   if (g.minKg && f.weightG < g.minKg * 1000) return false;
   if (g.inEvent && !f.inEvent) return false;
   if (g.withinH && (save.since == null || ctx.now - save.since > g.withinH * 3600_000)) return false;
-  if (g.when && !whenWorld(g.when, worldHere(s, ctx))) return false;
+  if (g.when && !whenWorld(g.when, worldAt(ctx, s.locationId))) return false;
   if (g.countOver && (postedCount(ctx, g.countOver.run, f.locationId) ?? 0) <= g.countOver.over) return false;
   if (g.daysOpen) {
     const zone = ctx.content.locations[f.locationId]?.zones.find((z) => z.id === f.zoneId);

@@ -5,7 +5,7 @@
  * No browser APIs here: this file runs in Node for tests and the simulator.
  */
 import type { Content } from '../content/assemble';
-import type { Hotspot, Item, Phase } from '../content/schema';
+import type { Item, Phase } from '../content/schema';
 import type { Grade, Rig } from '../sim/catch';
 import { type Rng, makeRng } from '../sim/rng';
 import { type SunInfo, sunInfo } from '../sim/time';
@@ -129,25 +129,6 @@ export function placeState(e: GuideEntry | undefined, locationId: string): Here 
   if (e.cells[`at:${locationId}`]) return 'caught';
   if (e.cells[`seen:${locationId}`]) return 'seen';
   return told ? 'told' : null;
-}
-
-/**
- * Evaluate a hotspot condition such as "flag:hasRod", "has:torch", "everHeld:woven-trap",
- * "quest:alvarez-1" (done) or "took:alvarez-1" (accepted). "a|b" holds when either does.
- */
-export function cond(s: GameState, expr: string | undefined): boolean {
-  if (!expr) return true;
-  if (expr.includes('|')) return expr.split('|').some((x) => cond(s, x));
-  const neg = expr.startsWith('!');
-  const [kind, ...rest] = (neg ? expr.slice(1) : expr).split(':');
-  const val = rest.join(':');
-  const v = kind === 'flag' ? !!s.flags[val] : kind === 'has' ? has(s, val) : kind === 'everHeld' ? !!s.everHeld[val] : kind === 'quest' ? s.quests[val]?.state === 'done' : kind === 'took' ? !!s.quests[val]
-    : kind === 'know' ? s.lessons.includes(val) : kind === 'recipe' ? s.recipesKnown.includes(val) : false;
-  return neg ? !v : v;
-}
-
-export function hotspotVisible(s: GameState, h: Hotspot): boolean {
-  return cond(s, h.showIf) && !(h.hideIf && cond(s, h.hideIf));
 }
 
 /** The rig as items, or null without a rod and line. */

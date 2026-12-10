@@ -1,6 +1,6 @@
 /**
- * The canvas: one render loop, one scene at a time. Paints the location,
- * runs the fishing interaction when the scene has castable water.
+ * The canvas: one render loop, one scene at a time. Draws the location's painting (or the placeholder until it
+ * loads), runs the fishing interaction when the scene has castable water.
  */
 import type { Location } from '../content/schema';
 import { assetImage } from '../platform/assets';
@@ -11,10 +11,7 @@ import type { Store } from '../state/store';
 import { Fishing, type FishingHost } from './fishing';
 import { type Fit, IDENTITY, coverFit, sceneHorizon } from './fit';
 import { type Light, css, lightFor } from './light';
-import { PAINTERS, type Painter, type SceneInfo } from './painters';
-import './paintersCayes';
-import './paintersRio';
-import './paintersAlaska';
+import { paintPlaceholder } from './placeholder';
 import { backgroundAt } from '../sim/water';
 import { waterNow, zonesNow } from '../state/travel';
 import type { WaterLevel } from '../content/schema';
@@ -32,25 +29,18 @@ export class Engine {
   private last = 0;
   private t = 0;
   private loc: Location | null = null;
-  private painter: Painter | null = null;
   private light: Light | null = null;
   private lightAge = 99;
   private fade = 1;
   /** The last scene fit applied, so applyFit only acts on a change. */
   private fitKey = '';
-  private info: SceneInfo;
+  /** The moon's phase, the flood pulse and the zones open now, as last read: a change rebuilds the fishing. */
+  private moon = 0;
+  private water: WaterLevel | null = null;
+  private zones: string[] = [];
 
   constructor(private canvas: HTMLCanvasElement, private store: Store, private audio: GameAudio, private host: Omit<FishingHost, 'store' | 'audio'>) {
     this.g = canvas.getContext('2d', { alpha: false })!;
-    this.info = {
-      has: (id) => has(this.store.state, id),
-      flag: (name) => !!this.store.state.flags[name],
-      rackCount: 0,
-      rackSlots: 3,
-      moon: 0,
-      water: null,
-      zones: [],
-    };
     this.resize();
     store.subscribe(() => { if (this.lightAge > 0.3) this.lightAge = 99; });
     window.addEventListener('resize', this.resize);
@@ -98,7 +88,6 @@ export class Engine {
     if (!loc || loc === this.loc) return;
     this.fishing?.reset();
     this.loc = loc;
-    this.painter = PAINTERS[loc.scene.painter] ?? PAINTERS.beach;
     this.build();
     this.fitKey = '';
     this.host.onPhase('idle');
@@ -132,12 +121,12 @@ export class Engine {
   private build(): void {
     const loc = this.loc!;
     const ctx = this.store.ctx();
-    this.info.water = waterNow(ctx, loc.regionId);
+    this.water = waterNow(ctx, loc.regionId);
     const now = { ...loc, zones: zonesNow(ctx, loc.id, this.store.state) };
-    this.info.zones = now.zones.map((z) => z.id);
+    this.zones = now.zones.map((z) => z.id);
     const castable = now.zones.some((z) => z.cast);
-    // starts on the painter's horizon; frame() refits it once the art has loaded
-    this.fishing = castable ? new Fishing(now, this.painter!.horizon, { store: this.store, audio: this.audio, ...this.host }) : null;
+    // starts on the placeholder's horizon; frame() refits it once the art has loaded
+    this.fishing = castable ? new Fishing(now, sceneHorizon(loc.scene, null), { store: this.store, audio: this.audio, ...this.host }) : null;
   }
 
   /**
@@ -149,18 +138,17 @@ export class Engine {
   private applyFit(fit: Fit | null): void {
     const f = fit ?? IDENTITY;
     const key = fit ? `${f.ox.toFixed(4)} ${f.oy.toFixed(4)} ${f.sx.toFixed(4)} ${f.sy.toFixed(4)}` : 'none';
-    if (key === this.fitKey || !this.loc || !this.painter) return;
+    if (key === this.fitKey || !this.loc) return;
     this.fitKey = key;
     const style = this.canvas.parentElement?.style;
     if (style) for (const k of ['ox', 'oy', 'sx', 'sy'] as const) style.setProperty(`--fit-${k}`, String(f[k]));
-    this.fishing?.setHorizon(sceneHorizon(this.loc.scene, this.painter.horizon, fit), f);
+    this.fishing?.setHorizon(sceneHorizon(this.loc.scene, fit), f);
   }
 
   private frame(dt: number): void {
     const { g, W, H } = this;
     const loc = this.loc;
-    const painter = this.painter;
-    if (!loc || !painter) return;
+    if (!loc) return;
     this.t += dt;
     this.lightAge += dt;
     const s = this.store.state;
@@ -169,25 +157,23 @@ export class Engine {
       const sun = sunAt(ctx, loc.id);
       const torch = sun.phase === 'night' && (has(s, 'torch') || has(s, 'lantern')) && loc.zones.some((z) => z.cast);
       this.light = lightFor(sun, torch);
-      this.info.moon = moonPhase(ctx.now);
+      this.moon = moonPhase(ctx.now);
       this.lightAge = 0;
       this.audio.ambient(loc.scene.surf ?? SURF, this.light.night);
       // the month turned (or the debug clock moved): the river may have risen or fallen
       // or the date moved a seasonal zone (a lake's ice, a river mouth's opening)
       const water: WaterLevel | null = waterNow(ctx, loc.regionId);
       const zones = zonesNow(ctx, loc.id, s).map((z) => z.id);
-      if (water !== this.info.water || zones.join() !== this.info.zones.join()) {
+      if (water !== this.water || zones.join() !== this.zones.join()) {
         this.fishing?.reset();
         this.build();
         this.fitKey = '';
       }
     }
-    this.info.rackCount = s.rack.length;
     const L = this.light;
-    const p = { g, W, H, t: this.t, L, info: this.info };
 
     g.globalAlpha = 1;
-    const bg = assetImage(backgroundAt(loc, this.info.water, this.info.zones));
+    const bg = assetImage(backgroundAt(loc, this.water, this.zones));
     this.applyFit(bg ? coverFit(W, H, bg.width, bg.height) : null);
     if (bg) {
       // real art: cover-fit, then shade for the hour
@@ -198,13 +184,12 @@ export class Engine {
       g.fillStyle = css(L.tint);
       g.fillRect(0, 0, W, H);
       g.restore();
-    } else painter.paint(p);
+    } else paintPlaceholder({ g, W, H, t: this.t, L, moon: this.moon }, loc.scene);
 
     if (this.fishing) {
       if (!this.paused) this.fishing.update(dt, W, H);
       this.fishing.drawWater(g, L);
     }
-    if (!bg) painter.front?.(p);
     this.fishing?.drawOver(g, L);
 
     // a little vignette to seat the interface

@@ -18,7 +18,6 @@
     },
     "scene": {
       "background": "scene/homer",
-      "painter": "homer",
       "waterPolygon": [],
       "hotspots": [
         {
@@ -29,8 +28,51 @@
           "label": "Plant dock",
           "glyph": "🐟",
           "ref": "rodel",
-          "showIf": "took:rodel-1|flag:sold:alaska|quest:kit-1",
-          "hideIf": "quest:rodel-3"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "rodel-1"
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
+            ],
+            [
+              {
+                "type": "flag",
+                "flag": "sold:alaska"
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "kit-1",
+                "done": true
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
+            ]
+          ]
         },
         {
           "id": "plant-dock",
@@ -39,7 +81,15 @@
           "y": 0.33,
           "label": "Plant dock",
           "glyph": "🐟",
-          "showIf": "quest:rodel-3"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "rodel-3",
+                "done": true
+              }
+            ]
+          ]
         },
         {
           "id": "board",
@@ -48,7 +98,21 @@
           "y": 0.45,
           "label": "Orders board",
           "glyph": "📋",
-          "showIf": "quest:kit-1|flag:filledOrder:alaska"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "kit-1",
+                "done": true
+              }
+            ],
+            [
+              {
+                "type": "flag",
+                "flag": "filledOrder:alaska"
+              }
+            ]
+          ]
         },
         {
           "id": "count",
@@ -102,7 +166,26 @@
           "label": "Marlys Halvorsen",
           "glyph": "👵",
           "ref": "marlys",
-          "showIf": "took:kit-1|took:augie-1|took:marlys-1"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "kit-1"
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "augie-1"
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "marlys-1"
+              }
+            ]
+          ]
         },
         {
           "id": "rodel",
@@ -112,8 +195,52 @@
           "label": "Rodel Bautista",
           "glyph": "🧑🏽",
           "ref": "rodel",
-          "showIf": "quest:kit-1|quest:augie-1|took:rodel-1",
-          "hideIf": "quest:rodel-3"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "kit-1",
+                "done": true
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "augie-1",
+                "done": true
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "rodel-1"
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
+            ]
+          ]
         },
         {
           "id": "garage",
@@ -123,7 +250,14 @@
           "label": "Marlys’s garage",
           "glyph": "🪡",
           "station": "craft",
-          "showIf": "took:marlys-3"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "marlys-3"
+              }
+            ]
+          ]
         }
       ]
     }
@@ -200,7 +334,6 @@
     },
     "scene": {
       "background": "scene/the-spit",
-      "painter": "spit",
       "waterPolygon": [
         [
           0,
@@ -414,7 +547,7 @@
     "tz": "America/Anchorage",
     "unlock": [
       {
-        "type": "item",
+        "type": "carrying",
         "item": "bay-skiff",
         "why": "The bay is too big to fish from the gravel. I need a boat of my own."
       }
@@ -473,7 +606,6 @@
     },
     "scene": {
       "background": "scene/kachemak-bay",
-      "painter": "bay",
       "waterPolygon": [
         [
           0,
@@ -603,7 +735,7 @@
     "tz": "America/Anchorage",
     "unlock": [
       {
-        "type": "item",
+        "type": "carrying",
         "item": "drift-boat",
         "why": "The Kenai runs too fast and too deep to wade far. I need a drift boat."
       }
@@ -660,7 +792,6 @@
     },
     "scene": {
       "background": "scene/kenai-river",
-      "painter": "kenai",
       "waterPolygon": [
         [
           0,
@@ -966,7 +1097,7 @@
         "blurb": "The water off the beach, a skiff's length out. Marlys's water, in the game.",
         "unlock": [
           {
-            "type": "item",
+            "type": "carrying",
             "item": "marlys-skiff",
             "why": "Only a skiff off the beach reaches the nearshore water, and I don't have one here."
           }
@@ -980,7 +1111,6 @@
     },
     "scene": {
       "background": "scene/anchor-point",
-      "painter": "anchor",
       "waterPolygon": [
         [
           0,
@@ -1100,7 +1230,7 @@
         ],
         "unlock": [
           {
-            "type": "item",
+            "type": "carrying",
             "item": "ice-auger",
             "why": "The ice is two feet thick. I need an auger to get through it."
           }
@@ -1114,7 +1244,6 @@
     },
     "scene": {
       "background": "scene/the-lake",
-      "painter": "alaska-lake",
       "waterPolygon": [
         [
           0,

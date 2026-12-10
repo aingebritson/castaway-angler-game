@@ -76,8 +76,8 @@
     },
     "unlock": [
       {
-        "type": "chart",
-        "chart": "river-passage"
+        "type": "carrying",
+        "item": "river-passage"
       }
     ],
     "voyage": "A freighter to Belém, then days up the Amazon with the hammocks slung three deep, and a smaller boat up the Negro, where the water turns black. Porto Mariuá, at last.",
@@ -119,8 +119,8 @@
     },
     "unlock": [
       {
-        "type": "chart",
-        "chart": "alaska-passage"
+        "type": "carrying",
+        "item": "alaska-passage"
       }
     ],
     "voyage": "Manaus, Miami, Seattle, Anchorage: three days of airports and a coat bought in the second one. Then a small plane down the Peninsula, and the bay opening below with glaciers across it.",

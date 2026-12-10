@@ -23,6 +23,7 @@ A fishing and crafting web game for the iPhone Home Screen: TypeScript, Vite, Pr
 4. **Tuning numbers go in `content/balance.json`**, read through `content.balance`. Back a tuning change with `npm run sim` output (and `npm run pace` for the island).
 5. **A region is content and art.** Never branch on a region, place, person or species id in code: put the difference in content. Before adding engine code for a region, reuse the goal types, conditions and events that exist. If new engine work is truly needed, log it in `docs/DECISIONS.md` and land it with tests before content uses it. `docs/ARCHITECTURE.md` lists the places that still break this rule.
 6. **The save is the player's, and Andy is playtesting on his phone.** A new top-level field with a default in `newGame` needs no version bump, because `migrate` fills it on load. Changing the meaning or shape of a saved field, or renaming or removing a content id a save can hold (items, quests, species, people, letters, lessons, thoughts, legends), needs a migration in `src/state/state.ts`, a `SAVE_VERSION` bump and a test. Saves written by earlier builds are in `tests/fixtures/saves/`, and `tests/saves.test.ts` must keep loading every one: never edit a fixture to make it pass.
+7. **The fishing scene has a fingerprint.** `npm run golden` plays six scenes in Node and prints a hash of the play and of the drawing. Before a change to `src/scenes/` that should not change how fishing plays or looks, record it, and compare after.
 
 ## Content and writing rules
 

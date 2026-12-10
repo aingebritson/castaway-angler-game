@@ -3,6 +3,7 @@
  * Cayes, and the other castaway's list. Old Gold waits for package 10 (decisions entry 101).
  */
 import { describe, expect, it } from 'vitest';
+import { equip } from './helpers';
 import { assembleContent } from '../src/content/assemble';
 import { loadContentNode, readContentFiles } from '../src/content/loadNode';
 import { PHASES } from '../src/content/schema';
@@ -32,10 +33,7 @@ const at = (now: number): Ctx => ({ content, now, deviceTz: 'America/Belize' });
 function player(locationId: string, rigId: string, now = JUL_DUSK, seed = 31): GameState {
   const s = newGame(seed, now);
   s.locationId = locationId;
-  const p = content.rigs[rigId];
-  for (const id of [p.rod, p.line, p.reel, p.hook, p.bait, p.lure, p.float, p.sinker]) if (id) addItem(s, id, 1);
-  s.rig = { rod: p.rod, line: p.line, reel: p.reel ?? null, hook: p.hook ?? null, bait: p.bait ?? null, lure: p.lure ?? null, float: p.float ?? null, sinker: p.sinker ?? null, method: p.method === 'sight' ? 'bait' : p.method };
-  return s;
+  return equip(s, rigId);
 }
 
 /** Fights against a legend or named fish on this rig: share landed and mean seconds, steering or not. */

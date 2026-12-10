@@ -245,7 +245,7 @@ export function runPace(content: Content, seed: number, startIso = '2027-02-01T1
             return true;
           }
           for (const sm of subCheck.missing) {
-            const src = sourceOf(content, sm.item, s);
+            const src = sourceOf(ctx(), sm.item, s);
             if (src && tapGather(src.locationId, src.hotspotId)) return true;
           }
           continue;
@@ -257,7 +257,7 @@ export function runPace(content: Content, seed: number, startIso = '2027-02-01T1
           }
           continue;
         }
-        const src = sourceOf(content, m.item, s);
+        const src = sourceOf(ctx(), m.item, s);
         if (src && tapGather(src.locationId, src.hotspotId)) return true;
       }
     }

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import pkg from './package.json' with { type: 'json' };
+import { stripResearch } from './src/content/research';
 
 /** Emits sw.js with a precache list of every built file, so the game runs offline. */
 function serviceWorker(): Plugin {
@@ -54,10 +55,24 @@ self.addEventListener('fetch', (e) => {
   };
 }
 
+/** Content files without the research and art-prompt fields the game never shows (src/content/research.ts). */
+function leanContent(): Plugin {
+  return {
+    name: 'castaway-lean-content',
+    apply: 'build',
+    enforce: 'pre',
+    transform(code, id) {
+      const m = /\/content\/(.+\.json)$/.exec(id.split('?')[0]);
+      if (!m) return null;
+      return { code: JSON.stringify(stripResearch(m[1], JSON.parse(code))), map: null };
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
-  plugins: [preact(), serviceWorker()],
+  plugins: [preact(), leanContent(), serviceWorker()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
   server: { host: true, port: 5183 },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },

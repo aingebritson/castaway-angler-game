@@ -437,10 +437,9 @@ type Occurrence = {
   methods: ("bait" | "lure" | "sight" | "trap" | "net" | "hand")[];
   affinity: Record<string, number>;   // bait tag or lure type -> 0 to 2
   minGear?: { rodTier?: number; requiresFinder?: boolean };
-  conditions?: { moon?: number[]; tide?: number[]; weather?: Record<string, number> };  // reserved: no content uses it and the catch model does not read it
   confidence: "high" | "medium" | "low";
-  sources: SourceRef[];
-  designNotes?: string;          // any deliberate departure from reality
+  sources: SourceRef[];           // research: required where content is checked, stripped from the game's bundle
+  designNotes?: string;          // any deliberate departure from reality; stripped from the bundle too
 };
 
 type Location = {
@@ -449,8 +448,8 @@ type Location = {
   lat: number; lon: number; tz: string;          // IANA zone; "device" for the island
   habitat: string;
   zones: { id: string; name: string; minCastRange: number; junkRate: number; junkTable: string }[];
-  unlock: Condition[];
-  scene: { background: string; waterPolygon: number[][]; surf?: number; hotspots: Hotspot[] };  // surf: how loud the sea is here, 0 to 1
+  unlock: Cond[];                // all must hold; the world's part is judged at this place
+  scene: { background: string; waterPolygon: number[][]; surf?: number; hotspots: Hotspot[] };  // surf: how loud the sea is here, 0 to 1; a hotspot's `when` says when it shows
 };
 
 type Legendary = {
@@ -491,7 +490,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Shape | Lives in | What it is |
 | --- | --- | --- |
 | Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
-| Condition language | Every `when` and `unless` | Groups of conditions, any group all holding: what was caught, lost, carried, seen or told, where and for how long, a legend's stage, `since` the last talk or visit. World conditions (phase, month, water, moon) for events and signs |
+| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried, known, seen or told, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
 | Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
 | Topic | `Person.topics` | Something to ask about, with an optional reward |
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
@@ -669,7 +668,7 @@ Exceptions, each deliberate:
 | No phrase of five words or more shared between people; no repeats, early names, long beats or errands outside 60 to 200 words | Writing lint | Error |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
-| Legend timing and duel odds | `tests/legends.test.ts`, `spine.test.ts`, `river.test.ts` | Error |
+| Legend timing and duel odds | `tests/legends.test.ts`, `named-fish.test.ts`, `rio-people.test.ts` | Error |
 
 The writing review checks what cannot be counted: that no role or errand shape is copied, that each thread has its beginning, middle and end, and the voice test.
 

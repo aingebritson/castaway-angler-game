@@ -19,6 +19,8 @@
    Do instead: click "Back to the water" before a screenshot; to see screens no content uses yet, push test entries into `game.store.content` in the page, then remove them and what they left in the save with `T.set`.
 6. **[2026-11-16] Harness and tool output can be enormous**
    Do instead: return counts and short summaries from page scripts, never raw logs or whole state.
+7. **[2026-12-09] A replay in the browser is not repeatable across reloads, so it cannot prove a refactor changed nothing**
+   Do instead: prove scene changes in Node with `npm run golden` (clock and `Math.random` pinned, drawing hashed), and condition or state changes with a probe that runs the save fixtures through the old and new code.
 
 ## Research Workstream
 1. **[2026-11-17] FishBase and SeaLifeBase pages read fine through web-fetch; sealifebase.se often resets the first request**
@@ -29,6 +31,8 @@
 ## Shell & Command Reliability
 1. **[2026-11-16] Project path contains a space**
    Do instead: always double-quote the project path in shell commands.
+2. **[2026-12-09] macOS `sed` has no `\b` and its `-i` needs an argument**
+   Do instead: use `perl -pi -e` for word-boundary edits across files, or a short Python script that asserts each match is unique.
 
 ## Domain Behavior Guardrails
 1. **[2026-11-16] Toolchain is newer than most examples (Vite 8, Vitest 4, TS 7, Preact 11, zod 4)**

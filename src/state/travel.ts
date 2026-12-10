@@ -3,14 +3,12 @@
  * Shared by the map, the fishing scene, the simulator and the tests.
  */
 import type { Content } from '../content/assemble';
-import type { Condition, WaterLevel, Zone } from '../content/schema';
-import { type World } from '../sim/events';
-import { displayTz, localTime, moonIndex, sunInfo } from '../sim/time';
+import type { WaterLevel, Zone } from '../content/schema';
+import { displayTz, localTime } from '../sim/time';
 import { nextWater, waterLevel, zonesAt } from '../sim/water';
 import type { Ctx } from './actions';
+import { holds, worldAt } from './conditions';
 import type { GameState } from './state';
-
-const has = (s: GameState, id: string): boolean => (s.inventory[id] ?? 0) > 0;
 
 /** The best boat the player owns that can be used in this region, or -1 for none. */
 export function boatTier(s: GameState, c: Content, regionId: string): number {
@@ -41,28 +39,14 @@ export function waterNow(ctx: Ctx, regionId: string): WaterLevel | null {
   return waterLevel(ctx.content, regionId, regionMonth(ctx, regionId));
 }
 
-function holds(s: GameState, ctx: Ctx, u: Condition, regionId: string): boolean {
-  switch (u.type) {
-    case 'flag': return !!s.flags[u.flag];
-    case 'lesson': return s.lessons.includes(u.lesson);
-    case 'boat': return boatTier(s, ctx.content, regionId) >= u.tier;
-    case 'chart': return has(s, u.chart);
-    case 'water': {
-      const w = waterNow(ctx, regionId);
-      return w != null && u.levels.includes(w);
-    }
-    case 'item': return has(s, u.item);
-  }
-}
-
 export function regionOpen(s: GameState, ctx: Ctx, regionId: string): boolean {
   const r = ctx.content.regions[regionId];
-  return !!r && r.unlock.every((u) => holds(s, ctx, u, regionId));
+  return !!r && r.unlock.every((u) => holds(u, s, ctx, { regionId }));
 }
 
 export function locationOpen(s: GameState, ctx: Ctx, locationId: string): boolean {
   const l = ctx.content.locations[locationId];
-  return !!l && l.unlock.every((u) => holds(s, ctx, u, l.regionId));
+  return !!l && l.unlock.every((u) => holds(u, s, ctx, { locationId }));
 }
 
 /**
@@ -73,7 +57,7 @@ export function locationOpen(s: GameState, ctx: Ctx, locationId: string): boolea
 export function onMap(s: GameState, ctx: Ctx, locationId: string): boolean {
   const l = ctx.content.locations[locationId];
   if (!l) return false;
-  return l.unlock.every((u) => u.type === 'boat' || u.type === 'water' || (u.type === 'item' && !!u.why) || holds(s, ctx, u, l.regionId));
+  return l.unlock.every((u) => u.type === 'boat' || u.type === 'water' || (u.type === 'carrying' && !!u.why) || holds(u, s, ctx, { locationId }));
 }
 
 /**
@@ -83,10 +67,8 @@ export function onMap(s: GameState, ctx: Ctx, locationId: string): boolean {
 export function zonesNow(ctx: Ctx, locationId: string, s?: GameState): Zone[] {
   const loc = ctx.content.locations[locationId];
   if (!loc) return [];
-  const sun = sunInfo(ctx.now, loc, ctx.deviceTz, ctx.content.balance);
-  const water = waterNow(ctx, loc.regionId);
-  const w: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(ctx.now), local: sun.local };
-  return zonesAt(loc, water, w).filter((z) => !s || !z.unlock || z.unlock.every((u) => holds(s, ctx, u, loc.regionId)));
+  const w = worldAt(ctx, locationId);
+  return zonesAt(loc, w.water, w).filter((z) => !s || !z.unlock || z.unlock.every((u) => holds(u, s, ctx, { locationId })));
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -96,14 +78,14 @@ export function lockReason(s: GameState, ctx: Ctx, locationId: string): string |
   const l = ctx.content.locations[locationId];
   if (!l) return null;
   for (const u of l.unlock) {
-    if (holds(s, ctx, u, l.regionId)) continue;
-    if (u.type === 'lesson') return 'I have not found a reason to go there yet. Keep fishing.';
+    if (holds(u, s, ctx, { locationId })) continue;
+    if (u.type === 'know') return 'I have not found a reason to go there yet. Keep fishing.';
     if (u.type === 'water') {
       const next = nextWater(ctx.content, l.regionId, regionMonth(ctx, l.regionId), u.levels);
       return `Not at this water. ${l.name} is only there when the river is ${u.levels.join(' or ')}${next ? `; that comes again about ${MONTHS[next.month]}` : ''}.`;
     }
     if (u.type === 'boat') return 'Too far for what I have to float in. The boatyard has something that would reach it.';
-    if (u.type === 'item' && u.why) return u.why;
+    if (u.type === 'carrying' && u.why) return u.why;
     return 'Out of reach for now.';
   }
   return null;

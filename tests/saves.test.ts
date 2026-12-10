@@ -114,7 +114,7 @@ describe.each(FILES)('save fixture %s', (file) => {
 
   it('can still be played: a goal, the badges, an action, and a trip', () => {
     const s = load(file);
-    expect(() => nextGoal(s, content)).not.toThrow();
+    expect(() => nextGoal(s, { content, now: NOW, deviceTz: 'America/Belize' })).not.toThrow();
     expect(badges(s, content).length).toBeGreaterThan(0);
     const store = new Store(s, { content, now: () => NOW, deviceTz: 'America/Belize' });
     // Every action runs the lesson, thought and letter checks over the whole save.

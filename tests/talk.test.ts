@@ -4,20 +4,20 @@
  * letters arrive in town, and knowledge is said, never only toasted.
  */
 import { afterEach, describe, expect, it } from 'vitest';
+import { arriveInCayes, content, ctxAt } from './helpers';
 import { assembleContent } from '../src/content/assemble';
-import { loadContentNode, readContentFiles } from '../src/content/loadNode';
-import { Beat, Person, Quest, type LessonCond, type Letter, type Remark, type Topic } from '../src/content/schema';
+import { readContentFiles } from '../src/content/loadNode';
+import { Beat, type Cond, Person, Quest, type Letter, type Remark, type Topic } from '../src/content/schema';
 import { weightFor } from '../src/sim/catch';
-import { type Ctx, type GameEvent, addItem, keepFish, recordCatch, travel } from '../src/state/actions';
-import { holds } from '../src/state/lessons';
+import { type Ctx, type GameEvent, keepFish, recordCatch, travel } from '../src/state/actions';
+import { holds } from '../src/state/conditions';
 import { acceptQuest, turnIn } from '../src/state/port';
 import { type GameState, migrate, newGame } from '../src/state/state';
 import { type SceneMsg, ask, checkLetters, heardBeats, heardLabel, leaving, remarkNow, stampFor, talk, topicsNow } from '../src/state/talk';
 
-const { content } = loadContentNode();
 const NOW = Date.parse('2027-03-10T15:00:00Z');
 const DAY = 86_400_000;
-const ctx: Ctx = { content, now: NOW, deviceTz: 'America/Chicago' };
+const ctx: Ctx = ctxAt(NOW, 'America/Chicago');
 const at = (now: number): Ctx => ({ ...ctx, now });
 
 const GRUNT = 'haemulon-plumierii';
@@ -31,15 +31,7 @@ afterEach(() => {
   content.letters.length = 0;
 });
 
-function arrive(): GameState {
-  const s = newGame(11, NOW);
-  s.flags.launched = true;
-  s.flags.hasRod = true;
-  for (const id of ['bamboo-rod', 'braided-line', 'bone-hook', 'raft']) addItem(s, id, 1);
-  s.rig = { ...s.rig, rod: 'bamboo-rod', line: 'braided-line', hook: 'bone-hook' };
-  travel(s, ctx, 'port-esperanza');
-  return s;
-}
+const arrive = () => arriveInCayes(ctx);
 
 function land(s: GameState, speciesId: string, lengthCm: number, zone = 'pilings', c: Ctx = ctx) {
   const sp = content.species[speciesId];
@@ -48,7 +40,7 @@ function land(s: GameState, speciesId: string, lengthCm: number, zone = 'pilings
 }
 
 const say = (text: string): Beat[] => [{ say: text }];
-const remark = (id: string, when: LessonCond[][], priority = 0, once = true): Remark => ({ id, when, scene: say(id), once, priority });
+const remark = (id: string, when: Cond[][], priority = 0, once = true): Remark => ({ id, when, scene: say(id), once, priority });
 const scenes = (events: GameEvent[]): SceneMsg[] => events.flatMap((e) => (e.type === 'scene' ? [e.scene] : []));
 const keys = (events: GameEvent[]) => scenes(events).map((x) => x.key);
 
@@ -147,7 +139,7 @@ describe('talking to people', () => {
   });
 
   it('"since we last talked" notices only what happened after', () => {
-    const caught: LessonCond = { type: 'caught', species: GRUNT };
+    const caught: Cond = { type: 'caught', species: GRUNT };
     delphine.remarks = [remark('new-grunt', [[{ type: 'since', last: 'talk', cond: caught }]])];
     // Caught before the first talk: old news by the next one.
     const before = arrive();
@@ -167,7 +159,7 @@ describe('talking to people', () => {
   });
 
   it('"since your last visit" counts from leaving town, for people you have met', () => {
-    const caught: LessonCond = { type: 'caught', species: GRUNT };
+    const caught: Cond = { type: 'caught', species: GRUNT };
     delphine.remarks = [remark('grunt-while-away', [[{ type: 'since', last: 'visit', cond: caught }]])];
     const s = arrive();
     talk(s, ctx, DELPHINE);
@@ -288,17 +280,17 @@ describe('the shared condition language', () => {
   it('away: so far while gone, and the whole trip once back', () => {
     const s = arrive();
     const scope = { personId: 'alvarez' };
-    const away: LessonCond = { type: 'away', days: 3 };
-    expect(holds(away, s, ctx, undefined, scope)).toBe(false);
+    const away: Cond = { type: 'away', days: 3 };
+    expect(holds(away, s, ctx, scope)).toBe(false);
     travel(s, ctx, 'porto-mariua');
-    expect(holds(away, s, at(NOW + 2 * DAY), undefined, scope)).toBe(false);
-    expect(holds(away, s, at(NOW + 4 * DAY), undefined, scope)).toBe(true);
+    expect(holds(away, s, at(NOW + 2 * DAY), scope)).toBe(false);
+    expect(holds(away, s, at(NOW + 4 * DAY), scope)).toBe(true);
     travel(s, at(NOW + 4 * DAY), 'port-esperanza');
-    expect(holds(away, s, at(NOW + 30 * DAY), undefined, scope)).toBe(true);
+    expect(holds(away, s, at(NOW + 30 * DAY), scope)).toBe(true);
     // A short hop away and back: the last trip is what counts.
     travel(s, at(NOW + 31 * DAY), 'porto-mariua');
     travel(s, at(NOW + 32 * DAY), 'port-esperanza');
-    expect(holds(away, s, at(NOW + 32 * DAY), undefined, scope)).toBe(false);
+    expect(holds(away, s, at(NOW + 32 * DAY), scope)).toBe(false);
   });
 });
 

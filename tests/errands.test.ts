@@ -6,7 +6,7 @@
  * found once, and the counters people notice.
  */
 import { describe, expect, it } from 'vitest';
-import { loadContentNode } from '../src/content/loadNode';
+import { arriveInCayes, content, ctxAt } from './helpers';
 import { weightFor } from '../src/sim/catch';
 import { moonIndex } from '../src/sim/time';
 import { type Ctx, type GameEvent, type Reveal, addItem, craft, has, hotspotVisible, keepFish, loseFish, pickup, recordCatch, travel } from '../src/state/actions';
@@ -17,25 +17,16 @@ import { acceptQuest, buy, currentQuest, fillOrder, questReady, sellFish, stockL
 import { type GameState, newGame } from '../src/state/state';
 import { ask, talk } from '../src/state/talk';
 
-const { content } = loadContentNode();
 const NOW = Date.parse('2027-03-10T15:00:00Z');
 const DAY = 86_400_000;
-const ctx: Ctx = { content, now: NOW, deviceTz: 'America/Belize' };
+const ctx: Ctx = ctxAt(NOW, 'America/Belize');
 const at = (now: number): Ctx => ({ ...ctx, now });
 
 const GRUNT = 'haemulon-plumierii';
 const GRAY_SNAPPER = 'lutjanus-griseus';
 const BLACK_GROUPER = 'mycteroperca-bonaci';
 
-function arrive(): GameState {
-  const s = newGame(11, NOW);
-  s.flags.launched = true;
-  s.flags.hasRod = true;
-  for (const id of ['bamboo-rod', 'braided-line', 'bone-hook', 'raft']) addItem(s, id, 1);
-  s.rig = { ...s.rig, rod: 'bamboo-rod', line: 'braided-line', hook: 'bone-hook' };
-  travel(s, ctx, 'port-esperanza');
-  return s;
-}
+const arrive = () => arriveInCayes(ctx);
 
 /** Land a fish here, in a zone it lives in, and keep it. */
 function land(s: GameState, speciesId: string, lengthCm = content.species[speciesId].lengthCm.common, c: Ctx = ctx): Reveal {
@@ -278,13 +269,13 @@ describe('things found once, and what people count', () => {
   it("the schooner's bell shows in the weed once Castillo asks for it, and is found once", () => {
     const s = arrive();
     const bell = Object.values(content.locations).flatMap((l) => l.scene.hotspots).find((h) => h.id === 'ships-bell')!;
-    expect(hotspotVisible(s, bell)).toBe(false);
+    expect(hotspotVisible(s, ctx, bell)).toBe(false);
     upTo(s, 'castillo-4');
-    expect(hotspotVisible(s, bell)).toBe(true);
+    expect(hotspotVisible(s, ctx, bell)).toBe(true);
     const events = pickup(s, ctx, 'ships-bell');
     expect(events.some((e) => e.type === 'gain' && e.itemId === 'ships-bell')).toBe(true);
     expect(s.journal.at(-1)?.text).toBe(content.items['ships-bell'].desc);
-    expect(hotspotVisible(s, bell)).toBe(false);
+    expect(hotspotVisible(s, ctx, bell)).toBe(false);
     expect(pickup(s, ctx, 'ships-bell')).toEqual([]);
     expect(questReady(s, content.quests['castillo-4'])).toBe(true);
   });

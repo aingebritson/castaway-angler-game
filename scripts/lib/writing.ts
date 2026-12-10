@@ -9,7 +9,7 @@
  * validate` prints its summary.
  */
 import type { Content } from '../../src/content/assemble';
-import { type Beat, type LessonCond, dailyTemplates } from '../../src/content/schema';
+import { type Beat, type Cond, dailyTemplates } from '../../src/content/schema';
 
 /**
  * On since package 10, when the Cayes and the Rio were both rewritten: every
@@ -191,7 +191,7 @@ function afterQuest(content: Content, questId: string, done: boolean): Known {
   return k;
 }
 
-function fromCond(content: Content, c: LessonCond): Known {
+function fromCond(content: Content, c: Cond): Known {
   const regionOfLoc = (l?: string) => (l ? content.locations[l]?.regionId : undefined);
   switch (c.type) {
     case 'quest':
@@ -228,7 +228,7 @@ function fromCond(content: Content, c: LessonCond): Known {
 }
 
 /** What holds whichever group of conditions let the line show: what every group guarantees, on top of the base. */
-function fromWhen(content: Content, base: Known, when: LessonCond[][]): Known {
+function fromWhen(content: Content, base: Known, when: Cond[][]): Known {
   const groups = when.length ? when : [[]];
   const each = groups.map((g) => g.reduce((k, c) => merge(k, fromCond(content, c)), merge(known(), base)));
   const all = each[0];

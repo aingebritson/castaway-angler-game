@@ -36,7 +36,6 @@
     },
     "scene": {
       "background": "scene/beach",
-      "painter": "beach",
       "waterPolygon": [
         [
           0,
@@ -65,7 +64,17 @@
           "label": "Old fishing rod",
           "glyph": "🎣",
           "ref": "start-rod",
-          "hideIf": "flag:hasRod"
+          "when": [
+            [
+              {
+                "type": "not",
+                "cond": {
+                  "type": "flag",
+                  "flag": "hasRod"
+                }
+              }
+            ]
+          ]
         },
         {
           "id": "swash",
@@ -94,7 +103,14 @@
             "regrowMin": 4,
             "infinite": true
           },
-          "showIf": "know:hooks"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "hooks"
+              }
+            ]
+          ]
         },
         {
           "id": "driftwood",
@@ -108,7 +124,14 @@
             "max": 4,
             "regrowMin": 12
           },
-          "showIf": "know:fire"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "fire"
+              }
+            ]
+          ]
         },
         {
           "id": "wrack",
@@ -140,7 +163,14 @@
             "regrowMin": 1440,
             "daily": true
           },
-          "showIf": "know:hooks"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "hooks"
+              }
+            ]
+          ]
         },
         {
           "id": "feathers",
@@ -154,7 +184,14 @@
             "max": 2,
             "regrowMin": 40
           },
-          "showIf": "know:lure"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "lure"
+              }
+            ]
+          ]
         },
         {
           "id": "ghost-crabs",
@@ -172,7 +209,14 @@
               "night"
             ]
           },
-          "showIf": "know:sight"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "sight"
+              }
+            ]
+          ]
         },
         {
           "id": "wreck",
@@ -182,7 +226,17 @@
           "label": "The wreck",
           "glyph": "⚓",
           "station": "wreck",
-          "hideIf": "flag:launched"
+          "when": [
+            [
+              {
+                "type": "not",
+                "cond": {
+                  "type": "flag",
+                  "flag": "launched"
+                }
+              }
+            ]
+          ]
         },
         {
           "id": "wreck-salvage",
@@ -191,7 +245,6 @@
           "y": 0.345,
           "label": "Wreck salvage",
           "glyph": "⚓",
-          "showIf": "flag:launched",
           "node": {
             "table": [
               {
@@ -214,7 +267,15 @@
             "max": 3,
             "regrowMin": 1440,
             "daily": true
-          }
+          },
+          "when": [
+            [
+              {
+                "type": "flag",
+                "flag": "launched"
+              }
+            ]
+          ]
         },
         {
           "id": "ships-bell",
@@ -224,8 +285,21 @@
           "label": "Something in the weed by the bow",
           "glyph": "🔔",
           "ref": "ships-bell",
-          "showIf": "took:castillo-4",
-          "hideIf": "everHeld:ships-bell"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "castillo-4"
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "held",
+                  "item": "ships-bell"
+                }
+              }
+            ]
+          ]
         }
       ]
     }
@@ -243,7 +317,7 @@
     "solarTz": "America/Belize",
     "unlock": [
       {
-        "type": "lesson",
+        "type": "know",
         "lesson": "edge"
       }
     ],
@@ -255,7 +329,6 @@
     },
     "scene": {
       "background": "scene/grove",
-      "painter": "grove",
       "waterPolygon": [],
       "surf": 0.2,
       "hotspots": [
@@ -271,7 +344,14 @@
             "max": 5,
             "regrowMin": 8
           },
-          "showIf": "know:cord"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "cord"
+              }
+            ]
+          ]
         },
         {
           "id": "coconuts",
@@ -285,7 +365,14 @@
             "max": 4,
             "regrowMin": 12
           },
-          "showIf": "know:cord"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "cord"
+              }
+            ]
+          ]
         },
         {
           "id": "vines",
@@ -299,7 +386,14 @@
             "max": 4,
             "regrowMin": 12
           },
-          "showIf": "know:edge"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "edge"
+              }
+            ]
+          ]
         },
         {
           "id": "bamboo",
@@ -314,7 +408,14 @@
             "regrowMin": 18,
             "requiresTool": "stone-knife"
           },
-          "showIf": "know:rod"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "rod"
+              }
+            ]
+          ]
         }
       ]
     }
@@ -382,7 +483,6 @@
     },
     "scene": {
       "background": "scene/rocky-point",
-      "painter": "rocky-point",
       "waterPolygon": [
         [
           0,
@@ -415,7 +515,14 @@
             "max": 2,
             "regrowMin": 15
           },
-          "showIf": "know:sight"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "sight"
+              }
+            ]
+          ]
         },
         {
           "id": "stones",
@@ -430,7 +537,14 @@
             "regrowMin": 4,
             "infinite": true
           },
-          "showIf": "know:edge"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "edge"
+              }
+            ]
+          ]
         },
         {
           "id": "trap",
@@ -440,7 +554,14 @@
           "label": "Trap",
           "glyph": "🧺",
           "station": "trap",
-          "showIf": "everHeld:woven-trap"
+          "when": [
+            [
+              {
+                "type": "held",
+                "item": "woven-trap"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -570,7 +691,7 @@
     "solarTz": "America/Belize",
     "unlock": [
       {
-        "type": "lesson",
+        "type": "know",
         "lesson": "sight"
       }
     ],
@@ -607,7 +728,6 @@
     },
     "scene": {
       "background": "scene/lagoon",
-      "painter": "lagoon",
       "waterPolygon": [
         [
           0,
@@ -649,7 +769,14 @@
           "label": "Trap",
           "glyph": "🧺",
           "station": "trap",
-          "showIf": "everHeld:woven-trap"
+          "when": [
+            [
+              {
+                "type": "held",
+                "item": "woven-trap"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -792,7 +919,7 @@
     "solarTz": "America/Belize",
     "unlock": [
       {
-        "type": "lesson",
+        "type": "know",
         "lesson": "hooks"
       }
     ],
@@ -804,7 +931,6 @@
     },
     "scene": {
       "background": "scene/camp",
-      "painter": "camp",
       "waterPolygon": [],
       "surf": 0.5,
       "hotspots": [
@@ -825,7 +951,14 @@
           "label": "Fire and rack",
           "glyph": "🔥",
           "station": "fire",
-          "showIf": "know:fire"
+          "when": [
+            [
+              {
+                "type": "know",
+                "lesson": "fire"
+              }
+            ]
+          ]
         },
         {
           "id": "raft",
@@ -835,7 +968,14 @@
           "label": "Raft",
           "glyph": "⛵",
           "station": "raft",
-          "showIf": "recipe:raft-hull"
+          "when": [
+            [
+              {
+                "type": "recipe",
+                "recipe": "raft-hull"
+              }
+            ]
+          ]
         }
       ]
     }

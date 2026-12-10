@@ -22,7 +22,7 @@ How the code fits together, as of 9 December 2026 (four regions built, v1 in pla
 1. `src/main.tsx` loads the content (`loadBrowser.ts`: Vite inlines every JSON file at build, then `assembleContent` parses and cross-checks it), the save (`platform/storage.ts`: IndexedDB, falling back to localStorage) and the art manifest.
 2. The save is brought up to date by `migrate` (section 7), or a new game starts.
 3. A `Store` is made, with the content, the system clock, the device time zone and a debounced saver.
-4. `ui/App.tsx` renders and creates the scene `Engine` on the canvas. The engine runs one `requestAnimationFrame` loop. Each frame it draws the location's painting (or a placeholder painter until the art loads), then runs and draws a `Fishing` interaction if the place has castable water.
+4. `ui/App.tsx` renders and creates the scene `Engine` on the canvas. The engine runs one `requestAnimationFrame` loop. Each frame it draws the location's painting (or the placeholder until the art loads), then runs and draws a `Fishing` interaction if the place has castable water.
 
 `window.game` and `window.engine` are there for the console, and in dev so is the harness, `window.T`.
 
@@ -44,8 +44,9 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 
 | Module | Holds |
 | --- | --- |
-| `actions.ts` | Nothing of its own: it re-exports the four below, so the UI, the scenes and other modules import reducers from one place |
-| `core.ts` | What every reducer shares: `Ctx`, `GameEvent`, `Reveal`, the clock and dice, the bag, the log, the hotspot condition strings, the rig and equipment, travel, the journal's pins and notes |
+| `actions.ts` | Nothing of its own: it re-exports the five below, so the UI, the scenes and other modules import reducers from one place |
+| `core.ts` | What every reducer shares: `Ctx`, `GameEvent`, `Reveal`, the clock and dice, the bag, the log, the rig and equipment, travel, the journal's pins and notes |
+| `conditions.ts` | The one condition language: `holds()`, `whenHolds()`, `hotspotVisible()` and `worldAt()` (section 5) |
 | `catching.ts` | The catch pipeline: cast, bite, land, lose, taken, junk, sightings and refusals, then keep, release or cut for bait |
 | `camp.ts` | Pickups (a bottle opens, a crate breaks), gathering, bottles and pages, crafting, cleaning and smoking, traps, the raft |
 | `errands.ts` | Errand progress (`on*Quests`), with one matcher for a fish against a catch errand, landed or kept (`catchMatches`) |
@@ -53,7 +54,7 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | `talk.ts` | Conversations: first meetings, remarks, topics, errand scenes, letters |
 | `legends.ts` | Legend stages, signs witnessed, hooked, lost and landed, the other castaway's list |
 | `museum.ts` | Donating and preserving, wings, the trophy wall, badges |
-| `lessons.ts` | Lessons, and `holds()`, the condition evaluator most systems share |
+| `lessons.ts` | Lessons: when one opens, what teaches it |
 | `thoughts.ts` | Story thoughts and saying the next goal out loud |
 | `goals.ts` | The next goal, derived from state every time and never stored |
 | `known.ts` | The guide's whole observations (`noteObs`) and "What do I know?" |
@@ -73,19 +74,18 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 
 The same function runs in the browser at boot, in `npm run validate`, in the build and in every test, so content that loads in a test loads in the game. `npm run validate` (and so the build) also runs the writing lint (`scripts/lib/writing.ts`), and with `WRITING_STRICT` on it fails on the lint's errors. Tuning numbers are in `content/balance.json`, read as `content.balance`.
 
-The whole of `content/` is inlined into the JavaScript bundle, research and art-prompt fields included (section 9).
+The whole of `content/` is inlined into the JavaScript bundle, but not the research and art-prompt fields the game never shows: the build strips sources (a species keeps its source titles, for the field guide), design notes and the notes the art prompts are written from (`src/content/research.ts`, applied by a plugin in `vite.config.ts`). The browser assembles with `research: false`; everywhere else `assembleContent` requires them.
 
 ## 5. Conditions
 
-Content says "only when" in five ways. They overlap, and section 9 lists bringing them together as debt.
+Content says "only when" in one language, `Cond` in `schema.ts`, judged by `holds()` in `state/conditions.ts` (decisions entry 126). A condition is about the world or about the player:
 
-| Language | Defined | Evaluated | Used by |
-| --- | --- | --- | --- |
-| Hotspot strings: `"flag:x"`, `"!has:y"`, `"quest:z\|took:w"` | `Hotspot.showIf`, `hideIf` | `cond()` in `state/core.ts` | Hotspots on scenes |
-| Unlock conditions: flag, lesson, boat tier, chart, water level, item | `Condition` in `schema.ts` | `holds()` in `state/travel.ts` | Regions and locations |
-| Player conditions: stats, counts, held, caught, clue, visited, away, carrying, letter, legend stage, `since` a talk or visit, phase, weekday, day | `LessonCond` in `schema.ts`, in groups (`when: LessonCond[][]`, any group all holding) | `holds()` in `state/lessons.ts`; `whenHolds()` in `state/talk.ts` for groups | Lessons, thoughts, remarks, topics, letters, companions, and an errand's `when` (whether it is offered) |
-| World conditions: phase, month, water, moon, date, weekday, hours | `WorldCond` in `schema.ts`, in groups | `whenWorld()` in `sim/events.ts` | Zones, water events, takers, signs, a catch goal's `when` |
-| Errand goal fields: species, place, phase, moon, grade, gear, companion, kept, flesh and more | `QuestGoal` in `schema.ts` | `catchMatches` and the other `on*Quests` in `state/errands.ts` | Errand progress |
+- **The world's part** (`WorldCond`): phase, month, water, moon, date, weekday, hours. The simulation judges these alone, with no player (`worldHolds` and `whenWorld` in `sim/events.ts`), so zones, water events, takers, a legend's signs and a catch errand's `when` take only these.
+- **The player's part**: stats, counts, held, kinds, at, hookless, day, pages, know, flag, quest, caught, clue, visited, away, carrying, letter, legend, recipe, boat. With `not`, and `since` (a talk or a visit) for what people say.
+
+The world's part is judged where the player is, or, for an unlock, at the place it opens (`Scope` in `conditions.ts`). A `when` is groups: any one group, all holding. Lessons, thoughts, remarks, topics, letters, companions, errands' `when`, a legend's sign's `after`, hotspots (`Hotspot.when`) and the unlocks of regions, places and zones all use it. `assembleContent` checks every id a condition names.
+
+Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `catchMatches` in `state/errands.ts` checks one against them (section 9, item 2).
 
 ## 6. Simulation
 
@@ -114,25 +114,18 @@ Content says "only when" in five ways. They overlap, and section 9 lists bringin
 ## 8. Scenes and UI
 
 - `scenes/engine.ts`: the canvas, the loop, light for the hour, fitting the art to the screen (`fit.ts`), rebuilding the fishing interaction when the water or the season changes the zones.
-- `scenes/fishing.ts`: the whole fishing interaction in one class (section 9): the touch, casting, waiting, nibbles and the bite, the fight, lure retrieves, swimmers to sight-cast to, water events, legend signs and the duel, companions' lines, and all of their drawing.
+- `scenes/fishing/`: the fishing interaction. `scene.ts` is the `Fishing` class: its state, the screen's geometry, the touch, and the line from the cast to the landing (casting, waiting, nibbles and the bite, the fight, lure retrieves, landing and losing), the duel and the companion's lines. Its other parts are functions of the scene: `swimmers.ts` (fish to sight-cast to, animals passing), `events.ts` (water events, a legend's signs, his follow and his take) and `draw.ts` (everything on the canvas). `types.ts` holds what they share. No other module writes the scene's state. The scene's logic runs in Node: `tests/fishing-scene.test.ts` drives it by touch, and `npm run golden` fingerprints its play and drawing for changes that should change neither.
 - `scenes/silhouettes.ts`: creature shapes drawn in code, used for swimmers on the water and as placeholders.
-- `scenes/painters*.ts`: placeholder paintings for every location, shown until the real painting loads. `light.ts` shades both for the time of day.
+- `scenes/placeholder.ts`: what a place looks like until its painting loads: the sky for the hour, the scene's water polygon as water, plain ground. The same for every place. `light.ts` shades it and the paintings for the time of day.
 - `ui/App.tsx`: the screen: the canvas, hotspots, the top bar, the nav, and the queue of cards. `panels.tsx` (bag, rig, craft, camp, map, settings, debug), `port.tsx` (market, shops, board, people, museum), `guide.tsx` (field guide, journal, "What do I know?"), `cards.tsx` (reveal, haul, page, lesson, scene, thought, ending), `coach.tsx` (the opening walkthrough), `bits.tsx` (shared pieces), `hooks.ts` (`useGame`, `useGameState`, `useTick`).
 
 ## 9. Known weak spots
 
-From the code and docs review of 9 December 2026, in the order to fix them. The review's first five (real-save tests, region ids in code, the research drafts, the two catch matchers, and the size of `actions.ts`) were done in decisions entry 125. Each fix should leave behaviour unchanged unless it says otherwise, and the checks in `CLAUDE.md` must pass after each; record `npm run sim` and `npm run pace` output first and compare after.
+From the code and docs review of 9 December 2026. The rest of what it found was done in decisions entries 125 (real-save tests, region ids in code, the research drafts, the two catch matchers, the size of `actions.ts`) and 126 (the fishing scene split, one placeholder, one condition language, the research out of the bundle, test names and helpers). A fix should leave behaviour unchanged unless it says otherwise, and the checks in `CLAUDE.md` must pass after it; record `npm run sim` and `npm run pace` output first and compare after (and `npm run golden` for the fishing scene).
 
-1. **A save from a phone.** The save fixtures (section 7) were written by the pacing bot, which never does what a person does. Add a save code from Andy's phone, checked for anything private first, before the bigger refactors below.
-2. **Errand goals still grow one feature per errand.** `QuestGoal` has 21 types, 13 used by a single errand, and catch goals take 28 options. One matcher now checks a fish against them, landed or kept (entry 125), but each new errand still tends to add a field. Reuse before adding, and fold rarely used fields into the condition language when item 5 is done.
-3. **`scenes/fishing.ts` is one class of 2,100 lines**, untested, and holds the feel of the game. Split it into the cast-to-landing state machine (pure enough to test), swimmers and sight casting, water events and legend signs, and drawing. Record `npm run sim` and `npm run pace` output first, and do it between playtests.
-4. **Placeholder painters.** About 1,700 lines of painted-in-code scenery now show only until the art loads, and each region has added a file. One generic placeholder (sky, water from the scene's own `waterPolygon`, ground) would do; the horizon can come from the water polygon, as it already does once art loads.
-5. **Five condition languages** (section 5). "Time of day", "weekday", "flag" and "holds an item" each exist in two or three of them, and the hotspot strings cannot be checked by the schema. Converge on one player-and-world condition shape.
-6. **Smaller:**
-   - The bundle is 1.6 MB (409 kB gzipped), and about 45% of the content in it is research and art-prompt fields the game never shows (`sources`, `designNotes`, `visualNotes` and the like). Strip them at build.
-   - Tests are named for when they were written (`playtest-fixes`, `spine`, `river`) rather than what they cover, and each file builds its own player and clock. Shared helpers in `tests/` would help.
-   - Importing a save code in `ui/panels.tsx` uses `Date.now()` rather than the store's clock.
-   - `Occurrence.conditions` (moon, tide, weather) is in the schema, but no content uses it and nothing reads it. Use it or remove it.
+1. **A save from a phone.** The save fixtures (section 7) were written by the pacing bot, which never does what a person does. Add a save code from Andy's phone, checked for anything private first.
+2. **Errand goals still grow one feature per errand.** `QuestGoal` has 21 types, 13 used by a single errand, and catch goals take 28 options. One matcher checks a fish against them, landed or kept (entry 125), but each new errand still tends to add a field. Reuse before adding. Fields that only say when an errand counts (a catch goal's `moon`, `phase`, `months`) could become a `when` in the one condition language (section 5).
+3. **Older tests build their own player and clock.** `tests/helpers.ts` has the shared ones (`content`, `ctxAt`, `equip`, `arriveInCayes`); move a test file onto them when it is next touched.
 
 ## 10. A new region
 

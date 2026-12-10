@@ -13,7 +13,7 @@ import { LEGEND_STAGES, type LegendStage, type Legendary } from '../content/sche
 import { type FishBite, formatLength, legendDimensionHolds } from '../sim/catch';
 import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, questMet, runningQuests, takenFish } from './actions';
 import type { GameState, LegendSave } from './state';
-import { whenHolds } from './talk';
+import { whenHolds } from './conditions';
 
 export function legendRec(s: GameState, id: string): LegendSave {
   s.legends ??= {};

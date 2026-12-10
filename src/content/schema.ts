@@ -21,13 +21,21 @@ export const WATER = ['low', 'rising', 'high', 'falling'] as const;
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'ids are lower-case kebab');
 const mod = z.number().min(0).max(2);
 
+/**
+ * Where a fact comes from. Only a species' source titles reach the game (the field guide lists them under a caught
+ * fish); the build strips the rest of the research from the bundle (src/content/research.ts), so it is optional
+ * here and `assembleContent` requires it wherever content is checked.
+ */
 export const SourceRef = z.object({
   title: z.string().min(1),
-  url: z.url(),
+  url: z.url().optional(),
   /** ISO date the source was checked, or "pending-review" until the research pass verifies it. */
-  accessed: z.string().min(1),
-  supports: z.string().min(1),
+  accessed: z.string().min(1).optional(),
+  supports: z.string().min(1).optional(),
 });
+
+/** Research the game never shows: required by `assembleContent` when it checks content, stripped from the bundle. */
+const Sources = z.array(SourceRef).optional();
 
 export const Species = z.object({
   id,
@@ -75,7 +83,8 @@ export const Species = z.object({
   gathersAs: z.object({ item: id, qty: z.number().int().positive() }).optional(),
   description: z.string().min(40),
   facts: z.array(z.string().min(10)).min(2).max(4),
-  visualNotes: z.string().min(10),
+  /** For the art prompts: required where content is checked, stripped from the bundle. */
+  visualNotes: z.string().min(10).optional(),
   sources: z.array(SourceRef).min(1, 'every species needs a source'),
 });
 
@@ -93,26 +102,95 @@ export const Occurrence = z.object({
   minCm: z.number().optional(),
   /** Fish longer than this must go back here (a size limit, like the Kenai's for rainbows), though their kind may be kept elsewhere. */
   keepMaxCm: z.number().positive().optional(),
-  conditions: z.object({
-    moon: z.array(z.number()).optional(),
-    tide: z.array(z.number()).optional(),
-    weather: z.record(z.string(), z.number()).optional(),
-  }).optional(),
   confidence: z.enum(['high', 'medium', 'low']),
-  sources: z.array(SourceRef).min(1, 'every occurrence needs a source'),
+  sources: Sources,
   designNotes: z.string().optional(),
 });
 
-export const Condition = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('flag'), flag: z.string() }),
-  z.object({ type: z.literal('lesson'), lesson: id }),
-  z.object({ type: z.literal('boat'), tier: z.number() }),
-  z.object({ type: z.literal('chart'), chart: id }),
-  /** Only reachable while the region's water stands at one of these levels (the flood pulse). */
+/** A day of the year, "MM-DD". */
+export const MMDD = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/, 'a date is "MM-DD"');
+
+/**
+ * The world's part of a condition: the hour, the month, the river, the moon, judged at a place. The simulation
+ * checks these without a player, so zones, water events, takers, a legend's signs and a catch errand's `when`
+ * take only these.
+ */
+export const WorldCond = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
+  /** 0 = January, in the location's calendar. */
+  z.object({ type: z.literal('month'), months: z.array(z.number().int().min(0).max(11)).min(1) }),
   z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
-  /** Only with this item owned: a drift boat, an ice auger, a skiff someone lent. */
-  z.object({ type: z.literal('item'), item: id, /** Why, in the castaway's words, while it is missing. */ why: z.string().min(10).optional() }),
+  /** Moon index 0 (new) to 7. */
+  z.object({ type: z.literal('moon'), moons: z.array(z.number().int().min(0).max(7)).min(1) }),
+  /** Between two dates, both included, "MM-DD"; a window that ends before it starts runs over the new year. */
+  z.object({ type: z.literal('date'), from: MMDD, to: MMDD }),
+  /** Days of the week, 0 = Sunday, in the location's calendar. */
+  z.object({ type: z.literal('weekday'), days: z.array(z.number().int().min(0).max(6)).min(1) }),
+  /** Local clock hours: from the start of `from` to the start of `to`; a window past midnight wraps. */
+  z.object({ type: z.literal('hours'), from: z.number().int().min(0).max(23), to: z.number().int().min(0).max(24) }),
 ]);
+
+/**
+ * One condition, about the world (above) or about the player: something that has happened while playing. Lessons,
+ * thoughts, people's remarks and topics, letters, companions, errands' `when`, a legend's sign's `after`, hotspots
+ * and the unlocks of regions, places and zones all wait on these. World conditions are judged where the player is,
+ * or for an unlock, at the place it opens.
+ */
+const BaseCond = z.discriminatedUnion('type', [
+  ...WorldCond.options,
+  z.object({ type: z.literal('stat'), stat: z.enum(['casts', 'catches', 'lost']), min: z.number() }),
+  /** Event counters: stolen, missed, snapped, pulled, longCast, darkCast, nightCast, creelFull, kept, cleaned, newKind, cast:<location>/<zone>. */
+  z.object({ type: z.literal('count'), key: z.string(), min: z.number() }),
+  /** The item has been held at some time (in the bag now or not). */
+  z.object({ type: z.literal('held'), item: id }),
+  z.object({ type: z.literal('kinds'), min: z.number() }),
+  z.object({ type: z.literal('at'), location: id }),
+  /** No hook left to fish with: the player must never be stuck. */
+  z.object({ type: z.literal('hookless') }),
+  /** Island days lived: 1 on the first day, counted from the device clock. */
+  z.object({ type: z.literal('day'), min: z.number() }),
+  /** Journal pages found from the earlier castaway. */
+  z.object({ type: z.literal('pages'), min: z.number() }),
+  z.object({ type: z.literal('know'), lesson: id }),
+  z.object({ type: z.literal('flag'), flag: z.string() }),
+  /** An errand accepted, or with `done`, finished. */
+  z.object({ type: z.literal('quest'), quest: id, done: z.boolean().default(false) }),
+  /** Such a catch is on record. With `grade`, the personal best is at least that grade (and, with a place, was caught there). */
+  z.object({ type: z.literal('caught'), species: id.optional(), grade: z.enum(['large', 'trophy', 'record']).optional(), location: id.optional(), region: id.optional() }),
+  /** A legend's clue is known: "<legend>:<dimension>", or a legend's id for any of its clues. */
+  z.object({ type: z.literal('clue'), id: z.string() }),
+  /** The player has been to this location, or anywhere in this region. */
+  z.object({ type: z.literal('visited'), location: id.optional(), region: id.optional() }),
+  /** The player was out of this person's region (or, with no person, the region they are in) at least this many days: the last trip, once back; so far, while still away. */
+  z.object({ type: z.literal('away'), days: z.number().positive() }),
+  /**
+   * In the basket or the larder now (a species), or in the bag (an item). In a place's `unlock`, `why` says in the
+   * castaway's words why it is needed, and puts the closed place on the map.
+   */
+  z.object({ type: z.literal('carrying'), species: id.optional(), item: id.optional(), why: z.string().min(10).optional() }),
+  /** The letter has been read. */
+  z.object({ type: z.literal('letter'), id }),
+  /** A legend has come at least this far: heard of, seen, known, hooked or landed. With `fate`, landed and kept, or let go. */
+  z.object({ type: z.literal('legend'), id, stage: z.enum(LEGEND_STAGES), fate: z.enum(['kept', 'released']).optional() }),
+  /** The recipe is known. */
+  z.object({ type: z.literal('recipe'), recipe: id }),
+  /** A boat of at least this tier for the water: the region of the place it opens, or the one the player is in. */
+  z.object({ type: z.literal('boat'), tier: z.number() }),
+]);
+
+/** Holds when its condition does not: a hotspot gone once an errand is done. */
+const NotCond = z.object({ type: z.literal('not'), cond: BaseCond });
+
+/**
+ * A condition that first held after the player last talked to this person, or
+ * last left this person's town. Only for what people say.
+ */
+const SinceCond = z.object({ type: z.literal('since'), last: z.enum(['talk', 'visit']), cond: BaseCond });
+
+export const Cond = z.discriminatedUnion('type', [...BaseCond.options, NotCond, SinceCond]);
+
+/** Any one group, all holding. */
+export const When = z.array(z.array(Cond));
 
 export const GatherNode = z.object({
   /** One item, or a weighted table to draw from on each pick. */
@@ -143,29 +221,10 @@ export const Hotspot = z.object({
   node: GatherNode.optional(),
   station: z.string().optional(),
   ref: z.string().optional(),
-  /** Hidden until this flag is set / hidden once it is set. */
-  showIf: z.string().optional(),
-  hideIf: z.string().optional(),
+  /** Shown only while one group of these holds. */
+  when: When.optional(),
 });
 
-/** A day of the year, "MM-DD". */
-export const MMDD = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/, 'a date is "MM-DD"');
-
-/** Conditions on the world, not the player: the hour, the month, the river, the moon. */
-export const WorldCond = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
-  /** 0 = January, in the location's calendar. */
-  z.object({ type: z.literal('month'), months: z.array(z.number().int().min(0).max(11)).min(1) }),
-  z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
-  /** Moon index 0 (new) to 7. */
-  z.object({ type: z.literal('moon'), moons: z.array(z.number().int().min(0).max(7)).min(1) }),
-  /** Between two dates, both included, "MM-DD"; a window that ends before it starts runs over the new year. */
-  z.object({ type: z.literal('date'), from: MMDD, to: MMDD }),
-  /** Days of the week, 0 = Sunday, in the location's calendar. */
-  z.object({ type: z.literal('weekday'), days: z.array(z.number().int().min(0).max(6)).min(1) }),
-  /** Local clock hours: from the start of `from` to the start of `to`; a window past midnight wraps. */
-  z.object({ type: z.literal('hours'), from: z.number().int().min(0).max(23), to: z.number().int().min(0).max(24) }),
-]);
 
 /** Cover a hooked fish runs for (improvement spec 11.2). */
 export const Structure = z.object({
@@ -190,7 +249,7 @@ export const Zone = z.object({
   /** Only while the world allows (any group, all holding): a river's open season, a lake's ice. */
   when: z.array(z.array(WorldCond).min(1)).optional(),
   /** Only once the player meets all of these: a boat only one person has, say. */
-  unlock: z.array(Condition).optional(),
+  unlock: z.array(Cond).optional(),
 });
 
 
@@ -212,7 +271,7 @@ export const WaterEvent = z.object({
   boost: z.object({ species: z.array(id).optional(), tags: z.array(z.string()).optional(), mult: z.number().min(1).max(10) }),
   /** The castaway's words the first time this one is seen. */
   first: z.string().min(10),
-  sources: z.array(SourceRef).min(1, 'every water event needs a source'),
+  sources: Sources,
 });
 
 /** A predator that takes a fish off the line (spec section 11.4). */
@@ -226,7 +285,7 @@ export const Taker = z.object({
   preyCm: z.tuple([z.number().positive(), z.number().positive()]),
   /** Chance per second of fight. About one fight in fifty where it hunts. */
   perS: z.number().positive().max(0.05),
-  sources: z.array(SourceRef).min(1, 'every taker needs a source'),
+  sources: Sources,
 });
 
 export const Location = z.object({
@@ -249,11 +308,10 @@ export const Location = z.object({
   events: z.array(WaterEvent).default([]),
   /** Predators that take a fish off the line here. */
   takers: z.array(Taker).default([]),
-  unlock: z.array(Condition),
+  unlock: z.array(Cond),
   map: z.object({ x: z.number(), y: z.number() }),
   scene: z.object({
     background: z.string(),
-    painter: z.string(),
     /** Art for one water level, where the river changes the view (beaches out at low water). */
     backgrounds: z.partialRecord(z.enum(WATER), z.string()).optional(),
     /** What the painting looks out over, for the art prompts: the sea (the default), across a river, or across a lake. A flood-pulse region's places are rivers. */
@@ -297,7 +355,7 @@ export const Run = z.object({
   count: z.object({ peak: z.number().positive(), label: z.string(), /** The daily word's slot for yesterday's figure: {kings}, {reds}. Runs sharing a slot add. */ slot: z.string().regex(/^[a-z]+$/) }).optional(),
   /** False for a run that is counted and seen but closed to all fishing: it never bites. */
   fishable: z.boolean().default(true),
-  sources: z.array(SourceRef).min(1, 'every run needs a source'),
+  sources: Sources,
 });
 
 export const Region = z.object({
@@ -306,7 +364,7 @@ export const Region = z.object({
   order: z.number(),
   blurb: z.string(),
   map: z.object({ x: z.number(), y: z.number() }),
-  unlock: z.array(Condition),
+  unlock: z.array(Cond),
   /** Cost of a passage, once the unlock conditions hold. */
   passage: z.number().optional(),
   /** What the crossing is like, on the voyage card and in the log the first time. */
@@ -415,53 +473,6 @@ export const Page = z.object({
   clues: z.array(z.string()).default([]),
 });
 
-/**
- * The shared condition language: something that has happened while playing.
- * Lessons, thoughts, people's remarks and topics, and letters all wait on these.
- */
-const BaseCond = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('stat'), stat: z.enum(['casts', 'catches', 'lost']), min: z.number() }),
-  /** Event counters: stolen, missed, snapped, pulled, longCast, darkCast, nightCast, creelFull, kept, cleaned, newKind, cast:<location>/<zone>. */
-  z.object({ type: z.literal('count'), key: z.string(), min: z.number() }),
-  z.object({ type: z.literal('held'), item: id }),
-  z.object({ type: z.literal('kinds'), min: z.number() }),
-  z.object({ type: z.literal('phase'), phases: z.array(z.enum(PHASES)).min(1) }),
-  /** Days of the week where the player is, 0 = Sunday: a skipper who stays ashore on Wednesdays. */
-  z.object({ type: z.literal('weekday'), days: z.array(z.number().int().min(0).max(6)).min(1) }),
-  z.object({ type: z.literal('at'), location: id }),
-  /** No hook left to fish with: the player must never be stuck. */
-  z.object({ type: z.literal('hookless') }),
-  /** Island days lived: 1 on the first day, counted from the device clock. */
-  z.object({ type: z.literal('day'), min: z.number() }),
-  /** Journal pages found from the earlier castaway. */
-  z.object({ type: z.literal('pages'), min: z.number() }),
-  z.object({ type: z.literal('know'), lesson: id }),
-  z.object({ type: z.literal('flag'), flag: z.string() }),
-  /** An errand accepted, or with `done`, finished. */
-  z.object({ type: z.literal('quest'), quest: id, done: z.boolean().default(false) }),
-  /** Such a catch is on record. With `grade`, the personal best is at least that grade (and, with a place, was caught there). */
-  z.object({ type: z.literal('caught'), species: id.optional(), grade: z.enum(['large', 'trophy', 'record']).optional(), location: id.optional(), region: id.optional() }),
-  /** A legend's clue is known: "<legend>:<dimension>", or a legend's id for any of its clues. */
-  z.object({ type: z.literal('clue'), id: z.string() }),
-  /** The player has been to this location, or anywhere in this region. */
-  z.object({ type: z.literal('visited'), location: id.optional(), region: id.optional() }),
-  /** The player was out of this person's region (or, with no person, the region they are in) at least this many days: the last trip, once back; so far, while still away. */
-  z.object({ type: z.literal('away'), days: z.number().positive() }),
-  /** In the basket or the larder now (a species), or in the bag (an item). */
-  z.object({ type: z.literal('carrying'), species: id.optional(), item: id.optional() }),
-  /** The letter has been read. */
-  z.object({ type: z.literal('letter'), id }),
-  /** A legend has come at least this far: heard of, seen, known, hooked or landed. With `fate`, landed and kept, or let go. */
-  z.object({ type: z.literal('legend'), id, stage: z.enum(LEGEND_STAGES), fate: z.enum(['kept', 'released']).optional() }),
-]);
-
-/**
- * A condition that first held after the player last talked to this person, or
- * last left this person's town. Only for what people say.
- */
-const SinceCond = z.object({ type: z.literal('since'), last: z.enum(['talk', 'visit']), cond: BaseCond });
-
-export const LessonCond = z.discriminatedUnion('type', [...BaseCond.options, SinceCond]);
 
 /** One way a lesson can be learned: what has happened, and how the castaway tells it. */
 export const LessonTrigger = z.object({
@@ -470,7 +481,7 @@ export const LessonTrigger = z.object({
    * opened (its prerequisites learned and its `after` items made), so a lesson
    * follows from what the player does next, not from what they did before.
    */
-  if: z.array(LessonCond).min(1),
+  if: z.array(Cond).min(1),
   /** What just happened, in the castaway's voice. True for this trigger only. */
   seen: z.string().min(10),
 });
@@ -518,7 +529,7 @@ export const Thought = z.object({
   /** Shown one under the other. {days} becomes "a day" or "N days"; {catches} and {kinds} are counts. */
   lines: z.array(z.string().min(2)).min(1),
   /** Any one group of conditions, all holding, brings the thought. */
-  when: z.array(z.array(LessonCond).min(1)).min(1),
+  when: z.array(z.array(Cond).min(1)).min(1),
   /** The region contract's beats a thought stands for: its arrival, or leaving it. Never shown. */
   marks: z.enum(['arrival', 'leaving']).optional(),
 });
@@ -554,7 +565,7 @@ export const Sign = z.object({
   /** World conditions, usually some of his spawn's: any group, all holding. None: any time, all year. */
   when: z.array(z.array(WorldCond).min(1)).optional(),
   /** What the player must have done first: any group, all holding. */
-  after: z.array(z.array(LessonCond).min(1)).optional(),
+  after: z.array(z.array(Cond).min(1)).optional(),
   /** Chance per minute of fishing in view of the zone; for a follow, per minute of retrieve through it; for a take, per minute of fight there. */
   perMinute: z.number().positive().max(1),
   /** The castaway's words the first time, on a thought card. */
@@ -764,9 +775,9 @@ export const Scene = z.union([z.string().min(1).transform((say): Beat[] => [{ sa
 export const Remark = z.object({
   id,
   /** Any one group holding is enough; every condition in it must hold. */
-  when: z.array(z.array(LessonCond)).min(1),
+  when: z.array(z.array(Cond)).min(1),
   /** Not while any one of these groups holds: a remark the story has moved past. */
-  unless: z.array(z.array(LessonCond)).optional(),
+  unless: z.array(z.array(Cond)).optional(),
   scene: Scene,
   /** Said once (the default), or every visit while it holds. */
   once: z.boolean().default(true),
@@ -777,7 +788,7 @@ export const Remark = z.object({
 export const Topic = z.object({
   id,
   label: z.string(),
-  when: z.array(z.array(LessonCond)).default([[]]),
+  when: z.array(z.array(Cond)).default([[]]),
   scene: Scene,
   /** One short line when asked again. */
   again: z.string().optional(),
@@ -827,7 +838,7 @@ export const Quest = z.object({
    * Offered only once this holds (any one group, all of it), when the chain has reached it: for an errand
    * whose offer rests on something done elsewhere in town. Until then the person has nothing to ask.
    */
-  when: z.array(z.array(LessonCond).min(1)).min(1).optional(),
+  when: z.array(z.array(Cond).min(1)).min(1).optional(),
   /** Spoken on handing in. Every rumour and clue the errand gives is said in a beat. */
   done: Scene,
   /** For a fish taken to another person (`deliverFish` with `to`): what is said when it changes hands, by that person unless a beat says who. */
@@ -879,7 +890,7 @@ export const Companion = z.object({
   zones: z.array(id).optional(),
   phases: z.array(z.enum(PHASES)).optional(),
   /** Any one group, all holding. None: whenever they are there. */
-  when: z.array(z.array(LessonCond).min(1)).optional(),
+  when: z.array(z.array(Cond).min(1)).optional(),
   /** Lines by cue: one is picked at random, avoiding the last few said. */
   lines: z.record(z.string().regex(COMPANION_CUES, 'unknown companion cue'), z.array(z.string().min(2)).min(1)),
 });
@@ -888,7 +899,7 @@ export const Companion = z.object({
 export const Letter = z.object({
   id,
   from: id,
-  when: z.array(z.array(LessonCond)).min(1),
+  when: z.array(z.array(Cond)).min(1),
   scene: Scene,
   reward: Reward.optional(),
   /** Days in the post: it arrives this long after its conditions first hold (seen from a town). */
@@ -983,7 +994,6 @@ export const Balance = z.object({
 export type SourceRef = z.infer<typeof SourceRef>;
 export type Species = z.infer<typeof Species>;
 export type Occurrence = z.infer<typeof Occurrence>;
-export type Condition = z.infer<typeof Condition>;
 export type GatherNode = z.infer<typeof GatherNode>;
 export type Hotspot = z.infer<typeof Hotspot>;
 export type Zone = z.infer<typeof Zone>;
@@ -1004,7 +1014,8 @@ export type Recipe = z.infer<typeof Recipe>;
 export type Rumour = z.infer<typeof Rumour>;
 export type Page = z.infer<typeof Page>;
 export type Lesson = z.infer<typeof Lesson>;
-export type LessonCond = z.infer<typeof LessonCond>;
+export type Cond = z.infer<typeof Cond>;
+export type WhenGroups = z.infer<typeof When>;
 export type LessonTrigger = z.infer<typeof LessonTrigger>;
 export type Thought = z.infer<typeof Thought>;
 export type JunkTable = z.infer<typeof JunkTable>;

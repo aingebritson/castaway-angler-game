@@ -49,7 +49,7 @@ describe('zones with seasons and locks', () => {
   const c = withPier(content, (l) => ({
     ...l,
     zones: l.zones.map((z) => z.id === 'harbour' ? { ...z, when: [[{ type: 'date', from: '07-16', to: '10-31' }]] }
-      : z.id === 'bait-school' ? { ...z, unlock: [{ type: 'item', item: 'drift-test' }] } : z),
+      : z.id === 'bait-school' ? { ...z, unlock: [{ type: 'carrying', item: 'drift-test' }] } : z),
   }));
 
   it('a zone with an open season is there only in it', () => {
@@ -69,7 +69,7 @@ describe('zones with seasons and locks', () => {
 
   it('a place can wait on an item, and says why', () => {
     const why = 'The river is too fast to wade. A drift boat would do it.';
-    const c2 = withPier(content, (l) => ({ ...l, unlock: [{ type: 'item', item: 'skiff', why }] }));
+    const c2 = withPier(content, (l) => ({ ...l, unlock: [{ type: 'carrying', item: 'skiff', why }] }));
     const { s, ctx } = play(c2);
     expect(locationOpen(s, ctx, PIER)).toBe(false);
     expect(lockReason(s, ctx, PIER)).toBe(why);

@@ -61,7 +61,7 @@ Open the address it prints on your phone (same Wi-Fi), or in a desktop browser a
 | `src/content/` | The content schemas (zod), the validator and the loaders for the browser and for Node |
 | `src/sim/` | Catch model, fight model, sun and time, traps, crafting checks. Pure TypeScript: no DOM, no `Math.random`, no `Date.now`. |
 | `src/state/` | One serialisable game state, its reducers, save codes and migrations |
-| `src/scenes/` | Canvas scenes: the scene engine, the fishing interaction, silhouettes, and placeholder painters for art not yet loaded |
+| `src/scenes/` | Canvas scenes: the scene engine, the fishing interaction (`fishing/`), silhouettes, and the placeholder for art not yet loaded |
 | `src/ui/` | Preact menus over the canvas |
 | `src/platform/` | Storage, clock, audio, install: the only code that touches browser APIs |
 | `src/dev/` | The dev harness (`T` in the browser console), loaded only by `npm run dev` |

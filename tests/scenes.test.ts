@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
-import { IDENTITY, coverFit, fitX, fitY, sceneHorizon } from '../src/scenes/fit';
+import { DEFAULT_HORIZON, IDENTITY, coverFit, fitX, fitY, sceneHorizon } from '../src/scenes/fit';
 
 const { content } = loadContentNode();
 const ART = { w: 1290, h: 2796 };
@@ -42,20 +42,21 @@ describe('sceneHorizon', () => {
   const top = Math.min(...scene.waterPolygon.map((p) => p[1]));
 
   it('takes the top of the water polygon when the art fills a phone-shaped screen', () => {
-    expect(sceneHorizon(scene, 0.42, IDENTITY)).toBe(top);
+    expect(sceneHorizon(scene, IDENTITY)).toBe(top);
   });
 
   it('moves the horizon with the fit on other screen shapes', () => {
     const f = coverFit(768, 1024, ART.w, ART.h);
-    expect(sceneHorizon(scene, 0.42, f)).toBeCloseTo(fitY(f, top));
+    expect(sceneHorizon(scene, f)).toBeCloseTo(fitY(f, top));
   });
 
-  it("keeps the painter's horizon for placeholder art", () => {
-    expect(sceneHorizon(scene, 0.42, null)).toBe(0.42);
+  it('before the art loads, the placeholder draws the polygon straight onto the screen: its own top', () => {
+    expect(sceneHorizon(scene, null)).toBe(top);
   });
 
-  it("keeps the painter's horizon when the scene has no water polygon", () => {
-    expect(sceneHorizon({ ...scene, waterPolygon: [] }, 0.36, IDENTITY)).toBe(0.36);
+  it('a scene with no water polygon has the default horizon', () => {
+    expect(sceneHorizon({ ...scene, waterPolygon: [] }, IDENTITY)).toBe(DEFAULT_HORIZON);
+    expect(sceneHorizon({ ...scene, waterPolygon: [] }, null)).toBe(DEFAULT_HORIZON);
   });
 
   it('every castable location has a water polygon with a plausible horizon', () => {

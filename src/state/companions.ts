@@ -7,7 +7,7 @@ import type { Companion } from '../content/schema';
 import type { Rng } from '../sim/rng';
 import { type Ctx, sunAt } from './actions';
 import type { GameState } from './state';
-import { whenHolds } from './talk';
+import { whenHolds } from './conditions';
 
 /** Who is fishing beside the player now, in this zone, if anyone. Only someone the player has met. */
 export function companionHere(s: GameState, ctx: Ctx, zoneId?: string): Companion | null {

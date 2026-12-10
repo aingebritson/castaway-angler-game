@@ -1,6 +1,5 @@
 /** Where an item can be found: the gather spot that yields it, for hints and goals. */
-import type { Content } from '../content/assemble';
-import { cond } from './actions';
+import { type Ctx, hotspotVisible } from './actions';
 import type { GameState } from './state';
 
 export interface Source {
@@ -8,7 +7,8 @@ export interface Source {
   hotspotId: string;
 }
 
-export function sourceOf(content: Content, itemId: string, s?: GameState): Source | null {
+export function sourceOf(ctx: Ctx, itemId: string, s?: GameState): Source | null {
+  const { content } = ctx;
   let fallback: Source | null = null;
   for (const loc of Object.values(content.locations)) {
     for (const h of loc.scene.hotspots) {
@@ -20,7 +20,7 @@ export function sourceOf(content: Content, itemId: string, s?: GameState): Sourc
       if (!gives) continue;
       const src = { locationId: loc.id, hotspotId: h.id };
       // Prefer a spot the player can actually see right now.
-      if (!s || (cond(s, h.showIf) && !(h.hideIf && cond(s, h.hideIf)))) return src;
+      if (!s || hotspotVisible(s, ctx, h)) return src;
       fallback ??= src;
     }
   }

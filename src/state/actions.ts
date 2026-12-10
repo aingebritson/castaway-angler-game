@@ -8,4 +8,5 @@ export * from './core';
 export * from './catching';
 export * from './camp';
 export * from './errands';
+export * from './conditions';
 export type { KeptFish } from './state';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadContentNode } from '../src/content/loadNode';
+import { arriveInCayes, content, ctxAt } from './helpers';
 import { type Ctx, addItem, hotspotVisible, recordCatch, keepFish, travel } from '../src/state/actions';
 import { checkThoughts } from '../src/state/thoughts';
 import { nextGoal } from '../src/state/goals';
@@ -8,19 +8,10 @@ import { newGame } from '../src/state/state';
 import { runSim } from '../src/sim/simulate';
 import { weightFor } from '../src/sim/catch';
 
-const { content } = loadContentNode();
 const NOW = Date.parse('2027-03-10T15:00:00Z');
-const ctx: Ctx = { content, now: NOW, deviceTz: 'America/Chicago' };
+const ctx: Ctx = ctxAt(NOW, 'America/Chicago');
 
-function arrive() {
-  const s = newGame(11, NOW);
-  s.flags.launched = true;
-  s.flags.hasRod = true;
-  for (const id of ['bamboo-rod', 'braided-line', 'bone-hook', 'raft']) addItem(s, id, 1);
-  s.rig = { ...s.rig, rod: 'bamboo-rod', line: 'braided-line', hook: 'bone-hook' };
-  travel(s, ctx, 'port-esperanza');
-  return s;
-}
+const arrive = () => arriveInCayes(ctx);
 
 function land(s: ReturnType<typeof newGame>, speciesId: string, lengthCm: number, zone = 'pilings') {
   const sp = content.species[speciesId];
@@ -90,14 +81,14 @@ describe('first port', () => {
 
   it('quest chains run in order: accept, progress, report, reward', () => {
     const s = arrive();
-    expect(nextGoal(s, content)?.where).toBe('port-esperanza');
+    expect(nextGoal(s, ctx)?.where).toBe('port-esperanza');
     const first = currentQuest(s, content, 'alvarez')!;
     expect(first.quest.id).toBe('alvarez-1');
     acceptQuest(s, ctx, 'alvarez-1');
     travel(s, ctx, 'town-pier');
     for (let i = 0; i < 5; i++) land(s, 'haemulon-plumierii', 24);
     expect(s.quests['alvarez-1'].state).toBe('ready');
-    expect(nextGoal(s, content)?.text).toMatch(/Alvarez/);
+    expect(nextGoal(s, ctx)?.text).toMatch(/Alvarez/);
     const before = s.coins;
     turnIn(s, ctx, 'alvarez-1');
     expect(s.coins).toBe(before + 40);
@@ -151,7 +142,7 @@ describe('first port', () => {
   it('the town introduces itself one person at a time, each by the one before', () => {
     // Andy's playtest: the port threw everything at you at once.
     const s = arrive();
-    const town = () => content.locations['port-esperanza'].scene.hotspots.filter((h) => hotspotVisible(s, h)).map((h) => h.id).sort();
+    const town = () => content.locations['port-esperanza'].scene.hotspots.filter((h) => hotspotVisible(s, ctx, h)).map((h) => h.id).sort();
     const thought = () => checkThoughts(s, ctx).flatMap((e) => (e.type === 'thought' && e.thoughtId ? [e.thoughtId] : []));
     expect(thought()).toEqual(['port']);
     expect(town()).toEqual(['boatyard']);
@@ -190,7 +181,7 @@ describe('first port', () => {
     s.thoughts = content.thoughts.filter((t) => t.regionId === 'belize-cayes').map((t) => t.id);
     s.locationId = 'porto-mariua';
     s.visited['porto-mariua'] = true;
-    const town = () => content.locations['porto-mariua'].scene.hotspots.filter((h) => hotspotVisible(s, h)).map((h) => h.id).sort();
+    const town = () => content.locations['porto-mariua'].scene.hotspots.filter((h) => hotspotVisible(s, ctx, h)).map((h) => h.id).sort();
     const thought = () => checkThoughts(s, ctx).flatMap((e) => (e.type === 'thought' && e.thoughtId ? [e.thoughtId] : []));
     expect(thought()).toEqual(['mariua']);
     expect(town()).toEqual(['landing']);

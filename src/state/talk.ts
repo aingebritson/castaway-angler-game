@@ -7,11 +7,11 @@
  * knowledge never arrives as a toast.
  */
 import type { Content } from '../content/assemble';
-import type { Beat, LessonCond, Person, Quest, QuestGoal, Remark, Reward, Topic } from '../content/schema';
+import type { Beat, Cond, Person, Quest, QuestGoal, Remark, Reward, Topic } from '../content/schema';
 export { SPEAKERS } from '../content/schema';
 import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, log, questMet, runningQuests } from './actions';
 import { dailyWord } from './daily';
-import { type Scope, condKey, holds } from './lessons';
+import { type Scope, condKey, holds, whenHolds } from './conditions';
 import type { GameState, KeptFish, PersonSave, QuestSave } from './state';
 
 /** A scene to play: who is speaking, what it is, and its beats. */
@@ -26,11 +26,6 @@ export interface SceneMsg {
 }
 
 const scopeOf = (personId: string): Scope => ({ personId });
-
-/** Any one group holding is enough; every condition in it must hold. */
-export function whenHolds(when: LessonCond[][], s: GameState, ctx: Ctx, scope?: Scope): boolean {
-  return when.some((group) => group.every((c) => holds(c, s, ctx, undefined, scope)));
-}
 
 function personSave(s: GameState, personId: string): PersonSave {
   return (s.people[personId] ??= { lastTalkAt: 0, heard: [], talkHeld: [] });
@@ -115,17 +110,17 @@ export function hear(s: GameState, ctx: Ctx, personId: string, key: string, beat
 }
 
 /** Every "since" condition a person's words wait on, for one kind of "last". */
-function sinceConds(content: Content, personId: string, last: 'talk' | 'visit'): LessonCond[] {
+function sinceConds(content: Content, personId: string, last: 'talk' | 'visit'): Cond[] {
   const p = content.people[personId];
   const groups = [...(p?.remarks ?? []).map((r) => r.when), ...(p?.topics ?? []).map((t) => t.when), ...content.letters.filter((l) => l.from === personId).map((l) => l.when)];
-  const out: LessonCond[] = [];
+  const out: Cond[] = [];
   for (const when of groups) for (const group of when) for (const c of group) if (c.type === 'since' && c.last === last) out.push(c.cond);
   return out;
 }
 
 /** What holds now of those conditions: the next talk or visit measures "since" from here. */
 function snapshot(s: GameState, ctx: Ctx, personId: string, last: 'talk' | 'visit'): string[] {
-  return [...new Set(sinceConds(ctx.content, personId, last).filter((c) => holds(c, s, ctx, undefined, scopeOf(personId))).map(condKey))];
+  return [...new Set(sinceConds(ctx.content, personId, last).filter((c) => holds(c, s, ctx, scopeOf(personId))).map(condKey))];
 }
 
 /** The remark this person makes now, if any: the highest priority that holds and has not been heard (or may be said again). */

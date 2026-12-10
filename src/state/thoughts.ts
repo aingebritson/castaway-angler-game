@@ -15,7 +15,7 @@ import type { Content } from '../content/assemble';
 import type { Thought } from '../content/schema';
 import { type Ctx, type GameEvent, fishKinds, log, sunAt } from './actions';
 import { nextGoal } from './goals';
-import { holds } from './lessons';
+import { whenHolds } from './conditions';
 import type { GameState } from './state';
 
 /** Count a new local day, so "day 3" means the third day the player has lived on the island. */
@@ -28,7 +28,7 @@ export function tickDay(s: GameState, ctx: Ctx): void {
 function ready(th: Thought, s: GameState, ctx: Ctx): boolean {
   if (s.thoughts.includes(th.id)) return false;
   if (ctx.content.locations[s.locationId]?.regionId !== th.regionId) return false;
-  return th.when.some((group) => group.every((c) => holds(c, s, ctx)));
+  return whenHolds(th.when, s, ctx);
 }
 
 export function fillThought(line: string, s: GameState, content: Content): string {
@@ -47,7 +47,7 @@ export function checkThoughts(s: GameState, ctx: Ctx, taught = false): GameEvent
   const m = (s.mind = { loc: s.mind?.loc ?? s.locationId, said: Array.isArray(s.mind?.said) ? s.mind.said : [] });
   const prevLoc = m.loc;
   m.loc = s.locationId;
-  const goal = nextGoal(s, ctx.content);
+  const goal = nextGoal(s, ctx);
   const say = (key: string) => {
     if (!m.said.includes(key)) m.said = [...m.said.slice(-60), key];
   };
@@ -79,6 +79,6 @@ export function syncThoughts(s: GameState, ctx: Ctx): void {
   delete s.flags.syncThoughts;
   tickDay(s, ctx);
   for (const th of ctx.content.thoughts) {
-    if (!s.thoughts.includes(th.id) && th.when.some((g) => g.every((c) => holds(c, s, ctx)))) s.thoughts.push(th.id);
+    if (!s.thoughts.includes(th.id) && whenHolds(th.when, s, ctx)) s.thoughts.push(th.id);
   }
 }

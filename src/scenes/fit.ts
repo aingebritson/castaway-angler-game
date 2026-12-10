@@ -28,13 +28,15 @@ export function coverFit(W: number, H: number, iw: number, ih: number): Fit {
 export const fitX = (f: Fit, u: number): number => f.ox + u * f.sx;
 export const fitY = (f: Fit, v: number): number => f.oy + v * f.sy;
 
+/** The horizon for a scene with no water polygon. */
+export const DEFAULT_HORIZON = 0.42;
+
 /**
- * Screen y of the horizon, where the water starts. Real scene art sets it
- * through the top of the scene's water polygon, fitted to this screen, so each
- * image can be matched after it is generated. Placeholder art (fit null) keeps
- * the horizon its painter draws, which is already in screen coordinates.
+ * Screen y of the horizon, where the water starts: the top of the scene's water polygon, fitted to this screen,
+ * so each painting can be matched after it is generated. With no art yet (fit null) the placeholder draws the
+ * polygon straight onto the screen, so the horizon is the polygon's own top.
  */
-export function sceneHorizon(scene: Location['scene'], painterHorizon: number, fit: Fit | null): number {
-  if (!fit || scene.waterPolygon.length === 0) return painterHorizon;
-  return fitY(fit, Math.min(...scene.waterPolygon.map((p) => p[1])));
+export function sceneHorizon(scene: Location['scene'], fit: Fit | null): number {
+  if (scene.waterPolygon.length === 0) return DEFAULT_HORIZON;
+  return fitY(fit ?? IDENTITY, Math.min(...scene.waterPolygon.map((p) => p[1])));
 }

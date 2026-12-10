@@ -18,7 +18,6 @@
     },
     "scene": {
       "background": "scene/port-esperanza",
-      "painter": "port",
       "waterPolygon": [],
       "hotspots": [
         {
@@ -29,7 +28,20 @@
           "label": "Fish market",
           "glyph": "🐟",
           "ref": "delphine",
-          "showIf": "took:alvarez-1|flag:sold"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "alvarez-1"
+              }
+            ],
+            [
+              {
+                "type": "flag",
+                "flag": "sold"
+              }
+            ]
+          ]
         },
         {
           "id": "board",
@@ -38,7 +50,21 @@
           "y": 0.42,
           "label": "Orders board",
           "glyph": "📋",
-          "showIf": "quest:alvarez-1|flag:filledOrder"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "alvarez-1",
+                "done": true
+              }
+            ],
+            [
+              {
+                "type": "flag",
+                "flag": "filledOrder"
+              }
+            ]
+          ]
         },
         {
           "id": "tackle",
@@ -48,7 +74,27 @@
           "label": "Marisol’s Tackle",
           "glyph": "🎣",
           "ref": "tackle",
-          "showIf": "flag:sold|quest:alvarez-1|took:marisol-1"
+          "when": [
+            [
+              {
+                "type": "flag",
+                "flag": "sold"
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "alvarez-1",
+                "done": true
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "marisol-1"
+              }
+            ]
+          ]
         },
         {
           "id": "boatyard",
@@ -67,7 +113,21 @@
           "label": "Old Tobias",
           "glyph": "🧓",
           "ref": "tobias",
-          "showIf": "quest:marisol-1|took:tobias-1"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "marisol-1",
+                "done": true
+              }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "tobias-1"
+              }
+            ]
+          ]
         },
         {
           "id": "reyes",
@@ -77,7 +137,15 @@
           "label": "Dr Reyes",
           "glyph": "👩‍🔬",
           "ref": "reyes",
-          "showIf": "quest:alvarez-3"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "alvarez-3",
+                "done": true
+              }
+            ]
+          ]
         },
         {
           "id": "museum",
@@ -87,7 +155,21 @@
           "label": "Museum",
           "glyph": "🏛️",
           "ref": "castillo",
-          "showIf": "quest:tobias-3|flag:donated"
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "tobias-3",
+                "done": true
+              }
+            ],
+            [
+              {
+                "type": "flag",
+                "flag": "donated"
+              }
+            ]
+          ]
         }
       ]
     }
@@ -141,7 +223,6 @@
     },
     "scene": {
       "background": "scene/town-pier",
-      "painter": "pier",
       "waterPolygon": [
         [
           0,
@@ -505,7 +586,6 @@
     },
     "scene": {
       "background": "scene/mangrove-creek",
-      "painter": "mangrove",
       "waterPolygon": [
         [
           0,
@@ -747,7 +827,6 @@
     },
     "scene": {
       "background": "scene/patch-reef",
-      "painter": "reef",
       "waterPolygon": [
         [
           0,
@@ -981,7 +1060,6 @@
     },
     "scene": {
       "background": "scene/the-cut",
-      "painter": "cut",
       "waterPolygon": [
         [
           0,

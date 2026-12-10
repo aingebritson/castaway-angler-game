@@ -83,9 +83,9 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
     if (r.order > 0) {
       const before = new Set(earlier(r).map((x) => x.id));
       for (const c of r.unlock) {
-        if (c.type === 'chart') {
-          const sold = Object.values(content.shops).some((sh) => before.has(regionOf(sh.locationId)) && sh.stock.some((e) => e.item === c.chart));
-          expect(sold, `${r.id}: ${c.chart} is sold in an earlier region`).toBe(true);
+        if (c.type === 'carrying') {
+          const sold = Object.values(content.shops).some((sh) => before.has(regionOf(sh.locationId)) && sh.stock.some((e) => e.item === c.item));
+          expect(sold, `${r.id}: ${c.item} is sold in an earlier region`).toBe(true);
         } else expect(c, `${r.id}: the way in`).toEqual({ type: 'flag', flag: 'launched' }); // the island's raft
       }
     }
@@ -198,7 +198,7 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
     s.flags.launched = true;
     s.locationId = port.id;
     s.visited[port.id] = true;
-    const goal = nextGoal(s, content);
+    const goal = nextGoal(s, { content, now: Date.UTC(2027, 6, 1), deviceTz: 'America/Belize' });
     expect(r.townGoal, 'Region.townGoal').toBeTruthy();
     expect(goal?.text).toBe(r.townGoal);
     expect(goal?.where).toBe(port.id);

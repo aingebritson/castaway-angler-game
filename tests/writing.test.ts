@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
-import type { LessonCond, Remark } from '../src/content/schema';
+import type { Cond, Remark } from '../src/content/schema';
 import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, strictErrors, words } from '../scripts/lib/writing';
 
 const { content } = loadContentNode();
@@ -14,7 +14,7 @@ afterEach(() => {
   delphine.remarks = [];
 });
 
-const remark = (text: string, when: LessonCond[][] = [[]]): Remark => ({ id: 'test', when, scene: [{ say: text }], once: true, priority: 0 });
+const remark = (text: string, when: Cond[][] = [[]]): Remark => ({ id: 'test', when, scene: [{ say: text }], once: true, priority: 0 });
 
 describe('words and sentences', () => {
   it('splits sentences after a stop, keeping a closing quote with its sentence', () => {

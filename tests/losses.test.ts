@@ -1,20 +1,19 @@
 /**
- * Fixes from Andy's playtest notes (docs/PLAYTEST-NOTES.md).
+ * Losing a fish, and what is left after: where the guide notes it, the rig when the last lure goes, and a hook
+ * straightened by a fish too long for it. From Andy's playtest notes (docs/PLAYTEST-NOTES.md).
  */
 import { describe, expect, it } from 'vitest';
-import { loadContentNode } from '../src/content/loadNode';
+import { content, ctxAt } from './helpers';
 import { type Ctx, loseFish, placeState, refusal } from '../src/state/actions';
 import { makeFishBite } from '../src/sim/catch';
 import { rigFromPreset } from '../src/sim/simulate';
 import { migrate, newGame } from '../src/state/state';
-import { locationOpen, onMap } from '../src/state/travel';
 
-const { content } = loadContentNode();
 const START = Date.parse('2027-02-01T14:00:00Z');
-const ctx = (now = START): Ctx => ({ content, now, deviceTz: 'America/Belize' });
+const ctx = (now = START): Ctx => ctxAt(now);
 const bite = (speciesId: string) => ({ speciesId, lengthCm: 120, weightG: 9000, outcome: 'overmatched' }) as never;
 
-describe('playtest fixes', () => {
+describe('losing a fish', () => {
   it('a fish lost on the line is noted where it happened, not under "place not yet known"', () => {
     const s = newGame(1, START);
     s.locationId = 'rocky-point';
@@ -49,15 +48,6 @@ describe('playtest fixes', () => {
     loseFish(s, ctx(), bite('caranx-ruber'), 'shallows', 'snapped');
     expect(s.inventory['feather-lure'] ?? 0).toBe(0);
     expect(s.rig.method).toBe('bait');
-  });
-
-  it('a place waiting on a lesson stays off the map; one waiting on a boat shows, locked', () => {
-    const s = newGame(1, START);
-    expect(onMap(s, ctx(), 'grove')).toBe(false);
-    s.lessons.push('edge');
-    expect(onMap(s, ctx(), 'grove')).toBe(true);
-    expect(onMap(s, ctx(), 'mangrove-creek')).toBe(true);
-    expect(locationOpen(s, ctx(), 'mangrove-creek')).toBe(false);
   });
 
   it('a fish too long for the hook says it straightened the hook, and the hook is kept', () => {

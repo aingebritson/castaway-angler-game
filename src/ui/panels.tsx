@@ -241,7 +241,7 @@ function RecipeRow({ r, s }: { r: Recipe; s: GameState }) {
   const single = ['tool', 'station', 'utility', 'raft', 'rod', 'line'].includes(out.kind);
   const owned = single && has(s, out.id);
   const where = (item: string) => {
-    const src = sourceOf(c, item, s);
+    const src = sourceOf(store.ctx(), item, s);
     return src ? c.locations[src.locationId].name : null;
   };
   return (
@@ -477,7 +477,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
   const [regionId, setRegion] = useState(here.regionId);
   const region = c.regions[regionId];
   const locs = Object.values(c.locations).filter((l) => l.regionId === regionId && onMap(s, ctx, l.id));
-  const goal = nextGoal(s, c);
+  const goal = nextGoal(s, ctx);
   const away = here.regionId !== regionId;
   const crossing = away && !regionOpen(s, ctx, regionId);
   const water = waterNow(ctx, regionId);
@@ -563,7 +563,8 @@ export function SettingsPanel({ onClose, onDebug }: { onClose(): void; onDebug()
   };
   const importCode = () => {
     try {
-      const next = decodeSave(code, Date.now());
+      // The store's clock, which carries the debug clock: a new field defaults as though made now.
+      const next = decodeSave(code, store.ctx().now);
       store.replace(next);
       game.flushSave();
       setMsg('Save loaded.');

@@ -64,9 +64,13 @@ function index<T extends { id: string }>(list: T[], what: string, issues: Issues
   return out;
 }
 
-/** `files` maps a path such as "species/castaway-island.json" to parsed JSON. */
-export function assembleContent(files: RawFiles): { content: Content; issues: Issues } {
+/**
+ * `files` maps a path such as "species/castaway-island.json" to parsed JSON. `research: false` is for the game's
+ * bundle, which carries no research (src/content/research.ts); everywhere else it is required.
+ */
+export function assembleContent(files: RawFiles, opts: { research?: boolean } = {}): { content: Content; issues: Issues } {
   const issues: Issues = { errors: [], warnings: [] };
+  const research = opts.research ?? true;
   const inDir = (dir: string) => Object.keys(files).filter((f) => f.startsWith(dir + '/')).sort();
   const many = <T>(schema: z.ZodType<T>, dir: string): T[] => inDir(dir).flatMap((f) => parseList(schema, files[f], f, issues));
   const one = <T>(schema: z.ZodType<T>, file: string): T[] => parseList(schema, files[file], file, issues);
@@ -107,7 +111,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
   };
   const letterIds = new Set(letters.map((l) => l.id));
   /** Every id a condition names must exist. `since` waits on a person, so only people's words and letters may use it. */
-  const checkCond = (c: S.LessonCond, where: string, personal: boolean): void => {
+  const checkCond = (c: S.Cond, where: string, personal: boolean): void => {
     if (c.type === 'held') needItem(c.item, where);
     if (c.type === 'at' && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
     if (c.type === 'know' && !lessons.some((l) => l.id === c.lesson)) err(`${where}: unknown lesson "${c.lesson}"`);
@@ -125,13 +129,15 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       if (!c.species === !c.item) err(`${where}: "carrying" needs a species or an item`);
     }
     if (c.type === 'letter' && !letterIds.has(c.id)) err(`${where}: unknown letter "${c.id}"`);
+    if (c.type === 'recipe' && !recipes[c.recipe]) err(`${where}: unknown recipe "${c.recipe}"`);
+    if (c.type === 'not') checkCond(c.cond, where, personal);
     if (c.type === 'legend' && !legendaries[c.id]) err(`${where}: unknown legend "${c.id}"`);
     if (c.type === 'since') {
       if (!personal) err(`${where}: "since" only works in what a person says or writes`);
       checkCond(c.cond, where, personal);
     }
   };
-  const checkWhen = (when: S.LessonCond[][], where: string, personal: boolean) => {
+  const checkWhen = (when: S.Cond[][], where: string, personal: boolean) => {
     for (const group of when) for (const c of group) checkCond(c, where, personal);
   };
   /** Every beat names a rumour, clue and speaker that exist. */
@@ -332,28 +338,12 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
       err(`recipe ${r.id}: nothing teaches it (no lesson, page or quest)`);
     }
   }
-  // Hotspot conditions: "kind:value", "!kind:value", joined with "|".
-  for (const loc of Object.values(locations)) for (const h of loc.scene.hotspots) for (const expr of [h.showIf, h.hideIf]) {
-    if (!expr) continue;
-    for (const part of expr.split('|')) {
-      const [kind, ...rest] = part.replace(/^!/, '').split(':');
-      const val = rest.join(':');
-      const where = `hotspot ${loc.id}/${h.id}`;
-      if (kind === 'quest' || kind === 'took') { if (!quests[val]) err(`${where}: unknown errand "${val}"`); }
-      else if (kind === 'know') { if (!lessonIds.has(val)) err(`${where}: unknown lesson "${val}"`); }
-      else if (kind === 'has' || kind === 'everHeld') needItem(val, where);
-      else if (kind === 'recipe') { if (!recipes[val]) err(`${where}: unknown recipe "${val}"`); }
-      else if (kind !== 'flag') err(`${where}: unknown condition "${part}"`);
-    }
-  }
-  for (const loc of Object.values(locations)) for (const u of loc.unlock) if (u.type === 'lesson' && !lessonIds.has(u.lesson)) err(`location ${loc.id}: unknown lesson "${u.lesson}"`);
-  // Items a place or a zone waits on must exist; a zone that waits on the world must still leave the place a bank to cast from.
+  // What hotspots and unlocks wait on must exist; a zone that waits on the world must still leave the place a bank to cast from.
+  for (const r of Object.values(regions)) for (const u of r.unlock) checkCond(u, `region ${r.id} unlock`, false);
   for (const loc of Object.values(locations)) {
-    for (const u of loc.unlock) if (u.type === 'item' && !items[u.item]) err(`location ${loc.id}: unlock names missing item "${u.item}"`);
-    for (const z of loc.zones) for (const u of z.unlock ?? []) {
-      if (u.type === 'item' && !items[u.item]) err(`location ${loc.id} zone ${z.id}: unlock names missing item "${u.item}"`);
-      if (u.type === 'lesson' && !lessonIds.has(u.lesson)) err(`location ${loc.id} zone ${z.id}: unknown lesson "${u.lesson}"`);
-    }
+    for (const h of loc.scene.hotspots) if (h.when) checkWhen(h.when, `hotspot ${loc.id}/${h.id}`, false);
+    for (const u of loc.unlock) checkCond(u, `location ${loc.id} unlock`, false);
+    for (const z of loc.zones) for (const u of z.unlock ?? []) checkCond(u, `location ${loc.id} zone ${z.id} unlock`, false);
     if (loc.kind === 'spot' && loc.zones.some((z) => z.cast) && !loc.zones.some((z) => z.cast && !z.when && !z.unlock)) {
       issues.warnings.push(`location ${loc.id}: every castable zone is seasonal or locked; some days there may be nowhere to cast`);
     }
@@ -539,12 +529,29 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (s.keeper && !people[s.keeper]) err(`shop ${s.id}: missing keeper "${s.keeper}"`);
   }
 
-  // Research bookkeeping: sources that no one has checked yet are allowed, and reported.
-  let pending = 0;
-  for (const sp of Object.values(species)) pending += sp.sources.filter((s) => s.accessed === 'pending-review').length;
-  for (const o of occurrences) pending += o.sources.filter((s) => s.accessed === 'pending-review').length;
-  for (const l of Object.values(locations)) for (const x of [...l.events, ...l.takers]) pending += x.sources.filter((s) => s.accessed === 'pending-review').length;
-  if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
+  // Research: every species, occurrence, water event, taker and run cites a checked source, and every species has
+  // notes for its painting. Sources that no one has checked yet are allowed, and reported.
+  if (research) {
+    let pending = 0;
+    const cite = (sources: S.SourceRef[] | undefined, where: string, what: string) => {
+      if (!sources?.length) return err(`${where}: every ${what} needs a source`);
+      for (const r of sources) {
+        if (!r.url || !r.accessed || !r.supports) err(`${where}: source "${r.title}" needs a url, the date it was checked and what it supports`);
+        if (r.accessed === 'pending-review') pending++;
+      }
+    };
+    for (const sp of Object.values(species)) {
+      cite(sp.sources, `species ${sp.id}`, 'species');
+      if (!sp.visualNotes) err(`species ${sp.id}: no visualNotes for its painting`);
+    }
+    for (const o of occurrences) cite(o.sources, `occurrence ${o.speciesId} at ${o.locationId}`, 'occurrence');
+    for (const l of Object.values(locations)) {
+      for (const e of l.events) cite(e.sources, `location ${l.id} event ${e.id}`, 'water event');
+      for (const t of l.takers) cite(t.sources, `location ${l.id} taker ${t.speciesId}`, 'taker');
+    }
+    for (const r of Object.values(regions)) for (const run of r.runs ?? []) cite(run.sources, `region ${r.id} run ${run.id}`, 'run');
+    if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
+  }
 
   const seenComp = new Set<string>();
   for (const c of companions) {
@@ -595,7 +602,7 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
 function legendRules(
   legendaries: Record<string, S.Legendary>,
   c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region>; species: Record<string, S.Species>; occByLocation: Record<string, S.Occurrence[]> },
-  checkWhen: (when: S.LessonCond[][], where: string, personal: boolean) => void,
+  checkWhen: (when: S.Cond[][], where: string, personal: boolean) => void,
   issues: Issues,
 ): void {
   const err = (m: string) => issues.errors.push(m);
@@ -633,7 +640,7 @@ function legendRules(
     const keepable = !c.species[l.speciesId]?.conservation.releaseOnly && (limit == null || l.lengthCm <= limit);
     if (l.story && keepable && (!l.story.keep || !l.story.kept)) err(`${where}: no words for keeping him`);
     if (l.story && !keepable && (l.story.keep || l.story.kept)) err(`${where}: words for keeping him, but his kind always goes back`);
-    const speaks = (when: S.LessonCond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>
+    const speaks = (when: S.Cond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>
       (x.type === 'count' && keys.includes(x.key)) || (x.type === 'legend' && x.id === l.id && stages.includes(x.stage))));
     // Landed, whatever became of him: one remark that holds either way, or one for each.
     const landedRemark = (rs: S.Remark[]) => (keepable ? ['kept', 'released'] : ['released']).every((fate) => rs.some((r) => r.when.some((g) => g.some((x) =>

@@ -7,11 +7,10 @@ import { LEGEND_HOLD_OFF, botReels, botSteers, simulateFight, startFight, stepFi
 import { minutesToSign } from '../src/sim/legends';
 import { makeRng } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
-import { type Ctx, addItem, catchCtx, cond, grantClue, keepFish, loseFish, recordCatch, releaseFish, rollBite, travel } from '../src/state/actions';
+import { type Ctx, addItem, catchCtx, grantClue, holds, keepFish, loseFish, recordCatch, releaseFish, rollBite, travel } from '../src/state/actions';
 import {
   hearOf, keepLegend, legendAbroad, legendHooked, legendRec, legendStage, legendTook, legendsLanded, releaseLegend, signOpen, witnessSign,
 } from '../src/state/legends';
-import { holds } from '../src/state/lessons';
 import { badges, donate, trophyWall, wingSpecies, wings } from '../src/state/museum';
 import { acceptQuest, buy, turnIn } from '../src/state/port';
 import { checkLetters } from '../src/state/talk';
@@ -121,9 +120,9 @@ describe('legendaries', () => {
 describe('biologist', () => {
   it('appears after the skiff and pays for tagged protected releases', () => {
     const s = newGame(6, NOW);
-    expect(cond(s, 'quest:alvarez-3')).toBe(false);
+    expect(holds({ type: 'quest', quest: 'alvarez-3', done: true }, s, ctx)).toBe(false);
     s.quests['alvarez-3'] = { state: 'done', progress: 0 };
-    expect(cond(s, 'quest:alvarez-3')).toBe(true);
+    expect(holds({ type: 'quest', quest: 'alvarez-3', done: true }, s, ctx)).toBe(true);
     s.locationId = 'the-cut';
     const tarpon = (len: number) => recordCatch(s, ctx, { kind: 'fish', speciesId: 'megalops-atlanticus', lengthCm: len, weightG: 20000, grade: 'average', percentile: 0.5, ratio: 0.5, outcome: 'fight', hookWindowS: 1 }, 'blue-edge', 'rod');
     releaseFish(s, ctx, tarpon(120));

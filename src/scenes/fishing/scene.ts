@@ -1,0 +1,820 @@
+/**
+ * The fishing interaction: one continuous touch. Drag to cast, wait or reel,
+ * tap to hook, hold and release to fight. Reads state and sends actions; every
+ * rule about what bites and who wins lives in sim/.
+ *
+ * This file is the scene itself: its state, the screen's geometry, the touch, and the line from the cast to the
+ * landing (casting, waiting, the bite, the fight, landing, losing), with the companion's lines. Its other parts
+ * are functions of the scene: swimmers.ts (fish to sight-cast to and animals passing), events.ts (water events and
+ * a legend's signs) and draw.ts (everything on the canvas). No other module writes the scene's state.
+ */
+import type { Legendary, Location, Sign, Taker, Zone } from '../../content/schema';
+import { vibrate } from '../../platform/audio';
+import { type FishBite, castRange, spoolOf, strikeRate } from '../../sim/catch';
+import { type World, rollTaker, takersFor } from '../../sim/events';
+import { type FightState, startFight, stepFight } from '../../sim/fight';
+import { legendsWithSigns } from '../../sim/legends';
+import { type Rng, clamp, lerp, makeRng, range } from '../../sim/rng';
+import { beginCast, catchCtx, isDark, landFish, landJunk, loseFish, rigOf, rigProblem, rollBite, stolenBait, sunAt, takenFish } from '../../state/actions';
+import { companionHere, companionLine, landCues } from '../../state/companions';
+import { legendHooked, legendTook, legendWitnessed } from '../../state/legends';
+import type { Light } from '../light';
+import { type Fit, IDENTITY } from '../fit';
+import { type G, type FishPhase, type FishingHost, type ShownEvent, type ShownSign, type Swimmer, type Ripple, type Drop, K, Y_NEAR, HANDS } from './types';
+import * as draw from './draw';
+import * as events from './events';
+import * as swim from './swimmers';
+
+export class Fishing {
+  phase: FishPhase = 'idle';
+  t = 0;
+  W = 1;
+  H = 1;
+  yFar: number;
+  zones: Zone[];
+  /** Where each zone's name tag was last drawn while idle, in screen fractions, for taps. */
+  zoneTags: { zoneId: string; x: number; y: number; w: number; h: number }[] = [];
+  private holding = false;
+  private pointerStart: { x: number; y: number; moved: boolean } | null = null;
+  private aim = { power: 0, angle: 0 };
+  cast = { x: 0.5, y: 0.6, d: 0.3, angle: 0, zoneId: '' };
+  floatPos = { x: 0.5, y: 0.6 };
+  flyT = 0;
+  flyDur = 0.7;
+  private wait = { left: 0, nibbles: 0, nibbleIn: 0, active: true, quietCasts: 0, nibbling: false };
+  bob = 0;
+  under = 0;
+  bite: FishBite | null = null;
+  windowLeft = 0;
+  fight: FightState | null = null;
+  private fightRng: Rng = makeRng(1);
+  lure = { d: 0, speed: 0, rate: 0, followed: false };
+  private pendingJunk: string | null = null;
+  private landT = 0;
+  private landFrom = { x: 0.5, y: 0.6 };
+  swimmers: Swimmer[] = [];
+  spawnIn = 2;
+  ambientIn = 40 + Math.random() * 60;
+  ripples: Ripple[] = [];
+  drops: Drop[] = [];
+  fx: Rng = makeRng((Math.random() * 2 ** 32) >>> 0);
+  hooked: Swimmer | null = null;
+  jumpT = 0;
+  flash = 0;
+  hint = '';
+  hintT = 0;
+  private rodWhip = 0;
+  /** What the fish finder shows under each zone, refreshed every few seconds. */
+  finder: { at: number; text: Record<string, string> } = { at: -99, text: {} };
+  /** Water events on show (spec section 11.1), and seconds until each one here shows next. */
+  events: ShownEvent[] = [];
+  eventNext: Record<string, number> = {};
+  worldAt: { t: number; w: World | null } = { t: -99, w: null };
+  /** The thumb's sideways slide while it holds a fish, -1..1, and where it went down. */
+  private steer = 0;
+  private steerFrom = 0;
+  /** Predators that may take the fish now on the line, and the one that just did, for drawing. */
+  private takers: Taker[] = [];
+  taken: { x: number; y: number; t: number; shape: string; len: number; dir: number } | null = null;
+  /** The companion: seconds since their last line, the last few said, and how long the line has sat quiet. */
+  private talk = { since: 30, recent: [] as string[], quiet: 0, arrived: false };
+  /** Legends with signs in this water, the signs that can show for this player now, and the ones on show. */
+  legends: Legendary[];
+  openSigns: { leg: Legendary; sign: Sign }[] = [];
+  signsAt = -99;
+  shownSigns: ShownSign[] = [];
+  /** A legend following the lure in: he comes up behind it, looks, and turns away. */
+  follow: { leg: Legendary; sign: Sign; t: number; dir: number } | null = null;
+  /** A legend on the line (spec 12.4): the light and the sound change, and his name goes across the water at his first jump. */
+  duel: { leg: Legendary; t: number; named: number; phaseIx: number; first: string | null } | null = null;
+  duelFade = 0;
+  /** Marks on zone tags: one where a legend is known to live, two when everything known of him holds now. */
+  marks: { at: number; byZone: Record<string, number> } = { at: -99, byZone: {} };
+  /** How the scene art sits on this screen, for scene data in image coordinates. */
+  fit: Fit = IDENTITY;
+
+  constructor(readonly loc: Location, horizon: number, readonly host: FishingHost) {
+    this.yFar = horizon + 0.018;
+    this.zones = loc.zones.filter((z) => z.cast).sort((a, b) => a.minCastRange - b.minCastRange);
+    this.legends = legendsWithSigns(host.store.content.legendaries, loc.id);
+  }
+
+  // ---------- geometry ----------
+
+  /** The horizon moves when the screen changes shape or the scene art loads; the fit places scene data. */
+  setHorizon(horizon: number, fit?: Fit): void {
+    this.yFar = horizon + 0.018;
+    if (fit) this.fit = fit;
+  }
+
+  /** Screen y (0..1) for a cast distance (0..1). Far water is compressed toward the horizon. */
+  yOf(d: number): number {
+    const f = (1 - 1 / (1 + K * d)) / (1 - 1 / (1 + K));
+    return Y_NEAR - (Y_NEAR - this.yFar) * f;
+  }
+
+  private dOf(y: number): number {
+    const f = clamp((Y_NEAR - y) / (Y_NEAR - this.yFar), 0, 0.999);
+    const inner = 1 - f * (1 - 1 / (1 + K));
+    return clamp((1 / inner - 1) / K, 0, 1);
+  }
+
+  scaleAt(y: number): number {
+    return lerp(0.42, 1, clamp((y - this.yFar) / (Y_NEAR - this.yFar), 0, 1));
+  }
+
+  zoneAt(d: number): Zone {
+    let z = this.zones[0];
+    for (const c of this.zones) if (d >= c.minCastRange) z = c;
+    return z;
+  }
+
+  rodTip(): { x: number; y: number } {
+    let x = 0.6;
+    let y = 0.735;
+    if (this.phase === 'aiming') {
+      x += 0.1 * this.aim.power + 0.05 * Math.sin(this.aim.angle);
+      y += 0.07 * this.aim.power;
+    }
+    x -= 0.09 * this.rodWhip;
+    y -= 0.03 * this.rodWhip;
+    if (this.phase === 'fight' && this.fight) {
+      const f = this.fishPos();
+      const pull = clamp(this.fight.tension, 0, 1.2);
+      x += (f.x - x) * 0.16 * pull;
+      y += (f.y - y) * 0.12 * pull + 0.02 * pull;
+    }
+    if (this.phase === 'bite') y += 0.012;
+    return { x, y };
+  }
+
+  fishPos(): { x: number; y: number } {
+    const f = this.fight;
+    if (!f) return this.floatPos;
+    const d = clamp(f.dist * 1.05, 0.015, 0.98);
+    return { x: clamp(0.5 + f.side * 0.34 * (0.35 + 0.65 * f.dist), 0.06, 0.94), y: this.yOf(d) };
+  }
+
+  // ---------- input ----------
+
+  rig() {
+    return rigOf(this.host.store.state, this.host.store.content);
+  }
+
+  dark(): boolean {
+    return isDark(this.host.store.state, this.host.store.ctx());
+  }
+
+  pointerDown(px: number, py: number): void {
+    this.holding = true;
+    this.pointerStart = { x: px, y: py, moved: false };
+    switch (this.phase) {
+      case 'idle': {
+        // A tap may be a look at a silhouette; a drag is a cast. Decide on move or release.
+        break;
+      }
+      case 'waiting':
+        if (this.wait.nibbling) {
+          // Struck at a nibble: the fish lets go, but usually comes back.
+          this.host.toast('Too soon. Wait for the float to go under.', '⏳', 'warn');
+          this.wait.nibbling = false;
+          this.wait.left = range(this.fx, 2.5, 6);
+          this.host.audio.play('warn');
+        } else this.reelIn();
+        break;
+      case 'bite':
+        this.strike();
+        break;
+      case 'fight':
+        // The thumb that holds to reel also steers: where it went down is the middle.
+        this.steerFrom = px;
+        this.steer = 0;
+        break;
+      case 'retrieve':
+        break;
+    }
+  }
+
+  pointerMove(px: number, py: number): void {
+    const s = this.pointerStart;
+    if (!s) return;
+    const dx = s.x - px;
+    const dy = s.y - py;
+    const len = Math.hypot(dx, dy);
+    if (len > 14) s.moved = true;
+    if (this.phase === 'fight' && this.holding) this.steer = clamp((px - this.steerFrom) / (this.W * 0.16), -1, 1);
+    if (this.phase === 'idle' && s.moved) {
+      const problem = rigProblem(this.host.store.state, this.host.store.content);
+      if (problem) {
+        this.host.toast(problem, '🎣', 'warn');
+        this.pointerStart = null;
+        this.holding = false;
+        return;
+      }
+      this.setPhase('aiming');
+    }
+    if (this.phase === 'aiming') {
+      // Slingshot: pull back and the cast goes the other way. Dragging forward also works.
+      const up = dy < 0 ? { x: dx, y: dy } : { x: -dx, y: -dy };
+      this.aim.power = clamp((len - 14) / (this.H * 0.24), 0, 1);
+      this.aim.angle = clamp(Math.atan2(up.x, -up.y), -0.95, 0.95);
+    }
+  }
+
+  pointerUp(px: number, py: number): void {
+    const s = this.pointerStart;
+    this.holding = false;
+    this.steer = 0;
+    this.pointerStart = null;
+    if (this.phase === 'aiming') {
+      if (this.aim.power < 0.07) this.setPhase('idle');
+      else this.releaseCast();
+      return;
+    }
+    if (this.phase === 'idle' && s && !s.moved) {
+      const tag = this.tagAt(px / this.W, py / this.H);
+      if (tag) this.host.askGuide?.(tag);
+      else swim.lookAt(this, px / this.W, py / this.H);
+    }
+  }
+
+  /** The zone whose name tag is under a tap, if any. */
+  private tagAt(x: number, y: number): string | null {
+    const pad = 0.012;
+    const t = this.zoneTags.find((r) => x >= r.x - pad && x <= r.x + r.w + pad && y >= r.y - pad && y <= r.y + r.h + pad);
+    return t?.zoneId ?? null;
+  }
+
+  cancelPointer(): void {
+    this.holding = false;
+    this.steer = 0;
+    this.pointerStart = null;
+    if (this.phase === 'aiming') this.setPhase('idle');
+  }
+
+  // ---------- casting ----------
+
+  target(): { x: number; y: number; d: number; reach: number } {
+    const rig = this.rig();
+    let reach = rig ? castRange(rig) : 0.4;
+    if (this.dark() && this.zones[1]) reach = Math.min(reach, this.zones[1].minCastRange - 0.02);
+    const d = Math.max(0.05, this.aim.power * reach);
+    const y = this.yOf(d);
+    const x = clamp(HANDS.x + Math.tan(this.aim.angle) * (HANDS.y - y) * (this.H / this.W), 0.05, 0.95);
+    return { x, y, d, reach };
+  }
+
+  private releaseCast(): void {
+    const rig = this.rig();
+    if (!rig) return this.setPhase('idle');
+    const acc = rig.rod.rod?.accuracy ?? 0.5;
+    // Better rods wobble less.
+    this.aim.angle += (this.fx.next() - 0.5) * (1 - acc) * 0.3;
+    this.aim.power = clamp(this.aim.power * (1 + (this.fx.next() - 0.5) * (1 - acc) * 0.24), 0.05, 1);
+    const tg = this.target();
+    this.cast = { x: tg.x, y: tg.y, d: tg.d, angle: this.aim.angle, zoneId: this.zoneAt(tg.d).id };
+    this.flyT = 0;
+    this.flyDur = 0.5 + 0.35 * tg.d;
+    this.rodWhip = 1;
+    this.bite = null;
+    this.hooked = null;
+    this.takers = [];
+    this.pendingJunk = null;
+    this.under = 0;
+    this.host.audio.play('cast');
+    this.setPhase('flying');
+  }
+
+  private landed(): void {
+    const { store, audio } = this.host;
+    this.floatPos = { x: this.cast.x, y: this.cast.y };
+    audio.play('plop');
+    this.ripples.push({ x: this.cast.x, y: this.cast.y, age: 0, life: 1.2, size: 0.07 });
+    this.splash(this.cast.x, this.cast.y, 6, 0.5);
+    const ev = events.eventAt(this, this.cast.x, this.cast.y);
+    const plan = store.act(beginCast, this.cast.zoneId, this.aim.power, ev?.def.boost);
+    if (!plan) return this.setPhase('idle');
+    if (this.aim.power >= 0.92) this.speak(['cast:long']);
+    const rig = this.rig();
+    if (rig?.method === 'lure') {
+      const c = catchCtx(store.state, store.ctx(), this.cast.zoneId, 'lure');
+      if (c) c.boost = ev?.def.boost;
+      this.lure = { d: this.cast.d, speed: 0, rate: c ? strikeRate(c) : 0, followed: false };
+      this.setPhase('retrieve');
+      this.say('Hold to retrieve. Pulse to slow it down.', 4);
+    } else {
+      this.wait = { left: plan.waitS, nibbles: plan.nibbles, nibbleIn: 0, active: plan.active, quietCasts: this.wait.quietCasts, nibbling: false };
+      this.setPhase('waiting');
+    }
+    swim.spookOrAttract(this);
+  }
+
+  private reelIn(): void {
+    if (this.phase === 'reelin') return;
+    this.landFrom = { ...this.floatPos };
+    this.landT = 0;
+    this.host.audio.play('tap');
+    this.setPhase('reelin');
+  }
+
+  // ---------- bites ----------
+
+  private doBite(): void {
+    const { store, audio } = this.host;
+    const bite = store.act(rollBite, this.cast.zoneId, events.eventAt(this, this.floatPos.x, this.floatPos.y)?.def.boost);
+    this.wait.nibbling = false;
+    switch (bite.kind) {
+      case 'none':
+        this.wait.quietCasts++;
+        if (this.wait.quietCasts === 2 || this.wait.quietCasts % 6 === 0) {
+          this.host.toast('Not a touch. Wrong bait, wrong hour or wrong water.', '🌊');
+        }
+        this.wait.left = range(this.fx, 10, 18);
+        this.wait.nibbles = 0;
+        break;
+      case 'nibble':
+        this.host.toast('Something heavy mouthed the bait and moved on.', '👀');
+        this.again();
+        break;
+      case 'stolen':
+        store.run(stolenBait);
+        if (this.rig()?.bait) this.again();
+        else this.reelIn();
+        break;
+      case 'junk':
+        this.pendingJunk = bite.itemId;
+        this.under = 0.6;
+        this.host.toast('Something heavy. Not pulling back.', '🪢');
+        this.reelIn();
+        break;
+      case 'fish':
+        this.bite = bite;
+        this.windowLeft = bite.hookWindowS;
+        this.under = 1;
+        this.flash = 1;
+        this.wait.quietCasts = 0;
+        audio.play('bite');
+        vibrate(40, store.state.settings.haptics);
+        this.splash(this.floatPos.x, this.floatPos.y, 5, 0.4);
+        this.ripples.push({ x: this.floatPos.x, y: this.floatPos.y, age: 0, life: 0.8, size: 0.09 });
+        this.setPhase('bite');
+        break;
+    }
+  }
+
+  private again(): void {
+    this.wait.left = range(this.fx, 4, 10);
+    this.wait.nibbles = Math.floor(range(this.fx, 1, 3.99));
+    this.under = 0;
+    if (this.phase !== 'waiting') this.setPhase('waiting');
+  }
+
+  strike(): void {
+    const bite = this.bite;
+    if (!bite) return;
+    this.host.audio.play('hook');
+    vibrate([20, 30, 20], this.host.store.state.settings.haptics);
+    this.beginFightOrLand(bite, this.cast.d);
+  }
+
+  private beginFightOrLand(bite: FishBite, d: number): void {
+    const { store } = this.host;
+    // A barracuda or a shark hunting here may take the fish on its way in (spec section 11.4).
+    const sun = sunAt(store.ctx(), this.loc.id);
+    this.takers = takersFor(this.loc, this.cast.zoneId, sun.phase, bite.lengthCm, bite.speciesId, events.world(this));
+    if (bite.outcome === 'auto') {
+      this.landFrom = { ...this.floatPos };
+      this.landT = 0;
+      this.setPhase('landing');
+      return;
+    }
+    const species = store.content.species[bite.speciesId];
+    const rig = this.rig();
+    const reach = rig ? castRange(rig) : 0.5;
+    this.fightRng = makeRng((store.state.rng ^ 0x9e3779b9) >>> 0);
+    const leg = bite.legendaryId ? store.content.legendaries[bite.legendaryId] : null;
+    const zone = this.zones.find((z) => z.id === this.cast.zoneId);
+    this.fight = startFight({
+      species, ratio: bite.ratio, startDist: clamp(d / Math.max(0.3, reach), 0, 1), greenBonus: rig?.reel?.reel?.greenBonus ?? 0,
+      capacity: rig ? spoolOf(rig) : 1, staminaMult: leg?.fight?.staminaMult, structure: zone?.structure, phases: leg?.fight?.phases,
+    }, this.fightRng);
+    this.steer = 0;
+    this.steerFrom = this.holding && this.pointerStart ? this.pointerStart.x : this.W / 2;
+    if (leg?.tier === 'named') {
+      // A named fish: the one in the story, on the line, and an ordinary fight.
+      store.act(legendHooked, leg.id);
+      this.host.toast(`${leg.name}, on my line!`, '✨', 'good');
+      this.speak([`legend:${leg.id}`], 'always');
+    } else if (leg) {
+      store.act(legendHooked, leg.id);
+      // His first stage is said once the toast naming him has gone.
+      this.duel = { leg, t: 0, named: -1, phaseIx: 0, first: leg.fight?.phases?.[0]?.say ?? null };
+      this.host.audio.legend(true);
+      this.host.toast(`This is no ordinary fish. ${leg.name}?`, '✨', 'good');
+      this.speak([`legend:${leg.id}`, 'legend'], 'always');
+    }
+    // Start the fish where the float was.
+    this.fight.dist = clamp(d / 1.05, 0.2, 0.9);
+    this.fight.side = clamp((this.floatPos.x - 0.5) / (0.34 * (0.35 + 0.65 * this.fight.dist)), -1, 1);
+    this.setPhase('fight');
+    // The first few fish that run for cover: say how to turn them.
+    const hinted = store.state.counts.coverHint ?? 0;
+    if (leg?.fight?.phases?.length) this.hintT = 0;
+    else if (this.fight.cover && bite.outcome !== 'overmatched' && hinted < 3) {
+      store.act((st) => { st.counts.coverHint = hinted + 1; });
+      this.say(`It wants the ${zone?.structure?.kind ?? 'cover'}. Slide your thumb the other way to turn it.`, 5);
+    } else this.say(bite.tooBig ? 'It is far too big for this hook…' : bite.outcome === 'overmatched' ? 'It is far too strong…' : 'Hold to reel. Let go when the line runs red.', 4);
+  }
+
+  private missed(): void {
+    const { store } = this.host;
+    if (!this.bite) {
+      // Nothing was on: never leave the line stuck waiting for a strike.
+      this.setPhase('idle');
+      return;
+    }
+    store.run(loseFish, this.bite, this.cast.zoneId, 'missed');
+    this.speak(['bite:missed']);
+    this.bite = null;
+    this.under = 0;
+    if (this.hooked) {
+      this.hooked.state = 'flee';
+      this.swimmers.push(this.hooked);
+      this.hooked = null;
+    }
+    if (this.rig()?.bait) this.again();
+    else this.reelIn();
+  }
+
+  private finishFight(): void {
+    const { store, audio } = this.host;
+    const f = this.fight;
+    const bite = this.bite;
+    if (!f || !bite) return;
+    audio.reel(0);
+    if (f.outcome === 'landed') {
+      this.endDuel();
+      this.landFrom = this.fishPos();
+      this.landT = 0.6;
+      this.fight = null;
+      this.setPhase('landing');
+      return;
+    }
+    const reason = f.outcome === 'snapped' ? 'snapped' : f.outcome === 'spooled' ? 'spooled' : f.outcome === 'cut' ? 'cut' : 'pulled';
+    audio.play(reason === 'pulled' ? 'warn' : 'snap');
+    vibrate(reason === 'pulled' ? 60 : [80, 40, 120], store.state.settings.haptics);
+    const p = this.fishPos();
+    this.splash(p.x, p.y, 14, 1);
+    store.run(loseFish, bite, this.cast.zoneId, reason);
+    this.speak(bite.legendaryId ? [`lost:${bite.legendaryId}`, `lost:${reason}`, 'lost'] : [`lost:${reason}`, 'lost'], bite.legendaryId ? 'always' : true);
+    this.endDuel();
+    this.fight = null;
+    this.bite = null;
+    this.hooked = null;
+    this.setPhase('idle');
+  }
+
+  /** A predator took the fish on the line: a lunge, a swirl, and the front half comes back. A legend's take is a sign of him. */
+  private takeFish(t: Taker | { leg: Legendary; sign: Sign }): void {
+    const { store, audio } = this.host;
+    const bite = this.bite;
+    if (!bite) return;
+    const p = this.phase === 'fight' ? this.fishPos() : { ...this.floatPos };
+    const leg = 'leg' in t ? t.leg : null;
+    const sp = store.content.species[leg ? leg.speciesId : (t as Taker).speciesId];
+    const len = clamp((leg ? leg.lengthCm : sp.lengthCm.common) * 0.003 * this.scaleAt(p.y), 0.08, 0.6);
+    this.taken = { x: p.x, y: p.y, t: 0, shape: sp.silhouette, len, dir: this.fx.next() < 0.5 ? -1 : 1 };
+    audio.reel(0);
+    audio.play('snap');
+    vibrate([60, 30, 90], store.state.settings.haptics);
+    this.splash(p.x, p.y, 22, 1.4);
+    this.ripples.push({ x: p.x, y: p.y, age: 0, life: 1.4, size: 0.12 });
+    if (leg) store.run(legendTook, bite, this.cast.zoneId, leg.id, (t as { sign: Sign }).sign.id);
+    else store.run(takenFish, bite, this.cast.zoneId, (t as Taker).speciesId);
+    this.speak(['taken', 'lost'], true);
+    this.fight = null;
+    this.bite = null;
+    this.hooked = null;
+    this.takers = [];
+    this.landFrom = p;
+    this.landT = 0;
+    this.setPhase('reelin');
+  }
+
+  // ---------- legends ----------
+
+  /** He is off the line, landed or lost: the light and the sea come back. */
+  private endDuel(): void {
+    if (!this.duel) return;
+    this.duel = null;
+    this.host.audio.legend(false);
+  }
+
+  // ---------- the companion ----------
+
+  /**
+   * A line from whoever is fishing beside the player, for the first cue they have words for. At most one every
+   * forty seconds; `force` for the moments that matter (arriving, a trophy or record, a loss, a legend).
+   */
+  private companionLine(cues: string[], force: boolean | 'always' = false): { personId: string; text: string } | null {
+    const { store } = this.host;
+    // One line every forty seconds; the moments that matter may come sooner, but never on top of the last. A legend
+    // hooked, landed or lost is always worth a word.
+    if (force !== 'always' && this.talk.since < (force ? 12 : 40)) return null;
+    const c = companionHere(store.state, store.ctx(), this.cast.zoneId || undefined);
+    if (!c) return null;
+    const text = companionLine(c, cues, this.talk.recent, this.fx);
+    if (!text) return null;
+    this.talk.since = 0;
+    this.talk.recent = [...this.talk.recent.slice(-6), text];
+    return { personId: c.personId, text };
+  }
+
+  speak(cues: string[], force: boolean | 'always' = false): void {
+    const line = this.companionLine(cues, force);
+    if (line) this.host.companionSay?.(line.personId, line.text);
+  }
+
+  private finishLanding(): void {
+    const { store, audio } = this.host;
+    const bite = this.bite;
+    this.bite = null;
+    this.hooked = null;
+    if (!bite) return this.setPhase('idle');
+    const reveal = store.act(landFish, bite, this.cast.zoneId);
+    const big = !!reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record';
+    const leg = reveal.legendaryId ? store.content.legendaries[reveal.legendaryId] : null;
+    const cues = landCues(reveal.speciesId, reveal.grade, reveal.isNew);
+    const said = this.companionLine(leg ? [`land:${leg.id}`, ...(leg.tier === 'legend' ? ['legend'] : []), ...cues] : cues, leg ? 'always' : big);
+    if (said) reveal.companion = said;
+    // Someone was there when he came in: what they said on the card need not be said again in town.
+    if (said && leg) store.act(legendWitnessed, leg.id, said.personId);
+    audio.play(reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record' ? 'trophy' : reveal.isNew ? 'new' : 'catch');
+    vibrate(reveal.isNew ? [30, 40, 30, 40, 60] : 30, store.state.settings.haptics);
+    this.setPhase('reveal');
+    this.host.showReveal(reveal);
+  }
+
+  /** The UI has dealt with the reveal card. */
+  afterReveal(): void {
+    if (this.phase === 'reveal') this.setPhase('idle');
+  }
+
+  /** Leaving the scene or opening a menu mid-cast: quietly wind in. */
+  reset(): void {
+    this.host.audio.reel(0);
+    this.endDuel();
+    this.follow = null;
+    this.takers = [];
+    this.steer = 0;
+    this.fight = null;
+    this.bite = null;
+    this.hooked = null;
+    this.pendingJunk = null;
+    this.holding = false;
+    this.pointerStart = null;
+    if (this.phase !== 'reveal') this.setPhase('idle');
+  }
+
+  get busy(): boolean {
+    return this.phase !== 'idle' && this.phase !== 'aiming';
+  }
+
+  setPhase(p: FishPhase): void {
+    if (this.phase === p) return;
+    this.phase = p;
+    this.host.onPhase(p);
+  }
+
+  private say(text: string, seconds: number): void {
+    this.hint = text;
+    this.hintT = seconds;
+  }
+
+  /** Where the lure is on the screen: how far it has come in, along the line of the cast. */
+  lurePos(): { x: number; y: number } {
+    const y = this.yOf(this.lure.d);
+    return { x: clamp(HANDS.x + Math.tan(this.cast.angle) * (HANDS.y - y) * (this.H / this.W), 0.05, 0.95), y };
+  }
+
+  // ---------- update ----------
+
+  update(dt: number, W: number, H: number): void {
+    this.W = W;
+    this.H = H;
+    this.t += dt;
+    const { store, audio } = this.host;
+    const b = store.content.balance;
+    this.rodWhip = Math.max(0, this.rodWhip - dt * 3);
+    this.flash = Math.max(0, this.flash - dt * 2.2);
+    this.hintT = Math.max(0, this.hintT - dt);
+    this.bob += dt;
+    for (const r of this.ripples) r.age += dt;
+    this.ripples = this.ripples.filter((r) => r.age < r.life);
+    for (const d of this.drops) {
+      d.age += dt;
+      d.vy += 1.6 * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+    }
+    this.drops = this.drops.filter((d) => d.age < 0.7);
+    swim.updateSwimmers(this, dt);
+    events.updateEvents(this, dt);
+    events.updateSigns(this, dt);
+    this.duelFade += ((this.duel ? 1 : 0) - this.duelFade) * clamp(dt * (this.duel ? 0.7 : 1.2), 0, 1);
+    if (this.duel) {
+      this.duel.t += dt;
+      if (this.duel.named >= 0) this.duel.named += dt;
+      if (this.duel.first && this.duel.t > 3.4) {
+        this.say(this.duel.first, 4);
+        this.duel.first = null;
+      }
+    }
+    if (this.taken) {
+      this.taken.t += dt;
+      if (this.taken.t > 1.3) this.taken = null;
+    }
+    this.talk.since += dt;
+    if (!this.talk.arrived && this.t > 2.5) {
+      this.talk.arrived = true;
+      this.speak(['arrive'], true);
+    }
+    if (this.phase === 'waiting') {
+      this.talk.quiet += dt;
+      if (this.talk.quiet > 28) {
+        this.talk.quiet = 0;
+        this.speak(['wait']);
+      }
+    } else if (this.phase !== 'idle') this.talk.quiet = 0;
+
+    switch (this.phase) {
+      case 'flying':
+        this.flyT += dt;
+        if (this.flyT >= this.flyDur) this.landed();
+        break;
+      case 'waiting': {
+        const w = this.wait;
+        if (this.swimmers.length) swim.noticeCheck(this, 2.6, 0.75);
+        if (this.swimmers.some((s) => s.state === 'approach')) break; // a fish is coming; hold the blind bite
+        if (!w.nibbling) {
+          w.left -= dt;
+          if (w.left <= 0) {
+            if (w.nibbles > 0 && w.active) {
+              w.nibbling = true;
+              w.nibbleIn = 0.1;
+            } else this.doBite();
+          }
+        } else {
+          w.nibbleIn -= dt;
+          if (w.nibbleIn <= 0) {
+            if (w.nibbles > 0) {
+              w.nibbles--;
+              w.nibbleIn = range(this.fx, 0.45, 1.05);
+              this.under = 0.35;
+              audio.play('nibble');
+              vibrate(8, store.state.settings.haptics);
+              this.ripples.push({ x: this.floatPos.x, y: this.floatPos.y, age: 0, life: 0.6, size: 0.035 });
+            } else this.doBite();
+          }
+        }
+        this.under = Math.max(0, this.under - dt * 1.6);
+        break;
+      }
+      case 'bite':
+        this.windowLeft -= dt;
+        if (this.windowLeft <= 0) this.missed();
+        break;
+      case 'retrieve': {
+        const l = this.lure;
+        const lure = this.rig()?.lure?.lure;
+        l.speed += ((this.holding ? 1 : 0) - l.speed) * clamp(dt * 2.4, 0, 1);
+        l.d -= l.speed * 0.115 * dt;
+        audio.reel(this.holding ? 0.4 + 0.6 * l.speed : 0, 0);
+        const pos = this.lurePos();
+        this.floatPos = pos;
+        if (l.speed > 0.15 && this.fx.next() < dt * 4) this.ripples.push({ x: pos.x, y: pos.y, age: 0, life: 0.5, size: 0.025 });
+        const inBand = !!lure && l.speed >= lure.speedBand[0] && l.speed <= lure.speedBand[1];
+        events.updateFollow(this, dt, l.d);
+        if (this.follow) {
+          // he is behind the lure: nothing else comes near it
+        } else if (inBand) {
+          if (this.swimmers.length) swim.noticeCheck(this, 3, 0.9);
+          if (!this.swimmers.some((s) => s.state === 'approach') && this.fx.next() < l.rate * dt) {
+            const bite = store.act(rollBite, this.zoneAt(l.d).id, events.eventAt(this, pos.x, pos.y)?.def.boost);
+            if (bite.kind === 'fish') {
+              this.bite = bite;
+              this.cast.zoneId = this.zoneAt(l.d).id;
+              audio.play('bite');
+              this.splash(pos.x, pos.y, 10, 0.8);
+              audio.reel(0);
+              this.strike();
+              break;
+            } else if (bite.kind === 'junk') {
+              this.pendingJunk = bite.itemId;
+              audio.reel(0);
+              this.reelIn();
+              break;
+            }
+          }
+        } else if (!l.followed && l.rate > 0 && l.speed > 0.2 && l.d < this.cast.d * 0.6 && this.fx.next() < dt * 0.25) {
+          l.followed = true;
+          this.host.toast(l.speed > (lure?.speedBand[1] ?? 1) ? 'A shape followed, then fell behind. Too fast?' : 'A shape followed, then lost interest. Too slow?', '👀');
+        }
+        if (l.d <= 0.035) {
+          audio.reel(0);
+          this.setPhase('idle');
+        }
+        break;
+      }
+      case 'fight': {
+        const f = this.fight;
+        if (!f) break;
+        const wasJumping = f.jumping;
+        const steps = Math.max(1, Math.round(dt / (1 / 120)));
+        for (let i = 0; i < steps && f.outcome === 'fighting'; i++) stepFight(f, this.holding, dt / steps, this.fightRng, b, this.holding ? this.steer : 0);
+        const taker = f.outcome === 'fighting' ? rollTaker(this.takers, dt, this.fx) ?? events.legendTake(this, dt) : null;
+        if (taker) {
+          this.takeFish(taker);
+          break;
+        }
+        audio.reel(this.holding ? 0.5 : 0, clamp(f.tension, 0, 1));
+        const p = this.fishPos();
+        this.floatPos = p;
+        if (this.duel && f.phaseIx !== this.duel.phaseIx) {
+          this.duel.phaseIx = f.phaseIx;
+          const say = f.phases?.[f.phaseIx]?.say;
+          if (say) this.say(say, 4);
+          this.splash(p.x, p.y, 12, 1);
+        }
+        if (this.duel && f.jumping && !wasJumping && this.duel.named < 0) this.duel.named = 0;
+        if (f.jumping && !wasJumping) {
+          this.jumpT = 0.001;
+          audio.play('jump');
+          this.splash(p.x, p.y, 16, 1.2);
+          vibrate(30, store.state.settings.haptics);
+        }
+        if (this.jumpT > 0) {
+          this.jumpT += dt;
+          if (this.jumpT > 0.75) {
+            this.jumpT = 0;
+            this.splash(p.x, p.y, 12, 1);
+          }
+        }
+        if (f.surge > 1 && this.fx.next() < dt * 10) this.splash(p.x, p.y, 2, 0.6);
+        if (this.fx.next() < dt * 3) this.ripples.push({ x: p.x, y: p.y, age: 0, life: 0.7, size: 0.04 });
+        if (f.tension > b.fight.redAt && this.fx.next() < dt * 8) vibrate(12, store.state.settings.haptics);
+        if (f.outcome !== 'fighting') this.finishFight();
+        break;
+      }
+      case 'landing': {
+        this.landT += dt;
+        const taker = this.bite && !this.bite.legendaryId ? rollTaker(this.takers, dt, this.fx) : null;
+        if (taker) {
+          this.takeFish(taker);
+          break;
+        }
+        const k = clamp(this.landT / b.fight.autoLandS, 0, 1);
+        this.floatPos = { x: lerp(this.landFrom.x, HANDS.x, k), y: lerp(this.landFrom.y, Y_NEAR + 0.02, k) };
+        audio.reel(0.9, 0.2);
+        if (this.fx.next() < dt * 12) this.splash(this.floatPos.x, this.floatPos.y, 2, 0.5);
+        if (k >= 1) {
+          audio.reel(0);
+          this.finishLanding();
+        }
+        break;
+      }
+      case 'reelin': {
+        this.landT += dt;
+        const k = clamp(this.landT / 0.55, 0, 1);
+        this.floatPos = { x: lerp(this.landFrom.x, HANDS.x, k), y: lerp(this.landFrom.y, Y_NEAR + 0.02, k) };
+        if (k >= 1) {
+          const junk = this.pendingJunk;
+          this.pendingJunk = null;
+          this.setPhase('idle');
+          if (junk) store.run(landJunk, junk);
+        }
+        break;
+      }
+    }
+  }
+
+  splash(x: number, y: number, n: number, power: number): void {
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI * this.fx.next();
+      const v = (0.08 + 0.22 * this.fx.next()) * power;
+      this.drops.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.2, age: 0 });
+    }
+  }
+
+  // ---------- drawing ----------
+
+  /** Drawn by draw.ts: the water and what is in it. */
+  drawWater(g: G, L: Light): void {
+    draw.drawWater(this, g, L);
+  }
+
+  /** Drawn by draw.ts: the rod, the line and what is over the water. */
+  drawOver(g: G, L: Light): void {
+    draw.drawOver(this, g, L);
+  }
+}

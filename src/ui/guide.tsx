@@ -405,7 +405,7 @@ export function JournalPanel({ onClose }: { onClose(): void }) {
   const f = FILTERS.find((x) => x.id === filter)!;
   const loc = c.locations[s.locationId];
   const deviceTz = store.ctx().deviceTz;
-  const goal = nextGoal(s, c);
+  const goal = nextGoal(s, store.ctx());
   const entries = filter === 'know' ? [] : [...s.journal].reverse().filter((e) => f.test(e.kind, !!e.pinned) && (!hereOnly || e.locationId === s.locationId));
   const shown = FILTERS.filter((x) => x.id !== 'know' || s.lessons.length > 0);
   return (

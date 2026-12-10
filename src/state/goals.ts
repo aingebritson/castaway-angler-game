@@ -4,7 +4,7 @@
  */
 import { goalCount } from './port';
 import type { Content } from '../content/assemble';
-import { fishKinds, has, raftStatus } from './actions';
+import { type Ctx, fishKinds, has, raftStatus } from './actions';
 import { nextLesson } from './lessons';
 import { sourceOf } from './sources';
 import { recipeView, craftCheck } from '../sim/world';
@@ -75,7 +75,8 @@ function portGoal(s: GameState, content: Content): Goal | null {
   return open ? { text: 'Someone in town may have another errand.', where: port.id, key: 'errand', nudge: null } : null;
 }
 
-export function nextGoal(s: GameState, content: Content): Goal | null {
+export function nextGoal(s: GameState, ctx: Ctx): Goal | null {
+  const { content } = ctx;
   if (s.flags.launched) return portGoal(s, content);
   const caught = fishKinds(s, content);
   // The walkthrough says these itself; only someone who skipped it needs telling.
@@ -85,7 +86,7 @@ export function nextGoal(s: GameState, content: Content): Goal | null {
     return { text: 'Bait first. The wet sand at the water’s edge is alive with sand fleas.', where: 'beach', hs: 'swash', key: 'bait', nudge: early };
   }
   if (s.stats.catches === 0) return { text: 'The rocks at the point look fishy. Drag back and let go to cast.', where: 'rocky-point', key: 'first-cast', nudge: early };
-  const made = madeNext(s, content);
+  const made = madeNext(s, ctx);
   if (made) return made;
   const raft = raftStatus(s);
   const lesson = nextLesson(s, content);
@@ -114,7 +115,8 @@ export function worthMaking(s: GameState, content: Content, itemId: string): boo
  * what is still missing and where it is, oldest idea first so tools come
  * before the things they make.
  */
-function madeNext(s: GameState, content: Content): Goal | null {
+function madeNext(s: GameState, ctx: Ctx): Goal | null {
+  const { content } = ctx;
   for (const id of s.recipesKnown) {
     const r = content.recipes[id];
     if (!r || r.tier >= 3 || recipeView(r, s.recipesKnown) !== 'known') continue;
@@ -138,13 +140,13 @@ function madeNext(s: GameState, content: Content): Goal | null {
       const subCheck = craftCheck(sub, s.inventory);
       if (subCheck.ok) return { text: `A ${name} needs ${item.name.toLowerCase()}. I can make that at the workbench.`, where: 'camp', hs: 'workbench', key: `ready:${sub.id}`, nudge: 'now' };
       const sm = subCheck.missing[0];
-      const ssrc = sourceOf(content, sm.item, s);
+      const ssrc = sourceOf(ctx, sm.item, s);
       return {
         text: `A ${name} needs ${item.name.toLowerCase()}, and for that I need ${content.items[sm.item].name.toLowerCase()}: ${ssrc ? content.locations[ssrc.locationId].name : 'somewhere'}.`,
         where: ssrc?.locationId, hs: ssrc?.hotspotId, key: `make:${id}:${sm.item}`, nudge: 'arrive',
       };
     }
-    const src = sourceOf(content, m.item, s);
+    const src = sourceOf(ctx, m.item, s);
     const place = src ? content.locations[src.locationId].name : 'somewhere on the island';
     return { text: `I know how to make a ${name} now. Still need ${need} ${need > 1 ? plural(item.name) : item.name.toLowerCase()}: ${place}.`, where: src?.locationId, hs: src?.hotspotId, key: `make:${id}:${m.item}`, nudge: 'arrive' };
   }

@@ -13,6 +13,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | Entry | Later | What changed |
 | --- | --- | --- |
 | 2 | 35 to 43, 78, 106 | Every source reference has since been checked against its source |
+| 5 | 126 | One placeholder for every place, in place of the painters |
 | 18 | 91, 105 | Gear prices are set by the gear ladder, from the simulator |
 | 19 | 71 | Nets, traps and bait animals for the river |
 | 20 | 31, 86, 97 | Tag and release with Dr Reyes; the Cayes people rewritten, Delphine with errands of her own |
@@ -20,12 +21,14 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 27 | 99, 100, 102, 104, 115 | Four legends and the named fish; a legend let go stays in the world |
 | 30 | 91 | Big-game prices set by the gear ladder |
 | 33 | 94 | Specimens can be preserved where they are caught |
+| 45 | 126 | The horizon comes from the water polygon before the art loads, too |
 | 65 | 74, 104 | Old Gold built, then rewritten with the river |
-| 75 | 87, 121 | Painted art in place of the placeholders and the map |
+| 75 | 87, 121, 126 | Painted art in place of the placeholders and the map; one placeholder for every place |
 | 79 | 80, 82 | The rarity target is the species quota |
-| 86 | 88 | Porto Mariuá introduces itself the same way |
+| 86 | 88, 126 | Porto Mariuá introduces itself the same way; hotspot conditions are the one condition language |
 | 101 | 107, 110 | The list has a fourth line, Alaska's |
 | 105 | 109 | What the castaway wants after the river is settled |
+| 113 | 126 | The unlock `item` is `carrying` with `why` |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
@@ -848,6 +851,13 @@ When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)"
     - **One matcher for a catch errand.** A fish landed and a fish kept were checked by two lists of filters, so an errand counting only kept fish ignored `phase`, `with`, `zoneId`, `grade` and the rest. Both now go through `catchMatches`, with the counting (each bait, zone or kind once) in `countCatch`. The three errands that count kept fish (augie-5, augie-6, rodel-2) use only filters both lists had, so none plays differently. `catchAny.grade` and `maxGrade` are now one of the five grades rather than any string.
     - **`state/actions.ts` is split** into `core.ts` (the context, events, inventory, log, rig, travel, journal), `catching.ts` (the catch pipeline), `camp.ts` (pickups, gathering, bottles, crafting, the camp, traps, the raft) and `errands.ts` (errand progress). `actions.ts` re-exports all four, so nothing that imported it changes.
 
+126. **The review's bigger refactors** (Andy's go-ahead, 9 December 2026): "Known weak spots" 3 to 6 in `docs/ARCHITECTURE.md`. After each step `npm run sim` and `npm run pace` gave the same output to the character, and two more checks were recorded first and gave the same after: `npm run golden` (below), and a probe that put 1,080 states (each save fixture in several variants, at several times and places) through every function that judges a condition. No save changes.
+    - **The fishing scene is split.** `scenes/fishing.ts`, one class of 2,100 lines, is `scenes/fishing/`: the scene with its line from the cast to the landing (`scene.ts`), swimmers and sight casting (`swimmers.ts`), water events and a legend's signs (`events.ts`) and the drawing (`draw.ts`). `tests/fishing-scene.test.ts` drives the line by touch in Node: casting, a tap that is not a cast, a missed bite, a catch to its card, a fish pulled free, a lure retrieve. `npm run golden` plays six scenes in Node (the island, the Cayes, a lure, the river, Alaska, night) with the clock and the dice pinned, a bot casting, fighting and landing, and prints a fingerprint of the play and of every drawing call.
+    - **One placeholder.** Four painter files, about 1,700 lines, drew each place in code until its painting loaded. Every place now has the same one: the sky for the hour, the scene's own water polygon as water, plain ground. The horizon comes from the water polygon before the painting loads as well as after, rather than from a painter's own line; it can still shift a little when the painting arrives, since the painting is cropped to fit the screen and the placeholder is not. A place with no polygon keeps 0.42 of the screen. `scene.painter` goes.
+    - **One condition language.** "Only when" was said five ways: lesson conditions (thoughts, remarks, topics, letters and companions used them too), the world's part, unlocks for regions, places and zones, hotspot strings (`showIf` and `hideIf`, such as `has:raft|know:edge`), and travel's own checker. Now there is one `Cond` in `schema.ts`, judged by `holds()` in `state/conditions.ts` (`docs/ARCHITECTURE.md` section 5). A hotspot's `when` is groups, as everywhere else, with `not` in place of `hideIf`. An unlock is a list of `Cond`, its world part judged at the place it opens: `lesson` is `know`, `item` is `carrying` with a `why` for the map, and a chart is `carrying`. `not`, `recipe` and `boat` are new kinds. The content check now checks every id in a hotspot's condition, which it never could in the strings.
+    - **Research out of the bundle.** About 45% of the content in the game's bundle was sources, design notes and art-prompt notes the game never shows. The build strips them (`src/content/research.ts`), except a species' source titles, which the field guide shows: 1.6 MB to 1.07 MB, 409 kB to 303 kB gzipped. The game assembles content with `research: false`; `npm run validate`, the tests and the scripts still require all of it, so nothing in `content/` changes.
+    - **Smaller.** Importing a save code uses the store's clock, which carries the debug clock, rather than `Date.now()`. `Occurrence.conditions` (moon, tide, weather), which nothing read and no content set, is removed. Tests are named for what they cover: `playtest-fixes` is `losses` (its map test moved to `conditions`), `spine` is `named-fish`, `river` is `rio-people`, `rio` is `rio-water`, `alaska-engine` is `seasons-and-limits` and `known` is `guide-records`. `tests/helpers.ts` holds the content, a clock, a rig in the bag and an arrival in the Cayes; seven test files use them so far.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -876,4 +886,5 @@ When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)"
 - The art review (entry 122): `Item.handNotes` (a rod's in-hand prompt detail), `Person.portraitFocus` { x, y } (where the face sits, for the circle crop) and `scene.look` (a place's own look for its scene prompt). All three are art-only.
 - The review (entry 124): `Region.townGoal`, the castaway's goal in a region's town before any errand there, required where the region has a port.
 - The cleanup (entry 125): `Region.badges` (id, glyph, name, desc, and one of `sameDay` or `everyAnimal`); `Species.surfacing` (`pod`, `fin`, `wet`, `roll`); `Item.tint` (`body`, `accent`); `scene.surf` (0 to 1). `catchAny.grade` and `maxGrade` take a grade name only.
+- The refactors (entry 126): one condition language, `Cond`. `Hotspot.when` (groups) replaces `showIf` and `hideIf`; `unlock` on regions, places and zones is `Cond[]`; new kinds `not`, `recipe` and `boat`, and `carrying.why`. The sources of occurrences, water events, takers and runs, `SourceRef.url`, `accessed` and `supports`, and `Species.visualNotes` are optional to the schema and required by the content check. Removed: `scene.painter`, `Occurrence.conditions`, the hotspot strings and the unlock kinds `lesson`, `item` and `chart`.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

@@ -15,7 +15,8 @@
     "icons": "tsx scripts/make-icons.ts",
     "art:prompts": "tsx scripts/art-prompts.ts",
     "art:ingest": "tsx scripts/art-ingest.ts",
-    "pace": "tsx scripts/pace.ts"
+    "pace": "tsx scripts/pace.ts",
+    "golden": "tsx scripts/fishing-golden.ts"
   },
   "dependencies": {
     "preact": "^11.2.0",

@@ -1,0 +1,90 @@
+/** Types and constants the fishing scene's parts share. */
+import type { Legendary, Sign, WaterEvent } from '../../content/schema';
+import type { GameAudio } from '../../platform/audio';
+import type { Cruiser } from '../../sim/catch';
+import type { Reveal } from '../../state/actions';
+import type { Store } from '../../state/store';
+
+export type G = CanvasRenderingContext2D;
+
+export type FishPhase = 'idle' | 'aiming' | 'flying' | 'waiting' | 'bite' | 'fight' | 'retrieve' | 'landing' | 'reelin' | 'reveal';
+
+export interface FishingHost {
+  store: Store;
+  audio: GameAudio;
+  onPhase(phase: FishPhase): void;
+  showReveal(reveal: Reveal): void;
+  toast(text: string, glyph?: string, tone?: 'good' | 'warn' | 'info'): void;
+  /** Open the field guide on what is known of one zone of this water, now, with the bait on the line. */
+  askGuide?(zoneId: string): void;
+  /** Screen boxes, in canvas pixels, that buttons over the scene take up: zone tags keep out of them. */
+  blocked?(): { l: number; t: number; r: number; b: number }[];
+  /** A companion says something, in a bubble at the bottom that never blocks a tap. */
+  companionSay?(personId: string, text: string): void;
+}
+
+/** A water event on show: where it is, and how long it has been there. */
+export interface ShownEvent {
+  def: WaterEvent;
+  x: number;
+  /** Cast distance of its centre, 0..1. */
+  d: number;
+  age: number;
+  life: number;
+  seed: number;
+}
+
+/** A sign of a legend on show across the water: a shadow, a jump or a swirl (improvement spec 12.2). */
+export interface ShownSign {
+  leg: Legendary;
+  sign: Sign;
+  x: number;
+  d: number;
+  age: number;
+  life: number;
+  dir: number;
+  /** Witnessed: counted, and the castaway has had their thought about it. */
+  seen: boolean;
+}
+
+/** Seconds each sign stays on the water. */
+export const SIGN_LIFE: Record<string, number> = { shadow: 5.5, jump: 1.5, swirl: 2.6 };
+
+export interface Swimmer extends Cruiser {
+  x: number;
+  y: number;
+  /** Heading in radians, screen space. */
+  dir: number;
+  speed: number;
+  state: 'cruise' | 'approach' | 'flee';
+  t: number;
+  noticed: boolean;
+  /** Tapped on already: one appearance is one sighting, however often it is tapped. */
+  looked?: boolean;
+  /** Which way it is drawn facing, -1 to 1, eased so a turn reads as a turn and not a flip. */
+  face?: number;
+  sightingOnly: boolean;
+  shape: string;
+  zoneId: string;
+  wander: number;
+}
+
+export interface Ripple {
+  x: number;
+  y: number;
+  age: number;
+  life: number;
+  size: number;
+}
+
+export interface Drop {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+}
+
+export const K = 1.6; // perspective strength
+export const Y_NEAR = 0.895;
+export const HANDS = { x: 0.5, y: 0.93 };

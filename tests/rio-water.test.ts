@@ -116,7 +116,7 @@ describe('getting there', () => {
     // on arrival only the town and its waterfront are open
     expect(locationOpen(s, at(LOW), 'mariua-waterfront')).toBe(true);
     expect(locationOpen(s, at(LOW), 'rio-lagoon')).toBe(false);
-    expect(nextGoal(s, content)?.where).toBe('porto-mariua');
+    expect(nextGoal(s, at(LOW))?.where).toBe('porto-mariua');
     expect(regionOpen(s, at(LOW), 'belize-cayes')).toBe(true);
     // Raimundo sells his canoe only once he has watched you fish (raimundo-1).
     buy(s, at(LOW), 'landing', 'canoe');
