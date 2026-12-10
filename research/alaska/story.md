@@ -1,6 +1,6 @@
 # Alaska: story brief
 
-Step 3 of the Alaska plan (`docs/ALASKA-PLAN.md` section 5). It rests on Andy's framing (decisions entries 107 and 109), the dossier beside this file and the list in Tobias's tin. The people's voice sheets come next, in `people.md`.
+Step 3 of the Alaska plan (`docs/archive/ALASKA-PLAN.md` section 5). It rests on Andy's framing (decisions entries 107 and 109), the dossier beside this file and the list in Tobias's tin. The people's voice sheets come next, in `people.md`.
 
 **Andy's calls** are marked *(Andy)*. Andy took every recommendation in the draft's ten choices (decisions entry 110), listed under "Decided" at the end. Names are placeholders until the voice sheets.
 

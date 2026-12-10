@@ -2,6 +2,35 @@
 
 Each entry records where the build departs from `docs/SPEC.md`, and why.
 
+## In force
+
+The log runs in the order decisions were made and is never renumbered. For how the game works now, read `docs/SPEC.md` and `docs/ARCHITECTURE.md`; this log says why. Every entry is still in force unless it is listed below.
+
+**Superseded**, and marked so in place. Read the later entry instead: 9 by 47; 22 by 27; 48 and 50 by 59; 55 by 61; 56 by 60.
+
+**Changed in part.** Read the later entries with these:
+
+| Entry | Later | What changed |
+| --- | --- | --- |
+| 2 | 35 to 43, 78, 106 | Every source reference has since been checked against its source |
+| 18 | 91, 105 | Gear prices are set by the gear ladder, from the simulator |
+| 19 | 71 | Nets, traps and bait animals for the river |
+| 20 | 31, 86, 97 | Tag and release with Dr Reyes; the Cayes people rewritten, Delphine with errands of her own |
+| 26 | 51, 61 | The note follows the lessons, and a goal is said out loud only when it matters |
+| 27 | 99, 100, 102, 104, 115 | Four legends and the named fish; a legend let go stays in the world |
+| 30 | 91 | Big-game prices set by the gear ladder |
+| 33 | 94 | Specimens can be preserved where they are caught |
+| 65 | 74, 104 | Old Gold built, then rewritten with the river |
+| 75 | 87, 121 | Painted art in place of the placeholders and the map |
+| 79 | 80, 82 | The rarity target is the species quota |
+| 86 | 88 | Porto Mariuá introduces itself the same way |
+| 101 | 107, 110 | The list has a fourth line, Alaska's |
+| 105 | 109 | What the castaway wants after the river is settled |
+
+When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
+
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, from 124. New content fields are listed by entry at the end, under "Schema additions".
+
 ## Process
 
 1. **Built past the M0 gate in one go.** The spec says to stop after M0 for a play test. Andy asked for continuous building instead ("don't just stop at M0"), so M0 and M1 landed together, with M2 following. The M0 play test on a real iPhone has **not** happened; casting and fight feel are tuned by simulator and by a scripted bot, not by a thumb. Expect to retune `balance.json` after the first real session.
@@ -18,7 +47,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 
 7. **Night without a torch limits you to the shallows; it does not stop fishing.** The spec's stage 0 wall is "night is too dark". Because the island runs on the phone's clock, a player who only plays in the evening would otherwise be unable to fish until the torch, which needs fish bones. Without a light you can fish the first zone only, the hook window is 30% shorter, hand-gathering in tide pools is blocked and no silhouettes are visible. The torch lifts all of that.
 8. **The observed grid is four strips** (time of day, month, water, bait) rather than a four-dimensional grid. Each cell is filled when caught under that condition, dashed when a rumour names it. Water and bait columns show only zones the player has fished and bait types they have held, so the columns themselves do not leak where a fish lives.
-9. **Recipes are worked out by handling materials.** A recipe is a silhouette once one ingredient has been held, and known once every ingredient and tool has been held. Journal pages reveal recipes early. This replaces "pages reveal others" as the only route and guarantees nothing is locked behind a random bottle.
+9. *(Superseded by 47.)* **Recipes are worked out by handling materials.** A recipe is a silhouette once one ingredient has been held, and known once every ingredient and tool has been held. Journal pages reveal recipes early. This replaces "pages reveal others" as the only route and guarantees nothing is locked behind a random bottle.
 10. **Bottles have a pity timer for every page**, not only the bearing: if a page is available, a bottle is guaranteed within 12 casts (6 for the bearing), and the first wrack-line pick each day is a bottle. Pages arrive in order.
 11. **The catch basket holds 12.** This makes "sorting the catch" a real choice, as the spec asks, without survival pressure.
 12. **Small fish redraw before they steal.** A fish below the hook's window is re-drawn; the bait is stolen only if every draw was too small. A literal reading (any small fish steals) lost the bait on half of all casts with a bone hook.
@@ -264,7 +293,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - Now the strike says "It is far too big for this hook…", and the loss says "The hook straightened. That fish was too big for the <hook>." The journal says it opened out the hook and a bigger one is needed.
     - A straightened hook comes back bent but kept: the line did not part, so no tackle is lost.
 
-## Improvement spec (docs/IMPROVEMENT-SPEC.md)
+## Improvement spec (docs/archive/IMPROVEMENT-SPEC.md)
 
 91. **The gear ladder** (work package 1; Andy, 3 December 2026: the offshore rod and braid cost more than the big-game gear that replaces them, so nobody would buy them).
     - Big-game tackle now waits for the offshore rod as well as Tobias's last errand. Until then Marisol's shop shows the rod, line and lever reel dimmed, and she says why.
@@ -645,7 +674,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 
 ## Region 3: Alaska (planning, 7 December 2026)
 
-107. **Alaska's framing** (Andy's answers of 7 December 2026, on `docs/ALASKA-PLAN.md` section 3).
+107. **Alaska's framing** (Andy's answers of 7 December 2026, on `docs/archive/ALASKA-PLAN.md` section 3).
     - **Two real seasons.** Winter has fishing of its own and the salmon runs arrive in summer, on the real calendar. Research must show winter can carry a full season; if it cannot, Andy hears so before the build commits (plan section 6).
     - **The theme is staying and leaving.** People who came north and stayed, seasonal workers who leave every September, and the Dena'ina who were always there. The castaway, who keeps leaving places, is asked whether they will stop.
     - **The legend is a giant halibut**, a female, the first "she" among the legends. A king salmon can be a named fish.
@@ -805,6 +834,12 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
     - **The fish finder stays as built.** Entry 70 left out two things from the spec: silhouettes in deep zones and a second finder tier. No region needs either, so neither is part of M3. They wait for a region that does.
     - **Every source is checked.** The brown bear's length was the last reference pending review. Wikipedia gives 1 to 2.8 m head and body, so its 150, 200 and 280 cm stand. Six Alaska animals had their IUCN status "not checked" and now show it in the guide. The beluga, humpback whale, harbour seal and brown bear are Least Concern, the orca is Data Deficient and the sea otter is Endangered.
 
+## Health (9 December 2026)
+
+124. **A code and docs review before building further** (Andy's go-ahead, 9 December 2026). v1 is in playtest, and the review looked for whatever would make the next region harder to build. Its findings, in the order to fix them, are the "Known weak spots" in `docs/ARCHITECTURE.md`.
+    - **Docs.** `docs/ARCHITECTURE.md` (how the code fits together) and `CLAUDE.md` (the standing rules, moved out of the napkin) are new. The improvement spec and the Alaska plan are finished, so they move to `docs/archive/` with a line at the top saying so. `docs/SPEC.md` is kept as the description of the game as it is now: its status, Alaska's row on the roadmap, the stack (Canvas, not Phaser), the working agreement and the open decisions are brought up to date. This log gains the "In force" index at the top.
+    - **A town's first goal is content.** Arriving in Homer, the castaway had the Rio Negro's thought, about the river and the waterfront, because `state/goals.ts` knew only the Cayes and "everywhere else". Each region with a port now has `Region.townGoal`: the validator requires it, the writing lint reads it as the castaway's words, and `tests/regions.test.ts` checks it in every town. The Cayes line is reworded, because the lint found it shared "the pier is free to fish" with Mr Alvarez's first meeting.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -831,4 +866,5 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 - Alaska's engine (entry 113): `Region.runs` (`Run`: id, name, speciesId, locationId, zones, start, peak, end, height, oddYears, count { peak, label, slot }, fishable, sources); world conditions `date` { from, to }, `weekday` { days } and `hours` { from, to }, and a person's condition `weekday`; `Zone.when` and `Zone.unlock`; unlock condition `item` { item, why }; `Taker.when`; structure kind `kelp`; `Occurrence.keepMaxCm`; `Species.flesh` { white } and `Legendary.flesh`; `Person.daily.count`; catch goals gain `alone`, `countOver` { run, over }, `method`, `daysOpen`, `when`, `withinH`, `zoneId`, `minKg`, `inEvent`, `kept` and `flesh`, `catch` gains `eachBait` and `catchAny` gains `speciesIds`; `deliverFish` gains `kg` and `speciesIds`; errand goals `scan` { count, locationId } and `legend` { id }. `LocalTime` gains `weekday` and `dayOfYear`; `KeptFish.flesh`; `QuestSave.since`. Counters `flesh:white` and `flesh:red`.
 - Alaska's art (entry 118): `scene.view` (`sea`, `river` or `lake`, for the art prompts) and `scene.zoneBackgrounds` (a seasonal zone's own painting).
 - The art review (entry 122): `Item.handNotes` (a rod's in-hand prompt detail), `Person.portraitFocus` { x, y } (where the face sits, for the circle crop) and `scene.look` (a place's own look for its scene prompt). All three are art-only.
+- The review (entry 124): `Region.townGoal`, the castaway's goal in a region's town before any errand there, required where the region has a port.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

@@ -1,6 +1,6 @@
 # Alaska: fishing design
 
-Step 5 of the Alaska plan (`docs/ALASKA-PLAN.md` section 5). It rests on the dossier beside this file (facts and sources), the story brief (`story.md`) and the voice sheets (`people.md`). It decides:
+Step 5 of the Alaska plan (`docs/archive/ALASKA-PLAN.md` section 5). It rests on the dossier beside this file (facts and sources), the story brief (`story.md`) and the voice sheets (`people.md`). It decides:
 - the signature mechanic;
 - the spots and zones;
 - the water events, structure and takers;

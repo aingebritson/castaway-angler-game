@@ -60,9 +60,8 @@ function portGoal(s: GameState, content: Content): Goal | null {
   }
   const local = Object.values(content.people).filter((p) => content.locations[p.locationId]?.regionId === here);
   if (!entries.some(([id]) => regionOf(id) === here) && local.length) {
-    return here === 'belize-cayes' || !port
-      ? { text: 'A town, and people. Somebody at the boatyard must know about boats; the pier is free to fish.', where: port.id, key: 'town', nudge: null }
-      : { text: `A new town. Somebody at the boat landing will know the river; the waterfront is free to fish.`, where: port.id, key: `town:${here}`, nudge: null };
+    // Each region says this in its own words (Region.townGoal); the validator makes sure every region with a port has them.
+    return { text: content.regions[here]?.townGoal ?? 'A new town. Somebody here will know the water.', where: port.id, key: `town:${here}`, nudge: null };
   }
   const open = local.some((p) => (content.questsByPerson[p.id] ?? []).some((q) => !s.quests[q.id]))
     || Object.values(content.questsByPerson).some((list) => list.some((q) => !s.quests[q.id]));

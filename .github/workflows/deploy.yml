@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - name: Validate content
         run: npm run validate
-      - name: Writing lint (warnings until packages 6 and 10 are done)
+      - name: Writing lint, strict (fails on any finding but a likely saying)
         run: npm run -s lint:writing
       - name: Typecheck
         run: npm run typecheck

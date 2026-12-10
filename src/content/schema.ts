@@ -295,6 +295,11 @@ export const Region = z.object({
   passage: z.number().optional(),
   /** What the crossing is like, on the voyage card and in the log the first time. */
   voyage: z.string().optional(),
+  /**
+   * The castaway's next goal in this region's town until they take an errand there, in their own words:
+   * whom to look for, and where to fish for free. Shown in the Thinking note. Every region with a port needs one.
+   */
+  townGoal: z.string().min(10).optional(),
   /** The flood pulse: the water level for each calendar month at the region, January first. */
   water: z.array(z.enum(WATER)).length(12).optional(),
   /** What each water level means here, in a line, for the map. */

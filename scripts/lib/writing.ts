@@ -332,6 +332,7 @@ export function gatherLines(content: Content): Line[] {
   }
   for (const r of Object.values(content.regions)) {
     if (r.voyage) out.push({ speaker: CASTAWAY, text: r.voyage, where: `region ${r.id} voyage`, known: known({ regions: [r.id] }) });
+    if (r.townGoal) out.push({ speaker: CASTAWAY, text: r.townGoal, where: `region ${r.id} town goal`, known: known({ regions: [r.id] }) });
   }
   // The pages are where the island's legend is first named: their names are not checked.
   for (const pg of content.pages) out.push({ speaker: EARLIER, text: pg.text, where: `page ${pg.id}`, known: known({ regions: ['castaway-island'] }), names: false });

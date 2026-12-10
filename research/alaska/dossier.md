@@ -1,6 +1,6 @@
 # Alaska research dossier (region 3)
 
-Step 2 of the Alaska plan (`docs/ALASKA-PLAN.md` section 5), and research steps 1, 2, 3, 5, 6 and 7 of `docs/SPEC.md` section 12. Started 7 December 2026. Every claim cites `sources.md`; where a fact rests on a search excerpt, a guide's marketing page or Wikipedia, it says so.
+Step 2 of the Alaska plan (`docs/archive/ALASKA-PLAN.md` section 5), and research steps 1, 2, 3, 5, 6 and 7 of `docs/SPEC.md` section 12. Started 7 December 2026. Every claim cites `sources.md`; where a fact rests on a search excerpt, a guide's marketing page or Wikipedia, it says so.
 
 **Status (7 December 2026).** The region, the spots, the long list, the selection, the run calendar, the winter answer, the plan's facts, the legend's real basis, the town's people and the rumours are done. An independent reviewer (step 7) checked every rare and epic record and a seeded 30% of the rest; see "Review". Steps 4 (species and occurrence records with FishBase length-weight checks) and 8 (validator and simulator) wait for the content build, because occurrences need the region's locations and zones. Story, cast and voice are not part of this work (Andy decides them later); the people section only gathers sources for that choice.
 
@@ -18,7 +18,7 @@ Step 2 of the Alaska plan (`docs/ALASKA-PLAN.md` section 5), and research steps 
 
 ## The plan's facts, checked
 
-Each factual claim in `docs/ALASKA-PLAN.md` sections 2, 3, 4 and 6, with its verdict. ✔ = confirmed; ✎ = right in substance, needs a change; ✘ = wrong or unsupported.
+Each factual claim in `docs/archive/ALASKA-PLAN.md` sections 2, 3, 4 and 6, with its verdict. ✔ = confirmed; ✎ = right in substance, needs a change; ✘ = wrong or unsupported.
 
 | Plan says | Verdict | What the sources say |
 | --- | --- | --- |

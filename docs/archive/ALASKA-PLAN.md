@@ -2,6 +2,8 @@
 
 Dec 7, 2026 · a draft for Andy
 
+> **Archived on 9 December 2026: steps 0 to 9 are done** (decisions entries 107 to 123). Step 10, Andy's playtest, is under way, with notes in `docs/PLAYTEST-NOTES.md`. This file is kept as the record of the plan and as a worked example of the region process in `docs/SPEC.md` section 12. Do not work from it.
+
 ## 1. Where things stand
 
 Since the catchability fix (decisions 89 and 90), the improvement spec has been built through package 10:

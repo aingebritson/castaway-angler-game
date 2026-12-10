@@ -6,7 +6,17 @@ No timers, no hunger, no death. The island runs on your phone's clock: fish at d
 
 Play it at **https://aingebritson.github.io/castaway-angler-game/** (on iPhone: Share → Add to Home Screen).
 
-The full design is in [docs/SPEC.md](docs/SPEC.md). Where the build departs from it: [docs/DECISIONS.md](docs/DECISIONS.md). The work in progress before the next region, and the standard every region is built to: [docs/IMPROVEMENT-SPEC.md](docs/IMPROVEMENT-SPEC.md).
+## Docs
+
+| File | What it is |
+| --- | --- |
+| [docs/SPEC.md](docs/SPEC.md) | The design: pillars, systems, the region contract and how a region is made |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code fits together, and what a new region needs from it |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Every departure from the spec and why, as a numbered log |
+| [docs/WRITING.md](docs/WRITING.md) | The standard for every line people, the castaway and the pages say |
+| [docs/PLAYTEST-NOTES.md](docs/PLAYTEST-NOTES.md) | Things noticed in play and not yet acted on |
+| [docs/archive/](docs/archive/) | Finished plans: the improvement spec and the Alaska plan |
+| [CLAUDE.md](CLAUDE.md) | Working rules for building the game with Claude Code |
 
 ## Play
 
@@ -32,9 +42,12 @@ Open the address it prints on your phone (same Wi-Fi), or in a desktop browser a
 | --- | --- |
 | `npm run dev` | Dev server |
 | `npm run build` | Validate content, typecheck, build to `dist/` |
-| `npm test` | Simulation tests and a scripted playthrough from waking up to launching the raft |
+| `npm run preview` | Serve the built `dist/` |
+| `npm test` | Every test: the simulation, each system, the region contract and a scripted playthrough from waking up to launching the raft |
+| `npm run typecheck` | TypeScript, no build |
+| `npm run validate` | Check every content file against its schema and cross-references, with a one-line writing summary |
+| `npm run lint:writing` | The writing lint's full report (`docs/WRITING.md`); fails on any finding but a likely saying |
 | `npm run pace` | Pacing simulator: plays the island at human speed and prints when each lesson and milestone arrives |
-| `npm run validate` | Check every content file against its schema and cross-references |
 | `npm run sim -- --location rocky-point --rig starter --casts 10000 --at 2027-01-15T16:00Z` | Balance simulator: catch distribution, fight time, coins per hour |
 | `npm run art:prompts` | Write a prompt sheet for every asset still on a placeholder |
 | `npm run art:ingest` | Check, trim and convert images from `art/inbox/` and update the manifest |
@@ -44,14 +57,19 @@ Open the address it prints on your phone (same Wi-Fi), or in a desktop browser a
 
 | Folder | Holds |
 | --- | --- |
-| `content/` | Species, occurrences, locations, items, recipes, pages, `balance.json`. Data only. |
+| `content/` | Every species, place, person, errand, letter, legend and line of text, and `balance.json` for tuning. Data only. |
+| `src/content/` | The content schemas (zod), the validator and the loaders for the browser and for Node |
 | `src/sim/` | Catch model, fight model, sun and time, traps, crafting checks. Pure TypeScript: no DOM, no `Math.random`, no `Date.now`. |
 | `src/state/` | One serialisable game state, its reducers, save codes and migrations |
-| `src/scenes/` | Canvas scenes: painters, silhouettes, the fishing interaction |
+| `src/scenes/` | Canvas scenes: the scene engine, the fishing interaction, silhouettes, and placeholder painters for art not yet loaded |
 | `src/ui/` | Preact menus over the canvas |
 | `src/platform/` | Storage, clock, audio, install: the only code that touches browser APIs |
-| `scripts/` | Simulator, validator, art pipeline |
+| `src/dev/` | The dev harness (`T` in the browser console), loaded only by `npm run dev` |
+| `scripts/` | Simulator, validator, writing lint, pacing bot, art pipeline |
 | `tests/` | Vitest |
+| `research/` | Per region: the dossier, sources, story brief and voice sheets. `_template/` starts a new region. |
+| `art/` | The style bible, prompt sheets and the inbox for new images (not shipped) |
+| `public/` | What ships as is: the art, its manifest, icons and the web app manifest |
 
 ## Debug panel
 
@@ -59,4 +77,4 @@ Settings (the clock, top right) → Debug panel: move the clock, jump to a phase
 
 ## Sources and licences
 
-Species facts draw on FishBase and SeaLifeBase (CC BY-NC 4.0: facts cited, no text or photos copied), the IUCN Red List, NOAA Fisheries and the Florida Museum. All descriptions are original. Source references in the content files are marked `pending-review` until the research pass verifies them; see DECISIONS.md.
+Species facts draw on FishBase and SeaLifeBase (CC BY-NC 4.0: facts cited, no text or photos copied), the IUCN Red List, government fisheries agencies such as NOAA Fisheries and the Alaska Department of Fish and Game, and the Florida Museum. All descriptions are original. Every species, occurrence, water event and taker cites its sources in `content/`, with the full lists in `research/<region>/sources.md`. A reference not yet checked against its source is marked `pending-review`, and the validator counts them; none are left.

@@ -25,6 +25,7 @@
     "name": "The Cayes",
     "order": 1,
     "blurb": "A fishing town on the Belize coast, and the mangroves, patch reefs and channels inside the barrier reef.",
+    "townGoal": "A town, and people. Somebody at the boatyard must know about boats, and anyone can fish off the pier.",
     "map": {
       "x": 0.24,
       "y": 0.44
@@ -46,6 +47,7 @@
     "name": "Rio Negro",
     "order": 2,
     "blurb": "A blackwater river the colour of strong tea, an archipelago of a thousand islands, white beaches at low water and a forest that stands in the river at high.",
+    "townGoal": "A new town. Somebody at the boat landing will know the river; the waterfront is free to fish.",
     "map": {
       "x": 0.62,
       "y": 0.8
@@ -88,6 +90,7 @@
     "name": "Kachemak Bay",
     "order": 3,
     "blurb": "Homer, Alaska, at the end of the road: a gravel spit four miles into a bay with glaciers on the far side, halibut on the bottom and salmon coming home up every river.",
+    "townGoal": "Charter shacks, a fish plant, and a skipper to find. Somebody on the boardwalk will know if he is still alive; the Spit is free to fish.",
     "map": {
       "x": 0.12,
       "y": 0.12

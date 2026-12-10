@@ -12,6 +12,8 @@ import { describe, expect, it } from 'vitest';
 import type { Legendary, Person, Region, Thought } from '../src/content/schema';
 import { loadContentNode } from '../src/content/loadNode';
 import { WRITING_STRICT, lintWriting, personNames, strictErrors } from '../scripts/lib/writing';
+import { nextGoal } from '../src/state/goals';
+import { newGame } from '../src/state/state';
 
 const { content } = loadContentNode();
 const ROOT = new URL('../', import.meta.url);
@@ -185,6 +187,21 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
   it('writing: the lint is strict and clean (one run for the whole game: a shared phrase is between two regions as often as within one)', () => {
     expect(WRITING_STRICT).toBe(true);
     expect(LINT).toEqual([]);
+  });
+
+  it('the town: before any errand, the castaway’s next goal is this region’s own, and points at its port', () => {
+    const port = locationsOf(r).find((l) => l.kind === 'port');
+    if (!port) return;
+    const s = newGame(1, Date.UTC(2027, 6, 1));
+    s.flags.launched = true;
+    s.locationId = port.id;
+    s.visited[port.id] = true;
+    const goal = nextGoal(s, content);
+    expect(r.townGoal, 'Region.townGoal').toBeTruthy();
+    expect(goal?.text).toBe(r.townGoal);
+    expect(goal?.where).toBe(port.id);
+    // No other region's line: each town says it in its own words.
+    for (const other of REGIONS) if (other.id !== r.id && other.townGoal) expect(goal?.text).not.toBe(other.townGoal);
   });
 });
 

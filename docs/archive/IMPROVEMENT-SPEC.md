@@ -2,6 +2,8 @@
 
 Dec 3, 2026 · @Andy
 
+> **Archived on 9 December 2026: every work package is built** (decisions entries 91 to 108). The region standard in section 16 now lives in `docs/SPEC.md` sections 12 and 14, which win wherever the two differ, and `docs/DECISIONS.md` has what changed in the building. This file is kept as the record of the plan, because code, tests and content cite its sections ("improvement spec 12.2"). Do not work from it.
+
 ## 1. How to use this spec
 
 This is the plan for the work before the next region. It comes from a full review of the game on 3 December 2026 and from Andy's notes the same day. It is built in eleven work packages (section 4), in order, one or two per session, each ending in its own acceptance checks and a playtest.

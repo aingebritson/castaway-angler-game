@@ -295,6 +295,8 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!at) err(`${where}: arrival at missing location "${r.arrival.locationId}"`);
     else if (at.regionId !== r.id || at.kind !== 'spot') err(`${where}: arrival must be a fishing spot in this region, not "${at.id}"`);
     if (!rigs[r.arrival.rig]) err(`${where}: arrival rig "${r.arrival.rig}" is not a rig preset`);
+    const hasPort = Object.values(locations).some((l) => l.regionId === r.id && l.kind === 'port');
+    if (hasPort && !r.townGoal) err(`${where}: a region with a port needs a townGoal, the castaway's first thought in town`);
     for (const m of ['arrival', 'leaving'] as const) {
       const marked = thoughts.filter((t) => t.regionId === r.id && t.marks === m);
       if (marked.length > 1) err(`${where}: ${marked.length} thoughts mark the ${m}; one is enough`);

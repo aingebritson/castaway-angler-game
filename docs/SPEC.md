@@ -6,9 +6,9 @@ Nov 12, 2026 · @Andy
 
 This spec defines a fishing and crafting game that runs as a web app installed to the iPhone Home Screen. It is built in milestones, starting with a one-scene fishing prototype. "Castaway Angler" is a working title.
 
-**Handoff.** Export this doc as Markdown and save it as `docs/SPEC.md` in a new repo. Ask Claude Code to build milestone M0 only (section 14), then stop for a play test on the phone. Run one milestone per session after that.
+**Status.** This spec began on 12 November 2026 as the handoff for an empty repo. It is kept as the description of the game as it is now: when the build changes how the game works, the section it touches changes with it, and `docs/DECISIONS.md` records why. Four regions are built and v1 is in playtest (section 14). How the code is organised is in `docs/ARCHITECTURE.md`, and the working rules for the build are in `CLAUDE.md`.
 
-**How the sections bind.** Sections 10, 11 and 14 are instructions for the build. Sections 2 to 9 are design intent the build must serve. Sections 12 (research and writing) and 13 (art) are separate workstreams that run in their own sessions, in parallel with the build. Every region, built or to come, must meet the region contract in section 14. The work between the Amazon and Alaska was planned in `docs/IMPROVEMENT-SPEC.md`; what it settled is folded in here, and `docs/DECISIONS.md` has the detail.
+**How the sections bind.** Sections 10, 11 and 14 are instructions for the build. Sections 2 to 9 are design intent the build must serve. Sections 12 (research and writing) and 13 (art) are separate workstreams that run in their own sessions, in parallel with the build. Every region, built or to come, must meet the region contract in section 14. The work between the Amazon and Alaska was planned in `docs/archive/IMPROVEMENT-SPEC.md`; what it settled is folded in here, and `docs/DECISIONS.md` has the detail.
 
 **Decisions already made**
 
@@ -25,7 +25,7 @@ This spec defines a fishing and crafting game that runs as a web app installed t
 | Survival | No hunger, health or death | Assumed |
 | Start region | The island sits in the Caribbean, so its species are real | Assumed |
 
-Rows marked Assumed are my defaults. Change any of them before M0 and tell Claude Code which changed.
+Rows marked Assumed were the defaults set before the build began.
 
 **When goals conflict**, the pillars in section 2 win in the order listed.
 
@@ -236,13 +236,13 @@ The island is the one exception to the location clock. It runs on the phone's ow
 | 0 | Castaway Island (Caribbean) | Snappers, grunts, bonefish, barracuda, spiny lobster | Crafting, the three methods, torch-lit nights | The other castaway's pages teach the way off; his last gives a bearing, and the castaway launches a raft | Line 1: Old Ironjaw, a fish that beat him |
 | 1 | The Cayes (Belize; Port Esperanza) | Permit, tarpon, groupers, mahi-mahi | Markets, people, first real boat, traps | The town half remembers the raft man of 1946; Tobias calls him Papa and hands over the list | Line 2: the Bishop, a fish that beat him |
 | 2 | Amazon, Rio Negro (Porto Mariuá) | Peacock bass, piranha, arapaima, redtail catfish, payara | Flood pulse: high and low water change which zones exist | The list's third line, a fish the raft man never went for; the cook who told him of it was Bené's father | Line 3: Old Gold, a fish he only heard of |
-| 3 | Alaska, Kenai and the coast | Five Pacific salmon, halibut, rainbow trout, king crab | Salmon runs, the sharpest month-by-month seasonality; crab pots | Written with the region | A line written with the region |
+| 3 | Alaska, Kachemak Bay (Homer) | Five Pacific salmon, Pacific halibut, rainbow trout and steelhead, lingcod, Dungeness and tanner crab | The runs: salmon come home on the real calendar, building, peaking and fading by the day, and the count is read every morning | A 1976 clipping behind the list leads to Homer, where the skipper in it is still alive. The castaway thinks about staying, then leaves as the raft man, with a list of their own | Line 4: the Hatch Cover, a halibut he wrote about and never went for |
 | 4 | Great Barrier Reef | Coral trout, giant trevally, red emperor, black marlin, Maori wrasse (release only) | Southern seasons, offshore big game, no-take zones | Written with the region | A line written with the region |
 | Later | Great Lakes and northern rivers, Norwegian fjords, Mekong, Japan, East African lakes, Patagonia | To be researched | One new mechanic each | Written with the region | |
 
 Use real regions and habitats. Port towns and their people are lightly fictional.
 
-**The other castaway's list** is the spine across regions. He was a turtling deckhand wrecked on the island in 1946, who rafted to Port Esperanza and stayed; he is Tobias's father, long dead, and his name is never said (decisions entry 96). His list, in a tobacco tin, names the fish he could not land and one he only heard of. It has a line for each region built so far, and a later region's line is written when that region is built, so the list promises nothing the game cannot keep (decisions entry 101). Each region's story brief says why the castaway comes and what sends them on; the newest region may leave the second open until the next one is built.
+**The other castaway's list** is the spine across regions. He was a turtling deckhand wrecked on the island in 1946, who rafted to Port Esperanza and stayed; he is Tobias's father, long dead, and his name is never said (decisions entry 96). His list, in a tobacco tin, names two fish that beat him and two he never went for. It has a line for each region built so far, and a later region's line is written when that region is built, so the list promises nothing the game cannot keep (decisions entry 101). Each region's story brief says why the castaway comes and what sends them on; the newest region may leave the second open until the next one is built.
 
 Each region records its signature mechanic in a line (`Region.signature`, never shown in the game). It is the one mechanic new to that region.
 
@@ -354,12 +354,12 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 
 The game is a static TypeScript web app on GitHub Pages, installed to the Home Screen, with all game rules in a pure simulation layer that runs and tests without a browser.
 
-**Stack (defaults; propose changes with reasons before M0)**
+**Stack**
 
 | Concern | Choice | Note |
 | --- | --- | --- |
 | Language and build | TypeScript, Vite, Vitest |  |
-| Scenes and fishing | Phaser 4 | Latest release is 4.2.1, 9 July 2026 ([releases](https://www.phaser.io/download/phaser4)). It is recent, so read the current docs before writing scene code. If it fights back in M0, fall back to PixiJS or plain Canvas. |
+| Scenes and fishing | Plain Canvas 2D | The spec's default was [Phaser 4](https://www.phaser.io/download/phaser4), with plain Canvas as the fallback. The build uses Canvas: the scenes are paintings with drawn water and fish, and need no physics, tilemaps or sprite sheets (decisions entry 3). |
 | Menus | DOM and CSS over the canvas, with Preact | Inventory, field guide, log, market, crafting |
 | Content | JSON files validated by zod schemas at build | Section 11 |
 | Sun and time | SunCalc for sun phases; `Intl.DateTimeFormat` with IANA zones for local time |  |
@@ -372,7 +372,7 @@ The game is a static TypeScript web app on GitHub Pages, installed to the Home S
 | `sim/` | Catch model, fight model, crafting, economy, time | Pure TypeScript. No DOM, no engine, no `Math.random`, no `Date.now`. |
 | `content/` | Species, occurrences, locations, items, recipes, quests, `balance.json` | Data only |
 | `state/` | One serialisable game state and its reducers | Versioned, with migrations |
-| `scenes/` | Phaser scenes | Reads state, sends actions |
+| `scenes/` | Canvas scenes and the fishing interaction | Reads state, sends actions |
 | `ui/` | DOM screens | Reads state, sends actions |
 | `platform/` | Storage, clock, audio, install hint | The only code that touches browser APIs |
 
@@ -382,7 +382,7 @@ The game is a static TypeScript web app on GitHub Pages, installed to the Home S
 - **Seeded random numbers.** The same seed, clock and inputs give the same catches.
 - **Balance simulator.** `npm run sim -- --location rocky-point --rig starter --casts 10000 --at 2027-01-15T06:00Z` prints the catch distribution, mean fight time and coins per hour. Its output is the acceptance evidence for tuning.
 - **Content validation.** The build fails if a file breaks its schema, points to a missing id, or lacks a source. Missing art is allowed and reported.
-- **Placeholder art.** Every asset id resolves through a manifest. A missing file falls back to a generated flat silhouette with a name label.
+- **Placeholder art.** Every asset id resolves through a manifest. A missing file falls back to art drawn in code: painted scenes, creature silhouettes and emoji for items (decisions entry 5).
 
 **Saving**
 
@@ -436,7 +436,7 @@ type Occurrence = {
   methods: ("bait" | "lure" | "sight" | "trap" | "net" | "hand")[];
   affinity: Record<string, number>;   // bait tag or lure type -> 0 to 2
   minGear?: { rodTier?: number; requiresFinder?: boolean };
-  conditions?: { moon?: number[]; tide?: number[]; weather?: Record<string, number> };  // reserved for M4
+  conditions?: { moon?: number[]; tide?: number[]; weather?: Record<string, number> };  // reserved: no content uses it and the catch model does not read it
   confidence: "high" | "medium" | "low";
   sources: SourceRef[];
   designNotes?: string;          // any deliberate departure from reality
@@ -471,7 +471,7 @@ type Region = {
   id: string; name: string; order: number;
   signature: string;                              // the one mechanic new here; never shown
   arrival: { locationId: string; rig: string };   // the first spot, and the gear a newcomer brings
-  // and its map position, unlock, passage, voyage card and, on a river, the water level by month
+  // and its map position, unlock, passage, voyage card, the castaway's first goal in its town (townGoal) and, on a river, the water level by month
 };
 
 type Rumour = { speciesId: string; dimension: "where" | "when" | "bait" | "method";
@@ -484,7 +484,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 
 **Schemas added during the build.** Items, recipes, journal pages, junk tables, rig presets, regions, people, quests and shops are defined with the rest in `src/content/schema.ts`, which is the reference; additions to the records above are listed in `docs/DECISIONS.md`.
 
-**Shapes added by the improvement spec** (`docs/IMPROVEMENT-SPEC.md`, packages 1 to 11):
+**Shapes added by the improvement spec** (`docs/archive/IMPROVEMENT-SPEC.md`, packages 1 to 11):
 
 | Shape | Lives in | What it is |
 | --- | --- | --- |
@@ -627,8 +627,8 @@ Six milestones. M0 is a gate: if casting and landing a fish is not fun with plac
 | M0. Fishing toy | Repo, CI, Pages deploy, installable web app. One scene (Rocky Point), three placeholder fish, bait-and-wait from cast to reveal. Sim layer, seeded random numbers, injectable clock, debug panel, simulator, save. | It is installed on Andy's iPhone and survives a restart. A cast-to-catch cycle takes under 60 seconds at 60 frames per second. The simulator prints a distribution. Andy says casting and fighting feel good. Then stop for the play test. |
 | M1. Castaway | The island: five scenes, all three methods, gathering, about 16 recipes, about 14 fish and 5 creatures plus junk, field guide with observed grid, castaway journal, sun phases on the device clock, torch-gated night, woven trap, export and import, raft launch and ending card. | A new player gets from waking up to launching the raft in 2 to 4 hours with no way to get stuck. The simulator shows each gating stage yields the intended pool. All content passes validation. |
 | M2. First port | Caribbean port and four spots. Coins, market, orders board, shop gear, three people with quest chains, rumours, location clocks, full captain's log, skiff, world map. | The first shop rod takes 30 to 45 minutes to earn. Every rare and epic species at the port has at least two obtainable rumours. Phases match real sunrise and sunset at the location. |
-| M3. Wider world | Amazon, then Alaska. Crab pots and nets, larger boats, passages, fish finder. | Each region is added with content files and art only. Any engine change needed is logged as a defect in the content model. Each region meets the region contract below. Built on 9 December 2026 (decisions entry 123); Andy's playtest is still to come. |
-| Improvement | `docs/IMPROVEMENT-SPEC.md`, between the Amazon and Alaska: the gear ladder, "What do I know?", conversations, the museum from anywhere, the writing standard, the island and the Cayes rewritten, the fishing moment, the legend arc, the story spine, the Rio Negro rewritten, and the region standard. It brought forward M4's legendaries and M5's museum. | Every region meets the region contract and `tests/regions.test.ts` passes. Done on 7 December 2026 (decisions entry 108). |
+| M3. Wider world | Amazon, then Alaska. Crab pots and nets, larger boats, passages, fish finder. | Each region is added with content files and art only. Any engine change needed is logged as a defect in the content model. Each region meets the region contract below. Built on 9 December 2026 (decisions entry 123); Andy's playtest is under way. |
+| Improvement | `docs/archive/IMPROVEMENT-SPEC.md`, between the Amazon and Alaska: the gear ladder, "What do I know?", conversations, the museum from anywhere, the writing standard, the island and the Cayes rewritten, the fishing moment, the legend arc, the story spine, the Rio Negro rewritten, and the region standard. It brought forward M4's legendaries and M5's museum. | Every region meets the region contract and `tests/regions.test.ts` passes. Done on 7 December 2026 (decisions entry 108). |
 | M4. Depth | Great Barrier Reef. Legendaries, moon, tide and weather, tag and release, reels. | One legendary per region can be found from clues alone and caught. |
 | M5. Collection | Museum and aquarium, trophy wall, badges, audio polish. New regions on a steady cadence. | A region wing can be completed and displayed. |
 
@@ -678,7 +678,8 @@ The writing review checks what cannot be counted: that no role or errand shape i
 
 **Working agreement for Claude Code**
 
-- Build one milestone per session and stop at its acceptance criteria.
+- Keep building past milestone gates rather than stopping at each one (decisions entry 1). Stop for Andy where a step decides story or character.
+- Keep this spec true to the game: a change to how the game works updates the section it touches. The standing rules for the build are in `CLAUDE.md`.
 - Record any departure from this spec in `docs/DECISIONS.md` with the reason.
 - Write tests for everything in `sim/`. Use the simulator output as evidence in each milestone summary.
 - Keep tuning numbers in `balance.json`. Never block on art.
@@ -686,18 +687,18 @@ The writing review checks what cannot be counted: that no role or errand shape i
 
 ## 15. Open decisions
 
-None of these block M0. The first four should be settled before M1.
+Questions about the game as a whole. A settled one keeps its answer in italics.
 
 - [ ] **Name.** "Castaway Angler" is a placeholder.
 - [x] **Art style.** Field-guide watercolour, chosen after the bake-off on 17 November 2026. See `art/style.md`.
-- [ ] **Island clock.** The spec uses the phone's time on the island. The alternative is real Caribbean time from the first minute.
+- [ ] **Island clock.** The spec uses the phone's time on the island. The alternative is real Caribbean time from the first minute. *Built as the spec says (section 7).*
 - [ ] **Audience.** Just Andy, or public? Public adds onboarding polish and a closer look at source licences; FishBase's licence is non-commercial.
-- [ ] **Image tool.** Whichever is used must produce transparent backgrounds or be paired with a background-removal step in `art:ingest`.
+- [x] **Image tool.** Whichever is used must produce transparent backgrounds or be paired with a background-removal step in `art:ingest`. *ChatGPT for every asset type, for its clean cut-outs; Midjourney only for a scene ChatGPT cannot get right (decisions entry 44).*
 - [x] **Legendaries.** The spec removed a legendary from the water once caught. The alternative was release and re-catch. *Released legends stay in the world; keeping one ends his story (decisions entry 99).*
-- [ ] **Release.** Should releasing a fish give any benefit before the biologist appears in M4?
-- [ ] **Place names.** The spec uses real regions with lightly fictional port towns. The alternative is real towns.
+- [ ] **Release.** Should releasing an ordinary fish give any benefit? *As built, it pays nothing; tagging and releasing a protected animal pays once Dr Reyes's kit is had (decisions entry 31).*
+- [x] **Place names.** The spec uses real regions with lightly fictional port towns. The alternative is real towns. *Lightly fictional towns in real places: Port Esperanza, Porto Mariuá, and a lightly fictional Homer on the real Spit (decisions entry 109).*
 
-**From the improvement spec** (`docs/IMPROVEMENT-SPEC.md` section 18), all settled:
+**From the improvement spec** (`docs/archive/IMPROVEMENT-SPEC.md` section 18), all settled:
 
 - [x] **The other castaway.** *Tobias's father, long dead, never named; his list is the spine across regions (decisions entry 96).*
 - [x] **Legend seasons.** *Best times with a small off-season chance, not hard windows (decisions entry 99).*
@@ -709,7 +710,7 @@ None of these block M0. The first four should be settled before M1.
 - [x] **Gear prices.** *The simulator's numbers (decisions entries 91 and 105).*
 - [x] **Dona Socorro.** *Bené's wife, with errands of her own (decisions entry 103).*
 - [x] **The storm and the ship.** *The castaway never names either (decisions entry 105).*
-- [ ] **After the river.** What the castaway wants once Old Gold's line is settled waits for the next region's story brief (decisions entry 105).
+- [x] **After the river.** What the castaway wants once Old Gold's line is settled. *To finish the list in Alaska and think about staying; they leave as the raft man, wanting a list of their own (decisions entries 109 and 110).*
 
 ## Sources
 
