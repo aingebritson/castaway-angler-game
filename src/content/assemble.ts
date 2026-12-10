@@ -297,6 +297,14 @@ export function assembleContent(files: RawFiles): { content: Content; issues: Is
     if (!rigs[r.arrival.rig]) err(`${where}: arrival rig "${r.arrival.rig}" is not a rig preset`);
     const hasPort = Object.values(locations).some((l) => l.regionId === r.id && l.kind === 'port');
     if (hasPort && !r.townGoal) err(`${where}: a region with a port needs a townGoal, the castaway's first thought in town`);
+    for (const b of r.badges ?? []) {
+      if (Object.values(regions).some((o) => o !== r && o.badges?.some((x) => x.id === b.id)) || r.badges!.filter((x) => x.id === b.id).length > 1) err(`${where}: badge id "${b.id}" is used twice`);
+      for (const sp of b.sameDay ?? []) {
+        const lives = Object.values(locations).some((l) => l.regionId === r.id && (occByLocation[l.id] ?? []).some((o) => o.speciesId === sp));
+        if (!species[sp]) err(`${where} badge ${b.id}: missing species "${sp}"`);
+        else if (!lives) err(`${where} badge ${b.id}: "${sp}" does not live in this region`);
+      }
+    }
     for (const m of ['arrival', 'leaving'] as const) {
       const marked = thoughts.filter((t) => t.regionId === r.id && t.marks === m);
       if (marked.length > 1) err(`${where}: ${marked.length} thoughts mark the ${m}; one is enough`);
@@ -592,10 +600,12 @@ function legendRules(
 ): void {
   const err = (m: string) => issues.errors.push(m);
   const regionOfPerson = (id: string) => c.locations[c.people[id]?.locationId ?? '']?.regionId;
-  // Who gives a clue: a person (by errand, letter or their own words), the museum of a region, or the pages.
+  // Who gives a clue: a person (by errand, letter or their own words), the museum of a region, or the pages,
+  // which wash up in the first region, where the game begins.
+  const firstRegion = Object.values(c.regions).sort((a, b) => a.order - b.order)[0]?.id;
   const teller = (src: string): { person?: string; region?: string } => {
     if (src.startsWith('museum:')) return { region: src.slice(7) };
-    if (src.startsWith('page:')) return { region: 'castaway-island' };
+    if (src.startsWith('page:')) return { region: firstRegion };
     const person = src.startsWith('person:') ? src.slice(7) : src.startsWith('letter:') ? c.letters.find((x) => x.id === src.slice(7))?.from : c.quests[src]?.personId;
     return { person, region: person ? regionOfPerson(person) : undefined };
   };

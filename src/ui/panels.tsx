@@ -285,7 +285,7 @@ export function CraftPanel({ onClose }: { onClose(): void }) {
   // Newest ideas first: the order they were learned, most recent at the top.
   const rank = (r: Recipe) => -s.recipesKnown.indexOf(r.id);
   return (
-    <Sheet title="Workbench" sub={`${STAGE_NAMES[stage(s)]} · ${s.lessons.length} lesson${s.lessons.length === 1 ? '' : 's'} learned`} onClose={onClose} tall>
+    <Sheet title="Workbench" sub={`${STAGE_NAMES[stage(s, store.content)]} · ${s.lessons.length} lesson${s.lessons.length === 1 ? '' : 's'} learned`} onClose={onClose} tall>
       {[1, 2, 3, 4].map((tier) => {
         const rows = all.filter((r) => r.tier === tier && recipeView(r, s.recipesKnown) !== 'hidden').sort((a, b) => Number(made(a)) - Number(made(b)) || rank(a) - rank(b));
         if (!rows.length) return null;
@@ -523,53 +523,15 @@ const PLACE_GLYPH: Record<string, string> = { port: '⚓', spot: '🎣', camp: '
 const WATER_LABEL: Record<WaterLevel, string> = { low: 'Low water', rising: 'The river is rising', high: 'High water', falling: 'The river is falling' };
 
 function MapArt({ regionId }: { regionId: string }) {
+  const { store } = useGame();
   // A painted chart when there is one; the pins go on top either way.
   const painted = assetUrl(`map/${regionId}`);
   if (painted) return <img class="map-art" src={painted} alt="" />;
-  if (regionId === 'castaway-island') {
-    return (
-      <svg viewBox="0 0 100 105" preserveAspectRatio="none">
-        <rect width="100" height="105" fill="#2f8fa8" />
-        <path d="M8 40 C4 18 30 6 52 10 C80 8 98 28 94 52 C98 78 76 98 50 96 C22 100 2 74 8 40Z" fill="none" stroke="#bfeee4" stroke-width="1.2" stroke-dasharray="2 2.5" opacity=".8" />
-        <path d="M16 44 C12 26 30 16 50 20 C72 16 88 32 84 54 C88 74 70 88 50 86 C28 90 12 70 16 44Z" fill="#7fd8cf" />
-        <path d="M26 48 C24 36 36 28 50 30 C66 28 78 38 74 54 C78 68 64 78 50 76 C36 80 24 64 26 48Z" fill="#f0deb0" />
-        <path d="M32 50 C31 41 40 36 50 37 C61 36 69 43 66 54 C69 63 59 69 50 68 C40 70 31 60 32 50Z" fill="#5f9d55" />
-        <path d="M38 50 C38 45 44 42 50 43 C56 42 61 46 59 53 C61 58 55 62 50 61 C44 62 38 56 38 50Z" fill="#4c8748" />
-        <path d="M10 26 C16 20 26 22 30 30 C24 34 14 34 10 26Z" fill="#bff0e2" opacity=".9" />
-        <g fill="#3b3a40"><path d="M84 52 l6 -2 3 4 -4 5 -6 -1z" /><path d="M88 60 l4 1 1 4 -4 1z" /></g>
-        <g stroke="#3a2f2a" stroke-width=".8" fill="none"><path d="M70 92 l8 -3 M73 91 v-6 M77 90 v-5" /></g>
-        <text x="50" y="102" text-anchor="middle" font-size="4" fill="#dff" font-family="Georgia, serif" font-style="italic">Position unknown</text>
-      </svg>
-    );
-  }
-  if (regionId === 'rio-negro') {
-    return (
-      <svg viewBox="0 0 100 105" preserveAspectRatio="none">
-        <rect width="100" height="105" fill="#3f6f43" />
-        <g fill="#355f3a" opacity=".8"><circle cx="12" cy="14" r="9" /><circle cx="70" cy="90" r="11" /><circle cx="90" cy="45" r="8" /><circle cx="30" cy="30" r="7" /></g>
-        {/* the tributary up to the rapids */}
-        <path d="M66 52 C74 40 78 30 84 21 C88 14 92 8 96 0" fill="none" stroke="#4a3322" stroke-width="3.2" />
-        {/* the Negro, wide and black, with its archipelago */}
-        <path d="M-4 98 C14 84 24 62 40 50 C54 40 70 46 86 40 C94 37 100 34 104 30 L104 46 C92 52 76 58 62 60 C46 62 34 74 22 92 C18 98 14 104 12 108 L-4 108Z" fill="#4a3322" />
-        <g fill="#efe6cf"><path d="M40 55 C46 51 52 53 50 57 C46 59 41 58 40 55Z" /><path d="M64 52 C70 49 76 51 72 54 C68 55 64 55 64 52Z" /></g>
-        <g fill="#3f6f43"><path d="M30 66 C34 60 40 62 38 67 C35 70 30 70 30 66Z" /><path d="M56 54 C60 51 63 53 61 56 C59 58 55 57 56 54Z" /><path d="M18 82 C22 77 27 79 25 84 C22 87 17 86 18 82Z" /></g>
-        {/* the island lagoon and its mouth */}
-        <path d="M22 70 C24 64 34 64 36 70 C38 76 28 80 24 76 C22 74 21 72 22 70Z" fill="#3b2a1f" stroke="#c9b98a" stroke-width=".4" />
-        {/* the flooded forest, a blue-green margin on the far bank */}
-        <path d="M6 34 C10 30 22 34 22 42 C22 50 10 52 6 46 C4 42 4 38 6 34Z" fill="#2f5a4a" opacity=".85" />
-        <text x="50" y="102" text-anchor="middle" font-size="4" fill="#efe6cf" font-family="Georgia, serif" font-style="italic">Middle Rio Negro</text>
-      </svg>
-    );
-  }
+  // Until a region's map is painted: open water and its name, so the pins still have somewhere to sit.
   return (
     <svg viewBox="0 0 100 105" preserveAspectRatio="none">
       <rect width="100" height="105" fill="#2a84a2" />
-      <path d="M0 0 H38 C44 14 36 26 40 40 C44 58 30 70 34 86 C36 96 30 102 28 105 H0Z" fill="#e9d9aa" />
-      <path d="M0 0 H30 C36 14 28 26 32 40 C36 58 22 70 26 86 C28 96 22 102 20 105 H0Z" fill="#5f9d55" />
-      <path d="M52 8 C56 30 50 50 56 70 C60 84 54 96 56 105" fill="none" stroke="#bfeee4" stroke-width="1.4" stroke-dasharray="2 2.5" />
-      <path d="M40 58 C46 54 50 60 48 66 C44 70 38 66 40 58Z" fill="#3f7d48" />
-      <path d="M36 76 C42 72 48 78 44 84 C40 86 34 82 36 76Z" fill="#3f7d48" />
-      <text x="78" y="100" text-anchor="middle" font-size="4" fill="#dff" font-family="Georgia, serif" font-style="italic">Open sea</text>
+      <text x="50" y="102" text-anchor="middle" font-size="4" fill="#dff" font-family="Georgia, serif" font-style="italic">{store.content.regions[regionId]?.name ?? ''}</text>
     </svg>
   );
 }
@@ -633,7 +595,7 @@ export function SettingsPanel({ onClose, onDebug }: { onClose(): void; onDebug()
         )}
       </div>
       <p class="muted" style={{ marginTop: '14px' }}>
-        Castaway Angler v{__APP_VERSION__} · {STAGE_NAMES[stage(s)]} · {s.stats.casts} casts, {s.stats.catches} catches, {s.stats.lost} that got away.
+        Castaway Angler v{__APP_VERSION__} · {STAGE_NAMES[stage(s, store.content)]} · {s.stats.casts} casts, {s.stats.catches} catches, {s.stats.lost} that got away.
         Species facts draw on FishBase and SeaLifeBase (CC BY-NC) and the IUCN Red List; see the field guide.
       </p>
     </Sheet>

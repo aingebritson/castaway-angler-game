@@ -55,6 +55,7 @@
           0.56
         ]
       ],
+      "surf": 1,
       "hotspots": [
         {
           "id": "old-rod",
@@ -256,6 +257,7 @@
       "background": "scene/grove",
       "painter": "grove",
       "waterPolygon": [],
+      "surf": 0.2,
       "hotspots": [
         {
           "id": "fronds",
@@ -399,6 +401,7 @@
           1
         ]
       ],
+      "surf": 1,
       "hotspots": [
         {
           "id": "tide-pools",
@@ -623,6 +626,7 @@
           1
         ]
       ],
+      "surf": 0.6,
       "hotspots": [
         {
           "id": "conch",
@@ -802,6 +806,7 @@
       "background": "scene/camp",
       "painter": "camp",
       "waterPolygon": [],
+      "surf": 0.5,
       "hotspots": [
         {
           "id": "workbench",

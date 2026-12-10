@@ -1262,21 +1262,23 @@ export class Fishing {
   private drawSurfacer(g: G, L: Light, sw: Swimmer, lenN: number, fade: number): void {
     const { W, H } = this;
     const sp = this.host.store.content.species[sw.speciesId];
-    // A wet back reads darker than the animal's colour in the field guide; the boto keeps more of its pink.
+    // A wet back reads darker than the animal's colour in the field guide; some keep more of it (the boto its pink).
     const wet = (hex: string, k: number) => {
       const n = parseInt(hex.slice(1), 16);
       const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k).toString(16).padStart(2, '0'));
       return `#${c.join('')}`;
     };
-    const fill = L.shade(wet(sp.tint?.body ?? '#7f8c96', sw.speciesId === 'inia-geoffrensis' ? 0.8 : 0.55));
+    const look = sp.surfacing ?? {};
+    const fill = L.shade(wet(sp.tint?.body ?? '#7f8c96', look.wet ?? 0.55));
     const light = `rgba(255,255,255,${0.5 * (1 - 0.6 * L.night)})`;
     const foam = `rgba(255,255,255,${0.75 * (1 - 0.5 * L.night)})`;
     const heading = Math.cos(sw.dir) < 0 ? -1 : 1;
     const otter = sp.silhouette === 'otter';
     const n = Math.floor(sw.wander);
-    // The boto mostly travels alone; the others in twos and threes.
-    const pod = otter ? 2 + (n % 3) : sw.speciesId === 'inia-geoffrensis' ? 1 + (n % 4 === 0 ? 1 : 0) : 1 + (n % 3);
-    const fin = sw.speciesId === 'inia-geoffrensis' ? 0.035 : sw.speciesId === 'sotalia-fluviatilis' ? 0.11 : 0.16;
+    // How many travel together this time (the boto mostly alone; most others in ones to threes).
+    const pods = look.pod ?? (otter ? [2, 3, 4] : [1, 2, 3]);
+    const pod = pods[n % pods.length];
+    const fin = look.fin ?? 0.16;
     for (let i = pod - 1; i >= 0; i--) {
       const t = sw.t + sw.wander - i * (otter ? 0.3 : 0.55);
       const size = lenN * W * (i ? 0.85 : 1);
@@ -1291,7 +1293,7 @@ export class Fishing {
         drawSwimmerHead(g, t, c > 0 ? c / 1.4 : -1, { fill, light, foam });
       } else {
         const period = 5.2 + (n % 3) * 0.4;
-        const up = sw.speciesId === 'inia-geoffrensis' ? 2.1 : 1.6;
+        const up = look.roll ?? 1.6;
         const c = ((t % period) + period) % period;
         if (c < up) {
           drawRoller(g, c / up, { fill, light, foam, fin });
@@ -1452,16 +1454,16 @@ export class Fishing {
         g.arc(x - r, y - r * 0.15, r * 0.35, 0, 7);
         g.fill();
       } else {
-        const coconut = rig.float?.id === 'coconut-float';
+        const tint = rig.float?.tint;
         g.save();
         g.beginPath();
         g.rect(x - r * 2, y - r * 4, r * 4, r * 4 + (this.phase === 'flying' ? r * 4 : r * 0.25));
         g.clip();
-        g.fillStyle = coconut ? '#7a5230' : '#e6e2d6';
+        g.fillStyle = tint?.body ?? '#e6e2d6';
         g.beginPath();
         g.ellipse(x, y - r * 0.3, r * 0.8, r, 0, 0, 7);
         g.fill();
-        g.fillStyle = coconut ? '#f0e6cc' : '#d8402f';
+        g.fillStyle = tint?.accent ?? '#d8402f';
         g.beginPath();
         g.ellipse(x, y - r * 0.75, r * 0.72, r * 0.55, 0, Math.PI, 0);
         g.fill();
@@ -1549,7 +1551,8 @@ export class Fishing {
     // The joint between the stiff butt section and the bending top.
     const cx = (butt.x + tip.x) / 2 + 0.05 + bend;
     const cy = (butt.y + tip.y) / 2 - 0.03 - bend * 0.6;
-    const col = rodId.includes('bamboo') ? '#c2a85c' : rodId.includes('old') ? '#6e5540' : rodId.includes('glass') ? '#8a6a3a' : '#3d4a56';
+    const tint = this.host.store.content.items[rodId]?.tint;
+    const col = tint?.body ?? '#3d4a56';
     const ink = L.shade('#2a2420');
     // the bending top: a tapered blank, outlined like the painted art, with its guides
     const mid = { x: (cx * 0.5 + tip.x * 0.5 + bend * 0.2), y: (cy * 0.5 + tip.y * 0.5 - bend * 0.3) };
@@ -1629,7 +1632,7 @@ export class Fishing {
       g.moveTo(g0.x * W, g0.y * H);
       g.lineTo(g1.x * W, g1.y * H);
       g.stroke();
-      g.strokeStyle = L.shade(rodId.includes('old') || rodId.includes('bamboo') ? '#8b6b4a' : '#c9a77a');
+      g.strokeStyle = L.shade(tint?.accent ?? '#c9a77a');
       g.lineWidth = W * 0.026;
       g.stroke();
       if (reel) {

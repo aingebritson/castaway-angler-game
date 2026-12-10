@@ -12,8 +12,10 @@ import { describe, expect, it } from 'vitest';
 import type { Legendary, Person, Region, Thought } from '../src/content/schema';
 import { loadContentNode } from '../src/content/loadNode';
 import { WRITING_STRICT, lintWriting, personNames, strictErrors } from '../scripts/lib/writing';
-import { nextGoal } from '../src/state/goals';
+import { STAGE_NAMES, nextGoal, stage } from '../src/state/goals';
+import { badges } from '../src/state/museum';
 import { newGame } from '../src/state/state';
+import { landfall } from '../src/state/travel';
 
 const { content } = loadContentNode();
 const ROOT = new URL('../', import.meta.url);
@@ -203,6 +205,43 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
     // No other region's line: each town says it in its own words.
     for (const other of REGIONS) if (other.id !== r.id && other.townGoal) expect(goal?.text).not.toBe(other.townGoal);
   });
+
+  it('the rank: this region’s boats count, by tier', () => {
+    const boats = Object.values(content.items).filter((i) => i.boat && (!i.boat.waters || i.boat.waters.includes(r.id)));
+    for (const boat of boats) {
+      const s = newGame(1, Date.UTC(2027, 6, 1));
+      s.flags.launched = true;
+      s.inventory = { [boat.id]: 1 };
+      const want = boat.boat!.tier >= 2 ? 'Skipper' : boat.boat!.tier >= 1 ? 'Deckhand' : 'Raft';
+      expect(STAGE_NAMES[stage(s, content)], boat.id).toBe(want);
+    }
+  });
+
+  it('badges: this region’s own are earned the way they say', () => {
+    for (const b of r.badges ?? []) {
+      const s = newGame(1, Date.UTC(2027, 6, 1));
+      const got = () => badges(s, content).find((x) => x.id === b.id)!.got;
+      expect(got(), `${b.id} before`).toBe(false);
+      if (b.sameDay) s.today = { day: 'today', ids: [...b.sameDay] };
+      const kinds = new Set(content.occurrences.filter((o) => regionOf(o.locationId) === r.id).map((o) => o.speciesId));
+      if (b.everyAnimal) for (const id of kinds) s.guide[id] = { state: 'caught', count: 1, cells: {} } as never;
+      expect(got(), `${b.id} after`).toBe(true);
+    }
+  });
+});
+
+it('every badge has its own id', () => {
+  const ids = badges(newGame(1, 0), content).map((b) => b.id);
+  expect(new Set(ids).size).toBe(ids.length);
+});
+
+it('the raft off the first region makes landfall at the next region’s port, in waters the raft can sail', () => {
+  const [first, second] = REGIONS;
+  const port = landfall(content, first.id);
+  expect(port && content.locations[port].kind).toBe('port');
+  expect(regionOf(port!)).toBe(second.id);
+  expect(content.items.raft.boat?.waters).toContain(second.id);
+  expect(landfall(content, NEWEST.id)).toBeNull();
 });
 
 it('the newest region is the only one excused a way out', () => {

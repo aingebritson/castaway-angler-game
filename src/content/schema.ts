@@ -5,6 +5,8 @@
 import { z } from 'zod';
 
 export const PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
+/** A fish's size grade against its kind, smallest first (sim/catch.ts `Grade`). */
+export const GRADES = ['small', 'average', 'large', 'trophy', 'record'] as const;
 export const ARCHETYPES = ['runner', 'diver', 'jumper', 'bulldog', 'thrasher', 'none'] as const;
 /** How far a player has come with a legend (improvement spec 12.1), in order. Unheard is the start, and has no name. */
 export const LEGEND_STAGES = ['heard', 'seen', 'known', 'hooked', 'landed'] as const;
@@ -51,6 +53,18 @@ export const Species = z.object({
   silhouette: z.string().min(1),
   /** Placeholder colours until specimen art arrives. */
   tint: z.object({ body: z.string(), accent: z.string().optional() }).optional(),
+  /**
+   * How an air-breather (silhouette "dolphin" or "otter") shows at the surface, where the scene draws it.
+   * `pod`: how many travel together, one entry per sighting in turn (default 1, 2, 3; otters 2, 3, 4).
+   * `fin`: the dorsal fin's height against the back (default 0.16). `wet`: how much of its colour a wet back
+   * keeps (default 0.55). `roll`: seconds above water in each roll (default 1.6).
+   */
+  surfacing: z.object({
+    pod: z.array(z.number().int().min(1)).min(1).optional(),
+    fin: z.number().min(0).optional(),
+    wet: z.number().min(0).max(1).optional(),
+    roll: z.number().min(0.2).optional(),
+  }).optional(),
   conservation: z.object({ iucn: z.string(), releaseOnly: z.boolean(), note: z.string().optional() }),
   /** The share of this kind with white flesh (white king salmon), found out when one is kept and cleaned. */
   flesh: z.object({ white: z.number().min(0).max(1) }).optional(),
@@ -254,6 +268,8 @@ export const Location = z.object({
      * in. Without it they use the middle of the screen. For art where a pier or a bank fills one side.
      */
     openWater: z.object({ far: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]), near: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]) }).optional(),
+    /** How loud the surf is in the ambient sound here, 0 to 1: an open beach 1, a sheltered spot 0.6 (the default), inland 0.2. */
+    surf: z.number().min(0).max(1).optional(),
     hotspots: z.array(Hotspot),
   }),
 });
@@ -314,6 +330,18 @@ export const Region = z.object({
    * must be had in an earlier region.
    */
   arrival: z.object({ locationId: id, rig: id }),
+  /**
+   * Badges of this region's own, shown after the ones anyone can earn. Each has one test: `sameDay`, these kinds
+   * all caught on one local day (the Cayes' grand slam), or `everyAnimal`, every kind that lives in the region recorded.
+   */
+  badges: z.array(z.object({
+    id,
+    glyph: z.string(),
+    name: z.string(),
+    desc: z.string(),
+    sameDay: z.array(id).min(2).optional(),
+    everyAnimal: z.literal(true).optional(),
+  }).refine((b) => !!b.sameDay !== !!b.everyAnimal, 'a region badge needs exactly one of sameDay and everyAnimal')).optional(),
 });
 
 export const Item = z.object({
@@ -342,6 +370,8 @@ export const Item = z.object({
   /** `waters` lists the regions the boat can be used in; without it, everywhere. */
   boat: z.object({ tier: z.number(), waters: z.array(id).optional() }).optional(),
   finder: z.object({ tier: z.number() }).optional(),
+  /** Colours where the fishing scene draws the item rather than painting it: a rod's blank (body) and grip (accent), a float's body and cap. */
+  tint: z.object({ body: z.string(), accent: z.string().optional() }).optional(),
 });
 
 export const Recipe = z.object({
@@ -648,7 +678,7 @@ const QuestGoal = z.discriminatedUnion('type', [
   /** `moon`: only on these moons (0 new to 4 full and back), as a legend's spawn has them. `grade` is the least, `maxGrade` the most. */
   z.object({
     type: z.literal('catchAny'), count: z.number().int().positive(), distinct: z.boolean().default(false), locationId: id.optional(), regionId: id.optional(), phase: z.enum(PHASES).optional(),
-    grade: z.string().optional(), maxGrade: z.string().optional(), moon: z.array(z.number().int().min(0).max(7)).min(1).optional(), with: id.optional(),
+    grade: z.enum(GRADES).optional(), maxGrade: z.enum(GRADES).optional(), moon: z.array(z.number().int().min(0).max(7)).min(1).optional(), with: id.optional(),
     lure: id.optional(), rod: id.optional(), speciesIds: z.array(id).min(1).optional(),
     ...CatchMore,
   }),

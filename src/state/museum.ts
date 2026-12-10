@@ -8,7 +8,7 @@
  */
 import type { Content } from '../content/assemble';
 import { type Grade, formatLength, gradeFor, sizePercentile } from '../sim/catch';
-import type { QuestGoal } from '../content/schema';
+import type { QuestGoal, Region } from '../content/schema';
 import { type Ctx, type GameEvent, type Reveal, has, log, onDonateQuests, questMet, runningQuests, speciesCaught } from './actions';
 import type { GameState } from './state';
 
@@ -159,14 +159,19 @@ export interface Badge {
   got: boolean;
 }
 
-const SLAM = ['albula-vulpes', 'trachinotus-falcatus', 'megalops-atlanticus'];
+type RegionBadge = NonNullable<Region['badges']>[number];
+
+/** Has this region badge been earned? A same-day badge is kept by its flag once the day is over. */
+function regionBadgeGot(s: GameState, content: Content, regionId: string, badge: RegionBadge): boolean {
+  if (badge.sameDay) return !!s.flags[`badge:${badge.id}`] || badge.sameDay.every((id) => s.today.ids.includes(id));
+  const kinds = new Set(content.occurrences.filter((o) => content.locations[o.locationId]?.regionId === regionId).map((o) => o.speciesId));
+  return kinds.size > 0 && [...kinds].every((id) => s.guide[id]?.state === 'caught');
+}
 
 export function badges(s: GameState, content: Content): Badge[] {
   const caught = speciesCaught(s, content);
   const nightKinds = Object.values(s.guide).filter((e) => e.state === 'caught' && e.cells['phase:night'] === 'c').length;
   const trophies = trophyWall(s, content);
-  const island = new Set(content.occurrences.filter((o) => content.locations[o.locationId]?.regionId === 'castaway-island').map((o) => o.speciesId));
-  const islandAll = island.size > 0 && [...island].every((id) => s.guide[id]?.state === 'caught');
   const awayCount = s.journal.filter((j) => j.kind === 'away').length;
   const b = (id: string, glyph: string, name: string, desc: string, got: boolean): Badge => ({ id, glyph, name, desc, got });
   return [
@@ -178,11 +183,12 @@ export function badges(s: GameState, content: Content): Badge[] {
     b('stories', '💥', 'Stories to tell', 'Lose ten fish worth telling about.', awayCount >= 10 || s.stats.lost >= 10),
     b('trophy', '🏆', 'One for the wall', 'Catch a trophy-grade fish.', trophies.some((t) => t.grade === 'trophy' || t.grade === 'record')),
     b('record', '📏', 'Record book', 'Catch a record-grade fish: within a whisker of the largest of its kind ever recorded.', trophies.some((t) => t.grade === 'record')),
-    b('slam', '🎰', 'Grand slam', 'Bonefish, permit and tarpon on the same day.', !!s.flags['badge:slam'] || SLAM.every((id) => s.today.ids.includes(id))),
     b('tagger', '🏷️', 'Citizen scientist', 'Tag and release five protected animals.', s.stats.tagged >= 5),
-    b('island', '🏝️', 'Know your island', 'Record every animal on Castaway Island.', islandAll),
     b('thirty', '🧭', 'Field guide', 'Catch thirty different kinds.', caught >= 30),
     b('curator', '🏛️', 'Curator', 'Complete a museum wing.', Object.keys(s.flags).some((k) => k.startsWith('wing:') && s.flags[k])),
     b('legend', '✨', 'Legend', 'Land a legendary fish.', s.legendariesCaught.length > 0),
+    // Each region's own (Region.badges), in region order.
+    ...Object.values(content.regions).sort((x, y) => x.order - y.order).flatMap((r) =>
+      (r.badges ?? []).map((x) => b(x.id, x.glyph, x.name, x.desc, regionBadgeGot(s, content, r.id, x)))),
   ];
 }

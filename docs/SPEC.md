@@ -418,6 +418,7 @@ type Species = {
   fight: { archetype: "runner" | "diver" | "jumper" | "bulldog" | "thrasher" | "none";
            strengthFactor: number; stamina: number };
   silhouette: string;            // shape class, used for placeholders
+  surfacing?: { pod?: number[]; fin?: number; wet?: number; roll?: number };  // an air-breather at the surface, where the scene draws it
   conservation: { iucn: string; releaseOnly: boolean; note?: string };
   baseValue: number;
   description: string;           // original text, 40 to 80 words
@@ -449,7 +450,7 @@ type Location = {
   habitat: string;
   zones: { id: string; name: string; minCastRange: number; junkRate: number; junkTable: string }[];
   unlock: Condition[];
-  scene: { background: string; waterPolygon: number[][]; hotspots: Hotspot[] };
+  scene: { background: string; waterPolygon: number[][]; surf?: number; hotspots: Hotspot[] };  // surf: how loud the sea is here, 0 to 1
 };
 
 type Legendary = {
@@ -471,6 +472,7 @@ type Region = {
   id: string; name: string; order: number;
   signature: string;                              // the one mechanic new here; never shown
   arrival: { locationId: string; rig: string };   // the first spot, and the gear a newcomer brings
+  badges?: { id: string; glyph: string; name: string; desc: string; sameDay?: string[]; everyAnimal?: true }[];  // its own museum badges
   // and its map position, unlock, passage, voyage card, the castaway's first goal in its town (townGoal) and, on a river, the water level by month
 };
 
@@ -503,6 +505,8 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Guide records | The save: `guide[species].obs` | One record per catch or sighting with place, time, month and bait together |
 | Shop gates | Shop stock: `requiresItem`, `requiresQuest`, `lockedNote`, `priceNote` | Gear that waits for gear or an errand, and why a shop charges differently |
 | Region contract fields | `Region.signature`, `Region.arrival`, `Thought.marks` | The region's new mechanic, its first spot and gear, and the thoughts that stand for arriving and leaving |
+| Region badges | `Region.badges` | A museum badge of the region's own: kinds caught on one day (the Cayes' grand slam), or every animal in the region recorded |
+| Drawn looks | `Species.surfacing`, `Item.tint`, `Location.scene.surf` | What the scene draws or plays rather than paints: an air-breather's pod and fin, a rod's and a float's colours, the surf's loudness |
 
 **One file for tuning.** `balance.json` holds every number a designer would want to turn: rarity weights, fight thresholds, hook windows, regrowth timers, prices, legendary chance.
 

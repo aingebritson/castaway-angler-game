@@ -135,7 +135,7 @@ Accessed 7 December 2026. "Read" means the document's text was read (PDFs were d
 
 ## Research step 4: species, occurrences and runs (added 7 December 2026)
 
-The records in `research/alaska/records/` carry their own sources, each with what it supports. These are the ones step 4 added; the ADF&G guides and regulations above are reused.
+The records, now in `content/species/alaska.json`, the Alaska files in `content/occurrences/` and the runs in `content/regions.json`, carry their own sources, each with what it supports. These are the ones step 4 added; the ADF&G guides and regulations above are reused.
 
 ### Counts and runs
 

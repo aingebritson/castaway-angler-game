@@ -111,7 +111,7 @@ describe('getting there', () => {
     buy(s, at(LOW), 'boatyard', 'river-passage');
     expect(s.coins).toBe(2500);
     expect(regionOpen(s, at(LOW), REGION)).toBe(true);
-    expect(stage(s)).toBe(5);
+    expect(stage(s, content)).toBe(5);
     travel(s, at(LOW), 'porto-mariua');
     // on arrival only the town and its waterfront are open
     expect(locationOpen(s, at(LOW), 'mariua-waterfront')).toBe(true);

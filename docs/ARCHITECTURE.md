@@ -44,7 +44,11 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 
 | Module | Holds |
 | --- | --- |
-| `actions.ts` | Inventory helpers, the hotspot condition strings, the rig, travel, gathering, bottles, the catch pipeline (cast, bite, land, lose, taken, keep, release), crafting, the camp, traps, the raft, equipment, and errand progress (`on*Quests`) |
+| `actions.ts` | Nothing of its own: it re-exports the four below, so the UI, the scenes and other modules import reducers from one place |
+| `core.ts` | What every reducer shares: `Ctx`, `GameEvent`, `Reveal`, the clock and dice, the bag, the log, the hotspot condition strings, the rig and equipment, travel, the journal's pins and notes |
+| `catching.ts` | The catch pipeline: cast, bite, land, lose, taken, junk, sightings and refusals, then keep, release or cut for bait |
+| `camp.ts` | Pickups (a bottle opens, a crate breaks), gathering, bottles and pages, crafting, cleaning and smoking, traps, the raft |
+| `errands.ts` | Errand progress (`on*Quests`), with one matcher for a fish against a catch errand, landed or kept (`catchMatches`) |
 | `port.ts` | The market, shops, the orders board, and taking and handing in errands |
 | `talk.ts` | Conversations: first meetings, remarks, topics, errand scenes, letters |
 | `legends.ts` | Legend stages, signs witnessed, hooked, lost and landed, the other castaway's list |
@@ -77,11 +81,11 @@ Content says "only when" in five ways. They overlap, and section 9 lists bringin
 
 | Language | Defined | Evaluated | Used by |
 | --- | --- | --- | --- |
-| Hotspot strings: `"flag:x"`, `"!has:y"`, `"quest:z\|took:w"` | `Hotspot.showIf`, `hideIf` | `cond()` in `state/actions.ts` | Hotspots on scenes |
+| Hotspot strings: `"flag:x"`, `"!has:y"`, `"quest:z\|took:w"` | `Hotspot.showIf`, `hideIf` | `cond()` in `state/core.ts` | Hotspots on scenes |
 | Unlock conditions: flag, lesson, boat tier, chart, water level, item | `Condition` in `schema.ts` | `holds()` in `state/travel.ts` | Regions and locations |
 | Player conditions: stats, counts, held, caught, clue, visited, away, carrying, letter, legend stage, `since` a talk or visit, phase, weekday, day | `LessonCond` in `schema.ts`, in groups (`when: LessonCond[][]`, any group all holding) | `holds()` in `state/lessons.ts`; `whenHolds()` in `state/talk.ts` for groups | Lessons, thoughts, remarks, topics, letters, companions, and an errand's `when` (whether it is offered) |
 | World conditions: phase, month, water, moon, date, weekday, hours | `WorldCond` in `schema.ts`, in groups | `whenWorld()` in `sim/events.ts` | Zones, water events, takers, signs, a catch goal's `when` |
-| Errand goal fields: species, place, phase, moon, grade, gear, companion, kept, flesh and more | `QuestGoal` in `schema.ts` | `on*Quests` in `state/actions.ts` | Errand progress |
+| Errand goal fields: species, place, phase, moon, grade, gear, companion, kept, flesh and more | `QuestGoal` in `schema.ts` | `catchMatches` and the other `on*Quests` in `state/errands.ts` | Errand progress |
 
 ## 6. Simulation
 
@@ -105,6 +109,7 @@ Content says "only when" in five ways. They overlap, and section 9 lists bringin
 - Last, any top-level field a newer build added is filled from `newGame`, and nested objects are merged over their defaults. So a new field with a default needs no migration; a change in meaning or shape does.
 - Content ids live in saves: inventory, `everHeld`, quests, guide entries, people, letters, lessons, thoughts, legends. Renaming or removing one needs a migration.
 - Save codes (export and import) are `CA1.` plus base64 JSON, and go through `migrate` on the way in.
+- `tests/fixtures/saves/` holds saves as earlier builds wrote them, one or more for each save version from 3; `tests/saves.test.ts` makes every one migrate, name only content that exists, round-trip through a save code and still play. A fixture is never edited to make it pass: a failure there is a broken save on a phone. Its README says how to add a save from a phone.
 
 ## 8. Scenes and UI
 
@@ -116,26 +121,14 @@ Content says "only when" in five ways. They overlap, and section 9 lists bringin
 
 ## 9. Known weak spots
 
-From the code and docs review of 9 December 2026, in the order to fix them. Each fix should leave behaviour unchanged unless it says otherwise, and the checks in `CLAUDE.md` must pass after each.
+From the code and docs review of 9 December 2026, in the order to fix them. The review's first five (real-save tests, region ids in code, the research drafts, the two catch matchers, and the size of `actions.ts`) were done in decisions entry 125. Each fix should leave behaviour unchanged unless it says otherwise, and the checks in `CLAUDE.md` must pass after each; record `npm run sim` and `npm run pace` output first and compare after.
 
-1. **No test loads a real save.** The migration tests use saves built in the test. Before any refactor, export save codes from the phone and add them to `tests/` as fixtures that must load and play.
-2. **Region-specific code.** These name a region, place, person or species in code, so a new region misses them without any check failing:
-   - `state/goals.ts`: `stage()` lists boats by id and knows none of Alaska's (`travel.ts` already has `boatTier`).
-   - `state/museum.ts`: the grand slam's three species and the island badge; badges in general are code, not content.
-   - `ui/panels.tsx`: the island's and the river's maps drawn in SVG, now only fallbacks, since every region has a painted map.
-   - `ui/App.tsx`: the raft lands at `port-esperanza` by id.
-   - `scenes/engine.ts`: `SEA_LEVEL` sets the surf sound by painter id.
-   - `scenes/fishing.ts`: river dolphins drawn by species id; rod colours chosen by id substring.
-   - `content/assemble.ts`: a clue from a page is counted as the island's.
-
-   The island's opening is bespoke by design (the walkthrough, the raft and the island's tools in `tutorial.ts`, `goals.ts`, `actions.ts` and `panels.tsx`); that is not debt. The rest should move into content, with a test that runs every region through the same checks.
-3. **Research drafts duplicate content.** `research/alaska/records/` copies Alaska's species, occurrences and runs, and has already drifted from `content/`. `scripts/check-alaska-records.ts` exists only for those drafts. Delete both.
-4. **Errand goals grow one feature per errand.** `QuestGoal` has 21 types, 13 used by a single errand, and catch goals take 28 options. A landed fish and a kept fish are checked by two separate lists of filters (`onCatchQuests` and `onKeepQuests`), so a "kept" goal ignores filters such as `phase` and `with`; no errand combines them yet. One matcher for a catch against a goal, used by both, closes that. `catchAny.grade` is a loose string.
-5. **`state/actions.ts` is a catch-all** of 1,200 lines. It splits along the table in section 3: inventory and conditions, the catch pipeline, the island (gathering, bottles, camp, traps, raft), and errand progress.
-6. **`scenes/fishing.ts` is one class of 2,100 lines**, untested, and holds the feel of the game. Split it into the cast-to-landing state machine (pure enough to test), swimmers and sight casting, water events and legend signs, and drawing. Record `npm run sim` and `npm run pace` output first, and do it between playtests.
-7. **Placeholder painters.** About 1,700 lines of painted-in-code scenery now show only until the art loads, and each region has added a file. One generic placeholder (sky, water from the scene's own `waterPolygon`, ground) would do; the horizon can come from the water polygon, as it already does once art loads.
-8. **Five condition languages** (section 5). "Time of day", "weekday", "flag" and "holds an item" each exist in two or three of them, and the hotspot strings cannot be checked by the schema. Converge on one player-and-world condition shape.
-9. **Smaller:**
+1. **A save from a phone.** The save fixtures (section 7) were written by the pacing bot, which never does what a person does. Add a save code from Andy's phone, checked for anything private first, before the bigger refactors below.
+2. **Errand goals still grow one feature per errand.** `QuestGoal` has 21 types, 13 used by a single errand, and catch goals take 28 options. One matcher now checks a fish against them, landed or kept (entry 125), but each new errand still tends to add a field. Reuse before adding, and fold rarely used fields into the condition language when item 5 is done.
+3. **`scenes/fishing.ts` is one class of 2,100 lines**, untested, and holds the feel of the game. Split it into the cast-to-landing state machine (pure enough to test), swimmers and sight casting, water events and legend signs, and drawing. Record `npm run sim` and `npm run pace` output first, and do it between playtests.
+4. **Placeholder painters.** About 1,700 lines of painted-in-code scenery now show only until the art loads, and each region has added a file. One generic placeholder (sky, water from the scene's own `waterPolygon`, ground) would do; the horizon can come from the water polygon, as it already does once art loads.
+5. **Five condition languages** (section 5). "Time of day", "weekday", "flag" and "holds an item" each exist in two or three of them, and the hotspot strings cannot be checked by the schema. Converge on one player-and-world condition shape.
+6. **Smaller:**
    - The bundle is 1.6 MB (409 kB gzipped), and about 45% of the content in it is research and art-prompt fields the game never shows (`sources`, `designNotes`, `visualNotes` and the like). Strip them at build.
    - Tests are named for when they were written (`playtest-fixes`, `spine`, `river`) rather than what they cover, and each file builds its own player and clock. Shared helpers in `tests/` would help.
    - Importing a save code in `ui/panels.tsx` uses `Date.now()` rather than the store's clock.
@@ -145,10 +138,10 @@ From the code and docs review of 9 December 2026, in the order to fix them. Each
 
 Content and art, per `docs/SPEC.md` sections 12 and 14:
 
-- `content/regions.json` (the region, its signature, its arrival spot and rig, its passage), `content/locations/<region>.json`, `content/species/<region>.json`, `content/occurrences/<location>.json`
+- `content/regions.json` (the region, its signature, its arrival spot and rig, its passage, its town goal, any badges of its own), `content/locations/<region>.json`, `content/species/<region>.json`, `content/occurrences/<location>.json`
 - people, errands, letters, thoughts, rumours, companions, shops, items and recipes in the shared files
 - its legend and named fish in `content/legendaries.json`
 - art through `npm run art:prompts` and `npm run art:ingest`
 - `research/<region>/` from `research/_template/`
 
-Engine work, if the region's signature mechanic needs it, comes first, with tests, and is logged in `docs/DECISIONS.md` (Alaska's was entry 113). Until section 9's item 2 is done, also check the places it lists. `tests/regions.test.ts` holds the new region to the contract from its first day.
+Engine work, if the region's signature mechanic needs it, comes first, with tests, and is logged in `docs/DECISIONS.md` (Alaska's was entry 113). No code names a region, place, person or species, outside the island's opening, which is bespoke by design (the walkthrough, the raft and the island's tools in `tutorial.ts`, `goals.ts`, `camp.ts` and `panels.tsx`); keep it so (`CLAUDE.md`, code rule 5). A look the scene draws rather than paints is content too: `scene.surf`, `Species.surfacing` for an air-breather, `Item.tint` for a rod or float. `tests/regions.test.ts` holds the new region to the contract from its first day.

@@ -226,6 +226,10 @@
       "range": 0.44,
       "power": 0.8,
       "accuracy": 0.55
+    },
+    "tint": {
+      "body": "#6e5540",
+      "accent": "#8b6b4a"
     }
   },
   {
@@ -240,6 +244,10 @@
       "range": 0.74,
       "power": 3,
       "accuracy": 0.75
+    },
+    "tint": {
+      "body": "#c2a85c",
+      "accent": "#8b6b4a"
     }
   },
   {
@@ -271,6 +279,10 @@
     "visualNotes": "A round disc cut from a coconut shell, its rim whole and smooth with nothing bitten out of it ('shows a bite' means it bobs when a fish takes the bait). A short wooden peg through a hole in the centre, with the line tied to the peg.",
     "float": {
       "windowBonus": 0.35
+    },
+    "tint": {
+      "body": "#7a5230",
+      "accent": "#f0e6cc"
     }
   },
   {
@@ -428,6 +440,10 @@
       "range": 0.84,
       "power": 5.5,
       "accuracy": 0.85
+    },
+    "tint": {
+      "body": "#8a6a3a",
+      "accent": "#c9a77a"
     }
   },
   {

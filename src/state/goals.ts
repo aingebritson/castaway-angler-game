@@ -26,12 +26,19 @@ export interface Goal {
   nudge: 'now' | 'arrive' | null;
 }
 
-export function stage(s: GameState): number {
+/**
+ * The player's rank, an index into STAGE_NAMES. On the island it follows the island's own tools; after it,
+ * the boats, charts and fish finder held, in any region: a tier-1 boat makes a Deckhand, a tier-2 boat or a
+ * passage chart a Skipper, and a chart with a fish finder a Voyager.
+ */
+export function stage(s: GameState, content: Content): number {
   if (s.flags.launched) {
-    // Voyager: has crossed to a far region (the passage) and carries a fish finder
-    if (has(s, 'river-passage') && has(s, 'fish-finder')) return 6;
-    if (has(s, 'sloop') || has(s, 'river-passage') || has(s, 'riverboat')) return 5;
-    return has(s, 'skiff') || has(s, 'canoe') ? 4 : 3;
+    const held = Object.keys(s.inventory).filter((id) => s.inventory[id] > 0).map((id) => content.items[id]).filter((i) => !!i);
+    const chart = held.some((i) => i.kind === 'chart');
+    const boat = Math.max(-1, ...held.map((i) => i.boat?.tier ?? -1));
+    if (chart && held.some((i) => i.finder)) return 6;
+    if (chart || boat >= 2) return 5;
+    return boat >= 1 ? 4 : 3;
   }
   if (has(s, 'bamboo-rod') && has(s, 'braided-line')) return 2;
   if (has(s, 'stone-knife')) return 1;

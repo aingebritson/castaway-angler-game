@@ -140,6 +140,21 @@ describe('the new errand fields', () => {
     expect(run(g, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(SNOOK, 110, 12000), 'pilings'))).state).toBe('ready');
   });
 
+  it('kept: held to the same filters as a fish landed (one matcher, decisions entry 125)', () => {
+    // Midday in July: a night errand is not met by a fish kept now, nor one in a zone it does not name.
+    const night: QuestGoal = { type: 'catch', speciesId: SNOOK, count: 1, kept: true, phase: 'night' };
+    expect(run(night, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(), 'pilings'))).state).toBe('active');
+    const day: QuestGoal = { type: 'catch', speciesId: SNOOK, count: 1, kept: true, phase: 'day' };
+    expect(run(day, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(), 'pilings'))).state).toBe('ready');
+    const zoned: QuestGoal = { type: 'catchAny', count: 1, distinct: false, kept: true, zoneId: 'harbour' };
+    expect(run(zoned, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(), 'pilings'))).state).toBe('active');
+    expect(run(zoned, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(), 'harbour'))).state).toBe('ready');
+    // A kept trophy, counted only once it is kept.
+    const trophy: QuestGoal = { type: 'catchAny', count: 1, distinct: false, kept: true, grade: 'trophy' };
+    expect(run(trophy, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(SNOOK, 60, 2500), 'pilings'))).state).toBe('active');
+    expect(run(trophy, (s, ctx) => keepFish(s, ctx, landFish(s, ctx, bite(SNOOK, 120, 15000, { grade: 'trophy' }), 'pilings'))).state).toBe('ready');
+  });
+
   it('inEvent: only a fish taken in a water event', () => {
     const g: QuestGoal = { type: 'catchAny', count: 1, distinct: false, inEvent: true };
     expect(run(g, (s, ctx) => landFish(s, ctx, bite(), 'pilings')).state).toBe('active');

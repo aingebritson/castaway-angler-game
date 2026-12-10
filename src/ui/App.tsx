@@ -7,6 +7,7 @@ import { nodeEta } from '../sim/world';
 import { formatClock } from '../sim/time';
 import { baitType } from '../sim/catch';
 import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, pickup, rigOf, sunAt, travel } from '../state/actions';
+import { landfall } from '../state/travel';
 import { nextGoal } from '../state/goals';
 import { coachStep, focusHotspots, navHidden } from '../state/tutorial';
 import { badges } from '../state/museum';
@@ -194,6 +195,8 @@ export function App() {
 
   const c = store.content;
   const loc = c.locations[s.locationId];
+  // Where the raft makes landfall when the ending card closes.
+  const landing = ending ? landfall(c, loc.regionId) : null;
   const ctx = store.ctx();
   const sun = sunAt(ctx, loc.id);
   const goal = nextGoal(s, c);
@@ -326,10 +329,10 @@ export function App() {
       {thinking && <ThoughtCard key={thoughts[0].id} msg={thoughts[0]} onDone={() => setThoughts((q) => q.slice(1))} />}
       {ending && (
         <EndingCard
-          hasPort={!!c.locations['port-esperanza']}
+          hasPort={!!landing}
           onDone={() => {
             setEnding(false);
-            if (c.locations['port-esperanza']) store.run(travel, 'port-esperanza');
+            if (landing) store.run(travel, landing);
           }}
         />
       )}

@@ -22,6 +22,14 @@ export function boatTier(s: GameState, c: Content, regionId: string): number {
   return t;
 }
 
+/** Where a boat leaving a region makes landfall: the port of the next region by `order`, or null after the last. The raft off the island lands here. */
+export function landfall(c: Content, fromRegionId: string): string | null {
+  const from = c.regions[fromRegionId];
+  if (!from) return null;
+  const next = Object.values(c.regions).filter((r) => r.order > from.order).sort((a, b) => a.order - b.order)[0];
+  return next ? Object.values(c.locations).find((l) => l.regionId === next.id && l.kind === 'port')?.id ?? null : null;
+}
+
 /** Calendar month (0..11) at a region, read at its first location's clock. */
 export function regionMonth(ctx: Ctx, regionId: string): number {
   const loc = Object.values(ctx.content.locations).find((l) => l.regionId === regionId);

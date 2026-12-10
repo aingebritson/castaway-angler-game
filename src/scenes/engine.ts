@@ -19,7 +19,8 @@ import { backgroundAt } from '../sim/water';
 import { waterNow, zonesNow } from '../state/travel';
 import type { WaterLevel } from '../content/schema';
 
-const SEA_LEVEL: Record<string, number> = { beach: 1, 'rocky-point': 1, lagoon: 0.6, camp: 0.5, grove: 0.2 };
+/** The surf in the ambient sound where a place does not set its own (`scene.surf`). */
+const SURF = 0.6;
 
 export class Engine {
   fishing: Fishing | null = null;
@@ -170,7 +171,7 @@ export class Engine {
       this.light = lightFor(sun, torch);
       this.info.moon = moonPhase(ctx.now);
       this.lightAge = 0;
-      this.audio.ambient(SEA_LEVEL[loc.scene.painter] ?? 0.6, this.light.night);
+      this.audio.ambient(loc.scene.surf ?? SURF, this.light.night);
       // the month turned (or the debug clock moved): the river may have risen or fallen
       // or the date moved a seasonal zone (a lake's ice, a river mouth's opening)
       const water: WaterLevel | null = waterNow(ctx, loc.regionId);

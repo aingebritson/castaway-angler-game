@@ -2132,6 +2132,12 @@
       "stamina": 0
     },
     "silhouette": "dolphin",
+    "surfacing": {
+      "pod": [2, 1, 1, 1],
+      "fin": 0.035,
+      "wet": 0.8,
+      "roll": 2.1
+    },
     "tint": {
       "body": "#d8a0a8",
       "accent": "#8a5a60"
@@ -2183,6 +2189,9 @@
       "stamina": 0
     },
     "silhouette": "dolphin",
+    "surfacing": {
+      "fin": 0.11
+    },
     "tint": {
       "body": "#8a9098",
       "accent": "#d8dce0"
