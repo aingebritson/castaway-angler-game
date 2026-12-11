@@ -2,7 +2,47 @@
 
 Things noticed while playing, to explore and maybe fix later. These are not yet decisions; when one is acted on, it moves to `DECISIONS.md` and comes off this list.
 
+Each note says what Andy saw. Where it has been looked into, *Cause* says what the code does, and *Ideas* lists options for whoever takes it on.
+
 ## To explore
+
+### v1 playtest, from a new game (10 December 2026, reached the Cayes)
+
+#### Bugs
+
+- **The guide sometimes leaves the bait off a catch.** Early on the island, a couple of kinds caught on sand fleas showed as caught with no bait marked.
+  *Cause:* `landFish` in `src/state/catching.ts` uses up the bait before `recordCatch` reads the rig. On the last of a bait, the rig has none left by then, so the catch is recorded with no bait. If another bait is in the bag, `tidyRig` may put it on first, and the catch is recorded under the wrong bait. Early on the island you dig three sand fleas at a time, so this happens a lot.
+  *Ideas:* read the bait type before `useBait`, and pass it in. Check every other place that calls `useBait` before recording (bites, takers, stolen bait). Saves already played have bait missing from some records. A repair pass could fill a cell only where nothing else could have been on the hook, or we can leave them.
+- **Delphine named Tobias (and Reyes) before Andy had met either.**
+  *Cause:* Delphine's remark `ironjaw-seen` ("You saw Old Ironjaw? Tobias told Reyes and Reyes told me…") has `when` as two groups, `[[seen], [heard]]`, and groups mean *any*. Old Ironjaw is already *heard* from the island's pages, so the remark can play on the second visit to her, even when he has not been seen. The writing lint missed it because its names check counts everyone in the speaker's own region as known, whether met or not (`docs/WRITING.md` section 4).
+  *Ideas:* fix this remark's conditions. Then close the gap: the lint should treat a person in the same region as unknown until the line's conditions say they have been met. That may need a `met` condition, or a rule that any `quest` condition naming one of their errands counts as meeting them. Expect the stricter check to find more lines like this in all three towns.
+
+#### The fishing scene
+
+- **Water-event toasts go too fast and come mid-fight.** They disappear before they can be read, and they often pop up during a fight. Better only between casts, or while waiting for a bite.
+  *Cause:* the castaway's first words on a kind of event (`waterEventSeen`, `src/state/catching.ts`) are a toast, and every toast lasts 3.6 seconds (`src/ui/App.tsx`), however long its text. The companion's line for an event is already held back in a fight (`src/scenes/fishing/events.ts`), but the toast is not.
+  *Ideas:* hold the event's first words until the fight ends, or until the line is idle or waiting, and show them for longer, scaled to the text. Or make them a short thought card shown between casts, as signs already do. The note is still logged in the journal either way.
+- **Sight-cast fish lock on from too far away.** With a lure, the locked-on fish often can't catch it, and nothing else will bite while it is locked on. With bait you often want the fish that don't show a shadow, so a long-distance lock is frustrating there too. They should not lock on from far away.
+  *Cause:* `noticeCheck` (`src/scenes/fishing/swimmers.ts`) measures range in the fish's own body lengths: 3.6 lengths as the cast lands, 2.6 while waiting and 3 on a retrieve. The bigger the fish, the further away it notices. Once one is approaching, the blind bite and the lure's own strikes are held (`scene.ts`, "a fish is coming; hold the blind bite") until it arrives or gives up.
+  *Ideas:* cap the range in screen distance as well as body lengths. Let an approach give up after a few seconds, or once the lure outpaces it. Stop an approaching fish blocking other bites, or block them only for the last second or so. Check against the sight-casting rule in `docs/SPEC.md` section 4 ("one to three body lengths ahead") and against `npm run golden`.
+
+#### People and story
+
+- **Too much talk every time you open a shop.** In the Cayes, each visit to a shop plays 5 to 7 lines, which is a lot when you only want to sell fish. It also lets lines get out of order (Delphine above). It feels like an info-dump and makes the story less fun. Andy suggests RPG-style dialogue: you choose to talk to someone, and what about. Open to other ideas.
+  *Cause:* opening a person or a shop runs `talk` (`src/state/talk.ts`), which plays in turn the daily word (once a day), anything handed over, the best remark that holds, and the errand on offer. That can be three or four scenes of 3 to 8 beats before the shop shows. This is the second time the Cayes have felt like too much at once: decisions entry 86 fixed the first.
+  *Ideas:* a shop opens straight to its shop, with the person's portrait and a "Talk" button. Talking opens a menu: the errand, "What's new?" (the remarks), and the topics, which already work as things to ask about. Only a first meeting, and perhaps a handover, plays by itself. A marker on the portrait shows when something new is waiting. This also helps the pacing problem: remarks wait to be asked for, so they can't stack up. This is story-shaped work, so it needs Andy's calls before it is built.
+
+#### Crafting and the economy
+
+- **Crafting is half-built after the island.** You craft on the island, and then it stops. You keep netting planks, shells and driftwood that have no use except selling. You can only craft on the island, so making anything means going back. Maybe a cleaner cut: crafting belongs to the island, and that part of the game ends when you leave.
+  *Cause:* the workbench is a hotspot at the island's camp, and every recipe but one (Marlys's mended seine, an errand) is an island recipe. Every region's junk table still nets driftwood, rope, planks and shells. The spec (section 6, "After the island") says crafting goes on as the specialist path: bait and lures from local materials, traps, repairs and trade goods. That was never built, so the spec describes more than the game has.
+  *Ideas:* (a) a clean cut: crafting is the island's signature, it ends there, junk after the island becomes things worth finding (bottles with rumours, things people want, things to sell or give the museum), and the spec says so. (b) A light kit in each town: a few recipes per region from local materials, such as smoking or salting, cut bait, and one local lure, with no return to the island. Either way, decide it together with freshness, below.
+- **Selling stale fish costs nothing.** Delphine talks about fresh fish a lot, but she pays the same for fish days old, such as fish carried over from the island. Should fish spoil after a day unless smoked? Then smoking needs to be possible off the island, perhaps at a station in each town.
+  *Cause:* kept fish carry no age, and the market pays the same whenever they were caught. An errand can ask for fish caught the same day (`sameDay`), but the price doesn't.
+  *Ideas:* the first pillar, chill, rules out a countdown that destroys the catch, so freshness should cost money, not fish: full price the day it's caught, less after, and smoked or salted fish hold their value. That gives Delphine's lines teeth and gives preserving a reason to exist off the island. It ties to the crafting question.
+- **The coconut float and stone sinker last the whole game.** They should be replaced in the Cayes, even if only for looks.
+  *Cause:* no shop sells a float. The only sinker in a shop is Alaska's halibut weight. The float shows on the water and has its own colour (`Item.tint`).
+  *Ideas:* a shop float and sinker in the Cayes, cheap, perhaps with a small real effect (a float that shows nibbles more clearly, a sinker that reaches a deeper zone sooner). Or just a new look. Each region could sell its own.
 
 ### Art
 - **Moving sighting silhouettes look janky.** The dolphin is the worst. Underwater sightings are less bad but still not great. Turns and the dolphin's roll are now smoothed (decision 87). Look again in play; if they still jar, the next step is painted art for the moving shapes, or showing only a splash or wake for dolphins.
