@@ -7,6 +7,17 @@ import type { Content } from '../content/assemble';
 import type { Location, WaterLevel, Zone } from '../content/schema';
 import { type World, whenWorld } from './events';
 
+/**
+ * The band of cast distance each castable zone covers, as the fishing scene reads it (`zoneAt`): in order of
+ * `minCastRange`, each from its own up to the next one's, the last out to the far end of the water (1). The
+ * first runs from the feet, since a cast short of it lands in it too. Two zones that start at the same distance
+ * leave the first with no water at all.
+ */
+export function castBands(zones: readonly Zone[]): { zone: Zone; from: number; to: number }[] {
+  const cast = zones.filter((z) => z.cast).sort((a, b) => a.minCastRange - b.minCastRange);
+  return cast.map((zone, i) => ({ zone, from: i ? zone.minCastRange : 0, to: cast[i + 1]?.minCastRange ?? 1 }));
+}
+
 /** Where the water stands in a region this month, or null for regions without a flood pulse. */
 export function waterLevel(content: Content, regionId: string, month: number): WaterLevel | null {
   return content.regions[regionId]?.water?.[month] ?? null;

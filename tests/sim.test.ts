@@ -7,6 +7,7 @@ import { simulateFight, startFight, stepFight } from '../src/sim/fight';
 import { hashSeed, makeRng, normCdf, weighted } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
 import { localTime, moonIndex, sunInfo } from '../src/sim/time';
+import { castBands } from '../src/sim/water';
 import { craftCheck, pickProvisions, recipeView, refreshNode, resolveTrap, tablePick } from '../src/sim/world';
 
 const { content, issues } = loadContentNode();
@@ -68,6 +69,29 @@ describe('content', () => {
         expect(candidatePool(c).length, `${phase} month ${month}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('zones as bands of cast distance (decisions entry 133)', () => {
+  const zone = (id: string, minCastRange: number, cast = true) => ({ id, name: id, minCastRange, junkRate: 0, junkTable: 'beach', cast });
+
+  it('each runs from its own start to the next one out, the first from the feet, the last to the far end; two at one start leave the first none', () => {
+    const bands = castBands([zone('far', 0.6), zone('pots', 0, false), zone('near', 0.1), zone('mid', 0.3)]);
+    expect(bands.map((b) => [b.zone.id, b.from, b.to])).toEqual([['near', 0, 0.3], ['mid', 0.3, 0.6], ['far', 0.6, 1]]);
+    const same = castBands([zone('a', 0), zone('b', 0), zone('c', 0.4)]);
+    expect(same.map((b) => b.to - b.from)).toEqual([0, 0.4, 0.6]);
+  });
+
+  it('a lure fished to a zone’s far edge spends seconds in it, and the sim says how many, with its strikes', () => {
+    const r = runSim(content, { locationId: 'kenai-river', rigId: 'alaska-bead', casts: 200, at: Date.parse('2027-07-20T20:00:00Z'), seed: 2 });
+    for (const z of r.zones) {
+      expect(z.lure, z.zoneId).toBeTruthy();
+      expect(z.lure!.inZoneS, z.zoneId).toBeGreaterThan(3);
+      expect(z.lure!.retrieveS).toBeGreaterThanOrEqual(z.lure!.inZoneS);
+      expect(z.lure!.strikesPerHour, z.zoneId).toBeGreaterThan(0);
+    }
+    const bait = runSim(content, { locationId: 'rocky-point', rigId: 'starter', casts: 50, at: Date.parse('2027-01-15T15:00:00Z'), seed: 2 });
+    expect(bait.zones.every((z) => !z.lure)).toBe(true);
   });
 });
 

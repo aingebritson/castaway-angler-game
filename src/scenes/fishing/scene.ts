@@ -10,7 +10,7 @@
  */
 import type { Legendary, Location, Sign, Taker, Zone } from '../../content/schema';
 import { vibrate } from '../../platform/audio';
-import { type FishBite, castRange, spoolOf, strikeRate } from '../../sim/catch';
+import { type FishBite, RETRIEVE_END, RETRIEVE_PER_S, castRange, spoolOf, strikeRate } from '../../sim/catch';
 import { type World, rollTaker, takersFor } from '../../sim/events';
 import { type FightState, startFight, stepFight } from '../../sim/fight';
 import { legendsWithSigns } from '../../sim/legends';
@@ -690,7 +690,7 @@ export class Fishing {
         const l = this.lure;
         const lure = this.rig()?.lure?.lure;
         l.speed += ((this.holding ? 1 : 0) - l.speed) * clamp(dt * 2.4, 0, 1);
-        l.d -= l.speed * 0.115 * dt;
+        l.d -= l.speed * RETRIEVE_PER_S * dt;
         audio.reel(this.holding ? 0.4 + 0.6 * l.speed : 0, 0);
         const pos = this.lurePos();
         this.floatPos = pos;
@@ -722,7 +722,7 @@ export class Fishing {
           l.followed = true;
           this.host.toast(l.speed > (lure?.speedBand[1] ?? 1) ? 'A shape followed, then fell behind. Too fast?' : 'A shape followed, then lost interest. Too slow?', '👀');
         }
-        if (l.d <= 0.035) {
+        if (l.d <= RETRIEVE_END) {
           audio.reel(0);
           this.setPhase('idle');
         }

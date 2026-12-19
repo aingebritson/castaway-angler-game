@@ -807,7 +807,7 @@
       {
         "id": "deep",
         "name": "Deep ledge",
-        "minCastRange": 0.86,
+        "minCastRange": 0.85,
         "junkRate": 0.02,
         "junkTable": "reef-junk",
         "blurb": "Past the last coral.",

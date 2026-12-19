@@ -4,12 +4,12 @@
  */
 import type { Content } from '../content/assemble';
 import type { Rarity } from '../content/schema';
-import { type CatchCtx, type Rig, castRange, spoolOf, drawCruiser, fishValue, planWait, resolveBite, rigPower, sightReaction, strikeRate } from './catch';
+import { type CatchCtx, type Rig, RETRIEVE_END, RETRIEVE_PER_S, castRange, spoolOf, drawCruiser, fishValue, planWait, resolveBite, rigPower, sightReaction, strikeRate } from './catch';
 import { eventRate, eventsFor, takersFor, type World } from './events';
 import { simulateFight } from './fight';
 import { makeRng, weighted } from './rng';
 import { moonIndex, sunInfo } from './time';
-import { waterLevel, zonesAt } from './water';
+import { castBands, waterLevel, zonesAt } from './water';
 
 export interface SimOptions {
   locationId: string;
@@ -46,10 +46,22 @@ export interface SpeciesRow {
   meanFightS: number;
 }
 
+/**
+ * A lure cast to the far edge of a zone's band and brought straight back at the middle of its speed band, as the
+ * scene moves it: seconds in this zone, seconds of the whole retrieve, and strikes an hour taken in this zone, per
+ * hour of casting and retrieving there, fights aside (decisions entry 133). A zone a lure cannot fish shows here.
+ */
+export interface LurePass {
+  inZoneS: number;
+  retrieveS: number;
+  strikesPerHour: number;
+}
+
 export interface ZoneReport {
   zoneId: string;
   zoneName: string;
   reachable: boolean;
+  lure?: LurePass;
   casts: number;
   rows: SpeciesRow[];
   junk: number;
@@ -119,6 +131,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
   const water = waterLevel(content, loc.regionId, sun.local.month);
   const season: World = { phase: sun.phase, month: sun.local.month, water, moon: moonIndex(opts.at), local: sun.local };
   const zones = zonesAt(loc, water, season).filter((z) => z.cast && (!opts.zoneId || z.id === opts.zoneId));
+  const bands = castBands(zonesAt(loc, water, season));
   const reports: ZoneReport[] = [];
 
   for (const [zi, zone] of zones.entries()) {
@@ -146,6 +159,16 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       byRarity: { common: { fights: 0, seconds: 0, landed: 0 }, uncommon: { fights: 0, seconds: 0, landed: 0 }, rare: { fights: 0, seconds: 0, landed: 0 }, epic: { fights: 0, seconds: 0, landed: 0 } },
       fightShare: 0, eventsPerHour: 0, inEvent: 0, taken: 0, takenPerHour: 0, cut: 0,
     };
+    const band = bands.find((x) => x.zone.id === zone.id);
+    const lureBand = rig.method === 'lure' ? rig.lure?.lure?.speedBand : undefined;
+    if (reachable && band && lureBand) {
+      const far = Math.min(band.to, range);
+      const v = RETRIEVE_PER_S * (lureBand[0] + lureBand[1]) / 2;
+      const inZoneS = Math.max(0, far - Math.max(band.from, RETRIEVE_END)) / v;
+      const retrieveS = Math.max(0, far - RETRIEVE_END) / v;
+      const flightS = 0.5 + 0.35 * far;
+      rep.lure = { inZoneS, retrieveS, strikesPerHour: (strikeRate(ctx) * 0.66 * inZoneS * 3600) / Math.max(1, retrieveS + flightS) };
+    }
     let waitTotal = 0;
     let fightTotal = 0;
     let fights = 0;

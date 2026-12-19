@@ -96,7 +96,7 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 | `events.ts` | Water events and takers, and `whenWorld` |
 | `legends.ts` | Which signs can show and how often |
 | `runs.ts` | Alaska's salmon runs: a curve over the real calendar, drawn per year |
-| `water.ts` | The flood pulse: the river's level by month, and which zones and paintings go with it |
+| `water.ts` | The flood pulse: the river's level by month, and which zones and paintings go with it; `castBands`, each castable zone's band of cast distance as the scene reads it |
 | `time.ts` | Local time, sun phases and the moon from epoch ms and a time zone |
 | `world.ts` | Things that run on timestamps: regrowth, traps, the drying rack, crafting checks |
 | `simulate.ts` | The balance simulator behind `npm run sim` and the sim tests |

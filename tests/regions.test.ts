@@ -13,6 +13,7 @@ import type { Legendary, Person, Region, Thought } from '../src/content/schema';
 import { loadContentNode } from '../src/content/loadNode';
 import { WRITING_STRICT, lintWriting, personNames, strictErrors } from '../scripts/lib/writing';
 import { sunInfo } from '../src/sim/time';
+import { castBands, waterLevel, zonesAt } from '../src/sim/water';
 import { STAGE_NAMES, nextGoal, stage } from '../src/state/goals';
 import { badges } from '../src/state/museum';
 import { newGame } from '../src/state/state';
@@ -152,6 +153,23 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
       expect(!ph.length || ph.includes('day') || ph.includes('night'), `${l.id}: best only at dawn or dusk`).toBe(true);
       if (ph.length && !ph.includes('day')) longNights(l.spawn.locationId, l.id);
     }
+  });
+
+  it('fishing: every castable zone is at least 0.15 of a cast wide, on every day of the year (decisions entry 133)', () => {
+    const thin: string[] = [];
+    for (const loc of locationsOf(r)) {
+      for (let day = 0; day < 365; day++) {
+        const sun = sunInfo(Date.UTC(2027, 0, 1, 12) + day * 86400e3, loc, 'UTC', content.balance);
+        const month = sun.local.month;
+        const water = waterLevel(content, r.id, month);
+        for (const b of castBands(zonesAt(loc, water, { phase: 'day', month, water, moon: 0, local: sun.local }))) {
+          const w = b.to - b.from;
+          const at = `${loc.id} ${b.zone.id}`;
+          if (w < 0.15 - 1e-9 && !thin.some((t) => t.startsWith(at))) thin.push(`${at}: ${w.toFixed(2)} wide on day ${day + 1}`);
+        }
+      }
+    }
+    expect(thin).toEqual([]);
   });
 
   it('named fish: two or three', () => {

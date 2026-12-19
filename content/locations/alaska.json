@@ -277,7 +277,7 @@
       {
         "id": "fishing-hole",
         "name": "The Fishing Hole",
-        "minCastRange": 0,
+        "minCastRange": 0.2,
         "junkRate": 0.03,
         "junkTable": "alaska-junk",
         "blurb": "A lagoon dug out of the gravel and stocked with kings and coho. Fished when a run is in; between runs, empty water.",
@@ -306,7 +306,7 @@
       {
         "id": "spit-beach",
         "name": "The beach",
-        "minCastRange": 0.35,
+        "minCastRange": 0.4,
         "junkRate": 0.05,
         "junkTable": "alaska-junk",
         "blurb": "The Spit's outer shore: steep gravel, a fast drop-off and the whole bay in front of it."
@@ -757,7 +757,7 @@
       {
         "id": "middle-river",
         "name": "Middle river",
-        "minCastRange": 0.3,
+        "minCastRange": 0.4,
         "junkRate": 0.02,
         "junkTable": "alaska-junk",
         "blurb": "From the lake down to Soldotna, with a boulder below the rapids that everybody knows.",
@@ -770,7 +770,7 @@
       {
         "id": "upper-river",
         "name": "Upper river",
-        "minCastRange": 0.35,
+        "minCastRange": 0.7,
         "junkRate": 0.02,
         "junkTable": "alaska-junk",
         "blurb": "The outlet of Skilak Lake. Drift only, no motors.",

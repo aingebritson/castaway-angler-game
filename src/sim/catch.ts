@@ -106,6 +106,11 @@ export const rigPower = (rig: Rig): number => Math.min(rig.rod.rod?.power ?? 0, 
 /** Line on the spool, in fight distance units: a reel lets a strong fish run further before it is gone. */
 export const spoolOf = (rig: Rig): number => 1 + 0.6 * (rig.reel?.reel?.capacity ?? 0);
 
+/** A lure at full speed comes in this much of a cast each second; in its band it goes at that fraction of it. */
+export const RETRIEVE_PER_S = 0.115;
+/** Where a retrieve ends: the lure is at the feet, and comes out of the water. */
+export const RETRIEVE_END = 0.035;
+
 export const castRange = (rig: Rig): number => (rig.rod.rod?.range ?? 0) + (rig.sinker?.sinker?.rangeBonus ?? 0);
 
 /** Affinity keys offered by whatever is on the end of the line. */

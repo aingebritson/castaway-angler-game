@@ -28,16 +28,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ### v1 playtest, continued (17 and 18 December 2026, the Cayes and the Rio Negro)
 
-#### The fishing scene
-
-- **Some far zones are too thin to fish with a lure.** Andy cast a few dozen times for wahoo in the Cut's blue water and hooked nothing there. The Cut's part is settled: its blue water became a place of its own, the Drop (decisions entry 127). The same shape is still open in Alaska.
-  *Cause:* zones are bands of cast distance, and a lure starts where it lands and comes straight back, covering about 0.035 to 0.07 of a cast each second in its speed band (`l.d -= l.speed * 0.115 * dt` in `src/scenes/fishing/scene.ts`). A band a few percent wide gets well under a second of it, at a small pool's fraction of the base strike rate. The Kenai's middle river, where the Senator lives (taken on a bead or a fly), runs only from 0.3 to 0.35 of a cast. The patch reef's deep water (from 0.86) and the Rio's deep channel (from 0.85) are narrow but fishable.
-  *Ideas:*
-  - **Widen the Kenai's reaches,** so each gets a fair share of the cast. Afterwards, check the arrival-variety and region tests and `npm run sim`.
-  - **A check,** in the validator or the region test: every castable zone is at least about 0.15 of a cast wide, and a lure retrieved in its band spends at least a few seconds in every zone it can reach.
-  - **`npm run sim`** could report lure bites per hour by zone, which would catch a zone a lure can't fish.
-  - **Trolling from the boat** is how offshore water is really fished, with the lure staying out in the blue. That belongs to the reef's offshore work, not to this fix.
-
 #### Story
 
 - **The schooner is a big part of the story, but does it do anything?** (Claude's note, from looking into the sloop; Andy agreed it's a good point.)

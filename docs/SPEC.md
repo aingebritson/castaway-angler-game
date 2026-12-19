@@ -65,7 +65,7 @@ Three nested loops carry the game. Fishing is the moment loop; crafting and buyi
 
 Fishing is one continuous touch interaction in a portrait scene: drag to cast, wait or reel, tap to hook, hold and release to fight.
 
-**Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone has its own species pool. The rod's cast range decides which zones can be reached.
+**Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone is a band of cast distance, from its own start to the next zone's, and is at least 0.15 of a cast wide, so a lure brought back through it spends seconds there (decisions entry 133). Each zone has its own species pool. The rod's cast range decides which zones can be reached.
 
 **Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot. Better rods reach further and wobble less.
 
@@ -644,7 +644,7 @@ Six milestones. M0 is a gate: if casting and landing a fish is not fun with plac
 | Writing | The house rules in `docs/WRITING.md`; the writing lint clean; the voice test passed |
 | Legend | One legend with the full arc (section 5); two routes per clue dimension; three or more sign kinds; a duel in stages; a remark from every person in the region when he is landed |
 | Named fish | Two or three |
-| Fishing | One signature mechanic new to this region; three or more kinds of water event; structure in at least half the castable zones; at least one taker; an arrival spot that passes the variety rule (section 4) |
+| Fishing | One signature mechanic new to this region; three or more kinds of water event; structure in at least half the castable zones; every castable zone 0.15 of a cast wide or more, on every day of the year; at least one taker; an arrival spot that passes the variety rule (section 4) |
 | Gear | Every tier sold opens something; prices follow the ladder rule (section 8); the arrival gear is sold or made in an earlier region |
 | Museum | A wing and its letter; preserving works there; two obtainable rumours for every rare and epic species; no clue or story beat needs another region |
 | Thoughts | The castaway reacts to arriving, to meeting each person, to the legend's stages and to leaving |
@@ -666,10 +666,11 @@ Exceptions, each deliberate:
 | Gear prices rise with stats; one price per item; every tier opens something | Validator | Error |
 | Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
-| The region contract: story brief headings, people counts, legend, named fish, fishing, gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
+| The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
 | No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in a line that can wait, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
+| A lure's seconds and strikes an hour in each zone, cast to its far edge | `npm run sim` | For the balance review |
 | Legend timing and duel odds | `tests/legends.test.ts`, `named-fish.test.ts`, `rio-people.test.ts` | Error |
 
 The writing review checks what cannot be counted: that no role or errand shape is copied, that each thread has its beginning, middle and end, and the voice test.
