@@ -1010,8 +1010,14 @@ export const Balance = z.object({
   provisions: z.object({ fish: z.number(), species: z.number() }),
   trap: z.object({ catchesPerHour: z.number() }),
   legendaryChance: z.number(),
-  /** Legends outside their best months: the chance per cast is multiplied by this (improvement spec 12.3). */
-  legends: z.object({ offSeasonMult: z.number().min(0).max(1) }).default({ offSeasonMult: 0.05 }),
+  /**
+   * Legends outside their best months, and outside their best time of day: the chance per cast is multiplied by
+   * each (improvement spec 12.3, decisions entry 132). Never zero, so neither is ever the only time.
+   */
+  legends: z.object({
+    offSeasonMult: z.number().gt(0).max(1),
+    offPhaseMult: z.number().gt(0).max(1).default(0.05),
+  }).default({ offSeasonMult: 0.05, offPhaseMult: 0.05 }),
   /** Casts between one lesson and the next, so ideas arrive one at a time. */
   creelLimit: z.number(),
 });

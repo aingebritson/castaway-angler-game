@@ -271,7 +271,8 @@
       "locationId": "the-cut",
       "zone": "blue-edge",
       "phases": [
-        "dusk"
+        "dusk",
+        "night"
       ],
       "months": [
         5,
@@ -300,7 +301,7 @@
       },
       {
         "dimension": "when",
-        "text": "Only at dusk, when the water goes copper.",
+        "text": "From dusk, when the water goes copper, on into the dark.",
         "sourceQuestId": "tobias-3"
       },
       {
@@ -950,7 +951,8 @@
       "zone": "deep",
       "phases": [
         "dawn",
-        "dusk"
+        "dusk",
+        "night"
       ],
       "months": [],
       "rig": [],
@@ -964,7 +966,7 @@
       },
       {
         "dimension": "when",
-        "text": "At the edges of the day: dawn and dusk.",
+        "text": "At the edges of the day, dawn and dusk, and through the night between.",
         "sourceQuestId": "person:alvarez"
       }
     ],

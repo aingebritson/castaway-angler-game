@@ -1084,10 +1084,10 @@
     "title": "Rádio Raimundo",
     "offer": [
       {
-        "say": "Tomorrow, the main river at first light. Rádio Raimundo broadcasts live from your canoe, and the fish come up to listen."
+        "say": "Out to the main river, you and me. Rádio Raimundo broadcasts live from your canoe, and the fish come up to listen."
       },
       {
-        "say": "Two fish at dawn, with me aboard. Once the sun is up they get clever, and so do I, but later."
+        "say": "Two fish, with me aboard, any hour you like. First light is best; after that they get clever, and so do I, but later."
       }
     ],
     "goal": {
@@ -1095,13 +1095,12 @@
       "count": 2,
       "distinct": false,
       "locationId": "rio-channel",
-      "phase": "dawn",
       "with": "raimundo"
     },
-    "progressText": "Catch two fish on the main river at dawn, with Raimundo aboard",
+    "progressText": "Catch two fish on the main river, with Raimundo aboard",
     "done": [
       {
-        "say": "Did you see the mist come off the water? Ten thousand mornings I’ve seen it, and I’m still not bored, and I’m bored of everything."
+        "say": "The mist comes off this water at first light. Ten thousand mornings I’ve seen it, and I’m still not bored, and I’m bored of everything."
       },
       {
         "say": "When the water drops, September to the end of the year, the big tucunaré get squeezed into the lagoons with nowhere else to go. Like a bus in Manaus.",

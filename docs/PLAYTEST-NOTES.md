@@ -28,20 +28,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ### v1 playtest, continued (17 and 18 December 2026, the Cayes and the Rio Negro)
 
-#### Time of day
-
-- **Nothing should depend on dawn or dusk.** Raimundo's second errand needs two fish at dawn. Dawn on the river comes before Andy is awake, so he can never do it, and he won't set an alarm for a game. He likes the real time zones. The trouble is gating anything on a short phase that, depending on where the player lives, may fall in the middle of their night.
-  *Cause:* dawn runs from 40 minutes before sunrise to an hour after it, and dusk from an hour before sunset to 40 minutes after (`content/balance.json`): 100 minutes each, in the region's own time. Sunrise at Manaus stays near 6 a.m. all year, so the river's dawn runs from about 5 to 7:15 local time. On the US east coast in winter that is about 4 to 6:15 a.m., and further west it is earlier. Three things depend on dawn or dusk alone:
-  - **Raimundo's second errand,** `raimundo-2`, "Rádio Raimundo": two fish on the main river at dawn with Raimundo aboard (`goal.phase: "dawn"`). His errands come in order, so his last four wait behind it, among them the Old Gold clue in his third.
-  - **The Bishop.** His `spawn.phases` is dusk only, and the time of day is a hard condition: `legendChance` in `src/sim/catch.ts` gives 0 outside it. Only the season is treated as a best time. Dusk in Belize is evening in the Americas but the small hours in Europe.
-  - **The Harbourmaster,** a named fish on the patch reef: dawn or dusk only, through the same code.
-  No species is caught only at dawn or dusk, and neither the guide nor any badge needs a dawn catch. Tobias's night errand (`tobias-2`) is fine because night is long. Alaska's summer nights are short, though, so the same care applies there.
-  *Ideas:*
-  - **A rule: a time of day can make something better, but it is never the only time for it.** No errand, legend, named fish, clue route or badge needs dawn or dusk. Night is allowed only where it is long all year. Put the rule in the region contract (`docs/SPEC.md` section 14). Then make `tests/regions.test.ts` or the validator fail on an errand goal with `phase` dawn or dusk, and on a legend or named fish whose phases are only dawn or dusk.
-  - **Legends and named fish:** treat the time of day as the season is treated (decisions entry 99). It is the fish's best time, and outside it the chance is cut but never zero. The "when" clue still tells the player the best time. This is a small engine change in `legendChance`, to be logged and tested. For the Bishop alone, the other way is to widen dusk to dusk and night, which is also true of tarpon.
-  - **Raimundo's errand:** rewrite it so it can be done at any hour: two fish on the main river with Raimundo aboard. The dawn can stay as flavour; he might say something else if it does happen at first light. Keep his voice, and run the writing lint. The errand keeps its id, so a save holding it needs no migration, but check that progress already counted still counts.
-  - **New Zealand:** the region would follow the same rule. The evening rise is a best time, not a gate.
-
 #### The fishing scene
 
 - **Some far zones are too thin to fish with a lure.** Andy cast a few dozen times for wahoo in the Cut's blue water and hooked nothing there. The Cut's part is settled: its blue water became a place of its own, the Drop (decisions entry 127). The same shape is still open in Alaska.

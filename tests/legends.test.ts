@@ -63,6 +63,37 @@ describe('legendaries', () => {
     expect(legendaryActive(iron, legendCtx('ironjaw', 'master-live'))).toBe(false);
   });
 
+  it('take best at their hour, and never only then (decisions entry 132)', () => {
+    const b = content.balance.legends;
+    expect(b.offPhaseMult).toBeGreaterThan(0);
+    const bishop = content.legendaries['the-bishop'];
+    const c = legendCtx('the-bishop', 'master-live');
+    const best = legendChance(bishop, c);
+    expect(best).toBeGreaterThan(0);
+    expect(legendChance(bishop, { ...c, phase: 'night' })).toBe(best);
+    expect(legendChance(bishop, { ...c, phase: 'day' })).toBeCloseTo(best * b.offPhaseMult, 10);
+    expect(legendChance(bishop, { ...c, phase: 'day', month: 0 })).toBeCloseTo(best * b.offPhaseMult * b.offSeasonMult, 10);
+    // Where, the moon and the bait still must hold.
+    expect(legendChance(bishop, { ...c, phase: 'day', moon: 2 })).toBe(0);
+    expect(legendChance(bishop, { ...c, phase: 'day', zoneId: 'channel' })).toBe(0);
+    // Every legend and named fish has a long time of day among his best, or none at all.
+    for (const l of Object.values(content.legendaries)) {
+      const ph = l.spawn.phases;
+      expect(!ph.length || ph.includes('day') || ph.includes('night'), l.id).toBe(true);
+    }
+  });
+
+  it('the content check refuses an errand that needs dawn or dusk, and a legend at his best only then', () => {
+    const files = readContentFiles();
+    const quests = files['quests.json'] as { id: string; goal: Record<string, unknown> }[];
+    quests.find((q) => q.id === 'tobias-2')!.goal.phase = 'dusk';
+    const legs = files['legendaries.json'] as { id: string; spawn: { phases: string[] } }[];
+    legs.find((l) => l.id === 'harbourmaster')!.spawn.phases = ['dawn', 'dusk'];
+    const { issues } = assembleContent(files);
+    expect(issues.errors.some((e) => e.includes('quest tobias-2') && e.includes('dusk'))).toBe(true);
+    expect(issues.errors.some((e) => e.includes('legendary harbourmaster') && e.includes('dawn or dusk'))).toBe(true);
+  });
+
   it('are just above the normal range and plausible against real records', () => {
     for (const l of Object.values(content.legendaries)) {
       const sp = content.species[l.speciesId];

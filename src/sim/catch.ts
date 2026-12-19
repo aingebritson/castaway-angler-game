@@ -392,6 +392,8 @@ export function legendDimensionHolds(leg: Legendary, dim: ClueDimension, ctx: Ca
 }
 
 const NOT_SEASON: ClueDimension[] = ['where', 'when', 'moon', 'bait'];
+/** What must hold for him to take at all: his months and his hour are only his best (decisions entries 99 and 132). */
+const MUST: ClueDimension[] = ['where', 'moon', 'bait'];
 
 /** Do all of a legendary's spawn conditions hold for this cast, his best months included? */
 export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
@@ -399,14 +401,17 @@ export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
 }
 
 /**
- * The chance he takes this cast (improvement spec 12.3). Every condition but the season must hold; his months
- * are only his best, and outside them the chance is cut, never nothing.
+ * The chance he takes this cast (improvement spec 12.3). Every condition but the season and the time of day must
+ * hold. His months and his hours are only his best: outside them the chance is cut, never nothing, so no time of
+ * day is the only time for him (decisions entry 132).
  */
 export function legendChance(leg: Legendary, ctx: CatchCtx): number {
-  if (!NOT_SEASON.every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
+  if (!MUST.every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
   const b = ctx.content.balance;
   const base = leg.spawn.chancePerCast || b.legendaryChance;
-  return legendDimensionHolds(leg, 'season', ctx) ? base : base * b.legends.offSeasonMult;
+  const season = legendDimensionHolds(leg, 'season', ctx) ? 1 : b.legends.offSeasonMult;
+  const hour = legendDimensionHolds(leg, 'when', ctx) ? 1 : b.legends.offPhaseMult;
+  return base * season * hour;
 }
 
 export function legendaryBite(leg: Legendary, ctx: CatchCtx): FishBite {

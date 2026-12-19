@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import type { Legendary, Person, Region, Thought } from '../src/content/schema';
 import { loadContentNode } from '../src/content/loadNode';
 import { WRITING_STRICT, lintWriting, personNames, strictErrors } from '../scripts/lib/writing';
+import { sunInfo } from '../src/sim/time';
 import { STAGE_NAMES, nextGoal, stage } from '../src/state/goals';
 import { badges } from '../src/state/museum';
 import { newGame } from '../src/state/state';
@@ -62,6 +63,14 @@ function obtainableRumours(): Set<string> {
   };
   walk([content.pages, Object.values(content.quests), content.letters, Object.values(content.people), Object.values(content.junk)]);
   return out;
+}
+
+/** Hours of night at a place on the 15th of a month, as the game counts night (after dusk, before dawn). */
+function nightHours(locationId: string, month: number): number {
+  const t0 = Date.UTC(2027, month, 15);
+  let tens = 0;
+  for (let m = 0; m < 24 * 60; m += 10) if (sunInfo(t0 + m * 60e3, content.locations[locationId], 'UTC', content.balance).phase === 'night') tens++;
+  return tens / 6;
 }
 
 describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s', (_name, r) => {
@@ -126,6 +135,22 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
     for (const p of townFor(r)) {
       const said = p.remarks.some((m) => JSON.stringify(m.when).includes(`"landed:${legend.id}"`) || /"stage":"landed"/.test(JSON.stringify(m.when)) && JSON.stringify(m.when).includes(`"${legend.id}"`));
       expect(said, `${p.id} has a word when ${legend.id} is landed`).toBe(true);
+    }
+  });
+
+  it('time of day: nothing needs dawn or dusk, and night only where it is long all year (decisions entry 132)', () => {
+    const longNights = (locationId: string, what: string) => {
+      for (let m = 0; m < 12; m++) expect(nightHours(locationId, m), `${what}: night at ${locationId} in month ${m}`).toBeGreaterThanOrEqual(6);
+    };
+    for (const q of Object.values(content.quests).filter((x) => people.some((p) => p.id === x.personId))) {
+      const ph = 'phase' in q.goal ? q.goal.phase : undefined;
+      expect(ph !== 'dawn' && ph !== 'dusk', `${q.id} needs ${ph}`).toBe(true);
+      if (ph === 'night') longNights(('locationId' in q.goal && q.goal.locationId) || content.people[q.personId].locationId, q.id);
+    }
+    for (const l of [...legendsOf(r, 'legend'), ...legendsOf(r, 'named')]) {
+      const ph = l.spawn.phases;
+      expect(!ph.length || ph.includes('day') || ph.includes('night'), `${l.id}: best only at dawn or dusk`).toBe(true);
+      if (ph.length && !ph.includes('day')) longNights(l.spawn.locationId, l.id);
     }
   });
 

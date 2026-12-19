@@ -170,7 +170,7 @@ W = a \times L^{b}
 
 - **Clues** come by two routes for each dimension: from a person (an errand, a remark, a topic, a letter, the museum's wing letter) and from a sign on the water.
 - **Signs.** A shadow, a jump, a swirl, a follow or a take, at his water and under some of his conditions. The castaway's first words on each come on a thought card. A sign seen once he is named teaches the clue for the condition that held as it happened. Each legend has three or more kinds of sign.
-- **Best times, not windows.** When his place, phase, bait and moon hold, each cast has his chance (10 percent). His season is only his best: out of it the chance is ×0.05 (`offSeasonMult`), so he takes in about 7 minutes of fishing in season and over two hours out of it, and his signs show all year. He can bite before he is named.
+- **Best times, not windows.** When his place, bait and moon hold, each cast has his chance (10 percent) at his best hour in his season. His season and his time of day are only his best: out of either, the chance is ×0.05 (`offSeasonMult`, `offPhaseMult`), and out of both, ×0.0025. So he takes in about 7 minutes of fishing at his best and over two hours out of season, and his signs show all year. He can bite before he is named. His best hours always take in a long part of the day, day or night, never dawn or dusk alone (section 14).
 - **The duel.** His fight runs in stages, such as a run, jumps, a dive for cover to be steered off and a second wind, and the castaway says a line at each. He cannot be landed before his last stage. Top gear lands him about 94 percent of the time when steered, in about 90 seconds, and about a third of the time when not.
 - **Afterward.** Keeping him ends his story: he is mounted on the trophy wall. Releasing him earns a plaque under his kind's museum wing, and he stays in the water to be met and duelled again; a later landing earns a remark and a journal line, never the first landing's rewards. A legend of a protected kind can only be let go. Every person who knows him has a word when he is landed.
 
@@ -648,6 +648,7 @@ Six milestones. M0 is a gate: if casting and landing a fish is not fun with plac
 | Gear | Every tier sold opens something; prices follow the ladder rule (section 8); the arrival gear is sold or made in an earlier region |
 | Museum | A wing and its letter; preserving works there; two obtainable rumours for every rare and epic species; no clue or story beat needs another region |
 | Thoughts | The castaway reacts to arriving, to meeting each person, to the legend's stages and to leaving |
+| Time of day | A time of day can make something better, but it is never the only time for it. Dawn and dusk are short, and for many players they fall at night. No errand, legend, named fish, clue route or badge needs dawn or dusk, and a legend's or named fish's best hours are never dawn or dusk alone. Night is allowed only where it is long all year: six hours or more in every month (decisions entry 132) |
 
 Exceptions, each deliberate:
 
@@ -664,7 +665,8 @@ Exceptions, each deliberate:
 | Remark, topic, letter, sign and errand conditions name real ids | Validator | Error |
 | Gear prices rise with stats; one price per item; every tier opens something | Validator | Error |
 | Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
-| The region contract: story brief headings, people counts, legend, named fish, fishing, gear, museum, thoughts, writing | Region contract test, `tests/regions.test.ts` | Error |
+| No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
+| The region contract: story brief headings, people counts, legend, named fish, fishing, gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
 | No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in a line that can wait, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |

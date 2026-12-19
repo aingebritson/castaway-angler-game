@@ -368,6 +368,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
   }
   for (const l of Object.values(legendaries)) {
     needSpecies(l.speciesId, `legendary ${l.id}`);
+    if (l.spawn.phases.length && l.spawn.phases.every((p) => p === 'dawn' || p === 'dusk')) err(`legendary ${l.id}: his best time is more than dawn or dusk (spec section 14)`);
     if (!locations[l.spawn.locationId]) err(`legendary ${l.id}: missing location`);
     else if (!locations[l.spawn.locationId].zones.some((z) => z.id === l.spawn.zone)) err(`legendary ${l.id}: missing zone "${l.spawn.zone}"`);
     for (const c of l.clues) {
@@ -389,6 +390,8 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     if (!people[q.personId]) err(`${where}: missing person "${q.personId}"`);
     (questsByPerson[q.personId] ??= []).push(q);
     const g = q.goal;
+    // A time of day can make something better, never the only time for it: dawn and dusk are short, and may fall in the player's night (spec section 14).
+    if ('phase' in g && (g.phase === 'dawn' || g.phase === 'dusk')) err(`${where}: an errand never needs ${g.phase} (spec section 14)`);
     if ('speciesId' in g) needSpecies(g.speciesId, where);
     if ('item' in g) needItem(g.item, where);
     if ('locationId' in g && g.locationId && !locations[g.locationId]) err(`${where}: missing location "${g.locationId}"`);

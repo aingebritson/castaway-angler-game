@@ -125,5 +125,9 @@
     "catchesPerHour": 0.6
   },
   "legendaryChance": 0.1,
+  "legends": {
+    "offSeasonMult": 0.05,
+    "offPhaseMult": 0.05
+  },
   "creelLimit": 12
 }

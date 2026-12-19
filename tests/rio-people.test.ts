@@ -90,6 +90,20 @@ describe('Raimundo in the canoe', () => {
     expect(companionHere(s, night, 'moorings')).toBeNull();
   });
 
+  it('Rádio Raimundo: two fish on the main river with him aboard, at any hour he rides; progress counted at dawn still counts (decisions entry 132)', () => {
+    const ctx = at(LOW);
+    const s = player('rio-channel');
+    expect(sunAt(ctx, 'rio-channel').phase).toBe('day');
+    met(s, 'raimundo');
+    acceptQuest(s, ctx, 'raimundo-2');
+    expect(content.quests['raimundo-2'].goal).not.toHaveProperty('phase');
+    // A save that counted one fish at first light, under the old errand.
+    s.quests['raimundo-2'].progress = 1;
+    land(s, ctx, 'channel-edge', 'semaprochilodus-insignis');
+    expect(progress(s, 'raimundo-2')).toBe(2);
+    expect(ready(s, 'raimundo-2')).toBe(true);
+  });
+
   it('the boto’s share: a fish the boto takes, with him aboard, and no other thief', () => {
     const ctx = at(LOW);
     const s = player('mariua-waterfront');
