@@ -17,7 +17,7 @@ const ctx: Ctx = { content, now: NOW, deviceTz: 'America/Chicago' };
 
 /** A person earns about a third of what the bot does: they walk to the market, re-bait and miss bites (DECISIONS.md entry 18). */
 const HUMAN = 0.35;
-const CAYES = ['town-pier', 'mangrove-creek', 'patch-reef', 'the-cut', 'rocky-point', 'lagoon'];
+const CAYES = ['town-pier', 'mangrove-creek', 'patch-reef', 'the-cut', 'the-drop', 'rocky-point', 'lagoon'];
 
 /** Each tier's kit, and the rig and water the player earns it with: the tier below, at the best place it can reach. */
 const TIERS = [

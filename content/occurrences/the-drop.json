@@ -1,0 +1,721 @@
+[
+  {
+    "speciesId": "scomberomorus-regalis",
+    "locationId": "the-drop",
+    "zones": [
+      "wall"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.0,
+      "dusk": 1.2,
+      "night": 0.2
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "spoon": 1.7,
+      "jig": 1.3,
+      "plug": 1.2,
+      "feather": 1,
+      "livefish": 1.6
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Scomberomorus regalis",
+        "url": "https://www.fishbase.se/summary/Scomberomorus-regalis.html",
+        "accessed": "2026-11-17",
+        "supports": "most abundant in clear water around coral reefs"
+      },
+      {
+        "title": "Florida Museum species profile: Scomberomorus regalis",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cero-mackerel/",
+        "accessed": "2026-11-17",
+        "supports": "usually solitary, mid-water and near the surface; sometimes over reefs and ledges"
+      }
+    ],
+    "designNotes": "The reef’s outer wall, where cero hunt the clear water off the coral."
+  },
+  {
+    "speciesId": "sphyraena-barracuda",
+    "locationId": "the-drop",
+    "zones": [
+      "wall"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 1,
+      "dusk": 1.4,
+      "night": 0.3
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "spoon": 1.5,
+      "plug": 1.6,
+      "livefish": 1.8,
+      "feather": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Sphyraena barracuda",
+        "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+        "accessed": "2026-11-17",
+        "supports": "diurnal; juveniles in mangroves and shallow reef, adults inshore to open sea"
+      },
+      {
+        "title": "FishingBooker: great barracuda fishing in Placencia, Belize",
+        "url": "https://fishingbooker.com/fish/barracuda-great/bz/placencia",
+        "accessed": "2026-11-17",
+        "supports": "months: no variation through the year and no closed season (search excerpt)"
+      }
+    ]
+  },
+  {
+    "speciesId": "mycteroperca-bonaci",
+    "locationId": "the-drop",
+    "zones": [
+      "wall"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 0.9,
+      "dusk": 1.3,
+      "night": 0.7
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "livefish": 2,
+      "cutfish": 1.2,
+      "jig": 1,
+      "squid": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Mycteroperca bonaci",
+        "url": "https://www.fishbase.se/summary/Mycteroperca-bonaci.html",
+        "accessed": "2026-11-17",
+        "supports": "solitary on rocky and coral reefs; adults eat fish"
+      }
+    ],
+    "designNotes": "Black grouper hold on the wall where it drops away; bait and jigs fished down the face."
+  },
+  {
+    "speciesId": "scomberomorus-cavalla",
+    "locationId": "the-drop",
+    "zones": [
+      "open-blue"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.6,
+      "day": 1,
+      "dusk": 1.4,
+      "night": 0.4
+    },
+    "monthMod": [
+      0.9,
+      1.0,
+      1.1,
+      1.4,
+      1.5,
+      1.4,
+      1.0,
+      0.9,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "livefish": 2,
+      "plug": 1.4,
+      "spoon": 1.2
+    },
+    "minGear": {
+      "rodTier": 4
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Scomberomorus cavalla",
+        "url": "https://www.fishbase.se/summary/Scomberomorus-cavalla.html",
+        "accessed": "2026-11-17",
+        "supports": "outer reef areas and open water; migrates with water temperature"
+      },
+      {
+        "title": "Caribbean Lifestyle: plan a vacation around this fishing calendar in Belize",
+        "url": "https://caribbeanlifestyle.com/?p=5796",
+        "accessed": "2026-11-17",
+        "supports": "months: Belize kingfish best April to June and rare from September to January (search excerpt; the page now returns 404). The Florida winter peak does not apply."
+      },
+      {
+        "title": "BelizeHub: deep sea fishing in Belize, what to catch and when",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-12-18",
+        "supports": "wahoo November to March; tuna peak April to September; dolphinfish May to September; sailfish April to September; blue marlin June to October; kingfish, bonito and barracuda nearer the reef line, the rest in deeper blue water farther out; sailfish near the surface"
+      }
+    ],
+    "designNotes": "Rarity raised from common to uncommon on 6 December 2026 (improvement spec 11.3): a king runs far and long, more than a common fish’s few seconds, and kings come along the edge in runs rather than every cast. Moved from the Cut’s blue water to the outside of the reef on 18 December 2026 (decisions entry 127): the big kings that needed the offshore rod there are in the open blue here."
+  },
+  {
+    "speciesId": "coryphaena-hippurus",
+    "locationId": "the-drop",
+    "zones": [
+      "weed-line"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 1.2,
+      "dusk": 1.0,
+      "night": 0.3
+    },
+    "monthMod": [
+      0.6,
+      0.7,
+      0.9,
+      1.4,
+      1.7,
+      1.7,
+      1.5,
+      1.4,
+      1.2,
+      0.8,
+      0.6,
+      0.6
+    ],
+    "methods": [
+      "lure",
+      "bait",
+      "sight"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "popper": 1.5,
+      "plug": 1.3,
+      "spoon": 1.3,
+      "feather": 1.2,
+      "squid": 1.2,
+      "jig": 1.0,
+      "cutfish": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Oxenford, Johnson, Cox and Franks (2019): Report on the relationships between sargassum events, oceanic variables and dolphinfish and flyingfish fisheries, CC4FISH project (CERMES, University of the West Indies, for FAO)",
+        "url": "https://www.cavehill.uwi.edu/wp-content/uploads/sites/38/Research-Projects/Sargassum/Docs/CC4Fish/D30_CC4FISH_Report_on_the_Relationships_between_Sargassum_Events_and_Fisheries.pdf",
+        "accessed": "2026-12-18",
+        "supports": "young dolphinfish shelter under sargassum mats and larger ones are caught more often outside them; small dolphinfish, young almaco jack, tripletail and ocean triggerfish travel with the weed; mass arrivals of sargassum in the Caribbean since 2011, peaking in the middle of the year; trolling lines foul on the weed"
+      },
+      {
+        "title": "BelizeHub: deep sea fishing in Belize, what to catch and when",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-12-18",
+        "supports": "wahoo November to March; tuna peak April to September; dolphinfish May to September; sailfish April to September; blue marlin June to October; kingfish, bonito and barracuda nearer the reef line, the rest in deeper blue water farther out; sailfish near the surface"
+      },
+      {
+        "title": "Captain Experiences: Belize City fishing seasonality",
+        "url": "https://captainexperiences.com/locations/belize/belize-city/seasonality?sport=1",
+        "accessed": "2026-12-18",
+        "supports": "month grid for Belize City charters: blackfin tuna great April to June; dolphinfish great April to September; sailfish great February to April, not ideal September and October; blue marlin great May to October, not ideal December to February"
+      }
+    ],
+    "designNotes": "Smaller dolphinfish under the weed; the open blue holds the bigger ones (CC4FISH). Belize guides put the season about May to September, one in April too; the weed comes in the middle of the year. The day lean is assumed: it is trolled for in daylight."
+  },
+  {
+    "speciesId": "coryphaena-hippurus",
+    "locationId": "the-drop",
+    "zones": [
+      "open-blue"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 1.2,
+      "dusk": 1.0,
+      "night": 0.3
+    },
+    "monthMod": [
+      0.6,
+      0.7,
+      0.9,
+      1.4,
+      1.7,
+      1.7,
+      1.5,
+      1.4,
+      1.2,
+      0.8,
+      0.6,
+      0.6
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "plug": 1.4,
+      "feather": 1.3,
+      "spoon": 1.2,
+      "popper": 1.2,
+      "squid": 1.2,
+      "jig": 1.0
+    },
+    "minCm": 90,
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Oxenford, Johnson, Cox and Franks (2019): Report on the relationships between sargassum events, oceanic variables and dolphinfish and flyingfish fisheries, CC4FISH project (CERMES, University of the West Indies, for FAO)",
+        "url": "https://www.cavehill.uwi.edu/wp-content/uploads/sites/38/Research-Projects/Sargassum/Docs/CC4Fish/D30_CC4FISH_Report_on_the_Relationships_between_Sargassum_Events_and_Fisheries.pdf",
+        "accessed": "2026-12-18",
+        "supports": "young dolphinfish shelter under sargassum mats and larger ones are caught more often outside them; small dolphinfish, young almaco jack, tripletail and ocean triggerfish travel with the weed; mass arrivals of sargassum in the Caribbean since 2011, peaking in the middle of the year; trolling lines foul on the weed"
+      },
+      {
+        "title": "BelizeHub: deep sea fishing in Belize, what to catch and when",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-12-18",
+        "supports": "wahoo November to March; tuna peak April to September; dolphinfish May to September; sailfish April to September; blue marlin June to October; kingfish, bonito and barracuda nearer the reef line, the rest in deeper blue water farther out; sailfish near the surface"
+      }
+    ],
+    "designNotes": "The bigger dolphinfish, out past the weed: CC4FISH finds larger fish caught more often outside the mats. 90 cm is the game’s line for them."
+  },
+  {
+    "speciesId": "lobotes-surinamensis",
+    "locationId": "the-drop",
+    "zones": [
+      "weed-line"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.2,
+      "dusk": 1.0,
+      "night": 0.4
+    },
+    "monthMod": [
+      0.7,
+      0.7,
+      0.8,
+      1.0,
+      1.3,
+      1.5,
+      1.5,
+      1.4,
+      1.2,
+      1.0,
+      0.8,
+      0.7
+    ],
+    "methods": [
+      "bait",
+      "lure",
+      "sight"
+    ],
+    "affinity": {
+      "shrimp": 1.6,
+      "crustacean": 1.4,
+      "livefish": 1.4,
+      "jig": 1.2,
+      "feather": 0.8,
+      "cutfish": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Lobotes surinamensis",
+        "url": "https://www.fishbase.se/summary/Lobotes-surinamensis.html",
+        "accessed": "2026-12-18",
+        "supports": "adults float on their side near floating objects; feeds on small fish and crustaceans"
+      },
+      {
+        "title": "Oxenford, Johnson, Cox and Franks (2019): Report on the relationships between sargassum events, oceanic variables and dolphinfish and flyingfish fisheries, CC4FISH project (CERMES, University of the West Indies, for FAO)",
+        "url": "https://www.cavehill.uwi.edu/wp-content/uploads/sites/38/Research-Projects/Sargassum/Docs/CC4Fish/D30_CC4FISH_Report_on_the_Relationships_between_Sargassum_Events_and_Fisheries.pdf",
+        "accessed": "2026-12-18",
+        "supports": "young dolphinfish shelter under sargassum mats and larger ones are caught more often outside them; small dolphinfish, young almaco jack, tripletail and ocean triggerfish travel with the weed; mass arrivals of sargassum in the Caribbean since 2011, peaking in the middle of the year; trolling lines foul on the weed"
+      },
+      {
+        "title": "Coastal Zone Management Authority and Institute (Belize): Sport Fishing in Belize",
+        "url": "https://www.coastalzonebelize.org/wp-content/uploads/2019/09/Sport-fishing-Brochure.pdf",
+        "accessed": "2026-12-18",
+        "supports": "sport fishing in Belize is catch and release under the 2009 sport fishing regulations; the designated sport fish include blue and white marlin, sailfish, dolphinfish, wahoo, king mackerel, cero and tripletail; tournaments include the Dorado Rodeo and the Blue Water Classic off Ambergris Caye"
+      }
+    ],
+    "designNotes": "No Belize source gives its months. It follows the weed, so it peaks with the summer sargassum (CC4FISH) and is thinner in winter. A designated sport fish in Belize (CZMAI)."
+  },
+  {
+    "speciesId": "thunnus-atlanticus",
+    "locationId": "the-drop",
+    "zones": [
+      "weed-line",
+      "open-blue"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 1.0,
+      "dusk": 1.3,
+      "night": 0.3
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      1.0,
+      1.5,
+      1.6,
+      1.5,
+      1.3,
+      1.2,
+      1.1,
+      0.9,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "jig": 1.5,
+      "spoon": 1.4,
+      "feather": 1.4,
+      "plug": 1.2,
+      "livefish": 1.6,
+      "squid": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Thunnus atlanticus",
+        "url": "https://www.fishbase.se/summary/Thunnus-atlanticus.html",
+        "accessed": "2026-12-18",
+        "supports": "oceanic, 0-50 m, in schools with skipjack; feeds on surface and deep prey"
+      },
+      {
+        "title": "Captain Experiences: Belize City fishing seasonality",
+        "url": "https://captainexperiences.com/locations/belize/belize-city/seasonality?sport=1",
+        "accessed": "2026-12-18",
+        "supports": "month grid for Belize City charters: blackfin tuna great April to June; dolphinfish great April to September; sailfish great February to April, not ideal September and October; blue marlin great May to October, not ideal December to February"
+      },
+      {
+        "title": "BelizeHub: deep sea fishing in Belize, what to catch and when",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-12-18",
+        "supports": "wahoo November to March; tuna peak April to September; dolphinfish May to September; sailfish April to September; blue marlin June to October; kingfish, bonito and barracuda nearer the reef line, the rest in deeper blue water farther out; sailfish near the surface"
+      }
+    ],
+    "designNotes": "Belize guides give April to June at best, and tuna through the summer. The dawn and dusk lean is modest and assumed: schools feed at the top in low light."
+  },
+  {
+    "speciesId": "acanthocybium-solandri",
+    "locationId": "the-drop",
+    "zones": [
+      "weed-line",
+      "open-blue"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.1,
+      "dusk": 1.1,
+      "night": 0.3
+    },
+    "monthMod": [
+      1.4,
+      1.4,
+      1.2,
+      0.8,
+      0.6,
+      0.5,
+      0.5,
+      0.5,
+      0.6,
+      1.1,
+      1.3,
+      1.5
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "plug": 1.4,
+      "spoon": 1.3,
+      "livefish": 1.2,
+      "jig": 1.0
+    },
+    "minGear": {
+      "rodTier": 4
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Acanthocybium solandri",
+        "url": "https://www.fishbase.se/summary/Acanthocybium-solandri.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 250 cm TL, common length 170 cm FL, largest published weight 83 kg; oceanic and epipelagic, solitary or in small loose groups, 0-20 m; eats fish and squid; commercial and game fish. IUCN LC, assessed 1 March 2022 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Acanthocybium solandri",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=89&GenusName=Acanthocybium&SpeciesName=solandri",
+        "accessed": "2026-11-28",
+        "supports": "length-weight a and b: TL set, Bahamas, mixed sexes (n=91); 75 kg at 200 cm TL, -10% against the IGFA record. At 250 cm it gives 153 kg (+83%)"
+      },
+      {
+        "title": "Belize charter and fishing guides on wahoo (BelizeHub; FishingBooker Belize wahoo page)",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-11-28",
+        "supports": "Belize wahoo are best in the cooler months, about October or November to February or March, off the reef drop-off; bigger fish farther offshore (search excerpts)"
+      },
+      {
+        "title": "FishingBooker: wahoo fishing in Belize",
+        "url": "https://fishingbooker.com/fish/wahoo/bz",
+        "accessed": "2026-12-18",
+        "supports": "a Belize charter report of wahoo caught offshore despite sargassum weed on the water (search excerpt)"
+      }
+    ],
+    "designNotes": "Added on 28 November 2026. Open blue water beyond the reef. Belize guides put wahoo at their best from about November to March. The day lean is assumed (it is fished by trolling in daylight); no source gives its time of day. October is 1.1: some Belize guides start the season then. Moved from the Cut’s blue water on 18 December 2026 (decisions entry 127), to the weed line and the open blue outside the reef."
+  },
+  {
+    "speciesId": "istiophorus-platypterus",
+    "locationId": "the-drop",
+    "zones": [
+      "open-blue"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.2,
+      "dusk": 1.0,
+      "night": 0.2
+    },
+    "monthMod": [
+      1.0,
+      1.4,
+      1.6,
+      1.7,
+      1.5,
+      1.2,
+      1.0,
+      0.9,
+      0.7,
+      0.6,
+      0.8,
+      0.9
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 2.0,
+      "feather": 1.3,
+      "plug": 1.1,
+      "squid": 1.0,
+      "spoon": 0.8
+    },
+    "minGear": {
+      "rodTier": 4
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Istiophorus platypterus",
+        "url": "https://www.fishbase.se/summary/Istiophorus-platypterus.html",
+        "accessed": "2026-12-18",
+        "supports": "upper layers of warm water, often near coasts and islands"
+      },
+      {
+        "title": "Captain Experiences: Belize City fishing seasonality",
+        "url": "https://captainexperiences.com/locations/belize/belize-city/seasonality?sport=1",
+        "accessed": "2026-12-18",
+        "supports": "month grid for Belize City charters: blackfin tuna great April to June; dolphinfish great April to September; sailfish great February to April, not ideal September and October; blue marlin great May to October, not ideal December to February"
+      },
+      {
+        "title": "BelizeHub: deep sea fishing in Belize, what to catch and when",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-12-18",
+        "supports": "wahoo November to March; tuna peak April to September; dolphinfish May to September; sailfish April to September; blue marlin June to October; kingfish, bonito and barracuda nearer the reef line, the rest in deeper blue water farther out; sailfish near the surface"
+      },
+      {
+        "title": "La Rubeya: Placencia, Belize fishing calendar",
+        "url": "https://larubeya.com/placencia-belize-fishing-calendar",
+        "accessed": "2026-12-18",
+        "supports": "Placencia offshore calendar: wahoo in the cool months; sailfish best April and May; blue marlin best August and September"
+      }
+    ],
+    "designNotes": "The Belize sources disagree on its season: February to April (Captain Experiences), April to September (BelizeHub), April and May (La Rubeya). The game peaks it from February to May and keeps some all year. Release-only."
+  },
+  {
+    "speciesId": "makaira-nigricans",
+    "locationId": "the-drop",
+    "zones": [
+      "open-blue"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.3,
+      "dusk": 0.9,
+      "night": 0.2
+    },
+    "monthMod": [
+      0.4,
+      0.4,
+      0.7,
+      0.8,
+      1.3,
+      1.5,
+      1.6,
+      1.7,
+      1.6,
+      1.3,
+      0.8,
+      0.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.6,
+      "plug": 1.3,
+      "feather": 1.2,
+      "squid": 1.0
+    },
+    "minGear": {
+      "rodTier": 5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Makaira nigricans",
+        "url": "https://www.fishbase.se/summary/Makaira-nigricans.html",
+        "accessed": "2026-12-18",
+        "supports": "oceanic; feeds in the daytime"
+      },
+      {
+        "title": "Captain Experiences: Belize City fishing seasonality",
+        "url": "https://captainexperiences.com/locations/belize/belize-city/seasonality?sport=1",
+        "accessed": "2026-12-18",
+        "supports": "month grid for Belize City charters: blackfin tuna great April to June; dolphinfish great April to September; sailfish great February to April, not ideal September and October; blue marlin great May to October, not ideal December to February"
+      },
+      {
+        "title": "BelizeHub: deep sea fishing in Belize, what to catch and when",
+        "url": "https://belizehub.com/deep-sea-fishing-in-belize-what-to-catch-and-when",
+        "accessed": "2026-12-18",
+        "supports": "wahoo November to March; tuna peak April to September; dolphinfish May to September; sailfish April to September; blue marlin June to October; kingfish, bonito and barracuda nearer the reef line, the rest in deeper blue water farther out; sailfish near the surface"
+      },
+      {
+        "title": "La Rubeya: Placencia, Belize fishing calendar",
+        "url": "https://larubeya.com/placencia-belize-fishing-calendar",
+        "accessed": "2026-12-18",
+        "supports": "Placencia offshore calendar: wahoo in the cool months; sailfish best April and May; blue marlin best August and September"
+      }
+    ],
+    "designNotes": "Belize guides put blue marlin from about May or June to October, best in August and September at Placencia; not the winter. Big-game gear only, and release-only."
+  },
+  {
+    "speciesId": "carcharhinus-falciformis",
+    "locationId": "the-drop",
+    "zones": [
+      "wall",
+      "open-blue"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.0,
+      "dusk": 1.0,
+      "night": 1.0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Carcharhinus falciformis",
+        "url": "https://www.fishbase.se/summary/Carcharhinus-falciformis.html",
+        "accessed": "2026-12-18",
+        "supports": "near the edges of continental and insular shelves and over deepwater reefs, often with schools of tuna"
+      }
+    ],
+    "designNotes": "Sighting only. It is also the taker here."
+  }
+]

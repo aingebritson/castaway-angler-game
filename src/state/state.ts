@@ -6,7 +6,7 @@ import type { Grade } from '../sim/catch';
 import type { NodeSave, TrapSave } from '../sim/world';
 import { inferObs } from './known';
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 
 export interface KeptFish {
   uid: number;
@@ -294,6 +294,39 @@ const MIGRATIONS: Record<number, Migration> = {
     for (const id of Object.keys(quests)) if (RIVER.some((p) => id.startsWith(`${p}-`))) delete quests[id];
     const people = (s.people ?? {}) as Record<string, PersonSave>;
     for (const p of RIVER) if (people[p]) people[p].heard = people[p].heard.filter((k) => !/^(offer|done):/.test(k));
+  },
+  6: (s) => {
+    // The Cut's blue water became the open blue of the Drop, outside the reef (decisions entry 127). What the
+    // guide knew of fish there moves with them, so a wahoo told of or caught there still has a place; the
+    // birds seen there are the same birds. The journal keeps where things happened at the time.
+    const FROM = 'the-cut/blue-water';
+    const TO = 'the-drop/open-blue';
+    for (const e of Object.values((s.guide ?? {}) as Record<string, GuideEntry>)) {
+      if (!e) continue;
+      const old = e.cells?.[`zone:${FROM}`];
+      if (old) {
+        delete e.cells[`zone:${FROM}`];
+        const cur = e.cells[`zone:${TO}`];
+        e.cells[`zone:${TO}`] = cur === 'c' || old === 'c' ? 'c' : 'r';
+      }
+      if (!e.obs) continue;
+      for (const [k, [n, cm]] of Object.entries(e.obs)) {
+        const parts = k.split('|');
+        if (parts[1] !== FROM) continue;
+        delete e.obs[k];
+        parts[1] = TO;
+        const to = parts.join('|');
+        const cur = e.obs[to] ?? [0, 0];
+        e.obs[to] = [cur[0] + n, Math.max(cur[1], cm)];
+      }
+    }
+    const seen = s.zonesSeen as Record<string, true> | undefined;
+    if (seen) delete seen[FROM];
+    const flags = (s.flags ?? {}) as Record<string, boolean>;
+    if (flags['event:the-cut/cut-birds']) {
+      delete flags['event:the-cut/cut-birds'];
+      flags['event:the-drop/drop-birds'] = true;
+    }
   },
 };
 

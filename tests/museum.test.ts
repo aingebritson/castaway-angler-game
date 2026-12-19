@@ -147,6 +147,44 @@ describe("Castillo's letters", () => {
   });
 });
 
+describe('a finished wing that gains new kinds (decisions entry 127)', () => {
+  const CAYES = 'belize-cayes';
+  const NEW = ['coryphaena-hippurus', 'thunnus-atlanticus', 'lobotes-surinamensis'];
+
+  it('the Drop\'s kept fish join the Cayes wing, and its billfish and sharks do not', () => {
+    const wing = wingSpecies(content, CAYES);
+    for (const id of NEW) expect(wing, id).toContain(id);
+    for (const id of ['istiophorus-platypterus', 'makaira-nigricans', 'carcharhinus-falciformis']) expect(wing, id).not.toContain(id);
+  });
+
+  it('reopens with jars to fill, and filling them again pays nothing twice', () => {
+    const s = arrive();
+    addItem(s, KIT, 1);
+    const old = wingSpecies(content, CAYES).filter((id) => !NEW.includes(id));
+    for (const id of old) s.guide[id] = { state: 'caught', count: 1, released: 0, cells: {}, rumours: [], obs: {}, donated: true };
+    // Finished and paid before the Drop was there.
+    s.flags.donated = true;
+    s.flags[`wing:${CAYES}`] = true;
+    s.letters[`wing-${CAYES}`] = { at: NOW };
+    const before = wings(s, content).find((w) => w.regionId === CAYES)!;
+    expect(before.complete).toBe(false);
+    expect(before.donated).toBe(before.species.length - NEW.length);
+
+    const coins = s.coins;
+    const journal = s.journal.length;
+    travel(s, ctx, 'the-drop');
+    const said: string[] = [];
+    for (const id of NEW) said.push(...toasts(preserve(s, ctx, land(s, id))));
+    expect(wings(s, content).find((w) => w.regionId === CAYES)!.complete).toBe(true);
+    expect(said.filter((t) => /wing complete/.test(t))).toEqual([]);
+    expect(s.journal.slice(journal).some((j) => /wing of the museum is complete/.test(j.text))).toBe(false);
+    travel(s, ctx, 'port-esperanza');
+    checkLetters(s, ctx);
+    checkLetters(s, ctx);
+    expect(s.coins).toBe(coins);
+  });
+});
+
 describe('saves from before the kit', () => {
   it('a save that has donated gets the kit by post, and is not paid twice for a finished wing', () => {
     const s = arrive() as unknown as Record<string, any>;

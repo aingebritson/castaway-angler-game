@@ -1269,5 +1269,382 @@
         "supports": "shallow coastal waters under 100 ft; commonly enters estuaries, bays, harbors, lagoons and river mouths, and has been recorded far up rivers; maximum weight 316.5 kg (IGFA, 2001)"
       }
     ]
+  },
+  {
+    "id": "coryphaena-hippurus",
+    "commonName": "Dolphinfish",
+    "scientificName": "Coryphaena hippurus",
+    "kind": "fish",
+    "family": "Coryphaenidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 90,
+      "max": 170,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0229,
+      "b": 2.78
+    },
+    "recordNote": "IGFA all-tackle record is 87 lb (39.5 kg), from the Papagayo Gulf, Costa Rica, in 1976. FishBase gives 210 cm TL; the game stops at 170 cm FL, where the length-weight set gives 36 kg.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.6,
+      "stamina": 30
+    },
+    "silhouette": "mahi",
+    "tint": {
+      "body": "#3f9a62",
+      "accent": "#e6c43a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 40,
+    "description": "A blunt-headed fish of the open sea, green and gold and flecked with blue, with one fin running the length of its back. It travels in schools along drifting weed and under anything else that floats.",
+    "facts": [
+      "Young dolphinfish shelter under rafts of drifting sargassum weed; the bigger ones are caught more often outside the mats.",
+      "It gathers under floating things, and fishers use floating objects to draw it in.",
+      "Off Belize the best months are about May to September."
+    ],
+    "visualNotes": "Long, compressed body tapering to a deeply forked tail; blunt, steep forehead, squarer in big males; one dorsal fin running from the head almost to the tail; vivid blue-green back, golden-yellow sides with small blue and dark spots; bluish pectoral fins.",
+    "sources": [
+      {
+        "title": "FishBase: Coryphaena hippurus",
+        "url": "https://www.fishbase.se/summary/Coryphaena-hippurus.html",
+        "accessed": "2026-12-18",
+        "supports": "taxonomy; maximum 210 cm TL, common 100 cm TL, largest published weight 40 kg; 0-85 m; forms schools; floating objects are used to attract it. IUCN LC, assessed 17 September 2010 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Coryphaena hippurus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=6&GenusName=Coryphaena&SpeciesName=hippurus&fc=315",
+        "accessed": "2026-12-18",
+        "supports": "length-weight a and b: FL set, Puerto Rico, mixed sexes (n=170, 38-148 cm FL); 36.4 kg at 170 cm FL, -8% against the IGFA record"
+      },
+      {
+        "title": "Tackle Village: IGFA all-tackle records table (data as of June 2022)",
+        "url": "https://tacklevillage.com/igfa-world-record-list-table-of-species/",
+        "accessed": "2026-12-18",
+        "supports": "IGFA all-tackle records: dolphinfish 87 lb (39.5 kg), Papagayo Gulf, Costa Rica, 1976; Atlantic blue marlin 1,402 lb (636 kg), Vitoria, Brazil, 1992"
+      },
+      {
+        "title": "Oxenford, Johnson, Cox and Franks (2019): Report on the relationships between sargassum events, oceanic variables and dolphinfish and flyingfish fisheries, CC4FISH project (CERMES, University of the West Indies, for FAO)",
+        "url": "https://www.cavehill.uwi.edu/wp-content/uploads/sites/38/Research-Projects/Sargassum/Docs/CC4Fish/D30_CC4FISH_Report_on_the_Relationships_between_Sargassum_Events_and_Fisheries.pdf",
+        "accessed": "2026-12-18",
+        "supports": "young dolphinfish shelter under sargassum mats and larger ones are caught more often outside them; small dolphinfish, young almaco jack, tripletail and ocean triggerfish travel with the weed; mass arrivals of sargassum in the Caribbean since 2011, peaking in the middle of the year; trolling lines foul on the weed"
+      }
+    ]
+  },
+  {
+    "id": "thunnus-atlanticus",
+    "commonName": "Blackfin tuna",
+    "scientificName": "Thunnus atlanticus",
+    "kind": "fish",
+    "family": "Scombridae",
+    "lengthCm": {
+      "min": 40,
+      "common": 70,
+      "max": 100,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0262,
+      "b": 2.96
+    },
+    "recordNote": "The all-tackle record, 20.6 kg (45 lb 7 oz), came from off Florida. FishBase gives 108 cm FL; the game stops at 100 cm FL, where the length-weight set gives 21.8 kg.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 2.2,
+      "stamina": 40
+    },
+    "silhouette": "tuna",
+    "tint": {
+      "body": "#25324a",
+      "accent": "#c8a83c"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 30,
+    "description": "A small, compact tuna, dark blue-black above and silver below. It runs in schools in the upper water past the reef, often with skipjack.",
+    "facts": [
+      "It schools in the upper water, often mixed with skipjack tuna.",
+      "Off Belize it is best from about April to June."
+    ],
+    "visualNotes": "Compact torpedo-shaped tuna; metallic dark blue back, silver-white belly, a faint golden-bronze lateral band; short pectoral fins; dusky finlets with little yellow; crescent tail.",
+    "sources": [
+      {
+        "title": "FishBase: Thunnus atlanticus",
+        "url": "https://www.fishbase.se/summary/Thunnus-atlanticus.html",
+        "accessed": "2026-12-18",
+        "supports": "taxonomy; maximum 108 cm FL, common 72 cm FL, largest published weight 20.6 kg; 0-50 m; forms mixed schools with skipjack. IUCN LC, assessed 1 July 2021 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Thunnus atlanticus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=144&GenusName=Thunnus&SpeciesName=atlanticus&fc=416",
+        "accessed": "2026-12-18",
+        "supports": "length-weight a and b: FL set, Cuba West Zone (n=1760, 30-56 cm FL); 21.8 kg at 100 cm FL, +6% against the 20.6 kg record"
+      },
+      {
+        "title": "Wikipedia: Blackfin tuna",
+        "url": "https://en.wikipedia.org/wiki/Blackfin_tuna",
+        "accessed": "2026-12-18",
+        "supports": "the all-tackle record blackfin tuna, 20.6 kg (45 lb 7 oz), was caught off Florida (cited there to the Florida Museum profile)"
+      },
+      {
+        "title": "Captain Experiences: Belize City fishing seasonality",
+        "url": "https://captainexperiences.com/locations/belize/belize-city/seasonality?sport=1",
+        "accessed": "2026-12-18",
+        "supports": "month grid for Belize City charters: blackfin tuna great April to June; dolphinfish great April to September; sailfish great February to April, not ideal September and October; blue marlin great May to October, not ideal December to February"
+      }
+    ]
+  },
+  {
+    "id": "lobotes-surinamensis",
+    "commonName": "Tripletail",
+    "scientificName": "Lobotes surinamensis",
+    "kind": "fish",
+    "family": "Lobotidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 60,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0428,
+      "b": 2.84
+    },
+    "recordNote": "FishBase gives 110 cm TL and a largest weight of 19.2 kg. The length-weight set puts 110 cm at 27 kg, so the game stops at 95 cm, where it gives 17.7 kg.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.4,
+      "stamina": 25
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#6a5a3a",
+      "accent": "#b89a5c"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 40,
+    "description": "A deep, mottled brown fish whose rounded rear fins make it look as if it has three tails. It drifts on its side beside floating weed, logs and buoys, passing for a dead leaf until something small swims close.",
+    "facts": [
+      "Adults float on their sides near floating objects; the young hide in drifting sargassum.",
+      "Its soft dorsal and anal fins reach back level with the tail, which gives it its name."
+    ],
+    "visualNotes": "Deep, compressed body; mottled brown, yellow-brown or nearly black; rounded soft dorsal and anal fins set far back beside a rounded tail, so it looks three-tailed; concave head profile; small eye.",
+    "sources": [
+      {
+        "title": "FishBase: Lobotes surinamensis",
+        "url": "https://www.fishbase.se/summary/Lobotes-surinamensis.html",
+        "accessed": "2026-12-18",
+        "supports": "taxonomy; maximum 110 cm TL, common 80 cm TL, largest published weight 19.2 kg; 0-70 m; adults float on their side near floating objects; juveniles in floating sargassum. IUCN LC, assessed 23 August 2012 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Lobotes surinamensis",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=1077&GenusName=Lobotes&SpeciesName=surinamensis",
+        "accessed": "2026-12-18",
+        "supports": "length-weight a and b: TL set, South Africa; 17.7 kg at 95 cm TL, -8% against FishBase largest weight; 26.9 kg at 110 cm (+40%)"
+      },
+      {
+        "title": "Florida Museum species profile: Lobotes surinamensis",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lobotes-surinamensis/",
+        "accessed": "2026-12-18",
+        "supports": "juveniles under floating sargassum; adults near wrecks, buoys and floating debris; to 89 cm and 18.6 kg, usually 1 to 7 kg"
+      },
+      {
+        "title": "Oxenford, Johnson, Cox and Franks (2019): Report on the relationships between sargassum events, oceanic variables and dolphinfish and flyingfish fisheries, CC4FISH project (CERMES, University of the West Indies, for FAO)",
+        "url": "https://www.cavehill.uwi.edu/wp-content/uploads/sites/38/Research-Projects/Sargassum/Docs/CC4Fish/D30_CC4FISH_Report_on_the_Relationships_between_Sargassum_Events_and_Fisheries.pdf",
+        "accessed": "2026-12-18",
+        "supports": "young dolphinfish shelter under sargassum mats and larger ones are caught more often outside them; small dolphinfish, young almaco jack, tripletail and ocean triggerfish travel with the weed; mass arrivals of sargassum in the Caribbean since 2011, peaking in the middle of the year; trolling lines foul on the weed"
+      }
+    ]
+  },
+  {
+    "id": "istiophorus-platypterus",
+    "commonName": "Sailfish",
+    "scientificName": "Istiophorus platypterus",
+    "kind": "fish",
+    "family": "Istiophoridae",
+    "lengthCm": {
+      "min": 100,
+      "common": 170,
+      "max": 230,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.00459,
+      "b": 2.97
+    },
+    "recordNote": "FishBase gives the Atlantic fish, once a species of its own (Istiophorus albicans), 315 cm TL and 58.1 kg. Measured to the fork from the lower jaw, the game stops at 230 cm, where the length-weight set gives 48 kg.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.4,
+      "stamina": 60
+    },
+    "silhouette": "sailfish",
+    "tint": {
+      "body": "#23406a",
+      "accent": "#7ab0dc"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": true,
+      "note": "Belize counts billfish among its designated sport fish, and its billfish tournaments release them. The game keeps it release-only."
+    },
+    "baseValue": 0,
+    "description": "A slim billfish with a spear for a snout and a tall, blue dorsal fin it can raise like a sail or fold flat into a groove. It hunts near the surface over deep water, herding small fish with the sail up.",
+    "facts": [
+      "It stays in the upper, warm water, often near coasts and islands.",
+      "Off Belize the best months are about February to May."
+    ],
+    "visualNotes": "Slender, compressed billfish; long thin round bill; enormous sail-like first dorsal fin, dark blue with small black spots, taller than the body is deep; very long thin pelvic fins; dark blue back with pale blue vertical bars of spots, silver-white belly; deeply forked crescent tail.",
+    "sources": [
+      {
+        "title": "FishBase: Istiophorus platypterus",
+        "url": "https://www.fishbase.se/summary/Istiophorus-platypterus.html",
+        "accessed": "2026-12-18",
+        "supports": "taxonomy, Atlantic fish included (FishBase treats Istiophorus albicans as a synonym, after Collette et al. 2006); 0-200 m, in the upper warm water, often close to coasts and islands. IUCN VU (A2bd), assessed 1 May 2021 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase: Istiophorus albicans",
+        "url": "https://www.fishbase.se/summary/Istiophorus-albicans.html",
+        "accessed": "2026-12-18",
+        "supports": "the Atlantic fish: maximum 315 cm TL, common 240 cm TL, largest published weight 58.1 kg; in groups of 3 to 30"
+      },
+      {
+        "title": "FishBase length-weight table: Istiophorus platypterus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=77&GenusName=Istiophorus&SpeciesName=platypterus&fc=419",
+        "accessed": "2026-12-18",
+        "supports": "length-weight a and b: lower-jaw fork length set, Taiwan, females (80-232 cm); 47.5 kg at 230 cm, -18% against 58.1 kg; 19.4 kg at 170 cm"
+      },
+      {
+        "title": "Coastal Zone Management Authority and Institute (Belize): Sport Fishing in Belize",
+        "url": "https://www.coastalzonebelize.org/wp-content/uploads/2019/09/Sport-fishing-Brochure.pdf",
+        "accessed": "2026-12-18",
+        "supports": "sport fishing in Belize is catch and release under the 2009 sport fishing regulations; the designated sport fish include blue and white marlin, sailfish, dolphinfish, wahoo, king mackerel, cero and tripletail; tournaments include the Dorado Rodeo and the Blue Water Classic off Ambergris Caye"
+      }
+    ]
+  },
+  {
+    "id": "makaira-nigricans",
+    "commonName": "Blue marlin",
+    "scientificName": "Makaira nigricans",
+    "kind": "fish",
+    "family": "Istiophoridae",
+    "lengthCm": {
+      "min": 150,
+      "common": 230,
+      "max": 330,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.002,
+      "b": 3.273
+    },
+    "recordNote": "IGFA all-tackle record for the Atlantic blue marlin is 1,402 lb (636 kg), from Vitoria, Brazil, in 1992. The game stops at 330 cm, measured to the fork from the lower jaw, where the length-weight set gives 351 kg: no fish in the game passes 400 kg. At 390 cm the set gives 605 kg, -5% against the record.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 0.8,
+      "stamina": 140
+    },
+    "silhouette": "marlin",
+    "tint": {
+      "body": "#1c2f5a",
+      "accent": "#6fa4d8"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": true,
+      "note": "Belize counts billfish among its designated sport fish, and its billfish tournaments release them. The game keeps it release-only."
+    },
+    "baseValue": 0,
+    "description": "The great billfish of the deep blue: cobalt above, silver below, with a heavy spear of a bill. It travels alone over deep water, far from any reef, and feeds by day.",
+    "facts": [
+      "It is a fish of the open ocean that seldom schools.",
+      "Off Belize the best months are about May to October."
+    ],
+    "visualNotes": "Huge, heavy-bodied billfish; long stout bill; pointed first dorsal fin lower than the body is deep; long sickle-shaped pectoral fins that fold flat; cobalt-blue back, silver-white belly with faint pale blue vertical bars; tall crescent tail.",
+    "sources": [
+      {
+        "title": "FishBase: Makaira nigricans",
+        "url": "https://www.fishbase.se/summary/Makaira-nigricans.html",
+        "accessed": "2026-12-18",
+        "supports": "taxonomy; maximum 500 cm TL, common 290 cm TL, largest published weight 636 kg; oceanic, 0-1000 m; rarely forms schools; feeds in the daytime. IUCN VU (A2bd), assessed 10 May 2021 (as shown on FishBase)"
+      },
+      {
+        "title": "FishBase length-weight table: Makaira nigricans",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=216&GenusName=Makaira&SpeciesName=nigricans&fc=419",
+        "accessed": "2026-12-18",
+        "supports": "length-weight a and b: lower-jaw fork length set, US Gulf of Mexico, Caribbean and north-west Atlantic, females (n=3260, 140-369 cm); 605 kg at 390 cm, -5% against the IGFA record, so the set holds; the game stops at 330 cm (351 kg). The male set (a 0.00348, b 3.158) runs lighter"
+      },
+      {
+        "title": "Tackle Village: IGFA all-tackle records table (data as of June 2022)",
+        "url": "https://tacklevillage.com/igfa-world-record-list-table-of-species/",
+        "accessed": "2026-12-18",
+        "supports": "IGFA all-tackle records: dolphinfish 87 lb (39.5 kg), Papagayo Gulf, Costa Rica, 1976; Atlantic blue marlin 1,402 lb (636 kg), Vitoria, Brazil, 1992"
+      },
+      {
+        "title": "Coastal Zone Management Authority and Institute (Belize): Sport Fishing in Belize",
+        "url": "https://www.coastalzonebelize.org/wp-content/uploads/2019/09/Sport-fishing-Brochure.pdf",
+        "accessed": "2026-12-18",
+        "supports": "sport fishing in Belize is catch and release under the 2009 sport fishing regulations; the designated sport fish include blue and white marlin, sailfish, dolphinfish, wahoo, king mackerel, cero and tripletail; tournaments include the Dorado Rodeo and the Blue Water Classic off Ambergris Caye"
+      }
+    ]
+  },
+  {
+    "id": "carcharhinus-falciformis",
+    "commonName": "Silky shark",
+    "scientificName": "Carcharhinus falciformis",
+    "kind": "sighting",
+    "family": "Carcharhinidae",
+    "lengthCm": {
+      "min": 100,
+      "common": 250,
+      "max": 330,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "shark",
+    "tint": {
+      "body": "#5c6470",
+      "accent": "#9aa2ac"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": true
+    },
+    "baseValue": 0,
+    "description": "A slender grey-bronze shark of the open sea, with long narrow pectoral fins. It patrols the edges of the deep reef and follows the schools of tuna.",
+    "facts": [
+      "It is most common along the edges of the shelf and over deep reefs.",
+      "Young silky sharks travel with schools of tuna, which they also eat."
+    ],
+    "visualNotes": "Slender, streamlined shark; long rounded snout; first dorsal fin starts behind the pectorals, with a low ridge between the dorsals; very long, narrow pectoral fins; smooth bronze-grey back and white belly; no conspicuous fin markings.",
+    "sources": [
+      {
+        "title": "FishBase: Carcharhinus falciformis",
+        "url": "https://www.fishbase.se/summary/Carcharhinus-falciformis.html",
+        "accessed": "2026-12-18",
+        "supports": "taxonomy; maximum 350 cm TL, common 250 cm TL; oceanic and coastal, near the edges of continental and insular shelves and over deepwater reefs, often with schools of tuna. IUCN VU (A2bd), assessed 26 September 2017 (as shown on FishBase); CITES Appendix II"
+      },
+      {
+        "title": "Florida Museum species profile: Carcharhinus falciformis",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/silky-shark/",
+        "accessed": "2026-12-18",
+        "supports": "to about 3.3 m; essentially pelagic but common near shelf edges and over deepwater reefs; small silkies travel with tuna schools; prey includes little tunny and yellowfin; found through the Caribbean"
+      }
+    ]
   }
 ]

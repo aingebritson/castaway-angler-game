@@ -127,8 +127,12 @@ describe('first port', () => {
     expect(reef('arrival')).toEqual([true, true, false]);
     expect(reef('deckhand')).toEqual([true, true, false]);
     expect(reef('skipper')).toEqual([true, true, true]);
-    const cut = runSim(content, { locationId: 'the-cut', rigId: 'skipper', casts: 200, at });
-    expect(cut.zones[2].reachable).toBe(false); // blue water: a wall for the offshore rod
+    // Outside the reef: the sloop to get there, and the offshore rod for its fastest fish (decisions entry 127).
+    expect(content.locations['the-drop'].unlock).toEqual([{ type: 'boat', tier: 2 }]);
+    const blue = (rig: string) => runSim(content, { locationId: 'the-drop', rigId: rig, casts: 1500, at, zoneId: 'open-blue' }).zones[0].rows.map((r) => r.speciesId);
+    expect(blue('skipper')).not.toContain('acanthocybium-solandri');
+    expect(blue('offshore-live')).toContain('acanthocybium-solandri');
+    expect(blue('offshore-live')).not.toContain('makaira-nigricans');
   });
 
   it('a creek tarpon is winnable on shop gear', () => {

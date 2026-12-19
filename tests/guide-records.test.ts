@@ -63,7 +63,7 @@ function knownSave(): GameState {
       [obsKey('caught', 'mangrove-creek/creek', 'night', 2, 'shrimp')]: [1, 55],
     },
   });
-  s.guide[CUBERA] = entry({ state: 'sighted', obs: { [obsKey('seen', 'the-cut/blue-water', 'night', 2, 'livefish')]: [1, 0] } });
+  s.guide[CUBERA] = entry({ state: 'sighted', obs: { [obsKey('seen', 'the-cut/blue-edge', 'night', 2, 'livefish')]: [1, 0] } });
   s.guide[BARRACUDA] = entry({ obs: { [obsKey('seen', 'the-cut/channel', 'night', 2, null)]: [1, 0] } });
   s.guide[PERMIT] = entry({ state: 'rumoured' });
   for (const id of ['tarpon-cut', 'permit-cut']) applyRumour(s, ctx, id);
@@ -88,14 +88,14 @@ describe('recording whole observations', () => {
 
   it('one that got away is seen, with what it took', () => {
     const s = atTheCut();
-    loseFish(s, ctx, bite(CUBERA, 90), 'blue-water', 'snapped');
-    expect(s.guide[CUBERA].obs).toEqual({ [obsKey('seen', 'the-cut/blue-water', 'night', 2, 'plug')]: [1, 0] });
+    loseFish(s, ctx, bite(CUBERA, 90), 'blue-edge', 'snapped');
+    expect(s.guide[CUBERA].obs).toEqual({ [obsKey('seen', 'the-cut/blue-edge', 'night', 2, 'plug')]: [1, 0] });
     expect(s.guide[CUBERA].state).toBe('sighted');
   });
 
   it('a missed strike records nothing: nobody saw what it was', () => {
     const s = atTheCut();
-    loseFish(s, ctx, bite(CUBERA, 90), 'blue-water', 'missed');
+    loseFish(s, ctx, bite(CUBERA, 90), 'blue-edge', 'missed');
     expect(s.guide[CUBERA]).toBeUndefined();
   });
 
@@ -211,5 +211,66 @@ describe('saves from before observations were kept', () => {
     const once = migrate(JSON.parse(JSON.stringify(s)), NIGHT);
     const twice = migrate(JSON.parse(JSON.stringify(once)), NIGHT);
     expect(twice.guide).toEqual(once.guide);
+  });
+});
+
+describe('saves from before the Drop (decisions entry 127)', () => {
+  const WAHOO = 'acanthocybium-solandri';
+  const KING = 'scomberomorus-cavalla';
+
+  /** A version 6 save that fished the Cut's blue water: a wahoo told of and a king caught there, the birds seen. */
+  function blueWaterSave(): Record<string, unknown> {
+    const old = newGame(5, NIGHT) as unknown as Record<string, unknown>;
+    old.v = 6;
+    old.guide = {
+      [WAHOO]: entry({ state: 'rumoured', cells: { 'zone:the-cut/blue-water': 'r', 'month:0': 'r' }, rumours: ['wahoo-winter'], obs: {} }),
+      [KING]: entry({
+        count: 3,
+        cells: { 'zone:the-cut/blue-water': 'c', 'zone:the-drop/open-blue': 'r', 'zone:the-cut/blue-edge': 'c', 'phase:day': 'c', 'month:5': 'c', 'bait:livefish': 'c' },
+        obs: {
+          [obsKey('caught', 'the-cut/blue-water', 'day', 5, 'livefish')]: [2, 120],
+          [obsKey('caught', 'the-drop/open-blue', 'day', 5, 'livefish')]: [1, 130],
+          [obsKey('caught', 'the-cut/blue-edge', 'day', 5, 'livefish')]: [1, 90],
+        },
+      }),
+    };
+    old.zonesSeen = { 'the-cut/channel': true, 'the-cut/blue-water': true };
+    (old.flags as Record<string, boolean>)['event:the-cut/cut-birds'] = true;
+    return JSON.parse(JSON.stringify(old));
+  }
+
+  it('what the guide knew of the blue water moves to the open blue, with the fish', () => {
+    const s = migrate(blueWaterSave(), NIGHT);
+    expect(s.guide[WAHOO].cells).toEqual({ 'zone:the-drop/open-blue': 'r', 'month:0': 'r' });
+    expect(s.guide[KING].cells['zone:the-drop/open-blue']).toBe('c');
+    expect(s.guide[KING].cells['zone:the-cut/blue-edge']).toBe('c');
+    expect(s.guide[KING].obs).toEqual({
+      [obsKey('caught', 'the-drop/open-blue', 'day', 5, 'livefish')]: [3, 130],
+      [obsKey('caught', 'the-cut/blue-edge', 'day', 5, 'livefish')]: [1, 90],
+    });
+    // Every zone the guide names is one that exists, and the fish live there now.
+    for (const id of [WAHOO, KING]) {
+      for (const k of Object.keys(s.guide[id].cells).filter((c) => c.startsWith('zone:'))) {
+        const [loc, zone] = k.slice(5).split('/');
+        expect(content.locations[loc].zones.some((z) => z.id === zone), k).toBe(true);
+      }
+      expect(content.occurrences.some((o) => o.speciesId === id && o.locationId === 'the-drop' && o.zones.includes('open-blue')), id).toBe(true);
+    }
+    expect(s.zonesSeen).toEqual({ 'the-cut/channel': true });
+    expect(s.flags['event:the-cut/cut-birds']).toBeUndefined();
+    expect(s.flags['event:the-drop/drop-birds']).toBe(true);
+    expect(content.locations['the-drop'].events.some((e) => e.id === 'drop-birds')).toBe(true);
+  });
+
+  it('the wahoo told of in the blue water is still known at a place', () => {
+    const s = migrate(blueWaterSave(), NIGHT);
+    expect(whatDoIKnow(s, content, { regionId: CAYES, locationId: 'the-drop' }).together.map((r) => r.speciesId)).toContain(WAHOO);
+  });
+
+  it('loading twice changes nothing', () => {
+    const once = migrate(blueWaterSave(), NIGHT);
+    const twice = migrate(JSON.parse(JSON.stringify(once)), NIGHT);
+    expect(twice.guide).toEqual(once.guide);
+    expect(twice.flags).toEqual(once.flags);
   });
 });

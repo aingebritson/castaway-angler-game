@@ -12,7 +12,7 @@ interface FishShape {
   /** Body depth over length. */
   h: number;
   tail: 'fork' | 'deepfork' | 'lunate' | 'round' | 'trunc';
-  dorsal: 'long' | 'short' | 'sickle' | 'double' | 'far' | 'spiny' | 'sail';
+  dorsal: 'long' | 'short' | 'sickle' | 'double' | 'far' | 'spiny' | 'sail' | 'billsail' | 'crest';
   /** 0 blunt head, 1 pointed. */
   nose: number;
   /** Tail stalk half-thickness. */
@@ -50,6 +50,8 @@ const FISH: Record<string, FishShape> = {
   shark: { h: 0.2, tail: 'lunate', dorsal: 'short', nose: 0.9, ped: 0.03, under: true, marks: 'none' },
   hogfish: { h: 0.44, tail: 'lunate', dorsal: 'spiny', nose: 0.95, ped: 0.05, marks: 'none' },
   sardine: { h: 0.2, tail: 'deepfork', dorsal: 'short', nose: 0.7, ped: 0.03, marks: 'none' },
+  sailfish: { h: 0.15, tail: 'lunate', dorsal: 'billsail', nose: 1, ped: 0.018, beak: 0.2, anal: 'sickle', marks: 'bars' },
+  marlin: { h: 0.2, tail: 'lunate', dorsal: 'crest', nose: 1, ped: 0.02, beak: 0.16, anal: 'sickle', marks: 'bars' },
 };
 
 function fishBody(g: G, s: FishShape): void {
@@ -140,6 +142,20 @@ function fishFins(g: G, s: FishShape): void {
       g.moveTo(-0.42, top * 0.6);
       g.quadraticCurveTo(-0.3, top - 0.12, -0.1, top - 0.07);
       g.lineTo(0.26, -s.ped);
+      break;
+    case 'billsail':
+      // a sailfish's sail: taller than the body is deep, from behind the head to the back
+      g.moveTo(-0.27, top * 0.9);
+      g.quadraticCurveTo(-0.2, top - 0.3, -0.02, top - 0.26);
+      g.quadraticCurveTo(0.1, top - 0.12, 0.2, top * 0.6);
+      g.lineTo(0.26, -s.ped);
+      break;
+    case 'crest':
+      // a marlin's first dorsal: a high point just behind the head, then low to the tail
+      g.moveTo(-0.27, top * 0.9);
+      g.lineTo(-0.2, top - 0.17);
+      g.quadraticCurveTo(-0.12, top - 0.04, 0.0, top * 0.9 - 0.02);
+      g.lineTo(0.24, -s.ped);
       break;
   }
   g.closePath();

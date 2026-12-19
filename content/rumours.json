@@ -753,7 +753,7 @@
     "dimension": "when",
     "text": "Wahoo come past in the cool months, November to March, out in the blue water beyond the Cut.",
     "fillsCells": [
-      "zone:the-cut/blue-water",
+      "zone:the-drop/open-blue",
       "month:10",
       "month:11",
       "month:0",
