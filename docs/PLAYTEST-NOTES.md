@@ -62,14 +62,12 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 #### The fishing scene
 
-- **Some far zones are too thin to fish with a lure.** Andy cast a few dozen times for wahoo in the blue water off the Cut and hooked nothing there. The blue water is so small that a plug or spoon leaves it almost at once.
-  *Cause:* zones are bands of cast distance, and a lure starts where it lands and comes straight back. The Cut's blue water starts at 0.98 of a full cast (`content/locations/belize-cayes.json`), so it is the last 2 percent. The offshore rod reaches 0.99, so a lure lands there only on a near-perfect full pull, and the rod's wobble can still drop it short. In its speed band a lure covers about 0.035 to 0.07 of a cast each second (`l.d -= l.speed * 0.115 * dt` in `src/scenes/fishing/scene.ts`). So it spends well under a second in the blue water. The zone's small pool also strikes at only a fraction of the base rate of 0.22 a second (`strikeRate`). That leaves a percent or two at best that a cast draws any strike there, before the wahoo has to be the fish that takes. Bait stays where it lands, so it can fish the blue water; a lure, in effect, cannot.
-  The same shape waits in Alaska. The Kenai's middle river, where the Senator lives (taken on a bead or a fly), runs only from 0.3 to 0.35 of a cast. The patch reef's deep water (from 0.86) and the Rio's deep channel (from 0.85) are narrow but fishable.
+- **Some far zones are too thin to fish with a lure.** Andy cast a few dozen times for wahoo in the Cut's blue water and hooked nothing there. The Cut's part is settled: its blue water became a place of its own, the Drop (decisions entry 127). The same shape is still open in Alaska.
+  *Cause:* zones are bands of cast distance, and a lure starts where it lands and comes straight back, covering about 0.035 to 0.07 of a cast each second in its speed band (`l.d -= l.speed * 0.115 * dt` in `src/scenes/fishing/scene.ts`). A band a few percent wide gets well under a second of it, at a small pool's fraction of the base strike rate. The Kenai's middle river, where the Senator lives (taken on a bead or a fly), runs only from 0.3 to 0.35 of a cast. The patch reef's deep water (from 0.86) and the Rio's deep channel (from 0.85) are narrow but fishable.
   *Ideas:*
-  - **Widen the thin bands:** start the Cut's blue water nearer 0.85, and spread the Kenai's three reaches so each gets a fair share of the cast. Afterwards, check the arrival-variety and region tests and `npm run sim`.
+  - **Widen the Kenai's reaches,** so each gets a fair share of the cast. Afterwards, check the arrival-variety and region tests and `npm run sim`.
   - **A check,** in the validator or the region test: every castable zone is at least about 0.15 of a cast wide, and a lure retrieved in its band spends at least a few seconds in every zone it can reach.
   - **`npm run sim`** could report lure bites per hour by zone, which would catch a zone a lure can't fish.
-  - **Or move the blue water to a place of its own,** reached by the sloop, where the whole cast is open water (see the sloop, below). **Decided, 18 December,** for the Cut: `docs/OFFSHORE-SPOT.md`. The Kenai, and the general check, are still open.
   - **Trolling from the boat** is how offshore water is really fished, with the lure staying out in the blue. That belongs to the reef's offshore work, not to this fix.
 
 #### Story
@@ -84,21 +82,10 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
   - **Keep the "real boat" promise:** make the wreck a fishing spot the skiff can reach, since the skiff already goes back to the island. A wreck is real structure, and big snapper and grouper hold on wrecks. It would also give the island a reason to be visited after the raft.
   - **Put the bell somewhere it is seen:** in the museum's Cayes wing, or at Tobias's.
   - **At the least, cut the "With a real boat…" line,** so the game does not promise what it never gives.
-  - This is story-shaped, so it is Andy's call. It is separate from the sloop's offshore spot below, but the same kind of work.
+  - This is story-shaped, so it is Andy's call. It is the same kind of work as the sloop's offshore spot (decisions entry 127).
 
 #### Gear
 
-- **The sloop opens nothing.** It's a big part of Mr Alvarez's story, and the dearest thing at the boatyard, but owning it doesn't seem to do anything.
-  *Cause:* it doesn't. Decisions entry 72 says so: "The sloop still opens nothing… An offshore Cayes spot for it is a follow-up." That spot was never built. The sloop is a tier-2 boat for the island's and the Cayes' waters, but every place in the Cayes needs only tier 1, the skiff. It costs 14,000 coins, second only to the big-game rod at 16,000, and is for sale only after Delphine's "Sunday lunch" errand. What buying it gives:
-  - the Skipper rank, which the 2,500-coin passage to the Rio also gives;
-  - a thought about Alvarez's hand on her bow;
-  - Delphine's remark that Lucía cried.
-  The story pays off, but the game doesn't.
-  *Ideas:*
-  - **Build the offshore spot entry 72 left for later:** blue water beyond the barrier reef, reached only by the sloop. All of its castable water would be open water, so a lure can fish it. The Cut's thin blue-water band (above) could then go, with the wahoo and the open-water king mackerel moving out there with room to fish. That settles two notes at once. Which other offshore fish belong there is a research question.
-  - **If no spot is built,** price the sloop as what it then is, a keepsake that settles Alvarez's thread, and say in its description that it opens no new water.
-  - **Decided, 18 December:** build the offshore spot. The brief is `docs/OFFSHORE-SPOT.md`.
-  - This, the fish finder below and crafting after the island are one pattern: things the game presents as mechanics that are only keys or scenery. They may be worth one design pass together.
 - **Does the fish finder do anything beyond letting you catch new fish?**
   *Cause:* it costs 3,200 coins at Porto Mariuá, and again at the Spit. It does three things:
   - **It is a key on the Rio Negro.** It opens four deep catfish across five spots (`minGear.requiresFinder`): the redtail, the jaú and the dourada in the plunge pool at the rapids, and the piraíba (epic) and the redtail in the deep channel. Nothing outside the Rio needs it.
@@ -110,6 +97,7 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
   - **A legend's sign only the finder shows:** a big mark on the bottom. Anglers really do find giants this way, and the sign system can take a new kind.
   - **Give it work in every region that sells it:** Alaska's halibut ledge, the Cayes' deep reef.
   - **Or let it stay a key,** but price it as one and say so in its description.
+  - This, crafting after the island and the schooner are one pattern: things the game presents as mechanics that are only keys or scenery (the sloop was one, until the Drop). They may be worth one design pass together.
 
 ### Art
 - **Moving sighting silhouettes look janky.** The dolphin is the worst. Underwater sightings are less bad but still not great. Turns and the dolphin's roll are now smoothed (decision 87). Look again in play; if they still jar, the next step is painted art for the moving shapes, or showing only a splash or wake for dolphins.

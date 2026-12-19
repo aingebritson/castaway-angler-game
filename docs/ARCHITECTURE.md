@@ -107,7 +107,7 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 - `SAVE_VERSION` and `MIGRATIONS` in `state/state.ts`: each entry upgrades a save from version N to N + 1.
 - After the migrations, repair passes run on every load and are safe to repeat: `notePlaces`, `noteHistory`, `notePeople`, and `inferObs` for the guide.
 - Last, any top-level field a newer build added is filled from `newGame`, and nested objects are merged over their defaults. So a new field with a default needs no migration; a change in meaning or shape does.
-- Content ids live in saves: inventory, `everHeld`, quests, guide entries, people, letters, lessons, thoughts, legends. Renaming or removing one needs a migration.
+- Content ids live in saves: inventory, `everHeld`, quests, guide entries, people, letters, lessons, thoughts, legends. Renaming or removing one needs a migration. A migration may name the ids it moves (migration 5 the river's people, migration 6 the zone that became the Drop's open blue); it is the one place code may.
 - Save codes (export and import) are `CA1.` plus base64 JSON, and go through `migrate` on the way in.
 - `tests/fixtures/saves/` holds saves as earlier builds wrote them, one or more for each save version from 3; `tests/saves.test.ts` makes every one migrate, name only content that exists, round-trip through a save code and still play. A fixture is never edited to make it pass: a failure there is a broken save on a phone. Its README says how to add a save from a phone.
 

@@ -4,7 +4,9 @@
  * or, with the specimen kit, preserved where it was caught (improvement spec,
  * work package 4). A finished wing brings a letter from the curator with the
  * payment and any legend clue the wing holds; the party waits for the next
- * visit, as her remark.
+ * visit, as her remark. A wing that gains kinds after it was finished opens
+ * again; finishing it again sets `wing-again:<region>`, which her remark for it
+ * waits on, and pays nothing twice (decisions entry 127).
  */
 import type { Content } from '../content/assemble';
 import { type Grade, formatLength, gradeFor, sizePercentile } from '../sim/catch';
@@ -89,9 +91,15 @@ function accession(s: GameState, ctx: Ctx, speciesId: string, how: 'donated to' 
   const sp = ctx.content.species[speciesId];
   const events: GameEvent[] = [{ type: 'sfx', id: 'discover' }, { type: 'toast', text: `${sp.commonName} ${how} the museum.`, glyph: '🏛️', tone: 'good' }];
   for (const w of wings(s, ctx.content)) {
-    if (!w.complete || !w.species.includes(speciesId) || s.flags[`wing:${w.regionId}`]) continue;
-    s.flags[`wing:${w.regionId}`] = true;
+    if (!w.complete || !w.species.includes(speciesId)) continue;
     const region = ctx.content.regions[w.regionId];
+    // This kind was the last missing, so the wing is whole as of now. Paid once already: the curator only remarks on it.
+    if (s.flags[`wing:${w.regionId}`]) {
+      s.flags[`wing-again:${w.regionId}`] = true;
+      events.push({ type: 'toast', text: `${region.name} wing complete again.`, glyph: '🏛️', tone: 'good' });
+      continue;
+    }
+    s.flags[`wing:${w.regionId}`] = true;
     log(s, ctx, 'quest', `The ${region.name} wing of the museum is complete: ${w.species.length} specimens.`);
     events.push({ type: 'toast', text: `${region.name} wing complete.`, glyph: '🏛️', tone: 'good' });
   }

@@ -1251,6 +1251,38 @@
           }
         ],
         "again": "Estimated. Bring me measured."
+      },
+      {
+        "id": "outside",
+        "label": "Outside the reef",
+        "when": [
+          [
+            {
+              "type": "boat",
+              "tier": 2
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Outside? Blackfin first: a jig or a spoon, under the birds.",
+            "rumour": "blackfin-jig"
+          },
+          {
+            "say": "Sails want a live bait, or a feather skipping on top.",
+            "rumour": "sail-bait"
+          },
+          {
+            "say": "Marlin, big-game gear or don’t bother. I stock it."
+          }
+        ],
+        "again": "Jig for blackfin. Bait or feather for sails.",
+        "reward": {
+          "rumours": [
+            "blackfin-jig",
+            "sail-bait"
+          ]
+        }
       }
     ]
   },
@@ -2583,6 +2615,36 @@
           }
         ],
         "again": "Pilings, after dark, under my table. He's not for sale."
+      },
+      {
+        "id": "marlin",
+        "label": "Marlin",
+        "when": [
+          [
+            {
+              "type": "boat",
+              "tier": 2
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "The tournament men from up the coast come through my market every summer, and every single one has lost a marlin longer than his boat."
+          },
+          {
+            "say": "Out in the open blue past the weed, they tell me, on a live bait as long as your arm or a big plug dragged behind, eh-heh.",
+            "rumour": "marlin-bait"
+          },
+          {
+            "say": "And they all go back, so don’t you bring one to me. I’ve grunts at a dollar, if you’re buying."
+          }
+        ],
+        "again": "Live bait or a big plug, past the weed, and it goes back.",
+        "reward": {
+          "rumours": [
+            "marlin-bait"
+          ]
+        }
       }
     ]
   },
@@ -3168,6 +3230,38 @@
           }
         ],
         "again": "Promise me you’ll let him go."
+      },
+      {
+        "id": "billfish",
+        "label": "Out past the reef",
+        "when": [
+          [
+            {
+              "type": "boat",
+              "tier": 2
+            }
+          ]
+        ],
+        "scene": [
+          {
+            "say": "Have you taken the sloop outside yet? Because from February to May the sailfish come through the open blue out there, and I would love a tag in one of them.",
+            "rumour": "sail-spring"
+          },
+          {
+            "say": "Tag it and let it go and I pay, the same as for a Nassau grouper, and you get to watch it go, which is the best part, isn’t it?"
+          },
+          {
+            "say": "And look along the weed line for tripletail lying on their sides like dead leaves, and doesn’t that seem a strange way to hunt?",
+            "rumour": "tripletail-weed"
+          }
+        ],
+        "again": "Sailfish in the spring, tripletail by the weed, and a tag in anything you let go.",
+        "reward": {
+          "rumours": [
+            "sail-spring",
+            "tripletail-weed"
+          ]
+        }
       }
     ]
   },
@@ -3242,6 +3336,26 @@
           },
           {
             "say": "And Tobias came inside. He has not set foot in here since May 1991."
+          }
+        ]
+      },
+      {
+        "id": "wing-again-belize-cayes",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "wing-again:belize-cayes"
+            }
+          ]
+        ],
+        "priority": 11,
+        "scene": [
+          {
+            "say": "Three new jars in the Cayes wing: a dorado, a blackfin and a tripletail, from water outside the reef that the wing had never seen."
+          },
+          {
+            "say": "The wing is whole again. I have rewritten the labels on that shelf twice this week, and I have not minded once."
           }
         ]
       },

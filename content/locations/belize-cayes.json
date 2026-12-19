@@ -1357,6 +1357,86 @@
             "supports": "schools in the upper water with skipjack; feeds on surface prey (the birds are a game reading)"
           }
         ]
+      },
+      {
+        "id": "drop-weed",
+        "kind": "school",
+        "zone": "weed-line",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "coryphaena-hippurus"
+          ],
+          "mult": 3
+        },
+        "first": "Under the weed line the water is thick with little fish, and something green and gold keeps cutting through them.",
+        "sources": [
+          {
+            "title": "Oxenford, Johnson, Cox and Franks (2019): Report on the relationships between sargassum events, oceanic variables and dolphinfish and flyingfish fisheries, CC4FISH project (CERMES, University of the West Indies, for FAO)",
+            "url": "https://www.cavehill.uwi.edu/wp-content/uploads/sites/38/Research-Projects/Sargassum/Docs/CC4Fish/D30_CC4FISH_Report_on_the_Relationships_between_Sargassum_Events_and_Fisheries.pdf",
+            "accessed": "2026-12-18",
+            "supports": "small fish and young dolphinfish shelter under sargassum mats, and larger dolphinfish hunt around them (the school is a game reading)"
+          }
+        ]
+      },
+      {
+        "id": "drop-boil",
+        "kind": "boil",
+        "zone": "open-blue",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          300,
+          600
+        ],
+        "lasts": [
+          30,
+          60
+        ],
+        "boost": {
+          "species": [
+            "thunnus-atlanticus"
+          ],
+          "mult": 3
+        },
+        "first": "A patch of the open blue has gone white and frantic, dark backs slashing through it and small fish spraying out ahead of them.",
+        "sources": [
+          {
+            "title": "FishBase: Thunnus atlanticus",
+            "url": "https://www.fishbase.se/summary/Thunnus-atlanticus.html",
+            "accessed": "2026-12-18",
+            "supports": "schools in the upper 50 m, often with skipjack (tuna breaking the surface is a game reading)"
+          }
+        ]
       }
     ],
     "takers": [

@@ -176,12 +176,33 @@ describe('a finished wing that gains new kinds (decisions entry 127)', () => {
     const said: string[] = [];
     for (const id of NEW) said.push(...toasts(preserve(s, ctx, land(s, id))));
     expect(wings(s, content).find((w) => w.regionId === CAYES)!.complete).toBe(true);
-    expect(said.filter((t) => /wing complete/.test(t))).toEqual([]);
+    expect(said.filter((t) => /wing complete/.test(t))).toEqual(['The Cayes wing complete again.']);
+    expect(s.flags[`wing-again:${CAYES}`]).toBe(true);
     expect(s.journal.slice(journal).some((j) => /wing of the museum is complete/.test(j.text))).toBe(false);
     travel(s, ctx, 'port-esperanza');
     checkLetters(s, ctx);
     checkLetters(s, ctx);
     expect(s.coins).toBe(coins);
+    // The curator says so the next time she is seen, and that is all.
+    s.quests['castillo-1'] = { state: 'done', progress: 1 };
+    s.people.castillo = { lastTalkAt: NOW, heard: ['meet', 'offer:castillo-1', 'done:castillo-1', 'remark:party-belize-cayes'], talkHeld: [] };
+    const scenes = talk(s, ctx, 'castillo').flatMap((e) => (e.type === 'scene' ? [e.scene.key] : []));
+    expect(scenes).toContain(`remark:wing-again-${CAYES}`);
+    expect(s.coins).toBe(coins);
+  });
+
+  it('a wing finished for the first time is not "complete again"', () => {
+    const s = arrive();
+    addItem(s, KIT, 1);
+    const all = wingSpecies(content, CAYES);
+    for (const id of all.slice(1)) s.guide[id] = { state: 'caught', count: 1, released: 0, cells: {}, rumours: [], obs: {}, donated: true };
+    const last = all[0];
+    const spot = content.occurrences.find((o) => o.speciesId === last && content.locations[o.locationId].regionId === CAYES)!.locationId;
+    travel(s, ctx, spot);
+    const said = toasts(preserve(s, ctx, land(s, last)));
+    expect(said).toContain('The Cayes wing complete.');
+    expect(s.flags[`wing:${CAYES}`]).toBe(true);
+    expect(s.flags[`wing-again:${CAYES}`]).toBeUndefined();
   });
 });
 

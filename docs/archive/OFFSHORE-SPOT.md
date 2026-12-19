@@ -1,5 +1,7 @@
 # The sloop's offshore spot
 
+*Finished, 18 December 2026: built as the Drop (decisions entry 127). Kept for the record; do not work from it.*
+
 A brief for one build session, 18 December 2026, written by the planning session. Andy decided to build it ("more content!") after two playtest notes, both in `docs/PLAYTEST-NOTES.md` under 17 and 18 December.
 
 ## Why

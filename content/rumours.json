@@ -751,7 +751,7 @@
     "id": "wahoo-winter",
     "speciesId": "acanthocybium-solandri",
     "dimension": "when",
-    "text": "Wahoo come past in the cool months, November to March, out in the blue water beyond the Cut.",
+    "text": "Wahoo come past in the cool months, November to March, outside the reef at the Drop.",
     "fillsCells": [
       "zone:the-drop/open-blue",
       "month:10",
@@ -1033,5 +1033,93 @@
       "bait:cutfish"
     ],
     "source": "Kit Delaney"
+  },
+  {
+    "id": "dorado-weed",
+    "speciesId": "coryphaena-hippurus",
+    "dimension": "where",
+    "text": "Dolphinfish gather under the drifting weed line at the Drop, outside the reef, most of all from May to September.",
+    "fillsCells": [
+      "zone:the-drop/weed-line",
+      "month:4",
+      "month:5",
+      "month:6",
+      "month:7",
+      "month:8"
+    ],
+    "source": "Mr Alvarez"
+  },
+  {
+    "id": "marlin-summer",
+    "speciesId": "makaira-nigricans",
+    "dimension": "when",
+    "text": "Blue marlin cross the open blue at the Drop from June to October, best in August.",
+    "fillsCells": [
+      "zone:the-drop/open-blue",
+      "month:5",
+      "month:6",
+      "month:7",
+      "month:8",
+      "month:9"
+    ],
+    "source": "Mr Alvarez"
+  },
+  {
+    "id": "marlin-bait",
+    "speciesId": "makaira-nigricans",
+    "dimension": "bait",
+    "text": "Marlin take a big live bait or a big plug, trolled in the open blue past the weed. Every one goes back.",
+    "fillsCells": [
+      "bait:livefish",
+      "bait:plug",
+      "zone:the-drop/open-blue"
+    ],
+    "source": "Delphine"
+  },
+  {
+    "id": "sail-spring",
+    "speciesId": "istiophorus-platypterus",
+    "dimension": "when",
+    "text": "Sailfish come through the open blue at the Drop from February to May.",
+    "fillsCells": [
+      "zone:the-drop/open-blue",
+      "month:1",
+      "month:2",
+      "month:3",
+      "month:4"
+    ],
+    "source": "Dr Reyes"
+  },
+  {
+    "id": "sail-bait",
+    "speciesId": "istiophorus-platypterus",
+    "dimension": "bait",
+    "text": "Sailfish take a live bait, or a feather skipped along the top.",
+    "fillsCells": [
+      "bait:livefish",
+      "bait:feather"
+    ],
+    "source": "Marisol"
+  },
+  {
+    "id": "blackfin-jig",
+    "speciesId": "thunnus-atlanticus",
+    "dimension": "bait",
+    "text": "Blackfin tuna hit a jig or a spoon under the birds outside the reef.",
+    "fillsCells": [
+      "bait:jig",
+      "bait:spoon"
+    ],
+    "source": "Marisol"
+  },
+  {
+    "id": "tripletail-weed",
+    "speciesId": "lobotes-surinamensis",
+    "dimension": "where",
+    "text": "Tripletail lie on their sides beside the weed line at the Drop, like dead leaves.",
+    "fillsCells": [
+      "zone:the-drop/weed-line"
+    ],
+    "source": "Dr Reyes"
   }
 ]

@@ -464,7 +464,7 @@
     "name": "Offshore rod",
     "kind": "rod",
     "glyph": "🎣",
-    "desc": "A short, thick blue-water rod. It throws far enough to reach the open water off the Cut, and holds what swims there.",
+    "desc": "A short, thick blue-water rod. It throws far enough for the open blue outside the reef, and holds what swims there.",
     "rod": {
       "tier": 4,
       "range": 0.99,
@@ -701,7 +701,7 @@
     "name": "Sloop",
     "kind": "boat",
     "glyph": "⛵",
-    "desc": "A real sea boat, decked and seaworthy, for open water beyond the reef.",
+    "desc": "A real sea boat, decked and seaworthy, for open water beyond the reef. Reaches the Drop.",
     "boat": {
       "tier": 2,
       "waters": [

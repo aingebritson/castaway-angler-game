@@ -256,8 +256,8 @@ Each region records its signature mechanic in a line (`Region.signature`, never 
 | 1. Toolmaker | Knife, cordage, shell hooks, float | Bait variety, uncommon reef fish, bamboo | Line snaps on anything large; lure-only fish follow and turn away |
 | 2. Angler | Bamboo rod, braided line, lure, torch, trap | Mid-water, night species, crustaceans | Epic fish snap the line; the wreck; open sea |
 | 3. Raft | Raft and a bearing | The Caribbean port | Shop gear priced out of reach; offshore water |
-| 4. Deckhand | Coins, shop rod and tackle, skiff | Reef, mangrove and channel spots; quests | Blue water; far regions on the map |
-| 5. Skipper | Larger boat, traps, cast net | Offshore spots, crab and lobster grounds, passage to region 2 | Deep zones with no visible fish; legend rumours |
+| 4. Deckhand | Coins, shop rod and tackle, skiff | Reef, mangrove and channel spots; quests | Open sea outside the reef; far regions on the map |
+| 5. Skipper | Larger boat, traps, cast net | Offshore spots (the Cayes' Drop, by sloop, decisions entry 127), crab and lobster grounds, passage to region 2 | Deep zones with no visible fish; legend rumours |
 | 6. Voyager | Regions 2 to 4, fish finder | Deep zones, regional specialities | Legendaries; museum wings |
 | 7. Master | Top-tier rig | Legendaries, full collection | Personal records |
 
@@ -348,7 +348,7 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 
 **Rewards.** Information comes first. A rumour reveals one dimension of one undiscovered species: where, when, what bait or which method. Recipes, charts, gear and coins come second. Rumours may be vague. They are never false.
 
-**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
+**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
 
 ## 10. Technical architecture
 

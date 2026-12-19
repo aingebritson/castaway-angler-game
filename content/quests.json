@@ -150,7 +150,7 @@
         "rumour": "tarpon-cut"
       },
       {
-        "say": "Out past the Cut, in the blue water, the wahoo come by from November to March. They are the fastest thing in the sea, and they know it.",
+        "say": "Out beyond the reef, where the bottom drops away, the wahoo come by from November to March. They are the fastest thing in the sea, and they know it.",
         "rumour": "wahoo-winter"
       },
       {
@@ -820,6 +820,60 @@
     ],
     "reward": {
       "coins": 150
+    }
+  },
+  {
+    "id": "alvarez-7",
+    "personId": "alvarez",
+    "order": 7,
+    "title": "Bring her home",
+    "offer": [
+      {
+        "say": "You will remember that I asked to visit her. I find I would rather see her come home from the sea than watch her sit in my shed."
+      },
+      {
+        "say": "Every summer my brother took her out through the reef to the weed line, and brought back dorado for half the street.",
+        "rumour": "dorado-weed"
+      },
+      {
+        "say": "I would be grateful if you took her out to the Drop and brought one back. I shall be at the slip when you come in."
+      }
+    ],
+    "goal": {
+      "type": "catch",
+      "speciesId": "coryphaena-hippurus",
+      "count": 1,
+      "locationId": "the-drop"
+    },
+    "progressText": "Catch a dolphinfish at the Drop",
+    "when": [
+      [
+        {
+          "type": "held",
+          "item": "sloop"
+        }
+      ]
+    ],
+    "done": [
+      {
+        "think": "He was at the slip before I had a line ashore, and he walked the length of her twice before he looked at the fish."
+      },
+      {
+        "say": "She came home with weed on her rudder and nothing worse. Ernesto always came in with weed on the rudder."
+      },
+      {
+        "say": "From June to October he went on into the open blue for marlin, August above all. He never boated one, and he said that was the point.",
+        "rumour": "marlin-summer"
+      },
+      {
+        "say": "Thank you for letting me visit her. This is for the fuel, and I will hear no argument about it."
+      }
+    ],
+    "reward": {
+      "coins": 300,
+      "rumours": [
+        "marlin-summer"
+      ]
     }
   },
   {
