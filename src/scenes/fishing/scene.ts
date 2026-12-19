@@ -69,6 +69,8 @@ export class Fishing {
   /** Water events on show (spec section 11.1), and seconds until each one here shows next. */
   events: ShownEvent[] = [];
   eventNext: Record<string, number> = {};
+  /** Events whose first words wait for the line to be idle or waiting. */
+  heldWords: string[] = [];
   worldAt: { t: number; w: World | null } = { t: -99, w: null };
   /** The thumb's sideways slide while it holds a fish, -1..1, and where it went down. */
   private steer = 0;

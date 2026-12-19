@@ -20,6 +20,7 @@ import { GuidePanel, JournalPanel, type KnowAsk } from './guide';
 import { useGame, useGameState, useTick } from './hooks';
 import { BagPanel, CraftPanel, DebugPanel, FirePanel, MapPanel, RaftPanel, RigPanel, SettingsPanel, TrapPanel } from './panels';
 import { PortPanels, type PortPanel, portHotspot } from './port';
+import { toastMs } from './reading';
 
 type Panel = 'map' | 'bag' | 'catch' | 'rig' | 'guide' | 'journal' | 'craft' | 'fire' | 'raft' | 'trap' | 'settings' | 'debug';
 
@@ -64,7 +65,7 @@ export function App() {
   const toast = (text: string, glyph?: string, tone?: string) => {
     const id = nextId++;
     setToasts((t) => [...t.slice(-2), { id, text, glyph, tone }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3600);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), toastMs(text));
   };
 
   useEffect(() => {

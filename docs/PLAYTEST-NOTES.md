@@ -10,9 +10,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 #### The fishing scene
 
-- **Water-event toasts go too fast and come mid-fight.** They disappear before they can be read, and they often pop up during a fight. Better only between casts, or while waiting for a bite.
-  *Cause:* the castaway's first words on a kind of event (`waterEventSeen`, `src/state/catching.ts`) are a toast, and every toast lasts 3.6 seconds (`src/ui/App.tsx`), however long its text. The companion's line for an event is already held back in a fight (`src/scenes/fishing/events.ts`), but the toast is not.
-  *Ideas:* hold the event's first words until the fight ends, or until the line is idle or waiting, and show them for longer, scaled to the text. Or make them a short thought card shown between casts, as signs already do. The note is still logged in the journal either way.
 - **Sight-cast fish lock on from too far away.** With a lure, the locked-on fish often can't catch it, and nothing else will bite while it is locked on. With bait you often want the fish that don't show a shadow, so a long-distance lock is frustrating there too. They should not lock on from far away.
   *Cause:* `noticeCheck` (`src/scenes/fishing/swimmers.ts`) measures range in the fish's own body lengths: 3.6 lengths as the cast lands, 2.6 while waiting and 3 on a retrieve. The bigger the fish, the further away it notices. Once one is approaching, the blind bite and the lure's own strikes are held (`scene.ts`, "a fish is coming; hold the blind bite") until it arrives or gives up.
   *Ideas:* cap the range in screen distance as well as body lengths. Let an approach give up after a few seconds, or once the lure outpaces it. Stop an approaching fish blocking other bites, or block them only for the last second or so. Check against the sight-casting rule in `docs/SPEC.md` section 4 ("one to three body lengths ahead") and against `npm run golden`.

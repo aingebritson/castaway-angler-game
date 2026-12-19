@@ -11,7 +11,7 @@ import { minutesToSign } from '../src/sim/legends';
 import { makeRng } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
 import { waterLevel } from '../src/sim/water';
-import { type Ctx, addItem, keepFish, landJunk, recordCatch, rollBite, sunAt, takenFish, waterEventSeen } from '../src/state/actions';
+import { type Ctx, addItem, keepFish, landJunk, recordCatch, rollBite, sunAt, takenFish, waterEventNoted, waterEventSeen, waterEventSighted } from '../src/state/actions';
 import { companionHere } from '../src/state/companions';
 import { dailyWord } from '../src/state/daily';
 import { legendStage } from '../src/state/legends';
@@ -172,6 +172,22 @@ describe('errands of the river’s own shapes', () => {
     expect(s.quests['bene-2'].state).toBe('done');
     // Two jaraqui went, and one each of the others; three jaraqui are left.
     expect(s.creel.map((f) => f.speciesId)).toEqual(['semaprochilodus-insignis', 'semaprochilodus-insignis']);
+  });
+
+  it('a sighting counts at once, and the first words on it come when the scene lets them, once (decisions entry 130)', () => {
+    const ctx = at(LOW);
+    const s = player('rio-lagoon');
+    acceptQuest(s, ctx, 'prado-1');
+    s.locationId = 'rio-lagoon';
+    const key = 'event:rio-lagoon/pirarucu-rollers';
+    expect(waterEventSighted(s, ctx, 'pirarucu-rollers')).toEqual([]);
+    expect(progress(s, 'prado-1')).toBe(1);
+    expect(s.flags[key]).toBeUndefined();
+    const words = waterEventNoted(s, ctx, 'pirarucu-rollers');
+    expect(words.map((e) => e.type)).toEqual(['toast']);
+    expect(s.flags[key]).toBe(true);
+    expect(waterEventNoted(s, ctx, 'pirarucu-rollers')).toEqual([]);
+    expect(progress(s, 'prado-1')).toBe(1);
   });
 
   it('Luísa’s: the count by sightings at the lagoon, the census in three waters, the ice machine paid for', () => {

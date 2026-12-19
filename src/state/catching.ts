@@ -278,18 +278,30 @@ export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string
   return events;
 }
 
-/** A water event shows for the first time: the castaway notes it. */
-export function waterEventSeen(s: GameState, ctx: Ctx, eventId: string): GameEvent[] {
+/** A water event shows: every sighting counts for an errand that counts them. */
+export function waterEventSighted(s: GameState, ctx: Ctx, eventId: string): GameEvent[] {
+  const ev = ctx.content.locations[s.locationId]?.events.find((e) => e.id === eventId);
+  if (ev) onSightQuests(s, ctx, eventId, ev.kind);
+  return [];
+}
+
+/**
+ * The castaway's first words on a water event: only the first sighting of it is news. The fishing scene holds them
+ * until the line is idle or waiting, so they never come in a fight (decisions entry 130).
+ */
+export function waterEventNoted(s: GameState, ctx: Ctx, eventId: string): GameEvent[] {
   const key = `event:${s.locationId}/${eventId}`;
   const ev = ctx.content.locations[s.locationId]?.events.find((e) => e.id === eventId);
-  if (!ev) return [];
-  // Every sighting counts for an errand that counts them; only the first is news.
-  onSightQuests(s, ctx, eventId, ev.kind);
-  if (s.flags[key]) return [];
+  if (!ev || s.flags[key]) return [];
   s.flags[key] = true;
   countEvent(s, `event:${ev.kind}`);
   log(s, ctx, 'sighting', ev.first);
   return [toast(ev.first, EVENT_GLYPH[ev.kind], 'info')];
+}
+
+/** A water event shows, with the castaway free to look: counted, and noted if it is the first. */
+export function waterEventSeen(s: GameState, ctx: Ctx, eventId: string): GameEvent[] {
+  return [...waterEventSighted(s, ctx, eventId), ...waterEventNoted(s, ctx, eventId)];
 }
 
 export const EVENT_GLYPH: Record<string, string> = { birds: '🐦', boil: '💥', tailing: '🐟', school: '🐠', rollers: '🌊', nervous: '〰️' };

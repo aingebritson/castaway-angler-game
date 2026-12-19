@@ -9,7 +9,7 @@ import { VIEW_SIGNS, signChance, signShows } from '../../sim/legends';
 import { clamp, lerp, range } from '../../sim/rng';
 import { moonIndex } from '../../sim/time';
 import { waterLevel } from '../../sim/water';
-import { catchCtx, sunAt, waterEventSeen } from '../../state/actions';
+import { catchCtx, sunAt, waterEventNoted, waterEventSighted } from '../../state/actions';
 import { legendAbroad, signOpen, witnessSign } from '../../state/legends';
 import { fitX } from '../fit';
 import { type ShownEvent, SIGN_LIFE } from './types';
@@ -132,7 +132,15 @@ export function world(scene: Fishing): World {
   return w;
 }
 
+/** Whether the castaway is free to look up: between casts, or with the bait out and nothing on. */
+const free = (scene: Fishing): boolean => scene.phase === 'idle' || scene.phase === 'waiting';
+
 export function updateEvents(scene: Fishing, dt: number): void {
+  // First words held from a busy moment come once the line is quiet again (decisions entry 130).
+  if (scene.heldWords.length && free(scene)) {
+    for (const id of scene.heldWords) scene.host.store.run(waterEventNoted, id);
+    scene.heldWords = [];
+  }
   for (const e of scene.events) {
     e.age += dt;
     // spray and rings on the water, so an event can be spotted out of the corner of an eye
@@ -168,7 +176,9 @@ export function updateEvents(scene: Fishing, dt: number): void {
     const k = clamp(d, 0, 1);
     const x = ow ? clamp(fitX(scene.fit, range(scene.fx, lerp(ow.near[0], ow.far[0], k), lerp(ow.near[1], ow.far[1], k))), 0.06, 0.94) : range(scene.fx, 0.2, 0.8);
     scene.events.push({ def, x, d, age: 0, life: duration(def, scene.fx), seed: scene.fx.next() * 1000 });
-    scene.host.store.run(waterEventSeen, def.id);
+    scene.host.store.run(waterEventSighted, def.id);
+    if (free(scene)) scene.host.store.run(waterEventNoted, def.id);
+    else scene.heldWords.push(def.id);
     if (scene.phase !== 'fight') scene.speak([`event:${def.id}`, `event:${def.kind}`]);
   }
 }

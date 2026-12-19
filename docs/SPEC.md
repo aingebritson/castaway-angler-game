@@ -98,7 +98,7 @@ The sim tests hold each rarity to its band (`tests/fishing.test.ts`; decisions e
 
 **Steering and cover.** A zone can have structure: pilings, roots, reef, timber or rocks, on the left, the right or both sides. A fish that seeks cover drifts toward it while it has strength. Sliding the thumb while reeling steers it back, at a cost of up to 15 percent more strain on the line. In the cover the line can part at any second, after 10 seconds on average, so an unsteered fight in cover is often lost and a steered one rarely. A legend's fight has its own cover to steer him off (section 5).
 
-**Water events.** Birds working, a boil, tailing fish, a school, rollers and nervous water show at their own places and times, last a while and go. A bait or lure in one is taken more often by the kinds it names. The castaway notes each kind of event the first time it is seen.
+**Water events.** Birds working, a boil, tailing fish, a school, rollers and nervous water show at their own places and times, last a while and go. A bait or lure in one is taken more often by the kinds it names. The castaway notes each kind of event the first time it is seen, once the line is idle or waiting: never in a fight, a strike or a retrieve. A toast stays up long enough to read: 3.6 seconds for a short one, longer for more words, at most 12.
 
 **Takers.** A predator can take a hooked fish off the line: barracuda on the reefs, bull sharks at dusk, the boto and black piranha on the river. Each has a chance per second of fight (about 0.003) and a range of prey sizes. Half a fish comes back, and the fish counts as lost.
 

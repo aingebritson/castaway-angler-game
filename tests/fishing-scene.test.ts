@@ -11,6 +11,7 @@ import { makeRng } from '../src/sim/rng';
 import type { Reveal } from '../src/state/actions';
 import { type GameState, newGame } from '../src/state/state';
 import { Store } from '../src/state/store';
+import { toastMs } from '../src/ui/reading';
 
 const W = 390;
 const H = 844;
@@ -184,6 +185,29 @@ describe('the fishing scene, cast to landing', () => {
     expect(f.busy).toBe(false);
   });
 
+  it('a water event that shows in a fight keeps its first words until the line is quiet (decisions entry 130)', () => {
+    const { f, store, frame, until } = scene('arrival', 'town-pier', '2027-07-16T14:00:00Z');
+    const said: string[] = [];
+    store.onEvent((e) => {
+      if (e.type === 'toast') said.push(e.text);
+    });
+    const ev = content.locations['town-pier'].events.find((e) => e.id === 'pier-nervous')!;
+    const key = 'event:town-pier/pier-nervous';
+    expect(until(() => f.phase === 'fight', 600)).toBe(true);
+    delete store.state.flags[key];
+    f.events = f.events.filter((e) => e.def.id !== ev.id);
+    f.eventNext[ev.id] = 0;
+    frame();
+    expect(f.events.some((e) => e.def.id === ev.id)).toBe(true);
+    expect(store.state.flags[key]).toBeUndefined();
+    expect(said).not.toContain(ev.first);
+    expect(until(() => f.phase === 'idle' || f.phase === 'waiting', 60, false)).toBe(true);
+    frame();
+    expect(store.state.flags[key]).toBe(true);
+    expect(said.filter((t) => t === ev.first)).toHaveLength(1);
+    expect(f.heldWords).toEqual([]);
+  });
+
   it('the same touches at the same moment play out the same way', () => {
     const run = () => {
       vi.spyOn(Math, 'random').mockImplementation(makeRng(7).next);
@@ -192,5 +216,14 @@ describe('the fishing scene, cast to landing', () => {
       return JSON.stringify({ stats: store.state.stats, phases });
     };
     expect(run()).toBe(run());
+  });
+});
+
+describe('toasts', () => {
+  it('stay up long enough to read: short ones 3.6 seconds, longer ones by their length, at most 12 (decisions entry 130)', () => {
+    expect(toastMs('Not a fish: driftwood.')).toBe(3600);
+    const first = content.locations['town-pier'].events.map((e) => e.first);
+    for (const t of first) expect(toastMs(t)).toBeGreaterThanOrEqual(Math.min(12000, t.length * 60));
+    expect(toastMs('x'.repeat(400))).toBe(12000);
   });
 });
