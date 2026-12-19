@@ -139,6 +139,14 @@
         {
           "type": "away",
           "days": 2
+        },
+        {
+          "type": "met",
+          "person": "delphine"
+        },
+        {
+          "type": "met",
+          "person": "tobias"
         }
       ]
     ],
@@ -166,6 +174,10 @@
         {
           "type": "away",
           "days": 7
+        },
+        {
+          "type": "met",
+          "person": "delphine"
         }
       ]
     ],
@@ -190,6 +202,10 @@
           "type": "quest",
           "quest": "bene-1",
           "done": true
+        },
+        {
+          "type": "met",
+          "person": "tobias"
         }
       ]
     ],
@@ -214,6 +230,18 @@
         {
           "type": "flag",
           "flag": "sold:rio-negro"
+        },
+        {
+          "type": "met",
+          "person": "castillo"
+        },
+        {
+          "type": "met",
+          "person": "marisol"
+        },
+        {
+          "type": "met",
+          "person": "tobias"
         }
       ]
     ],
@@ -239,6 +267,10 @@
           "type": "count",
           "key": "taken:rio-negro",
           "min": 1
+        },
+        {
+          "type": "met",
+          "person": "reyes"
         }
       ]
     ],
@@ -291,6 +323,10 @@
         {
           "type": "flag",
           "flag": "the-cook"
+        },
+        {
+          "type": "met",
+          "person": "delphine"
         }
       ]
     ],
@@ -319,6 +355,10 @@
           "type": "legend",
           "id": "old-gold",
           "stage": "landed"
+        },
+        {
+          "type": "met",
+          "person": "delphine"
         }
       ]
     ],
@@ -377,6 +417,14 @@
         {
           "type": "visited",
           "region": "alaska"
+        },
+        {
+          "type": "met",
+          "person": "castillo"
+        },
+        {
+          "type": "met",
+          "person": "delphine"
         }
       ]
     ],
@@ -508,6 +556,10 @@
         {
           "type": "flag",
           "flag": "raft-told"
+        },
+        {
+          "type": "met",
+          "person": "delphine"
         }
       ]
     ],

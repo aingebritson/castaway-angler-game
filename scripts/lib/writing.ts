@@ -34,6 +34,11 @@ export interface Line {
   /** Where the line lives, for the report: "quest alvarez-1 done", "thought tide". */
   where: string;
   known: Known;
+  /**
+   * For a line that waits on conditions of its own (a remark, a topic, a letter, a thought): the town it is about.
+   * Its people are named only once those conditions show the player has met them (decisions entry 129).
+   */
+  home?: string;
   /** Lines that name things for the first time (the pages) are not checked for names. */
   names?: boolean;
 }
@@ -175,6 +180,175 @@ function merge(into: Known, more: Known): Known {
   return into;
 }
 
+// ---------- who the town makes you meet first ----------
+
+type DoorKind = 'market' | 'museum' | 'board' | 'person';
+
+interface Door {
+  /** Whose conversation it opens, or '' for a board or a market with nobody at it. */
+  person: string;
+  kind: DoorKind;
+  regionId: string;
+  when?: Cond[][];
+}
+
+/** Every hotspot that opens a conversation (a person's own, their market or museum, a shop they keep), and the boards. */
+function doors(content: Content): Door[] {
+  const out: Door[] = [];
+  for (const loc of Object.values(content.locations)) {
+    for (const h of loc.scene.hotspots) {
+      const ref = h.kind === 'shop' ? content.shops[h.ref ?? '']?.keeper : ['npc', 'market', 'museum'].includes(h.kind) ? h.ref : undefined;
+      const person = ref && content.people[ref] ? ref : '';
+      const kind: DoorKind | null = h.kind === 'market' || h.kind === 'museum' || h.kind === 'board' ? h.kind : person ? 'person' : null;
+      if (kind) out.push({ person, kind, regionId: loc.regionId, when: h.when });
+    }
+  }
+  return out;
+}
+
+/**
+ * Flags the game sets at one kind of hotspot only (state/port.ts, state/museum.ts): a sale at a market, an order
+ * filled at a board, a gift to the museum (in person, or by the kit the curator sends). With a region after the
+ * colon, in that region's town.
+ */
+const FLAG_DOORS: Record<string, DoorKind> = { sold: 'market', filledOrder: 'board', donated: 'museum' };
+
+/**
+ * The people of one town a player can meet without ever meeting `without`. A door opens once one of its groups
+ * can hold among the people met so far: an errand needs its person met, and a flag in FLAG_DOORS needs its kind
+ * of door open. Anything else is taken to be possible.
+ */
+function meetable(content: Content, all: Door[], regionId: string, without: string): Set<string> {
+  const order = content.regions[regionId]?.order ?? 0;
+  const town = all.filter((d) => d.regionId === regionId);
+  const met = new Set<string>();
+  const usable = (d: Door) => !d.person || d.person !== without;
+  const ok = (c: Cond, inside: Set<DoorKind>): boolean => {
+    if (c.type === 'quest') return met.has(content.quests[c.quest]?.personId ?? '');
+    if (c.type === 'met') return met.has(c.person);
+    if (c.type === 'flag') {
+      const [name, region] = c.flag.split(':');
+      const kind = FLAG_DOORS[name];
+      if (!kind) return true;
+      // Set in another town; with no region, in a town passed through earlier, if one has that kind of door.
+      if (region && region !== regionId) return true;
+      if (!region && all.some((d) => d.kind === kind && (content.regions[d.regionId]?.order ?? 0) < order)) return true;
+      // A door that waits on its own flag is not a way in.
+      return !inside.has(kind) && town.some((d) => d.kind === kind && usable(d) && opens(d, new Set([...inside, kind])));
+    }
+    return true;
+  };
+  const opens = (d: Door, inside = new Set<DoorKind>([d.kind])): boolean => !d.when || d.when.some((g) => g.every((c) => ok(c, inside)));
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const d of town) {
+      if (!d.person || met.has(d.person) || !usable(d) || !opens(d)) continue;
+      met.add(d.person);
+      changed = true;
+    }
+  }
+  return met;
+}
+
+const metFirstCache = new WeakMap<Content, Map<string, Set<string>>>();
+
+/** For each person, the people of their town the player must have met before their door can first open. */
+export function metFirst(content: Content): Map<string, Set<string>> {
+  const hit = metFirstCache.get(content);
+  if (hit) return hit;
+  const all = doors(content);
+  const out = new Map<string, Set<string>>();
+  for (const p of Object.values(content.people)) {
+    const regionId = content.locations[p.locationId]?.regionId;
+    const before = new Set<string>();
+    for (const q of Object.values(content.people)) {
+      if (q.id === p.id || content.locations[q.locationId]?.regionId !== regionId) continue;
+      if (!meetable(content, all, regionId, q.id).has(p.id)) before.add(q.id);
+    }
+    out.set(p.id, before);
+  }
+  metFirstCache.set(content, out);
+  return out;
+}
+
+const soldByCache = new WeakMap<Content, Map<string, string>>();
+
+/**
+ * Items one person sells and nothing else gives: holding one means the player has been to their counter. An item
+ * named anywhere in the content but a shop's stock, a condition or an errand's goal might come some other way,
+ * so it is left out.
+ */
+export function soldOnlyBy(content: Content): Map<string, string> {
+  const hit = soldByCache.get(content);
+  if (hit) return hit;
+  const keeper = new Map<string, Set<string>>();
+  for (const sh of Object.values(content.shops)) {
+    for (const e of sh.stock) {
+      if (!keeper.has(e.item)) keeper.set(e.item, new Set());
+      keeper.get(e.item)!.add(sh.keeper ?? '');
+    }
+  }
+  const elsewhere = new Set<string>();
+  const walk = (o: unknown, skip: boolean): void => {
+    if (typeof o === 'string') {
+      if (!skip && keeper.has(o)) elsewhere.add(o);
+    } else if (Array.isArray(o)) for (const x of o) walk(x, skip);
+    else if (o && typeof o === 'object') {
+      const r = o as Record<string, unknown>;
+      // A condition or an errand's goal asks for an item; a shop's stock line sells it. Neither gives it.
+      const asks = typeof r.type === 'string' && ('item' in r || 'quest' in r);
+      for (const [k, v] of Object.entries(r)) walk(v, skip || asks || (k === 'item' && 'price' in r) || k === 'requiresItem' || k === 'id');
+    }
+  };
+  const { shops: _s, items: _i, questsByPerson: _q, ...rest } = content as unknown as Record<string, unknown>;
+  walk(rest, false);
+  for (const it of Object.values(content.items)) walk({ ...it, id: undefined }, false);
+  const out = new Map<string, string>();
+  for (const [item, by] of keeper) {
+    const [only] = [...by];
+    if (by.size === 1 && only && content.people[only] && !elsewhere.has(item)) out.set(item, only);
+  }
+  soldByCache.set(content, out);
+  return out;
+}
+
+/** Meeting someone: them, and whoever their town makes you meet before them. */
+const meeting = (content: Content, personId: string): Known => known({ people: [personId, ...(metFirst(content).get(personId) ?? [])] });
+
+/** The one person behind a flag: at the only door of its kind in a town (FLAG_DOORS), or in whatever alone rewards it. */
+function flagPerson(content: Content, flag: string): string | undefined {
+  const [name, region] = flag.split(':');
+  const kind = FLAG_DOORS[name];
+  if (kind) {
+    const all = doors(content).filter((d) => d.kind === kind);
+    // With no region: the first town that has such a door, where the first one must have happened.
+    const first = Math.min(...all.map((d) => content.regions[d.regionId]?.order ?? Infinity));
+    const town = all.filter((d) => (region ? d.regionId === region : content.regions[d.regionId]?.order === first));
+    const people = new Set(town.map((d) => d.person));
+    return people.size === 1 ? [...people][0] || undefined : undefined;
+  }
+  const by = new Set<string>();
+  for (const q of Object.values(content.quests)) if (q.reward.flags?.includes(flag)) by.add(q.personId);
+  for (const p of Object.values(content.people)) for (const t of p.topics) if (t.reward?.flags?.includes(flag)) by.add(p.id);
+  for (const l of content.letters) if (l.reward?.flags?.includes(flag)) by.add('');
+  for (const l of content.lessons) if (l.unlocks.flags.includes(flag)) by.add('');
+  return by.size === 1 ? [...by][0] || undefined : undefined;
+}
+
+/**
+ * Whose door a line opens with: each of its groups holds a whole group of that person's door, so it shows as their
+ * hotspot appears. A town introduces each person this way, with a thought that says how (decisions entries 86, 88).
+ */
+function opensWith(content: Content, when: Cond[][]): string[] {
+  const key = (c: Cond) => JSON.stringify(c.type === 'quest' ? { ...c, done: c.done ?? false } : c);
+  const has = (group: Cond[], door: Cond[]) => door.length > 0 && door.every((c) => group.some((x) => key(x) === key(c)));
+  return [...new Set(doors(content).filter((d) => d.person && d.when?.some((g) => when.length > 0 && when.every((w) => has(w, g)))).map((d) => d.person))];
+}
+
+/** People a scene names: once it has been heard, the player knows them by name. */
+const namedIn = (content: Content, beats: Beat[]): string[] =>
+  Object.values(content.people).filter((p) => personNames(p.name).some((n) => beats.some((b) => mentions(b.say ?? b.think ?? '', n)))).map((p) => p.id);
+
 /** Legends whose clues these beats say. */
 const legendsSaid = (beats: Beat[]) => beats.flatMap((b) => (b.clue ? [b.clue.split(':')[0]] : []));
 
@@ -183,11 +357,16 @@ function afterQuest(content: Content, questId: string, done: boolean): Known {
   const q = content.quests[questId];
   if (!q) return known();
   const p = content.people[q.personId];
-  const k = known({ people: [q.personId], regions: [content.locations[p?.locationId]?.regionId].filter(Boolean) as string[] });
+  // Whoever the errand's offer names has been introduced, and after it is done, whoever its done scene names.
+  const k = merge(meeting(content, q.personId), known({ people: namedIn(content, q.offer), regions: [content.locations[p?.locationId]?.regionId].filter(Boolean) as string[] }));
   if (!done) return k;
+  for (const id of namedIn(content, q.done)) k.people.add(id);
   for (const c of q.reward.clues ?? []) k.legends.add(c.split(':')[0]);
   for (const l of legendsSaid(q.done)) k.legends.add(l);
   if (q.goal.type === 'visit') k.regions.add(content.locations[q.goal.locationId]?.regionId);
+  // A fish handed to someone, or a topic heard from them: the player has met them.
+  if (q.goal.type === 'deliverFish' && q.goal.to) merge(k, meeting(content, q.goal.to));
+  if (q.goal.type === 'heard') merge(k, meeting(content, q.goal.personId));
   return k;
 }
 
@@ -196,15 +375,32 @@ function fromCond(content: Content, c: Cond): Known {
   switch (c.type) {
     case 'quest':
       return afterQuest(content, c.quest, c.done);
+    case 'met':
+      return meeting(content, c.person);
+    case 'held':
+    case 'carrying': {
+      const by = c.item ? soldOnlyBy(content).get(c.item) : undefined;
+      return by ? meeting(content, by) : known();
+    }
     case 'clue':
       return known({ legends: [c.id.split(':')[0]] });
     case 'letter': {
       const l = content.letters.find((x) => x.id === c.id);
-      return known({ people: l ? [l.from] : [], legends: l ? legendsSaid(l.scene) : [] });
+      return known({ people: l ? [l.from, ...namedIn(content, l.scene)] : [], legends: l ? legendsSaid(l.scene) : [] });
     }
-    case 'visited':
+    case 'visited': {
+      // To have been there, the player met what opens the place and its region.
+      const regionId = c.region ?? regionOfLoc(c.location);
+      const k = known({ regions: [regionId].filter(Boolean) as string[] });
+      for (const u of [...(content.regions[regionId ?? '']?.unlock ?? []), ...(c.location ? content.locations[c.location]?.unlock ?? [] : [])]) merge(k, fromCond(content, u));
+      return k;
+    }
     case 'caught':
       return known({ regions: [c.region ?? regionOfLoc(c.location)].filter(Boolean) as string[] });
+    case 'flag': {
+      const by = flagPerson(content, c.flag);
+      return by ? meeting(content, by) : known();
+    }
     case 'at':
       return known({ regions: [regionOfLoc(c.location)].filter(Boolean) as string[] });
     case 'since':
@@ -244,13 +440,15 @@ function fromWhen(content: Content, base: Known, when: Cond[][]): Known {
 export function gatherLines(content: Content): Line[] {
   const out: Line[] = [];
   const regionOf = (personId: string) => content.locations[content.people[personId]?.locationId]?.regionId;
-  const self = (personId: string) => known({ people: [personId], regions: [regionOf(personId)].filter(Boolean) as string[] });
+  // A person speaks once their door has opened: by then the player has met whoever their town puts first.
+  const self = (personId: string) => merge(meeting(content, personId), known({ regions: [regionOf(personId)].filter(Boolean) as string[] }));
   // A scene that says a legend's clue is where that legend is named: it may use the name.
-  const scene = (personId: string, beats: Beat[], where: string, given: Known) => {
+  // `waits`: the scene shows on conditions of its own, so it is held to the people its town has met.
+  const scene = (personId: string, beats: Beat[], where: string, given: Known, waits = false) => {
     const k = merge(merge(known(), given), known({ legends: legendsSaid(beats) }));
     for (const b of beats) {
       const speaker = b.think !== undefined ? CASTAWAY : b.who ?? personId;
-      out.push({ speaker, text: (b.say ?? b.think)!, where, known: k });
+      out.push({ speaker, text: (b.say ?? b.think)!, where, known: k, ...(waits ? { home: regionOf(personId) } : {}) });
     }
   };
 
@@ -266,11 +464,11 @@ export function gatherLines(content: Content): Line[] {
         list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base }));
       }
     }
-    for (const r of p.remarks) scene(p.id, r.scene, `person ${p.id} remark ${r.id}`, fromWhen(content, base, r.when));
+    for (const r of p.remarks) scene(p.id, r.scene, `person ${p.id} remark ${r.id}`, fromWhen(content, base, r.when), true);
     for (const t of p.topics) {
       const k = fromWhen(content, base, t.when);
-      scene(p.id, t.scene, `person ${p.id} topic ${t.id}`, k);
-      if (t.again) out.push({ speaker: p.id, text: t.again, where: `person ${p.id} topic ${t.id} again`, known: k });
+      scene(p.id, t.scene, `person ${p.id} topic ${t.id}`, k, true);
+      if (t.again) out.push({ speaker: p.id, text: t.again, where: `person ${p.id} topic ${t.id} again`, known: k, home: regionOf(p.id) });
     }
     // An errand comes after the ones before it in the chain.
     const before = known();
@@ -303,14 +501,14 @@ export function gatherLines(content: Content): Line[] {
       list.forEach((t) => out.push({ speaker: c.personId, text: t, where: `companion ${c.id} ${cue}`, known: kc }));
     }
   }
-  for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when));
+  for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when), true);
   // What the castaway thinks the first time a water event shows.
   for (const loc of Object.values(content.locations)) {
     for (const e of loc.events) out.push({ speaker: CASTAWAY, text: e.first, where: `event ${loc.id}/${e.id}`, known: known({ regions: [loc.regionId] }) });
   }
   for (const th of content.thoughts) {
-    const k = fromWhen(content, known({ regions: [th.regionId] }), th.when);
-    th.lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `thought ${th.id}`, known: k }));
+    const k = merge(fromWhen(content, known({ regions: [th.regionId] }), th.when), known({ people: opensWith(content, th.when) }));
+    th.lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `thought ${th.id}`, known: k, home: th.regionId }));
   }
   // A legend's signs and story, in the castaway's words. A sign's first words come before his name may be known;
   // its taught words and his story come after.
@@ -448,8 +646,9 @@ export function lintWriting(content: Content): WritingReport {
     for (const p of Object.values(content.people)) {
       if (p.id === l.speaker || l.known.people.has(p.id)) continue;
       const region = content.locations[p.locationId]?.regionId;
-      // People of a town the player has been to are about; it is the far ones nobody can know of yet.
-      if (l.known.regions.has(region)) continue;
+      // People of a town the player has passed through are about. In the line's own town, a person is named
+      // only once its conditions show the player has met them (decisions entry 129).
+      if (l.known.regions.has(region) && region !== l.home) continue;
       for (const n of personNames(p.name)) if (mentions(l.text, n)) leaks.push({ speaker: l.speaker, where: l.where, name: p.name, kind: 'person', text: l.text });
     }
     for (const leg of Object.values(content.legendaries)) {

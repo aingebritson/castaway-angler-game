@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import type { Cond, Remark } from '../src/content/schema';
-import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, strictErrors, words } from '../scripts/lib/writing';
+import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, soldOnlyBy, strictErrors, words } from '../scripts/lib/writing';
 
 const { content } = loadContentNode();
 const delphine = content.people.delphine;
@@ -76,11 +76,52 @@ describe('names shown too early', () => {
     expect(leaks().map((x) => x.name)).toEqual(['Old Gold']);
   });
 
-  it('a person from a region the player has not reached; people in town are about', () => {
-    delphine.remarks = [remark('Raimundo writes from the river. Tobias does not believe a word.')];
+  it('a person from a region the player has not reached', () => {
+    delphine.remarks = [remark('Raimundo writes from the river.')];
     expect(leaks().map((x) => x.name)).toEqual(['Seu Raimundo']);
     delphine.remarks = [remark('Raimundo writes from the river.', [[{ type: 'visited', region: 'rio-negro' }]])];
     expect(leaks()).toEqual([]);
+  });
+
+  it('a person of the speaker’s own town, until the line’s conditions show they have been met (decisions entry 129)', () => {
+    // Andy's playtest: Delphine named Tobias and Reyes before he had met either.
+    const said = 'You saw Old Ironjaw? Tobias told Reyes and Reyes told me.';
+    const seen: Cond = { type: 'legend', id: 'ironjaw', stage: 'heard' };
+    delphine.remarks = [remark(said, [[seen]])];
+    expect(leaks().map((x) => x.name).sort()).toEqual(['Dr Imani Reyes', 'Old Tobias']);
+    // Met, or one of their errands taken: either shows it.
+    delphine.remarks = [remark(said, [[seen, { type: 'met', person: 'tobias' }, { type: 'quest', quest: 'reyes-1', done: false }]])];
+    expect(leaks()).toEqual([]);
+    // Every way the line can show must show it.
+    delphine.remarks = [remark(said, [[seen, { type: 'met', person: 'tobias' }, { type: 'met', person: 'reyes' }], [seen]])];
+    expect(leaks().map((x) => x.name).sort()).toEqual(['Dr Imani Reyes', 'Old Tobias']);
+  });
+
+  it('the town’s doors: whoever must be met before the speaker’s own door opens is known', () => {
+    // Delphine's market waits on Alvarez's first errand; the river's people all wait on Raimundo's.
+    delphine.remarks = [remark('Alvarez sent you, eh-heh.')];
+    expect(leaks()).toEqual([]);
+    const meet = (id: string) => [...gatherLines(content).find((l) => l.where === `person ${id} meet`)!.known.people].sort();
+    expect(meet('tobias')).toEqual(['alvarez', 'marisol', 'tobias']);
+    expect(meet('bene')).toEqual(['bene', 'raimundo']);
+    // A sale needs the market and a gift the museum: the curator waits on Tobias's trophy errand.
+    expect(meet('castillo')).toEqual(['alvarez', 'castillo', 'marisol', 'tobias']);
+    // In Homer, Kit and Augie are both open from the start.
+    expect(meet('marlys')).toEqual(['marlys']);
+  });
+
+  it('a thought that comes as a door opens may name who is behind it: the town introduces itself (entries 86, 88)', () => {
+    const coins = gatherLines(content).find((l) => l.where === 'thought first-coins' && l.text.includes('Marisol'))!;
+    expect(coins.known.people.has('marisol')).toBe(true);
+    // A thought that tells what someone said waits for them.
+    expect(content.thoughts.find((t) => t.id === 'a-ticket-north')!.when[0]).toContainEqual({ type: 'met', person: 'bene' });
+  });
+
+  it('an item only one person sells means the player has been to their counter', () => {
+    expect(soldOnlyBy(content).get('sloop')).toBe('alvarez');
+    expect(soldOnlyBy(content).get('alaska-passage')).toBe('joelma');
+    // Line is sold in more than one place, and rigs name it: no one person.
+    expect(soldOnlyBy(content).has('mono-line')).toBe(false);
   });
 
   it('a scene that says a clue may name its legend, and later regions know the earlier ones', () => {

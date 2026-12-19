@@ -34,7 +34,7 @@ How each rule is held:
 | 1, 3 | The lint lists likely sayings and each speaker's sentence rhythm; the writing review judges them |
 | 2 | The lint: phrases of five words or more shared between speakers (an error once it is strict) |
 | 4, 7, 9 | The writing review and the voice sheets |
-| 5 | The lint checks names: people from a region the player has not reached, legends not yet named. The writing review checks the rest |
+| 5 | The lint checks names: people from a region the player has not reached, people of the line's own town not yet met (in a line that can wait), legends not yet named. The writing review checks the rest |
 | 6 | The validator: every rumour and clue a reward grants is said in a beat |
 | 8 | The lint: beats over two sentences or 35 words, and errands outside 60 to 200 words |
 
@@ -67,10 +67,22 @@ The Cayes' sheets are `research/belize-cayes/people.md`, with the story they ser
 | Phrases shared between speakers | The longest run of five words or more two speakers share, once per pair of lines. Runs made only of small words ("and then it was in the") are left out | Rewrite one of them. This becomes an error |
 | Phrases one speaker repeats | The same run in two different lines of one person | A habit on purpose is fine; an accident is not |
 | Likely sayings | Short present-tense general claims with nobody and nowhere in them: "The sea keeps its books.", "Every fish released is…", "A … is a …" | A person judges. Rule 1 allows the region's proverb-speaker, and one each for everyone else |
-| Names shown too early | A line names a legend that nothing has named yet, or a person from a region the player may not have reached, under the line's conditions | Add the condition that makes it true (`clue`, `visited`, `quest`, `letter`), or move the line |
+| Names shown too early | A line names a legend that nothing has named yet, a person from a region the player may not have reached, or, in a line that can wait, a person of its own town the player may not have met, under the line's conditions | Add the condition that makes it true (`met`, `clue`, `visited`, `quest`, `letter`), or move the line |
 | Errands outside 60 to 200 words | The offer and done scenes together | Write to rule 8 |
 
-What counts as known, for the names check: the speaker, their region, and every region before it in `regions.json` order, since the way there runs through them; for an errand, the ones before it in the same person's chain; and whatever every group of the line's `when` guarantees (`quest`, `clue`, `letter`, `visited`, `at`, `caught`, `since`). A scene that says a legend's clue is the scene that names it, so it may use the name. The pages are where the island's legend is first named, so their names are not checked.
+What counts as known, for the names check: the speaker, their region, and every region before it in `regions.json` order, since the way there runs through them; for an errand, the ones before it in the same person's chain; and whatever every group of the line's `when` guarantees (`met`, `quest`, `clue`, `letter`, `visited`, `at`, `caught`, `since`). A scene that says a legend's clue is the scene that names it, so it may use the name. The pages are where the island's legend is first named, so their names are not checked.
+
+**People of the line's own town** (decisions entry 129). A line that waits on conditions of its own (a remark, a topic, a letter or a thought) names a person of its own town only once its conditions show the player has met them. Andy met this in play: Delphine named Tobias and Reyes before he knew either. What shows a meeting:
+
+- `met`, or one of their errands taken;
+- the town's doors: a person speaks only once their hotspot has opened, so whoever must be met before it can open has been met. The lint works this out from the hotspots' own conditions: in Port Esperanza everyone waits on Alvarez, on the river everyone waits on Raimundo;
+- a sale, an order filled or a gift to the museum (the flags `sold`, `filledOrder`, `donated`, with or without a region): whoever keeps that town's market, board or museum. A flag only one person's errand or topic gives: that person;
+- holding an item only one person sells, such as the sloop or a passage;
+- having visited a place: whatever opens it and its region;
+- an errand's offer or done scene, or a letter, that names someone: once heard, they are known by name;
+- a thought that shows just as someone's door opens: the town introducing them, each by the one before (decisions entries 86 and 88).
+
+Lines that cannot wait on a condition of their own, or are written to introduce people (meetings, errand scenes, idle and daily lines, shop notes, companions' bubbles, a legend's signs and story), may name anyone in a town reached. The writing review checks they say who that is.
 
 **Strict.** Until packages 6 and 10 are done the lint only warns. Then set `WRITING_STRICT` in `scripts/lib/writing.ts` to `true`, and a phrase shared between speakers fails `npm run validate` and the build. `npm run lint:writing -- --strict` tries it early.
 

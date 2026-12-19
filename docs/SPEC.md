@@ -490,7 +490,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Shape | Lives in | What it is |
 | --- | --- | --- |
 | Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
-| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried, known, seen or told, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
+| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried, known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
 | Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
 | Topic | `Person.topics` | Something to ask about, with an optional reward |
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
@@ -665,7 +665,7 @@ Exceptions, each deliberate:
 | Gear prices rise with stats; one price per item; every tier opens something | Validator | Error |
 | Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing, gear, museum, thoughts, writing | Region contract test, `tests/regions.test.ts` | Error |
-| No phrase of five words or more shared between people; no repeats, early names, long beats or errands outside 60 to 200 words | Writing lint | Error |
+| No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in a line that can wait, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
 | Legend timing and duel odds | `tests/legends.test.ts`, `named-fish.test.ts`, `rio-people.test.ts` | Error |

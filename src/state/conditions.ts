@@ -107,6 +107,8 @@ export function holds(c: Cond, s: GameState, ctx: Ctx, scope: Scope = {}): boole
       return !!s.flags[c.flag];
     case 'quest':
       return c.done ? s.quests[c.quest]?.state === 'done' : !!s.quests[c.quest];
+    case 'met':
+      return !!s.people[c.person]?.heard.includes('meet');
     case 'caught':
       return caughtOnRecord(c, s, ctx.content);
     case 'clue':

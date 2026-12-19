@@ -30,6 +30,25 @@ describe('conditions', () => {
     expect(holds({ type: 'not', cond: flag }, s, ctx)).toBe(false);
   });
 
+  it('"met" holds once a person’s first meeting has played, and not on an errand alone (decisions entry 129)', () => {
+    const s = player('town-pier');
+    const ctx = at('2027-07-16T12:00:00Z');
+    const met: Cond = { type: 'met', person: 'tobias' };
+    expect(holds(met, s, ctx)).toBe(false);
+    s.people.tobias = { lastTalkAt: 0, heard: ['offer:tobias-1'], talkHeld: [] };
+    expect(holds(met, s, ctx)).toBe(false);
+    s.people.tobias.heard.push('meet');
+    expect(holds(met, s, ctx)).toBe(true);
+  });
+
+  it('the content check refuses "met" for someone who is not a person', () => {
+    const files = readContentFiles();
+    const people = files['people.json'] as { id: string; remarks: { when: unknown[][] }[] }[];
+    people.find((p) => p.id === 'delphine')!.remarks[0].when = [[{ type: 'met', person: 'no-such-person' }]];
+    const { issues } = assembleContent(files);
+    expect(issues.errors.some((e) => e.includes('delphine') && e.includes('no-such-person'))).toBe(true);
+  });
+
   it('the world’s part is judged on the clock where the player is', () => {
     // Belize is six hours behind UTC: 03:00 UTC is nine at night on the pier.
     const s = player('town-pier');

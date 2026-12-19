@@ -155,6 +155,8 @@ const BaseCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('flag'), flag: z.string() }),
   /** An errand accepted, or with `done`, finished. */
   z.object({ type: z.literal('quest'), quest: id, done: z.boolean().default(false) }),
+  /** The player has met this person: their first meeting has played. */
+  z.object({ type: z.literal('met'), person: id }),
   /** Such a catch is on record. With `grade`, the personal best is at least that grade (and, with a place, was caught there). */
   z.object({ type: z.literal('caught'), species: id.optional(), grade: z.enum(['large', 'trophy', 'record']).optional(), location: id.optional(), region: id.optional() }),
   /** A legend's clue is known: "<legend>:<dimension>", or a legend's id for any of its clues. */

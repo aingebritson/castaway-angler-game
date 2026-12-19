@@ -533,6 +533,10 @@
           "type": "quest",
           "quest": "alvarez-1",
           "done": true
+        },
+        {
+          "type": "met",
+          "person": "delphine"
         }
       ]
     ]
@@ -1077,6 +1081,10 @@
           "type": "quest",
           "quest": "socorro-3",
           "done": true
+        },
+        {
+          "type": "met",
+          "person": "bene"
         }
       ]
     ]
@@ -1095,6 +1103,10 @@
           "type": "legend",
           "id": "old-gold",
           "stage": "seen"
+        },
+        {
+          "type": "met",
+          "person": "raimundo"
         }
       ]
     ]
@@ -1113,6 +1125,10 @@
           "type": "count",
           "key": "lost:old-gold",
           "min": 1
+        },
+        {
+          "type": "met",
+          "person": "bene"
         }
       ]
     ]
@@ -1373,6 +1389,10 @@
           "type": "count",
           "key": "lost:hatch-cover",
           "min": 1
+        },
+        {
+          "type": "met",
+          "person": "augie"
         }
       ]
     ]
@@ -1390,6 +1410,10 @@
         {
           "type": "flag",
           "flag": "augie-offer"
+        },
+        {
+          "type": "met",
+          "person": "marlys"
         }
       ]
     ]
@@ -1453,6 +1477,10 @@
         {
           "type": "held",
           "item": "alaska-passage"
+        },
+        {
+          "type": "met",
+          "person": "bene"
         }
       ]
     ]

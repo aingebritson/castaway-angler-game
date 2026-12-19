@@ -116,6 +116,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     if (c.type === 'at' && !locations[c.location]) err(`${where}: missing location "${c.location}"`);
     if (c.type === 'know' && !lessons.some((l) => l.id === c.lesson)) err(`${where}: unknown lesson "${c.lesson}"`);
     if (c.type === 'quest' && !quests[c.quest]) err(`${where}: unknown errand "${c.quest}"`);
+    if (c.type === 'met' && !people[c.person]) err(`${where}: unknown person "${c.person}"`);
     if (c.type === 'caught' || c.type === 'visited') {
       if (c.type === 'caught') needSpecies(c.species, where);
       if (c.location && !locations[c.location]) err(`${where}: missing location "${c.location}"`);

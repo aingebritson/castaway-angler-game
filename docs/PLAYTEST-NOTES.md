@@ -8,12 +8,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ### v1 playtest, from a new game (10 December 2026, reached the Cayes)
 
-#### Bugs
-
-- **Delphine named Tobias (and Reyes) before Andy had met either.**
-  *Cause:* Delphine's remark `ironjaw-seen` ("You saw Old Ironjaw? Tobias told Reyes and Reyes told me…") has `when` as two groups, `[[seen], [heard]]`, and groups mean *any*. Old Ironjaw is already *heard* from the island's pages, so the remark can play on the second visit to her, even when he has not been seen. The writing lint missed it because its names check counts everyone in the speaker's own region as known, whether met or not (`docs/WRITING.md` section 4).
-  *Ideas:* fix this remark's conditions. Then close the gap: the lint should treat a person in the same region as unknown until the line's conditions say they have been met. That may need a `met` condition, or a rule that any `quest` condition naming one of their errands counts as meeting them. Expect the stricter check to find more lines like this in all three towns.
-
 #### The fishing scene
 
 - **Water-event toasts go too fast and come mid-fight.** They disappear before they can be read, and they often pop up during a fight. Better only between casts, or while waiting for a bite.

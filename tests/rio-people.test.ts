@@ -255,7 +255,8 @@ describe('letters, both ways', () => {
   it('a reply is posted when the news holds and comes days later, at a town', () => {
     const ctx = at(LOW);
     const s = player('porto-mariua');
-    met(s, 'bene');
+    // Delphine writes Tobias's letters for him: they wait until the player has met her (decisions entry 129).
+    met(s, 'bene', 'delphine');
     s.quests['bene-1'] = { state: 'done', progress: 3 };
     s.clues.push('old-gold:where');
     expect(legendStage(s, content, 'old-gold')).not.toBeNull();
@@ -278,8 +279,9 @@ describe('letters, both ways', () => {
   it('each of the Cayes writes, and Tobias answers the cook and the gold one', () => {
     const from = new Set(content.letters.filter((l) => l.after).map((l) => l.from));
     for (const id of ['alvarez', 'tobias', 'marisol', 'reyes', 'delphine']) expect(from.has(id), id).toBe(true);
-    expect(content.letters.find((l) => l.id === 'tobias-cook')!.when).toEqual([[{ type: 'flag', flag: 'the-cook' }]]);
-    expect(content.letters.find((l) => l.id === 'tobias-gold')!.when).toEqual([[{ type: 'legend', id: 'old-gold', stage: 'landed' }]]);
+    const delphine = { type: 'met', person: 'delphine' };
+    expect(content.letters.find((l) => l.id === 'tobias-cook')!.when).toEqual([[{ type: 'flag', flag: 'the-cook' }, delphine]]);
+    expect(content.letters.find((l) => l.id === 'tobias-gold')!.when).toEqual([[{ type: 'legend', id: 'old-gold', stage: 'landed' }, delphine]]);
     // The castaway writes the other half, in thoughts.
     const said = content.thoughts.filter((t) => t.regionId === 'rio-negro').flatMap((t) => t.lines).join(' ');
     for (const name of ['Alvarez', 'Tobias', 'Marisol', 'Dr Reyes', 'Delphine']) expect(said, name).toContain(name);

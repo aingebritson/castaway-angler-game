@@ -81,7 +81,7 @@ The whole of `content/` is inlined into the JavaScript bundle, but not the resea
 Content says "only when" in one language, `Cond` in `schema.ts`, judged by `holds()` in `state/conditions.ts` (decisions entry 126). A condition is about the world or about the player:
 
 - **The world's part** (`WorldCond`): phase, month, water, moon, date, weekday, hours. The simulation judges these alone, with no player (`worldHolds` and `whenWorld` in `sim/events.ts`), so zones, water events, takers, a legend's signs and a catch errand's `when` take only these.
-- **The player's part**: stats, counts, held, kinds, at, hookless, day, pages, know, flag, quest, caught, clue, visited, away, carrying, letter, legend, recipe, boat. With `not`, and `since` (a talk or a visit) for what people say.
+- **The player's part**: stats, counts, held, kinds, at, hookless, day, pages, know, flag, quest, met, caught, clue, visited, away, carrying, letter, legend, recipe, boat. With `not`, and `since` (a talk or a visit) for what people say.
 
 The world's part is judged where the player is, or, for an unlock, at the place it opens (`Scope` in `conditions.ts`). A `when` is groups: any one group, all holding. Lessons, thoughts, remarks, topics, letters, companions, errands' `when`, a legend's sign's `after`, hotspots (`Hotspot.when`) and the unlocks of regions, places and zones all use it. `assembleContent` checks every id a condition names.
 

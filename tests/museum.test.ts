@@ -141,6 +141,8 @@ describe("Castillo's letters", () => {
   it('the party is a remark, the next time you see her', () => {
     const s = arrive();
     s.flags[`wing:${RIO}`] = true;
+    // She tells of Delphine at the party, so the remark waits until the player has met her (decisions entry 129).
+    s.people.delphine = { lastTalkAt: 0, heard: ['meet'], talkHeld: [] };
     talk(s, ctx, 'castillo');
     const events = talk(s, ctx, 'castillo');
     expect(events.some((e) => e.type === 'scene' && e.scene.key === `remark:party-${RIO}`)).toBe(true);

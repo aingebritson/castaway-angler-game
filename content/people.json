@@ -32,6 +32,10 @@
               "type": "quest",
               "quest": "alvarez-4",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "tobias"
             }
           ]
         ],
@@ -130,6 +134,10 @@
               "type": "caught",
               "grade": "record",
               "region": "belize-cayes"
+            },
+            {
+              "type": "met",
+              "person": "marisol"
             }
           ]
         ],
@@ -214,6 +222,10 @@
               "type": "count",
               "key": "landed:the-bishop",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "tobias"
             }
           ]
         ],
@@ -360,6 +372,10 @@
               "type": "count",
               "key": "catch:belize-cayes",
               "min": 100
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -378,6 +394,10 @@
               "type": "count",
               "key": "catch:belize-cayes",
               "min": 500
+            },
+            {
+              "type": "met",
+              "person": "marisol"
             }
           ]
         ],
@@ -477,6 +497,10 @@
               "type": "quest",
               "quest": "alvarez-5",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -548,7 +572,12 @@
         "id": "delphine",
         "label": "Delphine",
         "when": [
-          []
+          [
+            {
+              "type": "met",
+              "person": "delphine"
+            }
+          ]
         ],
         "scene": [
           {
@@ -773,6 +802,10 @@
               "type": "count",
               "key": "lostBig:belize-cayes",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -982,6 +1015,10 @@
               "type": "count",
               "key": "catch:belize-cayes",
               "min": 100
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -1959,6 +1996,10 @@
             {
               "type": "clue",
               "id": "ironjaw"
+            },
+            {
+              "type": "met",
+              "person": "reyes"
             }
           ]
         ],
@@ -2162,6 +2203,10 @@
               "type": "count",
               "key": "lost:ironjaw",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "marisol"
             }
           ]
         ],
@@ -2344,6 +2389,10 @@
               "type": "count",
               "key": "catch:belize-cayes",
               "min": 500
+            },
+            {
+              "type": "met",
+              "person": "marisol"
             }
           ]
         ],
@@ -2425,6 +2474,14 @@
               "type": "legend",
               "id": "ironjaw",
               "stage": "heard"
+            },
+            {
+              "type": "met",
+              "person": "reyes"
+            },
+            {
+              "type": "met",
+              "person": "tobias"
             }
           ]
         ],
@@ -2550,7 +2607,12 @@
         "id": "marisol",
         "label": "Marisol",
         "when": [
-          []
+          [
+            {
+              "type": "met",
+              "person": "marisol"
+            }
+          ]
         ],
         "scene": [
           {
@@ -3300,6 +3362,10 @@
             {
               "type": "flag",
               "flag": "wing:castaway-island"
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -3366,6 +3432,10 @@
             {
               "type": "flag",
               "flag": "wing:rio-negro"
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -3447,6 +3517,10 @@
               "type": "count",
               "key": "lostBig:belize-cayes",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -3600,6 +3674,10 @@
               "type": "count",
               "key": "trip:castaway-island",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "delphine"
             }
           ]
         ],
@@ -3979,6 +4057,10 @@
               "type": "quest",
               "quest": "bene-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "socorro"
             }
           ]
         ],
@@ -4102,6 +4184,10 @@
               "type": "caught",
               "grade": "trophy",
               "region": "rio-negro"
+            },
+            {
+              "type": "met",
+              "person": "joelma"
             }
           ]
         ],
@@ -4230,6 +4316,14 @@
               "type": "count",
               "key": "lost:old-gold",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "bene"
+            },
+            {
+              "type": "met",
+              "person": "joelma"
             }
           ]
         ],
@@ -4327,6 +4421,10 @@
               "type": "quest",
               "quest": "raimundo-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "joelma"
             }
           ]
         ],
@@ -4374,6 +4472,10 @@
               "type": "quest",
               "quest": "raimundo-2",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ]
         ],
@@ -4396,6 +4498,10 @@
               "type": "legend",
               "id": "old-gold",
               "stage": "heard"
+            },
+            {
+              "type": "met",
+              "person": "joelma"
             }
           ]
         ],
@@ -4486,6 +4592,10 @@
               "type": "quest",
               "quest": "bene-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "socorro"
             }
           ]
         ],
@@ -5253,6 +5363,10 @@
               "id": "old-gold",
               "stage": "landed",
               "fate": "kept"
+            },
+            {
+              "type": "met",
+              "person": "socorro"
             }
           ]
         ],
@@ -5372,6 +5486,10 @@
               "type": "quest",
               "quest": "bene-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "socorro"
             }
           ]
         ],
@@ -5576,6 +5694,10 @@
             {
               "type": "flag",
               "flag": "ice-machine"
+            },
+            {
+              "type": "met",
+              "person": "socorro"
             }
           ]
         ],
@@ -5651,6 +5773,10 @@
               "type": "count",
               "key": "sign:old-gold",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ],
           [
@@ -5658,6 +5784,10 @@
               "type": "legend",
               "id": "old-gold",
               "stage": "seen"
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ]
         ],
@@ -5820,7 +5950,12 @@
         "id": "count",
         "label": "The count",
         "when": [
-          []
+          [
+            {
+              "type": "met",
+              "person": "bene"
+            }
+          ]
         ],
         "scene": [
           {
@@ -5841,6 +5976,10 @@
               "type": "quest",
               "quest": "prado-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ]
         ],
@@ -5866,6 +6005,10 @@
               "type": "legend",
               "id": "old-gold",
               "stage": "heard"
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ]
         ],
@@ -6065,6 +6208,10 @@
               "type": "caught",
               "grade": "trophy",
               "region": "rio-negro"
+            },
+            {
+              "type": "met",
+              "person": "joelma"
             }
           ]
         ],
@@ -6152,6 +6299,10 @@
               "type": "count",
               "key": "hooked:old-gold",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ]
         ],
@@ -6239,6 +6390,10 @@
               "id": "old-gold",
               "stage": "landed",
               "fate": "released"
+            },
+            {
+              "type": "met",
+              "person": "bene"
             }
           ]
         ],
@@ -6448,6 +6603,10 @@
             {
               "type": "held",
               "item": "drift-boat"
+            },
+            {
+              "type": "met",
+              "person": "marlys"
             }
           ]
         ],
@@ -6490,6 +6649,10 @@
               "type": "count",
               "key": "lostBig:alaska",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -6595,6 +6758,10 @@
               "type": "count",
               "key": "sign:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ],
           [
@@ -6602,6 +6769,10 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "seen"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -6632,6 +6803,10 @@
               "type": "count",
               "key": "hooked:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -6700,6 +6875,10 @@
               "id": "hatch-cover",
               "stage": "landed",
               "fate": "kept"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -6722,6 +6901,10 @@
               "id": "hatch-cover",
               "stage": "landed",
               "fate": "released"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -6861,6 +7044,10 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "heard"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -7011,6 +7198,10 @@
               "days": [
                 3
               ]
+            },
+            {
+              "type": "met",
+              "person": "marlys"
             }
           ]
         ],
@@ -7304,6 +7495,10 @@
               "type": "quest",
               "quest": "augie-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "marlys"
             }
           ]
         ],
@@ -7385,7 +7580,15 @@
             "say": "She’s the only one allowed to call them what they are. Anybody else, I’d put ashore."
           }
         ],
-        "again": "Only her."
+        "again": "Only her.",
+        "when": [
+          [
+            {
+              "type": "met",
+              "person": "marlys"
+            }
+          ]
+        ]
       },
       {
         "id": "the-letter",
@@ -7555,6 +7758,10 @@
             {
               "type": "held",
               "item": "bay-skiff"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -7618,6 +7825,10 @@
               "type": "caught",
               "grade": "trophy",
               "region": "alaska"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -7702,6 +7913,10 @@
               "type": "count",
               "key": "sign:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ],
           [
@@ -7709,6 +7924,10 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "seen"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -7739,6 +7958,10 @@
               "type": "count",
               "key": "hooked:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -7776,6 +7999,10 @@
               "type": "count",
               "key": "lost:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -7957,7 +8184,15 @@
             "say": "He cried on the dock, and I was there."
           }
         ],
-        "again": "I was on that dock in ’83. That’s all."
+        "again": "I was on that dock in ’83. That’s all.",
+        "when": [
+          [
+            {
+              "type": "met",
+              "person": "augie"
+            }
+          ]
+        ]
       },
       {
         "id": "tides",
@@ -7968,6 +8203,10 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "heard"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -8150,6 +8389,10 @@
               "type": "quest",
               "quest": "rodel-2",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "kit"
             }
           ]
         ],
@@ -8171,6 +8414,10 @@
               "type": "count",
               "key": "sign:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ],
           [
@@ -8178,6 +8425,10 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "seen"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -8245,6 +8496,10 @@
               "type": "count",
               "key": "lost:hatch-cover",
               "min": 1
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -8304,6 +8559,10 @@
               "id": "hatch-cover",
               "stage": "landed",
               "fate": "released"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -8453,6 +8712,10 @@
               "type": "legend",
               "id": "hatch-cover",
               "stage": "heard"
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],
@@ -8526,6 +8789,10 @@
               "type": "quest",
               "quest": "rodel-1",
               "done": true
+            },
+            {
+              "type": "met",
+              "person": "augie"
             }
           ]
         ],

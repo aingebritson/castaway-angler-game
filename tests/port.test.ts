@@ -154,6 +154,8 @@ describe('first port', () => {
     expect(thought()).toEqual(['asked-about-rafts']);
     expect(town()).toEqual(['boatyard', 'market']);
     land(s, 'lutjanus-griseus', 30);
+    // Opening the market is meeting Delphine; the board's thought waits on that (decisions entry 129).
+    s.people.delphine = { lastTalkAt: NOW, heard: ['meet'], talkHeld: [] };
     sellAllFish(s, ctx);
     expect(thought()).toEqual(['first-coins']);
     expect(town()).toEqual(['boatyard', 'market', 'tackle']);
