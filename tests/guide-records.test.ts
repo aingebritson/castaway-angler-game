@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import type { FishBite } from '../src/sim/catch';
-import { type Ctx, addItem, applyRumour, loseFish, recordCatch, refusal, sighting } from '../src/state/actions';
+import { type Ctx, addItem, applyRumour, landFish, loseFish, recordCatch, refusal, sighting } from '../src/state/actions';
 import { type KnowFilter, inferObs, obsKey, whatDoIKnow } from '../src/state/known';
 import { type GameState, type GuideEntry, migrate, newGame } from '../src/state/state';
 
@@ -82,8 +82,23 @@ describe('recording whole observations', () => {
 
   it('a trap haul records the trap and the hour it fished, not the hour it was pulled', () => {
     const s = atTheCut();
-    recordCatch(s, ctx, bite('panulirus-argus', 25), 'channel', 'trap', 'dawn');
+    recordCatch(s, ctx, bite('panulirus-argus', 25), 'channel', 'trap', { phase: 'dawn' });
     expect(Object.keys(s.guide['panulirus-argus'].obs!)).toEqual([obsKey('caught', 'the-cut/channel', 'dawn', 2, 'trap')]);
+  });
+
+  it('a fish landed on the last of a bait is on record with that bait, though the bag is now empty (decisions entry 128)', () => {
+    const s = atTheCut();
+    s.inventory.shrimp = 1;
+    addItem(s, 'squid', 3);
+    s.rig = { ...s.rig, hook: 'steel-hook', bait: 'shrimp', method: 'bait' };
+    addItem(s, 'steel-hook', 1);
+    const r = landFish(s, ctx, bite(JACK, 60), 'channel');
+    expect(s.inventory.shrimp ?? 0).toBe(0);
+    expect(s.rig.bait).not.toBe('shrimp');
+    expect(s.guide[JACK].cells['bait:shrimp']).toBe('c');
+    expect(Object.keys(s.guide[JACK].obs!)).toEqual([obsKey('caught', 'the-cut/channel', 'night', 2, 'shrimp')]);
+    expect(s.guide[JACK].pb!.rig).toMatch(/shrimp/);
+    expect(r.bait).toBe('shrimp');
   });
 
   it('one that got away is seen, with what it took', () => {

@@ -105,6 +105,8 @@ interface CatchFacts {
   weightG: number;
   grade: Grade;
   inEvent?: boolean;
+  /** The bait on the hook as it took: an item id, or none for a lure, a trap or a hand. */
+  bait?: string | null;
   /** Known only once it is kept and cleaned. */
   flesh?: KeptFish['flesh'];
 }
@@ -133,7 +135,7 @@ function catchMatches(s: GameState, ctx: Ctx, g: CatchGoal, save: QuestSave, f: 
 /** Count a fish that meets a catch errand: once for each bait, zone or kind where the errand says so. */
 function countCatch(s: GameState, ctx: Ctx, questId: string, g: CatchGoal, save: QuestSave, f: CatchFacts): void {
   if (g.type === 'catch' && g.eachBait) {
-    const bait = f.source === 'rod' && s.rig.method === 'bait' ? s.rig.bait : null;
+    const bait = f.bait ?? null;
     save.seen ??= [];
     if (!bait || !g.eachBait.includes(bait) || save.seen.includes(bait)) return;
     save.seen.push(bait);
@@ -164,7 +166,7 @@ export function onScanQuests(s: GameState, ctx: Ctx, zoneId: string): void {
 
 /** A fish kept: errands that count only what is kept, and those that want it white. */
 export function onKeepQuests(s: GameState, ctx: Ctx, kept: KeptFish, r: Reveal): void {
-  const f: CatchFacts = { ...kept, zoneId: r.zoneId, phase: r.phase, source: r.source, inEvent: r.inEvent };
+  const f: CatchFacts = { ...kept, zoneId: r.zoneId, phase: r.phase, source: r.source, inEvent: r.inEvent, bait: r.bait };
   for (const { quest, save } of activeQuests(s, ctx)) {
     const g = quest.goal;
     if ((g.type !== 'catch' && g.type !== 'catchAny') || !(g.kept || g.flesh)) continue;
@@ -172,8 +174,8 @@ export function onKeepQuests(s: GameState, ctx: Ctx, kept: KeptFish, r: Reveal):
   }
 }
 
-export function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase, zoneId: string, source: Reveal['source']): void {
-  const f: CatchFacts = { speciesId: bite.speciesId, locationId: s.locationId, zoneId, phase, source, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, inEvent: bite.inEvent };
+export function onCatchQuests(s: GameState, ctx: Ctx, bite: FishBite, phase: Phase, zoneId: string, source: Reveal['source'], bait: string | null = null): void {
+  const f: CatchFacts = { speciesId: bite.speciesId, locationId: s.locationId, zoneId, phase, source, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, inEvent: bite.inEvent, bait };
   for (const { quest, save } of activeQuests(s, ctx)) {
     const g = quest.goal;
     if (g.type === 'legend') {

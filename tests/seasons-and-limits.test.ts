@@ -196,6 +196,19 @@ describe('the new errand fields', () => {
     expect(done.state).toBe('ready');
   });
 
+  it('eachBait: a fish on the last of a bait counts for that bait (decisions entry 128)', () => {
+    const g: QuestGoal = { type: 'catch', speciesId: SNOOK, count: 2, eachBait: ['shrimp', 'squid'] };
+    const done = run(g, (s, ctx) => {
+      s.inventory.shrimp = 1;
+      s.inventory.squid = 1;
+      s.rig = { ...s.rig, method: 'bait', bait: 'shrimp' };
+      landFish(s, ctx, bite(), 'pilings');
+      s.rig = { ...s.rig, method: 'bait', bait: 'squid' };
+      landFish(s, ctx, bite(), 'pilings');
+    });
+    expect(done.state).toBe('ready');
+  });
+
   it('zoneId and alone', () => {
     const g: QuestGoal = { type: 'catchAny', count: 1, distinct: false, zoneId: 'harbour', alone: true };
     expect(run(g, (s, ctx) => landFish(s, ctx, bite(), 'pilings')).state).toBe('active');

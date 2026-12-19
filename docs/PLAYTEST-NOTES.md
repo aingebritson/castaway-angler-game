@@ -10,9 +10,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 #### Bugs
 
-- **The guide sometimes leaves the bait off a catch.** Early on the island, a couple of kinds caught on sand fleas showed as caught with no bait marked.
-  *Cause:* `landFish` in `src/state/catching.ts` uses up the bait before `recordCatch` reads the rig. On the last of a bait, the rig has none left by then, so the catch is recorded with no bait. If another bait is in the bag, `tidyRig` may put it on first, and the catch is recorded under the wrong bait. Early on the island you dig three sand fleas at a time, so this happens a lot.
-  *Ideas:* read the bait type before `useBait`, and pass it in. Check every other place that calls `useBait` before recording (bites, takers, stolen bait). Saves already played have bait missing from some records. A repair pass could fill a cell only where nothing else could have been on the hook, or we can leave them.
 - **Delphine named Tobias (and Reyes) before Andy had met either.**
   *Cause:* Delphine's remark `ironjaw-seen` ("You saw Old Ironjaw? Tobias told Reyes and Reyes told me…") has `when` as two groups, `[[seen], [heard]]`, and groups mean *any*. Old Ironjaw is already *heard* from the island's pages, so the remark can play on the second visit to her, even when he has not been seen. The writing lint missed it because its names check counts everyone in the speaker's own region as known, whether met or not (`docs/WRITING.md` section 4).
   *Ideas:* fix this remark's conditions. Then close the gap: the lint should treat a person in the same region as unknown until the line's conditions say they have been met. That may need a `met` condition, or a rule that any `quest` condition naming one of their errands counts as meeting them. Expect the stricter check to find more lines like this in all three towns.

@@ -33,7 +33,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, from 127. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, from 128. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -881,6 +881,15 @@ When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)"
 
       On graphite the Drop is no better than the patch reef, and on the offshore rod it beats the Cut on graphite (4,500 to 4,700), so the sloop is rewarded without jumping the gear ladder. `tests/gear.test.ts` passes with the Drop among the Cayes. Every zone fishes with a lure: a plug stays 3 to 5 seconds in each zone on a full cast, where the old blue water gave it about a tenth of a second. `npm run pace` plays only the island and is the same as before. `npm run golden`: the island, Cayes, river, Alaska and night scenes play and draw as before. Their state hashes change only with the save version, which was checked by re-running them on version 6. The lure scene, at the Cut, changes because the Cut lost a zone and an event.
     - **Still open from those notes:** the Kenai's thin middle river, a check that every castable zone is wide enough for a lure, and trolling.
+
+## The first v1 playtest fixes (19 December 2026)
+
+The six notes from Andy's v1 replay that needed no design call from him.
+
+128. **The bait a fish took stays on record** (playtest note, 10 December 2026). Early on the island, kinds caught on sand fleas showed in the guide with no bait. Landing a fish used up the bait before the catch was recorded, so a fish on the last of a bait went down as caught on nothing. The same order dropped the bait from the personal best's rig, and from an errand that counts each bait: Augie's "Settle a bet" did not count a halibut on the last herring. `landFish` now reads what is on the line (`onTheLine` in `state/catching.ts`) before the bait goes, and `recordCatch` takes it. A `Reveal` carries the bait too, so an errand that counted each bait on kept fish would go by it.
+    - **The other places bait is used up** record nothing after it. A fish lost reads its bait first, as before. A predator's take, a stolen bait and a missed strike put no bait on record.
+    - **Saves already played are left as they are.** Every kind that takes bait takes more than one, so a catch on record with no bait cannot be filled in for sure.
+    - Tested in `guide-records.test.ts` and `seasons-and-limits.test.ts`. `npm run golden`, `npm run sim` and `npm run pace` give the same output as before.
 
 ## Schema additions (spec section 11)
 

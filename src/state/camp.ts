@@ -278,7 +278,7 @@ export function trapHaul(s: GameState, ctx: Ctx): GameEvent[] {
   const reveals: Reveal[] = [];
   haul.catches.forEach((bite, k) => {
     const phases = soakPhases(soakH, sun.phase);
-    const r = recordCatch(s, ctx, bite, trap.zoneId, 'trap', phases[k % phases.length]);
+    const r = recordCatch(s, ctx, bite, trap.zoneId, 'trap', { phase: phases[k % phases.length] });
     reveals.push(r);
     if (r.releaseOnly) entry(s, r.speciesId).released++;
     // bait animals (prawns from a matapi) go into the bag, not the creel

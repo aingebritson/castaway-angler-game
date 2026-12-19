@@ -36,6 +36,8 @@ export interface Reveal {
   zoneId: string;
   phase: Phase;
   inEvent?: boolean;
+  /** The bait item on the hook as it took, for an errand that counts each bait when the fish is kept. */
+  bait?: string;
   legendaryId?: string;
   /** Bait creatures go straight into the bag. */
   bagged?: { item: string; qty: number };

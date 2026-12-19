@@ -4,7 +4,7 @@
  */
 import type { Content } from '../content/assemble';
 import type { Phase } from '../content/schema';
-import { type Bite, type Boost, type CatchCtx, type FishBite, type WaitPlan, type Cruiser, type SightReaction, baitType, fishValue, formatLength, legendChance, legendaryBite, planWait, resolveBite, sightReaction, sizeClass } from '../sim/catch';
+import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type WaitPlan, type Cruiser, type SightReaction, baitType, fishValue, formatLength, legendChance, legendaryBite, planWait, resolveBite, sightReaction, sizeClass } from '../sim/catch';
 import { chance } from '../sim/rng';
 import { moonIndex } from '../sim/time';
 import { noteObs } from './known';
@@ -93,11 +93,24 @@ export function useBait(s: GameState, ctx: Ctx): void {
   }
 }
 
-/** Record a landed animal in the guide and journal. Does not decide keep or release. */
-export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, source: Reveal['source'], phaseOverride?: Phase): Reveal {
+/** What was on the line as a fish took, read before the bait is used up (decisions entry 128). */
+export interface OnTheLine {
+  rig: Rig | null;
+  /** The bait item on the hook, or null on a lure. */
+  bait: string | null;
+}
+
+export const onTheLine = (s: GameState, content: Content): OnTheLine => ({ rig: rigOf(s, content), bait: s.rig.method === 'bait' ? s.rig.bait : null });
+
+/**
+ * Record a landed animal in the guide and journal. Does not decide keep or release.
+ * `at.phase`: when a trap's catch came in, if not now. `at.line`: what was on the line as the fish took,
+ * if the bait has been used up since; the line as it is now if not given.
+ */
+export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, source: Reveal['source'], at: { phase?: Phase; line?: OnTheLine } = {}): Reveal {
   const sp = ctx.content.species[bite.speciesId];
   const sun = sunAt(ctx, s.locationId);
-  const phase = phaseOverride ?? sun.phase;
+  const phase = at.phase ?? sun.phase;
   const e = entry(s, sp.id);
   const isNew = e.state !== 'caught';
   if (isNew && sp.kind === 'fish') countEvent(s, 'newKind');
@@ -112,8 +125,10 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   if (!s.today.ids.includes(sp.id)) s.today.ids.push(sp.id);
   // A same-day badge (Region.badges) is kept once earned, though the day it was earned on passes.
   for (const r of Object.values(ctx.content.regions)) for (const b of r.badges ?? []) if (b.sameDay?.every((id) => s.today.ids.includes(id))) s.flags[`badge:${b.id}`] = true;
-  const rig = rigOf(s, ctx.content);
+  const line = at.line ?? onTheLine(s, ctx.content);
+  const rig = line.rig;
   const bt = source === 'rod' ? (rig ? baitType(rig) : null) : source;
+  const bait = source === 'rod' ? line.bait : null;
   if (bt) e.cells[`bait:${bt}`] = 'c';
   noteObs(e, 'caught', `${s.locationId}/${zoneId}`, phase, sun.local.month, bt, bite.lengthCm);
   const prevBestCm = e.pb?.lengthCm;
@@ -138,22 +153,24 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   } else if (isPB && (bite.grade === 'large' || bite.grade === 'trophy' || bite.grade === 'record')) {
     log(s, ctx, 'pb', `New best ${sp.commonName.toLowerCase()}: ${formatLength(bite.lengthCm)}${bite.grade !== 'large' ? `, a ${bite.grade}` : ''}.`, { speciesId: sp.id });
   }
-  onCatchQuests(s, ctx, bite, phase, zoneId, source);
+  onCatchQuests(s, ctx, bite, phase, zoneId, source, bait);
   // A size limit at this place: a Kenai rainbow over 41 cm goes back, though a lake's may be kept.
   const limitCm = (ctx.content.occByLocation[s.locationId] ?? []).find((o) => o.speciesId === sp.id && o.keepMaxCm != null)?.keepMaxCm;
   const overLimit = limitCm != null && bite.lengthCm > limitCm;
   return {
     speciesId: sp.id, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, isNew, isPB: isPB && !isNew,
     releaseOnly: sp.conservation.releaseOnly || overLimit, ...(overLimit ? { limitCm } : {}), source, locationId: s.locationId, zoneId, phase,
-    ...(bite.inEvent ? { inEvent: true } : {}), legendaryId: bite.legendaryId,
+    ...(bite.inEvent ? { inEvent: true } : {}), ...(bait ? { bait } : {}), legendaryId: bite.legendaryId,
     bagged: sp.gathersAs, value: fishValue(sp, bite.grade, ctx.content.balance), prevBestCm,
   };
 }
 
 /** A fish is in hand after a cast. */
 export function landFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string): Reveal {
+  // What it took, before the bait is gone: the guide and an errand that counts each bait go by it.
+  const line = onTheLine(s, ctx.content);
   useBait(s, ctx);
-  const r = recordCatch(s, ctx, bite, zoneId, 'rod');
+  const r = recordCatch(s, ctx, bite, zoneId, 'rod', { line });
   // a bait fish on the rod (a sardinha) goes into the bait bag, as it does from the net
   if (r.bagged) {
     addItem(s, r.bagged.item, r.bagged.qty);
