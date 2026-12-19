@@ -59,6 +59,9 @@ export interface Swimmer extends Cruiser {
   state: 'cruise' | 'approach' | 'flee';
   t: number;
   noticed: boolean;
+  /** Coming to the bait: seconds before it gives up, and the closest it has come, in screen widths. */
+  chase?: number;
+  closest?: number;
   /** Tapped on already: one appearance is one sighting, however often it is tapped. */
   looked?: boolean;
   /** Which way it is drawn facing, -1 to 1, eased so a turn reads as a turn and not a flip. */

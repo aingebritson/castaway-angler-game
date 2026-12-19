@@ -8,12 +8,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ### v1 playtest, from a new game (10 December 2026, reached the Cayes)
 
-#### The fishing scene
-
-- **Sight-cast fish lock on from too far away.** With a lure, the locked-on fish often can't catch it, and nothing else will bite while it is locked on. With bait you often want the fish that don't show a shadow, so a long-distance lock is frustrating there too. They should not lock on from far away.
-  *Cause:* `noticeCheck` (`src/scenes/fishing/swimmers.ts`) measures range in the fish's own body lengths: 3.6 lengths as the cast lands, 2.6 while waiting and 3 on a retrieve. The bigger the fish, the further away it notices. Once one is approaching, the blind bite and the lure's own strikes are held (`scene.ts`, "a fish is coming; hold the blind bite") until it arrives or gives up.
-  *Ideas:* cap the range in screen distance as well as body lengths. Let an approach give up after a few seconds, or once the lure outpaces it. Stop an approaching fish blocking other bites, or block them only for the last second or so. Check against the sight-casting rule in `docs/SPEC.md` section 4 ("one to three body lengths ahead") and against `npm run golden`.
-
 #### People and story
 
 - **Too much talk every time you open a shop.** In the Cayes, each visit to a shop plays 5 to 7 lines, which is a lot when you only want to sell fish. It also lets lines get out of order (Delphine above). It feels like an info-dump and makes the story less fun. Andy suggests RPG-style dialogue: you choose to talk to someone, and what about. Open to other ideas.

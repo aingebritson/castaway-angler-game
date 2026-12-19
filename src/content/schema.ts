@@ -930,6 +930,18 @@ export const Shop = z.object({
   })),
 });
 
+/** How far a cruising fish sees the bait at one moment of a cast (decisions entry 131). */
+const SightReach = z.object({
+  /** Up to this many of the fish's own body lengths… */
+  lengths: z.number(),
+  /** …and no further than this much of the screen's width… */
+  screen: z.number(),
+  /** …but never less than this many lengths: a bait landed one to three lengths ahead always works (spec section 4). */
+  keepLengths: z.number().default(0),
+  /** The chance a fish that sees it comes. */
+  chance: z.number(),
+});
+
 export const Balance = z.object({
   rarityWeights: z.object({ common: z.number(), uncommon: z.number(), rare: z.number(), epic: z.number() }),
   phases: z.object({ dawnBeforeMin: z.number(), dawnAfterMin: z.number(), duskBeforeMin: z.number(), duskAfterMin: z.number() }),
@@ -939,6 +951,17 @@ export const Balance = z.object({
     hookWindowMinS: z.number(), hookWindowMaxS: z.number(),
     overmatchedBiteMult: z.number(), missKeepBaitChance: z.number(),
     lureStrikePerS: z.number(), darkWindowMult: z.number(),
+  }),
+  /** Sight casting (spec section 4, decisions entry 131). */
+  sight: z.object({
+    /** As the bait lands, while it waits, and as a lure comes back. */
+    landing: SightReach, waiting: SightReach, retrieve: SightReach,
+    /** A fish coming to the bait gives up once it has had the time to swim the gap straight, and this many seconds more… */
+    chaseSlackS: z.number(),
+    /** …or once the bait is this many of its lengths further off than the closest it came: a lure outpacing it. */
+    outpacedLengths: z.number(),
+    /** Other bites and a lure's own strikes wait only while a fish is this many seconds from the bait. */
+    holdS: z.number(),
   }),
   power: z.object({
     autoLandRatio: z.number(), pullExp: z.number(),

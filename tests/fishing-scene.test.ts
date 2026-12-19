@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { content, equip } from './helpers';
 import type { GameAudio } from '../src/platform/audio';
 import { Fishing, type FishPhase } from '../src/scenes/fishing';
+import * as swim from '../src/scenes/fishing/swimmers';
+import type { Swimmer } from '../src/scenes/fishing/types';
 import { makeRng } from '../src/sim/rng';
 import type { Reveal } from '../src/state/actions';
 import { type GameState, newGame } from '../src/state/state';
@@ -225,5 +227,93 @@ describe('toasts', () => {
     const first = content.locations['town-pier'].events.map((e) => e.first);
     for (const t of first) expect(toastMs(t)).toBeGreaterThanOrEqual(Math.min(12000, t.length * 60));
     expect(toastMs('x'.repeat(400))).toBe(12000);
+  });
+});
+
+describe('sight casting (decisions entry 131)', () => {
+  /** One fish of this length cruising rightward across the lagoon flat, and the bait out and waiting. */
+  const setup = (lengthCm: number) => {
+    const sc = scene('starter', 'lagoon', '2027-02-01T17:00:00Z');
+    const { f } = sc;
+    f.swimmers = [];
+    const zone = f.zones.find((z) => f.loc.sightZones.includes(z.id))!;
+    swim.spawn(f, ['sight'], zone);
+    expect(f.swimmers).toHaveLength(1);
+    const sw = f.swimmers[0];
+    Object.assign(sw, { lengthCm, x: 0.1, y: f.yOf(0.25), dir: 0, speed: 0.05 });
+    f.setPhase('waiting');
+    return { ...sc, sw };
+  };
+  const baitAhead = (f: Fishing, sw: Swimmer, widths: number) => (f.floatPos = { x: sw.x + widths, y: sw.y });
+
+  it('a bait landed up to three lengths ahead of a fish is seen, however big the fish', () => {
+    const { f, sw } = setup(100);
+    const L = swim.lenOf(f, sw);
+    expect(3 * L).toBeGreaterThan(0.45);
+    expect(swim.noticeReach(f, sw, 'landing')).toBeGreaterThanOrEqual(3 * L);
+    baitAhead(f, sw, 2.9 * L);
+    swim.noticeCheck(f, 'landing');
+    expect(sw.state).toBe('approach');
+  });
+
+  it('a bait left waiting is seen no further off than a fifth of the screen, however big the fish', () => {
+    const { f, sw } = setup(100);
+    expect(swim.noticeReach(f, sw, 'waiting')).toBe(0.2);
+    baitAhead(f, sw, 0.25);
+    swim.noticeCheck(f, 'waiting');
+    expect(sw.noticed).toBe(false);
+    baitAhead(f, sw, 0.19);
+    swim.noticeCheck(f, 'waiting');
+    expect(sw.noticed).toBe(true);
+  });
+
+  it('a fish coming to the bait gives up once the bait gets away from it', () => {
+    const { f, sw } = setup(40);
+    baitAhead(f, sw, 0.15);
+    swim.noticeCheck(f, 'landing');
+    expect(sw.state).toBe('approach');
+    let t = 0;
+    while (sw.state === 'approach' && t < 5) {
+      f.floatPos = { x: f.floatPos.x + 0.3 * DT, y: f.floatPos.y };
+      swim.updateSwimmers(f, DT);
+      t += DT;
+    }
+    expect(sw.state).toBe('cruise');
+    expect(t).toBeLessThan(2);
+    swim.noticeCheck(f, 'waiting');
+    expect(sw.state).toBe('cruise');
+  });
+
+  it('and once it has had the time to swim there straight, and a second and a half more', () => {
+    const { f, sw } = setup(40);
+    baitAhead(f, sw, 0.15);
+    swim.noticeCheck(f, 'landing');
+    const chase = sw.chase!;
+    expect(chase).toBeGreaterThan(1.5);
+    let t = 0;
+    // The bait keeps just ahead of it, never further: it is not outpaced, it simply never gets there.
+    while (sw.state === 'approach' && t < 20) {
+      swim.updateSwimmers(f, DT);
+      baitAhead(f, sw, 0.15);
+      t += DT;
+    }
+    expect(sw.state).toBe('cruise');
+    expect(t).toBeCloseTo(chase, 0);
+  });
+
+  it('other bites wait for a fish only in the last second before it takes', () => {
+    const { f, sw } = setup(40);
+    baitAhead(f, sw, 0.19);
+    swim.noticeCheck(f, 'landing');
+    expect(sw.state).toBe('approach');
+    expect(swim.arriving(f)).toBe(false);
+    let t = 0;
+    while (!swim.arriving(f) && t < 5) {
+      swim.updateSwimmers(f, DT);
+      t += DT;
+    }
+    expect(sw.state).toBe('approach');
+    expect(t).toBeGreaterThan(0.3);
+    expect(swim.arriving(f)).toBe(true);
   });
 });

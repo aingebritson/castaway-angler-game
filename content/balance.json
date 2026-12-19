@@ -24,6 +24,29 @@
     "lureStrikePerS": 0.22,
     "darkWindowMult": 0.7
   },
+  "sight": {
+    "landing": {
+      "lengths": 3.6,
+      "screen": 0.45,
+      "keepLengths": 3,
+      "chance": 1
+    },
+    "waiting": {
+      "lengths": 2.6,
+      "screen": 0.2,
+      "keepLengths": 0,
+      "chance": 0.75
+    },
+    "retrieve": {
+      "lengths": 3,
+      "screen": 0.2,
+      "keepLengths": 0,
+      "chance": 0.9
+    },
+    "chaseSlackS": 1.5,
+    "outpacedLengths": 0.5,
+    "holdS": 1
+  },
   "power": {
     "autoLandRatio": 0.18,
     "pullExp": 0.6,

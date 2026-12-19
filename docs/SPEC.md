@@ -75,7 +75,7 @@ Fishing is one continuous touch interaction in a portrait scene: drag to cast, w
 | --- | --- | --- | --- |
 | Bait and wait | Hook, bait, float | The float sits. After 5 to 45 seconds it twitches (nibbles), then dips (bite). Tap inside the hook window, 0.6 to 1.5 seconds, wider for small fish. | From the start |
 | Lure retrieve | Lure | Hold to reel the lure back. Each lure has a speed band that attracts strikes. Strikes come mid-retrieve. | After the first crafted lure |
-| Sight casting | Either | Silhouettes cruise visible paths in shallow zones. Land the cast one to three body lengths ahead of the fish. Landing on top of it spooks it for a while. | From the start, in the lagoon |
+| Sight casting | Either | Silhouettes cruise visible paths in shallow zones. Land the cast one to three body lengths ahead of the fish. Landing on top of it spooks it for a while. A fish sees a waiting bait or a passing lure only close by, within a fifth of the screen. It gives up after the time to swim there and a little more, or once a lure outruns it. While it comes, other bites wait only in the last second. | From the start, in the lagoon |
 
 Silhouettes are true to each species in shape and relative size, so players learn to read them. Passive methods (traps and nets) are in section 8.
 

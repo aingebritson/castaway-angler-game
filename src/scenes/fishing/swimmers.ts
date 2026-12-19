@@ -35,6 +35,42 @@ export function lenOf(scene: Fishing, sw: Cruiser & { y: number }): number {
   return clamp(sw.lengthCm * 0.003 * scene.scaleAt(sw.y), 0.045, 0.6);
 }
 
+/** A fish coming to the bait swims this much faster than it cruises. */
+const APPROACH_PACE = 1.8;
+
+/** Screen widths a second a fish covers as it comes to the bait. */
+const approachSpeed = (scene: Fishing, sw: Swimmer): number => sw.speed * scene.scaleAt(sw.y) * APPROACH_PACE;
+
+/** How near the bait a fish must come to take it, in screen widths. */
+const takeAt = (scene: Fishing, sw: Swimmer): number => Math.max(0.025, lenOf(scene, sw) * 0.5);
+
+/** The moments a fish can see the bait: as it lands, while it waits, and as a lure comes back. */
+export type SightMoment = 'landing' | 'waiting' | 'retrieve';
+
+/** How far a fish sees the bait at this moment, in screen widths: in its own lengths, capped on the screen (decisions entry 131). */
+export function noticeReach(scene: Fishing, sw: Swimmer, moment: SightMoment): number {
+  const r = scene.host.store.content.balance.sight[moment];
+  const L = lenOf(scene, sw);
+  return Math.min(r.lengths * L, Math.max(r.screen, r.keepLengths * L));
+}
+
+/** Where the fish would go for: the lure on a retrieve, otherwise the bait. */
+const baitPos = (scene: Fishing): { x: number; y: number } => (scene.phase === 'retrieve' ? scene.lurePos() : scene.floatPos);
+
+/** Seconds until this fish reaches the bait, swimming straight at it. */
+const secondsOff = (scene: Fishing, sw: Swimmer, bait: { x: number; y: number }): number =>
+  Math.max(0, Math.hypot((bait.x - sw.x) * scene.W, (bait.y - sw.y) * scene.H) / scene.W - takeAt(scene, sw)) / approachSpeed(scene, sw);
+
+/**
+ * Is a fish about to take the bait? Other bites and a lure's own strikes wait for it only in the last moment of
+ * its approach, so a fish coming from across the flat does not hold up everything else (decisions entry 131).
+ */
+export function arriving(scene: Fishing): boolean {
+  const bait = baitPos(scene);
+  const holdS = scene.host.store.content.balance.sight.holdS;
+  return scene.swimmers.some((sw) => sw.state === 'approach' && secondsOff(scene, sw, bait) <= holdS);
+}
+
 export function spawn(scene: Fishing, kinds: Array<'sight' | 'sighting'>, zone: Zone, rare = false): void {
   const { store } = scene.host;
   const sun = sunAt(store.ctx(), scene.loc.id);
@@ -80,26 +116,30 @@ export function spookOrAttract(scene: Fishing): void {
     }
     return;
   }
-  noticeCheck(scene, 3.6, 1);
+  noticeCheck(scene, 'landing');
 }
 
 /** Does any cruising fish have the bait ahead of it and close enough to see? */
-export function noticeCheck(scene: Fishing, maxLengths: number, chance: number): void {
+export function noticeCheck(scene: Fishing, moment: SightMoment): void {
   if (scene.hooked || scene.swimmers.some((s) => s.state === 'approach')) return;
-  const { x, y } = scene.phase === 'retrieve' ? scene.lurePos() : scene.floatPos;
+  const bait = baitPos(scene);
+  const sight = scene.host.store.content.balance.sight;
   for (const sw of scene.swimmers) {
     if (sw.sightingOnly || sw.state !== 'cruise' || sw.noticed) continue;
     const L = lenOf(scene, sw) * scene.W;
-    const vx = (x - sw.x) * scene.W;
-    const vy = (y - sw.y) * scene.H;
+    const vx = (bait.x - sw.x) * scene.W;
+    const vy = (bait.y - sw.y) * scene.H;
     const dist = Math.hypot(vx, vy);
-    if (dist > maxLengths * L || dist < 0.6 * L) continue;
+    if (dist > noticeReach(scene, sw, moment) * scene.W || dist < 0.6 * L) continue;
     const ahead = (Math.cos(sw.dir) * vx + Math.sin(sw.dir) * vy) / dist;
     if (ahead < 0.25) continue;
     sw.noticed = true;
-    if (scene.fx.next() > chance) continue;
+    if (scene.fx.next() > sight[moment].chance) continue;
     sw.state = 'approach';
     sw.t = 0;
+    // It has the time to swim there straight, and a little more; after that, it loses interest.
+    sw.closest = dist / scene.W;
+    sw.chase = secondsOff(scene, sw, bait) + sight.chaseSlackS;
     return;
   }
 }
@@ -182,14 +222,21 @@ export function updateSwimmers(scene: Fishing, dt: number): void {
       while (diff < -Math.PI) diff += 2 * Math.PI;
       sw.dir += clamp(diff, -3 * dt, 3 * dt);
       const dist = Math.hypot(vx, vy) / scene.W;
-      if (dist < Math.max(0.025, lenOf(scene, sw) * 0.5)) {
+      if (dist < takeAt(scene, sw)) {
         if (scene.phase === 'waiting' || scene.phase === 'retrieve') arrive(scene, sw);
         else sw.state = 'cruise';
         continue;
       }
       if (scene.phase !== 'waiting' && scene.phase !== 'retrieve') sw.state = 'cruise';
+      else {
+        // It gives up when its time is out, or when the lure is getting away from it (decisions entry 131).
+        sw.closest = Math.min(sw.closest ?? dist, dist);
+        sw.chase = (sw.chase ?? 0) - dt;
+        const outpaced = dist > sw.closest + scene.host.store.content.balance.sight.outpacedLengths * lenOf(scene, sw);
+        if (sw.chase <= 0 || outpaced) sw.state = 'cruise';
+      }
     }
-    const v = sw.speed * sc * (sw.state === 'flee' ? 4 : sw.state === 'approach' ? 1.8 : 1);
+    const v = sw.speed * sc * (sw.state === 'flee' ? 4 : sw.state === 'approach' ? APPROACH_PACE : 1);
     sw.x += Math.cos(sw.dir) * v * dt;
     sw.y += Math.sin(sw.dir) * v * dt * (scene.W / scene.H) * 0.6;
   }

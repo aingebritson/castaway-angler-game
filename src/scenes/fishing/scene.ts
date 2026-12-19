@@ -656,8 +656,8 @@ export class Fishing {
         break;
       case 'waiting': {
         const w = this.wait;
-        if (this.swimmers.length) swim.noticeCheck(this, 2.6, 0.75);
-        if (this.swimmers.some((s) => s.state === 'approach')) break; // a fish is coming; hold the blind bite
+        if (this.swimmers.length) swim.noticeCheck(this, 'waiting');
+        if (swim.arriving(this)) break; // a fish is about to take; hold the blind bite for that last moment
         if (!w.nibbling) {
           w.left -= dt;
           if (w.left <= 0) {
@@ -700,8 +700,8 @@ export class Fishing {
         if (this.follow) {
           // he is behind the lure: nothing else comes near it
         } else if (inBand) {
-          if (this.swimmers.length) swim.noticeCheck(this, 3, 0.9);
-          if (!this.swimmers.some((s) => s.state === 'approach') && this.fx.next() < l.rate * dt) {
+          if (this.swimmers.length) swim.noticeCheck(this, 'retrieve');
+          if (!swim.arriving(this) && this.fx.next() < l.rate * dt) {
             const bite = store.act(rollBite, this.zoneAt(l.d).id, events.eventAt(this, pos.x, pos.y)?.def.boost);
             if (bite.kind === 'fish') {
               this.bite = bite;
