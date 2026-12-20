@@ -784,7 +784,7 @@ export const Beat = z.object({
 /** A short run of beats, tapped through. A plain string is a scene of one spoken beat. */
 export const Scene = z.union([z.string().min(1).transform((say): Beat[] => [{ say }]), z.array(Beat).min(1)]);
 
-/** Something a person says because of what has happened. The highest priority that holds and has not been heard plays first, one per visit. */
+/** Something a person says because of what has happened. Asked "What's new?", they say the highest priority that holds and has not been heard (decisions entry 135). */
 export const Remark = z.object({
   id,
   /** Any one group holding is enough; every condition in it must hold. */
@@ -792,7 +792,7 @@ export const Remark = z.object({
   /** Not while any one of these groups holds: a remark the story has moved past. */
   unless: z.array(z.array(Cond)).optional(),
   scene: Scene,
-  /** Said once (the default), or every visit while it holds. */
+  /** Said once (the default), or again on a later day while it holds. */
   once: z.boolean().default(true),
   priority: z.number().default(0),
 });
@@ -810,9 +810,10 @@ export const Topic = z.object({
 });
 
 /**
- * A person's word of the day: said the first time the player opens them each
- * local day. Templates are filled from the place and the day; a slot that cannot
- * be filled rules its template out. Slots: {moon} (new, thin, half, fat, full),
+ * A person's word of the day: their line all day, from the first time the player
+ * opens them each local day (decisions entry 135). Templates are filled from the
+ * place and the day; a slot that cannot be filled rules its template out.
+ * Slots: {moon} (new, thin, half, fat, full),
  * {fish} and {place} (a kind the player has caught, in season here now, and where),
  * {phase} (morning, day, evening, night), and with `count`, each counted run's slot.
  */

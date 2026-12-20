@@ -2,8 +2,8 @@
  * The Cayes on the conversation engine (improvement spec, work package 6):
  * errands of new shapes (selling, the orders board, a lost fish, a question
  * asked, a kind or a wing for the museum, a fish carried to someone else, a
- * tide), the shop that waits on an errand, Tobias's word of the day, a thing
- * found once, and the counters people notice.
+ * tide), the shop that waits on an errand, Tobias's word of the day (his line,
+ * since decisions entry 135), a thing found once, and the counters people notice.
  */
 import { describe, expect, it } from 'vitest';
 import { arriveInCayes, content, ctxAt } from './helpers';
@@ -15,7 +15,7 @@ import { BIG_TIDE, dailyWord, fillDaily } from '../src/state/daily';
 import { donate, wingSpecies } from '../src/state/museum';
 import { acceptQuest, buy, currentQuest, fillOrder, questReady, sellFish, stockLocked, turnIn } from '../src/state/port';
 import { type GameState, newGame } from '../src/state/state';
-import { ask, talk } from '../src/state/talk';
+import { ask, lineNow, opening, reportBack, whatsNew } from '../src/state/talk';
 
 const NOW = Date.parse('2027-03-10T15:00:00Z');
 const DAY = 86_400_000;
@@ -107,7 +107,7 @@ describe('errands of new shapes', () => {
 
   it("the tin: Castillo's errand is met by asking Tobias, who gives it", () => {
     const s = arrive();
-    talk(s, ctx, 'tobias');
+    opening(s, ctx, 'tobias');
     upTo(s, 'castillo-5');
     expect(ready(s, 'castillo-5')).toBe(false);
     const events = ask(s, ctx, 'tobias', 'the-tin');
@@ -121,7 +121,7 @@ describe('errands of new shapes', () => {
 
   it('a topic already asked meets the errand as it is taken', () => {
     const s = arrive();
-    talk(s, ctx, 'tobias');
+    opening(s, ctx, 'tobias');
     s.people.tobias.heard.push('topic:the-tin');
     upTo(s, 'castillo-5');
     expect(ready(s, 'castillo-5')).toBe(true);
@@ -163,7 +163,7 @@ describe('Sunday lunch: a fish carried to someone else, and the sloop', () => {
     expect(stockLocked(s, entry)).toBe(true);
     expect(buy(s, ctx, shop.id, 'sloop').some((e) => e.type === 'toast' && e.text === 'Not for sale.')).toBe(true);
 
-    talk(s, ctx, 'alvarez');
+    opening(s, ctx, 'alvarez');
     upTo(s, 'delphine-3');
     travel(s, ctx, 'town-pier');
     land(s, BLACK_GROUPER);
@@ -174,18 +174,20 @@ describe('Sunday lunch: a fish carried to someone else, and the sloop', () => {
 
     // His speech about the sloop being his niece's is past once the lunch is in hand.
     s.quests['alvarez-3'] = { state: 'done', progress: 0 };
-    const events = talk(s, ctx, 'alvarez');
-    expect(keys(events)).toContain('given:delphine-3');
-    // The hand-over takes the visit: no remark beside it.
-    expect(keys(events).filter((k) => k.startsWith('remark:'))).toEqual([]);
+    const events = opening(s, ctx, 'alvarez');
+    // The hand-over plays as his door opens, and only that.
+    expect(keys(events)).toEqual(['given:delphine-3']);
     expect(s.creel.some((f) => f.speciesId === BLACK_GROUPER)).toBe(false);
     expect(questReady(s, content.quests['delphine-3'])).toBe(true);
     // Once only.
-    expect(keys(talk(s, ctx, 'alvarez'))).not.toContain('given:delphine-3');
+    expect(keys(opening(s, ctx, 'alvarez'))).not.toContain('given:delphine-3');
 
-    turnIn(s, ctx, 'delphine-3');
+    reportBack(s, ctx, 'delphine');
+    expect(s.quests['delphine-3'].state).toBe('done');
     expect(stockLocked(s, entry)).toBe(false);
-    const later = [0, 1, 2, 3].flatMap(() => keys(talk(s, ctx, 'alvarez')));
+    // Everything he has to say, asked for: the sloop is sold now, and his speech about Lucía is past.
+    const later: string[] = [];
+    for (let e = whatsNew(s, ctx, 'alvarez'); e.length; e = whatsNew(s, ctx, 'alvarez')) later.push(...keys(e));
     expect(later).toContain('remark:sold-her');
     expect(later).not.toContain('remark:lucia');
     buy(s, ctx, shop.id, 'sloop');
@@ -217,17 +219,62 @@ describe("Tobias's word of the day", () => {
     expect(fillDaily('{Fish} at {place}.', { moon: 'full' })).toBeNull();
   });
 
-  it('is the same all day for the same save, and said once a day', () => {
+  it('is the same all day for the same save, and is his line from the first visit of the day, with no card', () => {
     const s = arrive();
     expect(dailyWord(s, ctx, 'tobias', daily)).toEqual(dailyWord(s, ctx, 'tobias', daily));
-    expect(keys(talk(s, ctx, 'tobias'))[0]).toBe('meet');
-    const first = keys(talk(s, ctx, 'tobias', {}));
-    expect(first[0]).toMatch(/^daily:/);
-    expect(s.people.tobias.daily?.line).toBeTruthy();
-    expect(keys(talk(s, at(NOW + 60_000), 'tobias')).some((k) => k.startsWith('daily:'))).toBe(false);
-    expect(keys(talk(s, at(NOW + DAY), 'tobias'))[0]).toMatch(/^daily:/);
+    expect(keys(opening(s, ctx, 'tobias'))[0]).toBe('meet');
+    // The meeting's visit keeps an idle line; the word comes with the next.
+    expect(s.people.tobias.daily).toBeUndefined();
+    expect(keys(opening(s, ctx, 'tobias'))).toEqual([]);
+    const today = s.people.tobias.daily!;
+    expect(today.line.startsWith(dailyWord(s, ctx, 'tobias', daily)!.beats[0].say!)).toBe(true);
+    expect(lineNow(s, ctx, 'tobias').line).toBe(today.line);
+    opening(s, at(NOW + 60_000), 'tobias');
+    expect(s.people.tobias.daily).toEqual(today);
+    expect(keys(opening(s, at(NOW + DAY), 'tobias'))).toEqual([]);
+    expect(s.people.tobias.daily!.day).not.toBe(today.day);
     // Not kept with what he has said: there is nothing to read again.
     expect(s.people.tobias.heard.some((k) => k.startsWith('daily:'))).toBe(false);
+  });
+
+  it('a rumour it carries is granted as the line is shown, and stamped under it', () => {
+    const s = arrive();
+    for (const [id, loc] of [[GRUNT, 'town-pier'], [GRAY_SNAPPER, 'town-pier']] as const) {
+      travel(s, ctx, loc);
+      land(s, id, 30);
+    }
+    travel(s, ctx, 'port-esperanza');
+    opening(s, ctx, 'tobias');
+    // The first day after this that his word carries a rumour.
+    let day = NOW + DAY;
+    while (dailyWord(s, at(day), 'tobias', daily)!.beats.length < 3) day += DAY;
+    const word = dailyWord(s, at(day), 'tobias', daily)!.beats;
+    const rumour = word[2].rumour!;
+    const species = content.rumours[rumour].speciesId;
+    expect(s.guide[species]?.rumours ?? []).not.toContain(rumour);
+    expect(keys(opening(s, at(day), 'tobias'))).toEqual([]);
+    expect(s.guide[species].rumours).toContain(rumour);
+    const { line, stamp } = lineNow(s, at(day), 'tobias');
+    expect(line).toBe(word.map((b) => b.say).join(' '));
+    expect(stamp).toMatch(/^Field guide: /);
+    // A plain day: no stamp.
+    let plain = day + DAY;
+    while (dailyWord(s, at(plain), 'tobias', daily)!.beats.length > 1) plain += DAY;
+    opening(s, at(plain), 'tobias');
+    expect(lineNow(s, at(plain), 'tobias').stamp).toBeNull();
+  });
+
+  it('waits while an errand of his is ready to report, and is set as it is reported', () => {
+    const s = arrive();
+    opening(s, ctx, 'tobias');
+    upTo(s, 'tobias-1');
+    s.quests['tobias-1'].state = 'ready';
+    opening(s, at(NOW + DAY), 'tobias');
+    expect(s.people.tobias.daily).toBeUndefined();
+    expect(lineNow(s, at(NOW + DAY), 'tobias').line).toBe(content.people.tobias.ready);
+    expect(keys(reportBack(s, at(NOW + DAY), 'tobias'))).toEqual(['done:tobias-1']);
+    expect(s.people.tobias.daily).toBeDefined();
+    expect(lineNow(s, at(NOW + DAY), 'tobias').line).toBe(s.people.tobias.daily!.line);
   });
 
   it('names only a kind the player has caught', () => {
@@ -303,7 +350,7 @@ describe('the sixth errands (package 11): a gate, something made by hand, a penc
     // Nothing to ask while Lucía's plan is still Delphine's secret.
     expect(currentQuest(s, content, 'alvarez', ctx)).toBeNull();
     expect(currentQuest(s, content, 'alvarez')).toBeNull();
-    expect(keys(talk(s, ctx, 'alvarez'))).not.toContain('offer:alvarez-6');
+    expect(keys(opening(s, ctx, 'alvarez'))).not.toContain('offer:alvarez-6');
     s.quests['delphine-3'] = { state: 'done', progress: 0 };
     expect(currentQuest(s, content, 'alvarez', ctx)!.quest.id).toBe('alvarez-6');
     // A hook already in the bag is not one made for her.

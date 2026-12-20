@@ -5,11 +5,10 @@ import { formatLength, formatWeight } from '../sim/catch';
 import { countsFor, runStage } from '../sim/runs';
 import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
-import { sayable } from '../state/conditions';
 import { legendsLanded } from '../state/legends';
 import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
-import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
-import { ask, heardBeats, heardLabel, talk, topicsNow } from '../state/talk';
+import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable } from '../state/port';
+import { ask, hasNews, hearOffer, heardBeats, heardLabel, lineNow, newsFor, opening, parting, reportBack, topicsNow, whatsNew, whoIsAt } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
 
@@ -21,35 +20,32 @@ export function portHotspot(h: Hotspot): PortPanel | null {
 }
 
 /**
- * A person, once anything new has been said (the scenes play over the panel
- * as it opens): one line, the errand they have for you, what you can ask
- * them about, and what they have said before.
+ * A person at the top of their panel (decisions entry 135): their portrait and their line, then what they
+ * have for you as buttons, each with a dot while it holds something not yet heard. Their errand ("Anything
+ * I can do?", then taking it or reporting back), what they have noticed ("What's new?"), what you can ask
+ * them about, and what they have said before. Nothing plays until it is chosen.
  */
 function PersonBlock({ personId }: { personId: string }) {
   const { store } = useGame();
   const s = useGameState();
   const c = store.content;
+  const ctx = store.ctx();
   const p = c.people[personId];
-  const cur = currentQuest(s, c, personId, store.ctx());
-  // Their word of the day stays at the top all that day.
-  const daily = s.people[personId]?.daily;
-  const today = daily && sunAt(store.ctx(), p.locationId).local.dayKey;
-  // Idle lines that wait on something (decisions entry 134) join the others once it holds.
-  const idles = sayable(p.idle, s, store.ctx(), { personId });
-  const idle = daily && daily.day === today ? daily.line : idles[(Math.floor(s.lastSeen / 60_000) + personId.length) % idles.length];
-  const topics = topicsNow(s, store.ctx(), personId);
+  const cur = currentQuest(s, c, personId, ctx);
+  const news = newsFor(s, ctx, personId);
+  const { line, stamp } = lineNow(s, ctx, personId);
+  const topics = topicsNow(s, ctx, personId);
   const heard = s.people[personId]?.heard ?? [];
   const said = heard.map((key) => ({ key, label: heardLabel(c, personId, key) })).filter((x) => x.label).reverse();
   const replay = (key: string) => {
     const beats = heardBeats(c, personId, key);
     if (beats) store.emit([{ type: 'scene', scene: { personId, key, beats, replay: true } }]);
   };
-  let line = idle;
   let box = null;
   if (cur) {
     const { quest, save } = cur;
     const n = goalCount(quest);
-    if (!save) {
+    if (!save && heard.includes(`offer:${quest.id}`)) {
       box = (
         <div class="detail">
           <b>{quest.title}</b>
@@ -57,33 +53,40 @@ function PersonBlock({ personId }: { personId: string }) {
           <button class="btn small" style={{ marginTop: '8px' }} onClick={() => store.run(acceptQuest, quest.id)}>I will do it</button>
         </div>
       );
-    } else {
+    } else if (save) {
       const ready = questReady(s, quest);
-      if (ready) line = p.ready ?? 'Well? Tell me.';
       box = (
         <div class="detail">
           <b>{quest.title}</b>
           <div class="muted">{quest.progressText}{n > 1 && save.state === 'active' ? `: ${Math.min(save.progress, n)} of ${n}` : ''}</div>
-          {/* Handing in plays the closing scene, then whatever they offer next. */}
-          {ready && <button class="btn small gold" style={{ marginTop: '8px' }} onClick={() => { store.run(turnIn, quest.id); store.run(talk, personId, { remarks: false }); }}>Report back</button>}
+          {/* Handing in plays the closing scene; the next errand waits to be asked for. */}
+          {ready && <button class="btn small gold lit" style={{ marginTop: '8px' }} onClick={() => store.run(reportBack, personId)}>Report back</button>}
         </div>
       );
     }
   }
+  const met = heard.includes('meet');
   return (
     <>
       <div class="item" style={{ alignItems: 'flex-start' }}>
-        <Portrait id={personId} />
+        <div class="face"><Portrait id={personId} />{hasNews(s, ctx, personId) && <span class="new" />}</div>
         <div class="grow">
           <div class="t">{p.name} <span class="muted">· {p.role}</span></div>
           <div class="quote" style={{ fontSize: '15px', lineHeight: 1.4, marginTop: '3px' }}>“{line}”</div>
+          {stamp && <span class="stamp">→ {stamp}</span>}
         </div>
       </div>
+      {met && (
+        <div class="talk-row">
+          {news.offer && <button class="btn small lit" onClick={() => store.run(hearOffer, personId)}>Anything I can do?</button>}
+          <button class={`btn small ${news.remark ? 'lit' : 'alt'}`} disabled={!news.remark} onClick={() => store.run(whatsNew, personId)}>What’s new?</button>
+        </div>
+      )}
       {box}
       {topics.length > 0 && (
         <div class="ask">
           <span class="muted" style={{ alignSelf: 'center' }}>Ask about</span>
-          {topics.map((t) => <button key={t.id} class={`tab ${heard.includes(`topic:${t.id}`) ? 'heard' : ''}`} onClick={() => store.run(ask, personId, t.id)}>{t.label}</button>)}
+          {topics.map((t) => <button key={t.id} class={`tab ${heard.includes(`topic:${t.id}`) ? 'heard' : 'lit'}`} onClick={() => store.run(ask, personId, t.id)}>{t.label}</button>)}
         </div>
       )}
       {said.length > 0 && (
@@ -363,10 +366,14 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
 
 export function PortPanels({ panel, onClose }: { panel: PortPanel; onClose(): void }) {
   const { store } = useGame();
-  // Whoever is here talks first: their first meeting, or what they have noticed, then the errand they offer.
-  const who = panel.kind === 'shop' ? store.content.shops[panel.ref]?.keeper : panel.kind === 'board' || panel.kind === 'count' ? undefined : panel.ref;
+  // A first meeting plays as the door opens, and the errand after it; nothing else plays by itself.
+  // Closing them ends the talk, if anything was heard.
+  const who = whoIsAt(store.content, panel);
   useEffect(() => {
-    if (who) store.run(talk, who);
+    if (!who) return;
+    const openedAt = store.ctx().now;
+    store.run(opening, who);
+    return () => store.act(parting, who, openedAt);
   }, []);
   if (panel.kind === 'museum') return <Museum personId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'market') return <Market personId={panel.ref} onClose={onClose} />;

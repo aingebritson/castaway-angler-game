@@ -50,15 +50,15 @@ export type JournalKind = 'story' | 'catch' | 'pb' | 'away' | 'rumour' | 'page' 
 
 /** What one person has said to the player. */
 export interface PersonSave {
-  /** When the player last opened this person; 0 before the first time. */
+  /** When the player last heard anything from this person (decisions entry 135; before it, last opened them); 0 before the first time. */
   lastTalkAt: number;
   /** Scenes heard, in the order first heard: "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "topic:<id>". */
   heard: string[];
-  /** The "since" conditions that held at the last talk, so a remark can follow from what happened after it. */
+  /** The "since" conditions that held as the last talk ended, so a remark or topic can follow from what happened after it. */
   talkHeld: string[];
   /** The same, when the player last left this person's town. Missing until they first leave. */
   visitHeld?: string[];
-  /** Their word of the day, once said: the local day and the line, which stays at the top of their panel that day. */
+  /** Their word of the day, once said: the local day and the line, which is their line at the top of their panel that day. Since decisions entry 135 the line is the whole word, a rumour's words with it. */
   daily?: { day: string; line: string };
 }
 

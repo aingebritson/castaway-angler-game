@@ -15,7 +15,7 @@ import { moonIndex } from '../sim/time';
 import { Coach, Intro } from './coach';
 import { Icon, Portrait } from './bits';
 import { EndingCard, HaulCard, LessonCard, type LessonMsg, PageCard, type PageMsg, RevealCard, SceneCard, ThoughtCard, type ThoughtMsg, type ToastMsg, Toasts } from './cards';
-import type { SceneMsg } from '../state/talk';
+import { type SceneMsg, hasNews, whoIsAt } from '../state/talk';
 import { GuidePanel, JournalPanel, type KnowAsk } from './guide';
 import { useGame, useGameState, useTick } from './hooks';
 import { BagPanel, CraftPanel, DebugPanel, FirePanel, MapPanel, RaftPanel, RigPanel, SettingsPanel, TrapPanel } from './panels';
@@ -283,11 +283,14 @@ export function App() {
             sub = t ? `Trap · ${Math.floor((ctx.now - t.setAt) / 3_600_000)} h` : 'Set a trap';
           }
           if (!coaching && goal?.where === loc.id && goal.hs === h.id) cls += ' goal';
+          // Someone behind this door has something new for you (decisions entry 135).
+          const who = whoIsAt(c, h);
+          const fresh = !!who && hasNews(s, ctx, who);
           if (h.x < 0.25) cls += ' lbl-l';
           else if (h.x > 0.75) cls += ' lbl-r';
           return (
             <button key={h.id} data-hs={h.id} class={`hs ${cls}`} style={hotspotPos(h.x, h.y)} onClick={() => tapHotspot(h)}>
-              <span class="dot">{h.glyph}{count && <span class="cnt">{count}</span>}</span>
+              <span class="dot">{h.glyph}{count && <span class="cnt">{count}</span>}{fresh && <span class="new" />}</span>
               <span class="lbl">{sub}</span>
             </button>
           );

@@ -11,7 +11,7 @@ import { type Ctx, type GameEvent, type Reveal, addItem, has, keepFish, recordCa
 import { KIT, canPreserve, donate, museumWants, preserve, preserveKept, wingSpecies, wings } from '../src/state/museum';
 import { acceptQuest, currentQuest, questReady, turnIn } from '../src/state/port';
 import { type GameState, migrate, newGame } from '../src/state/state';
-import { checkLetters, talk } from '../src/state/talk';
+import { checkLetters, opening, whatsNew } from '../src/state/talk';
 
 const { content } = loadContentNode();
 const NOW = Date.parse('2027-03-10T15:00:00Z');
@@ -40,7 +40,7 @@ const toasts = (events: GameEvent[]) => events.flatMap((e) => (e.type === 'toast
 describe('the specimen kit', () => {
   it("comes from Castillo's first errand: one fish donated in person", () => {
     const s = arrive();
-    talk(s, ctx, 'castillo');
+    opening(s, ctx, 'castillo');
     expect(currentQuest(s, content, 'castillo')!.quest.id).toBe('castillo-1');
     acceptQuest(s, ctx, 'castillo-1');
     const grunt = 'haemulon-plumierii';
@@ -138,13 +138,13 @@ describe("Castillo's letters", () => {
     expect(s.trips[RIO].leftAt).toBeUndefined();
   });
 
-  it('the party is a remark, the next time you see her', () => {
+  it('the party is a remark, for "What\'s new?" once she has been met', () => {
     const s = arrive();
     s.flags[`wing:${RIO}`] = true;
     // She tells of Delphine at the party, so the remark waits until the player has met her (decisions entry 129).
     s.people.delphine = { lastTalkAt: 0, heard: ['meet'], talkHeld: [] };
-    talk(s, ctx, 'castillo');
-    const events = talk(s, ctx, 'castillo');
+    expect(opening(s, ctx, 'castillo').some((e) => e.type === 'scene' && e.scene.key.startsWith('remark:'))).toBe(false);
+    const events = whatsNew(s, ctx, 'castillo');
     expect(events.some((e) => e.type === 'scene' && e.scene.key === `remark:party-${RIO}`)).toBe(true);
   });
 });
@@ -188,7 +188,8 @@ describe('a finished wing that gains new kinds (decisions entry 127)', () => {
     // The curator says so the next time she is seen, and that is all.
     s.quests['castillo-1'] = { state: 'done', progress: 1 };
     s.people.castillo = { lastTalkAt: NOW, heard: ['meet', 'offer:castillo-1', 'done:castillo-1', 'remark:party-belize-cayes'], talkHeld: [] };
-    const scenes = talk(s, ctx, 'castillo').flatMap((e) => (e.type === 'scene' ? [e.scene.key] : []));
+    expect(opening(s, ctx, 'castillo')).toEqual([]);
+    const scenes = whatsNew(s, ctx, 'castillo').flatMap((e) => (e.type === 'scene' ? [e.scene.key] : []));
     expect(scenes).toContain(`remark:wing-again-${CAYES}`);
     expect(s.coins).toBe(coins);
   });
@@ -226,7 +227,7 @@ describe('saves from before the kit', () => {
     expect(checkLetters(m, ctx)).toEqual([]);
     expect(m.coins).toBe(coins);
     // She has met the player, and the party was then.
-    const keys = talk(m, ctx, 'castillo').flatMap((e) => (e.type === 'scene' ? [e.scene.key] : []));
+    const keys = [...opening(m, ctx, 'castillo'), ...whatsNew(m, ctx, 'castillo')].flatMap((e) => (e.type === 'scene' ? [e.scene.key] : []));
     expect(keys.filter((k) => k === 'meet' || k.startsWith('remark:party'))).toEqual([]);
   });
 

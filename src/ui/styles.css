@@ -358,6 +358,15 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
 .said button { display: block; width: 100%; text-align: left; padding: 6px 2px; font-size: 13.5px; border-bottom: 1px solid var(--paper-3); }
 .ask { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .ask .tab.heard { opacity: .6; }
+/* Something not yet heard (decisions entry 135): a coral dot on a person's door, their portrait and the button that holds it. */
+.new { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 2px var(--paper); pointer-events: none; }
+.hs .dot .new { right: 1px; top: 1px; box-shadow: 0 0 0 2px rgba(245,236,214,.95); }
+.face { position: relative; flex: none; }
+.face .new { right: -1px; top: -1px; }
+.talk-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.talk-row .btn:disabled { opacity: .55; }
+.lit { position: relative; }
+.lit::after { content: ""; position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 2px var(--paper); }
 .onmind { margin: 4px 0 10px; padding: 10px 12px; border-radius: 12px; background: #fff3c8; font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.4; }
 .onmind b { display: block; font-family: var(--sans); font-style: normal; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: #8a6410; margin-bottom: 2px; }
 

@@ -1,23 +1,26 @@
 /**
- * Conversations (improvement spec, work package 3). Everything people say is
- * a scene: a short run of beats, tapped through. Opening a person plays, in
- * order, their first meeting or the best remark that now holds, then the
- * errand they are offering. Topics wait to be asked about. Letters arrive in
+ * Conversations (improvement spec, work package 3; chosen, decisions entry 135).
+ * Everything people say is a scene: a short run of beats, tapped through.
+ * Opening a person plays only a first meeting, and the errand they have for you
+ * straight after it. Everything else waits to be chosen: their errand
+ * ("Anything I can do?"), what they have noticed ("What's new?", best first),
+ * topics to ask about, and the ending of an errand reported. Letters arrive in
  * town. Rumours and clues are said in a beat and stamped as they are said:
  * knowledge never arrives as a toast.
  */
 import type { Content } from '../content/assemble';
-import type { Beat, Cond, Person, Quest, QuestGoal, Remark, Reward, Topic } from '../content/schema';
+import type { Beat, Cond, Hotspot, Person, Quest, QuestGoal, Remark, Reward, Topic } from '../content/schema';
 export { SPEAKERS } from '../content/schema';
-import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, log, questMet, runningQuests } from './actions';
+import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, log, questMet, runningQuests, sunAt } from './actions';
 import { dailyWord } from './daily';
-import { type Scope, condKey, holds, whenHolds } from './conditions';
+import { type Scope, condKey, holds, hotspotVisible, sayable, whenHolds } from './conditions';
+import { questReady, turnIn } from './port';
 import type { GameState, KeptFish, PersonSave, QuestSave } from './state';
 
 /** A scene to play: who is speaking, what it is, and its beats. */
 export interface SceneMsg {
   personId: string;
-  /** "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "given:<quest>", "topic:<id>", "again:<id>", "letter:<id>", "daily:<day>". */
+  /** "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "given:<quest>", "topic:<id>", "again:<id>", "letter:<id>". */
   key: string;
   beats: Beat[];
   letter?: boolean;
@@ -101,10 +104,11 @@ function grantBeats(s: GameState, ctx: Ctx, beats: Beat[]): void {
   }
 }
 
-/** Play a scene: mark it heard, grant what it carries, and send it to the screen. */
+/** Play a scene: mark it heard, grant what it carries, and send it to the screen. Hearing anything is a talk. */
 export function hear(s: GameState, ctx: Ctx, personId: string, key: string, beats: Beat[]): GameEvent {
   const ps = personSave(s, personId);
   if (!ps.heard.includes(key)) ps.heard.push(key);
+  ps.lastTalkAt = ctx.now;
   grantBeats(s, ctx, beats);
   return { type: 'scene', scene: { personId, key, beats } };
 }
@@ -123,12 +127,22 @@ function snapshot(s: GameState, ctx: Ctx, personId: string, last: 'talk' | 'visi
   return [...new Set(sinceConds(ctx.content, personId, last).filter((c) => holds(c, s, ctx, scopeOf(personId))).map(condKey))];
 }
 
-/** The remark this person makes now, if any: the highest priority that holds and has not been heard (or may be said again). */
+/** The local day at a person's place, at a moment. */
+const dayAt = (ctx: Ctx, locationId: string, now: number) => sunAt({ ...ctx, now }, locationId).local.dayKey;
+
+/**
+ * The remark this person makes now, if any: the highest priority that holds and has not been heard. One
+ * that may be said again (`once: false`) is new again on a later day: once anything has been heard from
+ * them today, it waits for tomorrow.
+ */
 export function remarkNow(s: GameState, ctx: Ctx, personId: string): Remark | null {
   const p = ctx.content.people[personId];
-  const heard = s.people[personId]?.heard ?? [];
+  const ps = s.people[personId];
+  const heard = ps?.heard ?? [];
   const scope = scopeOf(personId);
-  const ready = (p?.remarks ?? []).filter((r) => (!r.once || !heard.includes(`remark:${r.id}`)) && whenHolds(r.when, s, ctx, scope) && !(r.unless && whenHolds(r.unless, s, ctx, scope)));
+  const again = !!p && !!ps?.lastTalkAt && dayAt(ctx, p.locationId, ps.lastTalkAt) !== dayAt(ctx, p.locationId, ctx.now);
+  const fresh = (r: Remark) => !heard.includes(`remark:${r.id}`) || (!r.once && again);
+  const ready = (p?.remarks ?? []).filter((r) => fresh(r) && whenHolds(r.when, s, ctx, scope) && !(r.unless && whenHolds(r.unless, s, ctx, scope)));
   return ready.sort((a, b) => b.priority - a.priority)[0] ?? null;
 }
 
@@ -137,42 +151,146 @@ export function topicsNow(s: GameState, ctx: Ctx, personId: string): Topic[] {
   return (ctx.content.people[personId]?.topics ?? []).filter((t) => whenHolds(t.when, s, ctx, scopeOf(personId)));
 }
 
+/** The errand this person has for you and has not yet put to you. */
+function offerWaiting(s: GameState, ctx: Ctx, personId: string): Quest | null {
+  const cur = currentQuest(s, ctx.content, personId, ctx);
+  return cur && !cur.save && !s.people[personId]?.heard.includes(`offer:${cur.quest.id}`) ? cur.quest : null;
+}
+
+/** An errand of theirs is ready to report: until it is, their line is the one that asks for it. */
+function waitingToHear(s: GameState, ctx: Ctx, personId: string): boolean {
+  const cur = currentQuest(s, ctx.content, personId, ctx);
+  return !!cur?.save && questReady(s, cur.quest);
+}
+
 /**
- * Opening a person, shop or market. Plays the first meeting, or else the best
- * remark that holds (one per visit), then the errand on offer if it has not
- * been heard. A fish handed over takes the visit's remark. `remarks: false`
- * after handing in an errand, within one visit.
+ * Their word of the day becomes their line (decisions entry 135): set the first time they are opened each
+ * local day once met, and granted as it is set, because it shows at once with its stamp. Not while an errand
+ * waits to be reported, when their line is the one that asks for it; it is set as the errand is reported.
  */
-export function talk(s: GameState, ctx: Ctx, personId: string, opts: { remarks?: boolean } = {}): GameEvent[] {
+function setDaily(s: GameState, ctx: Ctx, personId: string): void {
+  const p = ctx.content.people[personId];
+  const ps = s.people[personId];
+  if (!p?.daily || !ps?.heard.includes('meet') || waitingToHear(s, ctx, personId)) return;
+  if (ps.daily?.day === dayAt(ctx, p.locationId, ctx.now)) return;
+  const w = dailyWord(s, ctx, personId, p.daily);
+  if (!w) return;
+  ps.daily = { day: w.day, line: sceneText(w.beats) };
+  grantBeats(s, ctx, w.beats);
+}
+
+/**
+ * Opening a person, shop, market or museum. Only a first meeting plays by itself, followed by the errand
+ * they have for you if one is ready, because a town's introductions chain through first errands. A fish
+ * carried to them changes hands, and its scene plays. On every later visit nothing else plays: their word
+ * of the day becomes their line, and the rest waits for the player to choose it.
+ */
+export function opening(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
   const p: Person | undefined = ctx.content.people[personId];
   if (!p) return [];
   const ps = personSave(s, personId);
   const events: GameEvent[] = [];
   const met = ps.heard.includes('meet');
   if (!met) events.push(hear(s, ctx, personId, 'meet', p.meet));
-  else if (opts.remarks !== false) {
-    // The word of the day comes first, once a day; it is not kept with what they have said.
-    if (p.daily) {
-      const w = dailyWord(s, ctx, personId, p.daily);
-      if (w && ps.daily?.day !== w.day) {
-        ps.daily = { day: w.day, line: w.beats[0].say! };
-        grantBeats(s, ctx, w.beats);
-        events.push({ type: 'scene', scene: { personId, key: `daily:${w.day}`, beats: w.beats } });
-      }
-    }
-  }
-  const given = handovers(s, ctx, personId);
-  if (met && opts.remarks !== false && !given.length) {
-    const r = remarkNow(s, ctx, personId);
-    if (r) events.push(hear(s, ctx, personId, `remark:${r.id}`, r.scene));
-  }
-  events.push(...given);
-  const cur = currentQuest(s, ctx.content, personId, ctx);
-  if (cur && !cur.save && !ps.heard.includes(`offer:${cur.quest.id}`)) events.push(hear(s, ctx, personId, `offer:${cur.quest.id}`, cur.quest.offer));
-  // "Since we last talked" counts from now.
-  ps.lastTalkAt = ctx.now;
-  ps.talkHeld = snapshot(s, ctx, personId, 'talk');
+  events.push(...handovers(s, ctx, personId));
+  if (!met) {
+    const q = offerWaiting(s, ctx, personId);
+    if (q) events.push(hear(s, ctx, personId, `offer:${q.id}`, q.offer));
+  } else setDaily(s, ctx, personId);
   return events;
+}
+
+/** "Anything I can do?": the errand they have for you, told. The panel then shows it, to take or leave. */
+export function hearOffer(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
+  const q = offerWaiting(s, ctx, personId);
+  return q ? [hear(s, ctx, personId, `offer:${q.id}`, q.offer)] : [];
+}
+
+/** "What's new?": the best remark that holds and has not been heard. Asked again, the next, until none is left. */
+export function whatsNew(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
+  const r = remarkNow(s, ctx, personId);
+  return r ? [hear(s, ctx, personId, `remark:${r.id}`, r.scene)] : [];
+}
+
+/** "Report back": the errand's ending, and its reward. Their next errand does not follow on: it waits to be asked for. */
+export function reportBack(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
+  const cur = currentQuest(s, ctx.content, personId, ctx);
+  if (!cur?.save) return [];
+  const events = turnIn(s, ctx, cur.quest.id);
+  setDaily(s, ctx, personId);
+  return events;
+}
+
+/**
+ * The player closes a person, having opened them at `openedAt`. If anything was heard from them meanwhile,
+ * that was a talk: "since we last talked" counts from now. A shop opened only to trade is not a talk.
+ */
+export function parting(s: GameState, ctx: Ctx, personId: string, openedAt: number): void {
+  const ps = s.people[personId];
+  if (ps && ps.lastTalkAt >= openedAt) ps.talkHeld = snapshot(s, ctx, personId, 'talk');
+}
+
+/** What a person has for you that you have not heard (decisions entry 135): what lights the dot on their door, their portrait and their buttons. */
+export interface News {
+  /** Not met yet: the meeting plays as they are opened. */
+  meet: boolean;
+  /** An errand to hear: "Anything I can do?". */
+  offer: boolean;
+  /** An errand to report. */
+  report: boolean;
+  /** A remark waiting: "What's new?". */
+  remark: boolean;
+  /** Topics they can be asked about that have not been asked. */
+  topics: string[];
+}
+
+export function newsFor(s: GameState, ctx: Ctx, personId: string): News {
+  const heard = s.people[personId]?.heard ?? [];
+  return {
+    meet: !heard.includes('meet'),
+    offer: !!offerWaiting(s, ctx, personId),
+    report: waitingToHear(s, ctx, personId),
+    remark: !!remarkNow(s, ctx, personId),
+    topics: topicsNow(s, ctx, personId).filter((t) => !heard.includes(`topic:${t.id}`)).map((t) => t.id),
+  };
+}
+
+/** Is there anything new from this person? */
+export function hasNews(s: GameState, ctx: Ctx, personId: string): boolean {
+  const n = newsFor(s, ctx, personId);
+  return n.meet || n.offer || n.report || n.remark || n.topics.length > 0;
+}
+
+/**
+ * What a person says at the top of their panel: the line that asks for an errand ready to report, else
+ * their word of the day (with the stamp for the rumour it carries), else one of their idle lines.
+ */
+export function lineNow(s: GameState, ctx: Ctx, personId: string): { line: string; stamp: string | null } {
+  const p = ctx.content.people[personId];
+  if (waitingToHear(s, ctx, personId)) return { line: p.ready ?? 'Well? Tell me.', stamp: null };
+  const daily = s.people[personId]?.daily;
+  if (daily && daily.day === dayAt(ctx, p.locationId, ctx.now)) {
+    // The rumour is the guide's own words, said last: find it in the line to stamp it.
+    const r = Object.values(ctx.content.rumours).find((x) => daily.line.includes(x.text));
+    return { line: daily.line, stamp: r ? stampFor(s, ctx.content, { say: r.text, rumour: r.id }) : null };
+  }
+  // Idle lines that wait on something (decisions entry 134) join the others once it holds.
+  const idles = sayable(p.idle, s, ctx, scopeOf(personId));
+  return { line: idles[(Math.floor(s.lastSeen / 60_000) + personId.length) % idles.length], stamp: null };
+}
+
+/** The person a door in town opens onto: a person, the market, the museum, or the keeper of a shop. */
+export function whoIsAt(content: Content, h: Pick<Hotspot, 'kind' | 'ref'>): string | undefined {
+  if (h.kind === 'shop') return content.shops[h.ref ?? '']?.keeper;
+  if (h.kind === 'npc' || h.kind === 'market' || h.kind === 'museum') return h.ref && content.people[h.ref] ? h.ref : undefined;
+  return undefined;
+}
+
+/** The door this person is behind, if it is open: where it is and its hotspot. */
+export function doorOf(s: GameState, ctx: Ctx, personId: string): { locationId: string; hotspotId: string } | null {
+  const loc = ctx.content.locations[ctx.content.people[personId]?.locationId ?? ''];
+  const h = loc?.scene.hotspots.find((x) => whoIsAt(ctx.content, x) === personId && hotspotVisible(s, ctx, x));
+  return h ? { locationId: loc.id, hotspotId: h.id } : null;
 }
 
 /** Ask a person about a topic. The first time, the whole scene; after that, the short answer if there is one. */
@@ -181,7 +299,10 @@ export function ask(s: GameState, ctx: Ctx, personId: string, topicId: string): 
   if (!t) return [];
   const key = `topic:${t.id}`;
   const before = !!s.people[personId]?.heard.includes(key);
-  if (before && t.again) return [{ type: 'scene', scene: { personId, key: `again:${t.id}`, beats: [{ say: t.again }] } }];
+  if (before && t.again) {
+    personSave(s, personId).lastTalkAt = ctx.now;
+    return [{ type: 'scene', scene: { personId, key: `again:${t.id}`, beats: [{ say: t.again }] } }];
+  }
   const events: GameEvent[] = [hear(s, ctx, personId, key, t.scene)];
   if (!before && t.reward) events.push(...applyReward(s, ctx, t.reward, ctx.content.people[personId].name));
   // An errand that waits on this being asked.

@@ -7,6 +7,7 @@ import type { Content } from '../content/assemble';
 import { type Ctx, fishKinds, has, raftStatus } from './actions';
 import { nextLesson } from './lessons';
 import { sourceOf } from './sources';
+import { currentQuest, doorOf } from './talk';
 import { recipeView, craftCheck } from '../sim/world';
 import type { GameState } from './state';
 
@@ -48,7 +49,8 @@ export function stage(s: GameState, content: Content): number {
 export const STAGE_NAMES = ['Washed up', 'Toolmaker', 'Angler', 'Raft', 'Deckhand', 'Skipper', 'Voyager', 'Master'];
 
 /** After the island, the next thought comes from whoever you owe a visit. */
-function portGoal(s: GameState, content: Content): Goal | null {
+function portGoal(s: GameState, ctx: Ctx): Goal | null {
+  const { content } = ctx;
   const port = Object.values(content.locations).find((l) => l.kind === 'port' && l.regionId === content.locations[s.locationId]?.regionId)
     ?? Object.values(content.locations).find((l) => l.kind === 'port');
   if (!port) return null;
@@ -70,6 +72,10 @@ function portGoal(s: GameState, content: Content): Goal | null {
     // Each region says this in its own words (Region.townGoal); the validator makes sure every region with a port has them.
     return { text: content.regions[here]?.townGoal ?? 'A new town. Somebody here will know the water.', where: port.id, key: `town:${here}`, nudge: null };
   }
+  // Someone here has an errand not yet taken, and their door is open: ring it, an errand not yet heard first (decisions entry 135).
+  const asking = local.map((p) => ({ p, cur: currentQuest(s, content, p.id, ctx), door: doorOf(s, ctx, p.id) })).filter((x) => x.cur && !x.cur.save && x.door);
+  const next = asking.find((x) => !s.people[x.p.id]?.heard.includes(`offer:${x.cur!.quest.id}`)) ?? asking[0];
+  if (next) return { text: 'Someone in town may have another errand.', where: next.door!.locationId, hs: next.door!.hotspotId, key: 'errand', nudge: null };
   const open = local.some((p) => (content.questsByPerson[p.id] ?? []).some((q) => !s.quests[q.id]))
     || Object.values(content.questsByPerson).some((list) => list.some((q) => !s.quests[q.id]));
   return open ? { text: 'Someone in town may have another errand.', where: port.id, key: 'errand', nudge: null } : null;
@@ -77,7 +83,7 @@ function portGoal(s: GameState, content: Content): Goal | null {
 
 export function nextGoal(s: GameState, ctx: Ctx): Goal | null {
   const { content } = ctx;
-  if (s.flags.launched) return portGoal(s, content);
+  if (s.flags.launched) return portGoal(s, ctx);
   const caught = fishKinds(s, content);
   // The walkthrough says these itself; only someone who skipped it needs telling.
   const early = s.flags.tutDone ? 'now' : null;
