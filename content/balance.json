@@ -139,5 +139,124 @@
     "offSeasonMult": 0.05,
     "offPhaseMult": 0.05
   },
-  "creelLimit": 12
+  "creelLimit": 12,
+  "fly": {
+    "speciesId": "oncorhynchus-mykiss",
+    "pool": {
+      "lengthM": 22,
+      "nearBankM": -3.5,
+      "farBankM": 8.5,
+      "viewHalfM": 6,
+      "rodXM": 0.5,
+      "rodYM": 2.2,
+      "troutScale": 2.8
+    },
+    "lanes": {
+      "nearMps": 0.35,
+      "tongueMps": 0.9,
+      "farMps": 0.4,
+      "tongueFromM": 1.8,
+      "tongueToM": 4.8,
+      "seamM": 0.8
+    },
+    "cast": {
+      "reachM": 19,
+      "wobble": 0.06,
+      "slackM": 0.8,
+      "leaderM": 4.5
+    },
+    "drag": {
+      "build": 2.4,
+      "fullM": 0.4,
+      "skateMps": 0.5
+    },
+    "mend": {
+      "slackM": 0.9,
+      "maxSlackM": 1,
+      "toleranceM": 0.4,
+      "restS": 0.7,
+      "nudge": 0.5,
+      "twitchS": 0.4
+    },
+    "window": {
+      "lengthM": 1.6,
+      "halfWidthM": 0.55
+    },
+    "rise": {
+      "clean": 0.8,
+      "drag": 0.06,
+      "wrong": 0.1,
+      "refuse": 0.85,
+      "quietLook": 0.5
+    },
+    "strike": {
+      "pauseS": 0.5,
+      "windowS": 0.9
+    },
+    "spook": {
+      "flyM": 0.45,
+      "lineM": 0.35,
+      "awayS": 40
+    },
+    "hatch": {
+      "onS": 150,
+      "offS": 120
+    },
+    "rig": {
+      "power": 1.8,
+      "capacity": 1.3
+    },
+    "flies": [
+      {
+        "id": "olive-dun",
+        "name": "Olive dun",
+        "hatch": 1,
+        "quiet": 0.15,
+        "tint": {
+          "body": "#7d8a5a",
+          "accent": "#c9ccc4"
+        },
+        "size": 1
+      },
+      {
+        "id": "royal-wulff",
+        "name": "Royal Wulff",
+        "hatch": 0,
+        "quiet": 0.12,
+        "tint": {
+          "body": "#b8312f",
+          "accent": "#f4f1ea"
+        },
+        "size": 1.5
+      },
+      {
+        "id": "cicada",
+        "name": "Cicada",
+        "hatch": 0.05,
+        "quiet": 0.5,
+        "tint": {
+          "body": "#2b2f22",
+          "accent": "#d98b2b"
+        },
+        "size": 2.1
+      }
+    ],
+    "trout": [
+      {
+        "id": "near-seam",
+        "xM": 0.6,
+        "yM": 7.5
+      },
+      {
+        "id": "far-seam",
+        "xM": 6,
+        "yM": 11.5
+      },
+      {
+        "id": "head",
+        "xM": 2.6,
+        "yM": 15
+      }
+    ]
+  }
 }

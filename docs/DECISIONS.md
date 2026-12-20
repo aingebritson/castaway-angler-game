@@ -36,7 +36,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; making the promises pay, 137 and 138. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 and 138. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -996,6 +996,46 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - `errands.test.ts`: the word of the day as the line; its rumour granted and stamped; the word waiting for a report.
       - `museum.test.ts`.
 
+## The fly prototype (20 December 2026)
+
+136. **A toy page tests the fly before a region is built on it** (the brief is `docs/FLY-PROTOTYPE.md`, 11 December 2026). Every region's signature so far changes when or where you fish, or what a fish is worth, and none changes what the thumb does. The next region is likely to be New Zealand's South Island, with fly fishing as its signature, and 33 occurrences in built regions already favour a fly. So one question comes before any story: is drifting a dry fly with one thumb, on a phone, fun? The answer comes from a page outside the game, `fly.html`, linked from nowhere in it, which Andy plays over a few days. His notes go under "Fly prototype" in `docs/PLAYTEST-NOTES.md`. If it fails, the Great Barrier Reef, with tides as its signature, is the fallback, and only the toy is removed.
+    - **The page.** One pool, seen upstream from its tail, with three lanes of current: slow water on each side (0.35 and 0.4 m/s) and a fast tongue between (0.9 m/s), marked by foam lines. Three rainbow trout hold on stations: on the near seam, on the far seam across the tongue, and at the head of the pool. There are three flies: an olive dun that matches the hatch, a Royal Wulff, and a cicada. The hatch runs on a clock, 150 seconds on and 120 off. The trout borrow the rainbow trout's species record for their size and fight, and the fight is the game's, unchanged, on a light rig (`rig.power` 1.8, `capacity` 1.3).
+    - **The drift model** is `src/sim/drift.ts`, pure, written to carry into a real build.
+      - The line lies from the rod tip to the fly. Where it crosses water faster or slower than the fly's lane, slack drains in proportion to the difference (`drag.build`). Once it is gone the fly drags: it leaves its lane's line with a wake, and the river's hiss rises.
+      - A mend lays slack back (`mend.slackM`, up to `maxSlackM`). One that is too big, or too soon after the last, nudges the fly and makes it twitch, which counts as drag.
+      - Each trout takes only a fly in a small window upstream of its nose, in its lane (1.6 m long, 0.55 m each side). It never chases from afar, which keeps clear of the shadow-fish trouble fixed in entry 131.
+      - A clean drift with the right fly is taken 80% of the time, a dragging one 6%, and the wrong fly 10%. A fly not taken is refused 85% of the time, so the trout shows it looked. With no hatch, half as many trout come up to refuse, and the cicada is taken most (`flies[].quiet`).
+      - A fly landing within 0.45 m of a trout, or fly line within 0.35 m, spooks it for 40 seconds. The last 4.5 m, the leader, does not.
+      - The strike window opens 0.5 seconds after the take and stays open 0.9 seconds. Earlier pulls the fly away ("Too quick"), later misses ("Too late"), and a trout left alone spits the fly as the window closes.
+    - **Three simulated players** cast alike and differ only in mending (`npm run fly:sim`, 6,000 casts each, seed 1). Rises per ten casts:
+
+      | Hatch | Mends well | Sometimes | Never |
+      | --- | --- | --- | --- |
+      | On | 7.5 | 6.0 | 4.8 |
+      | Off | 4.3 | 3.4 | 2.8 |
+      | On its clock | 6.0 | 4.7 | 3.9 |
+
+      Skill matters, and the player who never mends still sees a rise every two or three casts, so the drift is not fiddly. On the light rig the game's fight bot lands 94% of trout; 6% run out of line, and about a third pull harder than the rig.
+    - **Changed from the brief's proposals,** after play and the numbers:
+      - Trout are drawn 2.8 times life size (`pool.troutScale`). At life size a trout 15 m off was a sliver on a phone. Spooking measures from the drawn body, so what looks too close is too close.
+      - The leader does not line a fish. Without it, casting above the near-seam trout from the tail lined it on most casts, and the simulated players spooked 2.7 fish per ten casts.
+      - One quick flick up mends whichever way the belly lies. A real angler mends against the belly, but one thumb should not have to read it.
+      - Dragging back during a drift picks the line up into the next cast, the slingshot again. A tap lifts the fly off.
+      - Slack stays automatic. Nothing in play has asked for hold-to-gather yet.
+      - The cast lands close to the marker (wobble 0.06). A landing error near the width of a trout's window made a good cast feel like luck.
+      - One pair of window sliders serves all three trout, and the pool pauses while the panel is open.
+    - **The tuning panel** opens from the gear at the top right. It has sliders for everything the brief names, plus spooking, the leader, the hatch's clock and the rig's power. It shows live counts per ten minutes, and "Copy numbers" copies the counts, what was changed and the whole block, to paste into a note.
+      - Its version line is the game's version, the date the toy last changed and the hash of the toy's built code. The date is set by hand in `src/toys/fly/main.ts`.
+      - It is not a build date. The service worker's cache name hashes the names of the built files, so a date compiled into the toy would change the cache on every push, and every phone would download the whole game again.
+      - Now the service worker changes only when the toy's code does: two builds with only a docs change between them give the same `sw.js`.
+      - The service worker precaches the toy's script (about 38 kB) with the game. `fly.html` itself is cached on its first visit.
+    - **Hard limits kept.**
+      - The page makes no `Store` and touches neither IndexedDB nor localStorage, so Andy's save is safe on the same origin. The tuning lives in memory and is gone when the page closes.
+      - Nothing in `src/scenes/`, `src/state/` or `src/ui/` changes. `npm run golden` is identical, and `content/` gains only the `fly` block in `balance.json`.
+      - `Balance` names `fly` as optional, since zod drops keys its schema does not name.
+      - `src/toys/` is a new layer (`docs/ARCHITECTURE.md`, section 1). `vite.config.ts` builds `fly.html` beside `index.html`.
+    - Tests: `drift.test.ts` (18: the lanes, drag, mends, a clean drift against a dragging one, the wrong fly, windows, spooking, lining and the leader, the strike, the light rig, the hatch, and the three simulated players).
+
 ## Making the promises pay (20 December 2026)
 
 137. **Crafting ends with the island; fish lose their price after a day; each town preserves its own way; each tackle shop sells a float and a sinker** (calls 1 to 4 of the plan `docs/PROMISES.md`, decided by Andy on 20 December 2026, "Go with all six"). Three notes from the v1 playtest of 10 December, moved here from `docs/PLAYTEST-NOTES.md`:
@@ -1112,6 +1152,7 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - Time of day (entry 132): `balance.legends.offPhaseMult`; `balance.legends` is now written out in `balance.json`.
 - Sight casting (entry 131): `balance.sight`: `landing`, `waiting`, `retrieve` (each `lengths`, `screen`, `keepLengths`, `chance`), `chaseSlackS`, `outpacedLengths`, `holdS`.
 - Talking is chosen (entry 135): no new content fields. `Remark.once: false` now means new again on a later day. Save: `people[id].daily.line` holds the whole word, and `lastTalkAt` is the last time anything was heard.
+- The fly prototype (entry 136): `balance.fly`, read only by `fly.html`: `speciesId`; `pool` (`lengthM`, `nearBankM`, `farBankM`, `viewHalfM`, `rodXM`, `rodYM`, `troutScale`); `lanes` (`nearMps`, `tongueMps`, `farMps`, `tongueFromM`, `tongueToM`, `seamM`); `cast` (`reachM`, `wobble`, `slackM`, `leaderM`); `drag` (`build`, `fullM`, `skateMps`); `mend` (`slackM`, `maxSlackM`, `toleranceM`, `restS`, `nudge`, `twitchS`); `window` (`lengthM`, `halfWidthM`); `rise` (`clean`, `drag`, `wrong`, `refuse`, `quietLook`); `strike` (`pauseS`, `windowS`); `spook` (`flyM`, `lineM`, `awayS`); `hatch` (`onS`, `offS`); `rig` (`power`, `capacity`); `flies` (id, name, `hatch`, `quiet`, `tint`, `size`); `trout` (id, `xM`, `yM`). Optional in `Balance`, as `FlyTuning`.
 - Making the promises pay (entry 137): `Hotspot.cure` (`name`, `made`, `about`, `sources`) with hotspot station `cure`, at most one per place; `balance.economy.freshness` (`freshHours`, `coolerHours`, `stepHours`, `stale`); `balance.smokehouse` (`slots`, `hours`). Save version 8: `KeptFish.freshFrom` and `KeptFish.curedAt`, `RackSlot.at`.
 - The finder's big mark (entry 138): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

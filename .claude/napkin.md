@@ -39,16 +39,19 @@
    Do instead: use `perl -pi -e` for word-boundary edits across files, or a short Python script that asserts each match is unique.
 
 ## Domain Behavior Guardrails
-1. **[2026-11-16] Toolchain is newer than most examples (Vite 8, Vitest 4, TS 7, Preact 11, zod 4)**
+1. **[2026-12-20] Anything that differs per build (a date, a commit) in bundled code changes the service worker on every push**
+   Do instead: the SW's cache name hashes the built file names, so a per-build value makes every phone download the whole game again. Stamp versions from the source (a date set by hand) or a chunk's own hash (`import.meta.url`), and check by building twice around a docs-only change and comparing `dist/sw.js`.
+
+2. **[2026-11-16] Toolchain is newer than most examples (Vite 8, Vitest 4, TS 7, Preact 11, zod 4)**
    Do instead: check the installed package's types before using an API from memory.
 
-2. **[2026-11-16] Preact 11 does not add `px` to numeric inline styles**
+3. **[2026-11-16] Preact 11 does not add `px` to numeric inline styles**
    Do instead: write `style={{ width: '48px' }}` or a template string, never a bare number (0 and unitless props excepted).
-3. **[2026-11-16] suncalc v2 has named exports and nullable sun times**
+4. **[2026-11-16] suncalc v2 has named exports and nullable sun times**
    Do instead: `import { getTimes } from 'suncalc'` and handle `times.sunrise === null`.
-4. **[2026-11-16] tsx resolves `foo.node` as a native addon**
+5. **[2026-11-16] tsx resolves `foo.node` as a native addon**
    Do instead: never name a TypeScript module `*.node.ts`; use `loadNode.ts`.
-5. **[2026-12-05] The guide's strips cannot say "at the Cut at night"; only `obs` can**
+6. **[2026-12-05] The guide's strips cannot say "at the Cut at night"; only `obs` can**
    Do instead: any new way to catch, lose or see an animal calls `noteObs` (`src/state/known.ts`) with place, phase, month and bait, as well as writing the strips.
 
 ## User Directives
