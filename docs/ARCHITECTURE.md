@@ -51,7 +51,7 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | `camp.ts` | Pickups (a bottle opens, a crate breaks), gathering, bottles and pages, crafting, cleaning and smoking, traps, the raft |
 | `errands.ts` | Errand progress (`on*Quests`), with one matcher for a fish against a catch errand, landed or kept (`catchMatches`) |
 | `port.ts` | The market, shops, the orders board, and taking and handing in errands |
-| `talk.ts` | Conversations: first meetings, remarks, topics, errand scenes, letters |
+| `talk.ts` | Conversations: what plays as a person opens (a first meeting and the errand after it), what the player chooses to hear (errands, remarks, topics, reporting back), the dot rule (`newsFor`), their line, letters |
 | `legends.ts` | Legend stages, signs witnessed, hooked, lost and landed, the other castaway's list |
 | `museum.ts` | Donating and preserving, wings, the trophy wall, badges |
 | `lessons.ts` | Lessons: when one opens, what teaches it |

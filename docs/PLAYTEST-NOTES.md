@@ -8,12 +8,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ### v1 playtest, from a new game (10 December 2026, reached the Cayes)
 
-#### People and story
-
-- **Too much talk every time you open a shop.** In the Cayes, each visit to a shop plays 5 to 7 lines, which is a lot when you only want to sell fish. It also lets lines get out of order (Delphine above). It feels like an info-dump and makes the story less fun. Andy suggests RPG-style dialogue: you choose to talk to someone, and what about. Open to other ideas.
-  *Cause:* opening a person or a shop runs `talk` (`src/state/talk.ts`), which plays in turn the daily word (once a day), anything handed over, the best remark that holds, and the errand on offer. That can be three or four scenes of 3 to 8 beats before the shop shows. This is the second time the Cayes have felt like too much at once: decisions entry 86 fixed the first.
-  *Ideas:* a shop opens straight to its shop, with the person's portrait and a "Talk" button. Talking opens a menu: the errand, "What's new?" (the remarks), and the topics, which already work as things to ask about. Only a first meeting, and perhaps a handover, plays by itself. A marker on the portrait shows when something new is waiting. This also helps the pacing problem: remarks wait to be asked for, so they can't stack up. This is story-shaped work, so it needs Andy's calls before it is built.
-
 #### Crafting and the economy
 
 - **Crafting is half-built after the island.** You craft on the island, and then it stops. You keep netting planks, shells and driftwood that have no use except selling. You can only craft on the island, so making anything means going back. Maybe a cleaner cut: crafting belongs to the island, and that part of the game ends when you leave.

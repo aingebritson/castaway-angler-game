@@ -1,5 +1,7 @@
 # Talking: choosing to talk
 
+*Finished, 20 December 2026: built as decisions entry 135. Kept for the record; do not work from it.*
+
 **Status:** decided, 19 December 2026. Andy took all six recommendations ("Go with all six"); they are listed at the end. Nothing is built yet. A build session works from this file, and when the work is done it moves the file to `docs/archive/`.
 
 ## The problem

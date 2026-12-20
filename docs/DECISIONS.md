@@ -27,6 +27,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 75 | 87, 121, 126 | Painted art in place of the placeholders and the map; one placeholder for every place |
 | 79 | 80, 82 | The rarity target is the species quota |
 | 86 | 88, 126, 134 | Porto Mariuá introduces itself the same way; hotspot conditions are the one condition language; an errand scene as a door opens introduces too |
+| 93 | 135 | Opening a person plays only a first meeting and the errand after it; remarks, later errands and the ending's follow-on wait to be chosen; the word of the day is the line, not a card |
 | 101 | 107, 110 | The list has a fourth line, Alaska's |
 | 129 | 134 | Every kind of line, not only those that wait, names a townsperson only once met; a line in a list may wait |
 | 105 | 109 | What the castaway wants after the river is settled |
@@ -967,6 +968,33 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Saves.** No saved field changes. The fixtures are all island saves and hold no town errands. So the test builds a save that took each of the ten errands before it waited, and hands it in. `saves.test.ts` also checks that every fixture keeps the errands it holds.
     - Tests: `names-before-meetings.test.ts` (lines that wait, in each kind of list; the content check; the ten errands; Marlys's door), `writing.test.ts` (a name planted in each new kind of line, and each piece of evidence above) and `saves.test.ts`. `npm run golden`, `npm run pace` and `npm run sim` are unchanged (sim at the Town Pier, the river channel, the Spit and Kachemak Bay).
 
+135. **Talking is chosen** (playtest note, 10 December 2026; the plan, decided by Andy on 19 December, is `docs/archive/TALK-REDESIGN.md`). Every visit to a shop in the Cayes played 5 to 7 lines before the shop showed: the word of the day once a day, anything handed over, the best remark that held, and the errand on offer. Each of the 15 people has 13 to 22 one-time remarks, 240 in all, so one was almost always waiting, and every trade cost a card. Andy found it an info-dump that made the story less fun, and suggested choosing whom to talk to, and what about. None of the 240 remarks carries a rumour or a clue or rewards anything, so making them optional loses words, never progress. Andy took all six of the plan's recommendations. This changes entry 93's first rule in part.
+    - **What plays by itself:** a first meeting, then the errand that person has for you straight after it, if one is ready. A town's introductions chain through first errands (Alvarez's sends you to the market, Raimundo's to Socorro's), so a new town keeps moving. A fish carried to someone still changes hands as their door opens, with its scene. Nothing else plays as a person, shop, market or museum opens (`opening` in `state/talk.ts`).
+    - **The buttons** (`PersonBlock` in `ui/port.tsx`):
+      - "Anything I can do?" shows while an errand waits to be heard. It plays the offer, and the errand's title and "I will do it" follow (`hearOffer`).
+      - "What's new?" plays the best remark waiting, as many times as remarks wait, and goes dark when none is left (`whatsNew`).
+      - "Ask about" and "Said before" are as they were.
+      - "Report back" plays the ending, and the next errand lights up and waits rather than following on, because the ending and the next offer together ran to about six lines (`reportBack`).
+      - The words are plain interface text, the same for everyone, and the writing lint does not read them.
+    - **The dot.** A coral dot marks something not yet heard, on the button, on the portrait and on the person's door in the town scene. It lights for an errand to hear or to report, a remark waiting and a topic not yet asked, as Andy chose. It also lights for a person not yet met, whose door would otherwise show nothing while their meeting waits behind it. The rule is one pure function, `newsFor` (and `hasNews`) in `state/talk.ts`, which the UI only reads. The map's region pin could use it later.
+    - **The word of the day** is no longer a card. It was already the person's line all day, and now it is only that.
+      - The saved line holds the whole word, so a rumour it carries is read in the line, stamped under it and granted as the line is set. The stamp is found by the rumour's own words in the line (`lineNow`).
+      - It is set the first time the person is opened each local day once met, as before.
+      - While an errand of theirs waits to be reported, their line asks for it (`Person.ready`) and the word waits. It is set as the errand is reported, so a rumour is never granted where it cannot be seen.
+    - **The town goal** "Someone in town may have another errand." rings the door of the person with an errand not yet taken, one not yet heard first, rather than pointing at the port. It points at the port only when every errand left waits on something.
+    - **A talk is chosen too.**
+      - `lastTalkAt` is now when the player last heard anything from the person, rather than when they opened them.
+      - "Since we last talked" (`talkHeld`) is noted as the player closes a person they heard something from (`parting`). A shop opened only to trade is not a talk.
+      - It is noted at the close rather than at each line heard. Otherwise asking one "since" topic would spend another waiting beside it: Reyes's "Your permit" and "Your bonefish" can both be waiting.
+      - Before, the note was taken on every opening, after the scenes, so the four topics that wait on "since" were spent before they could show: Marisol's "Your snook", Tobias's "Your tarpon" and Reyes's two. A probe on the old code confirmed it for "Your bonefish". They can be asked now.
+    - **A remark said again.** `once: false` meant "every visit while it holds". With no visits playing remarks, it is new again on a later day: once anything has been heard from the person that day, it waits for the next. Only Augie's Wednesday remark uses it.
+    - **Saves.** No field changes shape and no `heard` key changes, so there is no migration and no version bump. `lastTalkAt` keeps its timestamp. A word of the day saved by an older build holds only its first line, and shows as it is until the next day.
+    - **Unchanged:** first meetings keep their order, so `met` and the introductions in entries 86, 88 and 134 work as before. Letters arrive as before. The island has no people, so its pacing does not move, and `npm run golden` is identical.
+    - Tests:
+      - `talk.test.ts`: a meeting and the first errand; a first errand that waits; nothing plays after the meeting; "What's new?" drains best first; a remark said again; the next errand waits after "Report back"; a talk ends as the player closes; the dot rule; the doors; the town goal.
+      - `errands.test.ts`: the word of the day as the line; its rumour granted and stamped; the word waiting for a report.
+      - `museum.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1001,4 +1029,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - Names before meetings, in any line (entry 134): a line in a person's `idle` or `daily.rumour`, a companion's `lines`, or a legend's `story.lost`, `kept`, `released` and `again` may be `{ say, when }`, said only while `when` holds.
 - Time of day (entry 132): `balance.legends.offPhaseMult`; `balance.legends` is now written out in `balance.json`.
 - Sight casting (entry 131): `balance.sight`: `landing`, `waiting`, `retrieve` (each `lengths`, `screen`, `keepLengths`, `chance`), `chaseSlackS`, `outpacedLengths`, `holdS`.
+- Talking is chosen (entry 135): no new content fields. `Remark.once: false` now means new again on a later day. Save: `people[id].daily.line` holds the whole word, and `lastTalkAt` is the last time anything was heard.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.
