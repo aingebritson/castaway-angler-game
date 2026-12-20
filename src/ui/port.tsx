@@ -107,6 +107,7 @@ function Market({ personId, onClose }: { personId: string; onClose(): void }) {
   const fish = [...s.creel, ...s.larder];
   const total = fish.reduce((t, f) => t + fishPrice(c, f), 0);
   const goods = sellable(s, c);
+  const keeper = personId ? c.people[personId]?.name : undefined;
   return (
     <Sheet title="Fish market" sub={`◉ ${s.coins} coins`} onClose={onClose} tall
       tabs={<><Tab on={tab === 'fish'} onClick={() => setTab('fish')}>Fish {fish.length}</Tab><Tab on={tab === 'goods'} onClick={() => setTab('goods')}>Goods {goods.length}</Tab></>}>
@@ -133,7 +134,8 @@ function Market({ personId, onClose }: { personId: string; onClose(): void }) {
       )}
       {tab === 'goods' && (
         <>
-          {!goods.length && <p class="quote muted">Nothing Delphine wants.</p>}
+          {/* Each market names its own keeper; a market can stand with none. */}
+          {!goods.length && <p class="quote muted">{keeper ? `Nothing ${keeper} wants.` : 'Nothing anyone here wants.'}</p>}
           {goods.map((id) => {
             const it = c.items[id];
             return (
