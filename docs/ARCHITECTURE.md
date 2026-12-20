@@ -46,7 +46,7 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | --- | --- |
 | `actions.ts` | Nothing of its own: it re-exports the five below, so the UI, the scenes and other modules import reducers from one place |
 | `core.ts` | What every reducer shares: `Ctx`, `GameEvent`, `Reveal`, the clock and dice, the bag, the log, the rig and equipment, travel, the journal's pins and notes |
-| `conditions.ts` | The one condition language: `holds()`, `whenHolds()`, `hotspotVisible()` and `worldAt()` (section 5) |
+| `conditions.ts` | The one condition language: `holds()`, `whenHolds()`, `hotspotVisible()` and `worldAt()` (section 5), and `sayable()`, the lines of a list that can be said now |
 | `catching.ts` | The catch pipeline: cast, bite, land, lose, taken, junk, sightings and refusals, then keep, release or cut for bait |
 | `camp.ts` | Pickups (a bottle opens, a crate breaks), gathering, bottles and pages, crafting, cleaning and smoking, traps, the raft |
 | `errands.ts` | Errand progress (`on*Quests`), with one matcher for a fish against a catch errand, landed or kept (`catchMatches`) |
@@ -83,7 +83,7 @@ Content says "only when" in one language, `Cond` in `schema.ts`, judged by `hold
 - **The world's part** (`WorldCond`): phase, month, water, moon, date, weekday, hours. The simulation judges these alone, with no player (`worldHolds` and `whenWorld` in `sim/events.ts`), so zones, water events, takers, a legend's signs and a catch errand's `when` take only these.
 - **The player's part**: stats, counts, held, kinds, at, hookless, day, pages, know, flag, quest, met, caught, clue, visited, away, carrying, letter, legend, recipe, boat. With `not`, and `since` (a talk or a visit) for what people say.
 
-The world's part is judged where the player is, or, for an unlock, at the place it opens (`Scope` in `conditions.ts`). A `when` is groups: any one group, all holding. Lessons, thoughts, remarks, topics, letters, companions, errands' `when`, a legend's sign's `after`, hotspots (`Hotspot.when`) and the unlocks of regions, places and zones all use it. `assembleContent` checks every id a condition names.
+The world's part is judged where the player is, or, for an unlock, at the place it opens (`Scope` in `conditions.ts`). A `when` is groups: any one group, all holding. Lessons, thoughts, remarks, topics, letters, companions, errands' `when`, a legend's sign's `after`, hotspots (`Hotspot.when`), the unlocks of regions, places and zones, and a line in a list that waits (`{ say, when }`, decisions entry 134) all use it. `assembleContent` checks every id a condition names.
 
 Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `catchMatches` in `state/errands.ts` checks one against them (section 9, item 2).
 

@@ -14,6 +14,7 @@ import { countsFor } from '../sim/runs';
 import { waterLevel } from '../sim/water';
 import { dailySeed } from '../sim/world';
 import { type Ctx, sunAt } from './actions';
+import { sayable } from './conditions';
 import type { GameState } from './state';
 
 /** Moon words, by moon index (0 new, 4 full). */
@@ -89,7 +90,7 @@ export function dailyWord(s: GameState, ctx: Ctx, personId: string, daily: Daily
   if (rng.next() < 1 / daily.rumourEvery) {
     const id = freshRumour(s, ctx.content, loc.regionId, rng);
     // His opening, then the rumour as the guide has it, stamped as it is said.
-    if (id) beats.push({ say: pick(rng, daily.rumour) }, { say: ctx.content.rumours[id].text, rumour: id });
+    if (id) beats.push({ say: pick(rng, sayable(daily.rumour, s, ctx, { personId })) }, { say: ctx.content.rumours[id].text, rumour: id });
   }
   return { day, beats };
 }

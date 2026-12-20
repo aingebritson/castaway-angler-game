@@ -498,6 +498,14 @@
       "grade": "trophy"
     },
     "progressText": "Catch a trophy-grade fish",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "delphine"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Now that’s a fish. Measure twice, tell once, and the record keep itself."
@@ -648,6 +656,14 @@
       ]
     },
     "progressText": "Fish caught at the Cut around a new or full moon",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "tobias"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Three on a big tide, and did you feel the skiff swing when the water turned? Everybody does, the first time."
@@ -1014,6 +1030,22 @@
       "minCm": 60
     },
     "progressText": "Lose a fish of 60 cm or more off the Town Pier",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "marisol"
+        },
+        {
+          "type": "met",
+          "person": "tobias"
+        },
+        {
+          "type": "met",
+          "person": "reyes"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Eh-heh! Four people came by this morning to tell me about your fish, and it was a different fish every time, and one had it pulling down the pier."
@@ -1231,6 +1263,14 @@
       "with": "raimundo"
     },
     "progressText": "Catch two fish at the rapids, with Raimundo aboard",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "bene"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "We didn’t go over. I’m very calm about it, look at me, very calm."
@@ -1541,6 +1581,14 @@
       "kinds": 3
     },
     "progressText": "Bring Bené four fish of three kinds for Sunday lunch",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "socorro"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Look at that table. Quinhapira hot enough to make Raimundo cry, beiju, three kinds of fish, and nobody sitting still."
@@ -1586,6 +1634,14 @@
       "count": 2
     },
     "progressText": "Bring Bené two speckled peacock bass for the children",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "joelma"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "My father liked tucunaré best of all, and fished for it at midday, when nobody sensible goes out."
@@ -1833,6 +1889,14 @@
       "coins": 400
     },
     "progressText": "Put 400 reais toward the association’s ice machine",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "socorro"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Thank you. I’ll write it in the book, and Socorro reads the book, so she’ll know it was you."
@@ -1872,6 +1936,14 @@
       "regionId": "rio-negro"
     },
     "progressText": "Bring three pieces of rubbish out of the river",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "joelma"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Three. You brought it out."
@@ -2446,6 +2518,14 @@
       ]
     },
     "progressText": "A halibut on herring and another on octopus",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "marlys"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Both. Then it’s a draw, and a draw means she buys, because that’s what we agreed in 1986."
@@ -3101,6 +3181,14 @@
       ]
     },
     "progressText": "Twenty kilos of kept sockeye and halibut, for Rodel’s box home",
+    "when": [
+      [
+        {
+          "type": "met",
+          "person": "kit"
+        }
+      ]
+    ],
     "done": [
       {
         "say": "Twenty kilos. That’s the box."

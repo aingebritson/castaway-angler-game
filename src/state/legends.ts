@@ -13,7 +13,7 @@ import { LEGEND_STAGES, type LegendStage, type Legendary } from '../content/sche
 import { type FishBite, formatLength, legendDimensionHolds } from '../sim/catch';
 import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, questMet, runningQuests, takenFish } from './actions';
 import type { GameState, LegendSave } from './state';
-import { whenHolds } from './conditions';
+import { sayable, whenHolds } from './conditions';
 
 export function legendRec(s: GameState, id: string): LegendSave {
   s.legends ??= {};
@@ -192,7 +192,7 @@ export function legendLost(s: GameState, ctx: Ctx, legendId: string): GameEvent[
   r.lost++;
   checkListGoals(s, ctx);
   const story = leg.story?.lost;
-  const lines = story ? story[Math.min(r.lost, story.length) - 1] : [`${leg.name}. I had him on, and then I did not. He is still out there.`];
+  const lines = story ? sayable(story[Math.min(r.lost, story.length) - 1], s, ctx) : [`${leg.name}. I had him on, and then I did not. He is still out there.`];
   log(s, ctx, 'clue', lines.join(' '), { speciesId: leg.speciesId });
   return [{ type: 'thought', lines }];
 }
@@ -216,7 +216,7 @@ export function keepLegend(s: GameState, ctx: Ctx, rv: Reveal): GameEvent[] {
   legendRec(s, id).fate = 'kept';
   countEvent(s, `kept:${id}`);
   countEvent(s, 'kept');
-  const lines = leg.story?.kept ?? [`${leg.name} goes on the wall.`];
+  const lines = leg.story?.kept ? sayable(leg.story.kept, s, ctx) : [`${leg.name} goes on the wall.`];
   log(s, ctx, 'thought', lines.join(' '), { speciesId: leg.speciesId });
   return [{ type: 'sfx', id: 'keep' }, { type: 'thought', lines }];
 }
@@ -230,7 +230,8 @@ export function releaseLegend(s: GameState, ctx: Ctx, rv: Reveal): GameEvent[] {
   r.fate = 'released';
   entry(s, leg.speciesId).released++;
   countEvent(s, `released:${id}`);
-  const lines = (r.landed > 1 ? leg.story?.again : leg.story?.released) ?? [`${leg.name} goes back.`];
+  const story = r.landed > 1 ? leg.story?.again : leg.story?.released;
+  const lines = story ? sayable(story, s, ctx) : [`${leg.name} goes back.`];
   log(s, ctx, 'thought', lines.join(' '), { speciesId: leg.speciesId });
   return [{ type: 'sfx', id: 'release' }, { type: 'thought', lines }];
 }

@@ -26,8 +26,9 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 72 | 127 | The sloop opens the Drop, an offshore place of its own |
 | 75 | 87, 121, 126 | Painted art in place of the placeholders and the map; one placeholder for every place |
 | 79 | 80, 82 | The rarity target is the species quota |
-| 86 | 88, 126 | Porto Mariuá introduces itself the same way; hotspot conditions are the one condition language |
+| 86 | 88, 126, 134 | Porto Mariuá introduces itself the same way; hotspot conditions are the one condition language; an errand scene as a door opens introduces too |
 | 101 | 107, 110 | The list has a fourth line, Alaska's |
+| 129 | 134 | Every kind of line, not only those that wait, names a townsperson only once met; a line in a list may wait |
 | 105 | 109 | What the castaway wants after the river is settled |
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
 
@@ -900,7 +901,7 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - Tobias's letters wait until the player has met Delphine, who writes them for him. "The board" thought waits for her too.
       - Leaving the river ("a ticket north") waits for Bené, and the Hatch Cover's loss thought for Augie.
       - The Rio wing's letter, with its payment, is not held back, because the curator's own door waits on Tobias.
-    - **Not covered.** Meetings, errand scenes, idle and daily lines, shop notes and companions' bubbles cannot wait on a condition of their own, or introduce people on purpose ("Marisol sells a monofilament line on Front Street"). They keep the old rule: anyone in a town reached. So does what the castaway says after a legend (his story, his signs), which cannot wait either. The Hatch Cover's story names Augie and Marlys; Old Gold's names Raimundo and Bené. Those are left to the writing review.
+    - **Not covered** (covered since by entry 134). Meetings, errand scenes, idle and daily lines, shop notes and companions' bubbles cannot wait on a condition of their own, or introduce people on purpose ("Marisol sells a monofilament line on Front Street"). They keep the old rule: anyone in a town reached. So does what the castaway says after a legend (his story, his signs), which cannot wait either. The Hatch Cover's story names Augie and Marlys; Old Gold's names Raimundo and Bené. Those are left to the writing review.
     - Tests: `conditions.test.ts` and `writing.test.ts`. Four tests that played a town without meeting anyone now meet the people their lines name. `npm run golden`, `npm run sim` and `npm run pace` are unchanged.
 
 130. **A water event's first words wait for a quiet line, and stay up to be read** (playtest note, 10 December 2026). The castaway's first words on a kind of water event were a toast the moment it showed, often mid-fight, and every toast lasted 3.6 seconds, whatever its length. The first words run up to 168 characters.
@@ -935,6 +936,36 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - `npm run sim`: the new line in every lure run. The Kenai's middle and upper reaches start further out, so their fights start further out and their retrieves last longer: bead 136 and 132 catches an hour became 138 and 143, fly 129 and 124 became 135 and 134, and spoon 117 and 118 became 121 and 130. At the Spit, the Fishing Hole's and the beach's fights start further out too, at 134 and 227 an hour where they were 136 and 228. Other places are unchanged but for the new line.
     - `npm run golden`: only the alaska run, at the Spit, changes. Its bot fished the beach before and after, and landed the same 121 fish in the same order and sizes, each a second or two later. Its drawing changes with the Spit's bands: the zone tags, and the harbour floats' cruisers, which now keep to their narrower band in the Fishing Hole's season. `npm run pace` is unchanged.
 
+134. **Nobody is named before they are met, in any line** (following entry 129). Entry 129 held remarks, topics, letters and thoughts to who the player has met. Everything else was left to the writing review: meetings, idle lines, the daily word, errand scenes, shop notes, companions' bubbles, and a legend's signs, card and story. All of it is held now. Read with all the evidence below, 39 lines named someone of their own town whom the player might not have met yet (51 counting Raimundo's bubbles at each of his five places): 11 in errand scenes, 2 meetings, 5 idle and daily lines, a shop note, 7 bubbles and 13 thoughts after a legend. Delphine's fourth errand was the clearest: "Marisol wants the line test, and Tobias says it's the biggest he's seen since sixty-eight. Reyes wants to know if it had a tag."
+    - **A line in a list may wait** (engine work). A list line can be `{ say, when }`, said only while `when` holds (`sayable` in `state/conditions.ts`). This covers idle lines, a daily word's rumour openers, a companion's bubbles, and the thoughts of a legend's story: after each loss, and after he is kept, let go or landed again. The validator checks the conditions and keeps one plain line in each list, so there is always something to say. The exception is a companion's cue: with nothing it can say, the companion's next cue speaks instead.
+    - **What the lint now counts as a meeting**, besides entry 129's list:
+      - **An errand's place in its chain:** the errands before it are done, and whatever it waited on held.
+      - **A scene that plays as someone's door opens:** the next errand's offer, as one is handed in, or the done scene of the errand that opens the door. Alvarez's second errand introduces Marisol this way, and Tobias's third introduces the curator.
+      - **A legend's own water:** whatever opens it has happened. The patch reef needs a boat, and only Alvarez sells boats for the Cayes. The river's lagoon needs a canoe, and only Raimundo sells those.
+      - **A shop's note** on stock kept off the shelf until a flag is set: whoever gives the flag. Tobias does, for the big-game gear.
+      - **A legend's lore** on his landing card, printed above the card's own words: it introduces whoever it names. The thoughts after the card are the castaway's, and wait instead.
+    - **No longer counted:** a done scene naming someone in passing. A scene's own names counted as heard before it played, so an errand's done scene could name anyone. Now it knows its offer's names, and whatever the errand guarantees.
+    - **The fixes,** by conditions in all but two places:
+      - **Ten errands wait** until whoever they name has been met (`met` on `Quest.when`):
+        - Port Esperanza: Delphine's fourth (Marisol, Tobias and Reyes), Tobias's third (Delphine) and Reyes's second (Tobias).
+        - Porto Mariuá: Bené's second (Socorro) and third (Joelma), Luísa's third (Socorro), Raimundo's fifth (Bené) and Socorro's first (Joelma).
+        - Homer: Augie's second (Marlys) and Rodel's third (Kit).
+        - None is held back once taken: `currentQuest` judges `when` only before then.
+      - **Marlys's door** opens once Augie's first errand is taken, or once she has been met. Taking Kit's first errand used to open it as well, and she greets the player with "You're with Augie?".
+      - **25 lines wait on `met`,** 37 entries counting Raimundo's five places:
+        - Idle lines: Delphine's on Marisol, Augie's on Marlys and Rodel's on Augie.
+        - Rumour openers: Tobias's on Delphine and Raimundo's on Bené.
+        - Bubbles: Raimundo's on Joelma, Bené and Luísa, and Augie's on Kit and Marlys.
+        - Thoughts after a legend: the Customs Man (2), Old Gold, the Neighbour, the Dentist, the Hatch Cover (4), the Ghost (3) and the Senator.
+        - Four of those thoughts were a sentence about the fish followed by one about a person. Each is now two lines, and only the second waits. The four are Old Gold's "The lagoon mouth is only a fallen tree now.", the Hatch Cover's "The fourth line has my pencil under it." and "She sank to the ledge again.", and the Ghost's "He went back down.".
+      - **Two lines are reworded,** where nothing can wait:
+        - Delphine's first words: "So you're the raft! Alvarez told Front Street, Front Street told somebody's sister, the sister told me this morning, and here you are already, smaller than I heard." They were "Alvarez told Marisol, Marisol told her sister, her sister told me this morning…". Her market can open before the tackle shop.
+        - Alvarez's note on the sloop, which shows from the first visit to the boatyard: "…The market disagrees, but the market disagrees with everybody." It was "Delphine disagrees, but Delphine disagrees with everybody."
+    - **In play,** these errands, Marlys and the lines above come later for a player who has not yet met the person named, and no sooner for anyone. Delphine's last errand now comes once Reyes has been met, and Reyes's door waits on Alvarez's third errand. Tobias's third errand, which opens the museum, waits for Delphine.
+    - **What the lint cannot check:** whether a line that introduces someone says who they are, and what a line implies about a meeting ("Bené said something about a long life"). Both stay with the writing review. So does a legend's lore, which is the narrator's.
+    - **Saves.** No saved field changes. The fixtures are all island saves and hold no town errands. So the test builds a save that took each of the ten errands before it waited, and hands it in. `saves.test.ts` also checks that every fixture keeps the errands it holds.
+    - Tests: `names-before-meetings.test.ts` (lines that wait, in each kind of list; the content check; the ten errands; Marlys's door), `writing.test.ts` (a name planted in each new kind of line, and each piece of evidence above) and `saves.test.ts`. `npm run golden`, `npm run pace` and `npm run sim` are unchanged (sim at the Town Pier, the river channel, the Spit and Kachemak Bay).
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -966,6 +997,7 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The refactors (entry 126): one condition language, `Cond`. `Hotspot.when` (groups) replaces `showIf` and `hideIf`; `unlock` on regions, places and zones is `Cond[]`; new kinds `not`, `recipe` and `boat`, and `carrying.why`. The sources of occurrences, water events, takers and runs, `SourceRef.url`, `accessed` and `supports`, and `Species.visualNotes` are optional to the schema and required by the content check. Removed: `scene.painter`, `Occurrence.conditions`, the hotspot strings and the unlock kinds `lesson`, `item` and `chart`.
 - The Drop (entry 127): no new content fields. Flag `wing-again:<region>` (a finished wing finished again); save version 7.
 - Names before meetings (entry 129): condition `met` { person }, the player has met this person.
+- Names before meetings, in any line (entry 134): a line in a person's `idle` or `daily.rumour`, a companion's `lines`, or a legend's `story.lost`, `kept`, `released` and `again` may be `{ say, when }`, said only while `when` holds.
 - Time of day (entry 132): `balance.legends.offPhaseMult`; `balance.legends` is now written out in `balance.json`.
 - Sight casting (entry 131): `balance.sight`: `landing`, `waiting`, `retrieve` (each `lengths`, `screen`, `keepLengths`, `chance`), `chaseSlackS`, `outpacedLengths`, `holdS`.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

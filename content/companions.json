@@ -217,7 +217,17 @@
         "He’ll tell all his friends about that one."
       ],
       "land": [
-        "Who taught you? Don’t say Joelma.",
+        {
+          "say": "Who taught you? Don’t say Joelma.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "Into the canoe. Mind my coffee.",
         "Pois é, a fish! Rádio Raimundo will hear of this."
       ],
@@ -230,7 +240,17 @@
         "Good fish. Tonight, at the bar, it’ll be bigger."
       ],
       "land:trophy": [
-        "My heart, Belize! Joelma will want a photograph.",
+        {
+          "say": "My heart, Belize! Joelma will want a photograph.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "That one goes on Rádio Raimundo tomorrow, first thing."
       ],
       "land:serrasalmus-rhombeus": [
@@ -240,7 +260,17 @@
         "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
       ],
       "land:semaprochilodus-insignis": [
-        "Jaraqui! Bené will be pleased; Bené is always pleased."
+        {
+          "say": "Jaraqui! Bené will be pleased; Bené is always pleased.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "lost": [
         "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
@@ -287,7 +317,17 @@
         "He’ll tell all his friends about that one."
       ],
       "land": [
-        "Who taught you? Don’t say Joelma.",
+        {
+          "say": "Who taught you? Don’t say Joelma.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "Into the canoe. Mind my coffee.",
         "Pois é, a fish! Rádio Raimundo will hear of this."
       ],
@@ -300,7 +340,17 @@
         "Good fish. Tonight, at the bar, it’ll be bigger."
       ],
       "land:trophy": [
-        "My heart, Belize! Joelma will want a photograph.",
+        {
+          "say": "My heart, Belize! Joelma will want a photograph.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "That one goes on Rádio Raimundo tomorrow, first thing."
       ],
       "land:serrasalmus-rhombeus": [
@@ -310,7 +360,17 @@
         "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
       ],
       "land:semaprochilodus-insignis": [
-        "Jaraqui! Bené will be pleased; Bené is always pleased."
+        {
+          "say": "Jaraqui! Bené will be pleased; Bené is always pleased.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "lost": [
         "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
@@ -357,7 +417,17 @@
         "He’ll tell all his friends about that one."
       ],
       "land": [
-        "Who taught you? Don’t say Joelma.",
+        {
+          "say": "Who taught you? Don’t say Joelma.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "Into the canoe. Mind my coffee.",
         "Pois é, a fish! Rádio Raimundo will hear of this."
       ],
@@ -370,7 +440,17 @@
         "Good fish. Tonight, at the bar, it’ll be bigger."
       ],
       "land:trophy": [
-        "My heart, Belize! Joelma will want a photograph.",
+        {
+          "say": "My heart, Belize! Joelma will want a photograph.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "That one goes on Rádio Raimundo tomorrow, first thing."
       ],
       "land:serrasalmus-rhombeus": [
@@ -380,7 +460,17 @@
         "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
       ],
       "land:semaprochilodus-insignis": [
-        "Jaraqui! Bené will be pleased; Bené is always pleased."
+        {
+          "say": "Jaraqui! Bené will be pleased; Bené is always pleased.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "lost": [
         "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
@@ -394,7 +484,17 @@
         "Ali, ali, there, where it boiled! No, the other boil."
       ],
       "event:rollers": [
-        "Pirarucu, breathing. Count him; Luísa would want you to count him."
+        {
+          "say": "Pirarucu, breathing. Count him; Luísa would want you to count him.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "prado"
+              }
+            ]
+          ]
+        }
       ],
       "legend:old-gold": [
         "It’s him, Belize, the gold one! Hold on, hold on, I’ll pray, and I’m not very good at it!"
@@ -436,7 +536,17 @@
         "He’ll tell all his friends about that one."
       ],
       "land": [
-        "Who taught you? Don’t say Joelma.",
+        {
+          "say": "Who taught you? Don’t say Joelma.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "Into the canoe. Mind my coffee.",
         "Pois é, a fish! Rádio Raimundo will hear of this."
       ],
@@ -449,7 +559,17 @@
         "Good fish. Tonight, at the bar, it’ll be bigger."
       ],
       "land:trophy": [
-        "My heart, Belize! Joelma will want a photograph.",
+        {
+          "say": "My heart, Belize! Joelma will want a photograph.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "That one goes on Rádio Raimundo tomorrow, first thing."
       ],
       "land:serrasalmus-rhombeus": [
@@ -459,7 +579,17 @@
         "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
       ],
       "land:semaprochilodus-insignis": [
-        "Jaraqui! Bené will be pleased; Bené is always pleased."
+        {
+          "say": "Jaraqui! Bené will be pleased; Bené is always pleased.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "lost": [
         "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
@@ -473,7 +603,17 @@
         "Hear that? Fruit on the water, and something under it with its mouth open."
       ],
       "land:the-neighbour": [
-        "The Neighbour! Bené will cry, and then he’ll make me cry, and then we’ll eat."
+        {
+          "say": "The Neighbour! Bené will cry, and then he’ll make me cry, and then we’ll eat.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ]
     }
   },
@@ -506,7 +646,17 @@
         "He’ll tell all his friends about that one."
       ],
       "land": [
-        "Who taught you? Don’t say Joelma.",
+        {
+          "say": "Who taught you? Don’t say Joelma.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "Into the canoe. Mind my coffee.",
         "Pois é, a fish! Rádio Raimundo will hear of this."
       ],
@@ -519,7 +669,17 @@
         "Good fish. Tonight, at the bar, it’ll be bigger."
       ],
       "land:trophy": [
-        "My heart, Belize! Joelma will want a photograph.",
+        {
+          "say": "My heart, Belize! Joelma will want a photograph.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        },
         "That one goes on Rádio Raimundo tomorrow, first thing."
       ],
       "land:serrasalmus-rhombeus": [
@@ -529,7 +689,17 @@
         "Açu! Look at the spots, Belize, like a jaguar in a nice shirt."
       ],
       "land:semaprochilodus-insignis": [
-        "Jaraqui! Bené will be pleased; Bené is always pleased."
+        {
+          "say": "Jaraqui! Bené will be pleased; Bené is always pleased.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "lost": [
         "Gone! Never mind, Belize, it was a small one; it was a big one; never mind.",
@@ -587,7 +757,17 @@
         "They bite on the flood, Fish and Game says. Fish and Game never caught a halibut in its life."
       ],
       "cast:long": [
-        "That one landed in Seldovia. Kit’ll fly it back with the mail.",
+        {
+          "say": "That one landed in Seldovia. Kit’ll fly it back with the mail.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "kit"
+              }
+            ]
+          ]
+        },
         "In ’79 I put a herring clean over a crab boat, and the skipper kept it. That one was closer."
       ],
       "bite:missed": [
@@ -600,7 +780,17 @@
         "Keep the bung in and the fish out of my lap."
       ],
       "land:new": [
-        "New one? Write it down; Marlys won’t believe you either.",
+        {
+          "say": "New one? Write it down; Marlys won’t believe you either.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "marlys"
+              }
+            ]
+          ]
+        },
         "First of those I’ve seen in your hands. Not the last."
       ],
       "land:large": [

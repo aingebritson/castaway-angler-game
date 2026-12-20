@@ -7,7 +7,7 @@ import type { Companion } from '../content/schema';
 import type { Rng } from '../sim/rng';
 import { type Ctx, sunAt } from './actions';
 import type { GameState } from './state';
-import { whenHolds } from './conditions';
+import { sayable, whenHolds } from './conditions';
 
 /** Who is fishing beside the player now, in this zone, if anyone. Only someone the player has met. */
 export function companionHere(s: GameState, ctx: Ctx, zoneId?: string): Companion | null {
@@ -25,12 +25,15 @@ export function companionHere(s: GameState, ctx: Ctx, zoneId?: string): Companio
 
 /**
  * The line for the first of these cues the companion has words for, avoiding
- * the ones in `recent` while there is another to say.
+ * the ones in `recent` while there is another to say. A line that waits on
+ * something (decisions entry 134) is said only once it holds, so it needs the
+ * state to judge it by; with none, only the plain lines are said.
  */
-export function companionLine(c: Companion, cues: string[], recent: string[], rng: Rng): string | null {
+export function companionLine(c: Companion, cues: string[], recent: string[], rng: Rng, s?: GameState, ctx?: Ctx): string | null {
   for (const cue of cues) {
-    const lines = c.lines[cue];
-    if (!lines?.length) continue;
+    const all = c.lines[cue] ?? [];
+    const lines = s && ctx ? sayable(all, s, ctx, { personId: c.personId }) : all.filter((l): l is string => typeof l === 'string');
+    if (!lines.length) continue;
     const fresh = lines.filter((l) => !recent.includes(l));
     const pool = fresh.length ? fresh : lines;
     return pool[Math.floor(rng.next() * pool.length)];

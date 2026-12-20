@@ -525,7 +525,7 @@ export class Fishing {
     if (force !== 'always' && this.talk.since < (force ? 12 : 40)) return null;
     const c = companionHere(store.state, store.ctx(), this.cast.zoneId || undefined);
     if (!c) return null;
-    const text = companionLine(c, cues, this.talk.recent, this.fx);
+    const text = companionLine(c, cues, this.talk.recent, this.fx, store.state, store.ctx());
     if (!text) return null;
     this.talk.since = 0;
     this.talk.recent = [...this.talk.recent.slice(-6), text];

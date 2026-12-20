@@ -9,7 +9,7 @@
  * validate` prints its summary.
  */
 import type { Content } from '../../src/content/assemble';
-import { type Beat, type Cond, dailyTemplates } from '../../src/content/schema';
+import { type Beat, type Cond, type Said, dailyTemplates, sayOf } from '../../src/content/schema';
 
 /**
  * On since package 10, when the Cayes and the Rio were both rewritten: every
@@ -35,8 +35,8 @@ export interface Line {
   where: string;
   known: Known;
   /**
-   * For a line that waits on conditions of its own (a remark, a topic, a letter, a thought): the town it is about.
-   * Its people are named only once those conditions show the player has met them (decisions entry 129).
+   * The town the line is about: its people are named only once what the line waits on shows the player has met
+   * them (decisions entries 129 and 134). Every line has one but the pages and the list, which are not checked.
    */
   home?: string;
   /** Lines that name things for the first time (the pages) are not checked for names. */
@@ -172,6 +172,7 @@ export function sharedRun(a: string[], b: string[]): string | null {
 // ---------- gathering ----------
 
 const known = (k?: { people?: Iterable<string>; legends?: Iterable<string>; regions?: Iterable<string> }): Known => ({ people: new Set(k?.people), legends: new Set(k?.legends), regions: new Set(k?.regions) });
+const copy = (k: Known): Known => known(k);
 
 function merge(into: Known, more: Known): Known {
   for (const x of more.people) into.people.add(x);
@@ -345,22 +346,56 @@ function opensWith(content: Content, when: Cond[][]): string[] {
   return [...new Set(doors(content).filter((d) => d.person && d.when?.some((g) => when.length > 0 && when.every((w) => has(w, g)))).map((d) => d.person))];
 }
 
-/** People a scene names: once it has been heard, the player knows them by name. */
-const namedIn = (content: Content, beats: Beat[]): string[] =>
-  Object.values(content.people).filter((p) => personNames(p.name).some((n) => beats.some((b) => mentions(b.say ?? b.think ?? '', n)))).map((p) => p.id);
+/** People some words name. */
+const namedInText = (content: Content, text: string): string[] =>
+  Object.values(content.people).filter((p) => personNames(p.name).some((n) => mentions(text, n))).map((p) => p.id);
+
+/**
+ * People a scene names: once it has been heard, the player knows them by name. The lint has already held the scene
+ * itself to the people the player knew, or met as it played, so a name in it is a name the player has heard.
+ */
+const namedIn = (content: Content, beats: Beat[]): string[] => namedInText(content, beats.map((b) => b.say ?? b.think ?? '').join(' '));
 
 /** Legends whose clues these beats say. */
 const legendsSaid = (beats: Beat[]) => beats.flatMap((b) => (b.clue ? [b.clue.split(':')[0]] : []));
 
-/** What finishing an errand guarantees: its person and their region, any legend it names, and a place it sent you. */
-function afterQuest(content: Content, questId: string, done: boolean): Known {
+const afterCache = new WeakMap<Content, Map<string, Known | null>>();
+
+/**
+ * How far an errand has gone, for what it guarantees: `offered` as its offer plays, `taken` once that offer has been
+ * heard, `handed` as the done scene plays, and `done` once that has been heard too.
+ */
+type Stage = 'offered' | 'taken' | 'handed' | 'done';
+
+/**
+ * What an errand guarantees. Offered: its person and their region, the errands before it in their chain, and
+ * whatever it waited on (`Quest.when`). Taken: whoever its offer names. Handed in: any legend it names, a place it
+ * sent you, whoever a fish was handed to. Done: whoever its done scene names.
+ */
+function afterQuest(content: Content, questId: string, stage: Stage): Known {
+  const key = `${questId}|${stage}`;
+  let cache = afterCache.get(content);
+  if (!cache) afterCache.set(content, (cache = new Map()));
+  // Null while it is being worked out: errands that wait on each other guarantee nothing more of each other.
+  if (cache.has(key)) return copy(cache.get(key) ?? known());
+  cache.set(key, null);
+  const k = afterQuestOf(content, questId, stage);
+  cache.set(key, k);
+  return copy(k);
+}
+
+function afterQuestOf(content: Content, questId: string, stage: Stage): Known {
   const q = content.quests[questId];
   if (!q) return known();
   const p = content.people[q.personId];
-  // Whoever the errand's offer names has been introduced, and after it is done, whoever its done scene names.
-  const k = merge(meeting(content, q.personId), known({ people: namedIn(content, q.offer), regions: [content.locations[p?.locationId]?.regionId].filter(Boolean) as string[] }));
-  if (!done) return k;
-  for (const id of namedIn(content, q.done)) k.people.add(id);
+  const k = merge(meeting(content, q.personId), known({ regions: [content.locations[p?.locationId]?.regionId].filter(Boolean) as string[] }));
+  const chain = content.questsByPerson[q.personId] ?? [];
+  for (const before of chain.slice(0, chain.findIndex((x) => x.id === q.id))) merge(k, afterQuest(content, before.id, 'done'));
+  if (q.when) merge(k, fromWhen(content, known(), q.when));
+  if (stage === 'offered') return k;
+  for (const id of namedIn(content, q.offer)) k.people.add(id);
+  if (stage === 'taken') return k;
+  if (stage === 'done') for (const id of namedIn(content, q.done)) k.people.add(id);
   for (const c of q.reward.clues ?? []) k.legends.add(c.split(':')[0]);
   for (const l of legendsSaid(q.done)) k.legends.add(l);
   if (q.goal.type === 'visit') k.regions.add(content.locations[q.goal.locationId]?.regionId);
@@ -370,11 +405,12 @@ function afterQuest(content: Content, questId: string, done: boolean): Known {
   return k;
 }
 
-function fromCond(content: Content, c: Cond): Known {
+/** `regionId`: where a `boat` condition is judged, for one that opens a place. */
+function fromCond(content: Content, c: Cond, regionId?: string): Known {
   const regionOfLoc = (l?: string) => (l ? content.locations[l]?.regionId : undefined);
   switch (c.type) {
     case 'quest':
-      return afterQuest(content, c.quest, c.done);
+      return afterQuest(content, c.quest, c.done ? 'done' : 'taken');
     case 'met':
       return meeting(content, c.person);
     case 'held':
@@ -390,10 +426,19 @@ function fromCond(content: Content, c: Cond): Known {
     }
     case 'visited': {
       // To have been there, the player met what opens the place and its region.
-      const regionId = c.region ?? regionOfLoc(c.location);
-      const k = known({ regions: [regionId].filter(Boolean) as string[] });
-      for (const u of [...(content.regions[regionId ?? '']?.unlock ?? []), ...(c.location ? content.locations[c.location]?.unlock ?? [] : [])]) merge(k, fromCond(content, u));
+      const there = c.region ?? regionOfLoc(c.location);
+      const k = known({ regions: [there].filter(Boolean) as string[] });
+      for (const u of [...(content.regions[there ?? '']?.unlock ?? []), ...(c.location ? content.locations[c.location]?.unlock ?? [] : [])]) merge(k, fromCond(content, u, there));
       return k;
+    }
+    case 'boat': {
+      // A boat of that tier for these waters, where one person sells every such boat and nothing else gives one.
+      if (!regionId) return known();
+      const only = soldOnlyBy(content);
+      const boats = Object.values(content.items).filter((it) => it.boat && it.boat.tier >= c.tier && (!it.boat.waters || it.boat.waters.includes(regionId)));
+      const by = new Set(boats.map((it) => only.get(it.id) ?? ''));
+      const [one] = [...by];
+      return by.size === 1 && one ? meeting(content, one) : known();
     }
     case 'caught':
       return known({ regions: [c.region ?? regionOfLoc(c.location)].filter(Boolean) as string[] });
@@ -438,57 +483,80 @@ function fromWhen(content: Content, base: Known, when: Cond[][]): Known {
 
 /** Every line in the game that someone says or writes, with what its conditions guarantee. */
 export function gatherLines(content: Content): Line[] {
+  // Worked out afresh each time: the tests change the content between runs.
+  afterCache.delete(content);
   const out: Line[] = [];
   const regionOf = (personId: string) => content.locations[content.people[personId]?.locationId]?.regionId;
   // A person speaks once their door has opened: by then the player has met whoever their town puts first.
   const self = (personId: string) => merge(meeting(content, personId), known({ regions: [regionOf(personId)].filter(Boolean) as string[] }));
-  // A scene that says a legend's clue is where that legend is named: it may use the name.
-  // `waits`: the scene shows on conditions of its own, so it is held to the people its town has met.
-  const scene = (personId: string, beats: Beat[], where: string, given: Known, waits = false) => {
+  // A line from a list may wait on conditions of its own (decisions entry 134).
+  const at = (k: Known, l: Said) => (typeof l === 'string' ? k : fromWhen(content, k, l.when));
+  const say = (speaker: string, l: Said, where: string, k: Known, home: string | undefined) => out.push({ speaker, text: sayOf(l), where, known: at(k, l), home });
+  // A scene that says a legend's clue is where that legend is named: it may use the name. Its people are those of
+  // the speaker's own town, held to who the player has met (decisions entries 129 and 134).
+  const scene = (personId: string, beats: Beat[], where: string, given: Known) => {
     const k = merge(merge(known(), given), known({ legends: legendsSaid(beats) }));
     for (const b of beats) {
       const speaker = b.think !== undefined ? CASTAWAY : b.who ?? personId;
-      out.push({ speaker, text: (b.say ?? b.think)!, where, known: k, ...(waits ? { home: regionOf(personId) } : {}) });
+      out.push({ speaker, text: (b.say ?? b.think)!, where, known: k, home: regionOf(personId) });
     }
   };
+  const done = (quest: string): Cond => ({ type: 'quest', quest, done: true });
 
   for (const p of Object.values(content.people)) {
     const base = self(p.id);
+    const home = regionOf(p.id);
     scene(p.id, p.meet, `person ${p.id} meet`, base);
-    p.idle.forEach((t) => out.push({ speaker: p.id, text: t, where: `person ${p.id} idle`, known: base }));
-    if (p.ready) out.push({ speaker: p.id, text: p.ready, where: `person ${p.id} ready`, known: base });
+    p.idle.forEach((t) => say(p.id, t, `person ${p.id} idle`, base, home));
+    if (p.ready) out.push({ speaker: p.id, text: p.ready, where: `person ${p.id} ready`, known: base, home });
     // Word-of-the-day templates, with their slots as plain words.
     if (p.daily) {
       const plain = (t: string) => t.replace(/\{(\w+)\}/g, (_, k: string) => k.toLowerCase());
-      for (const [kind, list] of [...dailyTemplates(p.daily), ['rumour', p.daily.rumour] as [string, string[]]]) {
-        list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base }));
+      for (const [kind, list] of dailyTemplates(p.daily)) {
+        list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base, home }));
       }
+      p.daily.rumour.forEach((t, i) => say(p.id, typeof t === 'string' ? plain(t) : { ...t, say: plain(t.say) }, `person ${p.id} daily rumour ${i + 1}`, base, home));
     }
-    for (const r of p.remarks) scene(p.id, r.scene, `person ${p.id} remark ${r.id}`, fromWhen(content, base, r.when), true);
+    for (const r of p.remarks) scene(p.id, r.scene, `person ${p.id} remark ${r.id}`, fromWhen(content, base, r.when));
     for (const t of p.topics) {
       const k = fromWhen(content, base, t.when);
-      scene(p.id, t.scene, `person ${p.id} topic ${t.id}`, k, true);
-      if (t.again) out.push({ speaker: p.id, text: t.again, where: `person ${p.id} topic ${t.id} again`, known: k, home: regionOf(p.id) });
+      scene(p.id, t.scene, `person ${p.id} topic ${t.id}`, k);
+      if (t.again) out.push({ speaker: p.id, text: t.again, where: `person ${p.id} topic ${t.id} again`, known: k, home });
     }
-    // An errand comes after the ones before it in the chain.
-    const before = known();
-    for (const q of content.questsByPerson[p.id] ?? []) {
-      // …and after whatever it waits on.
-      const offer = merge(merge(known(), q.when ? fromWhen(content, base, q.when) : base), before);
+    const chain = content.questsByPerson[p.id] ?? [];
+    chain.forEach((q, i) => {
+      // An errand comes after the ones before it in the chain, and after whatever it waits on.
+      const offer = afterQuest(content, q.id, 'offered');
+      // A scene that plays just as someone's door opens is the town introducing them (decisions entries 86, 88
+      // and 134): the next offer as an errand is handed in, or the done scene of the errand that opens it.
+      const prev = chain[i - 1];
+      if (prev) for (const id of opensWith(content, (q.when ?? [[]]).map((g) => [...g, done(prev.id)]))) offer.people.add(id);
       scene(p.id, q.offer, `quest ${q.id} offer`, offer);
       // A fish taken to someone else: they speak when it changes hands.
       if (q.handover && q.goal.type === 'deliverFish' && q.goal.to) {
         scene(q.goal.to, q.handover, `quest ${q.id} handover`, merge(merge(known(), offer), known({ people: [q.goal.to] })));
       }
-      scene(p.id, q.done, `quest ${q.id} done`, merge(merge(known(), offer), afterQuest(content, q.id, true)));
-      merge(before, afterQuest(content, q.id, true));
-    }
+      // The done scene knows the offer, but not its own names: it may not introduce anyone in passing.
+      const after = merge(merge(known(), offer), afterQuest(content, q.id, 'handed'));
+      for (const id of opensWith(content, [[done(q.id)]])) after.people.add(id);
+      scene(p.id, q.done, `quest ${q.id} done`, after);
+    });
   }
   for (const s of Object.values(content.shops)) {
     if (!s.keeper) continue;
-    const said = new Set<string>();
-    for (const e of s.stock) for (const t of [e.lockedNote, e.priceNote]) if (t) said.add(t);
-    said.forEach((t) => out.push({ speaker: s.keeper!, text: t, where: `shop ${s.id}`, known: self(s.keeper!) }));
+    const said = new Map<string, Known>();
+    for (const e of s.stock) {
+      // An entry kept off the shelf until a flag is set shows its notes only once it is.
+      const k = e.requiresFlag ? merge(self(s.keeper), fromCond(content, { type: 'flag', flag: e.requiresFlag })) : self(s.keeper);
+      for (const t of [e.lockedNote, e.priceNote]) {
+        if (!t) continue;
+        const was = said.get(t);
+        if (!was) said.set(t, k);
+        // The same note on two entries: only what both guarantee.
+        else for (const f of ['people', 'legends', 'regions'] as const) for (const x of [...was[f]]) if (!k[f].has(x)) was[f].delete(x);
+      }
+    }
+    said.forEach((k, t) => out.push({ speaker: s.keeper!, text: t, where: `shop ${s.id}`, known: k, home: regionOf(s.keeper!) }));
   }
   // A companion's bubbles while the player fishes beside them.
   for (const c of content.companions) {
@@ -497,40 +565,43 @@ export function gatherLines(content: Content): Line[] {
       // A cue for a legend or named fish is said once he is on the line, and by then his name is known:
       // a legend writes it on the water at the duel, and a named fish bites only once heard of.
       const id = cue.split(':')[1];
-      const kc = id && content.legendaries[id] ? merge(known({ people: k.people, legends: k.legends, regions: k.regions }), known({ legends: [id] })) : k;
-      list.forEach((t) => out.push({ speaker: c.personId, text: t, where: `companion ${c.id} ${cue}`, known: kc }));
+      const kc = id && content.legendaries[id] ? merge(copy(k), known({ legends: [id] })) : k;
+      list.forEach((t) => say(c.personId, t, `companion ${c.id} ${cue}`, kc, regionOf(c.personId)));
     }
   }
-  for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when), true);
+  for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when));
   // What the castaway thinks the first time a water event shows.
   for (const loc of Object.values(content.locations)) {
-    for (const e of loc.events) out.push({ speaker: CASTAWAY, text: e.first, where: `event ${loc.id}/${e.id}`, known: known({ regions: [loc.regionId] }) });
+    for (const e of loc.events) out.push({ speaker: CASTAWAY, text: e.first, where: `event ${loc.id}/${e.id}`, known: known({ regions: [loc.regionId] }), home: loc.regionId });
   }
   for (const th of content.thoughts) {
     const k = merge(fromWhen(content, known({ regions: [th.regionId] }), th.when), known({ people: opensWith(content, th.when) }));
     th.lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `thought ${th.id}`, known: k, home: th.regionId }));
   }
-  // A legend's signs and story, in the castaway's words. A sign's first words come before his name may be known;
-  // its taught words and his story come after.
+  // A legend's signs and story, in the castaway's words, in his own water: whatever opens it has happened (a boat
+  // only one person sells, say). A sign's first words come before his name may be known; its taught words and his
+  // story come after. The landing card shows his lore above its own lines, so they may name whoever the lore names;
+  // the thoughts that follow are the castaway's own, and wait on a meeting where they need one.
   for (const leg of Object.values(content.legendaries)) {
     const region = content.locations[leg.spawn.locationId]?.regionId;
-    const base = known({ regions: region ? [region] : [] });
-    const named = merge(known({ regions: region ? [region] : [] }), known({ legends: [leg.id] }));
+    const base = merge(known({ regions: region ? [region] : [] }), fromCond(content, { type: 'visited', location: leg.spawn.locationId }));
+    const named = merge(copy(base), known({ legends: [leg.id] }));
+    const card = merge(copy(named), known({ people: namedInText(content, leg.lore) }));
     for (const g of leg.signs) {
       const k = g.after ? fromWhen(content, base, g.after) : base;
-      g.first.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} sign ${g.id}`, known: k }));
-      if (g.taught) out.push({ speaker: CASTAWAY, text: g.taught, where: `legend ${leg.id} sign ${g.id} taught`, known: named });
+      g.first.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} sign ${g.id}`, known: k, home: region }));
+      if (g.taught) out.push({ speaker: CASTAWAY, text: g.taught, where: `legend ${leg.id} sign ${g.id} taught`, known: named, home: region });
     }
     const st = leg.story;
     if (st) {
-      const lines = [...st.lost.flat(), st.landed, st.keep, st.release, ...(st.kept ?? []), ...st.released, ...st.again].filter((t): t is string => !!t);
-      lines.forEach((t) => out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} story`, known: named }));
+      for (const t of [st.landed, st.keep, st.release]) if (t) out.push({ speaker: CASTAWAY, text: t, where: `legend ${leg.id} card`, known: card, home: region });
+      for (const t of [...st.lost.flat(), ...(st.kept ?? []), ...st.released, ...st.again]) say(CASTAWAY, t, `legend ${leg.id} story`, named, region);
     }
-    for (const p of leg.fight?.phases ?? []) if (p.say) out.push({ speaker: CASTAWAY, text: p.say, where: `legend ${leg.id} fight`, known: named });
+    for (const p of leg.fight?.phases ?? []) if (p.say) out.push({ speaker: CASTAWAY, text: p.say, where: `legend ${leg.id} fight`, known: named, home: region });
   }
   for (const r of Object.values(content.regions)) {
-    if (r.voyage) out.push({ speaker: CASTAWAY, text: r.voyage, where: `region ${r.id} voyage`, known: known({ regions: [r.id] }) });
-    if (r.townGoal) out.push({ speaker: CASTAWAY, text: r.townGoal, where: `region ${r.id} town goal`, known: known({ regions: [r.id] }) });
+    if (r.voyage) out.push({ speaker: CASTAWAY, text: r.voyage, where: `region ${r.id} voyage`, known: known({ regions: [r.id] }), home: r.id });
+    if (r.townGoal) out.push({ speaker: CASTAWAY, text: r.townGoal, where: `region ${r.id} town goal`, known: known({ regions: [r.id] }), home: r.id });
   }
   // The pages are where the island's legend is first named: their names are not checked.
   for (const pg of content.pages) out.push({ speaker: EARLIER, text: pg.text, where: `page ${pg.id}`, known: known({ regions: ['castaway-island'] }), names: false });

@@ -733,7 +733,18 @@
       "release": "Let him go, and his length goes on a plaque. Next low water somebody’s popper comes back straightened, and the story goes on.",
       "kept": [
         "A cook told a man on a raft about him in 1953, and the man wrote him down and never came. I came.",
-        "The lagoon mouth is only a fallen tree now. Bené says it always was."
+        "The lagoon mouth is only a fallen tree now.",
+        {
+          "say": "Bené says it always was.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "released": [
         "I held him by the tree until he could breathe on his own, and he went back under the branches as if I had interrupted his lunch.",
@@ -926,12 +937,32 @@
       "keep": "Keep him, and Delphine's scraps go to the gulls, and the pier has one story fewer.",
       "release": "Let him go, and by tomorrow night he is under Delphine's table again, collecting.",
       "kept": [
-        "The Customs Man, on the wall, every bit as pleased with himself as Delphine said.",
+        {
+          "say": "The Customs Man, on the wall, every bit as pleased with himself as Delphine said.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "delphine"
+              }
+            ]
+          ]
+        },
         "Tonight the scraps went to the gulls."
       ],
       "released": [
         "He went back down among the pilings with a flick of his tail, in no hurry at all.",
-        "I think he was going to Delphine's table."
+        {
+          "say": "I think he was going to Delphine's table.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "delphine"
+              }
+            ]
+          ]
+        }
       ],
       "again": [
         "The Customs Man again, and he did not look surprised.",
@@ -1045,7 +1076,17 @@
       "release": "Let him go, and he goes back under the palm to wait for the next fruit, as he always has.",
       "kept": [
         "The Neighbour, on the wall. I have not told the children.",
-        "Bené said something about a long life, and then said it again."
+        {
+          "say": "Bené said something about a long life, and then said it again.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        }
       ],
       "released": [
         "He sank back under the palm without a backward look, the way a neighbour goes home.",
@@ -1103,7 +1144,17 @@
       "release": "Put him back, and the plunge pool keeps its Dentist, booked three clients deep for next season.",
       "kept": [
         "The Dentist, on the wall, smiling at nobody in particular.",
-        "Joelma has told her client already. He wants a photograph of the teeth."
+        {
+          "say": "Joelma has told her client already. He wants a photograph of the teeth.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "joelma"
+              }
+            ]
+          ]
+        }
       ],
       "released": [
         "He went back into the white water like a knife into a drawer.",
@@ -1349,11 +1400,35 @@
       "lost": [
         [
           "Before the line parted she showed herself beside the skiff: grey as a slate roof, with a rusted hook in her lip.",
-          "Augie lost a hook in her in ’76. I’d bet the skiff that was it."
+          {
+            "say": "Augie lost a hook in her in ’76. I’d bet the skiff that was it.",
+            "when": [
+              [
+                {
+                  "type": "met",
+                  "person": "augie"
+                }
+              ]
+            ]
+          }
         ],
         [
           "Gone again. She knows this ledge better than I know my own hands.",
-          "Marlys says go back on the next small tides. Augie says the same, louder."
+          {
+            "say": "Marlys says go back on the next small tides. Augie says the same, louder.",
+            "when": [
+              [
+                {
+                  "type": "met",
+                  "person": "marlys"
+                },
+                {
+                  "type": "met",
+                  "person": "augie"
+                }
+              ]
+            ]
+          }
         ],
         [
           "Dead weight, the dive, the long raise, and then the wake-up at the boat. I know her pattern now.",
@@ -1370,11 +1445,33 @@
       ],
       "released": [
         "I held her alongside until her gills worked, and she went down the way she came up: slowly, as if she had somewhere better to be.",
-        "The fourth line has my pencil under it. When I told Augie, he went out on the dock and didn’t come back for an hour."
+        "The fourth line has my pencil under it.",
+        {
+          "say": "When I told Augie, he went out on the dock and didn’t come back for an hour.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "augie"
+              }
+            ]
+          ]
+        }
       ],
       "again": [
         "The Hatch Cover again, a little wider than I remembered.",
-        "She sank to the ledge again. Augie has started telling it as our story."
+        "She sank to the ledge again.",
+        {
+          "say": "Augie has started telling it as our story.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "augie"
+              }
+            ]
+          ]
+        }
       ]
     }
   },
@@ -1423,7 +1520,17 @@
       "lost": [
         [
           "A king as long as my arm and then some, bright as a new coin, jumped once off the bluffs and threw the hook.",
-          "Rodel will say I dreamed it. He’ll be pleased."
+          {
+            "say": "Rodel will say I dreamed it. He’ll be pleased.",
+            "when": [
+              [
+                {
+                  "type": "met",
+                  "person": "rodel"
+                }
+              ]
+            ]
+          }
         ]
       ],
       "landed": "A winter king, thick across the back, so bright he looks pale. Nobody will know what he is inside until the knife.",
@@ -1431,7 +1538,17 @@
       "release": "Let him go, and he’s a story nobody believes, which is how Rodel likes his stories.",
       "kept": [
         "White all through, like halibut, like snow. The whole cleaning line stopped to look.",
-        "Rodel will hear of it before supper, wherever he is."
+        {
+          "say": "Rodel will hear of it before supper, wherever he is.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "rodel"
+              }
+            ]
+          ]
+        }
       ],
       "released": [
         "He sank away under the bluffs like a light switched off.",
@@ -1439,7 +1556,18 @@
       ],
       "again": [
         "The Ghost again, under the bluffs. Still bright.",
-        "He went back down. I’ll tell Rodel; he won’t believe me either."
+        "He went back down.",
+        {
+          "say": "I’ll tell Rodel; he won’t believe me either.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "rodel"
+              }
+            ]
+          ]
+        }
       ]
     }
   },
@@ -1482,7 +1610,17 @@
       "lost": [
         [
           "A rainbow as long as my forearm came out from behind the boulder, jumped twice in a flash of red, and was gone downstream.",
-          "Kit will be glad. She’d hate it if he were easy."
+          {
+            "say": "Kit will be glad. She’d hate it if he were easy.",
+            "when": [
+              [
+                {
+                  "type": "met",
+                  "person": "kit"
+                }
+              ]
+            ]
+          }
         ]
       ],
       "landed": "A crimson band from gill to tail, a jaw like a hook, and three old flies in a row along his lip.",

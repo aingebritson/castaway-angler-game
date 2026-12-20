@@ -5,7 +5,7 @@
  * here. The simulation judges the world's part alone (`worldHolds` in sim/events.ts), with no player.
  */
 import type { Content } from '../content/assemble';
-import type { Cond, Hotspot } from '../content/schema';
+import { type Cond, type Hotspot, type Said, sayOf } from '../content/schema';
 import { gradeFor, sizePercentile } from '../sim/catch';
 import { type World, worldHolds } from '../sim/events';
 import { moonIndex } from '../sim/time';
@@ -152,6 +152,11 @@ export function holds(c: Cond, s: GameState, ctx: Ctx, scope: Scope = {}): boole
 /** Any one group, all holding. */
 export function whenHolds(when: Cond[][], s: GameState, ctx: Ctx, scope?: Scope): boolean {
   return when.some((group) => group.every((c) => holds(c, s, ctx, scope)));
+}
+
+/** The lines of a list that can be said now: the plain ones, and those whose `when` holds (decisions entry 134). */
+export function sayable(lines: readonly Said[], s: GameState, ctx: Ctx, scope?: Scope): string[] {
+  return lines.filter((l) => typeof l === 'string' || whenHolds(l.when, s, ctx, scope)).map(sayOf);
 }
 
 /** Is this hotspot on the scene for this player now? */

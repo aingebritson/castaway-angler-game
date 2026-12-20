@@ -12,6 +12,7 @@ import { loadContentNode } from '../src/content/loadNode';
 import { travel } from '../src/state/actions';
 import { nextGoal } from '../src/state/goals';
 import { badges } from '../src/state/museum';
+import { currentQuest } from '../src/state/port';
 import { type GameState, SAVE_VERSION, decodeSave, encodeSave, migrate } from '../src/state/state';
 import { Store } from '../src/state/store';
 
@@ -122,5 +123,15 @@ describe.each(FILES)('save fixture %s', (file) => {
     // Back to where the save says the player is, through the travel reducer.
     expect(() => store.run(travel, store.state.locationId)).not.toThrow();
     expect(store.state.v).toBe(SAVE_VERSION);
+  });
+
+  it('keeps every errand it holds: one that has since come to wait on something is still its person’s (decisions entry 134)', () => {
+    const s = load(file);
+    const ctx = { content, now: NOW, deviceTz: 'America/Belize' };
+    for (const [id, q] of Object.entries(s.quests)) {
+      if (q.state === 'done') continue;
+      const personId = content.quests[id].personId;
+      expect(currentQuest(s, content, personId, ctx)?.quest.id, id).toBe(id);
+    }
   });
 });

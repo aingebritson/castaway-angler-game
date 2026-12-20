@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
-import type { Rarity } from '../src/content/schema';
+import { type Rarity, sayOf } from '../src/content/schema';
 import { type CatchCtx, makeFishBite, weightFor } from '../src/sim/catch';
 import { eventRate, eventsFor, rollTaker, takersFor } from '../src/sim/events';
 import { type FightSetup, type Structure, botReels, botSteers, inCover, simulateFight, startFight, stepFight } from '../src/sim/fight';
@@ -282,7 +282,7 @@ describe('companions (11.5)', () => {
     expect(landCues('lutjanus-griseus', 'large', true)).toEqual(['land:lutjanus-griseus', 'land:new', 'land:large', 'land']);
     expect(landCues('lutjanus-griseus', 'trophy', false)[0]).toBe('land:trophy');
     const c = content.companions.find((x) => x.id === 'tobias-pier')!;
-    const lines = c.lines.land;
+    const lines = c.lines.land.map(sayOf);
     expect(lines.length).toBeGreaterThan(1);
     const rng = makeRng(1);
     for (let i = 0; i < 20; i++) expect(companionLine(c, ['land'], lines.slice(1), rng)).toBe(lines[0]);
@@ -293,7 +293,7 @@ describe('companions (11.5)', () => {
   it('companion lines are short: two sentences at most', () => {
     for (const c of content.companions) {
       for (const [cue, lines] of Object.entries(c.lines)) {
-        for (const l of lines) expect((l.match(/[.!?…](\s|$)/g) ?? []).length, `${c.id} ${cue}: ${l}`).toBeLessThanOrEqual(2);
+        for (const l of lines.map(sayOf)) expect((l.match(/[.!?…](\s|$)/g) ?? []).length, `${c.id} ${cue}: ${l}`).toBeLessThanOrEqual(2);
       }
     }
   });

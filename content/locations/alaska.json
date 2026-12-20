@@ -170,12 +170,6 @@
             [
               {
                 "type": "quest",
-                "quest": "kit-1"
-              }
-            ],
-            [
-              {
-                "type": "quest",
                 "quest": "augie-1"
               }
             ],
@@ -183,6 +177,12 @@
               {
                 "type": "quest",
                 "quest": "marlys-1"
+              }
+            ],
+            [
+              {
+                "type": "met",
+                "person": "marlys"
               }
             ]
           ]

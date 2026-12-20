@@ -5,13 +5,21 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
-import type { Cond, Remark } from '../src/content/schema';
+import { type Beat, type Cond, type Remark, type Said, sayOf } from '../src/content/schema';
 import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, soldOnlyBy, strictErrors, words } from '../scripts/lib/writing';
 
 const { content } = loadContentNode();
 const delphine = content.people.delphine;
+// What a test plants, put back afterwards.
+const restore: (() => void)[] = [];
+const plant = <T extends object, K extends keyof T>(o: T, k: K, v: T[K]) => {
+  const was = o[k];
+  restore.push(() => (o[k] = was));
+  o[k] = v;
+};
 afterEach(() => {
   delphine.remarks = [];
+  for (const f of restore.splice(0).reverse()) f();
 });
 
 const remark = (text: string, when: Cond[][] = [[]]): Remark => ({ id: 'test', when, scene: [{ say: text }], once: true, priority: 0 });
@@ -106,8 +114,8 @@ describe('names shown too early', () => {
     expect(meet('bene')).toEqual(['bene', 'raimundo']);
     // A sale needs the market and a gift the museum: the curator waits on Tobias's trophy errand.
     expect(meet('castillo')).toEqual(['alvarez', 'castillo', 'marisol', 'tobias']);
-    // In Homer, Kit and Augie are both open from the start.
-    expect(meet('marlys')).toEqual(['marlys']);
+    // In Homer, Kit and Augie are both open from the start, and Marlys waits on Augie's first errand (entry 134).
+    expect(meet('marlys')).toEqual(['augie', 'marlys']);
   });
 
   it('a thought that comes as a door opens may name who is behind it: the town introduces itself (entries 86, 88)', () => {
@@ -128,5 +136,67 @@ describe('names shown too early', () => {
     expect(lintWriting(content).leaks).toEqual([]);
     const rio = gatherLines(content).find((l) => l.speaker === CASTAWAY && l.where === 'thought never-leave')!;
     expect([...rio.known.regions].sort()).toEqual(['belize-cayes', 'castaway-island', 'rio-negro']);
+  });
+});
+
+describe('every kind of line (decisions entry 134)', () => {
+  const at = (where: string) => lintWriting(content).leaks.filter((x) => x.where === where).map((x) => x.name).sort();
+  const line = (where: string, has: string) => gatherLines(content).find((l) => l.where === where && l.text.includes(has))!;
+  const meets = (...ids: string[]): Cond[][] => [ids.map((person) => ({ type: 'met' as const, person }))];
+
+  it('a meeting, an idle line and a daily opener hold to who the player has met; a line in a list may wait', () => {
+    plant(delphine, 'meet', [...delphine.meet, { say: 'Tobias says hello.' }]);
+    expect(at('person delphine meet')).toEqual(['Old Tobias']);
+    plant(delphine, 'idle', [...delphine.idle, 'Reyes was in this morning.']);
+    expect(at('person delphine idle')).toEqual(['Dr Imani Reyes']);
+    plant(delphine, 'idle', [...delphine.idle.slice(0, -1), { say: 'Reyes was in this morning.', when: meets('reyes') }]);
+    expect(at('person delphine idle')).toEqual([]);
+    const tobias = content.people.tobias.daily!;
+    plant(tobias, 'rumour', tobias.rumour.map(sayOf));
+    expect(at('person tobias daily rumour 3')).toEqual(['Delphine']);
+  });
+
+  it('an errand’s done scene may not introduce anyone in passing: the errand waits instead (Delphine’s fourth)', () => {
+    expect(at('quest delphine-4 done')).toEqual([]);
+    plant(content.quests['delphine-4'], 'when', undefined);
+    expect(at('quest delphine-4 done')).toEqual(['Dr Imani Reyes', 'Marisol', 'Old Tobias']);
+    const one = content.quests['delphine-1'];
+    plant(one, 'done', [...one.done, { say: 'Reyes wants a word.' } as Beat]);
+    expect(at('quest delphine-1 done')).toEqual(['Dr Imani Reyes']);
+    plant(one, 'when', meets('reyes'));
+    expect(at('quest delphine-1 done')).toEqual([]);
+  });
+
+  it('what an errand guarantees: the chain before it, what it waited on, and a door that opens with it', () => {
+    // Augie's third errand comes after his second, which waits on Marlys.
+    expect(line('quest augie-3 done', 'Marlys').known.people.has('marlys')).toBe(true);
+    // The next offer as an errand is handed in, or the done scene that opens a door, introduces whoever is behind it.
+    expect(line('quest alvarez-2 offer', 'Marisol').known.people.has('marisol')).toBe(true);
+    expect(line('quest tobias-3 done', 'Castillo').known.people.has('castillo')).toBe(true);
+  });
+
+  it('a companion’s bubble holds to who the player has met, and may wait', () => {
+    const c = content.companions.find((x) => x.id === 'tobias-pier')!;
+    plant(c, 'lines', { ...c.lines, land: [...c.lines.land, 'Delphine will want that one.'] });
+    expect(at('companion tobias-pier land')).toEqual(['Delphine']);
+    plant(c, 'lines', { ...c.lines, land: [...c.lines.land.slice(0, -1), { say: 'Delphine will want that one.', when: meets('delphine') } as Said] });
+    expect(at('companion tobias-pier land')).toEqual([]);
+  });
+
+  it('a legend’s lines: his water’s door, his lore on the card, and thoughts that wait', () => {
+    // The patch reef needs a boat, and only Alvarez sells boats for the Cayes.
+    expect(line('legend harbourmaster story', 'Alvarez').known.people.has('alvarez')).toBe(true);
+    // The landing card shows his lore above its own words: the Customs Man's names Delphine.
+    expect(line('legend customs-man card', 'Delphine').known.people.has('delphine')).toBe(true);
+    const story = content.legendaries['customs-man'].story!;
+    plant(story, 'released', [...story.released, 'Reyes would have tagged him.']);
+    expect(at('legend customs-man story')).toEqual(['Dr Imani Reyes']);
+  });
+
+  it('a shop’s note: an entry kept off the shelf until a flag shows only once whoever gives the flag is met', () => {
+    expect(line('shop tackle', 'Tobias ordered').known.people.has('tobias')).toBe(true);
+    const shrimp = content.shops.tackle.stock.find((e) => e.item === 'shrimp')!;
+    plant(shrimp, 'priceNote', 'Tobias swears by it.');
+    expect(at('shop tackle')).toEqual(['Old Tobias']);
   });
 });

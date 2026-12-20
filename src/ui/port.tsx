@@ -5,6 +5,7 @@ import { formatLength, formatWeight } from '../sim/catch';
 import { countsFor, runStage } from '../sim/runs';
 import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
+import { sayable } from '../state/conditions';
 import { legendsLanded } from '../state/legends';
 import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
 import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable, turnIn } from '../state/port';
@@ -33,7 +34,9 @@ function PersonBlock({ personId }: { personId: string }) {
   // Their word of the day stays at the top all that day.
   const daily = s.people[personId]?.daily;
   const today = daily && sunAt(store.ctx(), p.locationId).local.dayKey;
-  const idle = daily && daily.day === today ? daily.line : p.idle[(Math.floor(s.lastSeen / 60_000) + personId.length) % p.idle.length];
+  // Idle lines that wait on something (decisions entry 134) join the others once it holds.
+  const idles = sayable(p.idle, s, store.ctx(), { personId });
+  const idle = daily && daily.day === today ? daily.line : idles[(Math.floor(s.lastSeen / 60_000) + personId.length) % idles.length];
   const topics = topicsNow(s, store.ctx(), personId);
   const heard = s.people[personId]?.heard ?? [];
   const said = heard.map((key) => ({ key, label: heardLabel(c, personId, key) })).filter((x) => x.label).reverse();

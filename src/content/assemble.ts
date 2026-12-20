@@ -141,6 +141,14 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
   const checkWhen = (when: S.Cond[][], where: string, personal: boolean) => {
     for (const group of when) for (const c of group) checkCond(c, where, personal);
   };
+  /**
+   * A list of lines, some of which may wait (decisions entry 134): their conditions are checked, and unless the
+   * list may fall silent (a companion's cue falls through to the next), one plain line is always there to say.
+   */
+  const checkLines = (lines: S.Said[], where: string, mayWait = false) => {
+    for (const l of lines) if (typeof l !== 'string') checkWhen(l.when, `${where}: "${l.say.slice(0, 40)}"`, true);
+    if (!mayWait && !lines.some((l) => typeof l === 'string')) err(`${where}: every line waits on something, so there may be nothing to say: keep one that does not`);
+  };
   /** Every beat names a rumour, clue and speaker that exist. */
   const checkScene = (beats: S.Beat[], where: string) => {
     for (const b of beats) {
@@ -452,6 +460,8 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     const where = `person ${p.id}`;
     if (!locations[p.locationId]) err(`${where}: missing location "${p.locationId}"`);
     checkScene(p.meet, `${where} meet`);
+    checkLines(p.idle, `${where} idle`);
+    if (p.daily) checkLines(p.daily.rumour, `${where} daily rumour`);
     const seen = new Set<string>();
     for (const r of p.remarks) {
       if (seen.has(`remark:${r.id}`)) err(`${where}: duplicate remark "${r.id}"`);
@@ -567,6 +577,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     if (!loc) err(`${where}: missing location "${c.locationId}"`);
     for (const zid of c.zones ?? []) if (loc && !loc.zones.some((z) => z.id === zid && z.cast)) err(`${where}: "${zid}" is not a zone a cast can reach`);
     if (c.when) checkWhen(c.when, where, true);
+    for (const [cue, lines] of Object.entries(c.lines)) checkLines(lines, `${where} cue ${cue}`, true);
     for (const cue of Object.keys(c.lines)) {
       // A legend's own cues name him; land:<id> may name a kind or a legend.
       const [kind, id] = cue.split(':');
@@ -578,7 +589,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     if (!c.lines.land && !c.lines.arrive) issues.warnings.push(`${where}: no "land" or "arrive" lines, so it may never speak`);
   }
 
-  legendRules(legendaries, { locations, people, quests, letters, regions, species, occByLocation }, checkWhen, issues);
+  legendRules(legendaries, { locations, people, quests, letters, regions, species, occByLocation }, checkWhen, issues, checkLines);
   // The other castaway's list: one line per legend, in order, and something to read it in.
   const listed = Object.values(legendaries).filter((l) => l.list);
   for (const l of listed) if (l.tier !== 'legend') err(`named fish ${l.id}: has a line on the list, which is for legends`);
@@ -608,6 +619,7 @@ function legendRules(
   c: { locations: Record<string, S.Location>; people: Record<string, S.Person>; quests: Record<string, S.Quest>; letters: S.Letter[]; regions: Record<string, S.Region>; species: Record<string, S.Species>; occByLocation: Record<string, S.Occurrence[]> },
   checkWhen: (when: S.Cond[][], where: string, personal: boolean) => void,
   issues: Issues,
+  checkLines: (lines: S.Said[], where: string) => void,
 ): void {
   const err = (m: string) => issues.errors.push(m);
   const regionOfPerson = (id: string) => c.locations[c.people[id]?.locationId ?? '']?.regionId;
@@ -642,6 +654,10 @@ function legendRules(
     // A protected kind goes back, so it has no keeping; any other kind is a choice with a story either way.
     const limit = (c.occByLocation[l.spawn.locationId] ?? []).find((o) => o.speciesId === l.speciesId && o.zones.includes(l.spawn.zone) && o.keepMaxCm != null)?.keepMaxCm;
     const keepable = !c.species[l.speciesId]?.conservation.releaseOnly && (limit == null || l.lengthCm <= limit);
+    if (l.story) {
+      l.story.lost.forEach((g, i) => checkLines(g, `${where} story lost ${i + 1}`));
+      for (const k of ['kept', 'released', 'again'] as const) if (l.story[k]) checkLines(l.story[k]!, `${where} story ${k}`);
+    }
     if (l.story && keepable && (!l.story.keep || !l.story.kept)) err(`${where}: no words for keeping him`);
     if (l.story && !keepable && (l.story.keep || l.story.kept)) err(`${where}: words for keeping him, but his kind always goes back`);
     const speaks = (when: S.Cond[][], keys: string[], stages: string[]) => when.some((g) => g.some((x) =>

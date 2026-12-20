@@ -1364,7 +1364,17 @@
       "rumour": [
         "And hear this, boy, from a man on the pier who had it from his cousin.",
         "Now I tell you something I no tell everybody.",
-        "Delphine heard it first, so the whole town know it, but I tell it better."
+        {
+          "say": "Delphine heard it first, so the whole town know it, but I tell it better.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "delphine"
+              }
+            ]
+          ]
+        }
       ],
       "rumourEvery": 3
     },
@@ -2087,14 +2097,24 @@
     "visualNotes": "A Garifuna Belizean woman of sixty-one who runs the fish market: strong and sturdy, dark-brown skin, hair tied up in a bright patterned head wrap, gold hoop earrings, and a rubber apron over a T-shirt. Talking, mouth open mid-sentence, leaning in as if passing on news, one eyebrow raised.",
     "meet": [
       {
-        "say": "So you’re the raft! Alvarez told Marisol, Marisol told her sister, her sister told me this morning, and here you are already, smaller than I heard."
+        "say": "So you’re the raft! Alvarez told Front Street, Front Street told somebody’s sister, the sister told me this morning, and here you are already, smaller than I heard."
       },
       {
         "say": "Delphine: everything with fins comes across this scale sooner or later, and so does everybody in town. Grunt’s a dollar a pound today."
       }
     ],
     "idle": [
-      "Smoked keeps a month and sells for more, whatever Marisol tells you. Jack’s a dollar fifty a pound.",
+      {
+        "say": "Smoked keeps a month and sells for more, whatever Marisol tells you. Jack’s a dollar fifty a pound.",
+        "when": [
+          [
+            {
+              "type": "met",
+              "person": "marisol"
+            }
+          ]
+        ]
+      },
       "Restaurants pay double off the board when they’re desperate, and they’re always desperate on a Friday. Snapper’s two dollars.",
       "Somebody’s always selling something, and somebody’s always talking about it, and the somebody is usually me."
     ],
@@ -4026,7 +4046,17 @@
       },
       "rumour": [
         "And now the news from upriver, which Rádio Raimundo had from a man who had it from a fish.",
-        "Exclusive, Belize, nobody else has this, except Bené. Bené has everything first.",
+        {
+          "say": "Exclusive, Belize, nobody else has this, except Bené. Bené has everything first.",
+          "when": [
+            [
+              {
+                "type": "met",
+                "person": "bene"
+              }
+            ]
+          ]
+        },
         "A word from our sponsor, the bar on the corner, where I heard this last night."
       ],
       "rumourEvery": 3
@@ -7160,7 +7190,17 @@
     "idle": [
       "Used to be you could walk across this harbour on crab boats. Now you could set a pot from here to Seldovia and bring up a boot.",
       "Charter’s full Thursday with dentists from Ohio. Lovely people, but they whistle.",
-      "Marlys was here at six with the count, and we had words. Same words as yesterday."
+      {
+        "say": "Marlys was here at six with the count, and we had words. Same words as yesterday.",
+        "when": [
+          [
+            {
+              "type": "met",
+              "person": "marlys"
+            }
+          ]
+        ]
+      }
     ],
     "ready": "Don’t stand there dripping on my deck. Let’s see it.",
     "remarks": [
@@ -8263,7 +8303,17 @@
     ],
     "idle": [
       "Cod in winter, reds in summer, and in between whatever’s on the dock. Three hundred and twenty days last year.",
-      "Days to the flight: I know the number, but I don’t say it. Bad luck, Sir Augie says.",
+      {
+        "say": "Days to the flight: I know the number, but I don’t say it. Bad luck, Sir Augie says.",
+        "when": [
+          [
+            {
+              "type": "met",
+              "person": "augie"
+            }
+          ]
+        ]
+      },
       "My son asks on the phone if it snows here. I say only on Tuesdays."
     ],
     "ready": "Okay. Show me.",

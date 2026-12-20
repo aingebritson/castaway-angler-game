@@ -194,6 +194,17 @@ export const Cond = z.discriminatedUnion('type', [...BaseCond.options, NotCond, 
 /** Any one group, all holding. */
 export const When = z.array(z.array(Cond));
 
+/**
+ * One line in a list someone picks from (idle lines, a daily opener, a companion's bubbles, the thoughts of a
+ * legend's story): plain words, or words said only while `when` holds, such as a line naming a neighbour once the
+ * player has met them (decisions entry 134). Each list keeps a plain line, except a companion's cue, which falls
+ * through to the next cue when nothing in it can be said.
+ */
+export const said = (min: number) => z.union([z.string().min(min), z.object({ say: z.string().min(min), when: z.array(z.array(Cond).min(1)).min(1) }).strict()]);
+export type Said = string | { say: string; when: Cond[][] };
+/** The words of a line. */
+export const sayOf = (l: Said): string => (typeof l === 'string' ? l : l.say);
+
 export const GatherNode = z.object({
   /** One item, or a weighted table to draw from on each pick. */
   item: id.optional(),
@@ -640,17 +651,17 @@ export const Legendary = z.object({
   /** The castaway's words for what happens with him. */
   story: z.object({
     /** After each loss, in turn, what was seen of him; the last one repeats. */
-    lost: z.array(z.array(z.string().min(5)).min(1)).min(1),
+    lost: z.array(z.array(said(5)).min(1)).min(1),
     /** On the landing card, first time: what is seen of him as he comes in, like an old tag in his back. */
     landed: z.string().min(10).optional(),
     /** On the landing card: his story either way. A protected kind goes back, so it has no keeping. */
     keep: z.string().min(10).optional(),
     release: z.string().min(10),
     /** Thought after each choice. */
-    kept: z.array(z.string().min(5)).min(1).optional(),
-    released: z.array(z.string().min(5)).min(1),
+    kept: z.array(said(5)).min(1).optional(),
+    released: z.array(said(5)).min(1),
     /** Landed again, after he was let go. */
-    again: z.array(z.string().min(5)).min(1),
+    again: z.array(said(5)).min(1),
   }).optional(),
 });
 
@@ -823,7 +834,7 @@ export const Daily = z.object({
    */
   count: z.array(z.string().min(10)).min(1).optional(),
   /** Said before a rumour not yet heard, on the days he has one. The rumour's own words follow. */
-  rumour: z.array(z.string().min(10)).min(1),
+  rumour: z.array(said(10)).min(1),
   /** One day in this many carries a rumour. */
   rumourEvery: z.number().int().min(2).default(3),
 }).refine((d) => !!d.water || (!!d.big && !!d.small), { message: 'a daily word needs big and small tide lines, or water lines' });
@@ -861,7 +872,7 @@ export const Person = z.object({
   /** Played the first time the player opens this person. */
   meet: Scene,
   /** One line at the top when there is nothing new to say. */
-  idle: z.array(z.string()).min(1),
+  idle: z.array(said(1)).min(1),
   /** The line at the top when an errand is ready to hand in. */
   ready: z.string().optional(),
   daily: Daily.optional(),
@@ -894,7 +905,7 @@ export const Companion = z.object({
   /** Any one group, all holding. None: whenever they are there. */
   when: z.array(z.array(Cond).min(1)).optional(),
   /** Lines by cue: one is picked at random, avoiding the last few said. */
-  lines: z.record(z.string().regex(COMPANION_CUES, 'unknown companion cue'), z.array(z.string().min(2)).min(1)),
+  lines: z.record(z.string().regex(COMPANION_CUES, 'unknown companion cue'), z.array(said(2)).min(1)),
 });
 
 /** A written message, delivered as a card the next time the player is in any town, and kept in the log. */

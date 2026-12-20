@@ -337,10 +337,11 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 - **Remarks**: the world notices. Each has conditions in the shared condition language: what the player has caught, lost, seen, been told or carried, where they have been and for how long, a legend's stage. It plays once, the highest priority first, one per visit.
 - **Topics**: what the player can ask a person about, once its condition holds. Some carry a rumour or a clue.
 - **Letters** arrive in any town, some after days in the post (`after`), and are kept in the log. People write to each other's regions this way.
-- **Errands**: a chain of four to eight per person, offered in order. An errand can wait on something done elsewhere (`Quest.when`); until then the person has nothing to ask.
+- **Errands**: a chain of four to eight per person, offered in order. An errand can wait on something done elsewhere (`Quest.when`), such as meeting someone its words name; until then the person has nothing to ask. An errand already taken never waits.
+- **Nobody is named before they are met** (decisions entries 129 and 134). A line names someone of its own town only once the player has met them. A line in a list (an idle line, a daily opener, a companion's bubble, a thought in a legend's story) can wait on a condition of its own, and is said only once it holds.
 - Every rumour, clue or recipe given is said or written in a beat, and stamped as it is said. Coins and things toast; knowledge does not.
 
-**Companions.** In each region one person rides along at a spot: Tobias on the Town Pier by day and in the skiff at the Cut at dusk, Raimundo in the canoe once met. They have short lines for what happens: arriving, a long cast, a missed bite, a landing, a loss, a take, a water event, a legend. At most one line every 40 seconds, and none mid-fight except as a legend is hooked and as a fight ends.
+**Companions.** In each region one person rides along at a spot: Tobias on the Town Pier by day and in the skiff at the Cut at dusk, Raimundo in the canoe once met. They have short lines for what happens: arriving, a long cast, a missed bite, a landing, a loss, a take, a water event, a legend. A line can wait on a condition, such as Raimundo naming Joelma only once she has been met; a cue with nothing it can say gives way to the next. At most one line every 40 seconds, and none mid-fight except as a legend is hooked and as a fight ends.
 
 **The daily word.** One person per region reads the day the first time they are opened each local day: Tobias the tides, by the moon, in the Cayes; Raimundo the water level on the river. Every few days it carries a rumour.
 
@@ -496,6 +497,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
 | Letter | `letters.json` | A scene by post, with days in the post (`after`) and an optional reward |
 | Companion | `companions.json` | Lines by cue for a person riding along at a spot |
+| A line that waits | `Person.idle`, `daily.rumour`, a companion's lines, a legend's story thoughts | `{ say, when }`: said only while `when` holds (decisions entry 134) |
 | Errand gate | `Quest.when` | An errand offered only once something elsewhere holds |
 | Water event | `Location.events` | Birds, a boil, tailing, a school, rollers or nervous water: where, when, how often, and what it brings |
 | Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
@@ -667,7 +669,7 @@ Exceptions, each deliberate:
 | Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
-| No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in a line that can wait, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
+| No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in any line, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
 | A lure's seconds and strikes an hour in each zone, cast to its far edge | `npm run sim` | For the balance review |
