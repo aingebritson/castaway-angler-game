@@ -19,7 +19,7 @@ Tall portrait phone background, as tall and narrow as possible (the game shows i
 
 Scene: The Drop, open sea outside the barrier reef, where the reef wall falls away into deep water. Outside the reef the bottom falls away in a wall of coral, and then there is no bottom at all. Lines of gold weed drift on the deep blue.
 
-Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then the wall (the reef drops away underneath), weed line (a drifting line of gold weed) and open blue (deep blue, with nothing under it) toward the horizon. There is no shore here: this is seen from the deck of a sailing boat outside a barrier reef, looking out to sea. In the foreground the water is bright turquoise over the top of the reef wall, with coral just visible below the surface along the left side; beyond it the colour falls off sharply into deep cobalt blue. Across the middle distance a long, ragged line of floating golden-brown sargassum weed drifts on the blue. Past it the sea is open, deep ink-blue to a clean horizon. Bright tropical light.
+Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then the wall (the reef drops away underneath), weed line (a drifting line of gold weed) and open blue (deep blue, with nothing under it) toward the horizon. There is no shore here: this is seen from the deck of a sailing boat outside a barrier reef, looking out to sea. In the lower part of the image the water is bright turquoise over the top of the reef wall, with coral just visible below the surface along the left side; a little below the middle of the image the colour falls off sharply into deep cobalt blue. A long, ragged line of floating golden-brown sargassum weed drifts across the middle of the image, about halfway down, close beyond the edge of the reef and well below the horizon. Between the weed and the horizon is a wide band of open sea, deep ink-blue, with nothing on it. Bright tropical light.
 ```
 
 Midjourney version (add the reference images as style references):
@@ -30,18 +30,6 @@ Field-guide watercolour illustration with a fine dark ink line, naturalist's pla
 
 # Specimens
 
-## specimen/coryphaena-hippurus
-
-Save as `art/inbox/specimen__coryphaena-hippurus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Dolphinfish (Coryphaena hippurus). Long, compressed body tapering to a deeply forked tail; blunt, steep forehead, squarer in big males; one dorsal fin running from the head almost to the tail; vivid blue-green back, golden-yellow sides with small blue and dark spots; bluish pectoral fins.
-```
-
 ## specimen/thunnus-atlanticus
 
 Save as `art/inbox/specimen__thunnus-atlanticus.png`
@@ -51,55 +39,7 @@ Simplified field-guide watercolour illustration for a cozy mobile fishing game, 
 
 A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
 
-Subject: Blackfin tuna (Thunnus atlanticus). Compact torpedo-shaped tuna; metallic dark blue back, silver-white belly, a faint golden-bronze lateral band; short pectoral fins; dusky finlets with little yellow; crescent tail.
-```
-
-## specimen/lobotes-surinamensis
-
-Save as `art/inbox/specimen__lobotes-surinamensis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Tripletail (Lobotes surinamensis). Deep, compressed body; mottled brown, yellow-brown or nearly black; rounded soft dorsal and anal fins set far back beside a rounded tail, so it looks three-tailed; concave head profile; small eye.
-```
-
-## specimen/istiophorus-platypterus
-
-Save as `art/inbox/specimen__istiophorus-platypterus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Sailfish (Istiophorus platypterus). Slender, compressed billfish; long thin round bill; enormous sail-like first dorsal fin, dark blue with small black spots, taller than the body is deep; very long thin pelvic fins; dark blue back with pale blue vertical bars of spots, silver-white belly; deeply forked crescent tail.
-```
-
-## specimen/makaira-nigricans
-
-Save as `art/inbox/specimen__makaira-nigricans.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Blue marlin (Makaira nigricans). Huge, heavy-bodied billfish; long stout bill; pointed first dorsal fin lower than the body is deep; long sickle-shaped pectoral fins that fold flat; cobalt-blue back, silver-white belly with faint pale blue vertical bars; tall crescent tail.
-```
-
-## specimen/carcharhinus-falciformis
-
-Save as `art/inbox/specimen__carcharhinus-falciformis.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Silky shark (Carcharhinus falciformis). Slender, streamlined shark; long rounded snout; first dorsal fin starts behind the pectorals, with a low ridge between the dorsals; very long, narrow pectoral fins; smooth bronze-grey back and white belly; no conspicuous fin markings.
+Subject: Blackfin tuna (Thunnus atlanticus). Compact torpedo-shaped tuna; metallic dark blue back, silver-white belly, a faint golden-bronze lateral band; short pectoral fins; dark, dusky fins: the first dorsal blackish, the second dorsal and anal fins dusky grey with a silvery sheen, none of them golden or yellow; the finlets behind the second dorsal and anal fins dusky grey-black with thin white edges and at most a trace of yellow, never bright yellow (bright yellow finlets are the mark of every other tuna, and the dark ones are how a blackfin is told apart); crescent tail.
 ```
 
 # Items

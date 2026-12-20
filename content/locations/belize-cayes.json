@@ -1289,7 +1289,7 @@
     },
     "scene": {
       "background": "scene/the-drop",
-      "look": "There is no shore here: this is seen from the deck of a sailing boat outside a barrier reef, looking out to sea. In the foreground the water is bright turquoise over the top of the reef wall, with coral just visible below the surface along the left side; beyond it the colour falls off sharply into deep cobalt blue. Across the middle distance a long, ragged line of floating golden-brown sargassum weed drifts on the blue. Past it the sea is open, deep ink-blue to a clean horizon. Bright tropical light.",
+      "look": "There is no shore here: this is seen from the deck of a sailing boat outside a barrier reef, looking out to sea. In the lower part of the image the water is bright turquoise over the top of the reef wall, with coral just visible below the surface along the left side; a little below the middle of the image the colour falls off sharply into deep cobalt blue. A long, ragged line of floating golden-brown sargassum weed drifts across the middle of the image, about halfway down, close beyond the edge of the reef and well below the horizon. Between the weed and the horizon is a wide band of open sea, deep ink-blue, with nothing on it. Bright tropical light.",
       "waterPolygon": [
         [
           0,

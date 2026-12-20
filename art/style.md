@@ -37,7 +37,7 @@ Upload two or three of these at the start of every batch conversation, chosen fr
 - **One conversation per batch of one asset type**, for example the reef fish. Upload once, then paste the prompts in turn.
 - **Start a fresh conversation when the style drifts**: heavier outlines, more saturated colour or a cleaner digital finish. Upload the references again and carry on.
 - **When words fail, upload a photo.** The green turtle came back with the wrong scute pattern three times, however exactly the prompt spelled out the count. One photo of a real green turtle seen from above fixed it first time. Add it as a third reference and say what it is for: "Use the photo only for the shell pattern and anatomy; keep the style of the other images." Keep these photos out of the repo.
-- **Check for borrowed details** before keeping an image: bars from the sergeant major on a plain fish, the bonefish's snout on another species, extra legs on a crab.
+- **Check for borrowed details** before keeping an image: bars from the sergeant major on a plain fish, the bonefish's snout on another species, extra legs on a crab. Image models also borrow from a better-known relative: the first blackfin tuna came with the yellowfin's bright yellow finlets.
 
 ## Rules from the bake-off
 
@@ -71,7 +71,7 @@ Set before the first Alaska batch, December 2026; revise it from what that batch
    No writing: anything with paper on it (tickets, notes, labels) comes back with words unless its notes ask for lines that cannot be read. Never ask for a phone number or a name; the first ticket north invented a number in Homer's real exchange.
    Rods in hand: the game draws the top of the rod from the image's top-left corner, so nothing may hang off that end. The bamboo rod's loose line, which suits the item icon, was erased from the rod image by hand. A rod's in-hand painting takes `handNotes` when its icon's `visualNotes` would mislead it (the big-game icon has no reel; the rod in hand needs one).
 4. Save to `art/inbox/` under the name the prompt sheet gives, then run `npm run art:ingest`.
-5. Scenes only: set the top of the scene's `waterPolygon` to the horizon height in the image, and check the tap spots sit on the things they name.
+5. Scenes only: set the top of the scene's `waterPolygon` to the horizon height in the image, and check the tap spots sit on the things they name. Where a zone is named for something painted, check it sits in that zone's band: after four casts the game shows each zone's name at the middle of its band. The first Drop painted its weed line so close to the horizon that the "Open blue" tag sat on the weed, and since the zones are tuned, the painting went back for an edit rather than the zones moving.
    Maps: check each pin sits on the place it names. The map fills a 1 : 1.05 panel with `object-fit: cover`, so a square painting loses a sliver at each side.
 6. When a batch turns out especially well, swap its best image into the reference table above.
 
