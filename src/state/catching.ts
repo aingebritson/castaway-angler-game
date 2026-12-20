@@ -8,7 +8,7 @@ import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type Wai
 import { chance } from '../sim/rng';
 import { moonIndex } from '../sim/time';
 import { noteObs } from './known';
-import { legendBites, legendLanded, legendLost } from './legends';
+import { legendLanded, legendLost, legendsInWater } from './legends';
 import type { GameState, KeptFish } from './state';
 import { type Ctx, type GameEvent, type Reveal, addItem, autoEquip, countEvent, describeRig, entry, has, isDark, log, rigOf, sunAt, takeItem, tidyRig, toast, withRng } from './core';
 import { gain } from './camp';
@@ -62,8 +62,7 @@ export function rollBite(s: GameState, ctx: Ctx, zoneId: string, boost?: Boost):
   const b = ctx.content.balance;
   return withRng(s, (rng): Bite => {
     // A legend takes when all his conditions hold, out of his best months now and then; a kept one is gone.
-    for (const leg of Object.values(ctx.content.legendaries)) {
-      if (!legendBites(s, ctx.content, leg.id)) continue;
+    for (const leg of legendsInWater(s, ctx.content)) {
       const p = legendChance(leg, c);
       if (p > 0 && chance(rng, p)) return legendaryBite(leg, c);
     }

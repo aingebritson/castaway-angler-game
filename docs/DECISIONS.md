@@ -23,6 +23,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 33 | 94 | Specimens can be preserved where they are caught |
 | 45 | 126 | The horizon comes from the water polygon before the art loads, too |
 | 65 | 74, 104 | Old Gold built, then rewritten with the river |
+| 70 | 138 | The finder also shows a big mark where a legend could take now |
 | 72 | 127 | The sloop opens the Drop, an offshore place of its own |
 | 75 | 87, 121, 126 | Painted art in place of the placeholders and the map; one placeholder for every place |
 | 79 | 80, 82 | The rarity target is the species quota |
@@ -35,7 +36,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; making the promises pay, 137. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; making the promises pay, 137 and 138. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1057,6 +1058,25 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - `npm run golden`: every scene's state hash changes, because the save is version 8 with new fields. Five scenes (island, cayes, lure, river, night) play and draw exactly as before. **Alaska plays differently** (caught 121 to 114, said 4 to 11, lost 0 to 1, a different drawing), because the scene fishes the Spit and the Spit's junk table changed. Both runs hook their first junk 29 seconds in: the old table gave a crate there, the new one a glass float. A crate opens with three beach-wrack picks from the save's dice and a glass float draws none, so every roll after it differs. Put back for one run, the old table returns Alaska's play and drawing to the old hashes exactly. The 11 lines said are all "Something heavy. Not pulling back.", the line for hooking junk.
     - Tests: `tests/promises.test.ts`: the price by age and the floor, the cooler's extra day, selling at the aged price, preserved fish keeping theirs; the grace period on every save fixture, and rack slots migrating to the camp; one smokehouse per town, each opening, curing, scoped to its place and naming its fish, and the island's rack as before; no island material in any junk table off the island, and what junk is worth an hour; each shop's float and sinker, their tints, and buying them rigs them.
 
+138. **The fish finder's big mark** (playtest note, 18 December 2026; Andy chose it on 20 December, call 5 of the plan in `docs/PROMISES.md`). This changes entry 70 in part. Andy asked whether the finder does anything beyond letting you catch new fish. It did three things. It opened four deep catfish across five spots on the Rio Negro (`minGear.requiresFinder`). While aiming, each zone's label added "finder: 3 kinds below, 1 new" (`finderText` in `scenes/fishing/draw.ts`). And it counted toward Augie's first errand in Alaska and the Voyager rank. Nothing it showed changed how you fish, though its description promises it "finds the deep holes where the giants lie". The note's ideas were marks under the boat to cast at, a legend's sign only the finder shows, work in every region that sells it, or pricing it as a key. Andy chose the second, as the plan's "big mark".
+    - **The rule** is `finderBigMark` in `sim/catch.ts`, beside the counts (`finderReadout`). A zone shows the mark when a legend could take there right now: his four conditions about the water and the hour hold, *where*, *when*, *season* and *moon*. They are judged by `legendWaterHolds`, split out of `legendDimensionHolds`, so the bite and the mark read one definition of each.
+      - His bait doesn't count. It is about the rig, not the water: the sonar sees him whatever is on the hook.
+      - Out of his best months or his best time of day he can still take, at the cut chance (entries 99 and 132), but there is no mark. The mark is for his best times. It turns a long hunt, such as Old Gold's (about 1 strike in 200 out of season), into reading the water, rather than showing him everywhere he could ever be.
+    - **Which fish.** Every record in `content/legendaries.json` counts, named fish included, and no code names one. Only the ones still in the water count: `legendsInWater` in `state/legends.ts`, which `rollBite` now reads too, so the mark never shows for a fish that can't take. A kept one shows nothing, and neither does a named fish nobody has told the player about yet. One let go is still out there and still shows.
+    - **The look.** A small sonar arch: the crescent a big fish draws on a colour screen as it passes under the boat, thick on top and tapering to points, in the hot red-orange of a strong return. It breathes slowly, as the screen refreshes.
+      - It sits in the zone's finder reading, after "finder:" and before the counts. A long label, such as "Lagoon mouth · out of range · finder: 8 kinds below, 8 new", runs off the edge of a narrow phone, and the mark has to stay on screen.
+      - It has no words. It never says which fish, or why.
+      - A first try, a red core in a yellow band, read as a little rainbow at 12 pixels and was dropped.
+    - **No sound.** The finder's reading is drawn only while the thumb is aiming, and refreshes every three seconds. A sound would play on every aim, or need a memory of marks already heard, which would be new save state. It would also turn reading the water into an alert. The scene's sounds are for things that happen on the water, such as a bite, a sign or a duel; the mark is something you read.
+    - **Unchanged:** the counts, the Rio's finder catches, Augie's errand, the Voyager rank, and the finder's description, which the mark now makes true. No save field changes.
+    - **Golden.** `npm run golden` is identical on all six lines. No golden scenario carries a finder: the bot is given only its rig. The bot also presses, drags and releases in one frame, so the aim and its labels are never drawn. `rollBite` reading `legendsInWater` keeps the same legends in the same order, and every state hash is the same.
+    - **Seen in the browser pane:** the lagoon, a finder aboard, noon on 15 October, rigged with a plug rather than Old Gold's popper. The arch shows on the lagoon mouth and nowhere else; at night, and without the finder, there is none.
+    - Tests: `finder.test.ts`:
+      - the rule, with a legend made up for the test: all four hold; each fails alone; out of his months or his hours, when he can still take; a rig that can't take him still marks; a legend with no hour, months or moon of his own; several legends;
+      - every record in the content marks in his own zone and in no other;
+      - the legends in the water: kept, let go, and a named fish before and after he is heard of;
+      - the scene's reading at the lagoon mouth, with a finder aboard by day in October, against no finder, night, June and kept.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1093,4 +1113,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - Sight casting (entry 131): `balance.sight`: `landing`, `waiting`, `retrieve` (each `lengths`, `screen`, `keepLengths`, `chance`), `chaseSlackS`, `outpacedLengths`, `holdS`.
 - Talking is chosen (entry 135): no new content fields. `Remark.once: false` now means new again on a later day. Save: `people[id].daily.line` holds the whole word, and `lastTalkAt` is the last time anything was heard.
 - Making the promises pay (entry 137): `Hotspot.cure` (`name`, `made`, `about`, `sources`) with hotspot station `cure`, at most one per place; `balance.economy.freshness` (`freshHours`, `coolerHours`, `stepHours`, `stale`); `balance.smokehouse` (`slots`, `hours`). Save version 8: `KeptFish.freshFrom` and `KeptFish.curedAt`, `RackSlot.at`.
+- The finder's big mark (entry 138): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

@@ -20,7 +20,7 @@ import { companionHere, companionLine, landCues } from '../../state/companions';
 import { legendHooked, legendTook, legendWitnessed } from '../../state/legends';
 import type { Light } from '../light';
 import { type Fit, IDENTITY } from '../fit';
-import { type G, type FishPhase, type FishingHost, type ShownEvent, type ShownSign, type Swimmer, type Ripple, type Drop, K, Y_NEAR, HANDS } from './types';
+import { type G, type FinderLine, type FishPhase, type FishingHost, type ShownEvent, type ShownSign, type Swimmer, type Ripple, type Drop, K, Y_NEAR, HANDS } from './types';
 import * as draw from './draw';
 import * as events from './events';
 import * as swim from './swimmers';
@@ -65,7 +65,7 @@ export class Fishing {
   hintT = 0;
   private rodWhip = 0;
   /** What the fish finder shows under each zone, refreshed every few seconds. */
-  finder: { at: number; text: Record<string, string> } = { at: -99, text: {} };
+  finder: { at: number; byZone: Record<string, FinderLine> } = { at: -99, byZone: {} };
   /** Water events on show (spec section 11.1), and seconds until each one here shows next. */
   events: ShownEvent[] = [];
   eventNext: Record<string, number> = {};

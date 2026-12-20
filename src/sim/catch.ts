@@ -381,6 +381,18 @@ export function legendRigMatches(leg: Legendary, rig: Rig): boolean {
 
 /** Does one of a legend's conditions, the one a clue of this dimension tells, hold for this cast? */
 export function legendDimensionHolds(leg: Legendary, dim: ClueDimension, ctx: CatchCtx): boolean {
+  return dim === 'bait' ? legendRigMatches(leg, ctx.rig) : legendWaterHolds(leg, dim, ctx);
+}
+
+/** A legend's conditions that are about the water and the hour, not about what is on the hook. */
+export type WaterDimension = Exclude<ClueDimension, 'bait'>;
+export const WATER_DIMENSIONS: readonly WaterDimension[] = ['where', 'when', 'season', 'moon'];
+
+/** The water and the hour: where a cast goes and when, with no rig. */
+export type WaterCtx = Pick<CatchCtx, 'locationId' | 'zoneId' | 'phase' | 'month' | 'moon'>;
+
+/** Does one of his conditions about the water and the hour hold here and now? */
+export function legendWaterHolds(leg: Legendary, dim: WaterDimension, ctx: WaterCtx): boolean {
   const s = leg.spawn;
   switch (dim) {
     case 'where':
@@ -391,9 +403,19 @@ export function legendDimensionHolds(leg: Legendary, dim: ClueDimension, ctx: Ca
       return !s.months.length || s.months.includes(ctx.month);
     case 'moon':
       return !s.moon || (ctx.moon != null && s.moon.includes(ctx.moon));
-    case 'bait':
-      return legendRigMatches(leg, ctx.rig);
   }
+}
+
+/**
+ * The fish finder's big mark (decisions entry 138): one of these legends could take in this zone right now. His
+ * place, his best hour, his best months and his moon all hold. His bait is about the rig, not the water, so it
+ * doesn't count: the sonar sees him whatever is on the hook. Out of his best months or hours his chance is cut,
+ * not nothing, but the finder shows no mark. `legends` are the ones still in the water; the save decides which
+ * (`legendsInWater` in `state/legends.ts`). It never says which legend.
+ */
+export function finderBigMark(legends: Iterable<Legendary>, ctx: WaterCtx): boolean {
+  for (const leg of legends) if (WATER_DIMENSIONS.every((d) => legendWaterHolds(leg, d, ctx))) return true;
+  return false;
 }
 
 const NOT_SEASON: ClueDimension[] = ['where', 'when', 'moon', 'bait'];

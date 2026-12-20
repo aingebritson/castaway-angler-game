@@ -22,21 +22,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
   - **At the least, cut the "With a real boat…" line,** so the game does not promise what it never gives.
   - This is story-shaped, so it is Andy's call. It is the same kind of work as the sloop's offshore spot (decisions entry 127).
 
-#### Gear
-
-- **Does the fish finder do anything beyond letting you catch new fish?**
-  *Cause:* it costs 3,200 coins at Porto Mariuá, and again at the Spit. It does three things:
-  - **It is a key on the Rio Negro.** It opens four deep catfish across five spots (`minGear.requiresFinder`): the redtail, the jaú and the dourada in the plunge pool at the rapids, and the piraíba (epic) and the redtail in the deep channel. Nothing outside the Rio needs it.
-  - **It is a readout.** While the line is idle, each zone's label adds "finder: 3 kinds below, 1 new" (`finderText` in `src/scenes/fishing/draw.ts`).
-  - **It counts toward a few things:** Augie's first errand in Alaska (fish three zones of the bay with it aboard), and the "Voyager" rank.
-  Nothing it shows changes how you fish.
-  *Ideas:*
-  - **Show something to act on:** marks under the boat that last a while, such as a school on the ledge or a bait ball deep down, seen only on the finder, with more bites where you cast to them. These are the water events the game already has, with a flag that only a finder shows them.
-  - **A legend's sign only the finder shows:** a big mark on the bottom. Anglers really do find giants this way, and the sign system can take a new kind.
-  - **Give it work in every region that sells it:** Alaska's halibut ledge, the Cayes' deep reef.
-  - **Or let it stay a key,** but price it as one and say so in its description.
-  - This, crafting after the island and the schooner are one pattern: things the game presents as mechanics that are only keys or scenery (the sloop was one, until the Drop). They may be worth one design pass together.
-
 ### Art
 - **Moving sighting silhouettes look janky.** The dolphin is the worst. Underwater sightings are less bad but still not great. Turns and the dolphin's roll are now smoothed (decision 87). Look again in play; if they still jar, the next step is painted art for the moving shapes, or showing only a splash or wake for dolphins.
 

@@ -4,14 +4,16 @@
  * scene's state; the little it changes (ripples from a rolling dolphin, the finder's cached readout, where the zone
  * tags sit) is the scene's to keep.
  */
-import { castRange, finderReadout } from '../../sim/catch';
+import { castRange, finderBigMark, finderReadout } from '../../sim/catch';
 import { type FightState, coverDir, inCover } from '../../sim/fight';
 import { clamp, lerp, range } from '../../sim/rng';
+import { moonIndex } from '../../sim/time';
 import { sunAt, finderTier } from '../../state/actions';
+import { legendsInWater } from '../../state/legends';
 import type { Light } from '../light';
 import { TOP_DOWN, drawRoller, drawShape, drawSwimmerHead } from '../silhouettes';
 import { assetImage } from '../../platform/assets';
-import { type G, type Swimmer, Y_NEAR } from './types';
+import { type FinderLine, type G, type Swimmer, Y_NEAR } from './types';
 import type { Fishing } from './scene';
 import * as events from './events';
 import * as swim from './swimmers';
@@ -607,21 +609,53 @@ export function drawCover(scene: Fishing, g: G, f: FightState): void {
   g.shadowBlur = 0;
 }
 
-/** With a fish finder aboard, each zone label says how many kinds are below right now, and how many are new. */
-export function finderText(scene: Fishing): Record<string, string> {
-  if (scene.t - scene.finder.at < 3) return scene.finder.text;
+/**
+ * With a fish finder aboard, each zone label says how many kinds are below right now, and how many are new; and
+ * `big` when a legend could take there now (the big mark, decisions entry 138). Read every few seconds.
+ */
+export function finderText(scene: Fishing): Record<string, FinderLine> {
+  if (scene.t - scene.finder.at < 3) return scene.finder.byZone;
   const { store } = scene.host;
   const s = store.state;
-  const text: Record<string, string> = {};
+  const byZone: Record<string, FinderLine> = {};
   if (finderTier(s, store.content) > 0) {
-    const sun = sunAt(store.ctx(), scene.loc.id);
+    const ctx = store.ctx();
+    const sun = sunAt(ctx, scene.loc.id);
+    const moon = moonIndex(ctx.now);
+    const legends = legendsInWater(s, store.content);
     for (const z of scene.zones) {
       const r = finderReadout({ content: store.content, locationId: scene.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month, local: sun.local }, (id) => s.guide[id]?.state === 'caught');
-      text[z.id] = r.kinds ? ` · finder: ${r.kinds} kind${r.kinds > 1 ? 's' : ''} below${r.unknown ? `, ${r.unknown} new` : ''}` : ' · finder: nothing below';
+      const big = finderBigMark(legends, { locationId: scene.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month, moon });
+      const counts = r.kinds ? `${r.kinds} kind${r.kinds > 1 ? 's' : ''} below${r.unknown ? `, ${r.unknown} new` : ''}` : big ? '' : 'nothing below';
+      byZone[z.id] = { text: counts, big };
     }
   }
-  scene.finder = { at: scene.t, text };
-  return text;
+  scene.finder = { at: scene.t, byZone };
+  return byZone;
+}
+
+/**
+ * The big mark: a sonar arch, the crescent a big fish draws on a colour screen as it passes under the boat, thick on
+ * top and tapering to points, in the hot colour of a strong return. It sits on the label's baseline, about `fs`
+ * high, and breathes slowly as the screen refreshes. Returns its width.
+ */
+export function drawBigMark(scene: Fishing, g: G, x: number, base: number, fs: number): number {
+  const rx = fs * 0.8;
+  const ry = fs * 0.72;
+  const cx = x + rx;
+  const cy = base - fs * 0.1;
+  const a = 0.82 + 0.18 * Math.sin(scene.t * 2.4);
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,0.45)';
+  g.shadowBlur = 3;
+  g.fillStyle = `rgba(240,104,64,${a})`;
+  g.beginPath();
+  g.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2);
+  g.ellipse(cx, cy, rx, ry - fs * 0.36, 0, Math.PI * 2, Math.PI, true);
+  g.closePath();
+  g.fill();
+  g.restore();
+  return rx * 2;
 }
 
 export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: number }): void {
@@ -649,7 +683,16 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
     g.textAlign = 'left';
     g.fillStyle = `rgba(255,255,255,${inReach ? 0.8 : 0.45})`;
     const why = reach < z.minCastRange ? ' · out of range' : ' · too dark';
-    g.fillText(z.name + (inReach ? '' : why) + (finderText(scene)[z.id] ?? ''), W * 0.04, y - 3);
+    const f = finderText(scene)[z.id];
+    const head = z.name + (inReach ? '' : why) + (f ? ' · finder: ' : '');
+    if (!f?.big) g.fillText(head + (f?.text ?? ''), W * 0.04, y - 3);
+    else {
+      // The mark comes first in the reading, so it is on screen even when a long label runs off the edge.
+      g.fillText(head, W * 0.04, y - 3);
+      const x = W * 0.04 + g.measureText(head).width;
+      const w = drawBigMark(scene, g, x, y - 3, small);
+      g.fillText(f.text, x + w + small * 0.35, y - 3);
+    }
   }
   // flight path
   g.strokeStyle = 'rgba(255,255,255,0.75)';

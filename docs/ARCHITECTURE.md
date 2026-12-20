@@ -52,7 +52,7 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | `errands.ts` | Errand progress (`on*Quests`), with one matcher for a fish against a catch errand, landed or kept (`catchMatches`) |
 | `port.ts` | The market, shops, the orders board, and taking and handing in errands. A kept fish's price now (`priceNow`: its grade, its age and the cooler, or its cure), and its freshness for the UI (`freshness`, `curedWord`) |
 | `talk.ts` | Conversations: what plays as a person opens (a first meeting and the errand after it), what the player chooses to hear (errands, remarks, topics, reporting back), the dot rule (`newsFor`), their line, letters |
-| `legends.ts` | Legend stages, signs witnessed, hooked, lost and landed, the other castaway's list |
+| `legends.ts` | Legend stages, which legends are still in the water, signs witnessed, hooked, lost and landed, the other castaway's list |
 | `museum.ts` | Donating and preserving, wings, the trophy wall, badges |
 | `lessons.ts` | Lessons: when one opens, what teaches it |
 | `thoughts.ts` | Story thoughts and saying the next goal out loud |
@@ -91,7 +91,7 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 
 | Module | What it decides |
 | --- | --- |
-| `catch.ts` | Which fish could be here now, one weighted draw for this rig and bait, its size and grade, the wait before a bite, sight-casting reactions, legend chances; what a fish is worth (`fishValue`) and how its price falls with age (`freshStep`, `freshMult`, `freshLeftMs`) |
+| `catch.ts` | Which fish could be here now, one weighted draw for this rig and bait, its size and grade, the wait before a bite, sight-casting reactions, legend chances, and what a fish finder shows (the counts and the big mark); what a fish is worth (`fishValue`) and how its price falls with age (`freshStep`, `freshMult`, `freshLeftMs`) |
 | `fight.ts` | The fight: one control (hold to reel), tension, stamina, line capacity, cover, a legend's stages. Steppable, so the simulator can fight thousands of fish |
 | `events.ts` | Water events and takers, and `whenWorld` |
 | `legends.ts` | Which signs can show and how often |

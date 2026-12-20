@@ -23,6 +23,12 @@ export interface FishingHost {
   companionSay?(personId: string, text: string): void;
 }
 
+/** What the fish finder shows under one zone: the counts, and the big mark when a legend could take there now. */
+export interface FinderLine {
+  text: string;
+  big: boolean;
+}
+
 /** A water event on show: where it is, and how long it has been there. */
 export interface ShownEvent {
   def: WaterEvent;

@@ -92,6 +92,11 @@ export function legendBites(s: GameState, content: Content, id: string): boolean
   return !!leg && legendAbroad(s, id) && (leg.tier !== 'named' || legendReached(s, content, id, 'heard'));
 }
 
+/** The legends still in the water: the ones that can take a bait, in content order. The bite and the finder's big mark both read this. */
+export function legendsInWater(s: GameState, content: Content): Legendary[] {
+  return Object.values(content.legendaries).filter((leg) => legendBites(s, content, leg.id));
+}
+
 /** Can this sign of his show for this player? He is out there, and they have done what it waits for. The world is the scene's to check. */
 export function signOpen(s: GameState, ctx: Ctx, legendId: string, signId: string): boolean {
   const sign = ctx.content.legendaries[legendId]?.signs.find((x) => x.id === signId);
