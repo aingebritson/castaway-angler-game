@@ -882,6 +882,7 @@ When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)"
 
       On graphite the Drop is no better than the patch reef, and on the offshore rod it beats the Cut on graphite (4,500 to 4,700), so the sloop is rewarded without jumping the gear ladder. `tests/gear.test.ts` passes with the Drop among the Cayes. Every zone fishes with a lure: a plug stays 3 to 5 seconds in each zone on a full cast, where the old blue water gave it about a tenth of a second. `npm run pace` plays only the island and is the same as before. `npm run golden`: the island, Cayes, river, Alaska and night scenes play and draw as before. Their state hashes change only with the save version, which was checked by re-running them on version 6. The lure scene, at the Cut, changes because the Cut lost a zone and an event.
     - **Still open from those notes:** the Kenai's thin middle river, a check that every castable zone is wide enough for a lure, and trolling.
+    - **The art is in** (19 December 2026). The Drop's painting and its six specimens. The blackfin tuna first came with the yellowfin's yellow finlets and golden fins, and the painting first put its weed line in the open blue's band, so the "Open blue" tag sat on the weed. Both went back to ChatGPT as edits of themselves and came back right. The Drop's water line is 0.27; with it the weed lies in the weed line's band and each zone's tag sits on its water. The zones were not moved.
 
 ## The first v1 playtest fixes (19 December 2026)
 

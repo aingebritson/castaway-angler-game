@@ -8,39 +8,7 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Scenes
 
-## scene/the-drop
-
-Save as `art/inbox/scene__the-drop.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
-
-Scene: The Drop, open sea outside the barrier reef, where the reef wall falls away into deep water. Outside the reef the bottom falls away in a wall of coral, and then there is no bottom at all. Lines of gold weed drift on the deep blue.
-
-Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then the wall (the reef drops away underneath), weed line (a drifting line of gold weed) and open blue (deep blue, with nothing under it) toward the horizon. There is no shore here: this is seen from the deck of a sailing boat outside a barrier reef, looking out to sea. In the lower part of the image the water is bright turquoise over the top of the reef wall, with coral just visible below the surface along the left side; a little below the middle of the image the colour falls off sharply into deep cobalt blue. A long, ragged line of floating golden-brown sargassum weed drifts across the middle of the image, about halfway down, close beyond the edge of the reef and well below the horizon. Between the weed and the horizon is a wide band of open sea, deep ink-blue, with nothing on it. Bright tropical light.
-```
-
-Midjourney version (add the reference images as style references):
-
-```text
-Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, bright Caribbean colours, clear blue midday sky. The Drop, open sea outside the barrier reef, where the reef wall falls away into deep water. View from the shore out to sea, then the wall, weed line and open blue farther out, deep blue sea and a straight horizon a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
-```
-
 # Specimens
-
-## specimen/thunnus-atlanticus
-
-Save as `art/inbox/specimen__thunnus-atlanticus.png`
-
-```text
-Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
-
-A single specimen, full body, side profile facing left, all fins extended and clearly visible, centred with margin around it. Landscape 1536 x 1024 on a fully transparent background, with no paper texture, water, shadow or other animals. Anatomy must be exact: fin count and position, body shape, tail shape, mouth position and key markings. Keep markings as faint or bold as they are on the real animal; do not invent bars or spots.
-
-Subject: Blackfin tuna (Thunnus atlanticus). Compact torpedo-shaped tuna; metallic dark blue back, silver-white belly, a faint golden-bronze lateral band; short pectoral fins; dark, dusky fins: the first dorsal blackish, the second dorsal and anal fins dusky grey with a silvery sheen, none of them golden or yellow; the finlets behind the second dorsal and anal fins dusky grey-black with thin white edges and at most a trace of yellow, never bright yellow (bright yellow finlets are the mark of every other tuna, and the dark ones are how a blackfin is told apart); crescent tail.
-```
 
 # Items
 
