@@ -67,3 +67,27 @@ Pages the reviewers relied on that are not listed above:
 - [Florida Museum: nurse shark](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ginglymostoma-cirratum/)
 - [Revista de Biología Tropical (2007): blue crab trap catches in Chetumal Bay](https://www.redalyc.org/pdf/449/44955125.pdf) (search excerpt)
 - [FishingBooker: great barracuda fishing in Placencia, Belize](https://fishingbooker.com/fish/barracuda-great/bz/placencia) (search excerpt)
+
+## Preserving, tackle and finds off the hook (decisions entry 137)
+
+Accessed 20 December 2026. "Read" means the page itself was read; "search excerpt" means only a search result's summary was seen.
+
+### The salting table (Port Esperanza)
+
+The cayes kept their catch with salt and sun. Fishermen split the fish, packed them in coarse salt and dried them, then carried them to the Belize City market. The game's salting table cures fish to "Salted" fish, which keep their price.
+
+- Angel Nuñez (2019). [Life of Early Fishermen on Ambergris Caye](https://ambergristoday.com/?p=2782), *Ambergris Today* (read). In 1930–1950, fishermen seined bonefish, mullet, jacks, small barracuda, snapper and permit, then cleaned, "corned" (salted) and sun-dried them. They sailed the salt fish to Belize City and Corozal Town, and the salted fish and roe went on to Guatemala and Honduras for Lent.
+- ambergriscaye.com. [Sleeping on fish (25 years ago)](https://ambergriscaye.com/25years/sleepingonfish.html) (search excerpt; the page refused automated reading). It tells the same trade from one family's memory: salt fish stacked in the boat on the run to town.
+- Smithsonian Magazine (2018). [How Salty Fish Helped the Maya of Belize Bolster Their Economy](https://www.smithsonianmag.com/smart-news/maya-belize-bolstered-their-economy-salty-fish-180970499/) (search excerpt). The Paynes Creek salt works made salt that preserved fish and meat for inland trade. This shows how old the practice is, not how the cayes did it in the 1900s.
+
+### Marisol's float and sinker
+
+Marisol sells a cork float and split shot. These are the plain, cheap tackle any harbour shop of the period would stock. No source was found for tackle made only in Belize, so the shop sells the general kind.
+
+- Wikipedia. [Fishing float](https://en.wikipedia.org/wiki/Fishing_float) (search excerpt), and Collectors Weekly, [Vintage fishing floats](https://www.collectorsweekly.com/fishing/floats) (search excerpt). Cork was the traditional float material before balsa and plastic, and was commonly painted red and white.
+- Florida Sportsman. [Split shot fishing tips](https://www.floridasportsman.com/editorial/split-shot-fishing-tips/510937) (search excerpt). Split shot is a small lead ball split halfway, pinched onto the line.
+
+### Finds in the cayes' junk tables
+
+- British Honduras cent: Numista, [1 cent, Elizabeth II, 1956–1973 (KM# 30)](https://en.numista.com/6414) (search excerpt): a bronze cent, 19.5 mm, scalloped with 12 notches, crowned portrait of the queen. The colony was British Honduras until 1973. An earlier round cent of 1954 (KM# 27) had a plain edge, so the game's scalloped cent is the 1956–73 coin.
+- Sea glass, message bottles, old coins and lures keep the meanings they have on the island. `old-coin` now reads "off a wreck", which fits a reef with a history of wrecks.

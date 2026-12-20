@@ -4,7 +4,7 @@
  */
 import type { Content } from '../content/assemble';
 
-import { fishValue } from '../sim/catch';
+import { fishValue, freshLeftMs, freshMult, freshStep } from '../sim/catch';
 import { range, weighted } from '../sim/rng';
 import { localTime } from '../sim/time';
 import { dailySeed } from '../sim/world';
@@ -24,8 +24,29 @@ function earn(s: GameState, coins: number): void {
   s.stats.coinsEarned += coins;
 }
 
-export function fishPrice(content: Content, f: KeptFish): number {
-  return fishValue(content.species[f.speciesId], f.grade, content.balance, !!f.smoked);
+/** When a kept fish's freshness counts from: its catch, or the grace a save from before freshness gave it. */
+export const freshFrom = (f: KeptFish): number => f.freshFrom ?? f.at;
+
+/** Where a fish stands at market (decisions entry 137): `step` 0 while fresh, then each stale step; null once preserved. */
+export function freshness(content: Content, f: KeptFish, now: number, cooler: boolean): { step: number; mult: number; leftMs: number } | null {
+  if (f.smoked) return null;
+  const age = now - freshFrom(f);
+  return { step: freshStep(content.balance, age, cooler), mult: freshMult(content.balance, age, cooler), leftMs: freshLeftMs(content.balance, age, cooler) };
+}
+
+/** What the market pays for a fish now: full price while fresh, less after, never nothing; a preserved one keeps its price. */
+export function fishPrice(content: Content, f: KeptFish, now: number, cooler: boolean): number {
+  const fresh = freshness(content, f, now, cooler)?.mult ?? 1;
+  return fishValue(content.species[f.speciesId], f.grade, content.balance, !!f.smoked, fresh);
+}
+
+/** A fish's price for this player now: a cooler keeps fish fresh a day longer. */
+export const priceNow = (s: GameState, ctx: Ctx, f: KeptFish): number => fishPrice(ctx.content, f, ctx.now, has(s, 'cooler'));
+
+/** How a preserved fish is named: by the smokehouse that cured it, or smoked, from the island's rack. */
+export function curedWord(content: Content, f: KeptFish): string {
+  const h = f.curedAt ? content.locations[f.curedAt]?.scene.hotspots.find((x) => x.cure) : undefined;
+  return h?.cure?.made ?? 'Smoked';
 }
 
 /** Which region's town the player is in: introductions there follow what happens there. */
@@ -53,7 +74,7 @@ export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
     const i = list.findIndex((f) => f.uid === uid);
     if (i < 0) continue;
     const [f] = list.splice(i, 1);
-    earn(s, fishPrice(ctx.content, f));
+    earn(s, priceNow(s, ctx, f));
     s.flags.sold = true;
     s.flags[`sold:${regionOf(s, ctx)}`] = true;
     onSellQuests(s, ctx, [f]);
@@ -63,7 +84,7 @@ export function sellFish(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
 }
 
 export function sellAllFish(s: GameState, ctx: Ctx): GameEvent[] {
-  const total = [...s.creel, ...s.larder].reduce((t, f) => t + fishPrice(ctx.content, f), 0);
+  const total = [...s.creel, ...s.larder].reduce((t, f) => t + priceNow(s, ctx, f), 0);
   if (!total) return [toast('Nothing to sell.', '🐟')];
   const n = s.creel.length + s.larder.length;
   const sold = [...s.creel, ...s.larder];
@@ -118,6 +139,10 @@ export function buy(s: GameState, ctx: Ctx, shopId: string, itemId: string, qty 
   if (it.hook && (!s.rig.hook || !has(s, s.rig.hook))) s.rig.hook = itemId;
   if (it.bait && (!s.rig.bait || !has(s, s.rig.bait))) s.rig.bait = itemId;
   if (it.lure && (!s.rig.lure || !has(s, s.rig.lure))) s.rig.lure = itemId;
+  // A shop's float or sinker goes straight on when it beats the one on the line (decisions entry 137).
+  const tackle = (slot: 'float' | 'sinker') => (s.rig[slot] && has(s, s.rig[slot]!) ? ctx.content.items[s.rig[slot]!] : null);
+  if (it.float && (tackle('float')?.float?.windowBonus ?? -1) < it.float.windowBonus) s.rig.float = itemId;
+  if (it.sinker && (tackle('sinker')?.sinker?.rangeBonus ?? -1) < it.sinker.rangeBonus) s.rig.sinker = itemId;
   if (first && it.boat) log(s, ctx, 'story', `Bought the ${it.name.toLowerCase()}. ${it.desc}`);
   else if (first && (it.rod || it.line || it.reel)) log(s, ctx, 'craft', `Bought a ${it.name.toLowerCase()}. ${it.desc}`);
   return [{ type: 'sfx', id: 'coin' }, { type: 'gain', itemId, qty }];

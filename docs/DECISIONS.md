@@ -35,7 +35,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, from 128. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; making the promises pay, 137. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -995,6 +995,68 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - `errands.test.ts`: the word of the day as the line; its rumour granted and stamped; the word waiting for a report.
       - `museum.test.ts`.
 
+## Making the promises pay (20 December 2026)
+
+137. **Crafting ends with the island; fish lose their price after a day; each town preserves its own way; each tackle shop sells a float and a sinker** (calls 1 to 4 of the plan `docs/PROMISES.md`, decided by Andy on 20 December 2026, "Go with all six"). Three notes from the v1 playtest of 10 December, moved here from `docs/PLAYTEST-NOTES.md`:
+    - *Crafting is half-built after the island.* You craft on the island, then it stops, and you keep netting planks, shells and driftwood that have no use but selling. Andy: "Maybe a cleaner cut: crafting belongs to the island, and that part of the game ends when you leave." The spec promised a specialist path after the island (bait and lures from local materials, traps, repairs), and it was never built.
+    - *Selling stale fish costs nothing.* Delphine talks about fresh fish a lot but pays the same for fish days old. Kept fish carried no age, and only an errand (`sameDay`) cared when a fish was caught.
+    - *The coconut float and stone sinker last the whole game.* No shop sold a float, and the only shop sinker was Alaska's halibut weight.
+    - **A clean cut for crafting.** The workbench stays at the island's camp. Off the island, junk tables net finds to sell, never materials:
+
+      | Table | Where | Entries (weight) |
+      | --- | --- | --- |
+      | `harbour-junk` | the Town Pier | British Honduras cent 4, sea glass 2, message bottle 2, spoon 1 |
+      | `cayes-lagoon-junk` (new) | the mangrove creek, the Cut's channel shoulder | cent 3, bottle 2, sea glass 1, jig 1 |
+      | `cayes-reef-junk` (new) | the patch reef, the Cut's channel mouth, the Drop | sea glass 3, cent 3, bottle 2, old coin 1, jig 1 |
+      | `river-junk` | every Rio Negro spot | piassava 5, réis coin 1, jig 1, spoon 1 |
+      | `alaska-junk` | the Spit, Anchor Point, Kachemak Bay | beach coal 5, sea glass 2, bottle 2, glass float 1, jig 1 |
+      | `kenai-junk` (new) | the Kenai and the lake | spoon 2, bead 2, salmon fly 1 |
+
+      - New goods: `bh-cent` (6 coins), `reis-coin` (8), `piassava` (4), `glass-float` (30) and `beach-coal` (2). `old-coin` now reads "off a wreck". Research and sources: each region's `research/<region>/sources.md`, under "Preserving, tackle and finds off the hook".
+      - The Cayes' ten zones that netted the island's own `reef-junk` and `lagoon-junk` now have tables of their own. The island's three tables (`reef-junk`, `lagoon-junk`, `beach-wrack`) are untouched, and so is a crate's beach-wrack pick.
+      - The Kenai and the lake net tackle other anglers lost, not driftwood. A river fished that hard loses spoons, beads and flies.
+      - Socorro's first errand still counts any river junk. Two pieces in eight are lures, what her words say the hotel boats leave.
+    - **Freshness.**
+      - A fish sells at full price for 24 hours from its catch (`KeptFish.at`). Then it sells at 60 percent for the next 24 hours, and at 40 percent after that, never less and never for nothing (`balance.economy.freshness`: `freshHours` 24, `stepHours` 24, `stale` [0.6, 0.4]). Fish never spoil or vanish.
+      - A cooler adds 24 hours to the fresh window (`coolerHours`). Its description says so.
+      - Preserved fish (smoked, salted or dried) keep their price, at `smokedMult` 1.6 times fresh, whatever their age. That includes a fish that was stale before it was cured.
+      - **Why these numbers.** The plan's 60 and 40 percent are kept. Anyone who sells the day they fish loses nothing, so the fish coins an hour in `npm run sim` are identical everywhere. Holding fish is what costs. A full basket of twelve held overnight loses 40 percent of its worth, the price of 4.8 fresh fish. At the simulator's 100 to 240 catches an hour, that is 1.2 to 2.9 minutes of fishing, and 1.8 to 4.3 minutes for a basket two days old. That gives Delphine's words teeth without a countdown: the first pillar, chill, stays.
+      - Orders and errands pay what they say, whatever the fish's age. An order's price is the deal, and errands that want fresh fish already say so (`sameDay`).
+      - The market shows each fish's freshness ("Fresh for 9 h more", "Past its best, 60% of fresh", "Stale, 40% of fresh", or "Salted, keeps its price") and its price now. A line under the list explains the rule, built from the tuning. After the raft, the bag shows freshness too. The island has no market, so the rule changes nothing there.
+      - **The grace period.** A save from an earlier build holds fish with no age the player knew about. Migration 7 gives every unsmoked fish in the basket and the larder `freshFrom`, the moment the save is first loaded. Each such fish counts its age from then, so it is fresh for a day from the update. It happens once: a fish caught later has no `freshFrom`, and loading again changes nothing. `tests/promises.test.ts` puts a five-day-old fish into every save fixture, including the phone save `v7-phone-rio-negro.txt` (which holds no fish of its own), and checks that it loads fresh, sells at full price, and goes stale on time.
+    - **A smokehouse in each town** works as the island's rack does: put fish in, wait, collect them preserved into the larder (`station: 'cure'`, `Hotspot.cure`). Each is a hotspot on something painted that suits it, and its name, the word for its fish, its description and its sources are all content, so no code names a town.
+
+      | Town | Hotspot | Fish come out | Opens after |
+      | --- | --- | --- | --- |
+      | Port Esperanza | Salting table 🧂, on the barrels at the fish market | Salted | Delphine's "Market day" (`delphine-1`), the errand that teaches same-day selling |
+      | Porto Mariuá | Drying deck ☀️, the railed walk on the bank above the river | Salt-dried | Socorro's "What they leave" (`socorro-1`) |
+      | Homer | Smokehouse 🔥, the grey shed at the end of the boardwalk | Smoked | The first sale in Alaska (`sold:alaska`) |
+
+      - The Cayes and the river wait on an errand, not the first sale, because their first sale also opens the tackle shop, and each town introduces itself one door at a time (entries 86 and 88; `tests/port.test.ts`).
+      - Each holds four fish for six hours (`balance.smokehouse`). Four fish cured gain at most 0.6 times the worth of four fish, small against 1,000 to 8,000 coins an hour. It is a choice, not a farm.
+      - The island's rack is unchanged: it needs the drying rack and smokes in minutes (`balance.camp`). Clams and other molluscs are never hung, on the island or in town, as before.
+      - Research: Ambergris Caye salted and sun-dried its catch for the Belize City market (Ambergris Today, read); pirarucu is opened into mantas, salted and dried in the sun, and has been traded so since the 1700s (Embrapa, Portal Amazônia, WWF); Alaska brines salmon and smokes it over alder (UAF Cooperative Extension, Alutiiq Museum).
+    - **A float and a sinker in each tackle shop.** Each is cheap, bought once, and a little better than the island's coconut float (window +35%) and stone sinker (range +0.04), in the two numbers that exist (`float.windowBonus`, `sinker.rangeBonus`). Each float has its own colours on the water (`Item.tint`).
+
+      | Shop | Float | Sinker |
+      | --- | --- | --- |
+      | Marisol's Tackle | Cork float, red over white: +40%, 12 coins | Split shot: +0.05, 8 coins |
+      | Casa do Pescador | Balsa float, orange tip: +45%, 18 coins | Olive sinker (*chumbada oliva*): +0.06, 12 coins |
+      | The Spit's tackle shop | Slip bobber, yellow top: +50%, 25 coins | Twist-on sinker: +0.07, 15 coins |
+
+      - Buying one rigs it when it beats what is on the line. Before, a bought sinker was never rigged. The halibut weight (+0.01, kept for the bottom) now goes on only when the line has no sinker at all.
+      - The gear ladder still validates, with the best sinker at +0.07 in its "opens" check (`content/ladder.ts`).
+      - A buriti-pith float for the river was considered and dropped: no source was found for it.
+    - **Saves: version 8** (migration 7, `MIGRATIONS[v](s, now)` now takes the load moment).
+      - `KeptFish.freshFrom`: the grace period above. Without it, every fish already in a save would be days old at once, and a basket kept on Andy's phone would sell at 40 percent the moment the build landed.
+      - `KeptFish.curedAt`: the town whose smokehouse cured a fish, so the larder and the market can say "Salted" or "Salt-dried" rather than "Smoked". Island fish have none and stay "Smoked".
+      - `RackSlot.at`: the place a rack slot hangs in. With a rack in each town, a fish hung in Homer must not be collected at the island's camp, and it cures on Homer's clock (six hours), not the island's (minutes). Every slot in an older save was on the island's rack, so the migration sets `at: 'camp'`.
+    - **Checks, before and after.**
+      - `npm run sim` (fish coins an hour identical in every zone): what junk adds an hour is now printed (`junkValue`, an expectation that draws no dice). Totals change by −0.6 to +2.0 percent: the Town Pier +1.1 and +1.0, the patch reef +1.3, the mangrove creek +1.4, Porto Mariuá's moorings +1.9, the Spit's harbour floats +2.0, Kachemak Bay's bluffs +1.9; the Kenai −0.4 to −0.6, since its tackle is gear worth nothing at market. The island's Rocky Point and lagoon: 0.0.
+      - `npm run pace`: identical, line for line (launch median 161 minutes, the bearing at 101).
+      - `npm run golden`: every scene's state hash changes, because the save is version 8 with new fields. Five scenes (island, cayes, lure, river, night) play and draw exactly as before. **Alaska plays differently** (caught 121 to 114, said 4 to 11, lost 0 to 1, a different drawing), because the scene fishes the Spit and the Spit's junk table changed. Both runs hook their first junk 29 seconds in: the old table gave a crate there, the new one a glass float. A crate opens with three beach-wrack picks from the save's dice and a glass float draws none, so every roll after it differs. Put back for one run, the old table returns Alaska's play and drawing to the old hashes exactly. The 11 lines said are all "Something heavy. Not pulling back.", the line for hooking junk.
+    - Tests: `tests/promises.test.ts`: the price by age and the floor, the cooler's extra day, selling at the aged price, preserved fish keeping theirs; the grace period on every save fixture, and rack slots migrating to the camp; one smokehouse per town, each opening, curing, scoped to its place and naming its fish, and the island's rack as before; no island material in any junk table off the island, and what junk is worth an hour; each shop's float and sinker, their tints, and buying them rigs them.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1030,4 +1092,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - Time of day (entry 132): `balance.legends.offPhaseMult`; `balance.legends` is now written out in `balance.json`.
 - Sight casting (entry 131): `balance.sight`: `landing`, `waiting`, `retrieve` (each `lengths`, `screen`, `keepLengths`, `chance`), `chaseSlackS`, `outpacedLengths`, `holdS`.
 - Talking is chosen (entry 135): no new content fields. `Remark.once: false` now means new again on a later day. Save: `people[id].daily.line` holds the whole word, and `lastTalkAt` is the last time anything was heard.
+- Making the promises pay (entry 137): `Hotspot.cure` (`name`, `made`, `about`, `sources`) with hotspot station `cure`, at most one per place; `balance.economy.freshness` (`freshHours`, `coolerHours`, `stepHours`, `stale`); `balance.smokehouse` (`slots`, `hours`). Save version 8: `KeptFish.freshFrom` and `KeptFish.curedAt`, `RackSlot.at`.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

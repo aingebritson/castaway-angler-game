@@ -427,8 +427,34 @@ export function legendaryBite(leg: Legendary, ctx: CatchCtx): FishBite {
 }
 
 /** Market price of one fish. */
-export function fishValue(species: Species, grade: Grade, balance: Balance, smoked = false): number {
-  return Math.max(1, Math.round(species.baseValue * balance.economy.gradeMult[grade] * (smoked ? balance.economy.smokedMult : 1)));
+/** What a fish fetches at market. `fresh`: the share of its price a fresh fish still fetches for its age (`freshMult`); a smoked one keeps its own. */
+export function fishValue(species: Species, grade: Grade, balance: Balance, smoked = false, fresh = 1): number {
+  return Math.max(1, Math.round(species.baseValue * balance.economy.gradeMult[grade] * (smoked ? balance.economy.smokedMult : fresh)));
+}
+
+const HOUR_MS = 3_600_000;
+
+/**
+ * How far past fresh a fish is (decisions entry 137): 0 while it fetches full price, `freshHours` after it was
+ * caught and `coolerHours` more with a cooler, then 1, 2… for each `stepHours` after, up to the last `stale` step.
+ */
+export function freshStep(balance: Balance, ageMs: number, cooler: boolean): number {
+  const f = balance.economy.freshness;
+  const over = ageMs / HOUR_MS - f.freshHours - (cooler ? f.coolerHours : 0);
+  if (over < 0) return 0;
+  return Math.min(f.stale.length, 1 + Math.floor(over / f.stepHours));
+}
+
+/** The share of its full price a fresh fish fetches at this age: 1, then each of `stale` in turn, never nothing. */
+export function freshMult(balance: Balance, ageMs: number, cooler: boolean): number {
+  const step = freshStep(balance, ageMs, cooler);
+  return step === 0 ? 1 : balance.economy.freshness.stale[step - 1];
+}
+
+/** How long a fish has left at full price, in ms; 0 once it has gone past fresh. */
+export function freshLeftMs(balance: Balance, ageMs: number, cooler: boolean): number {
+  const f = balance.economy.freshness;
+  return Math.max(0, (f.freshHours + (cooler ? f.coolerHours : 0)) * HOUR_MS - ageMs);
 }
 
 /** Vague size words for "one that got away" entries: the player saw a shape, not a tape measure. */

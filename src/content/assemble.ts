@@ -205,7 +205,11 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       // A market may stand without its keeper once they have gone (Homer's plant dock after Rodel leaves).
       if ((h.kind === 'npc' || h.kind === 'museum' || (h.kind === 'market' && h.ref)) && !people[h.ref ?? '']) err(`${where}: missing person "${h.ref}"`);
       if (h.kind === 'shop' && !shops[h.ref ?? '']) err(`${where}: missing shop "${h.ref}"`);
+      // A smokehouse says how it cures (decisions entry 137); one to a place, since what it cured says where.
+      if ((h.station === 'cure') !== !!h.cure) err(`${where}: a "cure" station and its cure go together`);
+      if (h.cure && h.kind !== 'station') err(`${where}: a cure is a station`);
     }
+    if (loc.scene.hotspots.filter((h) => h.cure).length > 1) err(`location ${loc.id}: more than one smokehouse`);
     // Spec section 11: the fishing moment. Events and takers need real zones and fish; cover is for water a cast can reach.
     const castZone = (zid: string) => loc.zones.find((z) => z.id === zid && z.cast);
     for (const z of loc.zones) if (z.structure && !z.cast) err(`location ${loc.id}: zone ${z.id} has structure but cannot be cast to`);
@@ -564,6 +568,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       for (const t of l.takers) cite(t.sources, `location ${l.id} taker ${t.speciesId}`, 'taker');
     }
     for (const r of Object.values(regions)) for (const run of r.runs ?? []) cite(run.sources, `region ${r.id} run ${run.id}`, 'run');
+    for (const l of Object.values(locations)) for (const h of l.scene.hotspots) if (h.cure) cite(h.cure.sources, `location ${l.id} hotspot ${h.id}`, 'smokehouse');
     if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
   }
 

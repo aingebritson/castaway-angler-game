@@ -7,10 +7,10 @@ import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
 import { legendsLanded } from '../state/legends';
 import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
-import { acceptQuest, buy, currentQuest, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable } from '../state/port';
+import { acceptQuest, buy, currentQuest, curedWord, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable } from '../state/port';
 import { ask, hasNews, hearOffer, heardBeats, heardLabel, lineNow, newsFor, opening, parting, reportBack, topicsNow, whatsNew, whoIsAt } from '../state/talk';
-import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab } from './bits';
-import { useGame, useGameState } from './hooks';
+import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab, freshLabel } from './bits';
+import { useGame, useGameState, useTick } from './hooks';
 
 export type PortPanel = { kind: 'npc' | 'shop' | 'board' | 'market' | 'museum' | 'count'; ref: string };
 
@@ -99,13 +99,20 @@ function PersonBlock({ personId }: { personId: string }) {
   );
 }
 
+/** Hours as the market says them: "a day", "two days", "36 hours". */
+const span = (h: number): string => (h === 24 ? 'a day' : h === 48 ? 'two days' : h === 72 ? 'three days' : `${h} hours`);
+
 function Market({ personId, onClose }: { personId: string; onClose(): void }) {
   const { store } = useGame();
   const s = useGameState();
   const c = store.content;
   const [tab, setTab] = useState<'fish' | 'goods'>('fish');
+  useTick(30_000);
+  const now = store.ctx().now;
+  const cooler = has(s, 'cooler');
   const fish = [...s.creel, ...s.larder];
-  const total = fish.reduce((t, f) => t + fishPrice(c, f), 0);
+  const total = fish.reduce((t, f) => t + fishPrice(c, f, now, cooler), 0);
+  const fr = c.balance.economy.freshness;
   const goods = sellable(s, c);
   const keeper = personId ? c.people[personId]?.name : undefined;
   return (
@@ -122,14 +129,15 @@ function Market({ personId, onClose }: { personId: string; onClose(): void }) {
               <div class="item" key={f.uid}>
                 <div class="ic" style={{ width: '66px' }}><FishArt speciesId={sp.id} width={60} /></div>
                 <div class="grow">
-                  <div class="t">{f.smoked ? 'Smoked ' : ''}{sp.commonName}</div>
+                  <div class="t">{f.smoked ? `${curedWord(c, f)} ${sp.commonName.toLowerCase()}` : sp.commonName}</div>
                   <div class="d">{formatLength(f.lengthCm)} · <span class={`pill ${f.grade}`}>{GRADE_LABEL[f.grade]}</span></div>
+                  <div class="d muted">{freshLabel(c, f, now, cooler)}</div>
                 </div>
-                <button class="btn small" onClick={() => store.run(sellFish, f.uid)}>◉ {fishPrice(c, f)}</button>
+                <button class="btn small" onClick={() => store.run(sellFish, f.uid)}>◉ {fishPrice(c, f, now, cooler)}</button>
               </div>
             );
           })}
-          <p class="muted">Bigger fish of a kind pay more; a trophy pays four times. Selling never costs field guide progress.</p>
+          <p class="muted">Bigger fish of a kind pay more; a trophy pays four times. A fish pays in full for {span(fr.freshHours)} after it is caught{cooler ? `, ${span(fr.freshHours + fr.coolerHours)} in the cooler,` : ''} and less after that; salted, dried and smoked fish keep their price. Selling never costs field guide progress.</p>
         </>
       )}
       {tab === 'goods' && (

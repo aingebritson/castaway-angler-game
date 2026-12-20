@@ -18,11 +18,11 @@ import { EndingCard, HaulCard, LessonCard, type LessonMsg, PageCard, type PageMs
 import { type SceneMsg, hasNews, whoIsAt } from '../state/talk';
 import { GuidePanel, JournalPanel, type KnowAsk } from './guide';
 import { useGame, useGameState, useTick } from './hooks';
-import { BagPanel, CraftPanel, DebugPanel, FirePanel, MapPanel, RaftPanel, RigPanel, SettingsPanel, TrapPanel } from './panels';
+import { BagPanel, CraftPanel, CurePanel, DebugPanel, FirePanel, MapPanel, RaftPanel, RigPanel, SettingsPanel, TrapPanel } from './panels';
 import { PortPanels, type PortPanel, portHotspot } from './port';
 import { toastMs } from './reading';
 
-type Panel = 'map' | 'bag' | 'catch' | 'rig' | 'guide' | 'journal' | 'craft' | 'fire' | 'raft' | 'trap' | 'settings' | 'debug';
+type Panel = 'map' | 'bag' | 'catch' | 'rig' | 'guide' | 'journal' | 'craft' | 'fire' | 'cure' | 'raft' | 'trap' | 'settings' | 'debug';
 
 const PHASE_GLYPH: Record<string, string> = { dawn: '🌅', day: '☀️', dusk: '🌇', night: '🌙' };
 const MOON_GLYPH = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
@@ -224,6 +224,7 @@ export function App() {
     else if (h.kind === 'station') {
       if (h.station === 'craft') open('craft');
       else if (h.station === 'fire') open('fire');
+      else if (h.station === 'cure') open('cure');
       else if (h.station === 'creel') open('catch');
       else if (h.station === 'raft') open('raft');
       else if (h.station === 'trap') open('trap');
@@ -315,6 +316,7 @@ export function App() {
       {panel === 'journal' && <JournalPanel onClose={() => setPanel(null)} />}
       {panel === 'craft' && <CraftPanel onClose={() => setPanel(null)} />}
       {panel === 'fire' && <FirePanel onClose={() => setPanel(null)} />}
+      {panel === 'cure' && <CurePanel onClose={() => setPanel(null)} />}
       {panel === 'raft' && <RaftPanel onClose={() => setPanel(null)} />}
       {panel === 'trap' && <TrapPanel onClose={() => setPanel(null)} />}
       {panel === 'settings' && <SettingsPanel onClose={() => setPanel(null)} onDebug={() => setPanel('debug')} />}

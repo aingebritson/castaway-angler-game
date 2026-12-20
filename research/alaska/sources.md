@@ -177,3 +177,27 @@ The records, now in `content/species/alaska.json`, the Alaska files in `content/
 - NOAA Fisheries species pages: [Pacific halibut](https://www.fisheries.noaa.gov/species/pacific-halibut), [arrowtooth flounder](https://www.fisheries.noaa.gov/species/arrowtooth-flounder), [beluga](https://www.fisheries.noaa.gov/species/beluga-whale), [humpback](https://www.fisheries.noaa.gov/species/humpback-whale), [killer whale](https://www.fisheries.noaa.gov/species/killer-whale), [harbor seal](https://www.fisheries.noaa.gov/species/harbor-seal) (read or search excerpt, as each record says).
 - Homer News (9 June 2021). [Reeling 'Em In](https://www.homernews.com/?p=38288) (read): harbour seals working the lagoon during the king run. Homer News (30 July 2015). [Summertime spots to see the Spit's wild things](https://homernews.com/?p=17906) (read): seals in the harbour. Homer News (26 February 2015). [What big teeth you have](https://homernews.com/?p=10011) (read): a salmon shark hooked by a Homer charter.
 - Wikipedia: [Brown bear](https://en.wikipedia.org/wiki/Brown_bear) (length only; accessed "pending-review" in its record).
+
+## Preserving, tackle and finds off the hook (decisions entry 137)
+
+Accessed 20 December 2026. "Read" means the page itself was read; "search excerpt" means only a search result's summary was seen.
+
+### The smokehouse (Homer)
+
+Alaska smokes its salmon: the fish are brined, then smoked slowly over alder. The game's smokehouse, the grey shed at the end of the Spit's boardwalk, cures fish to "Smoked" fish, which keep their price.
+
+- University of Alaska Fairbanks Cooperative Extension. [Smoking Fish at Home](https://www.uaf.edu/ces/publications/database/food/smoking-fish.php) (search excerpt). Brine, then dry, then smoke. Alder is the preferred wood in Alaska.
+- Sitka Seafood Market. [How Alaskans Smoke Their Salmon](https://sitkaseafoodmarket.com/blogs/stories/how-alaskans-smoke-their-salmon) (search excerpt). Alder smoke and the home smokehouse as an Alaskan habit.
+- Alutiiq Museum. [Smoked salmon (kupcuunaq, palik)](https://alutiiqmuseum.org/collection/Detail/word/456) (search excerpt). Smoking salmon is an Alutiiq practice of long standing. This is the source for "thousands of years", and the game names no people with it.
+
+### The Spit's float and sinker
+
+- ADF&G. [Homer shore-based fishing](https://www.adfg.alaska.gov/static/fishing/PDFs/sport/byarea/southcentral/homer_shore-based_fishing.pdf) (search excerpt). Fishing a bobber with herring is the most popular method at the Fishing Hole.
+- ADF&G. [King salmon, saltwater shore setup (cfs3)](https://www.adfg.alaska.gov/static/fishing/PDFs/sport/fishingsetups/cfs3_kingsaltwatershore.pdf) (search excerpt). The setup lists "weights (twist on or split shot)", which supports the twist-on sinker.
+- Fish Alaska Magazine. [Sockeye fishing: summer time sky dancers](https://www.fishalaskamagazine.com/sockeye-fishing/) (search excerpt). An adjustable slip float with an inline sinker and a jig, for Alaskan salmon. One search excerpt also mentioned a Fish Alaska write-up of slip floats with yellow tops, but that page was not found again. The yellow top is the game's own choice, so a bite shows.
+
+### Finds in the Spit and the Kenai's junk tables
+
+- Beach coal: Alaska Public Media (22 March 2018). [Cost of cold: staying warm in Homer](https://alaskapublic.org/news/2018-03-22/cost-of-cold-staying-warm-in-homer) (search excerpt). Homer people gather coal off the beaches after storms to burn in winter. City of Homer, [Homer beach policy](https://www.cityofhomer-ak.gov/police/homer-beach-policy) and [Resolution 24-123 on coal and sand](https://www.cityofhomer-ak.gov/resolution/resolution-24-123-amend-city-homer-beach-policy-management-plan-address-coal-sand) (search excerpts): coal gathering on the beach is allowed and managed. USGS, [Coal investigations on the southern margin of the Homer district, Kenai coal field](https://www.usgs.gov/publications/coal-investigations-southern-margin-homer-district-kenai-coal-field-alaska-1947-48) (search excerpt): the coal seams run through the bluffs above the bay.
+- Glass float: Wikipedia, [Glass float](https://en.wikipedia.org/wiki/Glass_float) (search excerpt). Most surviving glass floats are Japanese and handmade, and they still wash up in parts of Alaska, mostly on the outer coast. Kachemak Bay is an inner bay, so the float sits at the bottom of the Spit's table as a rare find (weight 1 of 12).
+- The Kenai and the lake net spoons, beads and salmon flies lost by other anglers, not driftwood: the river is fished hard with exactly that tackle (ADF&G, *Fishing the Kenai River*, above).

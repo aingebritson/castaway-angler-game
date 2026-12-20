@@ -76,6 +76,8 @@ export interface ZoneReport {
   meanFightS: number;
   meanCycleS: number;
   coinsPerHour: number;
+  /** What the junk netted here sells for, per hour (decisions entry 137): gear counts for nothing, since the market will not buy it. */
+  junkCoinsPerHour: number;
   catchesPerHour: number;
   /** Fights by how rare the fish is here, overmatched fish left out. */
   byRarity: Record<Rarity, RarityRow>;
@@ -114,6 +116,25 @@ export function rigFromPreset(content: Content, rigId: string): Rig {
     rod: content.items[p.rod], line: content.items[p.line], reel: g(p.reel), hook: g(p.hook), bait: g(p.bait), lure: g(p.lure),
     float: g(p.float), sinker: g(p.sinker), method: p.method === 'sight' ? (p.lure ? 'lure' : 'bait') : p.method,
   };
+}
+
+/**
+ * What a piece of junk fetches at market, on average, as `gain` in state/camp.ts turns it: an empty bottle leaves
+ * a piece of sea glass, a waterlogged crate three things off the wrack line. Gear fetches nothing; the market will
+ * not buy it. An expectation, so it draws nothing from the random stream and the fish come out the same.
+ */
+export function junkValue(content: Content, itemId: string): number {
+  const sale = (id: string) => {
+    const it = content.items[id];
+    return it?.value != null && (it.kind === 'goods' || it.kind === 'material') ? it.value : 0;
+  };
+  if (itemId === 'message-bottle') return sale('sea-glass');
+  if (itemId === 'crate') {
+    const wrack = (content.junk['beach-wrack']?.entries ?? []).filter((e) => e.item !== 'message-bottle');
+    const w = wrack.reduce((n, e) => n + e.weight, 0);
+    return w ? (3 * wrack.reduce((n, e) => n + e.weight * sale(e.item), 0)) / w : 0;
+  }
+  return sale(itemId);
 }
 
 /** Seconds spent on casting, the reveal card and re-baiting, per cast. */
@@ -155,7 +176,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     const rep: ZoneReport = {
       zoneId: zone.id, zoneName: zone.name, reachable, casts: reachable ? opts.casts : 0, rows: [], junk: 0, none: 0, nibble: 0, stolen: 0,
       fishBites: 0, rarityShare: { common: 0, uncommon: 0, rare: 0, epic: 0 }, outcomes: { auto: 0, fight: 0, overmatched: 0 },
-      landRate: 0, meanWaitS: 0, meanFightS: 0, meanCycleS: 0, coinsPerHour: 0, catchesPerHour: 0,
+      landRate: 0, meanWaitS: 0, meanFightS: 0, meanCycleS: 0, coinsPerHour: 0, junkCoinsPerHour: 0, catchesPerHour: 0,
       byRarity: { common: { fights: 0, seconds: 0, landed: 0 }, uncommon: { fights: 0, seconds: 0, landed: 0 }, rare: { fights: 0, seconds: 0, landed: 0 }, epic: { fights: 0, seconds: 0, landed: 0 } },
       fightShare: 0, eventsPerHour: 0, inEvent: 0, taken: 0, takenPerHour: 0, cut: 0,
     };
@@ -174,6 +195,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     let fights = 0;
     let landed = 0;
     let coins = 0;
+    let junkCoins = 0;
     for (let i = 0; reachable && i < opts.casts; i++) {
       let bite;
       ctx.boost = undefined;
@@ -201,7 +223,11 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
         waitTotal += plan.waitS;
         bite = resolveBite(ctx, rng);
       }
-      if (bite.kind === 'junk') { rep.junk++; continue; }
+      if (bite.kind === 'junk') {
+        rep.junk++;
+        junkCoins += junkValue(content, bite.itemId);
+        continue;
+      }
       if (bite.kind === 'none') { rep.none++; continue; }
       if (bite.kind === 'nibble') { rep.nibble++; continue; }
       if (bite.kind === 'stolen') { rep.stolen++; continue; }
@@ -265,6 +291,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     rep.meanFightS = fights ? fightTotal / fights : 0;
     rep.meanCycleS = rep.casts ? totalS / rep.casts : 0;
     rep.coinsPerHour = totalS ? (coins / totalS) * 3600 : 0;
+    rep.junkCoinsPerHour = totalS ? (junkCoins / totalS) * 3600 : 0;
     rep.catchesPerHour = totalS ? (landed / totalS) * 3600 : 0;
     rep.byRarity = byRarity;
     rep.fightShare = landed ? fightLanded / landed : 0;

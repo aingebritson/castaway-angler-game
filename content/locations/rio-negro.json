@@ -67,6 +67,49 @@
           ]
         },
         {
+          "id": "drying-deck",
+          "kind": "station",
+          "x": 0.6,
+          "y": 0.26,
+          "label": "Drying deck",
+          "glyph": "☀️",
+          "station": "cure",
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "socorro-1",
+                "done": true
+              }
+            ]
+          ],
+          "cure": {
+            "name": "Drying deck",
+            "made": "Salt-dried",
+            "about": "Fish are opened flat into mantas, rubbed with coarse salt and hung over the rail in the sun. The river has dried pirarucu this way since the 1700s.",
+            "sources": [
+              {
+                "title": "Embrapa (2017): Documentos 33, pirarucu salgado seco",
+                "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1073333",
+                "accessed": "2026-12-20",
+                "supports": "Salted and dried (salgado seco) is the commonest form of pirarucu in Amazon markets, salted much as cod is"
+              },
+              {
+                "title": "Portal Amazônia: ‘Bacalhau da Amazônia’, o pirarucu seco",
+                "url": "https://portalamazonia.com/gastronomia/bacalhau-amazonia-o-pirarucu-seco/",
+                "accessed": "2026-12-20",
+                "supports": "The riverside method: the flesh cut into mantas up to two fingers thick, skin on, covered in coarse salt and dried in the sun for 20 to 30 days"
+              },
+              {
+                "title": "WWF Brasil: manejo do pirarucu",
+                "url": "https://wwfbr.awsassets.panda.org/downloads/wwf_manejo_pirarucu_web_final.pdf",
+                "accessed": "2026-12-20",
+                "supports": "Pirarucu was traded in dried, salted mantas from the early eighteenth century (citing Veríssimo, 1895)"
+              }
+            ]
+          }
+        },
+        {
           "id": "tackle",
           "kind": "shop",
           "x": 0.82,

@@ -6,7 +6,7 @@ import type { Grade } from '../sim/catch';
 import type { NodeSave, TrapSave } from '../sim/world';
 import { inferObs } from './known';
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 
 export interface KeptFish {
   uid: number;
@@ -16,7 +16,15 @@ export interface KeptFish {
   grade: Grade;
   at: number;
   locationId: string;
+  /** Preserved: smoked on the island's rack, or cured in a town's smokehouse. Its price never falls. */
   smoked?: boolean;
+  /** Where it was cured: the place whose smokehouse (`Hotspot.cure`) names how. Missing for the island's rack. */
+  curedAt?: string;
+  /**
+   * When its freshness counts from, if not its catch (`at`). A fish already kept when freshness began to count
+   * (save version 8, decisions entry 137) counts from the moment the save first loaded with it.
+   */
+  freshFrom?: number;
   /** Found when it was kept and cleaned, for a kind with white-fleshed fish among it. */
   flesh?: 'white' | 'red';
 }
@@ -102,6 +110,8 @@ export interface RigSave {
 export interface RackSlot {
   fish: KeptFish;
   startedAt: number;
+  /** The place whose rack or smokehouse it hangs in (decisions entry 137). */
+  at: string;
 }
 
 export interface QuestSave {
@@ -248,7 +258,8 @@ export function newGame(seed: number, now: number): GameState {
   };
 }
 
-type Migration = (s: Record<string, unknown>) => void;
+/** `now`: when the save is loading, for a migration that starts a clock. */
+type Migration = (s: Record<string, unknown>, now: number) => void;
 
 /** Each entry upgrades a save from version N to N + 1. */
 const MIGRATIONS: Record<number, Migration> = {
@@ -328,6 +339,15 @@ const MIGRATIONS: Record<number, Migration> = {
       flags['event:the-drop/drop-birds'] = true;
     }
   },
+  7: (s, now) => {
+    // Freshness began to count, and towns have smokehouses (decisions entry 137). A fish already in the basket
+    // counts as caught today, so nothing drops in price on the first load; a fish on a rack hangs on the island's,
+    // the only one there was.
+    for (const list of [s.creel, s.larder] as (KeptFish[] | undefined)[]) {
+      for (const f of list ?? []) if (f && !f.smoked) f.freshFrom ??= now;
+    }
+    for (const slot of (s.rack ?? []) as RackSlot[]) if (slot) slot.at ??= 'camp';
+  },
 };
 
 /**
@@ -394,7 +414,7 @@ export function migrate(raw: unknown, now: number): GameState {
   let v = typeof s.v === 'number' ? s.v : 1;
   if (v > SAVE_VERSION) throw new Error(`Save is from a newer version (${v}) of the game`);
   while (v < SAVE_VERSION) {
-    MIGRATIONS[v]?.(s);
+    MIGRATIONS[v]?.(s, now);
     v++;
   }
   s.v = SAVE_VERSION;

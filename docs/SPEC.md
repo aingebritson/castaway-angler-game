@@ -57,7 +57,7 @@ Three nested loops carry the game. Fishing is the moment loop; crafting and buyi
 | Session | 5 to 15 minutes | Check the clock and the log, choose a place and rig, fish, sort the catch, craft or buy, check traps | A better rig, a quest step, a filled-in field guide cell |
 | Long arc | Weeks | New gear tier, new zone or location, new species pool, rumours of rarer fish, trophies, legendaries, museum | New places and the next wall to climb |
 
-**The role of crafting.** On the island, crafting is the only upgrade path. After the island, markets become the main upgrade path. Crafting stays as the specialist path: bait, lures, traps, repairs and region-specific rigs made from local materials.
+**The role of crafting.** Crafting is the island's, as the market is the Cayes' and the runs are Alaska's (decisions entry 137). On the island it is the only upgrade path. It ends when the raft leaves: after the island, markets are the upgrade path, and junk becomes finds to sell. Preserving is the one craft that travels, because a fish loses its price after a day: each town has a smokehouse that cures fish its own way (section 8).
 
 **Sorting the catch** is a real choice each time: keep to sell, keep as bait for a bigger fish, keep for a recipe or quest, or release. The field guide records the catch either way, so selling never costs collection progress.
 
@@ -176,7 +176,7 @@ W = a \times L^{b}
 
 **Named fish.** Two or three per region (`tier: 'named'`), each one person's story: one or two conditions, which are exactly his clues, and an ordinary fight for the gear of his place. A named fish bites only once he has been heard of, at 5 percent a cast. He is kept or let go as a legend is; a kept one goes on the trophy wall, and none gets a museum plaque or counts as a legend.
 
-**Beyond fish.** Crustaceans, cephalopods, molluscs and echinoderms use the same model with their own methods (trap, net, hand). Sighting-only animals, such as turtles, rays and dolphins, appear in scenes and count as field guide sightings. Each zone has a junk table: driftwood, rope, bottles, crates, sea glass, and rarely a message in a bottle that carries a rumour.
+**Beyond fish.** Crustaceans, cephalopods, molluscs and echinoderms use the same model with their own methods (trap, net, hand). Sighting-only animals, such as turtles, rays and dolphins, appear in scenes and count as field guide sightings. Each zone has a junk table. On the island it nets flotsam to build with: driftwood, rope, planks, canvas, crates, shells and sea glass, and now and then a message in a bottle. Off the island it nets finds to sell, never materials: sea glass, old coins, bottles, lures lost by other anglers, and each region's own curios, such as a British Honduras cent, a hank of piassava or a lump of Homer's beach coal (decisions entry 137).
 
 **Protected species** carry a release-only flag. They can be caught and recorded but not kept or sold.
 
@@ -219,7 +219,7 @@ On the island, crafting turns gathered materials and kept fish into better rigs,
 
 **Target length.** Waking up to launching the raft takes 2 to 4 hours of play, spread over several days.
 
-**After the island.** Recipes come from shops, quests and finds. Crafting covers bait and lure making from local materials, traps, repairs and trade goods.
+**After the island.** Crafting ends with the island (decisions entry 137). The workbench stays at the island's camp, and nothing off the island nets materials to build with. Gear comes from shops, errands and finds. Preserving is the one craft that travels: each town's smokehouse works as the island's drying rack does (section 8).
 
 ## 7. World, travel and gating
 
@@ -267,8 +267,10 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 
 **Sources of coins**
 
-- Selling fish: species base value times a size multiplier. Trophy grade pays three times.
-- Selling crafted and smoked goods.
+- Selling fish: species base value times a size multiplier. Trophy grade pays four times (`gradeMult`).
+- **Freshness** (decisions entry 137). A fish sells at full price within a day of the catch, at 60 percent on the second day and at 40 percent after that, and never for nothing. A cooler keeps fish fresh a day longer. Fish never spoil or vanish, so the game stays chill: only holding fish costs money. The market and the bag show how fresh each fish is. Orders and errands pay what they say, whatever the fish's age.
+- Selling smoked, salted and dried fish. A preserved fish keeps its price, and pays 1.6 times fresh. On the island, fish smoke on the drying rack by the fire. In each town, a smokehouse cures four fish at a time, six hours each, its own real way: salt fish on the salting table in Port Esperanza, salted and sun-dried *mantas* on the drying deck in Porto Mariuá, salmon smoked over alder in Homer's smokehouse. Each is a hotspot on something painted that suits it, with its words and sources in content (`Hotspot.cure`).
+- Selling finds from the junk tables: coins, sea glass, glass floats and the like.
 - The orders board at each port: a few rotating requests a day that pay two to three times market price.
 - Quest rewards, and research payments for tagging and releasing protected species.
 
@@ -287,7 +289,9 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 | Traps and nets | Capacity, soak time | Crabs, lobster, shrimp, bait fish | Woven trap, crab pot, cast net, dip net |
 | Boat | Range, seaworthiness | Spots and regions | Raft, skiff, sloop, trawler |
 | Fish finder | Depth reach | Shows silhouettes in deep zones and how many undiscovered species are active there now | 2, late game |
-| Utility | Varies | Torch and lantern (night), tackle box (rig slots), cooler and livewell (carry limit, live specimens) | Varies |
+| Float | Time to strike (`float.windowBonus`, a share added to the hook window) | A wider hook window when bait fishing | Coconut float (island, +35%), then one in each tackle shop, each with its own colour on the water |
+| Sinker | Cast range (`sinker.rangeBonus`) | Reaching a farther zone with bait | Stone sinker (island, +0.04), then one in each tackle shop; Alaska's halibut weight is for the bottom, not for range |
+| Utility | Varies | Torch and lantern (night), tackle box (rig slots), cooler (twelve more in the basket, a day longer fresh), livewell (live specimens) | Varies |
 
 **Traps** are baited, set at a spot and soak in real time for 1 to 8 hours. They are computed from timestamps when the player returns. Capacity is capped, so there is no reason to grind them.
 
@@ -300,6 +304,14 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 - Every rod and line tier sold opens something the tier below cannot: a zone only it reaches, a species gated to its tier, or a fish only it can hold.
 - Each tier's kit, earned on the tier below at its best place, takes at least 5 percent longer to earn than the one before did. Prices come from the simulator.
 - Stock can wait for gear the player owns (`requiresItem`) or an errand done (`requiresQuest`). It shows dimmed meanwhile, and the keeper says why (`lockedNote`).
+
+**Floats and sinkers** (decisions entry 137). Each tackle shop sells a float and a sinker of a real local kind, cheap and a little better than the island's, and bought once. Buying one rigs it when it beats what is on the line.
+
+| Shop | Float | Sinker |
+| --- | --- | --- |
+| Marisol's Tackle, Port Esperanza | Cork float, red over white: window +40%, 12 coins | Split shot: range +0.05, 8 coins |
+| Casa do Pescador, Porto Mariuá | Balsa float, orange tip: window +45%, 18 coins | Olive sinker (*chumbada oliva*): range +0.06, 12 coins |
+| The Spit's tackle shop, Homer | Slip bobber, yellow top: window +50%, 25 coins | Twist-on sinker: range +0.07, 15 coins |
 
 ## 9. Field guide, captain's log, people and quests
 

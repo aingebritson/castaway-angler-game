@@ -106,7 +106,17 @@
       3
     ],
     "ordersPerDay": 3,
-    "tagPayment": 25
+    "tagPayment": 25,
+    "freshness": {
+      "freshHours": 24,
+      "coolerHours": 24,
+      "stepHours": 24,
+      "stale": [0.6, 0.4]
+    }
+  },
+  "smokehouse": {
+    "slots": 4,
+    "hours": 6
   },
   "camp": {
     "smokeMin": 10,

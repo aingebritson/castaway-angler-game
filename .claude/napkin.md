@@ -21,6 +21,10 @@
    Do instead: return counts and short summaries from page scripts, never raw logs or whole state.
 7. **[2026-12-09] A replay in the browser is not repeatable across reloads, so it cannot prove a refactor changed nothing**
    Do instead: prove scene changes in Node with `npm run golden` (clock and `Math.random` pinned, drawing hashed), and condition or state changes with a probe that runs the save fixtures through the old and new code.
+8. **[2026-12-20] A hotspot's x and y are fractions of the painting, not the screen, and a guess lands on the wrong building**
+   Do instead: read `--fit-ox`, `--fit-oy`, `--fit-sx`, `--fit-sy` from `.hotspots`; a point shows at canvas left + width × (ox + x·sx), canvas top + height × (oy + y·sy). Invert that from a zoomed screenshot, then look at the marker against its neighbours' labels.
+9. **[2026-12-20] The pane's dev save is shared, and fish injected with `T.set` need real fields**
+   Do instead: copy `JSON.stringify(game.store.state)` to a localStorage key before changing it, and restore it with `T.set` at the end. Give a fish a real grade (`small`, `average`, `large`, `trophy`, `record`), or every price shows NaN.
 
 ## Research Workstream
 1. **[2026-11-17] FishBase and SeaLifeBase pages read fine through web-fetch; sealifebase.se often resets the first request**

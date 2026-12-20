@@ -12,6 +12,138 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Items
 
+## item/cork-float
+
+Save as `art/inbox/item__cork-float.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Cork float. A cork bobber, red above and white below. It rides high and dips sharply at a bite, for a little more time to strike. A small round cork fishing float painted red on the top half and white on the bottom half, a thin wooden peg through the centre with the line tied to it.
+```
+
+## item/split-shot
+
+Save as `art/inbox/item__split-shot.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Split shot. Little balls of lead, each split halfway to pinch onto the line. They carry a bait a little further than a stone. A small pile of dull grey split-shot sinkers, each a lead ball cut halfway through, with two of them pinched onto a length of clear fishing line.
+```
+
+## item/balsa-float
+
+Save as `art/inbox/item__balsa-float.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Balsa float. A slim float whittled from balsa, the lightest wood there is, with a painted tip. It answers the slightest bite. A slim spindle-shaped fishing float whittled from pale cream balsa wood, the top third painted bright orange, the line through a small wire eye at the bottom.
+```
+
+## item/olive-sinker
+
+Save as `art/inbox/item__olive-sinker.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Olive sinker. A chumbada oliva: an egg of lead with a hole through it, so the line runs free. A bait goes further on it. An olive-shaped lead fishing sinker, dull grey and smooth, with a hole bored lengthways through it and a fishing line running through the hole.
+```
+
+## item/slip-bobber
+
+Save as `art/inbox/item__slip-bobber.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Slip bobber. A float that slides up the line to a knot, so a bait can fish deep and still be cast. Yellow on top, to see it go under. A slim fishing slip float, bright yellow on top and clear below, with a hollow stem the line runs through and a small bead and knot of thread above it on the line.
+```
+
+## item/twist-on-sinker
+
+Save as `art/inbox/item__twist-on-sinker.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Twist-on sinker. A strip of soft lead wound onto the line, as much as the tide wants. It carries a bait further than split shot. A thin strip of soft grey lead wound in a spiral around a fishing line, with a second unwound strip lying beside it.
+```
+
+## item/bh-cent
+
+Save as `art/inbox/item__bh-cent.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: British Honduras cent. A bronze cent from the last years Belize was British Honduras, its edge cut in twelve scallops. Somebody collects them. A small worn bronze one-cent coin of British Honduras, about the size of a fingernail, its edge cut in twelve scallops, a crowned head of Queen Elizabeth II on the face, patches of green verdigris from the sea.
+```
+
+## item/reis-coin
+
+Save as `art/inbox/item__reis-coin.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Réis coin. A worn coin stamped in réis, the money Brazil spent until 1942. Someone will want it. A worn nickel Brazilian coin stamped 400 RÉIS, dulled dark brown by tea-coloured river water.
+```
+
+## item/piassava
+
+Save as `art/inbox/item__piassava.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Piassava. A hank of stiff brown palm fibre, the kind cut upriver for brooms and rope, lost off a boat. A bundle of stiff, glossy, dark brown piassava palm fibres about an arm long, tied in the middle with a twist of the same fibre, wet from the river.
+```
+
+## item/glass-float
+
+Save as `art/inbox/item__glass-float.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Glass float. A ball of green glass in a net of old rope: a float off a Japanese fishing net, drifted the width of the Pacific. A hand-blown green glass fishing float the size of a grapefruit, in a weathered net of tarred rope, a seal button of glass on one side and a few air bubbles in the glass.
+```
+
+## item/beach-coal
+
+Save as `art/inbox/item__beach-coal.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Beach coal. A lump of coal washed out of the bluffs, where the seams run down to the bay. Homer burns it in winter. A fist-sized lump of black, glossy coal, its edges rounded by the waves, wet and gleaming, with a little grey gravel stuck to it.
+```
+
 # Portraits
 
 # Legends

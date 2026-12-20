@@ -296,6 +296,84 @@
     }
   },
   {
+    "id": "cork-float",
+    "name": "Cork float",
+    "kind": "float",
+    "glyph": "🔴",
+    "desc": "A cork bobber, red above and white below. It rides high and dips sharply at a bite, for a little more time to strike.",
+    "visualNotes": "A small round cork fishing float painted red on the top half and white on the bottom half, a thin wooden peg through the centre with the line tied to it.",
+    "float": {
+      "windowBonus": 0.4
+    },
+    "tint": {
+      "body": "#f2eee4",
+      "accent": "#c8382e"
+    }
+  },
+  {
+    "id": "split-shot",
+    "name": "Split shot",
+    "kind": "sinker",
+    "glyph": "⚫",
+    "desc": "Little balls of lead, each split halfway to pinch onto the line. They carry a bait a little further than a stone.",
+    "visualNotes": "A small pile of dull grey split-shot sinkers, each a lead ball cut halfway through, with two of them pinched onto a length of clear fishing line.",
+    "sinker": {
+      "rangeBonus": 0.05
+    }
+  },
+  {
+    "id": "balsa-float",
+    "name": "Balsa float",
+    "kind": "float",
+    "glyph": "🟠",
+    "desc": "A slim float whittled from balsa, the lightest wood there is, with a painted tip. It answers the slightest bite.",
+    "visualNotes": "A slim spindle-shaped fishing float whittled from pale cream balsa wood, the top third painted bright orange, the line through a small wire eye at the bottom.",
+    "float": {
+      "windowBonus": 0.45
+    },
+    "tint": {
+      "body": "#eadbb0",
+      "accent": "#e2652a"
+    }
+  },
+  {
+    "id": "olive-sinker",
+    "name": "Olive sinker",
+    "kind": "sinker",
+    "glyph": "⚫",
+    "desc": "A chumbada oliva: an egg of lead with a hole through it, so the line runs free. A bait goes further on it.",
+    "visualNotes": "An olive-shaped lead fishing sinker, dull grey and smooth, with a hole bored lengthways through it and a fishing line running through the hole.",
+    "sinker": {
+      "rangeBonus": 0.06
+    }
+  },
+  {
+    "id": "slip-bobber",
+    "name": "Slip bobber",
+    "kind": "float",
+    "glyph": "🟡",
+    "desc": "A float that slides up the line to a knot, so a bait can fish deep and still be cast. Yellow on top, to see it go under.",
+    "visualNotes": "A slim fishing slip float, bright yellow on top and clear below, with a hollow stem the line runs through and a small bead and knot of thread above it on the line.",
+    "float": {
+      "windowBonus": 0.5
+    },
+    "tint": {
+      "body": "#dce8e4",
+      "accent": "#f3c22c"
+    }
+  },
+  {
+    "id": "twist-on-sinker",
+    "name": "Twist-on sinker",
+    "kind": "sinker",
+    "glyph": "⚫",
+    "desc": "A strip of soft lead wound onto the line, as much as the tide wants. It carries a bait further than split shot.",
+    "visualNotes": "A thin strip of soft grey lead wound in a spiral around a fishing line, with a second unwound strip lying beside it.",
+    "sinker": {
+      "rangeBonus": 0.07
+    }
+  },
+  {
     "id": "feather-lure",
     "name": "Feather lure",
     "kind": "lure",
@@ -667,7 +745,7 @@
     "name": "Cooler",
     "kind": "utility",
     "glyph": "🧊",
-    "desc": "An ice chest. The catch basket holds twelve more."
+    "desc": "An ice chest. The catch basket holds twelve more, and fish keep fresh a day longer."
   },
   {
     "id": "crab-pot",
@@ -715,8 +793,53 @@
     "name": "Old coin",
     "kind": "goods",
     "glyph": "🪙",
-    "desc": "A black disc of silver from the wreck. The market will weigh it.",
+    "desc": "A black disc of old silver off a wreck. The market will weigh it.",
     "value": 45
+  },
+  {
+    "id": "bh-cent",
+    "name": "British Honduras cent",
+    "kind": "goods",
+    "glyph": "🪙",
+    "desc": "A bronze cent from the last years Belize was British Honduras, its edge cut in twelve scallops. Somebody collects them.",
+    "visualNotes": "A small worn bronze one-cent coin of British Honduras, about the size of a fingernail, its edge cut in twelve scallops, a crowned head of Queen Elizabeth II on the face, patches of green verdigris from the sea.",
+    "value": 6
+  },
+  {
+    "id": "reis-coin",
+    "name": "Réis coin",
+    "kind": "goods",
+    "glyph": "🪙",
+    "desc": "A worn coin stamped in réis, the money Brazil spent until 1942. Someone will want it.",
+    "visualNotes": "A worn nickel Brazilian coin stamped 400 RÉIS, dulled dark brown by tea-coloured river water.",
+    "value": 8
+  },
+  {
+    "id": "piassava",
+    "name": "Piassava",
+    "kind": "goods",
+    "glyph": "🧹",
+    "desc": "A hank of stiff brown palm fibre, the kind cut upriver for brooms and rope, lost off a boat.",
+    "visualNotes": "A bundle of stiff, glossy, dark brown piassava palm fibres about an arm long, tied in the middle with a twist of the same fibre, wet from the river.",
+    "value": 4
+  },
+  {
+    "id": "glass-float",
+    "name": "Glass float",
+    "kind": "goods",
+    "glyph": "🫧",
+    "desc": "A ball of green glass in a net of old rope: a float off a Japanese fishing net, drifted the width of the Pacific.",
+    "visualNotes": "A hand-blown green glass fishing float the size of a grapefruit, in a weathered net of tarred rope, a seal button of glass on one side and a few air bubbles in the glass.",
+    "value": 30
+  },
+  {
+    "id": "beach-coal",
+    "name": "Beach coal",
+    "kind": "goods",
+    "glyph": "🪨",
+    "desc": "A lump of coal washed out of the bluffs, where the seams run down to the bay. Homer burns it in winter.",
+    "visualNotes": "A fist-sized lump of black, glossy coal, its edges rounded by the waves, wet and gleaming, with a little grey gravel stuck to it.",
+    "value": 2
   },
   {
     "id": "lantern",

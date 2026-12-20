@@ -1,7 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { assetUrl } from '../platform/assets';
+import type { Content } from '../content/assemble';
 import { drawShape, shapeAspect } from '../scenes/silhouettes';
+import { curedWord, freshness } from '../state/port';
+import type { KeptFish } from '../state/state';
 import { useGame } from './hooks';
 
 /** Item art from the manifest, or its placeholder glyph. */
@@ -128,6 +131,21 @@ export function Icon({ name }: { name: keyof typeof ICONS | string }) {
       <path d={ICONS[name]} />
     </svg>
   );
+}
+
+/**
+ * How a kept fish stands at market, in a few words (decisions entry 137): fresh and for how long, past its best
+ * or stale with the share it still fetches, or, once preserved, how it was cured.
+ */
+export function freshLabel(content: Content, f: KeptFish, now: number, cooler: boolean): string {
+  const fr = freshness(content, f, now, cooler);
+  if (!fr) return `${curedWord(content, f)}, keeps its price`;
+  if (fr.step === 0) {
+    const h = Math.floor(fr.leftMs / 3_600_000);
+    return `Fresh for ${h >= 1 ? `${h} h` : `${Math.max(1, Math.ceil(fr.leftMs / 60_000))} min`} more`;
+  }
+  const last = fr.step >= content.balance.economy.freshness.stale.length;
+  return `${last ? 'Stale' : 'Past its best'}, ${Math.round(fr.mult * 100)}% of fresh`;
 }
 
 export const GRADE_LABEL: Record<string, string> = { small: 'Small', average: 'Average', large: 'Large', trophy: 'Trophy', record: 'Record' };

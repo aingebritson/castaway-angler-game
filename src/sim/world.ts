@@ -1,7 +1,7 @@
 /**
- * World bookkeeping that runs on timestamps: regrowth, traps, the drying rack,
- * crafting checks. Nothing here runs in the background; everything is computed
- * from "then" and "now" when the player looks.
+ * World bookkeeping that runs on timestamps: regrowth, traps, crafting checks.
+ * Nothing here runs in the background; everything is computed from "then" and
+ * "now" when the player looks.
  */
 import type { Content } from '../content/assemble';
 import type { GatherNode, Item, Phase, Recipe } from '../content/schema';

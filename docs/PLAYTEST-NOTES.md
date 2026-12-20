@@ -6,20 +6,6 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ## To explore
 
-### v1 playtest, from a new game (10 December 2026, reached the Cayes)
-
-#### Crafting and the economy
-
-- **Crafting is half-built after the island.** You craft on the island, and then it stops. You keep netting planks, shells and driftwood that have no use except selling. You can only craft on the island, so making anything means going back. Maybe a cleaner cut: crafting belongs to the island, and that part of the game ends when you leave.
-  *Cause:* the workbench is a hotspot at the island's camp, and every recipe but one (Marlys's mended seine, an errand) is an island recipe. Every region's junk table still nets driftwood, rope, planks and shells. The spec (section 6, "After the island") says crafting goes on as the specialist path: bait and lures from local materials, traps, repairs and trade goods. That was never built, so the spec describes more than the game has.
-  *Ideas:* (a) a clean cut: crafting is the island's signature, it ends there, junk after the island becomes things worth finding (bottles with rumours, things people want, things to sell or give the museum), and the spec says so. (b) A light kit in each town: a few recipes per region from local materials, such as smoking or salting, cut bait, and one local lure, with no return to the island. Either way, decide it together with freshness, below.
-- **Selling stale fish costs nothing.** Delphine talks about fresh fish a lot, but she pays the same for fish days old, such as fish carried over from the island. Should fish spoil after a day unless smoked? Then smoking needs to be possible off the island, perhaps at a station in each town.
-  *Cause:* kept fish carry no age, and the market pays the same whenever they were caught. An errand can ask for fish caught the same day (`sameDay`), but the price doesn't.
-  *Ideas:* the first pillar, chill, rules out a countdown that destroys the catch, so freshness should cost money, not fish: full price the day it's caught, less after, and smoked or salted fish hold their value. That gives Delphine's lines teeth and gives preserving a reason to exist off the island. It ties to the crafting question.
-- **The coconut float and stone sinker last the whole game.** They should be replaced in the Cayes, even if only for looks.
-  *Cause:* no shop sells a float. The only sinker in a shop is Alaska's halibut weight. The float shows on the water and has its own colour (`Item.tint`).
-  *Ideas:* a shop float and sinker in the Cayes, cheap, perhaps with a small real effect (a float that shows nibbles more clearly, a sinker that reaches a deeper zone sooner). Or just a new look. Each region could sell its own.
-
 ### v1 playtest, continued (17 and 18 December 2026, the Cayes and the Rio Negro)
 
 #### Story

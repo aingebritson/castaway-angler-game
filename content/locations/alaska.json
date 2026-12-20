@@ -115,6 +115,48 @@
           ]
         },
         {
+          "id": "smokehouse",
+          "kind": "station",
+          "x": 0.85,
+          "y": 0.3,
+          "label": "Smokehouse",
+          "glyph": "🔥",
+          "station": "cure",
+          "when": [
+            [
+              {
+                "type": "flag",
+                "flag": "sold:alaska"
+              }
+            ]
+          ],
+          "cure": {
+            "name": "Smokehouse",
+            "made": "Smoked",
+            "about": "Fish are brined, then smoked slowly over smouldering alder, the wood that grows along the salmon streams. Alaska has smoked its salmon this way for thousands of years.",
+            "sources": [
+              {
+                "title": "University of Alaska Fairbanks Cooperative Extension: Smoking Fish at Home",
+                "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+                "accessed": "2026-12-20",
+                "supports": "How Alaskans smoke fish: brining, then smoking"
+              },
+              {
+                "title": "Sitka Seafood Market: How Alaskans Smoke Their Salmon",
+                "url": "https://sitkaseafoodmarket.com/blogs/stories/how-alaskans-smoke-their-salmon",
+                "accessed": "2026-12-20",
+                "supports": "Alder is the preferred smoking wood in Alaska, mild and abundant; smoking salmon to keep it is thousands of years old"
+              },
+              {
+                "title": "Alutiiq Museum: Smoked salmon (kupcuunaq, palik)",
+                "url": "https://alutiiqmuseum.org/collection/Detail/word/456",
+                "accessed": "2026-12-20",
+                "supports": "Smoked salmon in the Alutiiq tradition of the Gulf of Alaska, which takes in Kachemak Bay"
+              }
+            ]
+          }
+        },
+        {
           "id": "count",
           "kind": "count",
           "x": 0.46,
@@ -746,7 +788,7 @@
         "name": "Lower river",
         "minCastRange": 0.25,
         "junkRate": 0.03,
-        "junkTable": "alaska-junk",
+        "junkTable": "kenai-junk",
         "blurb": "Below Soldotna, where the tide reaches. The runs come through here first.",
         "structure": {
           "side": "left",
@@ -759,7 +801,7 @@
         "name": "Middle river",
         "minCastRange": 0.4,
         "junkRate": 0.02,
-        "junkTable": "alaska-junk",
+        "junkTable": "kenai-junk",
         "blurb": "From the lake down to Soldotna, with a boulder below the rapids that everybody knows.",
         "structure": {
           "side": "right",
@@ -772,7 +814,7 @@
         "name": "Upper river",
         "minCastRange": 0.7,
         "junkRate": 0.02,
-        "junkTable": "alaska-junk",
+        "junkTable": "kenai-junk",
         "blurb": "The outlet of Skilak Lake. Drift only, no motors.",
         "structure": {
           "side": "both",
@@ -1200,7 +1242,7 @@
         "name": "Open water",
         "minCastRange": 0.2,
         "junkRate": 0.03,
-        "junkTable": "alaska-junk",
+        "junkTable": "kenai-junk",
         "blurb": "Clear, cold water and a spruce shore. Open from late April to the end of November.",
         "when": [
           [
@@ -1217,7 +1259,7 @@
         "name": "Through the ice",
         "minCastRange": 0,
         "junkRate": 0.01,
-        "junkTable": "alaska-junk",
+        "junkTable": "kenai-junk",
         "blurb": "A hole in the ice and a bucket to sit on. From mid-December to about the 20th of March.",
         "when": [
           [

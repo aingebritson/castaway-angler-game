@@ -236,6 +236,20 @@ export const Hotspot = z.object({
   ref: z.string().optional(),
   /** Shown only while one group of these holds. */
   when: When.optional(),
+  /**
+   * A town's smokehouse, with `station: "cure"` (decisions entry 137): fish go in, wait (`balance.smokehouse`) and
+   * come out preserved, at the preserved price, which never falls. Each town cures its own way.
+   */
+  cure: z.object({
+    /** The panel's title: "Salt house". */
+    name: z.string().min(1),
+    /** The word for a fish that came out of it, before its name: "Salted", "Dried", "Smoked". */
+    made: z.string().min(1),
+    /** What is done here, said plainly, under the title. */
+    about: z.string().min(1),
+    /** Where the way of curing comes from (research only, stripped from the bundle). */
+    sources: Sources,
+  }).optional(),
 });
 
 
@@ -1016,8 +1030,21 @@ export const Balance = z.object({
     gradeMult: z.object({ small: z.number(), average: z.number(), large: z.number(), trophy: z.number(), record: z.number() }),
     smokedMult: z.number(), orderMult: z.array(z.number()).length(2), ordersPerDay: z.number(),
     tagPayment: z.number(),
+    /**
+     * What a fresh fish fetches as it ages (decisions entry 137). Full price for `freshHours` after it is caught,
+     * `coolerHours` more while a cooler is carried; after that each `stepHours` takes the next of `stale`, and the
+     * last holds for good, so a fish is never worth nothing. Smoked, salted and dried fish keep their price.
+     */
+    freshness: z.object({
+      freshHours: z.number().positive(),
+      coolerHours: z.number().min(0),
+      stepHours: z.number().positive(),
+      stale: z.array(z.number().gt(0).max(1)).min(1),
+    }),
   }),
   camp: z.object({ smokeMin: z.number(), rackSlots: z.number(), cleanBones: z.number(), cleanBait: z.number() }),
+  /** A town's smokehouse (`Hotspot.cure`, decisions entry 137): how many fish it takes at once, and how long they take. */
+  smokehouse: z.object({ slots: z.number().int().positive(), hours: z.number().positive() }),
   bearing: z.object({ speciesNeeded: z.number() }),
   provisions: z.object({ fish: z.number(), species: z.number() }),
   trap: z.object({ catchesPerHour: z.number() }),

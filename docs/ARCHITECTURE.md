@@ -48,9 +48,9 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | `core.ts` | What every reducer shares: `Ctx`, `GameEvent`, `Reveal`, the clock and dice, the bag, the log, the rig and equipment, travel, the journal's pins and notes |
 | `conditions.ts` | The one condition language: `holds()`, `whenHolds()`, `hotspotVisible()` and `worldAt()` (section 5), and `sayable()`, the lines of a list that can be said now |
 | `catching.ts` | The catch pipeline: cast, bite, land, lose, taken, junk, sightings and refusals, then keep, release or cut for bait |
-| `camp.ts` | Pickups (a bottle opens, a crate breaks), gathering, bottles and pages, crafting, cleaning and smoking, traps, the raft |
+| `camp.ts` | Pickups (a bottle opens, a crate breaks), gathering, bottles and pages, crafting, cleaning, traps, the raft. Preserving: the island's drying rack and each town's smokehouse are one rack, read from content by `rackAt` (a `cure` hotspot, or a place with a fire); each slot records the place it hangs in (`RackSlot.at`) and cures on that place's clock |
 | `errands.ts` | Errand progress (`on*Quests`), with one matcher for a fish against a catch errand, landed or kept (`catchMatches`) |
-| `port.ts` | The market, shops, the orders board, and taking and handing in errands |
+| `port.ts` | The market, shops, the orders board, and taking and handing in errands. A kept fish's price now (`priceNow`: its grade, its age and the cooler, or its cure), and its freshness for the UI (`freshness`, `curedWord`) |
 | `talk.ts` | Conversations: what plays as a person opens (a first meeting and the errand after it), what the player chooses to hear (errands, remarks, topics, reporting back), the dot rule (`newsFor`), their line, letters |
 | `legends.ts` | Legend stages, signs witnessed, hooked, lost and landed, the other castaway's list |
 | `museum.ts` | Donating and preserving, wings, the trophy wall, badges |
@@ -91,15 +91,15 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 
 | Module | What it decides |
 | --- | --- |
-| `catch.ts` | Which fish could be here now, one weighted draw for this rig and bait, its size and grade, the wait before a bite, sight-casting reactions, legend chances |
+| `catch.ts` | Which fish could be here now, one weighted draw for this rig and bait, its size and grade, the wait before a bite, sight-casting reactions, legend chances; what a fish is worth (`fishValue`) and how its price falls with age (`freshStep`, `freshMult`, `freshLeftMs`) |
 | `fight.ts` | The fight: one control (hold to reel), tension, stamina, line capacity, cover, a legend's stages. Steppable, so the simulator can fight thousands of fish |
 | `events.ts` | Water events and takers, and `whenWorld` |
 | `legends.ts` | Which signs can show and how often |
 | `runs.ts` | Alaska's salmon runs: a curve over the real calendar, drawn per year |
 | `water.ts` | The flood pulse: the river's level by month, and which zones and paintings go with it; `castBands`, each castable zone's band of cast distance as the scene reads it |
 | `time.ts` | Local time, sun phases and the moon from epoch ms and a time zone |
-| `world.ts` | Things that run on timestamps: regrowth, traps, the drying rack, crafting checks |
-| `simulate.ts` | The balance simulator behind `npm run sim` and the sim tests |
+| `world.ts` | Things that run on timestamps: regrowth, traps, crafting checks (the rack's timing is in `state/camp.ts`) |
+| `simulate.ts` | The balance simulator behind `npm run sim` and the sim tests; what a zone's junk is worth an hour (`junkValue`, an expectation that draws no dice) |
 | `rng.ts` | The seeded random stream; the save keeps its state in `rng` |
 
 ## 7. Saves

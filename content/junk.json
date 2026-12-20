@@ -78,24 +78,66 @@
     "id": "harbour-junk",
     "entries": [
       {
-        "item": "rope",
+        "item": "bh-cent",
         "weight": 4
       },
       {
-        "item": "driftwood",
+        "item": "sea-glass",
+        "weight": 2
+      },
+      {
+        "item": "message-bottle",
+        "weight": 2
+      },
+      {
+        "item": "spoon",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "cayes-lagoon-junk",
+    "entries": [
+      {
+        "item": "bh-cent",
         "weight": 3
       },
+      {
+        "item": "message-bottle",
+        "weight": 2
+      },
+      {
+        "item": "sea-glass",
+        "weight": 1
+      },
+      {
+        "item": "jig",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "cayes-reef-junk",
+    "entries": [
       {
         "item": "sea-glass",
         "weight": 3
       },
       {
-        "item": "plank",
+        "item": "bh-cent",
+        "weight": 3
+      },
+      {
+        "item": "message-bottle",
         "weight": 2
       },
       {
-        "item": "shell",
-        "weight": 2
+        "item": "old-coin",
+        "weight": 1
+      },
+      {
+        "item": "jig",
+        "weight": 1
       }
     ]
   },
@@ -103,15 +145,11 @@
     "id": "river-junk",
     "entries": [
       {
-        "item": "driftwood",
-        "weight": 6
+        "item": "piassava",
+        "weight": 5
       },
       {
-        "item": "rope",
-        "weight": 2
-      },
-      {
-        "item": "plank",
+        "item": "reis-coin",
         "weight": 1
       },
       {
@@ -128,23 +166,40 @@
     "id": "alaska-junk",
     "entries": [
       {
-        "item": "rope",
-        "weight": 4
+        "item": "beach-coal",
+        "weight": 5
       },
       {
-        "item": "driftwood",
-        "weight": 4
-      },
-      {
-        "item": "plank",
+        "item": "sea-glass",
         "weight": 2
       },
       {
-        "item": "crate",
+        "item": "message-bottle",
+        "weight": 2
+      },
+      {
+        "item": "glass-float",
         "weight": 1
       },
       {
-        "item": "message-bottle",
+        "item": "jig",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "kenai-junk",
+    "entries": [
+      {
+        "item": "spoon",
+        "weight": 2
+      },
+      {
+        "item": "bead",
+        "weight": 2
+      },
+      {
+        "item": "salmon-fly",
         "weight": 1
       }
     ]

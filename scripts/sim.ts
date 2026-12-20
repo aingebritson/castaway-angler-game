@@ -64,5 +64,5 @@ for (const z of report.zones) {
   console.log(`   fights by rarity: ${br.join(' · ') || 'none'} · ${pct(z.fightShare)} of landings fought`);
   console.log(`   water events ${z.eventsPerHour.toFixed(1)}/hour, ${pct(z.inEvent)} of casts in one · taken by a predator ${z.taken} (${z.takenPerHour.toFixed(2)}/hour) · cut in cover ${z.cut}`);
   if (z.lure) console.log(`   lure from the far edge: ${z.lure.inZoneS.toFixed(1)}s in this zone of a ${z.lure.retrieveS.toFixed(1)}s retrieve · ${z.lure.strikesPerHour.toFixed(0)} strikes/hour in it`);
-  console.log(`   ${z.catchesPerHour.toFixed(0)} catches/hour · ${z.coinsPerHour.toFixed(0)} coins/hour at market value\n`);
+  console.log(`   ${z.catchesPerHour.toFixed(0)} catches/hour · ${z.coinsPerHour.toFixed(0)} coins/hour at market value · junk ${z.junkCoinsPerHour.toFixed(1)} coins/hour more\n`);
 }

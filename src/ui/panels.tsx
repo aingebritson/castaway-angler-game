@@ -6,14 +6,15 @@ import { castRange, fishValue, formatLength, formatWeight, rigPower } from '../s
 import { craftCheck, pickProvisions, recipeView } from '../sim/world';
 import { sourceOf } from '../state/sources';
 import {
-  RAFT_PARTS, addItem, cleanFish, craft, creelLimit, equip, has, launchRaft, rackAdd, rackCollect, rackReady, raftStatus, releaseKept, rigOf,
-  fishKinds, setMethod, sunAt, trapHaul, trapPeek, trapSet, travel,
+  RAFT_PARTS, addItem, cleanFish, craft, creelLimit, curable, equip, has, launchRaft, rackAdd, rackAt, rackCollect, rackHere, rackProgress, rackReady, raftStatus,
+  releaseKept, rigOf, fishKinds, setMethod, sunAt, trapHaul, trapPeek, trapSet, travel,
 } from '../state/actions';
+import { curedWord } from '../state/port';
 import { STAGE_NAMES, nextGoal, stage } from '../state/goals';
 import { listLines } from '../state/legends';
 import { canPreserve, preserveKept } from '../state/museum';
 import { type GameState, decodeSave, encodeSave } from '../state/state';
-import { FishArt, GRADE_LABEL, ItemIcon, Sheet, Switch, Tab } from './bits';
+import { FishArt, GRADE_LABEL, ItemIcon, Sheet, Switch, Tab, freshLabel } from './bits';
 import { useGame, useGameState, useTick } from './hooks';
 
 const KIND_ORDER: Item['kind'][] = ['bait', 'hook', 'lure', 'rod', 'line', 'reel', 'float', 'sinker', 'trap', 'tool', 'utility', 'station', 'material', 'goods', 'raft', 'boat', 'chart'];
@@ -109,6 +110,7 @@ export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; init
                 <div class="grow">
                   <div class="t">{sp.commonName}</div>
                   <div class="d">{formatLength(f.lengthCm)} · {formatWeight(f.weightG)} · <span class={`pill ${f.grade}`}>{GRADE_LABEL[f.grade]}</span></div>
+                  {s.flags.launched && <div class="d muted">{freshLabel(store.content, f, store.ctx().now, has(s, 'cooler'))}</div>}
                 </div>
                 {canPreserve(s, store.content, sp.id) && <button class="btn small gold" title="Preserve for the museum" onClick={() => store.run(preserveKept, f.uid)}>Preserve</button>}
                 {sp.kind === 'fish' && <button class="btn small alt" disabled={!knife} onClick={() => store.run(cleanFish, f.uid)}>Clean</button>}
@@ -116,19 +118,19 @@ export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; init
               </div>
             );
           })}
-          {s.creel.length > 0 && <p class="muted">Cleaning a fish gives cut bait and a bone. {knife ? '' : 'It needs a knife. '}Smoke fish on the rack at camp.{has(s, 'specimen-kit') ? ' Preserve one of a kind the museum still wants, and it is theirs at once.' : ''}</p>}
+          {s.creel.length > 0 && <p class="muted">Cleaning a fish gives cut bait and a bone. {knife ? '' : 'It needs a knife. '}{s.flags.launched ? 'A fish sells for less once it is past fresh; a town’s smokehouse cures it to keep its price.' : 'Smoke fish on the rack at camp.'}{has(s, 'specimen-kit') ? ' Preserve one of a kind the museum still wants, and it is theirs at once.' : ''}</p>}
         </>
       )}
       {tab === 'larder' && (
         <>
-          {!s.larder.length && <p class="quote muted">No smoked fish yet. A drying rack over the campfire will fix that.</p>}
+          {!s.larder.length && <p class="quote muted">{s.flags.launched ? 'Nothing cured yet. A town’s smokehouse will fix that.' : 'No smoked fish yet. A drying rack over the campfire will fix that.'}</p>}
           {s.larder.map((f) => {
             const sp = store.content.species[f.speciesId];
             return (
               <div class="item" key={f.uid}>
                 <div class="ic" style={{ width: '66px' }}><FishArt speciesId={sp.id} width={60} /></div>
                 <div class="grow">
-                  <div class="t">Smoked {sp.commonName.toLowerCase()}</div>
+                  <div class="t">{curedWord(store.content, f)} {sp.commonName.toLowerCase()}</div>
                   <div class="d">{formatLength(f.lengthCm)}{s.flags.launched ? ` · worth ${fishValue(sp, f.grade, store.content.balance, true)}` : ''}</div>
                 </div>
               </div>
@@ -309,7 +311,6 @@ export function FirePanel({ onClose }: { onClose(): void }) {
   useTick(5000);
   const ctx = store.ctx();
   const c = store.content;
-  const smokeMs = c.balance.camp.smokeMin * 60_000;
   if (!has(s, 'campfire')) {
     return (
       <Sheet title="Fire pit" onClose={onClose}>
@@ -318,7 +319,6 @@ export function FirePanel({ onClose }: { onClose(): void }) {
       </Sheet>
     );
   }
-  const fishOnly = s.creel.filter((f) => c.species[f.speciesId].kind !== 'mollusc');
   return (
     <Sheet title="Fire and rack" sub="Smoked fish keeps for a voyage." onClose={onClose} tall>
       {!has(s, 'drying-rack') ? (
@@ -329,42 +329,83 @@ export function FirePanel({ onClose }: { onClose(): void }) {
         </>
       ) : (
         <>
-          <h3>On the rack <small>{s.rack.length}/{c.balance.camp.rackSlots}</small></h3>
-          {!s.rack.length && <p class="muted">Empty. Hang a fish from the basket below.</p>}
-          {s.rack.map((slot) => {
-            const sp = c.species[slot.fish.speciesId];
-            const k = Math.min(1, (ctx.now - slot.startedAt) / smokeMs);
-            const left = Math.ceil((smokeMs - (ctx.now - slot.startedAt)) / 60_000);
-            return (
-              <div class="item" key={slot.fish.uid}>
-                <div class="ic" style={{ width: '66px' }}><FishArt speciesId={sp.id} width={60} /></div>
-                <div class="grow">
-                  <div class="t">{sp.commonName}</div>
-                  <div class="bar" style={{ margin: '5px 0 3px' }}><i style={{ width: `${k * 100}%`, background: 'var(--gold)' }} /></div>
-                  <div class="d">{k >= 1 ? 'Smoked through.' : `About ${left} min to go.`}</div>
-                </div>
-              </div>
-            );
-          })}
-          {s.rack.some((r) => rackReady(r, ctx)) && <button class="btn gold" style={{ width: '100%' }} onClick={() => store.run(rackCollect)}>Take down the smoked fish</button>}
-          <h3>Catch basket</h3>
-          {!fishOnly.length && <p class="muted">Nothing to smoke. Keep some fish.</p>}
-          {fishOnly.map((f) => {
-            const sp = c.species[f.speciesId];
-            return (
-              <div class="item" key={f.uid}>
-                <div class="ic" style={{ width: '66px' }}><FishArt speciesId={sp.id} width={60} /></div>
-                <div class="grow">
-                  <div class="t">{sp.commonName}</div>
-                  <div class="d">{formatLength(f.lengthCm)} · {formatWeight(f.weightG)}</div>
-                </div>
-                <button class="btn small" disabled={s.rack.length >= c.balance.camp.rackSlots} onClick={() => store.run(rackAdd, f.uid)}>Smoke</button>
-              </div>
-            );
-          })}
+          <RackList title="On the rack" empty="Empty. Hang a fish from the basket below." done="Smoked through." collect="Take down the smoked fish" verb="Smoke" none="Nothing to smoke. Keep some fish." />
           <p class="muted">Larder: {s.larder.length} smoked fish of {new Set(s.larder.map((f) => f.speciesId)).size} kinds. Provisions for the raft need {c.balance.provisions.fish} of at least {c.balance.provisions.species} kinds.</p>
         </>
       )}
+    </Sheet>
+  );
+}
+
+/** What hangs on the rack where the player stands, then the basket to fill it from. */
+function RackList({ title, empty, done, collect, verb, none }: { title: string; empty: string; done: string; collect: string; verb: string; none: string }) {
+  const { store } = useGame();
+  const s = useGameState();
+  const ctx = store.ctx();
+  const c = store.content;
+  const rack = rackAt(c, s.locationId);
+  const here = rackHere(s);
+  const slots = rack?.slots ?? 0;
+  const fishOnly = s.creel.filter((f) => curable(c, f.speciesId));
+  const cooler = has(s, 'cooler');
+  return (
+    <>
+      <h3>{title} <small>{here.length}/{slots}</small></h3>
+      {!here.length && <p class="muted">{empty}</p>}
+      {here.map((slot) => {
+        const sp = c.species[slot.fish.speciesId];
+        const { k, minLeft } = rackProgress(slot, ctx);
+        const left = minLeft >= 90 ? `About ${Math.round(minLeft / 60)} h to go.` : `About ${minLeft} min to go.`;
+        return (
+          <div class="item" key={slot.fish.uid}>
+            <div class="ic" style={{ width: '66px' }}><FishArt speciesId={sp.id} width={60} /></div>
+            <div class="grow">
+              <div class="t">{sp.commonName}</div>
+              <div class="bar" style={{ margin: '5px 0 3px' }}><i style={{ width: `${k * 100}%`, background: 'var(--gold)' }} /></div>
+              <div class="d">{k >= 1 ? done : left}</div>
+            </div>
+          </div>
+        );
+      })}
+      {here.some((r) => rackReady(r, ctx)) && <button class="btn gold" style={{ width: '100%' }} onClick={() => store.run(rackCollect)}>{collect}</button>}
+      <h3>Catch basket</h3>
+      {!fishOnly.length && <p class="muted">{none}</p>}
+      {fishOnly.map((f) => {
+        const sp = c.species[f.speciesId];
+        return (
+          <div class="item" key={f.uid}>
+            <div class="ic" style={{ width: '66px' }}><FishArt speciesId={sp.id} width={60} /></div>
+            <div class="grow">
+              <div class="t">{sp.commonName}</div>
+              <div class="d">{formatLength(f.lengthCm)} · {formatWeight(f.weightG)}</div>
+              {s.flags.launched && <div class="d muted">{freshLabel(c, f, ctx.now, cooler)}</div>}
+            </div>
+            <button class="btn small" disabled={here.length >= slots} onClick={() => store.run(rackAdd, f.uid)}>{verb}</button>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+/**
+ * A town's smokehouse (decisions entry 137): the island's rack, the way the town cures. Fish go in from the
+ * basket, wait `balance.smokehouse.hours`, and come out preserved, at a price that never falls.
+ */
+export function CurePanel({ onClose }: { onClose(): void }) {
+  const { store } = useGame();
+  const s = useGameState();
+  useTick(5000);
+  const c = store.content;
+  const cure = c.locations[s.locationId]?.scene.hotspots.find((h) => h.cure)?.cure;
+  if (!cure) return null;
+  const h = c.balance.smokehouse.hours;
+  const made = cure.made.toLowerCase();
+  return (
+    <Sheet title={cure.name} sub={`${c.balance.smokehouse.slots} fish at a time, ${h} hours each`} onClose={onClose} tall>
+      <p class="quote">{cure.about}</p>
+      <RackList title="Curing" empty="Nothing curing. Put a fish in from the basket below." done={`${cure.made} through.`} collect={`Take out the ${made} fish`} verb="Cure" none="Nothing to cure. Keep some fish." />
+      <p class="muted">{cure.made} fish go to the larder and sell for more than fresh, whenever you sell them.</p>
     </Sheet>
   );
 }

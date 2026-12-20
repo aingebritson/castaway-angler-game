@@ -67,6 +67,49 @@
           ]
         },
         {
+          "id": "salting-table",
+          "kind": "station",
+          "x": 0.31,
+          "y": 0.48,
+          "label": "Salting table",
+          "glyph": "🧂",
+          "station": "cure",
+          "when": [
+            [
+              {
+                "type": "quest",
+                "quest": "delphine-1",
+                "done": true
+              }
+            ]
+          ],
+          "cure": {
+            "name": "Salting table",
+            "made": "Salted",
+            "about": "Fish are split, packed in coarse salt and dried in the sun. It is how the Cayes kept their catch for the Belize City market before there was ice.",
+            "sources": [
+              {
+                "title": "Ambergris Today: Life of Early Fishermen on Ambergris Caye (Angel Nuñez, 2019)",
+                "url": "https://ambergristoday.com/?p=2782",
+                "accessed": "2026-12-20",
+                "supports": "Fishermen of Ambergris Caye, 1930 to 1950: the seine catch (bonefish, mullet, jacks, small barracuda, snapper, permit) was cleaned, corned and sun-dried, then carried to Belize City or Corozal Town to sell"
+              },
+              {
+                "title": "ambergriscaye.com: Sleeping on fish (25 years ago)",
+                "url": "https://ambergriscaye.com/25years/sleepingonfish.html",
+                "accessed": "2026-12-20",
+                "supports": "Search excerpt: after the lobster season, caye fishermen salted fish and roe, which buyers carried to Guatemala and Honduras to sell in Lent"
+              },
+              {
+                "title": "Smithsonian Magazine: How Salty Fish Helped the Maya of Belize Bolster Their Economy",
+                "url": "https://www.smithsonianmag.com/smart-news/maya-belize-bolstered-their-economy-salty-fish-180970499/",
+                "accessed": "2026-12-20",
+                "supports": "Salting fish on the Belize coast is old: the Maya salt works at Paynes Creek also preserved fish for inland trade"
+              }
+            ]
+          }
+        },
+        {
           "id": "tackle",
           "kind": "shop",
           "x": 0.82,
@@ -559,7 +602,7 @@
         "name": "Root line",
         "minCastRange": 0,
         "junkRate": 0.05,
-        "junkTable": "lagoon-junk",
+        "junkTable": "cayes-lagoon-junk",
         "blurb": "Shade under the prop roots.",
         "structure": {
           "side": "right",
@@ -572,7 +615,7 @@
         "name": "Creek channel",
         "minCastRange": 0.5,
         "junkRate": 0.04,
-        "junkTable": "lagoon-junk",
+        "junkTable": "cayes-lagoon-junk",
         "blurb": "The deep bend."
       }
     ],
@@ -783,7 +826,7 @@
         "name": "Reef top",
         "minCastRange": 0,
         "junkRate": 0.04,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "Coral heads and rubble.",
         "structure": {
           "side": "left",
@@ -796,7 +839,7 @@
         "name": "Reef edge",
         "minCastRange": 0.45,
         "junkRate": 0.03,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "The ledge.",
         "structure": {
           "side": "left",
@@ -809,7 +852,7 @@
         "name": "Deep ledge",
         "minCastRange": 0.85,
         "junkRate": 0.02,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "Past the last coral.",
         "structure": {
           "side": "both",
@@ -1021,7 +1064,7 @@
         "name": "Channel shoulder",
         "minCastRange": 0,
         "junkRate": 0.03,
-        "junkTable": "lagoon-junk",
+        "junkTable": "cayes-lagoon-junk",
         "blurb": "Sand and current.",
         "structure": {
           "side": "right",
@@ -1034,7 +1077,7 @@
         "name": "Channel mouth",
         "minCastRange": 0.55,
         "junkRate": 0.02,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "Where the bottom drops away.",
         "structure": {
           "side": "both",
@@ -1255,7 +1298,7 @@
         "name": "The wall",
         "minCastRange": 0,
         "junkRate": 0.02,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "The reef drops away underneath.",
         "structure": {
           "side": "left",
@@ -1268,7 +1311,7 @@
         "name": "Weed line",
         "minCastRange": 0.32,
         "junkRate": 0.05,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "A drifting line of gold weed."
       },
       {
@@ -1276,7 +1319,7 @@
         "name": "Open blue",
         "minCastRange": 0.64,
         "junkRate": 0.01,
-        "junkTable": "reef-junk",
+        "junkTable": "cayes-reef-junk",
         "blurb": "Deep blue, with nothing under it."
       }
     ],

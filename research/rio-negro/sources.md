@@ -124,3 +124,25 @@ Accessed 6 December 2026. Most are search excerpts; the full texts are named whe
 - Unini reserve: [ICMBio: participatory management plan, RESEX do Rio Unini](https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/cartilha-plano-de-manejo-participativo-resex-do-rio-unini-pdf); [Acta Limnologica Brasiliensia: management of pirarucu](https://www.scielo.br/j/alb/a/5j8FQ4r7js3Wfw54HLmF8tn/?lang=en) (search excerpts)
 - Jauari: Piedade, M. T. F., Parolin, P. and Junk, W. J. (2006). [Phenology, fruit production and seed dispersal of *Astrocaryum jauari* in Amazonian black water floodplains](https://revistas.ucr.ac.cr/index.php/rbt/article/view/3094). *Revista de Biología Tropical* 54(4); Smith, N. (2015). [*Astrocaryum jauari*](https://rd.springer.com/chapter/10.1007/978-3-319-05509-1_9), in *Palms and People in the Amazon* (search excerpts)
 - Boto: [Wikipedia: Boto](https://en.wikipedia.org/wiki/Boto); Vasconcelos and Süssekind, "Transformações do boto na Amazônia" ([Redalyc](https://www.redalyc.org/journal/5998/599863767002/599863767002.pdf)) (search excerpts)
+
+## Preserving, tackle and finds off the hook (decisions entry 137)
+
+Accessed 20 December 2026. "Read" means the page itself was read; "search excerpt" means only a search result's summary was seen.
+
+### The drying deck (Porto Mariuá)
+
+The river salts and sun-dries its fish. Pirarucu is opened into flat *mantas*, rubbed with coarse salt and dried in the sun. The game's drying deck, the railed walk on the bank above the river, cures fish to "Salt-dried" fish, which keep their price.
+
+- Embrapa (2017). [Documentos 33: pirarucu salgado seco](https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1073333) (search excerpt). Salted and dried is the commonest form of pirarucu in Amazon markets, salted much as cod is.
+- Portal Amazônia. [‘Bacalhau da Amazônia’, o pirarucu seco](https://portalamazonia.com/gastronomia/bacalhau-amazonia-o-pirarucu-seco/) (search excerpt). The riverside method: the flesh is cut into mantas up to two fingers thick with the skin on, covered in coarse salt and dried in the sun for 20 to 30 days.
+- WWF Brasil. [Manejo do pirarucu](https://wwfbr.awsassets.panda.org/downloads/wwf_manejo_pirarucu_web_final.pdf) (search excerpt). Pirarucu was traded in dried, salted mantas from the early 1700s (citing Veríssimo, 1895).
+
+### Casa do Pescador's float and sinker
+
+- Balsa float. Balsa (*Ochroma pyramidale*) is native to northern Brazil: Kew, [Plants of the World Online](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:171458-2) (search excerpt). Balsa replaced cork as the light float wood: Wikipedia, [Fishing float](https://en.wikipedia.org/wiki/Fishing_float) (search excerpt). A buriti-pith float was considered, but no source was found for it, so it was dropped.
+- Olive sinker (*chumbada oliva*), an egg of lead bored through so the line runs free, sold under that name in Brazilian shops: Nootica, [Chumbada oliva](https://www.nootica.com/pt/chumbada-oliva-lemer-furadas-bulbosas-chumbada-oliva-lemer.html) (search excerpt; a shop listing, so it supports the name and shape only).
+
+### Finds in the river's junk table
+
+- Piassava: Conab, [Boletim da sociobiodiversidade: piaçava, 3º trimestre 2026](https://www.gov.br/conab/pt-br/atuacao/sociobiodiversidade/boletins/boletins-3o-trimestre/boletim_piacava_3_trimestre_2026.pdf) (search excerpt). Barcelos, the historic Mariuá, is Brazil's main producer of the fibre of *Leopoldinia piassaba*, cut along the Rio Negro. Wikipedia, [Leopoldinia piassaba](https://en.wikipedia.org/wiki/Leopoldinia_piassaba) (search excerpt): a black-water palm whose fibre makes brooms and rope. The trade is tied to debt bondage on the river (a UFAM dissertation and Folha reporting, search excerpts). The game says nothing about that through a lost hank of fibre, and any later story about it would need its own reading.
+- Réis coin: Wikipedia, [Brazilian real (old)](https://en.wikipedia.org/wiki/R%C3%A9is) and [Brazilian cruzeiro (1942–1967)](https://en.wikipedia.org/wiki/Brazilian_cruzeiro_(1942%E2%80%931967)) (search excerpts). The réis gave way to the cruzeiro on 1 November 1942, at 1$000 réis to Cr$1. uCoin, [Brazil 400 réis, 1938–1942](https://en.ucoin.net/coin/brazil-400-reis-1938-1942/?tid=54228) (search excerpt): a copper-nickel coin, demonetised in 1942.

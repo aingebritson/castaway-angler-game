@@ -42,6 +42,16 @@
         "price": 65
       },
       {
+        "item": "cork-float",
+        "price": 12,
+        "once": true
+      },
+      {
+        "item": "split-shot",
+        "price": 8,
+        "once": true
+      },
+      {
         "item": "lantern",
         "price": 150,
         "once": true
@@ -191,6 +201,16 @@
         "price": 70
       },
       {
+        "item": "balsa-float",
+        "price": 18,
+        "once": true
+      },
+      {
+        "item": "olive-sinker",
+        "price": 12,
+        "once": true
+      },
+      {
         "item": "dip-net",
         "price": 120,
         "once": true
@@ -315,6 +335,16 @@
       {
         "item": "flasher",
         "price": 60
+      },
+      {
+        "item": "slip-bobber",
+        "price": 25,
+        "once": true
+      },
+      {
+        "item": "twist-on-sinker",
+        "price": 15,
+        "once": true
       },
       {
         "item": "hooligan-net",

@@ -212,24 +212,59 @@ export function releaseKept(s: GameState, _ctx: Ctx, uid: number): GameEvent[] {
   return [toast('Slipped it back.', '🌊')];
 }
 
-export function rackAdd(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
-  if (!has(s, 'drying-rack')) return [toast('I need a drying rack over the fire.', '🪜', 'warn')];
-  if (s.rack.length >= ctx.content.balance.camp.rackSlots) return [toast('The rack is full.', '🪜', 'warn')];
-  const i = s.creel.findIndex((f) => f.uid === uid);
-  if (i < 0) return [];
-  const [fish] = s.creel.splice(i, 1);
-  s.rack.push({ fish, startedAt: ctx.now });
-  return [{ type: 'sfx', id: 'craft' }, toast('Split and hung over the smoke.', '🔥')];
+/**
+ * A rack fish can hang on, at a place (decisions entry 137): a town's smokehouse (`Hotspot.cure`, tuned by
+ * `balance.smokehouse`), or the island's rack over the camp fire, which the player builds (`balance.camp`).
+ * Null where there is neither.
+ */
+export function rackAt(content: Content, locationId: string): { name: string; slots: number; ms: number; made: string; needs?: string } | null {
+  const hs = content.locations[locationId]?.scene.hotspots ?? [];
+  const cure = hs.find((h) => h.cure)?.cure;
+  const b = content.balance;
+  if (cure) return { name: cure.name, slots: b.smokehouse.slots, ms: b.smokehouse.hours * 3_600_000, made: cure.made };
+  if (hs.some((h) => h.station === 'fire')) return { name: 'Rack', slots: b.camp.rackSlots, ms: b.camp.smokeMin * 60_000, made: 'Smoked', needs: 'drying-rack' };
+  return null;
 }
 
-export const rackReady = (slot: { startedAt: number }, ctx: Ctx): boolean => ctx.now - slot.startedAt >= ctx.content.balance.camp.smokeMin * 60_000;
+/** The fish hanging where the player stands. */
+export const rackHere = (s: GameState): GameState['rack'] => s.rack.filter((r) => r.at === s.locationId);
+
+/** Fish that can be cured: anything with fins or a shell, but not a clam. */
+export const curable = (content: Content, speciesId: string): boolean => content.species[speciesId]?.kind !== 'mollusc';
+
+export function rackAdd(s: GameState, ctx: Ctx, uid: number): GameEvent[] {
+  const rack = rackAt(ctx.content, s.locationId);
+  if (!rack) return [];
+  if (rack.needs && !has(s, rack.needs)) return [toast('I need a drying rack over the fire.', '🪜', 'warn')];
+  if (rackHere(s).length >= rack.slots) return [toast(`The ${rack.name.toLowerCase()} is full.`, '🪜', 'warn')];
+  const i = s.creel.findIndex((f) => f.uid === uid);
+  if (i < 0 || !curable(ctx.content, s.creel[i].speciesId)) return [];
+  const [fish] = s.creel.splice(i, 1);
+  s.rack.push({ fish, startedAt: ctx.now, at: s.locationId });
+  return [{ type: 'sfx', id: 'craft' }, toast(rack.needs ? 'Split and hung over the smoke.' : 'Split and left to cure.', '🔥')];
+}
+
+/** How long a slot's cure takes, by where it hangs. */
+const cureMs = (slot: { at: string }, ctx: Ctx): number => rackAt(ctx.content, slot.at)?.ms ?? ctx.content.balance.camp.smokeMin * 60_000;
+
+export const rackReady = (slot: { startedAt: number; at: string }, ctx: Ctx): boolean => ctx.now - slot.startedAt >= cureMs(slot, ctx);
+
+/** How far along a slot is, 0 to 1, and the minutes left. */
+export function rackProgress(slot: { startedAt: number; at: string }, ctx: Ctx): { k: number; minLeft: number } {
+  const ms = cureMs(slot, ctx);
+  return { k: Math.min(1, (ctx.now - slot.startedAt) / ms), minLeft: Math.max(0, Math.ceil((ms - (ctx.now - slot.startedAt)) / 60_000)) };
+}
 
 export function rackCollect(s: GameState, ctx: Ctx): GameEvent[] {
-  const done = s.rack.filter((r) => rackReady(r, ctx));
-  if (!done.length) return [toast('Not ready. Smoke takes its time.', '⏳')];
-  s.rack = s.rack.filter((r) => !rackReady(r, ctx));
-  for (const r of done) s.larder.push({ ...r.fish, smoked: true });
-  return [{ type: 'sfx', id: 'keep' }, toast(`${done.length} smoked fish into the larder.`, '🍱', 'good')];
+  const here = (r: GameState['rack'][number]) => r.at === s.locationId;
+  const done = s.rack.filter((r) => here(r) && rackReady(r, ctx));
+  const rack = rackAt(ctx.content, s.locationId);
+  if (!done.length) return [toast(rack?.needs ? 'Not ready. Smoke takes its time.' : 'Not ready. Curing takes its time.', '⏳')];
+  s.rack = s.rack.filter((r) => !done.includes(r));
+  // A town's smokehouse says how it cured them; the island's rack smoked them.
+  for (const r of done) s.larder.push({ ...r.fish, smoked: true, ...(rack?.needs ? {} : { curedAt: s.locationId }) });
+  const word = (rack?.made ?? 'Smoked').toLowerCase();
+  return [{ type: 'sfx', id: 'keep' }, toast(`${done.length} ${word} fish into the larder.`, '🍱', 'good')];
 }
 
 // ---------- traps ----------
