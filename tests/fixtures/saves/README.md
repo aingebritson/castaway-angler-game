@@ -9,6 +9,7 @@ Saves as earlier builds wrote them. `tests/saves.test.ts` loads every file here 
 | `v5-island-launched.json` | 5 | `989b727`, 6 December 2026 | The same |
 | `v6-island-launched.json` | 6 | `52137f7`, 9 December 2026 | The same |
 | `v6-island-midway.json` | 6 | `52137f7`, 9 December 2026 | The same, stopped after 60 minutes of play |
+| `v7-phone-rio-negro.txt` | 7 | The live site, 20 December 2026 (a build from `97f8959` to `1898c83`) | Andy's playtest save, copied from his phone at the Rio's lagoon: the island, the Cayes and the Rio, with people, errands, letters and legends. Checked before adding: no notes or other hand-typed text |
 
 To make one from an older build, check that commit out in a git worktree, link `node_modules` into it, and run its own pacing bot with `runPace(content, 1)`; write `result.state` as JSON.
 
