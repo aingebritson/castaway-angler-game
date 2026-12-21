@@ -1,0 +1,754 @@
+[
+  {
+    "speciesId": "haemulon-flavolineatum",
+    "locationId": "the-wreck",
+    "zones": [
+      "sand",
+      "hold"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.2,
+      "dusk": 1.1,
+      "night": 0.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crustacean": 1.2,
+      "cutfish": 0.8,
+      "crab": 0.8,
+      "shrimp": 1.2,
+      "sinker": 1.4
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "FishBase: Haemulon flavolineatum",
+        "url": "https://www.fishbase.se/summary/Haemulon-flavolineatum.html",
+        "accessed": "2026-12-20",
+        "supports": "occurs in large schools on rocky and coral reefs, often under ledges; feeds mainly on small crustaceans"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Schools in the wreck's shade by day and over the sand beside her, as under a reef ledge; the same values as Rocky Point by day."
+  },
+  {
+    "speciesId": "lutjanus-analis",
+    "locationId": "the-wreck",
+    "zones": [
+      "sand"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.0,
+      "dusk": 1.4,
+      "night": 1.0
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      1.2,
+      1.5,
+      1.8,
+      1.6,
+      1.0,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.5,
+      "cutfish": 1.3,
+      "livefish": 1.8,
+      "squid": 1.2,
+      "crustacean": 0.4,
+      "shrimp": 1,
+      "sinker": 1.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus analis",
+        "url": "https://www.fishbase.se/summary/Lutjanus-analis.html",
+        "accessed": "2026-12-20",
+        "supports": "large adults usually among rocks and coral, juveniles over sandy, vegetated bottoms; feeds day and night on fishes, shrimps, crabs and cephalopods"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Hunts the sand at the edge of the structure; months as at Rocky Point."
+  },
+  {
+    "speciesId": "lutjanus-analis",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.0,
+      "dusk": 1.4,
+      "night": 1.0
+    },
+    "monthMod": [
+      0.8,
+      0.8,
+      1.2,
+      1.5,
+      1.8,
+      1.6,
+      1.0,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.5,
+      "cutfish": 1.3,
+      "livefish": 1.8,
+      "squid": 1.2,
+      "crustacean": 0.4,
+      "shrimp": 1,
+      "sinker": 1.5
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus analis",
+        "url": "https://www.fishbase.se/summary/Lutjanus-analis.html",
+        "accessed": "2026-12-20",
+        "supports": "large adults usually among rocks and coral, juveniles over sandy, vegetated bottoms; feeds day and night on fishes, shrimps, crabs and cephalopods"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). The big ones keep in her timbers, as large adults keep among rocks and coral; rare here, as at Rocky Point's reef edge, and uncommon on the sand."
+  },
+  {
+    "speciesId": "trachinotus-falcatus",
+    "locationId": "the-wreck",
+    "zones": [
+      "sand"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 1.0,
+      "dusk": 1.3,
+      "night": 0.2
+    },
+    "monthMod": [
+      0.7,
+      0.9,
+      1.3,
+      1.4,
+      1.5,
+      1.5,
+      1.5,
+      1.4,
+      1.1,
+      1.0,
+      0.9,
+      0.8
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {
+      "crab": 1.8,
+      "crustacean": 0.12,
+      "shrimp": 0.8,
+      "fly": 1.2
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Florida Museum: permit",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/",
+        "accessed": "2026-12-20",
+        "supports": "permit often congregate around structures such as reefs, jetties and wrecks, and around wrecks and other deeper-water structures"
+      },
+      {
+        "title": "FishBase: Trachinotus falcatus",
+        "url": "https://www.fishbase.se/summary/Trachinotus-falcatus.html",
+        "accessed": "2026-12-20",
+        "supports": "adults in channels or holes, over sandy flats, around reefs; feed on molluscs, crabs, shrimps and small fishes"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Sight casting only, as in the lagoon (entry 15): permit cruising the sand beside the wreck."
+  },
+  {
+    "speciesId": "hypanus-americanus",
+    "locationId": "the-wreck",
+    "zones": [
+      "sand"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 1.0,
+      "dusk": 1.2,
+      "night": 0.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "FishBase: Hypanus americanus",
+        "url": "https://www.fishbase.se/summary/Hypanus-americanus.html",
+        "accessed": "2026-12-20",
+        "supports": "found on sandy bottoms, seagrass beds, lagoons and the reef face; buries in the sand by day and forages at night"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Sighting only. Seen most easily in daylight, as in the lagoon."
+  },
+  {
+    "speciesId": "lutjanus-apodus",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold",
+      "bow"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.2,
+      "dusk": 1.0,
+      "night": 1.5
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crustacean": 1.2,
+      "crab": 1.2,
+      "cutfish": 1.2,
+      "shrimp": 1.2,
+      "sinker": 1.3
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus apodus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
+        "accessed": "2026-12-20",
+        "supports": "adults over coral reefs, often near shelter; sometimes forms resting aggregations during the day"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). The hold stands for the shelter it rests in by day, and the bow for the coral; values as at Rocky Point."
+  },
+  {
+    "speciesId": "holocentrus-adscensionis",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 0.4,
+      "day": 0.1,
+      "dusk": 0.6,
+      "night": 0.9
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crustacean": 1.2,
+      "crab": 1,
+      "cutfish": 0.6,
+      "shrimp": 1.2
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "FishBase: Holocentrus adscensionis",
+        "url": "https://www.fishbase.se/summary/Holocentrus-adscensionis.html",
+        "accessed": "2026-12-20",
+        "supports": "a nocturnal species, hiding in deep crevices or under coral ledges by day"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Night-biased, as at Rocky Point; a little by day, from the dark of the hold."
+  },
+  {
+    "speciesId": "gymnothorax-moringa",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 0.6,
+      "day": 0.3,
+      "dusk": 0.8,
+      "night": 2.0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.5,
+      "crab": 0.6,
+      "squid": 1.2,
+      "sinker": 1.5,
+      "crustacean": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Gymnothorax moringa",
+        "url": "https://www.fishbase.se/summary/Gymnothorax-moringa.html",
+        "accessed": "2026-12-20",
+        "supports": "benthic and solitary; usually seen with its head out of a hole"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Values as at Rocky Point."
+  },
+  {
+    "speciesId": "epinephelus-striatus",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.2,
+      "dusk": 1.1,
+      "night": 0.5
+    },
+    "monthMod": [
+      0.6,
+      0.6,
+      0.6,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.6
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "livefish": 1.8,
+      "crab": 1.2,
+      "squid": 1.3
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus striatus",
+        "url": "https://www.fishbase.se/summary/Epinephelus-striatus.html",
+        "accessed": "2026-12-20",
+        "supports": "usually close to caves; solitary and mainly diurnal; eats mainly fishes and crabs"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Release-only (its species record). Fewer from December to March, when adults leave for the spawning sites, as at the patch reef."
+  },
+  {
+    "speciesId": "lutjanus-jocu",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 0.5,
+      "dusk": 1.3,
+      "night": 1.6
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      0.7,
+      0.7,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.5,
+      "livefish": 1.5,
+      "cutfish": 1.2,
+      "shrimp": 1.0,
+      "squid": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus jocu",
+        "url": "https://www.fishbase.se/summary/Lutjanus-jocu.html",
+        "accessed": "2026-12-20",
+        "supports": "adults common around rocky or coral reefs; feed mainly on fishes and benthic invertebrates"
+      },
+      {
+        "title": "Florida Museum species profile: Lutjanus jocu",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dog-snapper/",
+        "accessed": "2026-11-28",
+        "supports": "nocturnally feeding reef fish; eats smaller fish, gastropods and cephalopods"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). A night feeder; fewer in April and May, when adults are away spawning, as at the patch reef."
+  },
+  {
+    "speciesId": "epinephelus-itajara",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 1.0,
+      "dusk": 1.1,
+      "night": 1.0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.6,
+      "livefish": 1.4,
+      "cutfish": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Florida Museum: goliath grouper",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goliath-grouper/",
+        "accessed": "2026-12-20",
+        "supports": "territorial near areas of refuge such as caves, wrecks and ledges; shipwrecks, rock ledges and isolated patch reefs are its preferred spawning habitat"
+      },
+      {
+        "title": "FishBase: Epinephelus itajara",
+        "url": "https://www.fishbase.se/summary/Epinephelus-itajara.html",
+        "accessed": "2026-11-28",
+        "supports": "taxonomy, maximum length 250 cm TL, common length 150 cm TL, largest published weight 455 kg; shallow inshore rock, coral and mud bottoms, juveniles in mangroves and estuaries; keeps to a cave or wreck; eats crustaceans, especially spiny lobsters, turtles and fish; over-fished mainly by spearfishing. IUCN VU, assessed 20 November 2016 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "Oceana Belize: State of Belize Fisheries Report 2020",
+        "url": "https://belize.oceana.org/wp-content/uploads/sites/15/State_of_Belize_Fisheries_Report_2020.pdf",
+        "accessed": "2026-11-28",
+        "supports": "iconic species such as the goliath grouper have all but disappeared from Belize (search excerpt); no Belize regulation protecting it was found"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). The wreck is the goliath's own kind of home, so it lives in the hold as well as under the patch reef's ledges. Epic, as there, because it has all but gone from Belize. Flat by hour and month: no source gives either. It is also the hold's taker."
+  },
+  {
+    "speciesId": "ocyurus-chrysurus",
+    "locationId": "the-wreck",
+    "zones": [
+      "bow"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 0.8,
+      "dusk": 1.4,
+      "night": 1.5
+    },
+    "monthMod": [
+      0.9,
+      1.0,
+      1.2,
+      1.3,
+      1.2,
+      1.1,
+      1.0,
+      1.0,
+      1.1,
+      1.0,
+      0.9,
+      0.9
+    ],
+    "methods": [
+      "bait",
+      "lure"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "crustacean": 0.8,
+      "shrimp": 1.2,
+      "squid": 1.2,
+      "feather": 0.5,
+      "jig": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Ocyurus chrysurus",
+        "url": "https://www.fishbase.se/summary/Ocyurus-chrysurus.html",
+        "accessed": "2026-12-20",
+        "supports": "usually seen well above the bottom, frequently in aggregations; feeds on plankton and bottom animals, mainly at night"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Values as at Rocky Point's reef edge."
+  },
+  {
+    "speciesId": "caranx-ruber",
+    "locationId": "the-wreck",
+    "zones": [
+      "bow"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.5,
+      "day": 1.0,
+      "dusk": 1.5,
+      "night": 0.2
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "feather": 1.4,
+      "spoon": 1.5,
+      "jig": 1.2,
+      "plug": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Caranx ruber",
+        "url": "https://www.fishbase.se/summary/Caranx-ruber.html",
+        "accessed": "2026-12-20",
+        "supports": "common in clear insular areas and on coral reefs; usually in schools"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Lure-only, as everywhere on the island (entry 15)."
+  },
+  {
+    "speciesId": "sphyraena-barracuda",
+    "locationId": "the-wreck",
+    "zones": [
+      "bow"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 1.0,
+      "dusk": 1.4,
+      "night": 0.3
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "spoon": 1.5,
+      "plug": 1.6,
+      "feather": 1,
+      "livefish": 1.8,
+      "cutfish": 0.4
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Florida Museum: great barracuda",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda/",
+        "accessed": "2026-12-20",
+        "supports": "a daytime ambush hunter; sometimes in small aggregations over reefs and sandy bottoms"
+      },
+      {
+        "title": "FishBase: Sphyraena barracuda",
+        "url": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+        "accessed": "2026-12-20",
+        "supports": "diurnal and solitary, sometimes in small aggregations; feeds on fishes, cephalopods and shrimps"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Hangs over the bow, as at Rocky Point's drop-off."
+  },
+  {
+    "speciesId": "lutjanus-cyanopterus",
+    "locationId": "the-wreck",
+    "zones": [
+      "hold",
+      "bow"
+    ],
+    "rarity": "epic",
+    "phaseMod": {
+      "dawn": 1.0,
+      "day": 0.9,
+      "dusk": 1.2,
+      "night": 1.1
+    },
+    "monthMod": [
+      1.0,
+      1.0,
+      1.0,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "crab": 1.4,
+      "cutfish": 1.0
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus cyanopterus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-cyanopterus.html",
+        "accessed": "2026-12-20",
+        "supports": "adults found mainly around ledges over rocky bottoms or around reefs; feed mainly on fishes, shrimps and crabs"
+      },
+      {
+        "title": "Florida Museum: cubera snapper",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cubera-snapper/",
+        "accessed": "2026-12-20",
+        "supports": "inshore or nearshore, most often around ledges and overhangs; feeds near the bottom on fishes and crabs"
+      }
+    ],
+    "designNotes": "Added on 20 December 2026 for the wreck (decisions entry 139). Her hold and her bow on the coral stand for the ledges and overhangs it keeps to. Fewer from April to July while adults spawn elsewhere, as at Rocky Point. Slightly up at dusk and night, slightly down by day: a low-confidence lean, as no source gives its hours."
+  }
+]

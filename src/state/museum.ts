@@ -6,12 +6,14 @@
  * payment and any legend clue the wing holds; the party waits for the next
  * visit, as her remark. A wing that gains kinds after it was finished opens
  * again; finishing it again sets `wing-again:<region>`, which her remark for it
- * waits on, and pays nothing twice (decisions entry 127).
+ * waits on, and pays nothing twice (decisions entry 127). A wing may also show
+ * things that are not specimens, such as the schooner's bell (decisions entry 139).
  */
 import type { Content } from '../content/assemble';
 import { type Grade, formatLength, gradeFor, sizePercentile } from '../sim/catch';
 import type { QuestGoal, Region } from '../content/schema';
 import { type Ctx, type GameEvent, type Reveal, has, log, onDonateQuests, questMet, runningQuests, speciesCaught } from './actions';
+import { whenHolds } from './conditions';
 import type { GameState } from './state';
 
 export const KIT = 'specimen-kit';
@@ -43,6 +45,14 @@ export function wings(s: GameState, content: Content): WingStatus[] {
       const donated = species.filter((id) => s.guide[id]?.donated).length;
       return { regionId: r.id, species, donated, complete: species.length > 0 && donated === species.length };
     });
+}
+
+/** An item on show in a wing beside its specimens (`Region.exhibits`, decisions entry 139). */
+export type Exhibit = NonNullable<Region['exhibits']>[number];
+
+/** What a region's wing has on show besides its specimens: each exhibit once its `when` holds, in content order. */
+export function exhibitsOnShow(s: GameState, ctx: Ctx, regionId: string): Exhibit[] {
+  return (ctx.content.regions[regionId]?.exhibits ?? []).filter((x) => whenHolds(x.when, s, ctx));
 }
 
 /**

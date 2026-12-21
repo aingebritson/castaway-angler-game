@@ -195,7 +195,9 @@ describe('museum', () => {
     s.locationId = 'port-esperanza';
     checkLetters(s, ctx);
     expect(s.letters['wing-castaway-island']).toBeDefined();
-    expect(s.coins).toBe(40 * island.length);
+    // What her letter says it encloses: 40 coins a kind when it was written. A wing that later gains a kind
+    // (the wreck's goliath, decisions entry 139) keeps the letter as written, as the Cayes did for the Drop.
+    expect(s.coins).toBe(content.letters.find((l) => l.id === 'wing-castaway-island')!.reward!.coins);
     expect(s.clues).toContain('ironjaw:season');
     expect(badges(s, content).find((x) => x.id === 'curator')!.got).toBe(true);
     expect(donate(s, ctx, island[0])).toEqual([]);

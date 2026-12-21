@@ -8,6 +8,26 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Scenes
 
+## scene/the-wreck
+
+Save as `art/inbox/scene__the-wreck.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+Tall portrait phone background, as tall and narrow as possible (the game shows it at 9:19.5). Paint edge to edge with no white paper margin. Keep anything important in the middle 80 percent of the width. No people, no animals, no boats, no fish. Neutral midday light with a clear sky; the game tints it for dawn, dusk and night.
+
+Scene: The Wreck, a schooner wreck on the island's reef, broken open over white sand. The schooner lies where the reef stopped her, her bow up on the coral and her hold open to the sea. Fish live in her now.
+
+Seen from the shore looking out over the water. A straight sea horizon runs across the image about a third of the way down; above it are sky and any far headland. Depth runs from near to far: the bottom of the frame is the nearest and shallowest water, then the sand (white sand beside her, scattered with her planks), the hold (her ribs, and the dark of her open hold) and the bow (her bow, up on the coral and wrapped in weed) toward the horizon. There is no shore here: this is seen from a small open skiff anchored on white sand inside a coral reef, looking out to sea across an old wreck. In the lower part of the image the water is clear and pale turquoise over white sand, with a few broken, weed-furred planks lying on the bottom. Across the middle of the image lies the wreck of a wooden two-masted schooner, long dead and the only vessel in the picture (a ruin, not a boat afloat, and not the skiff the view is from): her masts gone but for one broken stump, her deck fallen in, her ribs standing up like a fence around the dark of her open hold. Her bow rises at the far end, lifted up onto the brown coral of the reef and wrapped in floating brown weed, pointing out to sea. Beyond her the reef breaks white, and beyond the surf is a band of deep blue open sea to a straight horizon. Bright tropical light.
+```
+
+Midjourney version (add the reference images as style references):
+
+```text
+Field-guide watercolour illustration with a fine dark ink line, naturalist's plate, clean simple shapes, bright Caribbean colours, clear blue midday sky. The Wreck, a schooner wreck on the island's reef, broken open over white sand. View from the shore out to sea, then the sand, the hold and the bow farther out, deep blue sea and a straight horizon a third of the way down. --ar 6:13 --no text, people, boats, fish, border, white paper margin
+```
+
 # Specimens
 
 # Items

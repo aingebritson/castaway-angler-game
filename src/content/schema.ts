@@ -427,6 +427,17 @@ export const Region = z.object({
     sameDay: z.array(id).min(2).optional(),
     everyAnimal: z.literal(true).optional(),
   }).refine((b) => !!b.sameDay !== !!b.everyAnimal, 'a region badge needs exactly one of sameDay and everyAnimal')).optional(),
+  /**
+   * Things on show in this region's museum wing besides its specimens (decisions entry 139): an item handed over
+   * in an errand, such as the schooner's bell. Each shows under the wing once one group of `when` holds, with a
+   * line on what it is.
+   */
+  exhibits: z.array(z.object({
+    item: id,
+    when: When,
+    /** The label beside it in the wing, written plain. */
+    about: z.string().min(10),
+  })).optional(),
 });
 
 export const Item = z.object({

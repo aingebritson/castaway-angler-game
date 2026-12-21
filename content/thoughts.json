@@ -843,6 +843,23 @@
     ]
   },
   {
+    "id": "the-wreck",
+    "order": 45,
+    "regionId": "castaway-island",
+    "lines": [
+      "Close up, she is bigger than she looked from the beach. Ribs, planking, and her bow still up on the coral where the sea left her.",
+      "Fish go in and out of her hold like people through a door. I came off this island on a raft; she never did."
+    ],
+    "when": [
+      [
+        {
+          "type": "at",
+          "location": "the-wreck"
+        }
+      ]
+    ]
+  },
+  {
     "id": "the-bell",
     "order": 45,
     "regionId": "castaway-island",

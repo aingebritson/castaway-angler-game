@@ -1892,6 +1892,33 @@
             "think": "He watched the harbour until the pier lamp came on. Then he said it was a fine evening, and it was."
           }
         ]
+      },
+      {
+        "id": "the-bell",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-5",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 9,
+        "scene": [
+          {
+            "say": "I climb the hill today, boy, in a clean shirt. First time I go through Abena’s door."
+          },
+          {
+            "say": "Papa’s bell, hanging by Papa’s room. Every Sunday of his life the church bell call him, and he go out to the Cut instead."
+          },
+          {
+            "say": "Bell ring, man on watch. Bell quiet, man come home."
+          },
+          {
+            "think": "Then he asked what bait I had on, and said it was wrong. It was not, but I changed it anyway."
+          }
+        ]
       }
     ],
     "topics": [
@@ -3422,6 +3449,31 @@
           },
           {
             "say": "And Tobias came inside. He has not set foot in here since May 1991."
+          }
+        ]
+      },
+      {
+        "id": "wing-again-castaway-island",
+        "when": [
+          [
+            {
+              "type": "flag",
+              "flag": "wing-again:castaway-island"
+            },
+            {
+              "type": "quest",
+              "quest": "alvarez-4",
+              "done": true
+            }
+          ]
+        ],
+        "priority": 11,
+        "scene": [
+          {
+            "say": "The island wing is whole again, with a jar it never had: a goliath grouper, the kind that lives in the schooner’s hold."
+          },
+          {
+            "say": "I had the jar made in Belize City. It came on the bus in a crate, and the driver asked me what on earth it was for."
           }
         ]
       },

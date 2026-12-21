@@ -62,6 +62,21 @@
           "megalops-atlanticus"
         ]
       }
+    ],
+    "exhibits": [
+      {
+        "item": "ships-bell",
+        "when": [
+          [
+            {
+              "type": "quest",
+              "quest": "castillo-4",
+              "done": true
+            }
+          ]
+        ],
+        "about": "The schooner’s bell, brought up from the weed by her bow, where it had lain since she struck. It hangs by the door of the raft man’s room, and nobody rings it."
+      }
     ]
   },
   {

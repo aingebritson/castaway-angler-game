@@ -324,6 +324,11 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
         else if (!lives) err(`${where} badge ${b.id}: "${sp}" does not live in this region`);
       }
     }
+    for (const x of r.exhibits ?? []) {
+      needItem(x.item, `${where} exhibit`);
+      checkWhen(x.when, `${where} exhibit ${x.item}`, false);
+      if (!x.when.length) err(`${where} exhibit ${x.item}: needs a "when", or it is on show before it is handed over`);
+    }
     for (const m of ['arrival', 'leaving'] as const) {
       const marked = thoughts.filter((t) => t.regionId === r.id && t.marks === m);
       if (marked.length > 1) err(`${where}: ${marked.length} thoughts mark the ${m}; one is enough`);

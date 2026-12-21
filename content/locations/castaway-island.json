@@ -979,5 +979,217 @@
         }
       ]
     }
+  },
+  {
+    "id": "the-wreck",
+    "name": "The Wreck",
+    "kind": "spot",
+    "habitat": "A schooner wreck on the island's reef, broken open over white sand",
+    "blurb": "The schooner lies where the reef stopped her, her bow up on the coral and her hold open to the sea. Fish live in her now.",
+    "regionId": "castaway-island",
+    "lat": 17.3,
+    "lon": -87.6,
+    "tz": "device",
+    "solarTz": "America/Belize",
+    "unlock": [
+      {
+        "type": "flag",
+        "flag": "launched"
+      },
+      {
+        "type": "boat",
+        "tier": 1
+      }
+    ],
+    "zones": [
+      {
+        "id": "sand",
+        "name": "The sand",
+        "minCastRange": 0,
+        "junkRate": 0.03,
+        "junkTable": "wreck-junk",
+        "blurb": "White sand beside her, scattered with her planks."
+      },
+      {
+        "id": "hold",
+        "name": "The hold",
+        "minCastRange": 0.34,
+        "junkRate": 0.05,
+        "junkTable": "wreck-junk",
+        "blurb": "Her ribs, and the dark of her open hold.",
+        "structure": {
+          "side": "both",
+          "kind": "timber",
+          "pull": 1.4
+        }
+      },
+      {
+        "id": "bow",
+        "name": "The bow",
+        "minCastRange": 0.67,
+        "junkRate": 0.03,
+        "junkTable": "wreck-junk",
+        "blurb": "Her bow, up on the coral and wrapped in weed.",
+        "structure": {
+          "side": "right",
+          "kind": "reef",
+          "pull": 1.2
+        }
+      }
+    ],
+    "sightZones": [
+      "sand"
+    ],
+    "map": {
+      "x": 0.22,
+      "y": 0.86
+    },
+    "scene": {
+      "background": "scene/the-wreck",
+      "look": "There is no shore here: this is seen from a small open skiff anchored on white sand inside a coral reef, looking out to sea across an old wreck. In the lower part of the image the water is clear and pale turquoise over white sand, with a few broken, weed-furred planks lying on the bottom. Across the middle of the image lies the wreck of a wooden two-masted schooner, long dead and the only vessel in the picture (a ruin, not a boat afloat, and not the skiff the view is from): her masts gone but for one broken stump, her deck fallen in, her ribs standing up like a fence around the dark of her open hold. Her bow rises at the far end, lifted up onto the brown coral of the reef and wrapped in floating brown weed, pointing out to sea. Beyond her the reef breaks white, and beyond the surf is a band of deep blue open sea to a straight horizon. Bright tropical light.",
+      "waterPolygon": [
+        [
+          0,
+          0.27
+        ],
+        [
+          1,
+          0.27
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "surf": 0.8,
+      "hotspots": []
+    },
+    "events": [
+      {
+        "id": "wreck-hold",
+        "kind": "school",
+        "zone": "hold",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          240,
+          480
+        ],
+        "lasts": [
+          60,
+          120
+        ],
+        "boost": {
+          "species": [
+            "lutjanus-apodus",
+            "haemulon-flavolineatum"
+          ],
+          "mult": 3
+        },
+        "first": "Her hold is full of fish: yellow-finned snapper and striped grunts in their hundreds, hanging in the shade between her ribs.",
+        "sources": [
+          {
+            "title": "FishBase: Lutjanus apodus",
+            "url": "https://www.fishbase.se/summary/Lutjanus-apodus.html",
+            "accessed": "2026-12-20",
+            "supports": "often near shelter on coral reefs; sometimes forms resting aggregations during the day"
+          },
+          {
+            "title": "FishBase: Haemulon flavolineatum",
+            "url": "https://www.fishbase.se/summary/Haemulon-flavolineatum.html",
+            "accessed": "2026-12-20",
+            "supports": "occurs in large schools on rocky and coral reefs, often under ledges (the wreck's hold stands for the ledge)"
+          }
+        ]
+      },
+      {
+        "id": "wreck-bow",
+        "kind": "nervous",
+        "zone": "bow",
+        "when": [
+          [
+            {
+              "type": "phase",
+              "phases": [
+                "dawn",
+                "day",
+                "dusk"
+              ]
+            }
+          ]
+        ],
+        "every": [
+          180,
+          360
+        ],
+        "lasts": [
+          40,
+          80
+        ],
+        "boost": {
+          "species": [
+            "sphyraena-barracuda",
+            "caranx-ruber"
+          ],
+          "mult": 3
+        },
+        "first": "Little fish are crowding into the lee of her bow, so thick the water there looks grey. Something long keeps sliding past them.",
+        "sources": [
+          {
+            "title": "Florida Museum: great barracuda",
+            "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda/",
+            "accessed": "2026-12-20",
+            "supports": "a daytime ambush hunter that finds its prey by sight, sometimes in small groups over reefs and sandy bottoms (the crowded bait is a game reading)"
+          },
+          {
+            "title": "FishBase: Caranx ruber",
+            "url": "https://www.fishbase.se/summary/Caranx-ruber.html",
+            "accessed": "2026-12-20",
+            "supports": "common in clear insular waters and on coral reefs, usually in schools"
+          }
+        ]
+      }
+    ],
+    "takers": [
+      {
+        "speciesId": "epinephelus-itajara",
+        "zones": [
+          "hold"
+        ],
+        "preyCm": [
+          20,
+          70
+        ],
+        "perS": 0.003,
+        "sources": [
+          {
+            "title": "Stevely and Fluech (2011): Goliath Grouper: Giant of the Reef, SGEF-179, Florida Sea Grant, University of Florida IFAS",
+            "url": "https://repository.library.noaa.gov/view/noaa/38709/noaa_38709_DS1.pdf",
+            "accessed": "2026-12-20",
+            "supports": "goliath grouper will opportunistically prey upon hooked or speared fish, and anglers report they can make landing a fish almost impossible; their spawning sites are wrecks, rock ledges and isolated patch reefs"
+          },
+          {
+            "title": "Koenig, Coleman and Malinowski (2020): Atlantic Goliath Grouper of Florida: To Fish or Not to Fish, Fisheries 45(1)",
+            "url": "https://marinelab.fsu.edu/media/3878/2020_koenig_et-al_goliathgroupe-fisheries_distrib.pdf",
+            "accessed": "2026-12-20",
+            "supports": "adults live on high-relief rocky reefs, artificial reefs and shipwrecks; anglers say they interfere with fishing by taking baited hooks or hooked or speared fish"
+          }
+        ]
+      }
+    ]
   }
 ]

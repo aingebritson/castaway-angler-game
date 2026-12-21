@@ -6,7 +6,7 @@ import { countsFor, runStage } from '../sim/runs';
 import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
 import { legendsLanded } from '../state/legends';
-import { KIT, badges, donatable, donate, trophyWall, wings } from '../state/museum';
+import { KIT, badges, donatable, donate, exhibitsOnShow, trophyWall, wings } from '../state/museum';
 import { acceptQuest, buy, currentQuest, curedWord, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable } from '../state/port';
 import { ask, hasNews, hearOffer, heardBeats, heardLabel, lineNow, newsFor, opening, parting, reportBack, topicsNow, whatsNew, whoIsAt } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab, freshLabel } from './bits';
@@ -289,6 +289,7 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
   const c = store.content;
   const [tab, setTab] = useState<'wings' | 'trophies' | 'badges'>('wings');
   const ws = wings(s, c).filter((w) => w.species.some((id) => s.guide[id]) || w.regionId === c.locations[s.locationId].regionId);
+  const ctx = store.ctx();
   const wall = trophyWall(s, c);
   const bs = badges(s, c);
   // Legends landed: a plaque under their wing either way, and a frame on the wall for the one kept (improvement spec 12.5).
@@ -326,6 +327,16 @@ function Museum({ personId, onClose }: { personId: string; onClose(): void }) {
                   );
                 })}
               </div>
+              {/* Things on show besides the jars, such as the schooner's bell (decisions entry 139). */}
+              {exhibitsOnShow(s, ctx, w.regionId).map((x) => (
+                <div key={x.item} class="item exhibit">
+                  <div class="ic"><ItemIcon id={x.item} size={44} /></div>
+                  <div class="grow">
+                    <div class="t">{c.items[x.item].name}</div>
+                    <div class="d">{x.about}</div>
+                  </div>
+                </div>
+              ))}
               {plaques.filter((x) => c.locations[x.leg.spawn.locationId]?.regionId === w.regionId).map(({ leg, rec }) => (
                 <div key={leg.id} class="legend-plaque">
                   <div class="t">✨ {leg.name}</div>

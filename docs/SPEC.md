@@ -226,7 +226,7 @@ On the island, crafting turns gathered materials and kept fish into better rigs,
 
 The world is a tree: regions hold locations, locations hold zones. A location is either a port (market and people) or a fishing spot.
 
-**Castaway Island.** Five scenes: Beach (hub, flotsam, bait), Palm Grove (gathering), Rocky Point (bait fishing, tide pools), Lagoon Flats (sight casting) and Camp (crafting, storage, journal). A wreck sits offshore, visible and unreachable until the player returns with a boat.
+**Castaway Island.** Five scenes: Beach (hub, flotsam, bait), Palm Grove (gathering), Rocky Point (bait fishing, tide pools), Lagoon Flats (sight casting) and Camp (crafting, storage, journal). The schooner's wreck lies on the reef, seen from the beach and out of reach. Once the player comes back with a boat that goes to the island (the skiff or the sloop), she is a sixth scene, a fishing spot with three zones: the sand beside her, her open hold and her bow (decisions entry 139).
 
 The island is the one exception to the location clock. It runs on the phone's own time, because the castaway does not know where they are and the first hours should match the player's real day. The chart reveals its position on leaving.
 
@@ -257,7 +257,7 @@ Each region records its signature mechanic in a line (`Region.signature`, never 
 | 1. Toolmaker | Knife, cordage, shell hooks, float | Bait variety, uncommon reef fish, bamboo | Line snaps on anything large; lure-only fish follow and turn away |
 | 2. Angler | Bamboo rod, braided line, lure, torch, trap | Mid-water, night species, crustaceans | Epic fish snap the line; the wreck; open sea |
 | 3. Raft | Raft and a bearing | The Caribbean port | Shop gear priced out of reach; offshore water |
-| 4. Deckhand | Coins, shop rod and tackle, skiff | Reef, mangrove and channel spots; quests | Open sea outside the reef; far regions on the map |
+| 4. Deckhand | Coins, shop rod and tackle, skiff | Reef, mangrove and channel spots; the island's wreck; quests | Open sea outside the reef; far regions on the map |
 | 5. Skipper | Larger boat, traps, cast net | Offshore spots (the Cayes' Drop, by sloop, decisions entry 127), crab and lobster grounds, passage to region 2 | Deep zones with no visible fish; legend rumours |
 | 6. Voyager | Regions 2 to 4, fish finder | Deep zones, regional specialities | Legendaries; museum wings |
 | 7. Master | Top-tier rig | Legendaries, full collection | Personal records |
@@ -368,7 +368,7 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 
 **Rewards.** Information comes first. A rumour reveals one dimension of one undiscovered species: where, when, what bait or which method. Recipes, charts, gear and coins come second. Rumours may be vague. They are never false.
 
-**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
+**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). A wing may also show something handed over in an errand, beside its jars and with a line on what it is: the Cayes wing shows the schooner's bell once Castillo has it (`Region.exhibits`, decisions entry 139). An exhibit is not a specimen and does not count toward the wing. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
 
 ## 10. Technical architecture
 
@@ -492,6 +492,7 @@ type Region = {
   signature: string;                              // the one mechanic new here; never shown
   arrival: { locationId: string; rig: string };   // the first spot, and the gear a newcomer brings
   badges?: { id: string; glyph: string; name: string; desc: string; sameDay?: string[]; everyAnimal?: true }[];  // its own museum badges
+  exhibits?: { item: string; when: Cond[][]; about: string }[];  // things on show in its wing besides the jars
   // and its map position, unlock, passage, voyage card, the castaway's first goal in its town (townGoal) and, on a river, the water level by month
 };
 
@@ -526,6 +527,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Shop gates | Shop stock: `requiresItem`, `requiresQuest`, `lockedNote`, `priceNote` | Gear that waits for gear or an errand, and why a shop charges differently |
 | Region contract fields | `Region.signature`, `Region.arrival`, `Thought.marks` | The region's new mechanic, its first spot and gear, and the thoughts that stand for arriving and leaving |
 | Region badges | `Region.badges` | A museum badge of the region's own: kinds caught on one day (the Cayes' grand slam), or every animal in the region recorded |
+| Wing exhibits | `Region.exhibits` | Something handed over in an errand, on show in the region's wing once a condition holds, with a line on what it is |
 | Drawn looks | `Species.surfacing`, `Item.tint`, `Location.scene.surf` | What the scene draws or plays rather than paints: an air-breather's pod and fin, a rod's and a float's colours, the surf's loudness |
 
 **One file for tuning.** `balance.json` holds every number a designer would want to turn: rarity weights, fight thresholds, hook windows, regrowth timers, prices, legendary chance.

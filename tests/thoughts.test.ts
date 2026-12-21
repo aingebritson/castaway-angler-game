@@ -29,7 +29,10 @@ describe('thoughts', () => {
     const luck = (t: (typeof content.thoughts)[number]) => t.when.every((g) => g.some((c) => c.type === 'day' || c.type === 'legend' || (c.type === 'count' && (['stolen', 'pulled'].includes(c.key) || c.key.startsWith('taken')))));
     // Thoughts that wait on an errand from port (the bell) come later, from the port.
     const errand = (t: (typeof content.thoughts)[number]) => t.when.every((g) => g.some((c) => c.type === 'quest'));
-    const island = content.thoughts.filter((t) => t.regionId === 'castaway-island' && !luck(t) && !errand(t)).map((t) => t.id);
+    // So do thoughts at a place on the island that opens only after the raft (the wreck, by skiff: decisions entry 139).
+    const afterRaft = (t: (typeof content.thoughts)[number]) => t.when.every((g) => g.some((c) => c.type === 'at'
+      && !!content.locations[c.location]?.unlock.some((u) => u.type === 'flag' && u.flag === 'launched')));
+    const island = content.thoughts.filter((t) => t.regionId === 'castaway-island' && !luck(t) && !errand(t) && !afterRaft(t)).map((t) => t.id);
     const had = new Set(runs.flatMap((r) => r.thoughts.map((t) => t.id)));
     expect(island.filter((id) => !had.has(id))).toEqual([]);
   });

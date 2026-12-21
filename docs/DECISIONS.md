@@ -36,7 +36,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 and 138. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1126,6 +1126,75 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - the legends in the water: kept, let go, and a named fish before and after he is heard of;
       - the scene's reading at the lagoon mouth, with a finder aboard by day in October, against no finder, night, June and kept.
 
+139. **The schooner's wreck is a place to fish, and her bell hangs in the museum** (call 6 of the plan in `docs/PROMISES.md`, decided by Andy on 20 December 2026). The note, moved here from `docs/PLAYTEST-NOTES.md`:
+    - *The schooner is a big part of the story, but does it do anything?* (Claude's note, from looking into the sloop; Andy agreed it's a good point.) She is the raft man's turtling schooner, wrecked on the island's reef in 1946. In play she was three things. First, a station on Wreck Beach before the raft leaves, which only says "Too far to swim, and the current is wrong. With a real boat…", a promise nothing kept. Second, Mr Alvarez's fourth errand, "The wreck": go back to Wreck Beach and see her. Third, Castillo's fourth errand: bring up her bell from the weed. She was never a place to fish, and the bell did nothing once it was handed over. The ideas were to keep the "real boat" promise with a spot the skiff reaches, to put the bell where it is seen, or at the least to cut the line.
+    - **The place.** `the-wreck` is a spot in the island region, on the island's map at (0.22, 0.86), where the map's painting already shows a hull on the reef. It runs on the island's clock, as the island's other places do.
+      - It opens with `flag launched` and `boat` tier 1. The skiff and the sloop reach her, because their `waters` include the island. The raft, the canoe, the riverboat, the bay skiff and the drift boat do not.
+      - Before the raft she is off the map, as a place shut by a flag is. After the raft, without a boat that reaches her, she is on the map and shut, with the boatyard's reason (`lockReason`). The skiff's description now names her.
+      - The castaway has a thought on first arriving (`the-wreck`, order 45). It is the island's first thought that only a boat reaches, so the pre-raft playthrough in `tests/thoughts.test.ts` leaves out a thought whose every `when` needs such a place.
+      - **Unchanged:** Wreck Beach's daily salvage, and the station's words. The station shows only before the raft, which can't reach her, so "With a real boat…" is now a promise the skiff keeps.
+    - **Three zones**, each a third of a cast wide, over twice entry 133's 0.15:
+
+      | Zone | From | Cover | Junk |
+      | --- | --- | --- | --- |
+      | The sand, a sight zone: "White sand beside her, scattered with her planks." | 0 | none | 3% |
+      | The hold: "Her ribs, and the dark of her open hold." | 0.34 | timber on both sides, pull 1.4 | 5% |
+      | The bow: "Her bow, up on the coral and wrapped in weed." | 0.67 | reef on the right, pull 1.2 | 3% |
+
+      - Junk is `wreck-junk`: sea glass 3, old coin 2, message bottle 2. These are finds to sell, never materials, as everywhere after the raft (entry 137).
+    - **The fish**, 15 occurrences in `content/occurrences/the-wreck.json`. Every species is already in the game, and every one but the goliath already lived on the island:
+
+      | Zone | Common | Uncommon | Rare | Epic |
+      | --- | --- | --- | --- | --- |
+      | The sand | French grunt; southern stingray (a sighting) | mutton snapper | permit (sight only) | |
+      | The hold | schoolmaster, French grunt, squirrelfish | spotted moray | mutton snapper, Nassau grouper (release only, as its record says), dog snapper | cubera snapper, goliath grouper |
+      | The bow | yellowtail snapper, schoolmaster | bar jack (lures only), great barracuda | | cubera snapper |
+
+      - Each cites a FishBase summary or a Florida Museum profile, accessed 20 December 2026, with the phrase it rests on. Wrecks are named for the goliath ("caves, wrecks, and ledges"), the permit and the cubera. The others stand on reefs, shelter or sand, and their notes say which part of her stands for what.
+      - Two water events: a school in the hold (schoolmaster and French grunt ×3) and nervous water at the bow (great barracuda and bar jack ×3). No source says a wreck gathers baitfish, so both cite the species' own behaviour and say they are the game's reading.
+      - One taker: the goliath, in the hold, takes hooked fish of 20 to 70 cm (`perS` 0.003). Stevely and Fluech (2011, Florida Sea Grant SGEF-179) say goliath "opportunistically prey upon hooked or speared fish", and that they spawn on wrecks. Koenig, Coleman and Malinowski (2020, *Fisheries* 45(1)) report anglers' complaints of goliath taking hooked fish off wrecks.
+    - **The numbers.** Coins an hour from `npm run sim`, seed 1, at 10:00 Belize time, January and June (one figure where they match), 8,000 casts:
+
+      | Rig | The sand | The hold | The bow |
+      | --- | --- | --- | --- |
+      | deckhand | 2,674 / 3,552 | 2,360 / 2,484 | 2,286 / 2,375 |
+      | angler-crab | 1,961 / 2,483 | 1,923 / 1,932 | 1,870 / 1,917 |
+      | skipper | 5,498 / 5,885 | 2,754 / 3,007 | 3,904 / 3,896 |
+      | skipper-plug | 0 | 0 | 2,553 |
+      | offshore-live | 5,365 / 5,734 | 3,026 / 3,036 | 4,681 / 4,553 |
+      | master-live | 5,084 / 5,414 | 3,257 / 2,987 | 4,619 / 4,556 |
+
+      - Beside her, on the same runs: Rocky Point on the deckhand rig makes 1,919 to 3,116 and on the skipper rig up to 5,179 at the drop-off. The patch reef makes 4,670 to 4,790 on the deckhand rig and 6,077 to 8,694 on the big rigs. The Cut's channel mouth makes 4,542 to 5,169, and the mangrove creek 2,534 to 5,315. So she sits a little above Rocky Point and below the patch reef: a reason to go back to the island, not a better place than the Cayes.
+      - What bites, in January. On the deckhand rig, the sand is French grunt 62% and mutton snapper 38%. The hold is six kinds, led by schoolmaster at 66%. The bow is schoolmaster 59% and yellowtail 41%. On the skipper rig, the sand is all mutton snapper. The hold is mutton snapper 38%, Nassau grouper 34%, dog snapper 16%, cubera 6% and goliath 5%, with 1.9 fish an hour lost to the goliath. The bow is great barracuda 97% and cubera 3%.
+      - **Tuning.** At first the hold on live bait made 1,439 / 1,023 coins an hour, because 60% of its bites were the Nassau grouper, which can only be let go. Cubera now use the hold as well as the bow, and mutton snapper is rare in the hold, as at Rocky Point's reef edge. The bow on the deckhand rig was all yellowtail. Schoolmaster now use it too, as their source has them over coral reefs.
+    - **The island gains a kind.** The goliath is the island's 19th kind for the wing, and its third epic.
+      - A finished island wing opens again, under entry 127's rule. Finishing it again pays nothing twice, and Castillo has a word for it (`wing-again-castaway-island`, which waits on Mr Alvarez's "The wreck" so the player knows her).
+      - The island's wing letter still pays 720 coins, as written for 18 kinds. Likewise the Cayes' letter stayed at 1,200 when the Drop added kinds. `tests/legends.test.ts` now reads the letter's own reward.
+      - The island's "every animal" badge is counted live, so it now wants a goliath too. A player who had earned it loses it until they record one. Andy's phone save has a goliath and keeps the badge.
+      - Before the raft, the island's field guide lists the wreck as somewhere not yet visited, as it does any place in a region the player has not reached.
+    - **The bell, seen.** It hangs in the Cayes wing, shown beside the jars with a line on what it is, once Castillo has it (castillo-4 done). Nothing in the engine could show a thing that is not a specimen, so the region gains `exhibits` (item, `when`, `about`). It reuses the one condition language. `exhibitsOnShow` in `state/museum.ts` reads it, and the museum draws it after the wing's jars. An exhibit never counts toward a wing. The validator wants a real item and a non-empty `when`, or the bell would be on show before it was handed over.
+    - **Tobias goes to see it.** He has a remark (`the-bell`, priority 9, once), heard the next time he is opened after the tin's errand (castillo-5). A remark is the engine's way for a person to have news; there is no condition for "has seen a wing", and adding one would need new save state. Waiting for the tin keeps it from cutting across the errand that sends the player to him, and Castillo has said he has not been inside the museum since it opened.
+    - **The words**, all checked with `npm run lint:writing` (clean: 41 likely sayings, as before):
+      - Tobias: "I climb the hill today, boy, in a clean shirt. First time I go through Abena’s door." / "Papa’s bell, hanging by Papa’s room. Every Sunday of his life the church bell call him, and he go out to the Cut instead." / "Bell ring, man on watch. Bell quiet, man come home." The castaway thinks: "Then he asked what bait I had on, and said it was wrong. It was not, but I changed it anyway."
+      - Castillo, when the island wing is whole again: "The island wing is whole again, with a jar it never had: a goliath grouper, the kind that lives in the schooner’s hold." / "I had the jar made in Belize City. It came on the bus in a crate, and the driver asked me what on earth it was for."
+      - The castaway, arriving: "Close up, she is bigger than she looked from the beach. Ribs, planking, and her bow still up on the coral where the sea left her." / "Fish go in and out of her hold like people through a door. I came off this island on a raft; she never did."
+      - The bell's label: "The schooner’s bell, brought up from the weed by her bow, where it had lain since she struck. It hangs by the door of the raft man’s room, and nobody rings it."
+      - The water events' first lines: "Her hold is full of fish: yellow-finned snapper and striped grunts in their hundreds, hanging in the shade between her ribs." and "Little fish are crowding into the lee of her bow, so thick the water there looks grey. Something long keeps sliding past them."
+      - The place: "The schooner lies where the reef stopped her, her bow up on the coral and her hold open to the sea. Fish live in her now."
+      - **Andy's changes** (21 December 2026). The label said "the door of his room". On a museum label, "his" doesn't say whose, so it names the raft man. Castillo's line said "one jar more than he ever filled", but the raft man never filled jars, so the wing has "a jar it never had".
+      - **The bell stays where it is found:** on Wreck Beach, by Castillo's errand, as before (Andy, 21 December). Bringing it up at the wreck's bow was the other choice.
+    - **Art.** `scene/the-wreck` is in `art/prompts.md`, seen from a skiff anchored on the sand, as the Drop's is seen from a deck. Until Andy paints it, the wreck uses the one placeholder (entry 126); no code waits on it.
+    - **Checks.** `npm run golden` and `npm run pace` are identical to before, line for line: no golden scene and no pre-raft play reaches her. Seen in the browser pane: her pin on the island map, on the painted hull; the scene with its three zone tags; the thought on arriving; the bell in the Cayes wing. No save field changes.
+    - Tests: `tests/wreck.test.ts`:
+      - which boats reach her, before and after the raft;
+      - her zones, widths, cover, fish and sources, and the goliath taking fish in the hold;
+      - the simulator landing a goliath in the hold;
+      - the island wing gaining the goliath;
+      - the thought once;
+      - the bell on show only after castillo-4, only in the Cayes wing, never as a jar, and the validator's two errors;
+      - Tobias's remark only after the tin, once, and Castillo's;
+      - Andy's phone save: her open, the island wing whole, the bell on show and Tobias's word waiting.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1164,4 +1233,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The fly prototype (entry 136): `balance.fly`, read only by `fly.html`: `speciesId`; `pool` (`lengthM`, `nearBankM`, `farBankM`, `viewHalfM`, `rodXM`, `rodYM`, `troutScale`); `lanes` (`nearMps`, `tongueMps`, `farMps`, `tongueFromM`, `tongueToM`, `seamM`); `cast` (`reachM`, `wobble`, `slackM`, `leaderM`); `drag` (`build`, `fullM`, `skateMps`); `mend` (`slackM`, `maxSlackM`, `toleranceM`, `restS`, `nudge`, `twitchS`); `window` (`lengthM`, `halfWidthM`); `rise` (`clean`, `drag`, `wrong`, `refuse`, `quietLook`); `strike` (`pauseS`, `lateS`, which replaced `windowS` in round two); `spook` (`flyM`, `lineM`, `awayS`); `hatch` (`onS`, `offS`); `rig` (`power`, `capacity`); `flies` (id, name, `note` from round two, `hatch`, `quiet`, `tint`, `size`); `trout` (id, `xM`, `yM`). Optional in `Balance`, as `FlyTuning`.
 - Making the promises pay (entry 137): `Hotspot.cure` (`name`, `made`, `about`, `sources`) with hotspot station `cure`, at most one per place; `balance.economy.freshness` (`freshHours`, `coolerHours`, `stepHours`, `stale`); `balance.smokehouse` (`slots`, `hours`). Save version 8: `KeptFish.freshFrom` and `KeptFish.curedAt`, `RackSlot.at`.
 - The finder's big mark (entry 138): no new content fields and no save fields.
+- The wreck and the bell (entry 139): `Region.exhibits` (`item`, `when`, `about`), something on show in the region's museum wing beside its jars. No save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

@@ -765,7 +765,7 @@
     "name": "Skiff",
     "kind": "boat",
     "glyph": "🚤",
-    "desc": "A flat-bottomed boat with a small outboard. Reaches the mangroves, the patch reef, the Cut, and back to the island.",
+    "desc": "A flat-bottomed boat with a small outboard. Reaches the mangroves, the patch reef, the Cut, and back to the island and the wreck on its reef.",
     "boat": {
       "tier": 1,
       "waters": [
