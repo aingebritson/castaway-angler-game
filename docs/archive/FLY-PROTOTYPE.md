@@ -1,5 +1,7 @@
 # The fly-fishing prototype
 
+*Finished, 20 December 2026: the toy was built and played in two rounds, Andy said no, and it was removed (decisions entries 136 and 140). Kept for the record; do not work from it.*
+
 A brief for one build session, 11 December 2026. Written by the planning session for a session that starts fresh.
 
 ## Why this exists

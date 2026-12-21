@@ -14,7 +14,6 @@ How the code fits together, as of 9 December 2026 (four regions built, v1 in pla
 | UI | `src/ui/` | everything above | Preact panels and cards over the canvas |
 | Platform | `src/platform/` | — | The only code that touches browser APIs: storage, clock, audio, assets, install |
 | Dev | `src/dev/` | — | The console harness `T`, loaded only by the dev server |
-| Toys | `src/toys/` | `sim/`, `content/`, `platform/audio.ts`, and the scenes' silhouettes and perspective constants | Prototype pages beside the game, linked from nowhere in it (decisions entry 136). Never `state/`, `ui/` or the storage in `platform/`: a toy shares the game's origin, so it makes no `Store` and touches neither IndexedDB nor localStorage. Its entry, sound and tuning panel touch the DOM, as `main.tsx` does |
 
 `sim/`, `state/` and `content/` run in Node too, which is how the tests, `npm run sim` and `npm run pace` play the game without a browser.
 
@@ -118,7 +117,6 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 - `scenes/fishing/`: the fishing interaction. `scene.ts` is the `Fishing` class: its state, the screen's geometry, the touch, and the line from the cast to the landing (casting, waiting, nibbles and the bite, the fight, lure retrieves, landing and losing), the duel and the companion's lines. Its other parts are functions of the scene: `swimmers.ts` (fish to sight-cast to, animals passing), `events.ts` (water events, a legend's signs, his follow and his take) and `draw.ts` (everything on the canvas). `types.ts` holds what they share. No other module writes the scene's state. The scene's logic runs in Node: `tests/fishing-scene.test.ts` drives it by touch, and `npm run golden` fingerprints its play and drawing for changes that should change neither.
 - `scenes/silhouettes.ts`: creature shapes drawn in code, used for swimmers on the water and as placeholders.
 - `scenes/placeholder.ts`: what a place looks like until its painting loads: the sky for the hour, the scene's water polygon as water, plain ground. The same for every place. `light.ts` shades it and the paintings for the time of day.
-- `toys/fly/`: the fly prototype at `fly.html` (decisions entry 136), a second page in the build. `toy.ts` is the `FlyToy` class: one pool, three trout, the cast, the drift, the rise, the strike and the game's fight, driven by `sim/drift.ts`. `draw.ts` draws it, `panel.ts` is the tuning panel, `sound.ts` the river and the fly's sounds, and `main.ts` the page's entry. It runs on the `fly` block of `balance.json`, changed in memory only.
 - `ui/App.tsx`: the screen: the canvas, hotspots, the top bar, the nav, and the queue of cards. `panels.tsx` (bag, rig, craft, camp, map, settings, debug), `port.tsx` (market, shops, board, people, museum), `guide.tsx` (field guide, journal, "What do I know?"), `cards.tsx` (reveal, haul, page, lesson, scene, thought, ending), `coach.tsx` (the opening walkthrough), `bits.tsx` (shared pieces), `hooks.ts` (`useGame`, `useGameState`, `useTick`), `reading.ts` (how long a toast stays up).
 
 ## 9. Known weak spots

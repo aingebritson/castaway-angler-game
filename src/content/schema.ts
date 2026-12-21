@@ -979,116 +979,6 @@ const SightReach = z.object({
   chance: z.number(),
 });
 
-/**
- * The fly-fishing prototype (decisions entry 136, `docs/FLY-PROTOTYPE.md`): one river pool, read only by the toy
- * page `fly.html` and the drift model `sim/drift.ts`. The game never reads it. Metres and seconds: x runs across
- * the pool (the angler stands at 0, the near bank is negative), y runs upstream from the angler's feet, and the
- * current flows down y, toward the angler.
- */
-export const FlyTuning = z.object({
-  /** The trout the toy borrows for its size and its fight. */
-  speciesId: z.string(),
-  pool: z.object({
-    /** Upstream distance from the angler's feet to the top of the pool, where the water meets the horizon. */
-    lengthM: z.number().positive(),
-    /** The banks, across the pool. */
-    nearBankM: z.number(),
-    farBankM: z.number(),
-    /** Half the width of water seen across the bottom of the screen; far water narrows toward the horizon. */
-    viewHalfM: z.number().positive(),
-    /** The rod tip, where the line meets the water. */
-    rodXM: z.number(),
-    rodYM: z.number(),
-    /** How much bigger than life the trout are drawn, so they read on a phone. A fly or line lands on a trout by its drawn size. */
-    troutScale: z.number().positive(),
-  }),
-  /** Three lanes of current, in metres a second: slow water on the angler's side, the fast tongue, slow water beyond. */
-  lanes: z.object({
-    nearMps: z.number().min(0),
-    tongueMps: z.number().min(0),
-    farMps: z.number().min(0),
-    tongueFromM: z.number(),
-    tongueToM: z.number(),
-    /** How wide each seam is, where one speed blends into the next. */
-    seamM: z.number().positive(),
-  }),
-  cast: z.object({
-    /** The longest cast, metres. */
-    reachM: z.number().positive(),
-    /** Aim wobble, as the game's rods: 0 none, 1 a lot. */
-    wobble: z.number().min(0).max(1),
-    /** Slack the line lands with: how much belly it can take before it pulls the fly. */
-    slackM: z.number().min(0),
-    /** The leader: this much line next to the fly is fine enough to fall over a trout without spooking it. */
-    leaderM: z.number().min(0),
-  }),
-  drag: z.object({
-    /** How fast drag builds: metres of slack taken each second for every m/s the line's water runs faster or slower than the fly's. */
-    build: z.number().min(0),
-    /** Slack below zero, metres, at which the drag is full. */
-    fullM: z.number().positive(),
-    /** How fast a full drag skates the fly across the water, m/s. */
-    skateMps: z.number().min(0),
-  }),
-  mend: z.object({
-    /** Slack one mend lays back on the water. */
-    slackM: z.number().min(0),
-    /** The most slack the line holds; a mend past it is too big, and the excess goes into the fly. */
-    maxSlackM: z.number().positive(),
-    /** Excess a mend may have before it nudges the fly. */
-    toleranceM: z.number().min(0),
-    /** Seconds after a mend before another is clean; one sooner nudges the fly. */
-    restS: z.number().min(0),
-    /** How far a nudge moves the fly for each metre of excess, and the longest it twitches (dragging, to a trout). */
-    nudge: z.number().min(0),
-    twitchS: z.number().min(0),
-  }),
-  /** Each trout's window: a fly drifting into it, just upstream of its nose, in its lane, is one it decides on. */
-  window: z.object({ lengthM: z.number().positive(), halfWidthM: z.number().positive() }),
-  rise: z.object({
-    /** The chance a trout takes a clean drift of a fly that matches what it is eating. */
-    clean: z.number().min(0).max(1),
-    /** The chance it takes a dragging fly, whatever the fly. */
-    drag: z.number().min(0).max(1),
-    /** The chance it takes a clean drift of a fly that matches nothing; a fly's match blends from this to `clean`. */
-    wrong: z.number().min(0).max(1),
-    /** Of the flies it does not take, the share it comes up to look at and refuses, during a hatch… */
-    refuse: z.number().min(0).max(1),
-    /** …and times this outside one, when fewer trout are looking up. */
-    quietLook: z.number().min(0).max(1),
-  }),
-  /**
-   * The strike, counted from the moment a trout starts up to take the fly: a tap hooks it from `pauseS` after
-   * that, and until it has held the fly `lateS` (then it lets go). Round two (entry 136) opens it from the start.
-   */
-  strike: z.object({ pauseS: z.number().min(0), lateS: z.number().positive() }),
-  spook: z.object({
-    /** A fly landing this close to a trout spooks it; so does the fly line (not the leader) landing this close. */
-    flyM: z.number().min(0),
-    lineM: z.number().min(0),
-    /** Seconds a spooked, pricked or landed trout is away from its station. */
-    awayS: z.number().min(0),
-  }),
-  /** The hatch comes on for this long, then is off for this long. */
-  hatch: z.object({ onS: z.number().positive(), offS: z.number().positive() }),
-  /** The light rig: power against the fish's pull, as the game's rod and line; spool as the game's reel. */
-  rig: z.object({ power: z.number().positive(), capacity: z.number().min(1) }),
-  flies: z.array(z.object({
-    id: z.string(),
-    name: z.string(),
-    /** What it is for, shown under its name in the toy's fly chooser. */
-    note: z.string(),
-    /** How well it matches what the trout eat during a hatch, and outside one: 0 nothing, 1 exactly. */
-    hatch: z.number().min(0).max(1),
-    quiet: z.number().min(0).max(1),
-    /** How it is drawn: colours, and its size against the matching dun's. */
-    tint: z.object({ body: z.string(), accent: z.string() }),
-    size: z.number().positive(),
-  })).min(1),
-  /** The trout's stations: where each holds, nose upstream. */
-  trout: z.array(z.object({ id: z.string(), xM: z.number(), yM: z.number() })).min(1),
-});
-
 export const Balance = z.object({
   rarityWeights: z.object({ common: z.number(), uncommon: z.number(), rare: z.number(), epic: z.number() }),
   phases: z.object({ dawnBeforeMin: z.number(), dawnAfterMin: z.number(), duskBeforeMin: z.number(), duskAfterMin: z.number() }),
@@ -1180,8 +1070,6 @@ export const Balance = z.object({
   }).default({ offSeasonMult: 0.05, offPhaseMult: 0.05 }),
   /** Casts between one lesson and the next, so ideas arrive one at a time. */
   creelLimit: z.number(),
-  /** The fly prototype's pool (decisions entry 136); the game never reads it. */
-  fly: FlyTuning.optional(),
 });
 
 export type SourceRef = z.infer<typeof SourceRef>;
@@ -1236,7 +1124,6 @@ export function dailyTemplates(daily: Daily): [string, string[]][] {
 export type Letter = z.infer<typeof Letter>;
 export type Shop = z.infer<typeof Shop>;
 export type Balance = z.infer<typeof Balance>;
-export type FlyTuning = z.infer<typeof FlyTuning>;
 export type Phase = (typeof PHASES)[number];
 export type Method = (typeof METHODS)[number];
 export type Rarity = (typeof RARITIES)[number];
