@@ -20,15 +20,15 @@ const GROUPS: { title: string; rows: Row[] }[] = [
     ['drag.fullM', 'Full drag past', 0.1, 1.5, 0.05, 'm'],
     ['drag.skateMps', 'A full drag skates at', 0.05, 1.5, 0.05, 'm/s'],
   ] },
-  { title: 'The mend', rows: [
+  { title: 'Straightening the line (the mend)', rows: [
     ['mend.slackM', 'Slack a mend lays back', 0.1, 3, 0.05, 'm'],
     ['mend.maxSlackM', 'Most the line holds', 0.2, 3, 0.05, 'm'],
     ['mend.toleranceM', 'Too big past', 0, 1.5, 0.05, 'm'],
     ['mend.restS', 'Too soon within', 0, 2, 0.05, 's'],
   ] },
-  { title: 'The strike', rows: [
-    ['strike.pauseS', 'Pause before the window', 0, 1.5, 0.05, 's'],
-    ['strike.windowS', 'Window', 0.1, 2.5, 0.05, 's'],
+  { title: 'The strike, from when a trout starts up', rows: [
+    ['strike.pauseS', 'A tap hooks from', 0, 1.5, 0.05, 's'],
+    ['strike.lateS', 'It lets go of the fly after', 0.3, 5, 0.1, 's'],
   ] },
   { title: "Each trout's window", rows: [
     ['window.lengthM', 'Upstream of its nose', 0.3, 4, 0.1, 'm'],
@@ -65,7 +65,7 @@ const fmt = (v: number, step: number) => v.toFixed(step >= 1 ? 0 : step >= 0.1 ?
 
 const COUNTED: [keyof Counts, string][] = [
   ['casts', 'Casts'], ['rises', 'Rises'], ['refusals', 'Refusals'], ['spooks', 'Spooks'], ['hooks', 'Hooked'], ['landed', 'Landed'],
-  ['lost', 'Lost in the fight'], ['early', 'Too quick'], ['late', 'Too late'], ['mends', 'Mends'], ['nudges', 'Mends that nudged'],
+  ['lost', 'Lost in the fight'], ['early', 'Too quick'], ['late', 'Too late or let go'], ['mends', 'Mends'], ['nudges', 'Mends that nudged'],
 ];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {

@@ -11,19 +11,18 @@ import { mountPanel } from './panel';
 import { FlySound } from './sound';
 import { FlyToy, type ToyHost } from './toy';
 
-declare const __APP_VERSION__: string;
-
-/** The day this toy last changed: set it by hand with each change to the toy, so Andy can tell builds apart. */
+/** The toy's own version and the day it last changed: set both by hand with each change, so Andy can tell builds apart. */
+const TOY_VERSION = '0.4.0';
 const TOY_DATE = '20 December 2026';
 
 /**
- * Which build of the toy this is: its date, and the hash Vite gave this file's chunk, which changes only when
- * the toy's code or what it imports changes. Nothing here changes with each build, so a push that leaves the toy
- * alone leaves the game's service worker alone too (decisions entry 136).
+ * Which build of the toy this is: its version and date, and the hash Vite gave this file's chunk, which changes
+ * only when the toy's code or what it imports changes. Nothing here changes with each build, so a push that leaves
+ * the toy alone leaves the game's service worker alone too (decisions entry 136).
  */
 function buildLabel(): string {
   const chunk = /fly-([\w-]+)\.js/.exec(import.meta.url)?.[1];
-  return `v${__APP_VERSION__} · toy of ${TOY_DATE} · ${import.meta.env.DEV ? 'dev server' : `build ${chunk ?? '?'}`}`;
+  return `v${TOY_VERSION} · ${TOY_DATE} · ${import.meta.env.DEV ? 'dev server' : `build ${chunk ?? '?'}`}`;
 }
 
 const content = loadContent();
@@ -38,6 +37,7 @@ const host: ToyHost = {
     switch (id) {
       case 'cast': audio.play('cast'); break;
       case 'land': sound.land(); break;
+      case 'rise': sound.rise(); break;
       case 'sip': sound.sip(); break;
       case 'sipSmall': sound.sipSmall(); break;
       case 'hook': audio.play('hook'); break;
@@ -94,7 +94,11 @@ canvas.addEventListener('pointercancel', () => toy.cancelPointer());
 const flies = document.getElementById('flies')!;
 const flyBtns = tuning.flies.map((fl) => {
   const b = document.createElement('button');
-  b.textContent = fl.name;
+  const name = document.createElement('b');
+  name.textContent = fl.name;
+  const note = document.createElement('small');
+  note.textContent = fl.note;
+  b.append(name, note);
   b.onclick = () => {
     toy.setFly(fl.id);
     paintFlies();
@@ -104,6 +108,15 @@ const flyBtns = tuning.flies.map((fl) => {
 });
 const paintFlies = () => flyBtns.forEach(([id, b]) => b.classList.toggle('on', toy.flyId === id));
 paintFlies();
+
+// The coach: what to do, in three lines, on every opening (nothing is kept between visits). A tap puts it away.
+const coach = document.getElementById('coach')!;
+coach.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  audio.unlock();
+  sound.unlock();
+  coach.hidden = true;
+});
 
 const hatchChip = document.getElementById('hatch')!;
 let hatchShown: boolean | null = null;
@@ -134,9 +147,12 @@ let tickIn = 0;
 const frame = (ts: number) => {
   const dt = Math.min(0.05, Math.max(0, (ts - last) / 1000));
   last = ts;
-  // The pool waits while the panel is open, so its counts are of fishing.
-  if (!panel.isOpen) toy.update(dt, W, H);
-  else {
+  // The pool waits while the panel or the coach is open, so its counts are of fishing; it is drawn at the screen's
+  // size all the same.
+  toy.W = W;
+  toy.H = H;
+  if (!panel.isOpen && coach.hidden) toy.update(dt, W, H);
+  else if (panel.isOpen) {
     host.hiss(0);
     tickIn -= dt;
     if (tickIn <= 0) {

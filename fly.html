@@ -17,8 +17,15 @@
       #hatch.on::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #e6e9c8; vertical-align: 1px; }
       #gear { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(12, 24, 34, 0.5); color: #fff; font-size: 20px; line-height: 40px; padding: 0; }
       #flies { position: fixed; left: 10px; bottom: calc(env(safe-area-inset-bottom) + 12px); display: flex; flex-direction: column; gap: 6px; }
-      #flies button { border: 0; border-radius: 999px; padding: 7px 12px; background: rgba(12, 24, 34, 0.5); color: rgba(255, 255, 255, 0.85); font: 600 13px ui-rounded, system-ui, sans-serif; text-align: left; }
+      #flies button { border: 0; border-radius: 14px; padding: 6px 12px 7px; background: rgba(12, 24, 34, 0.5); color: rgba(255, 255, 255, 0.85); font: 600 13px ui-rounded, system-ui, sans-serif; text-align: left; }
+      #flies button b { display: block; font-weight: 700; }
+      #flies button small { display: block; font-weight: 500; font-size: 11px; opacity: 0.75; margin-top: 1px; }
       #flies button.on { background: rgba(240, 244, 230, 0.92); color: #1d2b25; }
+      #coach { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 20, 22, 0.55); touch-action: none; }
+      #coach[hidden] { display: none; }
+      #coach .card { max-width: 340px; background: rgba(16, 26, 28, 0.96); border-radius: 18px; padding: 20px 20px 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+      #coach p { margin: 0 0 12px; font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, 0.92); }
+      #coach .go { margin: 16px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: rgba(230, 233, 200, 0.85); }
       #panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 82%; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; background: rgba(16, 26, 28, 0.97); border-radius: 18px 18px 0 0; padding: 14px 16px calc(env(safe-area-inset-bottom) + 24px); box-sizing: border-box; -webkit-user-select: text; user-select: text; }
       #panel[hidden] { display: none; }
       #panel .phead { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
@@ -49,6 +56,14 @@
     <div id="top"><span id="hatch"></span><button id="gear" aria-label="Tuning panel">⚙︎</button></div>
     <div id="flies"></div>
     <div id="panel" hidden></div>
+    <div id="coach">
+      <div class="card">
+        <p>Trout face upstream, waiting for insects. Cast just above one so your fly floats down to it.</p>
+        <p>If the fast water bends your line, the fly skates and trout won't take it. Flick up to straighten it.</p>
+        <p>When a trout comes up for your fly, tap.</p>
+        <p class="go">Tap to start</p>
+      </div>
+    </div>
     <script type="module" src="/src/toys/fly/main.ts"></script>
   </body>
 </html>

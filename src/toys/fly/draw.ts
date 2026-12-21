@@ -152,6 +152,22 @@ function drawRings(toy: FlyToy, g: G): void {
     const p = px(toy, r.p);
     const m = toy.pxm(r.p.y);
     const rad = r.size * (0.35 + 1.4 * k);
+    if (r.flash) {
+      // A burst of light on the water as the trout breaks from its station.
+      const glow = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(8, rad * 1.6 * m.x));
+      glow.addColorStop(0, `rgba(255,253,225,${0.75 * (1 - k)})`);
+      glow.addColorStop(1, 'rgba(255,253,225,0)');
+      g.fillStyle = glow;
+      g.beginPath();
+      g.ellipse(p.x, p.y, Math.max(8, rad * 1.6 * m.x), Math.max(6, rad * 1.6 * m.y * 0.75), 0, 0, 7);
+      g.fill();
+      g.lineWidth = Math.max(2.5, m.x * 0.07);
+      g.strokeStyle = `rgba(255,255,240,${1 - k})`;
+      g.beginPath();
+      g.ellipse(p.x, p.y, rad * m.x, rad * m.y * 0.75, 0, 0, 7);
+      g.stroke();
+      continue;
+    }
     g.strokeStyle = `rgba(255,255,255,${r.strong * (1 - k)})`;
     g.lineWidth = Math.max(1, m.x * 0.03);
     g.beginPath();
@@ -193,9 +209,16 @@ function drawTrout(toy: FlyToy, g: G, t: Trout): void {
     g.ellipse(c.x, c.y, len * 0.16 * m.x, len * 0.42 * m.y, -t.turn * 0.8, 0, 7);
     g.fill();
   }
-  // The fish, seen through the water: darker deep down, plainer as it comes up.
+  // The fish, seen through the water: darker deep down, plainer as it comes up. One coming up for the fly glows,
+  // so it reads at a glance; one coming up only to look does not.
+  const cue = t.mode === 'rising' || t.mode === 'taken';
   g.globalAlpha = t.fade * (0.62 + 0.3 * depth);
-  at(0, 0, depth > 0.5 ? '#5f6a4c' : '#3f4f40');
+  if (cue) {
+    g.shadowColor = 'rgba(255,250,210,0.95)';
+    g.shadowBlur = 16;
+  }
+  at(0, 0, cue ? '#8f9a6a' : depth > 0.5 ? '#5f6a4c' : '#3f4f40');
+  g.shadowBlur = 0;
   g.globalAlpha = 1;
 }
 
@@ -543,23 +566,43 @@ function drawLabels(toy: FlyToy, g: G): void {
 
 function drawHint(toy: FlyToy, g: G): void {
   const c = toy.counts;
-  let text = '';
-  if (toy.phase === 'idle' && c.casts < 3) text = 'Drag back and let go to cast';
-  else if (toy.phase === 'drifting' && c.drifts <= 4 && !toy.take) text = 'Flick up to mend · tap to lift';
-  else if (toy.phase === 'fight' && toy.fight && toy.fight.elapsed < 4) text = 'Hold to reel. Let go when the line runs red.';
-  if (!text) return;
   const { W, H } = toy;
-  g.font = `600 ${Math.round(Math.max(12, W * 0.036))}px ${FONT}`;
+  // A trout coming up for the fly, or holding it: the one thing to do now.
+  if (toy.phase === 'drifting' && (toy.take || toy.riser())) {
+    const size = Math.round(Math.max(18, W * 0.06));
+    g.font = `800 ${size}px ${FONT}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const y = H * 0.75;
+    const w = g.measureText('Tap!').width + 44;
+    const h = size * 1.9;
+    g.fillStyle = 'rgba(240,244,214,0.95)';
+    g.beginPath();
+    g.roundRect((W - w) / 2, y - h / 2, w, h, h / 2);
+    g.fill();
+    g.fillStyle = '#1d2b25';
+    g.fillText('Tap!', W / 2, y);
+    return;
+  }
+  let lines: string[] = [];
+  if (toy.phase === 'idle' && c.casts < 3) lines = ['Drag back and let go to cast'];
+  else if (toy.phase === 'drifting' && c.drifts <= 6) lines = ['Flick up to straighten the line', 'Tap to pick up the fly'];
+  else if (toy.phase === 'fight' && toy.fight && toy.fight.elapsed < 4) lines = ['Hold to reel. Let go when the line runs red.'];
+  if (!lines.length) return;
+  const size = Math.round(Math.max(12, W * 0.036));
+  g.font = `600 ${size}px ${FONT}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  const y = toy.phase === 'fight' ? H * 0.22 : H * 0.83;
-  const w = g.measureText(text).width + 28;
+  const lh = size * 1.45;
+  const h = 14 + lh * lines.length;
+  const y = toy.phase === 'fight' ? H * 0.22 : H * 0.75;
+  const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 28;
   g.fillStyle = 'rgba(12,24,34,0.5)';
   g.beginPath();
-  g.roundRect((W - w) / 2, y - 15, w, 30, 15);
+  g.roundRect((W - w) / 2, y - h / 2, w, h, Math.min(15, h / 2));
   g.fill();
   g.fillStyle = 'rgba(255,255,255,0.92)';
-  g.fillText(text, W / 2, y);
+  lines.forEach((l, i) => g.fillText(l, W / 2, y - ((lines.length - 1) * lh) / 2 + i * lh));
 }
 
 export function drawToy(toy: FlyToy, g: G): void {

@@ -223,14 +223,22 @@ export function decideRise(f: FlyTuning, fly: Fly, hatch: boolean, dragging: boo
 
 export type Strike = 'early' | 'hooked' | 'late';
 
-/** Lifting the rod this long after the trout closed on the fly; before then, or before it took at all, is early. */
-export function strikeAt(f: FlyTuning, since: number): Strike {
-  if (since < f.strike.pauseS) return 'early';
-  return since <= f.strike.pauseS + f.strike.windowS ? 'hooked' : 'late';
+/**
+ * A tap `upS` seconds after a trout started up to take the fly, which it has held for `heldS` (null while it is
+ * still coming up). It hooks from `pauseS` after the trout starts up, before or after it reaches the fly, until it
+ * has held the fly `lateS`. Round one opened the window only half a second after the take, so the tap a player
+ * makes as the trout moves was always too quick (decisions entry 136, round two).
+ */
+export function strikeAt(f: FlyTuning, upS: number, heldS: number | null): Strike {
+  if (upS < f.strike.pauseS) return 'early';
+  return heldS !== null && heldS > f.strike.lateS ? 'late' : 'hooked';
 }
 
 /** Seconds after the take that an unstruck trout lets go of the fly. */
-export const spitAfter = (f: FlyTuning): number => f.strike.pauseS + f.strike.windowS;
+export const spitAfter = (f: FlyTuning): number => f.strike.lateS;
+
+/** A person's thumb on a rise: a tap this many seconds after they see a trout start up for the fly. */
+export const humanTap = (rng: Rng): number => range(rng, 0.2, 0.6);
 
 /** Is the hatch on, this many seconds into a session? A session starts with it on. */
 export function hatchOn(f: FlyTuning, t: number): boolean {
@@ -285,13 +293,21 @@ export interface DriftCounts {
   drifts: number;
   /** Drifts that were not dragging as they reached a trout's window, or never dragged if they reached none. */
   clean: number;
+  /** Trout that came up to take the fly; each is struck by a human's tap (`humanTap`). */
   rises: number;
   refusals: number;
   spooks: number;
   mends: number;
+  /** What the tap on each rise did: hooked the trout, or came too quick or too late. */
+  hooks: number;
+  early: number;
+  late: number;
   /** Seconds fished. */
   seconds: number;
 }
+
+/** When a tap lands on a rise: seconds after the trout started up, and how long it had held the fly by then. */
+export type StrikeRule = (upS: number, heldS: number | null) => Strike;
 
 export interface SessionOpts {
   casts: number;
@@ -300,6 +316,8 @@ export interface SessionOpts {
   rng: Rng;
   /** The fly tied on; by default the one that best matches the water at each cast. */
   flyId?: string;
+  /** How a tap is judged; by default `strikeAt` with this tuning. */
+  strike?: StrikeRule;
 }
 
 /** A bot fishes the pool: it picks a trout on its station, casts above it and drifts, until it has made `casts`. */
@@ -307,7 +325,8 @@ export function simulateSession(f: FlyTuning, who: Mender, o: SessionOpts): Drif
   const dt = 1 / 30;
   const stations = f.trout.map(stationOf);
   const away = stations.map(() => 0);
-  const c: DriftCounts = { casts: 0, drifts: 0, clean: 0, rises: 0, refusals: 0, spooks: 0, mends: 0, seconds: 0 };
+  const c: DriftCounts = { casts: 0, drifts: 0, clean: 0, rises: 0, refusals: 0, spooks: 0, mends: 0, hooks: 0, early: 0, late: 0, seconds: 0 };
+  const judge: StrikeRule = o.strike ?? ((up, held) => strikeAt(f, up, held));
   let time = 0;
   while (c.casts < o.casts) {
     const hatch = o.hatch === 'cycle' ? hatchOn(f, time) : o.hatch;
@@ -344,6 +363,13 @@ export function simulateSession(f: FlyTuning, who: Mender, o: SessionOpts): Drif
         const v = decideRise(f, fly, hatch, isDragging(d), o.rng);
         if (v === 'take') {
           c.rises++;
+          // The trout comes up to meet the fly, and a person taps a moment after it starts.
+          const meet = meetIn(d, stations[i]);
+          const tap = humanTap(o.rng);
+          const verdict = judge(tap, tap >= meet ? tap - meet : null);
+          if (verdict === 'hooked') c.hooks++;
+          else if (verdict === 'early') c.early++;
+          else c.late++;
           away[i] = time + d.t + f.spook.awayS;
           took = true;
           break;

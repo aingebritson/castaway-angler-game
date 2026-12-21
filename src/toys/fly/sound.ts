@@ -1,6 +1,6 @@
 /**
- * The fly toy's own sounds, synthesised as the game's are: the river, the hiss of a dragging fly, the sip of a
- * rise, a mend and the line coming off the water. The rest (the cast, the hook, the reel, a jump, a snap, the
+ * The fly toy's own sounds, synthesised as the game's are: the river, the hiss of a dragging fly, the call of a
+ * trout starting up for the fly, the sip of a rise, a mend and the line coming off the water. The rest (the cast, the hook, the reel, a jump, a snap, the
  * catch) are the game's own, from `platform/audio.ts`. Browser code, used only by the toy's page.
  */
 export class FlySound {
@@ -109,6 +109,13 @@ export class FlySound {
     src.connect(f).connect(g).connect(this.out);
     src.start(t0, Math.random());
     src.stop(t0 + dur + 0.05);
+  }
+
+  /** A trout starting up for the fly: a bright rising note over a little splash, plain over the river. */
+  rise(): void {
+    this.tone(440, 0.22, 0.32, 990, 0, 'triangle');
+    this.tone(660, 0.18, 0.16, 1320, 0.07, 'sine');
+    this.burst(0.2, 1500, 0.1, 1, 700);
   }
 
   /** A trout taking the fly: a soft, deep sip. */

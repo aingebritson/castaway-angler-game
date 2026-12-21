@@ -1046,8 +1046,11 @@ export const FlyTuning = z.object({
     /** …and times this outside one, when fewer trout are looking up. */
     quietLook: z.number().min(0).max(1),
   }),
-  /** A take: the hook window opens this long after the fly goes down, and stays open this long. */
-  strike: z.object({ pauseS: z.number().min(0), windowS: z.number().positive() }),
+  /**
+   * The strike, counted from the moment a trout starts up to take the fly: a tap hooks it from `pauseS` after
+   * that, and until it has held the fly `lateS` (then it lets go). Round two (entry 136) opens it from the start.
+   */
+  strike: z.object({ pauseS: z.number().min(0), lateS: z.number().positive() }),
   spook: z.object({
     /** A fly landing this close to a trout spooks it; so does the fly line (not the leader) landing this close. */
     flyM: z.number().min(0),
@@ -1062,6 +1065,8 @@ export const FlyTuning = z.object({
   flies: z.array(z.object({
     id: z.string(),
     name: z.string(),
+    /** What it is for, shown under its name in the toy's fly chooser. */
+    note: z.string(),
     /** How well it matches what the trout eat during a hatch, and outside one: 0 nothing, 1 exactly. */
     hatch: z.number().min(0).max(1),
     quiet: z.number().min(0).max(1),

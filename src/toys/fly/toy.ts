@@ -4,9 +4,10 @@
  * in canvas pixels and draws on a context it is given (through draw.ts); every rule is in sim/ (the drift in
  * drift.ts, the fight in fight.ts). It keeps nothing between visits and touches no storage.
  *
- * The thumb: drag back and let go to cast, as in the game. While the fly drifts, a quick flick up mends, a tap
- * lifts the line (or strikes, once a trout has the fly), and dragging back picks up for a new cast. In a fight,
- * hold to reel and slide to steer, as in the game.
+ * The thumb: drag back and let go to cast, as in the game. While the fly drifts, a quick flick up mends (the hint
+ * calls it straightening the line), a tap picks the fly up, and dragging back picks up for a new cast. From the
+ * moment a trout starts up to take the fly, a tap hooks it (round two, entry 136). In a fight, hold to reel and
+ * slide to steer, as in the game.
  */
 import type { Content } from '../../content/assemble';
 import type { FlyTuning } from '../../content/schema';
@@ -16,7 +17,7 @@ import { type FightState, startFight, stepFight } from '../../sim/fight';
 import { type Rng, clamp, lerp, range } from '../../sim/rng';
 
 export type Pt = D.Pt;
-export type Sfx = 'cast' | 'land' | 'sip' | 'sipSmall' | 'hook' | 'spook' | 'jump' | 'snap' | 'catch' | 'warn' | 'lift' | 'mend';
+export type Sfx = 'cast' | 'land' | 'rise' | 'sip' | 'sipSmall' | 'hook' | 'spook' | 'jump' | 'snap' | 'catch' | 'warn' | 'lift' | 'mend';
 
 /** What the page gives the scene: sound and touch feedback. */
 export interface ToyHost {
@@ -46,9 +47,10 @@ export interface Trout {
   turn: number;
   fade: number;
   turnDir: number;
-  /** Has it judged this drift's fly yet, and when it meets the fly. */
+  /** Has it judged this drift's fly yet, when it meets the fly, and the toy's clock when it started up for it. */
   decided: boolean;
   meet: number;
+  upAt: number;
   /** Seconds to its next rise to a natural, and a rise to one in progress. */
   natural: number;
   sip: number;
@@ -83,6 +85,8 @@ export interface Ring {
   life: number;
   size: number;
   strong: number;
+  /** A flash of light on the water as well as a ring: the cue that a trout is coming up for the fly. */
+  flash?: boolean;
 }
 
 export interface Fleck {
@@ -211,7 +215,7 @@ export class FlyToy {
     const len = D.hookedTrout(sp, this.f, this.content.balance, this.rng).lengthCm;
     return {
       id, home, lengthCm: len, mode: 'holding', t: 0, away: 0, pos: { ...home }, depth: 0, turn: 0, fade: 1, turnDir: 1,
-      decided: false, meet: 0, natural: range(this.rng, 1, 6), sip: 0,
+      decided: false, meet: 0, upAt: 0, natural: range(this.rng, 1, 6), sip: 0,
     };
   }
 
@@ -234,8 +238,8 @@ export class FlyToy {
     this.gesture = { x: px, y: py, at: this.t, moved: false, used: false };
     switch (this.phase) {
       case 'drifting': {
-        const rising = this.trout.find((t) => t.mode === 'rising');
-        if (this.take || rising) {
+        // A trout coming up for the fly, or holding it: the tap strikes. Anything else picks the fly up on release.
+        if (this.take || this.riser()) {
           this.gesture.used = true;
           this.strike();
         }
@@ -378,7 +382,8 @@ export class FlyToy {
       if (why === 'lift') this.host.sfx('lift');
     }
     for (const t of this.trout) if (t.mode === 'rising') this.toHolding(t);
-    if (this.take) this.toAway(this.take.trout);
+    // A trout that had the fly lets it go and settles back on its station: it can be tried again.
+    if (this.take) this.toHolding(this.take.trout);
     this.drift = null;
     this.take = null;
     this.host.hiss(0);
@@ -421,6 +426,11 @@ export class FlyToy {
     t.t = 0;
   }
 
+  /** The trout coming up to take the fly, if one is. */
+  riser(): Trout | undefined {
+    return this.trout.find((t) => t.mode === 'rising');
+  }
+
   private decide(t: Trout, d: D.Drift): void {
     t.decided = true;
     const dragging = D.isDragging(d);
@@ -432,6 +442,12 @@ export class FlyToy {
     if (v === 'take') {
       this.counts.rises++;
       t.mode = 'rising';
+      t.upAt = this.t;
+      // The cue, before it reaches the fly: a flash and a bold ring where it breaks from its station, a sound and a
+      // buzz. A trout coming up only to look gets none of it.
+      this.rings.push({ p: { x: t.pos.x, y: t.pos.y + 0.3 }, age: 0, life: 1.1, size: 0.7, strong: 1, flash: true });
+      this.host.sfx('rise');
+      this.host.buzz([40, 50, 40]);
     } else {
       this.counts.refusals++;
       t.mode = 'refusing';
@@ -481,14 +497,16 @@ export class FlyToy {
         break;
       }
       case 'taken': {
-        // Turning down with it.
-        t.depth = clamp(1 - t.t / (this.f.strike.pauseS * 1.4 + 0.2), 0, 1);
+        // Turning down with it, slowly enough to see until it lets go.
+        const k = clamp(t.t / this.f.strike.lateS, 0, 1);
+        t.depth = 1 - k * k;
         t.turn = Math.sin(clamp(t.t / 0.5, 0, 1) * Math.PI) * 0.25 * t.turnDir;
         break;
       }
       case 'refusing': {
-        // Comes up under it, looks, and turns away.
+        // Comes up under it, looks, and turns away; at once if the fly is picked up. It goes back on its station.
         const look = t.meet + 0.5;
+        if (!fly && t.t < look) t.t = look;
         if (t.t < t.meet) {
           t.depth = 0.8 * (t.t / t.meet);
           if (fly) ease({ x: fly.x, y: fly.y - 0.3 }, 3);
@@ -536,17 +554,20 @@ export class FlyToy {
 
   strike(): void {
     const d = this.drift;
-    if (!d) return;
+    const who = this.take?.trout ?? this.riser();
+    if (!d || !who) return;
     this.rodWhip = 0.6;
-    const rising = this.trout.find((t) => t.mode === 'rising');
-    const verdict = this.take ? D.strikeAt(this.f, this.take.since) : 'early';
-    if (verdict === 'hooked' && this.take) {
-      const t = this.take.trout;
+    const verdict = D.strikeAt(this.f, this.t - who.upAt, this.take ? this.take.since : null);
+    if (verdict === 'hooked') {
+      if (!this.take) {
+        // Struck as it came up: it has the fly as the line comes tight.
+        this.rings.push({ p: { ...d.fly }, age: 0, life: 1.8, size: 0.55, strong: 1 });
+        this.host.sfx('sip');
+      }
       this.take = null;
-      this.beginFight(t);
+      this.beginFight(who);
       return;
     }
-    const who = this.take?.trout ?? rising;
     if (verdict === 'early') {
       this.counts.early++;
       this.say('Too quick', d.fly);
@@ -555,11 +576,9 @@ export class FlyToy {
       this.say('Too late', d.fly);
     }
     this.host.sfx('warn');
-    if (who) {
-      if (this.take) this.take = null;
-      this.toAway(who);
-      this.rings.push({ p: { ...who.pos }, age: 0, life: 0.8, size: 0.3, strong: 0.6 });
-    }
+    // A missed strike leaves the trout where it was, to try again.
+    this.take = null;
+    this.toHolding(who);
     this.endDrift();
   }
 

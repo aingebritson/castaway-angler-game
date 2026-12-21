@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   type Drift, type FlyTuning, MENDERS, bestFly, decideRise, hatchOn, hookedTrout, inWindow, isDragging, landFly, landingSpooks,
-  laneAt, laneSpeed, lineSpeed, mend, riseOdds, simulateSession, stationOf, stepDrift, strikeAt,
+  laneAt, laneSpeed, lineSpeed, mend, riseOdds, simulateSession, stationOf, stepDrift, type StrikeRule, strikeAt,
 } from '../src/sim/drift';
 import { makeRng } from '../src/sim/rng';
 import { content } from './helpers';
@@ -172,10 +172,31 @@ describe('spooking', () => {
 });
 
 describe('the strike', () => {
-  it('too quick before the pause, hooked in the window, too late after it', () => {
-    expect(strikeAt(f, f.strike.pauseS * 0.5)).toBe('early');
-    expect(strikeAt(f, f.strike.pauseS + f.strike.windowS / 2)).toBe('hooked');
-    expect(strikeAt(f, f.strike.pauseS + f.strike.windowS + 0.1)).toBe('late');
+  it('hooks from the moment a trout starts up, before or after it reaches the fly, until it lets go', () => {
+    expect(f.strike.pauseS).toBe(0);
+    expect(strikeAt(f, 0, null)).toBe('hooked');
+    expect(strikeAt(f, 0.3, null)).toBe('hooked');
+    expect(strikeAt(f, 1, 0.2)).toBe('hooked');
+    expect(strikeAt(f, f.strike.lateS + 0.5, f.strike.lateS)).toBe('hooked');
+    expect(strikeAt(f, f.strike.lateS + 1, f.strike.lateS + 0.1)).toBe('late');
+    // a pause set on the panel makes a tap before it too quick
+    expect(strikeAt({ ...f, strike: { ...f.strike, pauseS: 0.4 } }, 0.2, null)).toBe('early');
+  });
+
+  it('a person tapping as a trout starts up hooks at least 80% of takes', () => {
+    for (const hatch of [true, false]) {
+      const c = simulateSession(f, 'sometimes', { casts: 3000, hatch, rng: makeRng(17) });
+      expect(c.rises, `hatch ${hatch}`).toBeGreaterThan(300);
+      expect(c.hooks / c.rises, `hatch ${hatch}`).toBeGreaterThanOrEqual(0.8);
+      expect(c.hooks + c.early + c.late).toBe(c.rises);
+    }
+  });
+
+  it("round one's rule, a window from half a second after the take, missed nearly every such tap", () => {
+    const roundOne: StrikeRule = (_up, held) => (held === null || held < 0.5 ? 'early' : held <= 1.4 ? 'hooked' : 'late');
+    const c = simulateSession(f, 'sometimes', { casts: 3000, hatch: true, rng: makeRng(17), strike: roundOne });
+    expect(c.hooks / c.rises).toBeLessThan(0.05);
+    expect(c.early / c.rises).toBeGreaterThan(0.95);
   });
 
   it('a hooked trout fights at its pull over the light rig', () => {
