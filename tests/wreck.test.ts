@@ -10,9 +10,9 @@ import { readContentFiles } from '../src/content/loadNode';
 import { runSim } from '../src/sim/simulate';
 import { takersFor } from '../src/sim/events';
 import { castBands } from '../src/sim/water';
-import { type GameEvent, addItem, travel } from '../src/state/actions';
+import { type GameEvent, addItem, gather, hotspotVisible, pickup, travel } from '../src/state/actions';
 import { badges, exhibitsOnShow, wingSpecies, wings } from '../src/state/museum';
-import { decodeSave, newGame } from '../src/state/state';
+import { type GameState, decodeSave, newGame } from '../src/state/state';
 import { checkThoughts } from '../src/state/thoughts';
 import { lockReason, locationOpen, onMap } from '../src/state/travel';
 import { newsFor, whatsNew } from '../src/state/talk';
@@ -68,6 +68,59 @@ describe('the wreck is a place on the island, reached by a boat that goes there'
 
   it('the skiff that reaches it says so', () => {
     expect(content.items.skiff.desc).toMatch(/wreck/);
+  });
+});
+
+describe('Wreck Beach, now that the wreck is a place (decisions entry 141)', () => {
+  const beach = content.locations.beach;
+  const showing = (s: GameState) => beach.scene.hotspots.filter((h) => hotspotVisible(s, ctx, h)).map((h) => h.id);
+
+  it('before the raft, she is seen from the beach and out of reach', () => {
+    expect(showing(newGame(5, ctx.now))).toContain('wreck');
+    expect(beach.scene.hotspots.find((h) => h.id === 'wreck')!.kind).toBe('station');
+  });
+
+  it('after the raft, nothing on the beach stands for her: no station, and no salvage', () => {
+    const before = showing(newGame(5, ctx.now));
+    const s = afterTheRaft('skiff');
+    expect(showing(s)).not.toContain('wreck');
+    // Leaving on the raft brings no new hotspot to the beach.
+    expect(showing(s).filter((id) => !before.includes(id))).toEqual([]);
+    // Her coins are found at the wreck, never on the beach.
+    const gives = beach.scene.hotspots.flatMap((h) => [h.node?.item, ...(h.node?.table ?? []).map((t) => t.item)]);
+    expect(gives).not.toContain('old-coin');
+    for (const z of loc.zones) expect(content.junk[z.junkTable].entries.map((e) => e.item), z.id).toEqual(expect.arrayContaining(['old-coin', 'sea-glass']));
+  });
+
+  it('her bell still shows in the weed there for Castillo’s errand, until it is found', () => {
+    const s = afterTheRaft('skiff');
+    travel(s, ctx, 'beach');
+    expect(showing(s)).not.toContain('ships-bell');
+    s.quests['castillo-4'] = { state: 'active', progress: 0 };
+    expect(showing(s)).toContain('ships-bell');
+    pickup(s, ctx, 'ships-bell');
+    expect(s.inventory['ships-bell']).toBe(1);
+    expect(showing(s)).not.toContain('ships-bell');
+  });
+
+  it('Mr Alvarez’s errand to go back and see her is done on arriving', () => {
+    const s = afterTheRaft('skiff');
+    travel(s, ctx, 'port-esperanza');
+    s.quests['alvarez-4'] = { state: 'active', progress: 0 };
+    travel(s, ctx, 'beach');
+    expect(s.quests['alvarez-4'].state).toBe('ready');
+  });
+
+  it('a save that salvaged there loads and plays, and its old stock gives nothing', () => {
+    const s = decodeSave(readFileSync(new URL('./fixtures/saves/v7-phone-rio-negro.txt', import.meta.url), 'utf8').trim(), ctx.now);
+    expect(s.nodes['beach/wreck-salvage']).toBeDefined();
+    travel(s, ctx, 'beach');
+    expect(s.locationId).toBe('beach');
+    const held = structuredClone(s.inventory);
+    expect(gather(s, ctx, 'wreck-salvage')).toEqual([]);
+    expect(s.inventory).toEqual(held);
+    // The beach's own finds still come.
+    expect(gather(s, ctx, 'shells').some((e) => e.type === 'gain')).toBe(true);
   });
 });
 

@@ -68,7 +68,23 @@ export function GuidePanel({ onClose, ask }: { onClose(): void; ask?: KnowAsk })
   const [regionId, setRegionId] = useState(ask ? c.locations[ask.locationId].regionId : here.regionId);
   const [mode, setMode] = useState<'all' | 'know'>(ask ? 'know' : 'all');
   const [form, setForm] = useState<KnowForm>(ask ? { locationId: ask.locationId, zoneId: ask.zoneId, phase: ask.phase, bait: ask.bait } : {});
+  // A species page takes the list's place on the screen, so how far down the list was is kept here and put back
+  // on return, before the screen is drawn. Another region or tab starts at the top.
+  const body = useRef<HTMLDivElement>(null);
+  const place = useRef(0);
+  useLayoutEffect(() => {
+    if (!open && body.current) body.current.scrollTop = place.current;
+  }, [open, regionId, mode]);
+  const openEntry = (id: string) => {
+    place.current = body.current?.scrollTop ?? 0;
+    setOpen(id);
+  };
+  const setTab = (m: 'all' | 'know') => {
+    place.current = 0;
+    setMode(m);
+  };
   const setRegion = (r: string) => {
+    place.current = 0;
     setRegionId(r);
     setForm({ ...form, locationId: undefined, zoneId: undefined });
   };
@@ -82,14 +98,14 @@ export function GuidePanel({ onClose, ask }: { onClose(): void; ask?: KnowAsk })
   if (open) return <EntryView speciesId={open} onBack={() => setOpen(null)} onClose={onClose} />;
   return (
     <Sheet
-      title="Field guide" sub={`${c.regions[regionId].name}: ${got} of ${regionSpecies.size} recorded`} onClose={onClose} tall
+      title="Field guide" sub={`${c.regions[regionId].name}: ${got} of ${regionSpecies.size} recorded`} onClose={onClose} tall bodyRef={body}
       tabs={visitedRegions.length > 1 ? visitedRegions.map((r) => <Tab key={r} on={r === regionId} onClick={() => setRegion(r)}>{c.regions[r].name}</Tab>) : undefined}
     >
       <div class="seg" role="tablist">
-        <button role="tab" class={mode === 'all' ? 'on' : ''} aria-selected={mode === 'all'} onClick={() => setMode('all')}>Every animal</button>
-        <button role="tab" class={mode === 'know' ? 'on' : ''} aria-selected={mode === 'know'} onClick={() => setMode('know')}>What do I know?</button>
+        <button role="tab" class={mode === 'all' ? 'on' : ''} aria-selected={mode === 'all'} onClick={() => setTab('all')}>Every animal</button>
+        <button role="tab" class={mode === 'know' ? 'on' : ''} aria-selected={mode === 'know'} onClick={() => setTab('know')}>What do I know?</button>
       </div>
-      {mode === 'know' && <KnowView regionId={regionId} form={form} setForm={setForm} onOpen={setOpen} />}
+      {mode === 'know' && <KnowView regionId={regionId} form={form} setForm={setForm} onOpen={openEntry} />}
       {mode === 'all' && locs.map((l) => {
         const list = speciesAt(c, l.id);
         const n = list.filter((sp) => placeState(s.guide[sp.id], l.id) === 'caught').length;
@@ -102,7 +118,7 @@ export function GuidePanel({ onClose, ask }: { onClose(): void; ask?: KnowAsk })
                 const e = s.guide[sp.id];
                 const here = placeState(e, l.id);
                 if (!e || !here) return <div key={sp.id} class="gcell unknown"><span class="no">{i + 1}</span>?</div>;
-                return <GuideCell key={sp.id} sp={sp} e={e} here={here} no={i + 1} onOpen={() => setOpen(sp.id)} />;
+                return <GuideCell key={sp.id} sp={sp} e={e} here={here} no={i + 1} onOpen={() => openEntry(sp.id)} />;
               })}
             </div>
           </div>
@@ -112,7 +128,7 @@ export function GuidePanel({ onClose, ask }: { onClose(): void; ask?: KnowAsk })
         <div>
           <h3>Place not yet known</h3>
           <div class="guide-grid">
-            {placeless.map((sp) => <GuideCell key={sp.id} sp={sp} e={s.guide[sp.id]} here={s.guide[sp.id].state === 'caught' ? 'caught' : s.guide[sp.id].state === 'sighted' ? 'seen' : 'told'} onOpen={() => setOpen(sp.id)} />)}
+            {placeless.map((sp) => <GuideCell key={sp.id} sp={sp} e={s.guide[sp.id]} here={s.guide[sp.id].state === 'caught' ? 'caught' : s.guide[sp.id].state === 'sighted' ? 'seen' : 'told'} onOpen={() => openEntry(sp.id)} />)}
           </div>
         </div>
       )}

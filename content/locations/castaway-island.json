@@ -239,45 +239,6 @@
           ]
         },
         {
-          "id": "wreck-salvage",
-          "kind": "gather",
-          "x": 0.8,
-          "y": 0.345,
-          "label": "Wreck salvage",
-          "glyph": "⚓",
-          "node": {
-            "table": [
-              {
-                "item": "old-coin",
-                "weight": 3
-              },
-              {
-                "item": "sea-glass",
-                "weight": 3
-              },
-              {
-                "item": "rope",
-                "weight": 2
-              },
-              {
-                "item": "canvas",
-                "weight": 2
-              }
-            ],
-            "max": 3,
-            "regrowMin": 1440,
-            "daily": true
-          },
-          "when": [
-            [
-              {
-                "type": "flag",
-                "flag": "launched"
-              }
-            ]
-          ]
-        },
-        {
           "id": "ships-bell",
           "kind": "pickup",
           "x": 0.74,

@@ -25,6 +25,8 @@
    Do instead: read `--fit-ox`, `--fit-oy`, `--fit-sx`, `--fit-sy` from `.hotspots`; a point shows at canvas left + width × (ox + x·sx), canvas top + height × (oy + y·sy). Invert that from a zoomed screenshot, then look at the marker against its neighbours' labels.
 9. **[2026-12-20] The pane's dev save is shared, and fish injected with `T.set` need real fields**
    Do instead: copy `JSON.stringify(game.store.state)` to a localStorage key before changing it, and restore it with `T.set` at the end. Give a fish a real grade (`small`, `average`, `large`, `trophy`, `record`), or every price shows NaN.
+10. **[2026-12-22] Names declared in one page script are gone in the next, and a missing one stops a whole batch**
+   Do instead: put helpers on `window` (`window.H = {…}`) and call them from there; a full page reload clears them.
 
 ## Research Workstream
 1. **[2026-11-17] FishBase and SeaLifeBase pages read fine through web-fetch; sealifebase.se often resets the first request**

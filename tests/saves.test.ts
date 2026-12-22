@@ -32,6 +32,14 @@ function load(file: string): GameState {
   return typeof r === 'string' ? decodeSave(r, NOW) : migrate(structuredClone(r), NOW);
 }
 
+/**
+ * Gather spots since removed. A save may still hold the stock it last had there; nothing reads a node but its own
+ * hotspot, so the key is left where it is.
+ */
+const RETIRED_NODES = new Set([
+  'beach/wreck-salvage', // the wreck became a place of its own (decisions entry 141)
+]);
+
 /** Every content id a save can hold that no longer exists, as "field: id". */
 function danglingIds(s: GameState, c: Content): string[] {
   const out: string[] = [];
@@ -67,7 +75,7 @@ function danglingIds(s: GameState, c: Content): string[] {
     need('kept fish location', f.locationId, location);
   }
   for (const id of Object.keys(s.guide)) need('guide', id, species);
-  for (const id of Object.keys(s.nodes)) need('nodes', id, hotspot);
+  for (const id of Object.keys(s.nodes)) need('nodes', id, (k) => hotspot(k) || RETIRED_NODES.has(k));
   for (const id of Object.keys(s.visited)) need('visited', id, location);
   for (const id of Object.keys(s.zonesSeen)) need('zonesSeen', id, (k) => zone(k) || hotspot(k));
   for (const t of s.traps) {

@@ -6,7 +6,7 @@ Each entry records where the build departs from `docs/SPEC.md`, and why.
 
 The log runs in the order decisions were made and is never renumbered. For how the game works now, read `docs/SPEC.md` and `docs/ARCHITECTURE.md`; this log says why. Every entry is still in force unless it is listed below.
 
-**Superseded**, and marked so in place. Read the later entry instead: 9 by 47; 22 by 27; 48 and 50 by 59; 55 by 61; 56 by 60; 136 by 140.
+**Superseded**, and marked so in place. Read the later entry instead: 9 by 47; 21 by 141; 22 by 27; 48 and 50 by 59; 55 by 61; 56 by 60; 136 by 140.
 
 **Changed in part.** Read the later entries with these:
 
@@ -33,10 +33,11 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 129 | 134 | Every kind of line, not only those that wait, names a townsperson only once met; a line in a list may wait |
 | 105 | 109 | What the castaway wants after the river is settled |
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
+| 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -72,7 +73,7 @@ When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)"
 18. **Prices are set from simulator output with a human factor of about 0.35.** The bot lands a fish every 15 seconds; a person also walks to the market, re-baits and misses bites. The pier simulates at 1,500 to 2,000 coins an hour, taken as about 650 for a player, which puts the first shop rod (420) at roughly 40 minutes. This is the least certain number in the game and needs real play to check.
 19. **The cast net reuses the gathering system.** Throwing it on the sardine school is a tool-gated hand-gather; the field guide records the method as "by hand". A true net method is reserved in the schema for crab pots and nets in M3.
 20. **Two people sell as well as talk.** Marisol runs the tackle shop and Mr Alvarez the boatyard; their errands appear at the top of their shop. Old Tobias is the old salt. Delphine at the fish market buys the catch and has no chain yet. The biologist and tag-and-release wait for M4.
-21. **The wreck is reachable after the island** by skiff, as a daily salvage node on Wreck Beach. It is a hook for a later quest, not yet a scene.
+21. *(Superseded by 141.)* **The wreck is reachable after the island** by skiff, as a daily salvage node on Wreck Beach. It is a hook for a later quest, not yet a scene.
 22. *(Superseded by 27.)* Legendaries were wired but unplaced at the end of M2.
 23. **The orders board names species the player may not have caught**, shown as silhouettes. This is a deliberate small leak: an order is a rumour that a fish exists.
 
@@ -1132,7 +1133,7 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - It opens with `flag launched` and `boat` tier 1. The skiff and the sloop reach her, because their `waters` include the island. The raft, the canoe, the riverboat, the bay skiff and the drift boat do not.
       - Before the raft she is off the map, as a place shut by a flag is. After the raft, without a boat that reaches her, she is on the map and shut, with the boatyard's reason (`lockReason`). The skiff's description now names her.
       - The castaway has a thought on first arriving (`the-wreck`, order 45). It is the island's first thought that only a boat reaches, so the pre-raft playthrough in `tests/thoughts.test.ts` leaves out a thought whose every `when` needs such a place.
-      - **Unchanged:** Wreck Beach's daily salvage, and the station's words. The station shows only before the raft, which can't reach her, so "With a real boat…" is now a promise the skiff keeps.
+      - **Unchanged:** the station's words. (Wreck Beach's daily salvage was left alone here too, until entry 141 removed it.) The station shows only before the raft, which can't reach her, so "With a real boat…" is now a promise the skiff keeps.
     - **Three zones**, each a third of a cast wide, over twice entry 133's 0.15:
 
       | Zone | From | Cover | Junk |
@@ -1220,6 +1221,23 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Kept:** everything in the game. The `salmon-fly` lure, the occurrences that favour a fly, and lure fishing are as they were, and `npm run golden` is identical. The note in `.claude/napkin.md` on keeping the service worker stable stays, since it holds for the game too. Without the toy's script the built files change, so phones fetch the game once more after the next deploy.
     - **The next region is the Great Barrier Reef,** already region 4 on the roadmap in `docs/SPEC.md`, so the spec does not change. Its signature is settled when its planning starts. Real tides are the likely one: Alaska's fishing design left the tide to the moon and said "Tide waits for the Great Barrier Reef" (entry 112).
 
+## The guide's place and the wreck's dot (22 December 2026)
+
+141. **Going back in the guide keeps your place, and the "Wreck salvage" dot leaves Wreck Beach.** Two of Andy's notes from play, 22 December 2026:
+    - *Going back in the guide loses your place.* "very minor, but it would be nice if, when youre in the guide and open up a particular species and then hit back, it takes you to the same place you were in the guide, not back to the top again".
+      - **Why it happened.** A species page takes the place of the list's whole sheet, so the list's scrolling box was thrown away, and "‹ All entries" made a new one at the top. The region, the tab and the "What do I know?" choices were kept; only the scroll was lost.
+      - **Now** `GuidePanel` notes how far down the list is when a species opens, and puts it back before the screen is drawn, so the top never flashes. It works in "Every animal" and in "What do I know?". `Sheet` takes an optional `bodyRef` for this; no other panel passes one.
+      - A species page opens at its own top. Closing the guide forgets the place.
+      - **Another region or tab starts at the top.** Before, it did so only by chance: the same box stayed on the screen, so changing the region 1,500 px down the list left you 1,500 px down the next one.
+      - The tests run in Node, with no page to scroll, so this was checked in the browser pane at 375 × 812, on Andy's phone save. In the three regions it has reached, and in both tabs, about two thirds of the way down and at the very bottom, the position was the same number before and after, and already right when the list came back.
+    - *The wreck's dot on Wreck Beach.* "the wreck dot on wreck beach may be superfluous now?".
+      - **It was.** The dot dates from when the wreck was not a place (entry 21), and entry 139 left it alone. It showed only after the raft, when only a boat that also reaches the wreck brings you back to the beach.
+      - **What goes with it:** three finds a day of old coins, sea glass, rope and canvas, worth about 60 coins. Nothing replaces them. The wreck's own junk already gives the coins and the glass, and rope and canvas are only for the raft.
+      - **What stays:** the station before the raft ("Too far to swim, and the current is wrong. With a real boat…"), which sets the wreck up, and the bell in the weed for Castillo's errand, which Andy chose to leave there (entry 139). Mr Alvarez's "The wreck" is a visit to the beach, and is still done on arriving.
+      - **Saves.** A save can hold the dot's last stock (`nodes['beach/wreck-salvage']`; Andy's phone save does). Nothing reads a node but its own hotspot, so the key is left where it is, with no migration. `tests/saves.test.ts` lists it as a removed spot, so any other unknown spot in a save still fails.
+    - **Checks.** `npm run golden` and `npm run pace` are identical to before.
+    - Tests, in `tests/wreck.test.ts`: the station before the raft; no station and no salvage after it; the bell for Castillo's errand; Mr Alvarez's errand; Andy's phone save on the beach, where the old stock gives nothing.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1260,4 +1278,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The finder's big mark (entry 138): no new content fields and no save fields.
 - The wreck and the bell (entry 139): `Region.exhibits` (`item`, `when`, `about`), something on show in the region's museum wing beside its jars. No save fields.
 - The fly prototype's verdict (entry 140): no new content fields. Removed: `balance.fly` and `FlyTuning`.
+- The guide's place and the wreck's dot (entry 141): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { assetUrl } from '../platform/assets';
 import type { Content } from '../content/assemble';
@@ -84,7 +84,8 @@ export function LegendArt({ legendId, width = 260 }: { legendId: string; width?:
   );
 }
 
-export function Sheet({ title, sub, onClose, children, tall, tabs }: { title: string; sub?: string; onClose(): void; children: ComponentChildren; tall?: boolean; tabs?: ComponentChildren }) {
+/** A panel that slides up over the scene. `bodyRef` is its scrolling box, for a panel that keeps its place. */
+export function Sheet({ title, sub, onClose, children, tall, tabs, bodyRef }: { title: string; sub?: string; onClose(): void; children: ComponentChildren; tall?: boolean; tabs?: ComponentChildren; bodyRef?: RefObject<HTMLDivElement | null> }) {
   return (
     <>
       <div class="scrim" onClick={onClose} />
@@ -97,7 +98,7 @@ export function Sheet({ title, sub, onClose, children, tall, tabs }: { title: st
           <button class="x" onClick={onClose} aria-label="Close">✕</button>
         </div>
         {tabs && <div class="tabs">{tabs}</div>}
-        <div class="sheet-body">{children}</div>
+        <div class="sheet-body" ref={bodyRef}>{children}</div>
       </div>
     </>
   );
