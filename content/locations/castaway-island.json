@@ -1046,7 +1046,7 @@
     },
     "scene": {
       "background": "scene/the-wreck",
-      "look": "There is no shore here: this is seen from a small open skiff anchored on white sand inside a coral reef, looking out to sea across an old wreck. In the lower part of the image the water is clear and pale turquoise over white sand, with a few broken, weed-furred planks lying on the bottom. Across the middle of the image lies the wreck of a wooden two-masted schooner, long dead and the only vessel in the picture (a ruin, not a boat afloat, and not the skiff the view is from). Nearly all of her is under water: her side planking and her fallen deck are sunk, seen dimly through the clear water, with the dark of her open hold between them, so the middle of the image, from a little over a third of the way down to a little past halfway, is open water from side to side. Only the thin tips of her ribs break the surface, in a row along her far side. Her bow rises out of the water at the far right, small, with the one broken stump of a mast, lifted up onto the brown coral of the reef and wrapped in floating brown weed, pointing out to sea. Beyond her the reef breaks white, and beyond the surf is a band of deep blue open sea to a straight horizon. Bright tropical light.",
+      "look": "There is no shore here: this is seen from a small open skiff anchored on white sand inside a coral reef, looking out to sea across an old wreck. In the lower part of the image the water is clear and pale turquoise over white sand, with a few broken, weed-furred planks lying on the bottom, and coral heads at the left edge and in the lower left corner. Across the middle of the image lies the wreck of a wooden two-masted schooner, long dead and the only vessel in the picture (a ruin, not a boat afloat, and not the skiff the view is from). Nearly all of her is under water, seen dimly through it: the curved ribs of her far side, the long broken line of her near side, and the dark of her open hold between them. From a little over a third of the way down to a little past halfway, the water over her is open from the left edge to a stand of living coral at the right edge. Only the tips of five ribs break the surface, in a row along her far side, toward the left. Her bow is held up on the reef at the right, small and clear of the water, pointing out to sea, with a short piece of her foredeck, the one broken stump of a mast and brown weed hanging down her side. Beyond her the reef breaks white, and beyond the surf is a band of deep blue open sea to a straight horizon. Bright tropical light.",
       "waterPolygon": [
         [
           0,
@@ -1072,7 +1072,7 @@
         ],
         "near": [
           0,
-          0.28
+          0.65
         ]
       },
       "surf": 0.8,

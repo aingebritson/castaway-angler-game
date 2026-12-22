@@ -1183,10 +1183,19 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - The place: "The schooner lies where the reef stopped her, her bow up on the coral and her hold open to the sea. Fish live in her now."
       - **Andy's changes** (21 December 2026). The label said "the door of his room". On a museum label, "his" doesn't say whose, so it names the raft man. Castillo's line said "one jar more than he ever filled", but the raft man never filled jars, so the wing has "a jar it never had".
       - **The bell stays where it is found:** on Wreck Beach, by Castillo's errand, as before (Andy, 21 December). Bringing it up at the wreck's bow was the other choice.
-    - **Art.** Andy's painting of her is in (21 December 2026), with the eleven items entry 137 added: three floats, three sinkers and five wash-ups. She is seen from a skiff anchored on the sand, as the Drop is seen from a deck.
-      - Her horizon measures 0.2675 of the way down, so the top of her `waterPolygon` stays at 0.27.
-      - `openWater` keeps the two water events off her timbers: the school shows in the shade of the hold, and the nervous water over the reef to the left of her deck.
-      - **She stands too far out of the water**, so she goes back for an edit. In the hold about 66% of landing spots are on her deck, planking or ribs, and 82% in the middle third of the screen (an even grid over outlines traced by hand). The next worst in the scenes measured beside her is Mariuá's river edge, at 54% and 62%. The sand (11%) and the bow (22%) are no worse than other scenes. A lower water line only moves the fault from the hold to the bow, and the zones are tuned, so the fix is the painting's. `art/redo.md` has the request, and `scene.look` now asks for most of her under water. Her first painting stays in the game until then.
+    - **Art.** Andy's painting of her is in, with the eleven items entry 137 added: three floats, three sinkers and five wash-ups (21 December 2026; hers is the edit of 22 December). She is seen from a skiff anchored on the sand, as the Drop is seen from a deck.
+      - Her horizon measures 0.2675 of the way down in both versions, so the top of her `waterPolygon` stays at 0.27.
+      - **The first try stood too far out of the water**, and floats cast into the hold came to rest on her deck, planking and ribs. A lower water line only moved the fault to the bow, and the zones are tuned, so the painting went back for an edit that raised the sea in her. Now only her bow, the foredeck, the mast stump, the hanging weed and five rib tips stand clear. The share of landing spots on something above water (an even grid at phone size, over outlines traced by hand, so give or take a few points), with the middle third of the screen in brackets:
+
+        | Zone | First try, her timbers | Edit, her timbers and weed | Edit, with the live coral |
+        | --- | --- | --- | --- |
+        | The sand | 11% (5%) | 0% (0%) | 1% (0%) |
+        | The hold | 66% (82%) | 7% (2%) | 16% (2%) |
+        | The bow | 22% (9%) | 19% (2%) | 19% (2%) |
+
+      - What is left is at the right: her foredeck in the bow's band, and the coral heads in the hold's. A long cast to that side can still set the float on the boards, and a fish hooked at the bow can cross them. In 30 fights played in each zone, a hooked fish was over her timbers for none of the time in the hold (69% with the first try) and 2% at the bow (28%).
+      - `openWater` keeps the two water events off her bow and the coral. With the hold under water it is wider: the school shows from 0.13 to 0.61 of the way across, and the nervous water from 0.22 to 0.58, just short of her mast.
+      - `scene.look` describes her as she is painted.
     - **Checks.** `npm run golden` and `npm run pace` are identical to before, line for line: no golden scene and no pre-raft play reaches her. Seen in the browser pane: her pin on the island map, on the painted hull; the scene with its three zone tags; the thought on arriving; the bell in the Cayes wing. No save field changes.
     - Tests: `tests/wreck.test.ts`:
       - which boats reach her, before and after the raft;
