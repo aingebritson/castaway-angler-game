@@ -289,5 +289,17 @@
   "specimen/lobotes-surinamensis": "specimen__lobotes-surinamensis.webp",
   "specimen/makaira-nigricans": "specimen__makaira-nigricans.webp",
   "scene/the-drop": "scene__the-drop.webp",
-  "specimen/thunnus-atlanticus": "specimen__thunnus-atlanticus.webp"
+  "specimen/thunnus-atlanticus": "specimen__thunnus-atlanticus.webp",
+  "item/balsa-float": "item__balsa-float.webp",
+  "item/beach-coal": "item__beach-coal.webp",
+  "item/bh-cent": "item__bh-cent.webp",
+  "item/cork-float": "item__cork-float.webp",
+  "item/glass-float": "item__glass-float.webp",
+  "item/olive-sinker": "item__olive-sinker.webp",
+  "item/piassava": "item__piassava.webp",
+  "item/reis-coin": "item__reis-coin.webp",
+  "item/slip-bobber": "item__slip-bobber.webp",
+  "item/split-shot": "item__split-shot.webp",
+  "item/twist-on-sinker": "item__twist-on-sinker.webp",
+  "scene/the-wreck": "scene__the-wreck.webp"
 }
