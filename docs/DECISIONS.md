@@ -34,10 +34,11 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 105 | 109 | What the castaway wants after the river is settled |
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
 | 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
+| 140 | 142 | The reef's signature is settled: real tides |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1237,6 +1238,19 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - **Saves.** A save can hold the dot's last stock (`nodes['beach/wreck-salvage']`; Andy's phone save does). Nothing reads a node but its own hotspot, so the key is left where it is, with no migration. `tests/saves.test.ts` lists it as a removed spot, so any other unknown spot in a save still fails.
     - **Checks.** `npm run golden` and `npm run pace` are identical to before.
     - Tests, in `tests/wreck.test.ts`: the station before the raft; no station and no salvage after it; the bell for Castillo's errand; Mr Alvarez's errand; Andy's phone save on the beach, where the old stock gives nothing.
+
+## Region 4: the Great Barrier Reef (planning, 22 December 2026)
+
+142. **The reef's framing** (Andy's answers of 22 December 2026, on `docs/REEF-PLAN.md` section 3). Nothing is built yet, and the facts behind these calls are still to be checked by the research dossier.
+    - **The anchor is a lightly fictional Cooktown,** with a fishing wharf, a barramundi river and the marlin grounds offshore.
+    - **The signature is real tides,** by the hour, with a no-take line beside them. A tide means high or low for that day, not a fixed depth, and nothing may need one particular tide. Tides are tried on one rough place before the region is built on them.
+    - **The theme is what you leave alone.** The first line of the castaway's own list is the turtles, something to see and not catch. A letter from Tobias about his father's turtling days brings the castaway there, and gives Alaska its reason to go on.
+    - **The legend is a giant trevally, the Boundary Rider,** who lives inside the no-take line and crosses it to hunt. The named fish are Reg, a barramundi who has been female for years, and a tagged marlin with a number instead of a name.
+    - **The cast is five:** a retired reef pilot, a sea ranger, a reef line fisher, the publican, and a rich sport fisher. The ranger is Guugu Yimithirr, written through her work and only from public sources, with no ceremony and no invented words or customs. If the game ever goes much wider than Andy, someone from that community should read her.
+    - **The rich sport fisher is Andy's idea,** a new kind of character: a rival. His name is on every line of the pub's blackboard of biggest fish, and the player can take the lines off him one at a time. The spec says "Compete against yourself" and "No leaderboards" (section 2). This bends it on purpose, for one invented man: his marks are fixed sizes, there is no clock, he takes nothing from the player, and he can be ignored. If playing against him feels like a chore, the blackboard goes and he stays.
+    - **The closures are real.** Barramundi can't be fished for from November to January, and reef fish close for five days around the new moon in October and in November. A new arrival in any month must still find a full region.
+    - **Left out:** weather, and trolling as a new skill.
+    - **The writing waits** until Andy has played some of Alaska. Research and the tide trial do not.
 
 ## Schema additions (spec section 11)
 

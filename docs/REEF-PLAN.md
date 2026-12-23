@@ -1,0 +1,210 @@
+# Castaway Angler: plan for region 4, the Great Barrier Reef
+
+22 December 2026 · a draft for Andy
+
+Nothing here is built. Andy agreed all six calls in section 3 on 22 December 2026, and added a fifth person, the rival in 3.5 (decisions entry 142). The facts come mostly from search summaries, because the Queensland and Reef Authority sites refuse automated reading. The research dossier (step 2) has to check every one before it reaches content.
+
+## 1. Where things stand
+
+- **The reef is the next region** (decisions entry 140). Entry 112 saved real tides for it.
+- **Alaska owes a reason to go on.** While it was the newest region it could leave that open. The region test will ask for one as soon as the reef exists.
+- **Alaska ends on a clean page.** The raft man's list is finished, all four lines. The castaway heads a new page the way he headed his: "A list of my own." Nothing is on it yet. The reef writes the first line.
+- **You haven't played Alaska yet.** What you find there about first meetings and pacing should reach the reef's writing. Section 5 holds the writing until then.
+
+## 2. What the reef must have
+
+The region contract (`docs/SPEC.md` section 14) and quotas (section 12), in short:
+
+| Area | The reef needs |
+| --- | --- |
+| Story | A thread with a beginning, middle and end; a reason to come; Alaska's reason to go on |
+| People | 3 to 5, none repeating a role or an errand shape. Two with 6 or more errands. One companion, one daily word |
+| Legend | The full arc, two routes to each clue, three or more kinds of sign, a staged duel. Two or three named fish |
+| Fishing | One signature that is new. Three or more kinds of water event, at least one taker, an arrival spot with real variety |
+| Animals | 25 to 35 fish, 5 to 8 other creatures, 2 to 4 that are only seen |
+| Always true | Nothing needs dawn or dusk. A new arrival in any month finds a full region |
+
+## 3. The calls that are yours: agreed
+
+Each recommendation below is now the plan.
+
+### 3.1 Where it is
+
+| Place | Tide on the big days / the small days | For | Against |
+| --- | --- | --- | --- |
+| **A lightly fictional Cooktown (recommended)** | 1.7 m / 0.4 m | A small town with a famous fishing wharf, a barramundi river, and the marlin grounds offshore. It also has the turtle story below | The smallest tides of the three |
+| Gladstone and the southern reef | 3.2 m / 1.5 m (2.3 m / 1.1 m out at Heron Island) | Turtles nesting, and old turtle canneries on the islands | An industrial port, and far from the giant marlin |
+| Mackay | 4.6 m / 2.1 m | The biggest tides | The reef is far offshore |
+
+A tide of 1.7 m is enough: it is the difference between wading a coral flat and floating a boat over it.
+
+**What happened at Cooktown.** In 1770 Cook's ship struck the reef and was repaired in the river there. His crew took turtles from Guugu Yimithirr waters and would not share them. It came to fire and a musket shot, and then an elder came forward and made peace. The raft man's ship was a turtling schooner that struck a reef and never got off. The place already holds this game's story.
+
+### 3.2 The signature: real tides
+
+**Recommended: the water rises and falls through the real day, and each place changes with it.**
+
+- **Low.** The flat drains to pools you can walk between, with octopus, clams and crabs. The creek shrinks to its deep bends and the fish gather there.
+- **Rising.** Big fish follow the water up onto the flat.
+- **High.** The mangroves flood, and fish go in among the roots.
+- **Falling.** Bait washes out of the creek, and everything waits at the mouth.
+
+Every signature so far changes where and when you fish, not what your thumb does. After the fly, I think that is right for this one too.
+
+I modelled a year of Cooktown's tides from the published figures. It is a rough model, but it changed the design:
+
+1. **A tide has to mean "low for today", not a fixed depth.** The big tides here always turn at about the same clock hours. Someone who only plays at one hour could wait more than six months to see the flat fully dry. Measured against its own day, low tide comes round within two weeks at any hour, and the others within about four weeks at the worst hour.
+2. **Nothing may need one particular tide.** Every place has somewhere to cast at every state of the water. Tides make a time better, as with the legends.
+3. **You will find a different tide more than you will watch one move.** The water moves about 18 cm in a typical hour. So the map should say what the tide is doing before you travel, such as "High at 2:40, falling after."
+
+**Beside it: the green line.** About a third of the marine park is closed to fishing. One spot sits on that line, and one lies inside it, where you leave the rod in the boat and only look and sketch.
+
+The other candidates were the offshore big game as the lead, which is only good from about September to December, and weather, which I would leave out.
+
+### 3.3 The theme, and the first line of the castaway's own list
+
+**Recommended theme: what you leave alone.** The green line, the fish that must go back, the closed seasons, and the turtles all argue it. The people disagree about it, and none of them is a fool.
+
+**Recommended first line: the turtles.** The green turtle was one of the animals you could see on the island and never catch. The raft man went to sea to take turtles, and the story has never said what he thought about it. After the Hatch Cover, a letter from Tobias tells the castaway something his father once said. It leads to the largest green turtle rookery in the world, at the top of this reef: up to about 64,000 females in a season, on an island closed to the public.
+
+So the castaway crosses the world for a place they may not go. What they get instead is one turtle, on a small cay, on her own. The first line of their own list is something to be seen and left alone. Later lines can be fish.
+
+| Other first lines | How it works |
+| --- | --- |
+| A bird | Godwits fly from Alaska to eastern Australia without landing, and some wear Queensland's green leg flags. A true link between the two regions, but it says little about the castaway |
+| A fish | The black marlin, the biggest there is. Simple, but it repeats the raft man's kind of list |
+
+### 3.4 The legend
+
+**Recommended: a giant trevally called the Boundary Rider.** On a cattle station, the boundary rider is the person who rides the fences. This fish lives inside the green line. You can see him there from the first week, close and unhurried, and you can't cast to him. He crosses to hunt, best on the big tides.
+
+Every legend so far has been a rumour you slowly prove. This one you can look at any day, and the question is when he will come out. He suits the biology too: in one tracking study of 20 giant trevally, nearly 99% of detections were at the reef where each was caught.
+
+| Other candidates | For | Against |
+| --- | --- | --- |
+| A barramundi | They start life male and become female. Suits the wharf | A river fish leading a reef region. Better as a named fish |
+| A black marlin | The most famous fish there | They cross oceans, so "the same fish" is hard to believe, and the season is short |
+
+**Named fish:**
+
+- **Reg**, a huge barramundi under the wharf. Everyone calls him Reg. The ranger has pointed out more than once that Reg has been female for years. Over 120 cm, the law says she goes back.
+- **A marlin with a number instead of a name**, carrying a tag from years ago. This brings in tag and release from the roadmap.
+
+### 3.5 The people
+
+Five roles the game has not used, which is the most a region may have.
+
+| Role | What they want or argue | What they do in the game |
+| --- | --- | --- |
+| **A retired reef pilot** | Took ships through the reef for thirty years and can't bear being a passenger | Companion, and the daily word: today's tides |
+| **A sea ranger** | Looks after the line and the turtles, and is tired of being the one who says no | The turtle thread; holds one of the legend's clues |
+| **A reef line fisher** | Lost good ground when the green zones grew. Named the Boundary Rider. Not wrong | Sells the boat; the other side of the argument with the ranger |
+| **The publican** | Buys the catch for the kitchen and settles every bet in town | The market, the order board, and the blackboard below |
+| **A rich sport fisher** (Andy's idea) | Wants the Boundary Rider, and has never wanted anything he couldn't pay for | The rival |
+
+**Agreed: the ranger is Guugu Yimithirr.** On the river, Prado has Baré roots, written lightly from sources. In Alaska you chose no Kenaitze character. Here the theme and the town's own history are about a stranger taking from someone else's water, so leaving them out would show.
+
+She is written through her work, as Prado is. No ceremony, no invented words or customs, and the 1770 story told as the public record tells it. The limit is real: we would be working from sources, not from anyone in that community. If the game ever goes much wider than you, it should have a reader who is.
+
+#### The rival
+
+Rich clients have been talked about since the Cayes, and Joelma sells to them, but none has ever walked in. He is the first. He fits here because the theme is what you leave alone, and he can't leave anything alone.
+
+**Who he is.** He came for one marlin season, saw the Boundary Rider, and has not gone home since. So he is there in every month. He has a big boat, a paid crew and the best of everything. He is rude, generous with money, funny now and then, and good at fishing. A rival who can't fish is no fun to beat.
+
+**He is not what sport fishing is.** The real marlin tournament at Lizard Island has only tagged and released since 2006. He still wants to hang one up and be photographed beside it, so his own sport has moved on without him. That argument is a real one there.
+
+**How you compete.** The pub has a blackboard for the biggest of each fish, and his name is on every line. You take the lines off him one at a time.
+
+- His marks are fixed sizes. No clock, no season to win, and nothing is lost if you never bother.
+- He never takes a fish, a place or a coin from you. He can't catch the Boundary Rider, however much he talks.
+- When you beat him he has a reason ready. Once or twice he goes out and puts a mark back up.
+- The last line is one he is oddly quiet about. By the record rules, nobody but the angler may touch the rod once a fish is on, and his deckhand did.
+
+**How it ends.** You land the Boundary Rider, and he wants to know how big. You can tell him, or say you didn't measure. Whether he changes at all is for the story brief. I would let him change a little, and grudgingly.
+
+**What everyone thinks of him.** The ranger has him on a first-name basis, which is not a compliment. The line fisher takes his money and hates it. The publican loves his tab. The pilot says he has never once looked at a tide table.
+
+**Two rules he bends.** The spec says "Compete against yourself" and "No leaderboards". One made-up man on one pub's blackboard is a character, not a ranking of players, and decisions entry 142 records it. He must also be an invented person, not modelled on any real angler.
+
+### 3.6 The real calendar
+
+| When | What is true there |
+| --- | --- |
+| October to March | Green turtles nest, most of all from late December to early January |
+| 1 November to 31 January | Barramundi are closed, even for catch and release |
+| October to December | Coral spawns on a few nights after a full moon |
+| About September to December | The giant black marlin |
+| Five days around the new moon, in October and in November | Reef fish are closed |
+| August and September | Spanish mackerel off the wharf |
+
+**Recommended: keep the closures real.** Reg can't be fished for in a closed month, but you can see her under the wharf, and people talk about it. Outside the reef fish closures, ten days a year, the legend, the wharf, the reef and the flat have to be full in every month. You could well arrive in the wet season, with barramundi shut and the marlin gone, so that is the version to design first.
+
+## 4. Fishing design, first sketch
+
+| Spot | What it is | What the tide does |
+| --- | --- | --- |
+| The town wharf (arrival) | Sardines round the piles, and what hunts them. Reg | The run under the piles turns round |
+| The river mouth and creek | Barramundi, mangrove jack, mud crabs, a crocodile | Drains to bends, floods into the roots |
+| The coral flat | Tuskfish, queenfish, trevally, and pools to pick over | The biggest change of any place |
+| The reef on the line | Coral trout, emperors, the Boundary Rider | Decides which side of the line the bait is on |
+| The outer edge | Marlin, dogtooth tuna, mackerel | Little |
+| The closed cay | Look only: potato cod, Maori wrasse, turtles | Turtles come up on the high |
+
+- **Takers:** sharks, which are a real and heavy problem on hooked fish there. A crocodile in the creek, for which there are Queensland reports.
+- **Water events to source:** birds over bait, sardines at the wharf, fish following the water onto the flat, the coral spawning.
+- **Seen only:** crocodile, dugong, manta ray. The green turtle is already in the guide from the island.
+- **Gear:** no rod above the big-game rod. New lures, a tide book, a boat for the inshore spots and one for the outer edge.
+
+**Left out unless you want them:** trolling as a new skill, and weather. Marlin would be fished with bait, using the controls you know.
+
+### What the engine needs
+
+- **Tides:** a pure tide function with tests, and a tide condition for content. Places can already change zones and paintings by condition, so much of the rest exists.
+- **One trap:** when a place's zones change now, the fishing resets. That is harmless once a month. With tides, it could end a fight halfway through, so the change has to wait until the line is in.
+- **The green line:** a far edge the cast may not cross.
+- **A place with no fishing:** somewhere to look and sketch.
+- **The blackboard:** a small screen in the pub. Errands can already ask for a fish over a set size, so little else is new.
+
+## 5. The order of work
+
+| # | Step | Your part |
+| --- | --- | --- |
+| 1 | The calls in section 3 ✔︎ | **Decide** |
+| 2 | Research dossier: place, species, tides, rules, the town and its history | Read the people section |
+| 3 | Tides in the engine, tried on one rough place | **Play with it.** Same idea as the fly toy: find out early whether it is any good |
+| 4 | Story brief and voice sheets, **after you have played some of Alaska** | **Review and change** |
+| 5 | Fishing design | Skim |
+| 6 | The rest of the engine | None |
+| 7 | Build and write, with Alaska's new ending | None |
+| 8 | Independent writing review | **Read the key scenes** |
+| 9 | Art prompts | **Make the art** |
+| 10 | Playtest | **Play** |
+
+Steps 2 and 3 can run at the same time.
+
+**The art is the biggest ask of you.** Alaska took seven scenes and a map. The flat and the creek each need a low and a high painting, and the wharf may too, so expect eight or nine scenes and a map, plus the animals and portraits.
+
+## 6. Risks
+
+- **Tides could become homework.** If you have to consult a table to have a good session, we got it wrong. Step 3 is there to find out before the region is built on it.
+- **The sources are awkward.** The best pages refuse automated reading, so the dossier may need you to save a few.
+- **The line itself needs checking.** I haven't confirmed a real reef where a green boundary runs across fishable ground, or that trevally cross one. If neither holds, it becomes a disclosed departure.
+- **Rules are moving.** A Queensland fishing amendment partly starts on 1 January 2027 and has to be read.
+- **Turtles near Cooktown.** They nest in the Lizard Island group, but I found nothing for the coast nearer town, or that proves they can be seen there all year.
+
+- **The rival could sour the place.** One loud man is fun, and a scold or a cartoon is not. If beating him starts to feel like a chore, the blackboard shrinks and he stays as a character. He also makes five people, as many as the river and one more than Alaska, so there is more to write, review and paint.
+
+## 7. Sources so far
+
+- **Tides:** [Queensland tidal planes, 2025](https://www.msq.qld.gov.au/_/media/tmronline/msqinternet/msqfiles/home/tides/2025-semidiurnal-tidal-planes.pdf), read in full. [Cairns king tides](https://www.cairns.qld.gov.au/council/news-notices/news/media-releases/king-tides27). The model's timing rests on Cairns' published January high waters.
+- **1770:** [National Museum of Australia](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble), [Queensland Heritage Register](https://apps.des.qld.gov.au/heritage-register/detail/?id=650262).
+- **Turtles:** [Raine Island](https://qld.gov.au/environment/plants-animals/conservation/threatened-species/recovery-in-action/protecting-the-worlds-largest-green-turtle-rookery-on-raine-island), [nesting months](https://environment.des.qld.gov.au/management/planning-guidelines/sea-turtle-nesting-areas-mapping), [Heron Island's cannery](https://heron-island.research.uq.edu.au/about/our-history).
+- **Zones and reserves:** [What each zone allows](https://www.gbrmpa.gov.au/access/zoning/interpreting-zones), [the Cod Hole](https://www2.gbrmpa.gov.au/news/cod-hole-back).
+- **Rules:** [Size limits](https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal), [closed seasons](https://www.daf.qld.gov.au/business-priorities/fisheries/closures/tidal/seasons).
+- **Fish:** [Giant trevally tracking](https://researchonline.jcu.edu.au/46478/), [barramundi changing sex](https://www.cdu.edu.au/news/new-research-explains-why-barramundi-switch-sex), [black marlin off Cairns](https://www.marlinmag.com/story/travel/cairns-australia-giant-black-marlin/), [marlin caught again near where they were tagged](https://swfsc-publications.fisheries.noaa.gov/publications/CR/1983/8354.PDF) (one of several NOAA reports on this; the dossier must confirm which), [sharks and hooked mackerel](https://connectsci.au/mf/article/doi/10.1071/MF26126/276101/Quantifying-shark-depredation-and-post-release).
+- **Sport fishing:** [the Lizard Island tournament](https://www.cooktownandcapeyork.com/events/lizardisland), [the 2025 argument about ethics](https://www.marlinmag.com/travel/cairns-black-marlin-sport-fishing-ethics), [the record rules](https://igfa.org/wp-content/uploads/2026/05/IGFA-Rules-and-Regulations_May-2026.pdf). All from search summaries.
+- **Town:** [Fishing at Cooktown](https://www.cooktownandcapeyork.com/do/fishing/fishing), [reef pilots](https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/about-coastal-pilotage), [Yuku Baja Muliku rangers](https://qld.gov.au/environment/plants-animals/conservation/community/land-sea-rangers/locations/archer-point), whose country is just south of town.
+- **Birds:** [The godwits' flight from Alaska](https://usgs.gov/centers/alaska-science-center/news/juvenile-bar-tailed-godwit-b6-sets-world-record).
+- **Coral spawning:** [Reef Authority](https://www.gbrmpa.gov.au/news/your-top-questions-coral-spawning-answered).
+- **"Boundary rider":** [Wikipedia](https://en.wikipedia.org/wiki/Boundary_rider).
