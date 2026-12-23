@@ -7,17 +7,22 @@ import { assetImage } from '../platform/assets';
 import type { GameAudio } from '../platform/audio';
 import { moonPhase } from '../sim/time';
 import { has, sunAt } from '../state/actions';
-import type { Store } from '../state/store';
-import { Fishing, type FishingHost } from './fishing';
+import { Fishing, type FishingHost, type SceneStore } from './fishing';
 import { type Fit, IDENTITY, coverFit, sceneHorizon } from './fit';
 import { type Light, css, lightFor } from './light';
-import { paintPlaceholder } from './placeholder';
+import { type P, paintPlaceholder } from './placeholder';
 import { backgroundAt } from '../sim/water';
 import { waterNow, zonesNow } from '../state/travel';
 import type { WaterLevel } from '../content/schema';
 
 /** The surf in the ambient sound where a place does not set its own (`scene.surf`). */
 const SURF = 0.6;
+
+/** For a prototype page beside the game (src/toys/): its own fishing scene, and a drawn place where there is no painting. The game passes none. */
+export interface EngineParts {
+  Fishing?: typeof Fishing;
+  paint?(p: P, scene: Location['scene']): void;
+}
 
 export class Engine {
   fishing: Fishing | null = null;
@@ -34,12 +39,14 @@ export class Engine {
   private fade = 1;
   /** The last scene fit applied, so applyFit only acts on a change. */
   private fitKey = '';
-  /** The moon's phase, the flood pulse and the zones open now, as last read: a change rebuilds the fishing. */
+  /** The moon's phase, and the water and zones the scene stands on: a change to those rebuilds the fishing. */
   private moon = 0;
   private water: WaterLevel | null = null;
   private zones: string[] = [];
+  /** The water or the zones have changed under a line that is still out: the place changes once it is in (decisions entry 143). */
+  private changed = false;
 
-  constructor(private canvas: HTMLCanvasElement, private store: Store, private audio: GameAudio, private host: Omit<FishingHost, 'store' | 'audio'>) {
+  constructor(private canvas: HTMLCanvasElement, private store: SceneStore, private audio: GameAudio, private host: Omit<FishingHost, 'store' | 'audio'>, private parts: EngineParts = {}) {
     this.g = canvas.getContext('2d', { alpha: false })!;
     this.resize();
     store.subscribe(() => { if (this.lightAge > 0.3) this.lightAge = 99; });
@@ -121,12 +128,13 @@ export class Engine {
   private build(): void {
     const loc = this.loc!;
     const ctx = this.store.ctx();
+    this.changed = false;
     this.water = waterNow(ctx, loc.regionId);
     const now = { ...loc, zones: zonesNow(ctx, loc.id, this.store.state) };
     this.zones = now.zones.map((z) => z.id);
     const castable = now.zones.some((z) => z.cast);
     // starts on the placeholder's horizon; frame() refits it once the art has loaded
-    this.fishing = castable ? new Fishing(now, sceneHorizon(loc.scene, null), { store: this.store, audio: this.audio, ...this.host }) : null;
+    this.fishing = castable ? new (this.parts.Fishing ?? Fishing)(now, sceneHorizon(loc.scene, null), { store: this.store, audio: this.audio, ...this.host }) : null;
   }
 
   /**
@@ -164,11 +172,13 @@ export class Engine {
       // or the date moved a seasonal zone (a lake's ice, a river mouth's opening)
       const water: WaterLevel | null = waterNow(ctx, loc.regionId);
       const zones = zonesNow(ctx, loc.id, s).map((z) => z.id);
-      if (water !== this.water || zones.join() !== this.zones.join()) {
-        this.fishing?.reset();
-        this.build();
-        this.fitKey = '';
-      }
+      this.changed = water !== this.water || zones.join() !== this.zones.join();
+    }
+    // Only with the line in: a rebuild ends a cast or a fight halfway through.
+    if (this.changed && (!this.fishing || this.fishing.phase === 'idle')) {
+      this.fishing?.reset();
+      this.build();
+      this.fitKey = '';
     }
     const L = this.light;
 
@@ -184,7 +194,7 @@ export class Engine {
       g.fillStyle = css(L.tint);
       g.fillRect(0, 0, W, H);
       g.restore();
-    } else paintPlaceholder({ g, W, H, t: this.t, L, moon: this.moon }, loc.scene);
+    } else (this.parts.paint ?? paintPlaceholder)({ g, W, H, t: this.t, L, moon: this.moon }, loc.scene);
 
     if (this.fishing) {
       if (!this.paused) this.fishing.update(dt, W, H);

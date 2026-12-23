@@ -9,8 +9,11 @@ export type G = CanvasRenderingContext2D;
 
 export type FishPhase = 'idle' | 'aiming' | 'flying' | 'waiting' | 'bite' | 'fight' | 'retrieve' | 'landing' | 'reelin' | 'reveal';
 
+/** What a scene needs of the game's store: something to read and run reducers on. A toy hands in its own, which saves nothing. */
+export type SceneStore = Pick<Store, 'state' | 'content' | 'ctx' | 'act' | 'run' | 'subscribe'>;
+
 export interface FishingHost {
-  store: Store;
+  store: SceneStore;
   audio: GameAudio;
   onPhase(phase: FishPhase): void;
   showReveal(reveal: Reveal): void;

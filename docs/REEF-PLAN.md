@@ -53,7 +53,7 @@ Every signature so far changes where and when you fish, not what your thumb does
 
 I modelled a year of Cooktown's tides from the published figures. It is a rough model, but it changed the design:
 
-1. **A tide has to mean "low for today", not a fixed depth.** The big tides here always turn at about the same clock hours. Someone who only plays at one hour could wait more than six months to see the flat fully dry. Measured against its own day, low tide comes round within two weeks at any hour, and the others within about four weeks at the worst hour.
+1. **A tide has to mean "low for today", not a fixed depth.** The big tides here always turn at about the same clock hours. Someone who only plays at one hour could wait more than six months to see the flat fully dry. Measured against its own day, low tide comes round within two weeks at any hour, and the others within about four weeks at the worst hour. (Measured since on the real tide, decisions entry 143: about two weeks for each state at a typical hour, but 45 to 102 days at the worst.)
 2. **Nothing may need one particular tide.** Every place has somewhere to cast at every state of the water. Tides make a time better, as with the legends.
 3. **You will find a different tide more than you will watch one move.** The water moves about 18 cm in a typical hour. So the map should say what the tide is doing before you travel, such as "High at 2:40, falling after."
 

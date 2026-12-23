@@ -3,6 +3,7 @@ import preact from '@preact/preset-vite';
 import { createHash } from 'node:crypto';
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pkg from './package.json' with { type: 'json' };
 import { stripResearch } from './src/content/research';
 
@@ -73,7 +74,17 @@ export default defineConfig({
   base: './',
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [preact(), leanContent(), serviceWorker()],
-  build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 900,
+    // The game, and the tide trial beside it (decisions entry 143).
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        tide: fileURLToPath(new URL('./tide.html', import.meta.url)),
+      },
+    },
+  },
   server: { host: true, port: 5183 },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 } as never);

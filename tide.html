@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c4f6e" />
+    <meta name="robots" content="noindex" />
+    <title>Tide trial · Castaway Angler</title>
+    <!-- A trial beside the game (decisions entry 143). It keeps nothing and never touches the game's save. -->
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #163a4d; color: #fff; overscroll-behavior: none; }
+      body { font: 15px ui-rounded, system-ui, -apple-system, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+      button { font: inherit; color: inherit; border: 0; }
+      #flat { position: fixed; inset: 0; width: 100vw; height: 100%; touch-action: none; display: block; }
+      #top { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 12px; right: 12px; text-align: center; pointer-events: none; transition: opacity 0.25s; }
+      #top .in { display: inline-block; max-width: 340px; background: rgba(10, 28, 40, 0.58); border-radius: 16px; padding: 8px 16px 9px; }
+      #when { font-size: 13px; font-weight: 600; opacity: 0.8; font-variant-numeric: tabular-nums; }
+      #water { font-size: 16px; font-weight: 650; line-height: 1.3; margin-top: 1px; text-wrap: balance; }
+      #time { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 10px); display: grid; grid-template-columns: 1fr 1fr; gap: 7px; transition: opacity 0.25s; }
+      #time button { min-height: 44px; border-radius: 13px; padding: 6px 8px; background: rgba(10, 28, 40, 0.66); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+      #time button:active { background: rgba(240, 248, 248, 0.9); color: #12303f; }
+      #time button:disabled { opacity: 0.45; }
+      body.out #time, body.out #top { opacity: 0; pointer-events: none; }
+      #says { position: fixed; left: 16px; right: 16px; top: 24%; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+      #says div { max-width: 300px; background: rgba(10, 28, 40, 0.82); border-radius: 14px; padding: 9px 14px; font-weight: 600; line-height: 1.3; text-align: center; }
+      #says div.gone { opacity: 0; transition: opacity 0.4s; }
+      .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 22px; background: rgba(8, 24, 34, 0.5); }
+      .over[hidden] { display: none; }
+      .card { width: 100%; max-width: 330px; box-sizing: border-box; background: #f6f0e2; color: #23313a; border-radius: 20px; padding: 20px; box-shadow: 0 12px 44px rgba(0, 0, 0, 0.35); }
+      .card p { margin: 0 0 12px; font-size: 16px; line-height: 1.42; }
+      .card button { display: block; width: 100%; min-height: 48px; border-radius: 14px; background: #1f6f86; color: #fff; font-weight: 700; font-size: 16px; }
+      .card .build { margin: 12px 0 0; font-size: 12px; opacity: 0.55; text-align: center; }
+      #catch .card { text-align: center; }
+      #catch img { display: block; width: 100%; height: 150px; object-fit: contain; margin-bottom: 8px; }
+      #catch h2 { margin: 0; font-size: 21px; }
+      #catch p { margin: 2px 0 16px; opacity: 0.75; }
+    </style>
+  </head>
+  <body>
+    <canvas id="flat"></canvas>
+    <div id="top"><div class="in"><div id="when"></div><div id="water"></div></div></div>
+    <div id="says" role="status"></div>
+    <div id="time">
+      <button id="hour">One hour on</button>
+      <button id="tide"></button>
+      <button id="tomorrow">Same time tomorrow</button>
+      <button id="now">Back to now</button>
+    </div>
+    <div id="catch" class="over" hidden>
+      <div class="card"><img id="pic" alt="" /><h2 id="name"></h2><p id="size"></p><button id="free">Let it go</button></div>
+    </div>
+    <div id="hello" class="over">
+      <div class="card">
+        <p>This is a coral reef in Australia, at the time it is there now. The sea comes up over it and drains away again, about twice a day.</p>
+        <p>Cast the way you do in the game. When the coral is bare, tap what you see in the pools.</p>
+        <p>The buttons at the bottom move the clock, so you can see the reef with more water or less.</p>
+        <button id="go">Start</button>
+        <p class="build" id="build"></p>
+      </div>
+    </div>
+    <script type="module" src="/src/toys/tide/main.ts"></script>
+  </body>
+</html>

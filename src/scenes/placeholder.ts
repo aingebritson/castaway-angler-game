@@ -41,7 +41,8 @@ export function paintPlaceholder(p: P, scene: Location['scene']): void {
   g.restore();
 }
 
-function sky(p: P, horizon: number): void {
+/** The sky for the hour, down to the horizon. */
+export function sky(p: P, horizon: number): void {
   const { g, W, H, L, t } = p;
   const hy = horizon * H;
   const grad = g.createLinearGradient(0, 0, 0, hy);

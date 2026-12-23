@@ -40,6 +40,11 @@
 2. **[2026-12-09] macOS `sed` has no `\b` and its `-i` needs an argument**
    Do instead: use `perl -pi -e` for word-boundary edits across files, or a short Python script that asserts each match is unique.
 
+3. **[2026-12-22] `npm run golden` plays its six scenes one after another**
+   Do instead: when it is run often, play each scene in its own process at the same time and join the prints in the same order.
+4. **[2026-12-22] Maritime Safety Queensland's web pages refuse automated reading, but its tide PDFs download**
+   Do instead: fetch the PDF by its direct address (linked in decisions entry 143), and read its text with PDFKit through `osascript`. Its columns come out in mixed order, so check each day against the book's hourly heights.
+
 ## Domain Behavior Guardrails
 1. **[2026-12-20] Anything that differs per build (a date, a commit) in bundled code changes the service worker on every push**
    Do instead: the SW's cache name hashes the built file names, so a per-build value makes every phone download the whole game again. Stamp versions from the source (a date set by hand) or a chunk's own hash (`import.meta.url`), and check by building twice around a docs-only change and comparing `dist/sw.js`.

@@ -14,6 +14,7 @@ How the code fits together, as of 9 December 2026 (four regions built, v1 in pla
 | UI | `src/ui/` | everything above | Preact panels and cards over the canvas |
 | Platform | `src/platform/` | — | The only code that touches browser APIs: storage, clock, audio, assets, install |
 | Dev | `src/dev/` | — | The console harness `T`, loaded only by the dev server |
+| Toys | `src/toys/` | `sim/`, `content/`, `scenes/`, the reducers in `state/`, and `platform/` but for its storage | Trial pages beside the game, linked from nowhere in it (decisions entry 143). Never `state/store.ts`, `platform/storage.ts` or `ui/`: a toy shares the game's origin, so it makes no `Store` and touches neither IndexedDB nor localStorage. `tests/tide-trial.test.ts` walks the page's imports to hold it to that. Its entry touches the DOM, as `main.tsx` does |
 
 `sim/`, `state/` and `content/` run in Node too, which is how the tests, `npm run sim` and `npm run pace` play the game without a browser.
 
@@ -97,6 +98,7 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 | `legends.ts` | Which signs can show and how often |
 | `runs.ts` | Alaska's salmon runs: a curve over the real calendar, drawn per year |
 | `water.ts` | The flood pulse: the river's level by month, and which zones and paintings go with it; `castBands`, each castable zone's band of cast distance as the scene reads it |
+| `tide.ts` | The tide from epoch ms and a place's figures: height, the last and next high and low, and the state read against them (`tideReader`); how long a player at one hour waits for each state (`longestWaits`, behind `scripts/tide-waits.ts`). Only the tide trial uses it so far |
 | `time.ts` | Local time, sun phases and the moon from epoch ms and a time zone |
 | `world.ts` | Things that run on timestamps: regrowth, traps, crafting checks (the rack's timing is in `state/camp.ts`) |
 | `simulate.ts` | The balance simulator behind `npm run sim` and the sim tests; what a zone's junk is worth an hour (`junkValue`, an expectation that draws no dice) |
@@ -113,11 +115,12 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 
 ## 8. Scenes and UI
 
-- `scenes/engine.ts`: the canvas, the loop, light for the hour, fitting the art to the screen (`fit.ts`), rebuilding the fishing interaction when the water or the season changes the zones.
+- `scenes/engine.ts`: the canvas, the loop, light for the hour, fitting the art to the screen (`fit.ts`), rebuilding the fishing interaction when the water or the season changes the zones. A change that comes while the line is out waits until it is in (entry 143). It needs only part of the store (`SceneStore`), and a trial page can give it its own fishing class and painter (`EngineParts`); the game gives it neither.
 - `scenes/fishing/`: the fishing interaction. `scene.ts` is the `Fishing` class: its state, the screen's geometry, the touch, and the line from the cast to the landing (casting, waiting, nibbles and the bite, the fight, lure retrieves, landing and losing), the duel and the companion's lines. Its other parts are functions of the scene: `swimmers.ts` (fish to sight-cast to, animals passing), `events.ts` (water events, a legend's signs, his follow and his take) and `draw.ts` (everything on the canvas). `types.ts` holds what they share. No other module writes the scene's state. The scene's logic runs in Node: `tests/fishing-scene.test.ts` drives it by touch, and `npm run golden` fingerprints its play and drawing for changes that should change neither.
 - `scenes/silhouettes.ts`: creature shapes drawn in code, used for swimmers on the water and as placeholders.
 - `scenes/placeholder.ts`: what a place looks like until its painting loads: the sky for the hour, the scene's water polygon as water, plain ground. The same for every place. `light.ts` shades it and the paintings for the time of day.
 - `ui/App.tsx`: the screen: the canvas, hotspots, the top bar, the nav, and the queue of cards. `panels.tsx` (bag, rig, craft, camp, map, settings, debug), `port.tsx` (market, shops, board, people, museum), `guide.tsx` (field guide, journal, "What do I know?"), `cards.tsx` (reveal, haul, page, lesson, scene, thought, ending), `coach.tsx` (the opening walkthrough), `bits.tsx` (shared pieces), `hooks.ts` (`useGame`, `useGameState`, `useTick`), `reading.ts` (how long a toast stays up).
+- `toys/tide/`: the tide trial at `tide.html` (decisions entry 143), a second page in the build. `trial.ts` holds the flat's content, its store in memory and the clock the buttons move; `flat.ts` is the ground (what is wet, where a cast can land, the creatures); `fishing.ts` is the game's `Fishing` with those limits; `draw.ts` paints it; `main.ts` is the page's entry. In dev, `tideStep(seconds)` in the console plays it in a hidden browser pane.
 
 ## 9. Known weak spots
 

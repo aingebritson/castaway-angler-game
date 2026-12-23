@@ -6,6 +6,20 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ## To explore
 
+### Tide trial
+A page outside the game, `tide.html` (decisions entry 143). Play it over a few days, at whatever hour suits. The buttons at the bottom move the clock. Questions for Andy:
+
+- Could you tell what the water was doing without reading it?
+- Did the flat feel like a different place at low and high?
+- Did you want to come back at another tide?
+- Did it ever feel like homework?
+
+The verdict:
+
+- *Yes*: the reef is built on it.
+- *Almost*: one more round.
+- *No*: the page comes off and the signature is rethought.
+
 ### Art
 - **Moving sighting silhouettes look janky.** The dolphin is the worst. Underwater sightings are less bad but still not great. Turns and the dolphin's roll are now smoothed (decision 87). Look again in play; if they still jar, the next step is painted art for the moving shapes, or showing only a splash or wake for dolphins.
 

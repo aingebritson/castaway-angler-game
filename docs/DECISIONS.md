@@ -38,7 +38,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1251,6 +1251,48 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **The closures are real.** Barramundi can't be fished for from November to January, and reef fish close for five days around the new moon in October and in November. A new arrival in any month must still find a full region.
     - **Left out:** weather, and trolling as a new skill.
     - **The writing waits** until Andy has played some of Alaska. Research and the tide trial do not.
+
+143. **A tide trial tests the reef's signature before the region is built on it** (22 December 2026). Entry 142 settled real tides as the signature, to be tried on one rough place first. The question for Andy is whether the tide makes him want to come back and see the place at another state of the water, or feels like homework. The answer comes from a page outside the game, `tide.html`, linked from nowhere in it. His notes go under "Tide trial" in `docs/PLAYTEST-NOTES.md`.
+    - **What each verdict leads to.** *Yes*: the reef is built on it, and `src/sim/tide.ts` carries over. *Almost*: one more round on this page. *No*: the page comes off the site and the signature is rethought.
+    - **The page.** One coral flat at Cooktown, on the real clock there. Casting, the bite and the fight are the game's own. The scenery is drawn in code, and the fish are Caribbean ones already in the game, standing in for the reef's.
+
+      | Water | What it looks like | How it fishes |
+      | --- | --- | --- |
+      | Low | Bare coral, five pools, a strip of sea past the rim | Small fish in the pools, quick to bite. Bigger ones past the rim. Creatures in the pools to tap: five of seven at each low |
+      | Rising | A white edge of water creeping in | Big fish follow the edge up, slow to bite and nearly always a fight. A nurse shark or a ray may pass |
+      | High | Water over everything | A mix of fish all over, quick to bite. A turtle may pass |
+      | Falling | Streams off the coral, white water through a gap in the rim | The best of it: big fish wait outside the gap. Slower, smaller fish on what is left of the flat |
+
+      A cast aimed at dry ground goes to the nearest water, so there is always somewhere to cast.
+    - **The buttons** move the clock one hour, to the next high or low, to the same time tomorrow, or back to now, and only with the line in. One line says what the water is doing, such as "Going out. Low at 3:50 pm, rising after." The words "neap", "spring", "ebb" and "flood" appear nowhere, and a test holds the line to its eight forms.
+    - **The tide model** is `src/sim/tide.ts`, pure, made to carry into the real build. Seven waves about a mean level, fitted to the 8,688 hourly heights for Cooktown in [Maritime Safety Queensland's 2026 tide book](https://www.msq.qld.gov.au/_/media/tmronline/msqinternet/msqfiles/home/tides/2026-bluebook/bluebook-2026-cairns---cooktown.pdf).
+      - Against those heights it is typically 8 cm out, and 27 cm at worst. Fitted on some months and checked on the others, it is as good.
+      - Against 1,369 published highs and lows, the time is typically 7 minutes out, and within 22 minutes nine times in ten.
+      - Against Cairns' six published king tides of January and February 2026, moved to Cooktown, it is within 10 minutes and 11 cm.
+      - **Corrected from the brief:** Cooktown's high water comes 9 to 19 minutes before Cairns', not 2. The heights are 0.92 of Cairns', as the brief had them. The waves do not all peak together, as the brief's rough model assumed: that model was typically 22 minutes and 35 cm out.
+      - The moon's 18.6-year swing changes the waves slowly, so the figures want a refit every few years.
+    - **A state is read against the tide's own high and low,** never a fixed depth: low is the bottom 15% of the way between them, high the top 15%, and rising and falling what is between.
+    - **The longest waits** (`npx tsx scripts/tide-waits.ts`). Someone plays one hour a day, always the same hour, all through 2027. The figure is the most days they go without at least 15 minutes of a state. "Typical" is the middle one of the 24 start hours.
+
+      | | Low | Rising | High | Falling |
+      | --- | --- | --- | --- | --- |
+      | The real tide: typical hour | 15 | 16 | 16 | 15 |
+      | The real tide: worst hour | 73 (8 pm) | 102 (10 pm) | 45 (2 am) | 45 (5 pm) |
+      | Only its twice-a-day part: typical, worst | 14, 29 | 14, 29 | 14, 29 | 14, 29 |
+      | Fixed depths, dry below 0.75 m and covered above 2.45 m: typical | 192 | 13 | 192 | 13 |
+
+      - The hours are Cooktown's. With the real tide 2, 4, 1 and 1 of the 24 start hours wait more than a month. In 2028 the worst are 45, 74, 74 and 45 days.
+      - The plan's rough figures (14 days for low, 29 for the rest) match the twice-a-day part alone. The real tide also has a once-a-day part, which holds the water in one state at some hours for weeks.
+      - With fixed depths, some hours never see the flat dry in the whole year.
+    - **Left for the real build: which tide to use.** The trial runs on the real one. The twice-a-day part alone caps every wait at about a month, but its highs and lows are typically 26 minutes from the real ones, and one in ten is more than 68. The real tide can be checked against a tide table, and the long waits fall on a few hours only. Nothing may need one particular tide either way (entry 142).
+    - **A change of water waits for the line,** in the shared engine. `Engine` rebuilt the fishing whenever a place's zones changed, which with tides would end a fight halfway through. Now it holds the change until the scene is idle, through the fight and the catch card. The game gains the same: a fight across the turn of a month on the Rio Negro is no longer cut off. `npm run golden` is identical.
+    - **What the engine gained for the page.** `Engine` takes the parts of the store it uses (`SceneStore`), and optionally its own fishing class and painter (`EngineParts`). The game passes neither. `sky` is exported from `placeholder.ts`.
+    - **Hard limits kept.**
+      - The page makes no `Store` and touches neither IndexedDB nor localStorage. Its state is made in memory and is gone when it closes. A test walks every module the page loads and fails if one is `state/store.ts`, `platform/storage.ts` or in `ui/`, or names browser storage. In the browser, with a save in place, a session of fishing at all four waters made no storage calls and left the save byte for byte the same.
+      - The layer rule is looser than the fly toy's (entry 136), which kept out of `src/state/` altogether. The fishing scene itself runs on the state layer's reducers, so a page that reuses it has to load them.
+      - `content/` is unchanged. The flat, its fish and its rod are built in memory in `src/toys/tide/trial.ts`.
+      - As with the fly toy, the version and date on the opening card are set by hand, so the service worker changes only when code does. It precaches the page's script (25 kB) with the game.
+    - Tests: `tide.test.ts` (10: the model against the published figures, the order of the states, every state every day, the waits), `engine.test.ts` (3: a change waits for a bait and for a fight, and happens at once with the line in) and `tide-trial.test.ts` (17: every cast lands in water, fish landed near and far at each water by a thumb with a person's timing, the turn during a fight, the buttons, the words, the save). With the old engine rule put back, two of the three engine tests fail.
 
 ## Schema additions (spec section 11)
 
