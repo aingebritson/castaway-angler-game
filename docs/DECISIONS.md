@@ -35,10 +35,11 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
 | 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
 | 140 | 142 | The reef's signature is settled: real tides |
+| 142 | 144 | The theme's words, the turtle's promise, the reader, the wharf's thief and the crocodile; the tides are tried and stay |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1294,6 +1295,17 @@ The six notes from Andy's v1 replay that needed no design call from him.
       - As with the fly toy, the version and date on the opening card are set by hand, so the service worker changes only when code does. It precaches the page's script (25 kB) with the game.
     - Tests: `tide.test.ts` (10: the model against the published figures, the order of the states, every state every day, the waits), `engine.test.ts` (3: a change waits for a bait and for a fight, and happens at once with the line in) and `tide-trial.test.ts` (17: every cast lands in water, fish landed near and far at each water by a thumb with a person's timing, the turn during a fight, the buttons, the words, the save). With the old engine rule put back, two of the three engine tests fail.
 
+144. **Yes to the tides, and five of the research's six calls** (Andy, 25 December 2026). Nothing is built into the game yet.
+    - **The tide trial's verdict: yes.** "tides seem cool, im into the mechanic. i would definitely want to come back, casting a fighting are fine." The reef is built on real tides, and `src/sim/tide.ts` carries over (entry 143). The questions that sat under "Tide trial" in `docs/PLAYTEST-NOTES.md` are answered and gone from there. Which tide to use, the real one or the simpler one with shorter waits, is still open.
+    - **The theme** was "what you leave alone" and is now "what isn't yours to take without asking". People there take turtles lawfully, under their own rules. The wrong in 1770 was taking without asking and refusing to share.
+    - **Tobias's letter promises a turtle, not a nest.** They come ashore only from about October to April, so the scene has two true versions: on the sand in the season, and in the water beside the cay the rest of the year.
+    - **The reef on the line and the closed cay get invented names,** and the game does not say whose country they are. The ranger says once that the next stretch is someone else's.
+    - **The wharf's thief is a giant Queensland groper.** She takes hooked fish and can never be fished for.
+    - **The crocodile is only ever seen.** It is not a taker, as the plan first had it, and never a joke.
+    - **No reader.** The research advised finding a Guugu Yimithirr reader before the writing. Andy: "that seems unnecessary for this little game mostly made for me". The rest of entry 142 on the ranger stands: her work, public sources, no ceremony, no invented words or customs.
+    - **Facts corrected in the plan from the dossier:** the marlin club stopped killing in 2005, not 2006; the 64,000 turtles were in the water at one time, not a season's count; herring at the wharf, not sardines; closed seasons for black jewfish and Spanish mackerel; the outer strips where trolling is banned from January to August.
+    - **Tide pooling is Andy's idea and is not decided.** The proposal is in `docs/REEF-PLAN.md`, section 4.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1335,4 +1347,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The wreck and the bell (entry 139): `Region.exhibits` (`item`, `when`, `about`), something on show in the region's museum wing beside its jars. No save fields.
 - The fly prototype's verdict (entry 140): no new content fields. Removed: `balance.fly` and `FlyTuning`.
 - The guide's place and the wreck's dot (entry 141): no new content fields and no save fields.
+- The tide trial's verdict (entry 144): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

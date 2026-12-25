@@ -691,7 +691,7 @@ Rules in force on 22 December 2026. **None of the recreational rules here change
 
 ## Open questions
 
-Each with a recommendation. The first six are calls for Andy.
+Each with a recommendation. The first six are calls for Andy, all answered on 25 December 2026: yes to every one but the fourth, so there will be no reader (`docs/DECISIONS.md` entry 144). The plan's wording (13) is fixed.
 
 1. **The turtle and the theme.** Turtles are lawful food here. *Recommend:* "what you leave alone" becomes "what isn't yours to take without asking". The ranger can care for turtles and come from people who eat them, and see no contradiction.
 2. **A turtle for every month.** *Recommend:* two true scenes. From October to March she may come ashore. Otherwise she is asleep under a ledge by the cay. The letter's promise should be "a turtle", not "a nest".

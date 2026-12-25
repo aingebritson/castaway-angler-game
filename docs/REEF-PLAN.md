@@ -1,8 +1,8 @@
 # Castaway Angler: plan for region 4, the Great Barrier Reef
 
-22 December 2026 · a draft for Andy
+22 December 2026, updated 25 December 2026 · a draft for Andy
 
-Nothing here is built. Andy agreed all six calls in section 3 on 22 December 2026, and added a fifth person, the rival in 3.5 (decisions entry 142). The facts come mostly from search summaries, because the Queensland and Reef Authority sites refuse automated reading. The research dossier (step 2) has to check every one before it reaches content.
+Nothing here is built into the game. Andy agreed all six calls in section 3 on 22 December 2026, and added a fifth person, the rival in 3.5 (decisions entry 142). On 25 December Andy played the trial, said yes to the tides, and settled the calls the research raised (entry 144). This plan is corrected to match the research dossier (`research/great-barrier-reef/dossier.md`). Where the two differ on a fact, the dossier is right. Tide pooling, in section 4, is proposed and not agreed yet.
 
 ## 1. Where things stand
 
@@ -38,7 +38,7 @@ Each recommendation below is now the plan.
 
 A tide of 1.7 m is enough: it is the difference between wading a coral flat and floating a boat over it.
 
-**What happened at Cooktown.** In 1770 Cook's ship struck the reef and was repaired in the river there. His crew took turtles from Guugu Yimithirr waters and would not share them. It came to fire and a musket shot, and then an elder came forward and made peace. The raft man's ship was a turtling schooner that struck a reef and never got off. The place already holds this game's story.
+**What happened at Cooktown.** In 1770 Cook's ship struck the reef and was repaired in the river there. His crew took turtles from Guugu Yimithirr waters and would not share them. It came to fire and a musket shot, and then an elder came forward and made peace. The wrong was taking without asking and refusing to share, not eating turtle: people there take turtles lawfully today, under their own rules. The raft man's ship was a turtling schooner that struck a reef and never got off. The place already holds this game's story.
 
 ### 3.2 The signature: real tides
 
@@ -57,17 +57,21 @@ I modelled a year of Cooktown's tides from the published figures. It is a rough 
 2. **Nothing may need one particular tide.** Every place has somewhere to cast at every state of the water. Tides make a time better, as with the legends.
 3. **You will find a different tide more than you will watch one move.** The water moves about 18 cm in a typical hour. So the map should say what the tide is doing before you travel, such as "High at 2:40, falling after."
 
+**Tried, and it works.** Andy on the tide trial, 25 December 2026: "tides seem cool, im into the mechanic. i would definitely want to come back, casting a fighting are fine." The region is built on it (entry 144).
+
 **Beside it: the green line.** About a third of the marine park is closed to fishing. One spot sits on that line, and one lies inside it, where you leave the rod in the boat and only look and sketch.
 
 The other candidates were the offshore big game as the lead, which is only good from about September to December, and weather, which I would leave out.
 
 ### 3.3 The theme, and the first line of the castaway's own list
 
-**Recommended theme: what you leave alone.** The green line, the fish that must go back, the closed seasons, and the turtles all argue it. The people disagree about it, and none of them is a fool.
+**The theme: what isn't yours to take without asking.** It was "what you leave alone" until the research. Turtles are lawful food for people there, so the ranger can look after them and come from people who eat them, and see no contradiction. The green line, the fish that must go back, the closed seasons and 1770 all argue it. The people disagree about it, and none of them is a fool.
 
-**Recommended first line: the turtles.** The green turtle was one of the animals you could see on the island and never catch. The raft man went to sea to take turtles, and the story has never said what he thought about it. After the Hatch Cover, a letter from Tobias tells the castaway something his father once said. It leads to the largest green turtle rookery in the world, at the top of this reef: up to about 64,000 females in a season, on an island closed to the public.
+**Recommended first line: the turtles.** The green turtle was one of the animals you could see on the island and never catch. The raft man went to sea to take turtles, and the story has never said what he thought about it. After the Hatch Cover, a letter from Tobias tells the castaway something his father once said. It leads to the largest green turtle rookery in the world, at the top of this reef: about 64,000 were counted waiting in the water off it at one time in December 2019, and the island is closed to the public.
 
-So the castaway crosses the world for a place they may not go. What they get instead is one turtle, on a small cay, on her own. The first line of their own list is something to be seen and left alone. Later lines can be fish.
+So the castaway crosses the world for a place they may not go. What they get instead is one turtle, at a small cay, on her own. The first line of their own list is something to be seen and not taken. Later lines can be fish.
+
+**The letter promises a turtle, not a nest.** They come ashore only from about October to April, and they are in the water all year. So the scene has two true versions: on the sand in the season, and asleep under a ledge beside the cay the rest of the year.
 
 | Other first lines | How it works |
 | --- | --- |
@@ -78,7 +82,7 @@ So the castaway crosses the world for a place they may not go. What they get ins
 
 **Recommended: a giant trevally called the Boundary Rider.** On a cattle station, the boundary rider is the person who rides the fences. This fish lives inside the green line. You can see him there from the first week, close and unhurried, and you can't cast to him. He crosses to hunt, best on the big tides.
 
-Every legend so far has been a rumour you slowly prove. This one you can look at any day, and the question is when he will come out. He suits the biology too: in one tracking study of 20 giant trevally, nearly 99% of detections were at the reef where each was caught.
+Every legend so far has been a rumour you slowly prove. This one you can look at any day, and the question is when he will come out. He suits the biology too: in one tracking study of 20 giant trevally, nearly 99% of detections were at the reef where each was caught. No study has watched one cross a zone boundary, so the game says that part is a guess.
 
 | Other candidates | For | Against |
 | --- | --- | --- |
@@ -104,15 +108,17 @@ Five roles the game has not used, which is the most a region may have.
 
 **Agreed: the ranger is Guugu Yimithirr.** On the river, Prado has Baré roots, written lightly from sources. In Alaska you chose no Kenaitze character. Here the theme and the town's own history are about a stranger taking from someone else's water, so leaving them out would show.
 
-She is written through her work, as Prado is. No ceremony, no invented words or customs, and the 1770 story told as the public record tells it. The limit is real: we would be working from sources, not from anyone in that community. If the game ever goes much wider than you, it should have a reader who is.
+She is written through her work, as Prado is. No ceremony, no invented words or customs, and the 1770 story told as the public record tells it. The limit is real: we would be working from sources, not from anyone in that community. The research suggested finding a Guugu Yimithirr reader before the writing starts. Andy decided against it, as unnecessary for a small game made mostly for one person (entry 144). So the writing stays inside what the public sources say.
+
+**The reef on the line and the closed cay get invented names, and the game does not say whose country they are.** The real places they come from belong to other peoples than hers. She says once that the next stretch of water is someone else's.
 
 #### The rival
 
-Rich clients have been talked about since the Cayes, and Joelma sells to them, but none has ever walked in. He is the first. He fits here because the theme is what you leave alone, and he can't leave anything alone.
+Rich clients have been talked about since the Cayes, and Joelma sells to them, but none has ever walked in. He is the first. He fits here because the theme is what isn't yours to take without asking, and he has never asked.
 
 **Who he is.** He came for one marlin season, saw the Boundary Rider, and has not gone home since. So he is there in every month. He has a big boat, a paid crew and the best of everything. He is rude, generous with money, funny now and then, and good at fishing. A rival who can't fish is no fun to beat.
 
-**He is not what sport fishing is.** The real marlin tournament at Lizard Island has only tagged and released since 2006. He still wants to hang one up and be photographed beside it, so his own sport has moved on without him. That argument is a real one there.
+**He is not what sport fishing is.** The real marlin club at Lizard Island stopped killing them in 2005. He still wants to hang one up and be photographed beside it, so his own sport has moved on without him. The argument running there now is about crews touching the rod, which is the secret behind his last line below.
 
 **How you compete.** The pub has a blackboard for the biggest of each fish, and his name is on every line. You take the lines off him one at a time.
 
@@ -132,11 +138,13 @@ Rich clients have been talked about since the Cayes, and Joelma sells to them, b
 | When | What is true there |
 | --- | --- |
 | October to March | Green turtles nest, most of all from late December to early January |
-| 1 November to 31 January | Barramundi are closed, even for catch and release |
+| 1 November to 31 January | Barramundi are closed, even for catch and release. So are black jewfish |
 | October to December | Coral spawns on a few nights after a full moon |
-| About September to December | The giant black marlin |
+| About September to December | The giant black marlin. From January to August, trolling is banned in strips along the outside of the outer reefs, so the outer edge sits clear of them |
 | Five days around the new moon, in October and in November | Reef fish are closed |
-| August and September | Spanish mackerel off the wharf |
+| August and September | Spanish mackerel off the wharf. They close twice for three weeks each spring, on dates that move |
+| April and May | The thinnest months for fish |
+| April to September | The biggest low tides fall mostly in daylight. From October to March they fall mostly after dark |
 
 **Recommended: keep the closures real.** Reg can't be fished for in a closed month, but you can see her under the wharf, and people talk about it. Outside the reef fish closures, ten days a year, the legend, the wharf, the reef and the flat have to be full in every month. You could well arrive in the wet season, with barramundi shut and the marlin gone, so that is the version to design first.
 
@@ -144,26 +152,68 @@ Rich clients have been talked about since the Cayes, and Joelma sells to them, b
 
 | Spot | What it is | What the tide does |
 | --- | --- | --- |
-| The town wharf (arrival) | Sardines round the piles, and what hunts them. Reg | The run under the piles turns round |
-| The river mouth and creek | Barramundi, mangrove jack, mud crabs, a crocodile | Drains to bends, floods into the roots |
+| The town wharf (arrival) | Herring round the piles, and what hunts them. Reg, and the groper | The run under the piles turns round |
+| The river mouth and creek | Barramundi, mangrove jack, mud crabs, a crocodile to look at | Drains to bends, floods into the roots |
 | The coral flat | Tuskfish, queenfish, trevally, and pools to pick over | The biggest change of any place |
 | The reef on the line | Coral trout, emperors, the Boundary Rider | Decides which side of the line the bait is on |
 | The outer edge | Marlin, dogtooth tuna, mackerel | Little |
 | The closed cay | Look only: potato cod, Maori wrasse, turtles | Turtles come up on the high |
 
-- **Takers:** sharks, which are a real and heavy problem on hooked fish there. A crocodile in the creek, for which there are Queensland reports.
-- **Water events to source:** birds over bait, sardines at the wharf, fish following the water onto the flat, the coral spawning.
+- **Takers:** sharks, which are a real and heavy problem on hooked fish there. At the wharf, a giant Queensland groper, known to everyone, who steals your catch and can never be fished for.
+- **The crocodile is only ever seen.** It takes nothing off your line, and it is never a joke. One killed a person just south of Cooktown in August 2024.
+- **Water events to source:** birds over bait, herring at the wharf, fish following the water onto the flat, the coral spawning.
 - **Seen only:** crocodile, dugong, manta ray. The green turtle is already in the guide from the island.
 - **Gear:** no rod above the big-game rod. New lures, a tide book, a boat for the inshore spots and one for the outer edge.
+
+### Tide pooling (proposed 25 December 2026, not agreed yet)
+
+Andy's idea, after the trial: "i wonder if you could work a whole tide pooling mechanic into it or if thats too crazy? if you see all the tide pool creatures the first time that could make it a little less fun, but having a more extensive tide pool creature list could give you reason to keep coming back".
+
+**It isn't too crazy.** It gives low water something of its own to do, and the game already has most of the parts: animals you only see, the torch, the guide. What is new is looking into a pool.
+
+**What you do.** Tap a pool and you crouch over it, and it fills the screen. Your shadow sends everything into hiding. Hold still, and over a few seconds things come out, the bold ones first and the shy ones last. Move along the pool and they duck back in. Tap one to draw it in your notebook. There is no clock and nothing to miss: whatever hides comes back out. The fly taught us not to hang the fun on a split second.
+
+**You only look.** Nothing is taken from a pool, and nothing is touched. It fits the theme and the place: Queensland's advice to reef walkers is to keep to the sand and off the coral and its animals. The dossier has three of these creatures down for gathering by hand (octopus, trochus, sea cucumber). They would become things to look at.
+
+**Why it lasts.** The notebook has 24 blanks, so you can see how many are left, and three or four creatures are out at each low. Who is out leans on four things:
+
+| What changes | What it does |
+| --- | --- |
+| Day or night | The sleepers come out after dark. Bring the torch |
+| How low the tide goes | The biggest lows uncover an outer pool by the edge |
+| Which pool | Sand, coral and deep pools each have their regulars |
+| Luck | A few are simply rare, or so well hidden that you look straight at them |
+
+**The rule that makes it fair: these make a creature likelier, and never lock it away.** I tried both on the real tide, with a made-up list of 24 and one visit a day. "Unseen" means a creature you haven't found yet comes up twice as often.
+
+| | Half the list | 19 of 24 | All 24 |
+| --- | --- | --- | --- |
+| Likelier, with unseen favoured: any hour | 17 days | about 6 weeks | about 4 months |
+| The same, three visits a day | 6 days | 2 weeks | 6 weeks |
+| The same, always about noon or 4 pm | 2 weeks | 6 weeks | under 5 months |
+| The same, always about 8 am or 8 pm | 7 weeks | 4 to 5 months | over a year |
+| Locked to night or to big lows: always at any of those four hours | | | never, in two years |
+
+The hours are Cooktown's. The odds are invented, so treat these as the shape of it and not a promise.
+
+**Where it sits.** The ranger asks you to keep the count, as real visitors do there for the Reef Authority's Eye on the Reef. Nothing in the story needs it, because some people would wait weeks for a low tide.
+
+**Who might be in it.** To be sourced or dropped, one by one: blue sea star, giant clam, sea cucumber, trochus, hermit crab, an anemone and its shrimp, Picasso triggerfish, epaulette shark, octopus, tiger cowrie, brittle star, mantis shrimp, sea hare, sea slug, flatworm, decorator crab, moray, cone snail, stonefish, blue-ringed octopus. The last three are dangerous, which is one more reason to look and not touch.
+
+**What it costs.** About 20 more paintings, since four were coming anyway, and one or two of a pool close up. That is the real price, on a region that already asks a lot of your art time. Painting six to a sheet and cutting them apart could make it four sittings, but nobody has tried that with our tools.
+
+**Try it first.** One more round on `tide.html`: crouching over a pool, holding still, a dozen creatures drawn in code and the notebook page. The question is whether looking is fun on a thumb, before anyone paints or sources 24 animals.
 
 **Left out unless you want them:** trolling as a new skill, and weather. Marlin would be fished with bait, using the controls you know.
 
 ### What the engine needs
 
 - **Tides:** a pure tide function with tests, and a tide condition for content. Places can already change zones and paintings by condition, so much of the rest exists.
-- **One trap:** when a place's zones change now, the fishing resets. That is harmless once a month. With tides, it could end a fight halfway through, so the change has to wait until the line is in.
+- **Done with the trial (entry 143):** the tide function and its tests, and a change of water that waits until the line is in.
 - **The green line:** a far edge the cast may not cross.
 - **A place with no fishing:** somewhere to look and sketch.
+- **Closed seasons:** one record by species and date. A named fish out of season is only made rarer now, so Reg could still bite in a closed month, and nothing handles closures whose dates move each year.
+- **The pools,** if agreed: the close look, and the rule for who is out.
 - **The blackboard:** a small screen in the pub. Errands can already ask for a fish over a set size, so little else is new.
 
 ## 5. The order of work
@@ -171,8 +221,9 @@ Rich clients have been talked about since the Cayes, and Joelma sells to them, b
 | # | Step | Your part |
 | --- | --- | --- |
 | 1 | The calls in section 3 ✔︎ | **Decide** |
-| 2 | Research dossier: place, species, tides, rules, the town and its history | Read the people section |
-| 3 | Tides in the engine, tried on one rough place | **Play with it.** Same idea as the fly toy: find out early whether it is any good |
+| 2 | Research dossier: place, species, tides, rules, the town and its history ✔︎ | Read the people section |
+| 3 | Tides in the engine, tried on one rough place ✔︎ | **Play with it.** Yes, 25 December 2026 |
+| 3b | Tide pooling, one more round on the same page, if agreed | **Play with it** |
 | 4 | Story brief and voice sheets, **after you have played some of Alaska** | **Review and change** |
 | 5 | Fishing design | Skim |
 | 6 | The rest of the engine | None |
@@ -181,21 +232,22 @@ Rich clients have been talked about since the Cayes, and Joelma sells to them, b
 | 9 | Art prompts | **Make the art** |
 | 10 | Playtest | **Play** |
 
-Steps 2 and 3 can run at the same time.
-
-**The art is the biggest ask of you.** Alaska took seven scenes and a map. The flat and the creek each need a low and a high painting, and the wharf may too, so expect eight or nine scenes and a map, plus the animals and portraits.
+**The art is the biggest ask of you.** Alaska took seven scenes and a map. The flat and the creek each need a low and a high painting, and the wharf may too, so expect eight or nine scenes and a map, plus the animals and portraits. Tide pooling would add about 20 small ones.
 
 ## 6. Risks
 
-- **Tides could become homework.** If you have to consult a table to have a good session, we got it wrong. Step 3 is there to find out before the region is built on it.
-- **The sources are awkward.** The best pages refuse automated reading, so the dossier may need you to save a few.
-- **The line itself needs checking.** I haven't confirmed a real reef where a green boundary runs across fishable ground, or that trevally cross one. If neither holds, it becomes a disclosed departure.
-- **Rules are moving.** A Queensland fishing amendment partly starts on 1 January 2027 and has to be read.
-- **Turtles near Cooktown.** They nest in the Lizard Island group, but I found nothing for the coast nearer town, or that proves they can be seen there all year.
-
+- **Tides could become homework.** One flat did not. A whole region of them still could, so nothing may need one particular tide.
+- **The sources are awkward.** The best pages refuse automated reading. The dossier lists the ones for you to save.
+- **January is thinly proven.** The wharf, river, flat and reef all have fish then, but no January report for the wharf could be read in full.
+- **The art could run away with us.** The region is the biggest ask yet, before any tide pools.
+- **Closed by the research:** the line (it is real, at Lizard Island and at Egret Reef), the rules changing on 1 January 2027 (nothing changes for a recreational fisher), and turtles (they are in the water there all year).
 - **The rival could sour the place.** One loud man is fun, and a scold or a cartoon is not. If beating him starts to feel like a chore, the blackboard shrinks and he stays as a character. He also makes five people, as many as the river and one more than Alaska, so there is more to write, review and paint.
 
 ## 7. Sources so far
+
+The dossier and `research/great-barrier-reef/sources.md` replace this list for everything but the pools.
+
+- **Tide pools:** [Queensland Parks on reef walking](https://parks.des.qld.gov.au/things-to-do/activities/snorkelling-diving/reef-walking), [Eye on the Reef](https://www.gbrmpa.gov.au/our-work/programs-and-projects/eye-on-the-reef/what-is-eye-on-the-reef), [epaulette sharks at Heron Island](https://sharksandrays.com/epaulette-shark). All from search summaries.
 
 - **Tides:** [Queensland tidal planes, 2025](https://www.msq.qld.gov.au/_/media/tmronline/msqinternet/msqfiles/home/tides/2025-semidiurnal-tidal-planes.pdf), read in full. [Cairns king tides](https://www.cairns.qld.gov.au/council/news-notices/news/media-releases/king-tides27). The model's timing rests on Cairns' published January high waters.
 - **1770:** [National Museum of Australia](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble), [Queensland Heritage Register](https://apps.des.qld.gov.au/heritage-register/detail/?id=650262).
