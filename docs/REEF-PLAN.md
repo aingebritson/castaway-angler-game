@@ -202,7 +202,7 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 
 **What it costs.** About 20 more paintings, since four were coming anyway, and one or two of a pool close up. That is the real price, on a region that already asks a lot of your art time. Painting six to a sheet and cutting them apart could make it four sittings, but nobody has tried that with our tools.
 
-**Try it first.** One more round on `tide.html`: crouching over a pool, holding still, a dozen creatures drawn in code and the notebook page. The question is whether looking is fun on a thumb, before anyone paints or sources 24 animals.
+**Try it first** (built, and waiting for Andy: decisions entry 145). One more round on `tide.html`: crouching over a pool, holding still, a dozen creatures drawn in code and the notebook page. The question is whether looking is fun on a thumb, before anyone paints or sources 24 animals.
 
 **Left out unless you want them:** trolling as a new skill, and weather. Marlin would be fished with bait, using the controls you know.
 

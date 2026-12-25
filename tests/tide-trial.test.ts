@@ -1,5 +1,5 @@
 /**
- * The tide trial (src/toys/tide/, decisions entry 143), played in Node on the game's own engine by a thumb with a
+ * The tide trial (src/toys/tide/, decisions entries 143 and 145), played in Node on the game's own engine by a thumb with a
  * person's timing: every water can be fished, a cast never lands on dry ground, a tide that turns waits for the line,
  * and nothing the page loads can reach the save.
  */
@@ -10,9 +10,10 @@ import { WATER, type WaterLevel } from '../src/content/schema';
 import { Engine } from '../src/scenes/engine';
 import { makeRng } from '../src/sim/rng';
 import { COOKTOWN_TIDE, tideReader } from '../src/sim/tide';
-import { POOLS, RIM, castTo, creatureAt, creaturesAt, dOf, fishTo, waterline, yOf } from '../src/toys/tide/flat';
+import { LOOK_IN, POOLS, RIM, castTo, dOf, fishTo, poolAt, waterline, yOf } from '../src/toys/tide/flat';
 import { type Look, flatFishing } from '../src/toys/tide/fishing';
-import { PLACE, Trial } from '../src/toys/tide/trial';
+import { POOL_IDS } from '../src/toys/tide/animals';
+import { PLACE, Trial, VERY_LOW } from '../src/toys/tide/trial';
 import { content } from './helpers';
 import { H, W, audio, cast, fishingOf, stage, thumb } from './stage';
 
@@ -104,15 +105,16 @@ describe('where there is water', () => {
     expect(dOf(yOf(0.37))).toBeCloseTo(0.37, 6);
   });
 
-  it('has something to look at in the pools at every low, and not always the same', () => {
-    const sets = new Set<string>();
-    for (let i = 0; i < 20; i++) {
-      const out = creaturesAt(Date.parse('2027-01-01T00:00:00Z') + i * 12.42 * 3600e3);
-      expect(out.length).toBeGreaterThanOrEqual(5);
-      for (const c of out) expect(creatureAt(out, c.x, c.y)?.id).toBe(c.id);
-      sets.add(out.map((c) => c.id).join());
+  it('finds a pool under a thumb, and the outer one only when it stands bare', () => {
+    for (const id of POOL_IDS) {
+      const { x, y, rx } = LOOK_IN[id];
+      expect(poolAt(x, y, POOL_IDS)).toBe(id);
+      // off the side of it, and a little above: a thumb covers what it is aimed at
+      expect(poolAt(x + rx, y, POOL_IDS)).toBe(id);
+      expect(poolAt(x, y - 0.018, POOL_IDS)).toBe(id);
     }
-    expect(sets.size).toBeGreaterThan(4);
+    expect(poolAt(LOOK_IN.outer.x, LOOK_IN.outer.y, POOL_IDS.slice(0, 3))).toBeNull();
+    for (const p of POOLS.slice(3)) expect(poolAt(p.x, p.y, POOL_IDS)).toBe('puddle');
   });
 });
 
@@ -156,14 +158,119 @@ describe('fishing the four waters', () => {
     expect(content.items['tide-rod']).toBeUndefined();
   });
 
-  it('looks at what is in a pool with a tap, and casts nothing', () => {
+  it('looks into a pool with a tap, even one that slides, and casts nothing', () => {
     const r = open(moment('low'));
-    const c = r.trial.creatures[0];
     const f = r.fishing();
-    f.pointerDown(c.x * W, c.y * H);
-    f.pointerUp(c.x * W, c.y * H);
-    expect(r.looks).toEqual([{ creature: c }]);
-    expect(f.phase).toBe('idle');
+    for (const [id, slide] of [['sand', 0], ['coral', 12], ['deep', 25]] as const) {
+      const { x, y } = LOOK_IN[id];
+      r.looks.length = 0;
+      f.pointerDown(x * W, y * H);
+      r.screen.run(0.25);
+      f.pointerMove(x * W + slide / 2, y * H + slide / 2);
+      f.pointerMove(x * W, y * H + slide);
+      f.pointerUp(x * W, y * H + slide);
+      expect(r.looks).toEqual([{ pool: id }]);
+      expect(f.phase).toBe('idle');
+    }
+    // A real cast over the same pool is still a cast.
+    cast(f, 60);
+    expect(f.phase).not.toBe('idle');
+  });
+});
+
+describe('the pools at low water', () => {
+  /** A low this deep or shallower, and the instant of it. */
+  const lowWhere = (ok: (m: number) => boolean, from = '2027-02-01T00:00:00Z'): number => {
+    for (let at = Date.parse(from); ; at = read(at).nextLow.at + 60 * MIN) if (ok(read(at).nextLow.m)) return read(at).nextLow.at;
+  };
+
+  it('uncovers the outer pool only on a very low tide', () => {
+    const deep = open(lowWhere((m) => m < VERY_LOW)), plain = open(lowWhere((m) => m > VERY_LOW));
+    expect(deep.trial.bare).toEqual(['sand', 'coral', 'deep', 'outer']);
+    expect(deep.trial.look('outer')?.residents.length).toBeGreaterThan(0);
+    expect(plain.trial.bare).toEqual(['sand', 'coral', 'deep']);
+    expect(plain.trial.look('outer')).toBeNull();
+    expect(plain.trial.lowAhead()).toMatch(/^\d+:\d\d [ap]m/);
+  });
+
+  it('has nobody to look at when the pools are covered', () => {
+    for (const state of ['rising', 'high', 'falling'] as const) {
+      const r = open(moment(state));
+      expect(r.trial.low).toBeNull();
+      expect(r.trial.look('sand')).toBeNull();
+    }
+  });
+
+  it('keeps the same animals in each pool for the whole of a low, drawn or not', () => {
+    const r = open(lowWhere((m) => m < VERY_LOW) - 30 * MIN);
+    const who = () => JSON.stringify(r.trial.bare.map((pool) => {
+      const look = r.trial.look(pool)!;
+      const at = look.residents.map((q) => [q.a.id, q.at, q.face]);
+      if (look.residents[0]) r.trial.draw(look.residents[0].a.id);
+      r.trial.stand();
+      return at;
+    }));
+    const first = who();
+    for (let i = 0; i < 5; i++) {
+      r.wind(8 * MIN);
+      r.screen.run(0.5);
+      expect(r.trial.tide().state).toBe('low');
+      expect(who()).toBe(first);
+    }
+    expect(r.trial.found).toBe(4);
+    for (const pool of r.trial.bare) {
+      const alone = r.trial.out.filter((o) => o.pool === pool).length === 1;
+      expect(r.trial.unmet(pool)).toBe(!alone && r.trial.out.some((o) => o.pool === pool && !(o.id in r.trial.drawn)));
+    }
+    r.trial.to(false);
+    r.screen.run(4);
+    expect(r.trial.low).not.toBeNull();
+    expect(JSON.stringify(r.trial.out)).not.toBe(first);
+  });
+
+  it('holds the water and the clock while you are crouched, and says so when you stand', () => {
+    const r = open(lowWhere(() => true));
+    r.trial.look('sand');
+    const low = r.trial.low;
+    expect(r.trial.to(false)).toBe(false);
+    expect(r.trial.hourOn()).toBe(false);
+    r.wind(4 * 3600e3);
+    r.screen.run(1);
+    expect(r.trial.tide().state).not.toBe('low');
+    expect(r.trial.view.state).toBe('low');
+    expect(r.trial.low).toBe(low);
+    expect(r.trial.stand()).toBe(true);
+    r.screen.run(1);
+    expect(r.trial.view.state).not.toBe('low');
+    expect(r.trial.low).toBeNull();
+  });
+
+  it('keeps a tap made while the clock runs, and opens that pool when it stops', () => {
+    const r = open(moment('high'));
+    expect(r.trial.to(false)).toBe(true);
+    r.screen.run(1);
+    expect(r.trial.look('coral')).toBeNull();
+    r.trial.tapWhileRunning(LOOK_IN.coral.x + 0.05, LOOK_IN.coral.y);
+    // A second tap on bare sand does not lose the first.
+    r.trial.tapWhileRunning(0.95, 0.99);
+    expect(r.trial.want).toBe('coral');
+    r.screen.run(3);
+    expect(r.trial.jumping).toBe(false);
+    expect(r.trial.look('coral')).not.toBeNull();
+    // With no clock running, it is the scene's own tap.
+    r.trial.stand();
+    r.trial.want = null;
+    r.trial.tapWhileRunning(LOOK_IN.coral.x, LOOK_IN.coral.y);
+    expect(r.trial.want).toBeNull();
+  });
+
+  it('forgets the notebook with the page', () => {
+    const at = lowWhere(() => true), r = open(at);
+    r.trial.look('sand');
+    expect(r.trial.draw('lollyfish')).toBe(true);
+    expect(r.trial.draw('lollyfish')).toBe(false);
+    expect(r.trial.found).toBe(1);
+    expect(open(at).trial.found).toBe(0);
   });
 });
 
@@ -235,12 +342,17 @@ describe('the tide turning', () => {
   it('goes on to the next high or low, and to the same time tomorrow', () => {
     for (const state of WATER) {
       const r = open(moment(state));
-      const next = r.trial.nextTide();
-      expect(next.high).toBe(state === 'low' || state === 'rising');
-      r.trial.toNextTide();
-      r.screen.run(3);
-      expect(r.trial.tide().state).toBe(next.high ? 'high' : 'low');
-      expect(r.trial.water()).toMatch(next.high ? /^As high as it gets\. Low at \d/ : /^As low as it gets\. High at \d/);
+      // Six in a row, as someone after the pools would: each a different one, and none skipped.
+      for (const high of [false, false, true, true, false, true]) {
+        const from = r.trial.now(), next = r.trial.ahead(high);
+        expect(next.high).toBe(high);
+        expect((next.at - from) / 3600e3).toBeGreaterThan(0);
+        expect((next.at - from) / 3600e3).toBeLessThan(19);
+        expect(r.trial.to(high)).toBe(true);
+        r.screen.run(3);
+        expect(r.trial.tide().state).toBe(high ? 'high' : 'low');
+        expect(r.trial.water()).toMatch(high ? /^As high as it gets\. Low at \d/ : /^As low as it gets\. High at \d/);
+      }
       const day = r.trial.day();
       r.trial.sameTimeTomorrow();
       r.screen.run(3);

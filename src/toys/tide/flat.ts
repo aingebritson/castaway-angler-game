@@ -9,6 +9,7 @@
 import type { WaterLevel } from '../../content/schema';
 import { K, Y_NEAR } from '../../scenes/fishing/types';
 import { clamp } from '../../sim/rng';
+import type { PoolId } from './animals';
 
 export const HORIZON = 0.34;
 /** The coral rim, and where near water ends and outer water begins for a cast. */
@@ -118,45 +119,19 @@ export function fishTo(s: Spot, from: Spot, v: View): Spot {
   return { x: s.x, d: Math.max(s.d, Math.min(waterline(s.x, v) + 0.015, RIM.from)) };
 }
 
-/** Small things in and around the pools, to tap and look at. Some are out at one low and some at another. */
-export interface Creature {
-  id: string;
-  /** What it says when tapped: what it is, and one thing about it. */
-  text: string;
-  glyph: string;
-  x: number;
-  y: number;
-  /** Length across the screen, 0..1. */
-  size: number;
-  draw: 'octopus' | 'crab' | 'conch' | 'star' | 'clam' | 'cucumber' | 'shark';
-  body: string;
-  accent: string;
-}
+/** The pool in the rim itself. The sea covers it at an ordinary low, and only the lowest tides leave it bare. */
+export const OUTER = { x: 0.25, y: 0.503, rx: 0.15, ry: 0.0135 } as const;
 
-const CREATURES: Creature[] = [
-  { id: 'octopus', text: 'An octopus. It is watching you back.', glyph: '🐙', x: 0.84, y: 0.708, size: 0.1, draw: 'octopus', body: '#9a5a44', accent: '#e0b49a' },
-  { id: 'crab', text: 'A shore crab, picking the coral over for scraps.', glyph: '🦀', x: 0.53, y: 0.738, size: 0.075, draw: 'crab', body: '#c8402c', accent: '#f0c060' },
-  { id: 'star', text: 'A blue sea star. It walks on hundreds of tiny feet, too slowly to see.', glyph: '⭐', x: 0.2, y: 0.782, size: 0.085, draw: 'star', body: '#2f62c9', accent: '#7fa4ee' },
-  { id: 'clam', text: 'A giant clam. Lean over it and it pulls itself shut.', glyph: '🐚', x: 0.4, y: 0.642, size: 0.1, draw: 'clam', body: '#d8cdb6', accent: '#3a5fd0' },
-  { id: 'cucumber', text: 'A sea cucumber. It eats sand all day and leaves it cleaner.', glyph: '🥒', x: 0.38, y: 0.79, size: 0.095, draw: 'cucumber', body: '#4a3b34', accent: '#7c675a' },
-  { id: 'shark', text: 'A small spotted shark. It walks on its fins from one pool to the next.', glyph: '🦈', x: 0.7, y: 0.594, size: 0.13, draw: 'shark', body: '#b99a70', accent: '#4a3a28' },
-  { id: 'shell', text: 'A big sea snail, shut up tight until the water comes back.', glyph: '🐌', x: 0.62, y: 0.655, size: 0.07, draw: 'conch', body: '#e8a48c', accent: '#f6d9c8' },
-];
+/** The pools worth crouching over, and where each is on the flat. The two small far ones hold nothing. */
+export const LOOK_IN: Record<PoolId, { x: number; y: number; rx: number; ry: number }> = { sand: POOLS[0], coral: POOLS[1], deep: POOLS[2], outer: OUTER };
 
-/** Who is out at this low: five of the seven, different from one low to the next. `low` is the instant of the low. */
-export function creaturesAt(low: number): Creature[] {
-  const n = Math.round(low / (12.42 * 3600e3));
-  const skip = [((n % 7) + 7) % 7, (((n * 3 + 2) % 7) + 7) % 7];
-  return CREATURES.filter((_, i) => !skip.includes(i));
-}
-
-/** The creature under a tap, if any. */
-export function creatureAt(list: readonly Creature[], x: number, y: number): Creature | null {
-  let best: Creature | null = null, bestD = Infinity;
-  for (const c of list) {
-    const d = Math.hypot(x - c.x, (y - c.y) * 2);
-    if (d < Math.max(0.065, c.size * 0.7) && d < bestD) { best = c; bestD = d; }
+/** The pool under a tap, or `puddle` for the two small ones. Forgiving: a thumb is wider than the far pools are tall. */
+export function poolAt(x: number, y: number, bare: readonly PoolId[]): PoolId | 'puddle' | null {
+  let best: PoolId | 'puddle' | null = null, bestK = 1;
+  const list = [...bare.map((id) => ({ id, p: LOOK_IN[id] })), ...POOLS.slice(3).map((p) => ({ id: 'puddle' as const, p }))];
+  for (const { id, p } of list) {
+    const k = Math.hypot((x - p.x) / (p.rx + 0.06), (y - p.y) / (p.ry + 0.026));
+    if (k < bestK) { best = id; bestK = k; }
   }
   return best;
 }
-

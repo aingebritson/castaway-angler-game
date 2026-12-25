@@ -9,15 +9,23 @@
 import type { Content } from '../../content/assemble';
 import { Location, Occurrence, Region, type WaterLevel } from '../../content/schema';
 import type { FishPhase, SceneStore } from '../../scenes/fishing';
-import { COOKTOWN_TIDE, type TideNow, tideReader } from '../../sim/tide';
-import { formatClock, localTime } from '../../sim/time';
+import { type InPool, whoIsOut } from '../../sim/pools';
+import { hashSeed } from '../../sim/rng';
+import { COOKTOWN_TIDE, type TideNow, type Turn, tideReader } from '../../sim/tide';
+import { formatClock, localTime, sunInfo } from '../../sim/time';
 import type { Ctx, GameEvent } from '../../state/actions';
 import { type GameState, newGame } from '../../state/state';
-import { type Creature, HORIZON, RIM, type View, creaturesAt } from './flat';
+import { ANIMALS, POOL_IDS, type PoolId, animal } from './animals';
+import { HORIZON, RIM, type View, poolAt } from './flat';
+import { PoolLook } from './pool';
 
 export const PLACE = 'tide-flat';
 export const TZ = 'Australia/Brisbane';
 const HOUR = 3600e3, DAY = 24 * HOUR;
+/** Metres above the chart's zero: a low under this uncovers the outer pool. About a third of them do. */
+export const VERY_LOW = 0.83;
+/** The sun's height (`sunInfo`) below which a low counts as after dark: about a quarter of an hour past sunset. */
+export const AFTER_DARK = -0.2;
 
 const STAND_IN = [{ title: 'Stand-in for the tide trial: not a record of where this fish lives', supports: 'nothing' }];
 
@@ -151,7 +159,17 @@ export class Trial {
   readonly store: Memory;
   /** The tide as the scene shows it. It holds still while a line is out, as the place does. */
   view: View;
-  creatures: Creature[] = [];
+  /** The low the place is standing at, or null when the pools are covered. */
+  low: Turn | null = null;
+  /** The pools standing bare at it, and who is out in them. */
+  bare: readonly PoolId[] = POOL_IDS.slice(0, 3);
+  out: InPool<PoolId>[] = [];
+  /** The pool you are crouched over. The place holds still while you are. */
+  looking: PoolLook | null = null;
+  /** The notebook: every animal drawn, and the instant of the low it was drawn at. Forgotten when the page closes. */
+  readonly drawn: Record<string, number> = {};
+  /** A pool tapped while the clock was running, to be looked into when it stops. */
+  want: PoolId | 'puddle' | null = null;
   /** Set to cut a jump short: people who ask their phone for less motion get none. */
   still = false;
   private read = tideReader(COOKTOWN_TIDE);
@@ -196,7 +214,7 @@ export class Trial {
     const t = this.tide();
     this.settle(t);
     const phase = this.deps.phase();
-    if (phase !== 'idle') return;
+    if (phase !== 'idle' || this.looking) return;
     if (j || t.state !== this.view.state) this.stirred = STIR_S;
     this.view = { fill: t.fill, up: t.next.high, state: t.state };
     // The engine looks at the sky and the water every two seconds. A jump or a turn asks it to look now, and asks for
@@ -208,16 +226,72 @@ export class Trial {
   /** What the content says of the water now, and who is out in the pools. */
   private settle(t: TideNow): void {
     const { regions, locations } = this.store.content;
+    if (this.looking) return;
     regions[PLACE].water!.fill(t.state);
     locations[PLACE].scene.surf = { low: 0.35, rising: 0.55, high: 0.7, falling: 0.95 }[t.state];
-    if (this.deps.phase() === 'idle') this.creatures = t.state === 'low' ? creaturesAt((t.next.high ? t.last : t.next).at) : [];
+    if (this.deps.phase() !== 'idle') return;
+    const low = t.state === 'low' && !this.jump ? (t.next.high ? t.last : t.next) : null;
+    if (low?.at === this.low?.at) return;
+    this.low = low;
+    this.bare = low && low.m < VERY_LOW ? POOL_IDS : POOL_IDS.slice(0, 3);
+    this.out = low ? whoIsOut(ANIMALS, { at: low.at, night: this.dark(low.at), pools: this.bare }, this.drawn, this.deps.seed) : [];
+  }
+
+  /** Whether the reef is dark at an instant. */
+  dark(at: number): boolean {
+    return sunInfo(at, this.store.content.locations[PLACE], TZ, this.store.content.balance).elevation < AFTER_DARK;
+  }
+
+  // ---------- the pools ----------
+
+  /** Crouch over a pool, if it is bare. */
+  look(pool: PoolId): PoolLook | null {
+    if (this.jump || this.looking || !this.low || !this.bare.includes(pool) || this.deps.phase() !== 'idle') return null;
+    const here = this.out.filter((o) => o.pool === pool).map((o) => animal(o.id));
+    this.looking = new PoolLook(pool, this.low.at, here, hashSeed(`${pool} ${Math.round(this.low.at / 60e3)}`, this.deps.seed));
+    return this.looking;
+  }
+
+  /** Get up. True if the water moved on while you looked. */
+  stand(): boolean {
+    this.looking = null;
+    return this.tide().state !== 'low';
+  }
+
+  /** Draw an animal in the notebook. True if it was not there yet. */
+  draw(id: string): boolean {
+    if (id in this.drawn || !this.looking) return false;
+    this.drawn[id] = this.looking.low;
+    return true;
+  }
+
+  get found(): number {
+    return Object.keys(this.drawn).length;
+  }
+
+  /** Whether a pool still has somebody in it who is not in the notebook. */
+  unmet(pool: PoolId): boolean {
+    return this.out.some((o) => o.pool === pool && !(o.id in this.drawn));
+  }
+
+  /** A tap on the flat while the clock runs: it waits, and counts when the clock stops. */
+  tapWhileRunning(x: number, y: number): void {
+    if (this.jump) this.want = poolAt(x, y, this.lowAt(this.deps.now() + this.jump.to) ?? POOL_IDS.slice(0, 3)) ?? this.want;
+  }
+
+  /** The pools bare at an instant, or null if the water is not low then. */
+  private lowAt(at: number): readonly PoolId[] | null {
+    const t = this.read(at);
+    if (t.state !== 'low') return null;
+    return (t.next.high ? t.last : t.next).m < VERY_LOW ? POOL_IDS : POOL_IDS.slice(0, 3);
   }
 
   // ---------- moving the clock ----------
 
   /** Only with the line in: time does not jump under a fish. */
   private go(to: number): boolean {
-    if (this.jump || this.deps.phase() !== 'idle') return false;
+    if (this.jump || this.looking || this.deps.phase() !== 'idle') return false;
+    this.want = null;
     this.jump = { from: this.offset, to, t: 0 };
     return true;
   }
@@ -234,17 +308,26 @@ export class Trial {
     return this.go(0);
   }
 
-  /** The high or low this water is on its way to, or the one after if it is there already. */
-  nextTide(): { high: boolean; at: number } {
+  /** The next high or low to go to: past the one the water is standing at, so it is always a different one. */
+  ahead(high: boolean): Turn {
     const t = this.tide();
-    return t.state === 'low' || t.state === 'rising' ? t.nextHigh : t.nextLow;
+    const next = high ? t.nextHigh : t.nextLow;
+    if (t.state !== (high ? 'high' : 'low') || next !== t.next) return next;
+    const after = this.read((high ? t.nextLow : t.nextHigh).at + 1);
+    return high ? after.nextHigh : after.nextLow;
   }
 
-  toNextTide(): boolean {
-    return this.go(this.offset + this.nextTide().at - this.now());
+  to(high: boolean): boolean {
+    return this.go(this.offset + this.ahead(high).at - this.now());
   }
 
   // ---------- words ----------
+
+  /** What the next low will be like: "3:51 am, dark, very low". */
+  lowAhead(): string {
+    const low = this.ahead(false);
+    return `${this.clock(low.at)}${this.dark(low.at) ? ', dark' : ''}${low.m < VERY_LOW ? ', very low' : ''}`;
+  }
 
   clock(at: number): string {
     return formatClock(localTime(at, TZ));
