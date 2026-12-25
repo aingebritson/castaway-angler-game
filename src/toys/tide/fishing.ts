@@ -7,18 +7,22 @@ import { Fishing, type FishingHost } from '../../scenes/fishing';
 import { type Swimmer } from '../../scenes/fishing/types';
 import { lenOf } from '../../scenes/fishing/swimmers';
 import { clamp } from '../../sim/rng';
-import { type Creature, PLUME, RIM, type View, castTo, creatureAt, dOf, fishTo, waterline, yOf } from './flat';
+import type { PoolId } from './animals';
+import { PLUME, RIM, type View, castTo, dOf, fishTo, poolAt, waterline, yOf } from './flat';
 import type { Trial } from './trial';
 
 /** What a tap on the water found. */
 export interface Look {
-  creature?: Creature;
+  pool?: PoolId | 'puddle';
   fish?: { speciesId: string; lengthCm: number };
 }
 
+/** A finger may slide this far and still be tapping. The game starts to aim at 14 pixels, and casts from about 28. */
+const SLIP = 27;
+
 export function flatFishing(trial: () => Trial, onLook: (l: Look) => void): typeof Fishing {
   return class FlatFishing extends Fishing {
-    private down: { x: number; y: number; moved: boolean } | null = null;
+    private down: { x: number; y: number } | null = null;
 
     constructor(loc: Location, horizon: number, host: FishingHost) {
       super(loc, horizon, host);
@@ -47,34 +51,29 @@ export function flatFishing(trial: () => Trial, onLook: (l: Look) => void): type
       return { x: s.x, y: this.yOf(s.d) };
     }
 
-    // A tap finds what is in the pools as well as what swims.
+    // A tap finds a pool as well as what swims. One that slides a little is still a tap, as long as it casts nothing.
     override pointerDown(px: number, py: number): void {
-      this.down = this.phase === 'idle' ? { x: px, y: py, moved: false } : null;
+      this.down = this.phase === 'idle' ? { x: px, y: py } : null;
       super.pointerDown(px, py);
     }
 
-    override pointerMove(px: number, py: number): void {
-      if (this.down && Math.hypot(px - this.down.x, py - this.down.y) > 14) this.down.moved = true;
-      super.pointerMove(px, py);
-    }
-
     override pointerUp(px: number, py: number): void {
-      const tap = this.down && !this.down.moved && this.phase === 'idle';
+      const from = this.down;
       this.down = null;
-      if (!tap) return super.pointerUp(px, py);
+      if (!from || (this.phase !== 'idle' && this.phase !== 'aiming') || Math.hypot(px - from.x, py - from.y) > SLIP) return super.pointerUp(px, py);
       this.cancelPointer();
-      this.look(px / this.W, py / this.H);
+      this.look(from.x / this.W, from.y / this.H);
     }
 
     private look(x: number, y: number): void {
-      const creature = creatureAt(trial().creatures, x, y);
-      if (creature) return onLook({ creature });
+      const pool = poolAt(x, y, trial().bare);
+      if (pool && trial().view.state === 'low') return onLook({ pool });
       let best: Swimmer | null = null, bestD = Infinity;
       for (const sw of this.swimmers) {
         const d = Math.hypot(sw.x - x, ((sw.y - y) * this.H) / this.W);
         if (d < Math.max(0.08, lenOf(this, sw) * 0.7) && d < bestD) { best = sw; bestD = d; }
       }
-      if (!best) return;
+      if (!best) { if (pool) onLook({ pool }); return; }
       this.ripples.push({ x: best.x, y: best.y, age: 0, life: 0.9, size: 0.09 });
       onLook({ fish: { speciesId: best.speciesId, lengthCm: best.lengthCm } });
     }

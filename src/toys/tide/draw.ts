@@ -7,9 +7,9 @@
 import type { P } from '../../scenes/placeholder';
 import { sky } from '../../scenes/placeholder';
 import { type RGB, css, hash01, mix, rgb } from '../../scenes/light';
-import { drawShape } from '../../scenes/silhouettes';
 import { clamp, lerp } from '../../sim/rng';
-import { type Creature, GUTTER, HORIZON, PLUME, POOLS, RIM, type View, dOf, pouring, rimBare, smooth, waterline, yOf } from './flat';
+import { POOL_IDS, POOL_NAME, type PoolId } from './animals';
+import { GUTTER, HORIZON, LOOK_IN, OUTER, PLUME, POOLS, RIM, type View, dOf, pouring, rimBare, smooth, waterline, yOf } from './flat';
 
 const DRY: RGB[] = ['#cdb892', '#c3a983', '#d8c7a4'].map(rgb);
 const CORAL = ['#c98a5e', '#b5627a', '#cfa24e', '#8a7fae', '#c96f5c', '#8f9f5e', '#b48f72'].map(rgb);
@@ -28,7 +28,21 @@ const RIM_HEADS = Array.from({ length: 46 }, (_, i) => ({ x: (i + hash01(i * 4.4
 const near = (y: number): number => clamp((y - HORIZON) / (0.9 - HORIZON), 0, 1);
 const size = (y: number): number => lerp(0.35, 1, near(y));
 
-export function paintFlat(p: P, v: View, creatures: readonly Creature[]): void {
+/** What the flat shows of the pools: which stand bare, which still hold somebody new, and one tapped too soon. */
+export interface PoolSigns {
+  bare: readonly PoolId[];
+  /** Names on the pools: at low, with the line in. */
+  named: boolean;
+  unmet(pool: PoolId): boolean;
+  /** Where the page's buttons start, in pixels down: a name stays above them. */
+  clear: number;
+  waiting: PoolId | 'puddle' | null;
+}
+
+/** The bottom of each pool as seen from standing: pale sand, coral, dark and deep. */
+const POOL_WATER = [['#5fc9b4', '#a9e3c2'], ['#2f9fa8', '#54c0b8'], ['#0f5f7c', '#1f8396'], ['#2f8f9a', '#54c0b8'], ['#2f8f9a', '#54c0b8']];
+
+export function paintFlat(p: P, v: View, signs: PoolSigns): void {
   const { g, W, H, L, t } = p;
   const yRim = yOf(RIM.to), yIn = yOf(RIM.from);
   const bare = rimBare(v), pour = pouring(v);
@@ -68,12 +82,12 @@ export function paintFlat(p: P, v: View, creatures: readonly Creature[]): void {
     g.fillStyle = L.shade(hex(mix(rgb('#9c8866'), WET, wet * 0.6)));
     ell(q.x, q.y + q.ry * 0.06, q.rx * 1.08, q.ry * 1.16);
     const c = g.createLinearGradient(0, (q.y - q.ry) * H, 0, (q.y + q.ry) * H);
-    c.addColorStop(0, L.shade('#2f8f9a'));
-    c.addColorStop(1, L.shade('#54c0b8'));
+    c.addColorStop(0, L.shade(POOL_WATER[i][0]));
+    c.addColorStop(1, L.shade(POOL_WATER[i][1]));
     g.fillStyle = c;
     ell(q.x, q.y, q.rx, q.ry);
     // coral on the bottom, and the sky on top
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < [2, 13, 4, 5, 4][i]; k++) {
       const a = hash01(i * 17 + k) * 6.3, r = 0.2 + 0.5 * hash01(i * 11 + k * 3);
       g.fillStyle = L.shade(hex(CORAL[(i + k) % CORAL.length]), 0.42);
       ell(q.x + Math.cos(a) * r * q.rx, q.y + Math.sin(a) * r * q.ry, q.rx * 0.12, q.ry * 0.17);
@@ -142,8 +156,11 @@ export function paintFlat(p: P, v: View, creatures: readonly Creature[]): void {
 
   // the rim: standing out, or a dark line under the sea
   const gap = GUTTER.half;
+  const outer = v.state === 'low' && signs.bare.includes('outer');
+  if (outer) outerPool(p);
   for (const h of RIM_HEADS) {
     const y = yOf(h.d);
+    if (outer && Math.hypot((h.x - OUTER.x) / (OUTER.rx * 1.2), (y - OUTER.y) / (OUTER.ry * 1.9)) < 1) continue;
     if (bare > 0.02) {
       g.globalAlpha = bare;
       head(p, h.x, y - 0.004 * bare, h.r, mix(CORAL[h.c], WET, 0.25), 0.5, 0.6, 1 + (h.c % 4));
@@ -175,13 +192,13 @@ export function paintFlat(p: P, v: View, creatures: readonly Creature[]): void {
   // surf along the outside of the rim, heaviest when it stands bare
   for (let i = 0; i < 16; i++) {
     const x = (i + 0.5) / 16 + 0.02 * Math.sin(t * 0.5 + i);
-    if (pour > 0.2 && Math.abs(x - GUTTER.x) < 0.1) continue;
+    if ((pour > 0.2 && Math.abs(x - GUTTER.x) < 0.1) || (outer && Math.abs(x - OUTER.x) < OUTER.rx * 1.3)) continue;
     const beat = 0.5 + 0.5 * Math.sin(t * 0.8 + i * 0.9);
     g.fillStyle = `rgba(255,255,255,${(0.18 + 0.5 * bare) * (0.45 + 0.55 * beat) * (1 - 0.4 * L.night)})`;
     ell(x, yRim - 0.002 - 0.003 * beat, 0.034, 0.0022 + 0.0022 * beat * (0.4 + bare));
   }
 
-  if (v.state === 'low') for (const c of creatures) drawCreature(p, c);
+  poolSigns(p, v, signs);
 
   // the bank underfoot, never covered
   g.fillStyle = L.shade('#b59c72');
@@ -351,70 +368,67 @@ function pourOut(p: P, v: View, pour: number): void {
   }
 }
 
-function drawCreature(p: P, c: Creature): void {
-  const { g, W, H, L, t } = p;
-  const s = c.size * W;
-  const body = L.shade(c.body), accent = L.shade(c.accent);
-  const seed = c.x * 40;
+/** The rim standing right out at the lowest tides: a shelf of pink and purple coral with one clear pool in it. */
+function outerPool(p: P): void {
+  const { g, W, H, L, t } = p, { x, y, rx, ry } = OUTER;
+  const ell = (cx: number, cy: number, a: number, b: number) => { g.beginPath(); g.ellipse(cx * W, cy * H, a * W, b * H, 0, 0, 7); g.fill(); };
+  g.fillStyle = L.shade('#5f3f4c');
+  ell(x, y - 0.004, rx * 1.42, ry * 2.35);
+  g.fillStyle = L.shade('#a8717f');
+  ell(x, y - 0.007, rx * 1.38, ry * 2.15);
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * 6.283, r = 1.12 + 0.18 * hash01(i * 3);
+    head(p, x + Math.cos(a) * rx * r, y - 0.006 + Math.sin(a) * ry * 1.6 * r, 0.018 + 0.014 * hash01(i * 7), CORAL[(i * 3) % CORAL.length], hash01(i), 0.6, i % 5);
+  }
+  g.fillStyle = L.shade('#6b4450');
+  ell(x, y + ry * 0.1, rx * 1.05, ry * 1.18);
+  const c = g.createLinearGradient(0, (y - ry) * H, 0, (y + ry) * H);
+  c.addColorStop(0, L.shade('#1b7fb4'));
+  c.addColorStop(1, L.shade('#58c4e6'));
+  g.fillStyle = c;
+  ell(x, y, rx, ry);
+  g.fillStyle = `rgba(255,255,255,${0.3 * (1 - 0.6 * L.night)})`;
+  ell(x - rx * 0.3, y - ry * 0.45, rx * 0.3, ry * 0.13);
+  for (let i = 0; i < 9; i++) {
+    const beat = 0.5 + 0.5 * Math.sin(t * 0.9 + i * 1.3);
+    g.fillStyle = `rgba(255,255,255,${0.75 * beat * (1 - 0.4 * L.night)})`;
+    ell(x + (i / 8 - 0.5) * rx * 2.5, y - ry * (2.25 - 0.5 * Math.abs(i / 4 - 1)) - 0.002 * beat, 0.03, 0.003 + 0.002 * beat);
+  }
+}
+
+/** A name under each bare pool, a ring now and then where somebody new is about, and a ring on one tapped too soon. */
+function poolSigns(p: P, v: View, signs: PoolSigns): void {
+  const { g, W, H, t } = p;
+  const ring = (q: { x: number; y: number; rx: number; ry: number }, k: number, a: number, w = 2) => {
+    g.strokeStyle = `rgba(255,255,255,${a})`;
+    g.lineWidth = w;
+    g.beginPath();
+    g.ellipse(q.x * W, q.y * H, q.rx * k * W, q.ry * k * H, 0, 0, 7);
+    g.stroke();
+  };
+  if (signs.waiting && signs.waiting !== 'puddle') ring(LOOK_IN[signs.waiting], 1.12 + 0.05 * Math.sin(t * 8), 0.95, 3.5);
+  if (!signs.named || v.state !== 'low') return;
+  const fs = Math.round(clamp(W * 0.031, 11, 15));
   g.save();
-  g.translate(c.x * W, c.y * H);
-  g.fillStyle = 'rgba(20,30,30,0.28)';
-  g.beginPath();
-  g.ellipse(0, s * 0.14, s * 0.5, s * 0.14, 0, 0, 7);
-  g.fill();
-  switch (c.draw) {
-    case 'star':
-      g.scale(1, 0.62);
-      g.rotate(0.3);
-      g.strokeStyle = body;
-      g.lineCap = 'round';
-      g.lineWidth = s * 0.17;
-      for (let i = 0; i < 5; i++) {
-        const a = (i * 2 * Math.PI) / 5;
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.quadraticCurveTo(Math.cos(a + 0.15) * s * 0.25, Math.sin(a + 0.15) * s * 0.25, Math.cos(a) * s * 0.46, Math.sin(a) * s * 0.46);
-        g.stroke();
-      }
-      g.fillStyle = accent;
-      g.beginPath();
-      g.arc(0, 0, s * 0.07, 0, 7);
-      g.fill();
-      break;
-    case 'clam': {
-      // A wavy blue mouth between two fluted shells, opening and closing a little.
-      const open = 0.1 + 0.025 * Math.sin(t * 0.8);
-      g.fillStyle = body;
-      g.beginPath();
-      g.ellipse(0, 0, s * 0.5, s * 0.27, 0, 0, 7);
-      g.fill();
-      g.fillStyle = accent;
-      g.beginPath();
-      for (let i = 0; i <= 24; i++) g.lineTo(lerp(-0.44, 0.44, i / 24) * s, (-open - 0.035 * Math.sin(i * 1.6)) * s * Math.sin((Math.PI * i) / 24));
-      for (let i = 24; i >= 0; i--) g.lineTo(lerp(-0.44, 0.44, i / 24) * s, (open + 0.035 * Math.sin(i * 1.6)) * s * Math.sin((Math.PI * i) / 24));
-      g.fill();
-      break;
+  g.font = `600 ${fs}px ui-rounded, system-ui, sans-serif`;
+  g.textBaseline = 'middle';
+  g.textAlign = 'center';
+  for (const id of signs.bare) {
+    const q = LOOK_IN[id], fresh = signs.unmet(id);
+    if (fresh) {
+      const i = POOL_IDS.indexOf(id), k = (t * 0.42 + i * 0.31) % 1;
+      const s = { x: q.x + q.rx * 0.4 * Math.sin(i * 2.7 + Math.floor(t * 0.42 + i * 0.31) * 1.9), y: q.y + q.ry * 0.15, rx: 0.06, ry: 0.06 * (q.ry / q.rx) };
+      if (k < 0.7) ring(s, k / 0.7, 0.75 * (1 - k / 0.7), 2);
     }
-    case 'cucumber':
-      g.rotate(-0.12);
-      g.fillStyle = body;
-      g.beginPath();
-      g.ellipse(0, 0, s * 0.5 + s * 0.02 * Math.sin(t * 0.7), s * 0.13, 0, 0, 7);
-      g.fill();
-      g.fillStyle = accent;
-      for (let i = 0; i < 9; i++) {
-        g.beginPath();
-        g.arc(lerp(-0.4, 0.4, i / 8) * s, (i % 2 ? -0.05 : 0.02) * s, s * 0.022, 0, 7);
-        g.fill();
-      }
-      break;
-    default:
-      // The game's own shapes, a little life in them.
-      if (c.draw === 'shark') g.translate(Math.sin(t * 0.25 + seed) * s * 0.25, 0);
-      if (c.draw === 'crab') g.translate(Math.sign(Math.sin(t * 0.5)) * Math.min(1, Math.abs(Math.sin(t * 0.5)) * 6) * s * 0.12, 0);
-      g.rotate(Math.sin(t * 0.8 + seed) * 0.05);
-      g.scale(s, s * (c.draw === 'shark' ? 0.9 : 0.75));
-      drawShape(g, c.draw, { fill: body, accent });
+    const text = `${POOL_NAME[id]} ${fresh ? '›' : '✓'}`, w = g.measureText(text).width + fs * 1.3, h = fs * 1.75;
+    // Under its pool, except the outer one, which has the sea above it and the rim below.
+    const y = id === 'outer' ? (q.y - q.ry * 2.6) * H - h / 2 : Math.min((q.y + q.ry) * H - h * 0.12, signs.clear - h * 0.7);
+    g.fillStyle = 'rgba(12,24,34,0.62)';
+    g.beginPath();
+    g.roundRect(q.x * W - w / 2, y - h / 2, w, h, h / 2);
+    g.fill();
+    g.fillStyle = `rgba(255,255,255,${fresh ? 0.95 : 0.7})`;
+    g.fillText(text, q.x * W, y + 0.5);
   }
   g.restore();
 }

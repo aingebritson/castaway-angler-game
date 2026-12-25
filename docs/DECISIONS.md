@@ -36,10 +36,11 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
 | 140 | 142 | The reef's signature is settled: real tides |
 | 142 | 144 | The theme's words, the turtle's promise, the reader, the wharf's thief and the crocodile; the tides are tried and stay |
+| 143 | 145 | The creatures to tap at low water give way to pools to look into; one button goes to the next low and one to the next high |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1306,6 +1307,38 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Facts corrected in the plan from the dossier:** the marlin club stopped killing in 2005, not 2006; the 64,000 turtles were in the water at one time, not a season's count; herring at the wharf, not sardines; closed seasons for black jewfish and Spanish mackerel; the outer strips where trolling is banned from January to August.
     - **Tide pooling is Andy's idea and is not decided.** The proposal is in `docs/REEF-PLAN.md`, section 4.
 
+145. **A tide pool round on the tide page** (25 December 2026). Tide pooling is Andy's idea (entry 144) and the plan sketches it (`docs/REEF-PLAN.md`, section 4). This tries it on `tide.html` before anyone sources or paints 24 animals. The question is whether looking into a pool is fun on a phone with one thumb, and whether a notebook page with blanks makes him want the next low tide. His notes go under "Tide pools" in `docs/PLAYTEST-NOTES.md`.
+    - **What each verdict leads to.** *Yes to both*: the pools go into the reef's plan, and the animals are sourced and painted. *Looking is fun, the notebook isn't*: the pools stay as something to do at low water, with fewer animals. *Looking isn't fun*: the idea goes, and low water is for fishing.
+    - **A close look.** At low water a tap on a pool crouches over it, and it fills the screen, two screens wide. Your shadow has sent everything into hiding. Hold still and the animals come out over 2 to 7 seconds, bold ones first. Dragging looks along the pool and sends the shy ones back in. A tap on one draws it, with its name and one true line. There is no timer, no score and nothing to lose, and whatever hides comes back out. "Stand up" is always at the bottom left.
+    - **A tap on an animal in sight always counts.** It is settled when the finger goes down. It may be 30 pixels off the body, slide 30 pixels, last as long as it likes, or come up to 0.45 seconds after the animal has gone. Only a longer drag moves you.
+    - **Nothing is touched.** Nothing in a pool can be caught, gathered or turned over.
+    - **Who is out** is `whoIsOut` in `src/sim/pools.ts`, pure, made to carry into the real build. Three or four at each low, and the same ones if you leave and come back. Day or night, how low the tide goes and which pool make an animal likelier, never impossible. One you haven't drawn is twice as likely to be picked.
+      - **Somebody is in every pool you can look into.** An empty pool would teach people to stop looking. So most pools hold one animal, and some two.
+      - Drawing an animal doesn't change who is out until the next low.
+    - **The outer pool** stands bare only when a low goes under 0.83 m, which a third of 2027's lows do. The longest run of lows without it is 22, about 11 days. At Cooktown those very low tides change sides with the year: in 2027 every one from May to July is by day, and every one in January, November and December is after dark. From late December 2026 the first by day is on 19 February.
+    - **How long the page takes to fill** (`npx tsx scripts/pool-odds.ts`, the middle one of 200 made-up players):
+
+      | Who | Half | Nine | All twelve |
+      | --- | --- | --- | --- |
+      | One low after another, as on the page | 2 lows | 4 lows | 7 lows |
+      | One look a day, at noon or 4 pm | 5 to 7 days | 8 to 11 days | 5 to 6 weeks |
+      | One look a day, at 8 am or 8 pm | 3 to 5 weeks | 8 to 9 weeks | 6 months |
+      | Three looks a day | 4 days | 7 days | 3 weeks |
+
+      A look counts only when the pools are bare at that hour. The 8 am and 8 pm rows are the ones to worry about in the real build.
+    - **The twelve,** three to a pool: lollyfish, Picasso triggerfish and textile cone (sand); small giant clam, white-spotted hermit crab and brittle star (coral); day octopus, epaulette shark and reef stonefish (deep); blue sea star, peacock mantis shrimp and starry moray (outer). Each one's sources are beside its line in `src/toys/tide/animals.ts`. Those marked "(summary)" refuse automated reading and were seen only as a search engine's summary, so read them again before a line goes into the game.
+      - The stonefish is the one meant to be hard: it is always in plain sight and looks like a rock.
+      - **Left out:** the banded coral shrimp lives below the tide line. Pages disagree on how deep the tiger cowrie lives and when it is active. The Spanish dancer, the decorator crab, the blue-ringed octopus and the sea hare could not be firmly sourced for a pool like this one, or weren't needed.
+    - **Added beyond the brief.**
+      - Each blank in the notebook says where its animal is likeliest, such as "Deep pool, after dark". A bare question mark gave no reason to choose one low over another.
+      - At low water each pool has its name on it, with a tick once everyone in it is drawn.
+      - The two small far pools are puddles with nobody in them, and say so. They can still be fished.
+      - Small fish drift in every pool. They are the first sign that the water is settling, and are not in the notebook.
+    - **The clock.** "Next low" and "Next high" each say when, and the low says if it will be dark or very low. The opening card can go straight to the next low. A tap on a pool while the clock runs is kept, with a ring round the pool, and opens it when the clock stops. A tap on a pool under water says when it will be bare.
+    - **After dark** you look by torchlight, and every hiding place is inside the beam.
+    - **Limits kept.** `content/`, `src/scenes/` and the save are untouched, and `npm run golden` is identical. The animals are drawn in code. The notebook is in memory, and the page says it forgets. A full sitting in the browser, eight lows and all twelve drawn, made no storage calls.
+    - Tests: `pools.test.ts` (15: who is out, and a person's taps on every animal, late, off the mark and sliding) and `tide-trial.test.ts` (now 23). Making slides count as movement, dropping late taps, or letting a drawing change who is out each fail a test.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1348,4 +1381,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The fly prototype's verdict (entry 140): no new content fields. Removed: `balance.fly` and `FlyTuning`.
 - The guide's place and the wreck's dot (entry 141): no new content fields and no save fields.
 - The tide trial's verdict (entry 144): no new content fields and no save fields.
+- The tide pool round (entry 145): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.
