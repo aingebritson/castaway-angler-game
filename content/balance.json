@@ -134,10 +134,18 @@
   "trap": {
     "catchesPerHour": 0.6
   },
-  "legendaryChance": 0.1,
   "legends": {
+    "chance": {
+      "bait": 0.12,
+      "lure": 0.05,
+      "named": 0.065
+    },
     "offSeasonMult": 0.05,
-    "offPhaseMult": 0.05
+    "offPhaseMult": 0.05,
+    "climbAfter": 100,
+    "climb": 0.0008,
+    "climbOffPhaseMult": 0.2,
+    "creditMax": 150
   },
   "creelLimit": 12
 }

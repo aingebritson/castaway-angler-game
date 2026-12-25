@@ -291,7 +291,6 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
 .coach-ring.soft { box-shadow: 0 0 0 4px #ffd874, 0 0 0 2000px rgba(4,12,18,.25); }
 @keyframes ring { 0%,100% { outline: 0 solid rgba(255,216,116,.0); } 50% { outline: 10px solid rgba(255,216,116,.25); } }
 .coach-bubble { position: absolute; left: 16px; right: 16px; pointer-events: auto; padding: 12px 14px; border-radius: 16px; background: #fffaf0; color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.4; box-shadow: 0 8px 26px rgba(0,0,0,.35); animation: pop .35s cubic-bezier(.2,1.3,.4,1); }
-.coach-bubble.top { top: calc(var(--safe-t) + 64px); }
 .coach-arrow { position: absolute; width: 18px; height: 18px; background: #fffaf0; transform: rotate(45deg); }
 .coach-arrow.above { bottom: -8px; }
 .coach-arrow.below { top: -8px; }
@@ -355,16 +354,16 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
 .stamp { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; border: 1.5px dashed var(--gold); color: #8a6410; font-size: 11.5px; font-weight: 700; transform: rotate(-1deg); }
 .learned .stamp { display: block; width: fit-content; margin: 4px 0; }
 .talk-tap { text-align: right; font-size: 11px; font-weight: 600; color: var(--ink-faint); padding-top: 2px; }
-.said { margin-top: 12px; }
-.said summary { font-size: 12px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
-.said button { display: block; width: 100%; text-align: left; padding: 6px 2px; font-size: 13.5px; border-bottom: 1px solid var(--paper-3); }
+.said-before { margin-top: 12px; line-height: 1.35; }
+.said-before summary { font-size: 12px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+.said-before button { display: block; width: 100%; text-align: left; padding: 6px 2px; font-size: 13.5px; border-bottom: 1px solid var(--paper-3); }
 .ask { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .ask .tab.heard { opacity: .6; }
 /* Something not yet heard (decisions entry 135): a coral dot on a person's door, their portrait and the button that holds it. */
-.new { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 2px var(--paper); pointer-events: none; }
-.hs .dot .new { right: 1px; top: 1px; box-shadow: 0 0 0 2px rgba(245,236,214,.95); }
+.unheard { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 2px var(--paper); pointer-events: none; }
+.hs .dot .unheard { right: 1px; top: 1px; box-shadow: 0 0 0 2px rgba(245,236,214,.95); }
 .face { position: relative; flex: none; }
-.face .new { right: -1px; top: -1px; }
+.face .unheard { right: -1px; top: -1px; }
 .talk-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .talk-row .btn:disabled { opacity: .55; }
 .lit { position: relative; }

@@ -4,7 +4,7 @@ import { loadContentNode, readContentFiles } from '../src/content/loadNode';
 import { PHASES } from '../src/content/schema';
 import { type CatchCtx, legendChance, legendaryActive, legendaryBite, spoolOf, weightFor } from '../src/sim/catch';
 import { LEGEND_HOLD_OFF, botReels, botSteers, simulateFight, startFight, stepFight } from '../src/sim/fight';
-import { minutesToSign } from '../src/sim/legends';
+import { castsToHook, minutesToSign } from '../src/sim/legends';
 import { makeRng } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
 import { type Ctx, addItem, catchCtx, grantClue, holds, keepFish, loseFish, recordCatch, releaseFish, rollBite, travel } from '../src/state/actions';
@@ -270,16 +270,13 @@ describe('the legend arc', () => {
   });
 
   it('hooked within an hour when everything holds; within a month of daily play from any start date', () => {
-    // Bite rolls per cast and seconds per cast at the drop-off, on the spoon rig most players bring him.
+    // Seconds per cast at the drop-off, on the spoon rig most players bring him; half of players have him by then.
     const r = runSim(content, { locationId: 'rocky-point', rigId: 'skipper-spoon', casts: 3000, at: JAN_NOON, seed: 4, deviceTz: 'America/Belize', finder: 1 });
     const z = r.zones.find((x) => x.zoneId === 'drop-off')!;
     expect(z.reachable).toBe(true);
-    const rolls = (z.casts - z.none) / z.casts;
     const rig = rigFromPreset(content, 'skipper-spoon');
-    const minutes = (month: number) => {
-      const p = legendChance(IRON, { content, locationId: 'rocky-point', zoneId: 'drop-off', phase: 'day', month, rig, method: 'lure', moon: 0 });
-      return z.meanCycleS / (rolls * p) / 60;
-    };
+    const minutes = (month: number) =>
+      (z.meanCycleS * castsToHook(IRON, { content, locationId: 'rocky-point', zoneId: 'drop-off', phase: 'day', month, rig, method: 'lure', moon: 0 }, 0.5)) / 60;
     const peak = minutes(0);
     expect(peak).toBeLessThanOrEqual(60);
     // Ten minutes a day at his water, at the right hour, finds him within thirty days, whatever the month.
@@ -295,15 +292,18 @@ describe('the legend arc', () => {
     const count = (st: GameState) => {
       let hits = 0;
       for (let i = 0; i < 3000; i++) {
+        st.stats.casts++;
         const b = rollBite(st, ctx, 'drop-off');
         if (b.kind === 'fish' && b.legendaryId === 'ironjaw') hits++;
       }
       return hits / 3000;
     };
-    expect(count(s)).toBeGreaterThan(0.07);
-    expect(count(s)).toBeLessThan(0.13);
+    const p = b.legends.chance.lure;
+    const rate = count(s);
+    expect(rate).toBeGreaterThan(p * 0.7);
+    expect(rate).toBeLessThan(p * 1.3);
     legendRec(s, 'ironjaw').fate = 'released';
-    expect(count(s)).toBeGreaterThan(0.07);
+    expect(count(s)).toBeGreaterThan(p * 0.7);
     legendRec(s, 'ironjaw').fate = 'kept';
     expect(count(s)).toBe(0);
   });
@@ -401,6 +401,7 @@ describe('the legend arc', () => {
     // A snapped line takes the spoon with it; tied on again, he is as likely as ever.
     addItem(s, 'spoon', 1);
     s.rig.lure = 'spoon';
+    s.rig.method = 'lure';
     expect(legendChance(IRON, catchCtx(s, ctx, 'drop-off', 'lure')!)).toBe(before);
   });
 

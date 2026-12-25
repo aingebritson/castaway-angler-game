@@ -17,7 +17,7 @@ import { legendsWithSigns } from '../../sim/legends';
 import { type Rng, clamp, lerp, makeRng, range } from '../../sim/rng';
 import { beginCast, catchCtx, isDark, landFish, landJunk, loseFish, rigOf, rigProblem, rollBite, stolenBait, sunAt, takenFish } from '../../state/actions';
 import { companionHere, companionLine, landCues } from '../../state/companions';
-import { legendHooked, legendTook, legendWitnessed } from '../../state/legends';
+import { drawLegend, legendDue, legendHooked, legendTook, legendWitnessed } from '../../state/legends';
 import type { Light } from '../light';
 import { type Fit, IDENTITY } from '../fit';
 import { type G, type FinderLine, type FishPhase, type FishingHost, type ShownEvent, type ShownSign, type Swimmer, type Ripple, type Drop, K, Y_NEAR, HANDS } from './types';
@@ -49,6 +49,10 @@ export class Fishing {
   fight: FightState | null = null;
   private fightRng: Rng = makeRng(1);
   lure = { d: 0, speed: 0, rate: 0, followed: false };
+  /** The last zone this retrieve has been worked in, for a legend's one chance there. */
+  private workedIn = '';
+  /** A legend on his way to the lure: he takes once it is in to `at`, and nothing else comes near it. */
+  coming: { bite: FishBite; zone: Zone; at: number } | null = null;
   private pendingJunk: string | null = null;
   private landT = 0;
   private landFrom = { x: 0.5, y: 0.6 };
@@ -282,6 +286,8 @@ export class Fishing {
     this.hooked = null;
     this.takers = [];
     this.pendingJunk = null;
+    this.workedIn = '';
+    this.coming = null;
     this.under = 0;
     this.host.audio.play('cast');
     this.setPhase('flying');
@@ -377,6 +383,34 @@ export class Fishing {
     this.host.audio.play('hook');
     vibrate([20, 30, 20], this.host.store.state.settings.haptics);
     this.beginFightOrLand(bite, this.cast.d);
+  }
+
+  /** A fish takes the lure as it is worked: a splash, and it hooks itself. */
+  private takeLure(bite: FishBite, zoneId: string): void {
+    const pos = this.lurePos();
+    this.bite = bite;
+    this.cast.zoneId = zoneId;
+    this.host.audio.play('bite');
+    this.splash(pos.x, pos.y, 10, 0.8);
+    this.host.audio.reel(0);
+    this.strike();
+  }
+
+  /**
+   * The lure is worked in a zone for the first time this cast. A legend who lives there has his chance now, whatever
+   * else may strike (decisions entry 146). If he is coming, he takes somewhere between here and the end of his water.
+   */
+  private callLegend(zone: Zone): void {
+    const { store } = this.host;
+    this.workedIn = zone.id;
+    if (!legendDue(store.state, store.ctx(), zone.id)) return;
+    const bite = store.act(drawLegend, zone.id);
+    if (bite) this.coming = { bite, zone, at: range(this.fx, Math.min(this.lure.d, this.endOf(zone)), this.lure.d) };
+  }
+
+  /** Where a retrieve is about to leave a zone. */
+  private endOf(zone: Zone): number {
+    return Math.max(zone.minCastRange, RETRIEVE_END) + 0.01;
   }
 
   private beginFightOrLand(bite: FishBite, d: number): void {
@@ -567,6 +601,7 @@ export class Fishing {
     this.host.audio.reel(0);
     this.endDuel();
     this.follow = null;
+    this.coming = null;
     this.takers = [];
     this.steer = 0;
     this.fight = null;
@@ -696,6 +731,17 @@ export class Fishing {
         this.floatPos = pos;
         if (l.speed > 0.15 && this.fx.next() < dt * 4) this.ripples.push({ x: pos.x, y: pos.y, age: 0, life: 0.5, size: 0.025 });
         const inBand = !!lure && l.speed >= lure.speedBand[0] && l.speed <= lure.speedBand[1];
+        if (inBand && this.workedIn !== this.zoneAt(l.d).id && !this.coming) this.callLegend(this.zoneAt(l.d));
+        const c = this.coming;
+        if (c) {
+          // He takes as it is worked, or at the last of his water however it is moving. Any follow becomes the take.
+          if (l.d <= c.at && (inBand || l.d <= this.endOf(c.zone))) {
+            this.coming = null;
+            this.follow = null;
+            this.takeLure(c.bite, c.zone.id);
+          }
+          break;
+        }
         events.updateFollow(this, dt, l.d);
         if (this.follow) {
           // he is behind the lure: nothing else comes near it
@@ -704,12 +750,7 @@ export class Fishing {
           if (!swim.arriving(this) && this.fx.next() < l.rate * dt) {
             const bite = store.act(rollBite, this.zoneAt(l.d).id, events.eventAt(this, pos.x, pos.y)?.def.boost);
             if (bite.kind === 'fish') {
-              this.bite = bite;
-              this.cast.zoneId = this.zoneAt(l.d).id;
-              audio.play('bite');
-              this.splash(pos.x, pos.y, 10, 0.8);
-              audio.reel(0);
-              this.strike();
+              this.takeLure(bite, this.zoneAt(l.d).id);
               break;
             } else if (bite.kind === 'junk') {
               this.pendingJunk = bite.itemId;

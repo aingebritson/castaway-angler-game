@@ -431,14 +431,19 @@ export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
  * The chance he takes this cast (improvement spec 12.3). Every condition but the season and the time of day must
  * hold. His months and his hours are only his best: outside them the chance is cut, never nothing, so no time of
  * day is the only time for him (decisions entry 132).
+ *
+ * `casts`: how many casts have been fished for him without him. After the first `climbAfter`, each one raises his
+ * chance, more slowly out of his hour, until it is what it would be at his best (decisions entry 146).
  */
-export function legendChance(leg: Legendary, ctx: CatchCtx): number {
+export function legendChance(leg: Legendary, ctx: CatchCtx, casts = 0): number {
   if (!MUST.every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
-  const b = ctx.content.balance;
-  const base = leg.spawn.chancePerCast || b.legendaryChance;
-  const season = legendDimensionHolds(leg, 'season', ctx) ? 1 : b.legends.offSeasonMult;
-  const hour = legendDimensionHolds(leg, 'when', ctx) ? 1 : b.legends.offPhaseMult;
-  return base * season * hour;
+  const b = ctx.content.balance.legends;
+  const best = b.chance[leg.tier === 'named' ? 'named' : ctx.rig.method];
+  const hour = legendDimensionHolds(leg, 'when', ctx);
+  const season = legendDimensionHolds(leg, 'season', ctx);
+  const own = best * (season ? 1 : b.offSeasonMult) * (hour ? 1 : b.offPhaseMult);
+  const climbed = b.climb * (hour ? 1 : b.climbOffPhaseMult) * Math.max(0, casts + 1 - b.climbAfter);
+  return Math.min(best, own + climbed);
 }
 
 export function legendaryBite(leg: Legendary, ctx: CatchCtx): FishBite {

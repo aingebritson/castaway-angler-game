@@ -170,12 +170,14 @@ W = a \times L^{b}
 
 - **Clues** come by two routes for each dimension: from a person (an errand, a remark, a topic, a letter, the museum's wing letter) and from a sign on the water.
 - **Signs.** A shadow, a jump, a swirl, a follow or a take, at his water and under some of his conditions. The castaway's first words on each come on a thought card. A sign seen once he is named teaches the clue for the condition that held as it happened. Each legend has three or more kinds of sign.
-- **Best times, not windows.** When his place, bait and moon hold, each cast has his chance (10 percent) at his best hour in his season. His season and his time of day are only his best: out of either, the chance is ×0.05 (`offSeasonMult`, `offPhaseMult`), and out of both, ×0.0025. So he takes in about 7 minutes of fishing at his best and over two hours out of season, and his signs show all year. He can bite before he is named. His best hours always take in a long part of the day, day or night, never dawn or dusk alone (section 14).
-- **The finder's big mark** (decisions entry 138). With a fish finder aboard, a zone's label shows a sonar arch when a legend or named fish could take there right now: his place, his best hour, his best months and his moon all hold. What is on the hook doesn't count, so the mark shows whatever the rig. It never says which fish or which conditions. Out of his best hour or months he can still take, at the cut chance, but there is no mark. A fish kept, or a named fish not yet heard of, shows nothing, because he can't take.
+- **Best times, not windows** (decisions entries 99, 132 and 146). When his place, bait and moon hold, each cast fished in his water has his chance, once, whether or not anything else bites: 5 percent on a lure and 12 on bait, at his best hour in his season. His season and his time of day are only his best: out of either, the chance is ×0.05 (`offSeasonMult`, `offPhaseMult`), and out of both, ×0.0025.
+- **The chance climbs.** After 100 casts without him, each one adds 0.08 points to his chance, and a fifth of that out of his hour, until it is what it would be at his best. The count starts again once he is hooked. So at his best he comes in about 5 minutes of nonstop casting. Out of season at his hour, half of players have him by about 120 casts, nine in ten by about 170 and nearly everyone by about 200: about half an hour on a lure, and a little over an hour on slow live bait. The wrong hour takes about half as long again. All of it is in `balance.legends`, measured with `npm run legend-odds`.
+- **His water all year.** His signs show in every month, and he can bite before he is named. His best hours always take in a long part of the day, day or night, never dawn or dusk alone (section 14).
+- **The finder's big mark** (decisions entry 138). With a fish finder aboard, a zone's label shows a sonar arch when a legend or named fish could take there right now: his place, his best hour, his best months and his moon all hold. What is on the hook doesn't count, so the mark shows whatever the rig. It never says which fish or which conditions. Out of his best hour or months he can still take, at a lower chance, but there is no mark. A fish kept, or a named fish not yet heard of, shows nothing, because he can't take.
 - **The duel.** His fight runs in stages, such as a run, jumps, a dive for cover to be steered off and a second wind, and the castaway says a line at each. He cannot be landed before his last stage. Top gear lands him about 94 percent of the time when steered, in about 90 seconds, and about a third of the time when not.
 - **Afterward.** Keeping him ends his story: he is mounted on the trophy wall. Releasing him earns a plaque under his kind's museum wing, and he stays in the water to be met and duelled again; a later landing earns a remark and a journal line, never the first landing's rewards. A legend of a protected kind can only be let go. Every person who knows him has a word when he is landed.
 
-**Named fish.** Two or three per region (`tier: 'named'`), each one person's story: one or two conditions, which are exactly his clues, and an ordinary fight for the gear of his place. A named fish bites only once he has been heard of, at 5 percent a cast. He is kept or let go as a legend is; a kept one goes on the trophy wall, and none gets a museum plaque or counts as a legend.
+**Named fish.** Two or three per region (`tier: 'named'`), each one person's story: one or two conditions, which are exactly his clues, and an ordinary fight for the gear of his place. A named fish bites only once he has been heard of, at 6.5 percent a cast, by the same rule as a legend: one chance a cast, cut out of his best times, and climbing. He is kept or let go as a legend is; a kept one goes on the trophy wall, and none gets a museum plaque or counts as a legend.
 
 **Beyond fish.** Crustaceans, cephalopods, molluscs and echinoderms use the same model with their own methods (trap, net, hand). Sighting-only animals, such as turtles, rays and dolphins, appear in scenes and count as field guide sightings. Each zone has a junk table. On the island it nets flotsam to build with: driftwood, rope, planks, canvas, crates, shells and sea glass, and now and then a message in a bottle. Off the island it nets finds to sell, never materials: sea glass, old coins, bottles, lures lost by other anglers, and each region's own curios, such as a British Honduras cent, a hank of piassava or a lump of Homer's beach coal (decisions entry 137).
 
@@ -479,7 +481,7 @@ type Legendary = {
   list?: { order: number; line: string; heard: boolean };   // his line on the other castaway's list
   regions?: string[];            // whose people know him, if more than his own
   spawn: { locationId: string; zone: string; phases: string[]; months: number[];
-           rig: string[]; moon?: number[]; chancePerCast: number };   // months are his best, not a window
+           rig: string[]; moon?: number[] };   // phases and months are his best, not a window
   clues: { dimension: "where" | "when" | "season" | "bait" | "moon"; text: string; sourceQuestId: string }[];
   fight?: { staminaMult: number; pullMult?: number; phases?: LegendPhase[] };   // the duel in stages
   signs: Sign[];                 // shadow, jump, swirl, follow, take
@@ -530,7 +532,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Wing exhibits | `Region.exhibits` | Something handed over in an errand, on show in the region's wing once a condition holds, with a line on what it is |
 | Drawn looks | `Species.surfacing`, `Item.tint`, `Location.scene.surf` | What the scene draws or plays rather than paints: an air-breather's pod and fin, a rod's and a float's colours, the surf's loudness |
 
-**One file for tuning.** `balance.json` holds every number a designer would want to turn: rarity weights, fight thresholds, hook windows, regrowth timers, prices, legendary chance.
+**One file for tuning.** `balance.json` holds every number a designer would want to turn: rarity weights, fight thresholds, hook windows, regrowth timers, prices, a legend's chance and how it climbs.
 
 ## 12. Research and writing
 
@@ -694,7 +696,8 @@ Exceptions, each deliberate:
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
 | A lure's seconds and strikes an hour in each zone, cast to its far edge | `npm run sim` | For the balance review |
-| Legend timing and duel odds | `tests/legends.test.ts`, `named-fish.test.ts`, `rio-people.test.ts` | Error |
+| Legend timing and duel odds | `tests/legends.test.ts`, `legend-odds.test.ts`, `named-fish.test.ts`, `rio-people.test.ts` | Error |
+| How many casts and minutes a legend takes in the real scene | `npm run legend-odds` | For the balance review |
 
 The writing review checks what cannot be counted: that no role or errand shape is copied, that each thread has its beginning, middle and end, and the voice test.
 

@@ -29,17 +29,21 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 79 | 80, 82 | The rarity target is the species quota |
 | 86 | 88, 126, 134 | Porto Mariuá introduces itself the same way; hotspot conditions are the one condition language; an errand scene as a door opens introduces too |
 | 93 | 135 | Opening a person plays only a first meeting and the errand after it; remarks, later errands and the ending's follow-on wait to be chosen; the word of the day is the line, not a card |
+| 99, 100 | 132, 146 | A legend's hour is his best, not a window; he has one chance on each cast, whether or not anything bites, and it climbs after a hundred casts without him |
 | 101 | 107, 110 | The list has a fourth line, Alaska's |
+| 102 | 146 | A named fish's chance is 6.5% a cast, and climbs too |
 | 129 | 134 | Every kind of line, not only those that wait, names a townsperson only once met; a line in a list may wait |
 | 105 | 109 | What the castaway wants after the river is settled |
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
+| 132 | 146 | Out of his hour a legend's chance also climbs, at a fifth of the speed |
+| 138 | 146 | A long hunt out of season is no longer 1 strike in 200: it climbs. The mark's rule stands |
 | 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
 | 140 | 142 | The reef's signature is settled: real tides |
 | 142 | 144 | The theme's words, the turtle's promise, the reader, the wharf's thief and the crocodile; the tides are tried and stay |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; a legend's odds and the ribbon, 146. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1306,6 +1310,52 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Facts corrected in the plan from the dossier:** the marlin club stopped killing in 2005, not 2006; the 64,000 turtles were in the water at one time, not a season's count; herring at the wharf, not sardines; closed seasons for black jewfish and Spanish mackerel; the outer strips where trolling is banned from January to August.
     - **Tide pooling is Andy's idea and is not decided.** The proposal is in `docs/REEF-PLAN.md`, section 4.
 
+## A legend's odds, and the ribbon (25 December 2026)
+
+146. **A legend has one chance on every cast, and it climbs; the "New species" ribbon is whole again** (two playtest notes of 25 December 2026; Andy: "Start the fixes"). This changes entries 99, 100, 102 and 132 in part. Andy had cast a popper for Old Gold more than 500 times without a take. Hooking him once is the only way to the list's fourth line, and so to Alaska.
+    - **What was wrong.** The spec said "each cast has his chance". The code gave him one for each *bite*, in the zone the lure was in as something struck. On bait nearly every cast ends in a bite, so the two were close. A popper crosses Old Gold's water, the far edge of the lagoon, in about two seconds, and something struck there on 1 cast in 5. Out of season that made his chance about 1 cast in 1,000, not 1 in 200.
+    - **One draw a cast.** `drawLegend` in `state/legends.ts` gives each legend who could take here one draw on each cast fished in his water, whether or not anything else bites. It is one rule for every legend and named fish, with no id in code.
+      - *On a lure*, the draw comes the first moment the lure is worked in his zone at a speed that fishes. If he is coming, he takes at a random point between there and the end of his water, so it looks like any strike. Nothing else comes near the lure meanwhile, and a follow turns into the take. A lure that falls short, or lies where it fell, is no cast of his.
+      - *On bait*, the draw is the cast's first bite. A bait wound in before anything takes it is not counted. A second bite on the same cast, after a nibble or a missed strike, gives him no second draw, as it used to.
+      - *On a fish cast to by sight*, its take is the cast's bite. If he comes instead, the fish bolts. No water has both today, so a test covers it with a made-up legend.
+      - Two legends in one water each have their own draw and their own count.
+    - **The chance climbs.** For the first 100 casts it is his own. After that each cast adds 0.08 points, and a fifth of that out of his hour, until it reaches his best. It never makes him take in the wrong water, on the wrong bait or at the wrong moon. The count starts again once he is hooked, so after a lost fish his chance is his own again, never less. A strike missed leaves the count as it was.
+      - *Why a fifth out of his hour.* Fishing only at the wrong hour still brings him, in an hour or two at most for nine players in ten on a lure or live bait. The "when" clue is still worth having: without it the hunt takes about half as long again out of season, and about ten times as long in it.
+    - **His best chance is by method, not one number** (`balance.legends.chance`): 5% on a lure, 12% on bait, 6.5% for a named fish. It was 10% a bite, and 5% for a named fish. `spawn.chancePerCast` said the same in every record and is gone, with `legendaryChance`.
+      - *A lure at 5%, not 10%.* A lure cast lasts 10 to 15 seconds and a bait cast 20 to 45. With every cast now counting, 10% would bring Old Gold in two minutes in his season. The aim was 3 to 7. At 5% he is still quicker than he was.
+      - *Bait at 12% and named fish at 6.5%.* The old rule gave some bait casts two or three draws. A little more on the one draw makes up for the ones lost, so nobody's legend is harder than it was.
+    - **Measured** in the real scene with the new `npm run legend-odds`, which plays `Fishing` from the phone save, nonstop. Casts, and minutes of them, until half of players have him, and until nine in ten do:
+
+      | Hunt | Before: half | Before: nine in ten | Now: half | Now: nine in ten |
+      | --- | --- | --- | --- | --- |
+      | Old Gold on a popper, December, day | 704 (145 min) | 2,331 (481 min) | 130 (27 min) | 169 (35 min) |
+      | The same with the button held down | 1,434 (249 min) | 4,746 (824 min) | 130 (22 min) | 169 (29 min) |
+      | Old Gold, December, night | 33,138 (138 h) | 110,063 (457 h) | 191 (47 min) | 268 (66 min) |
+      | Old Gold, October, day (his best) | 34 (7 min) | 108 (22 min) | 14 (3 min) | 45 (9 min) |
+      | Old Gold, October, night | 1,455 (363 min) | 4,817 (20 h) | 160 (40 min) | 245 (61 min) |
+      | Old Ironjaw on a spoon, July, day | 810 (203 min) | 2,681 (673 min) | 130 (32 min) | 169 (42 min) |
+      | Old Ironjaw, July, night | 24,506 (100 h) | 81,392 (333 h) | 191 (48 min) | 268 (68 min) |
+      | Old Ironjaw, January, day (his best) | 43 (11 min) | 136 (34 min) | 14 (3 min) | 45 (11 min) |
+      | The Bishop on live bait, January, night | 139 (95 min) | 461 (315 min) | 110 (74 min) | 158 (107 min) |
+      | The Bishop on live bait, January, day | 2,785 (25 h) | 9,251 (81 h) | 189 (97 min) | 266 (137 min) |
+      | The Bishop on live bait, July, night (his best) | 7 (5 min) | 22 (16 min) | 6 (4 min) | 19 (14 min) |
+      | The Hatch Cover on bait, off season | 139 (41 min) | 460 (135 min) | 110 (33 min) | 158 (47 min) |
+
+      - The minutes are nonstop casting by a bot. A person takes longer.
+      - A named fish at his best comes by 11 casts for half and 35 for nine in ten. It was 11 to 13 and 35 to 43 on bait, and 19 to 43 and 60 to 137 on a lure.
+      - His season is still worth waiting for: about nine times fewer casts.
+    - **Casts already made count.** The save had each zone's casts (`counts['cast:…']`), but not the lure or the hour, so they earn a credit rather than the full count. It is capped at 150 (`creditMax`), and given only for a legend never yet hooked. At the cap his next cast is 4.3% on a lure, out of season at his hour: soon, and not at once.
+      - *Save version 9* sets those casts aside in `castsBefore` as it loads an older save, so a new game never earns the credit. Each legend's own count is `LegendSave.casts`, and `drawnOn` is the last cast that gave him a draw.
+      - *The phone save* (20 December, 257 casts at the lagoon mouth) is credited with 150 for Old Gold, 112 for the Bishop and 55 for the Landlord. Nothing else in it changes. Its next daytime popper cast is 4.33% (it was about 0.1%). Half of players have him within 15 more casts, about 3 minutes, and nine in ten within 46, about 9.
+    - **Another way to the list's fourth line** was the note's last idea. With the climb it isn't needed.
+    - **The ribbon.** Two styles shared the name `new`: the ribbon (`.banner.new`) and entry 135's coral dot, a plain `.new`. The dot's 12-pixel size, round shape and position reached the ribbon on "New species", "A message in a bottle", "Trap hauled" and "Learned something". The dot is now `.unheard`. The buttons' dots were never affected.
+      - Two more names did the same. `.said` was both a spoken line and the "Said before" list, now `.said-before`. The coach's bubble took the class `top` and with it the header's `.top` rules; its place was already set inline, so the class is gone.
+      - `styles.test.ts` fails if a class is ever again both a rule of its own and a change to another.
+      - Seen at 375 by 812 on the phone save: the four cards, and the dots on a door, a portrait and a button.
+    - **Golden.** What is said, caught, lost and drawn is identical in all six scenes. Only the state hashes differ. With the save version put back to 8 and `castsBefore` left out, all six lines match byte for byte. `npm run sim` gives the same output before and after in six waters, his and the Bishop's among them; it does not play legends.
+    - **Pace.** The usual five seeds give a median launch of 201 minutes, where they gave 161. That is the random stream again, as in entry 132: Deacon's changed chance moves the dice, and the launch falls at the end of a session. Over 200 seeds the median is 162 both before and after, and 107 runs launch by 162 minutes both times.
+    - Tests: `legend-odds.test.ts` (the climb's targets, the slower climb out of his hour, never worse than before, one draw a cast by lure, bait and sight, the count and the credit, the phone save), `styles.test.ts`, and the odds in `legends.test.ts`, `named-fish.test.ts` and `rio-people.test.ts`. `v8-island-launched.json` joins the save fixtures, so the grace-period test in `promises.test.ts` now reads only the saves from before version 8, which are the ones it is about.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1348,4 +1398,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The fly prototype's verdict (entry 140): no new content fields. Removed: `balance.fly` and `FlyTuning`.
 - The guide's place and the wreck's dot (entry 141): no new content fields and no save fields.
 - The tide trial's verdict (entry 144): no new content fields and no save fields.
+- A legend's odds (entry 146): `balance.legends` gains `chance` (`bait`, `lure`, `named`), `climbAfter`, `climb`, `climbOffPhaseMult` and `creditMax`. Removed: `balance.legendaryChance` and `Legendary.spawn.chancePerCast`. Save version 9: `castsBefore` (casts made in each zone before they were counted for each legend), `LegendSave.casts` and `LegendSave.drawnOn`.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

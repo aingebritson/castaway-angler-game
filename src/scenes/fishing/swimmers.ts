@@ -7,6 +7,7 @@ import { vibrate } from '../../platform/audio';
 import { type Cruiser, drawCruiser } from '../../sim/catch';
 import { clamp, range } from '../../sim/rng';
 import { reactToBait, refusal, sighting, sunAt } from '../../state/actions';
+import { drawLegend, legendDue } from '../../state/legends';
 import { TOP_DOWN } from '../silhouettes';
 import { type Swimmer, Y_NEAR } from './types';
 import type { Fishing } from './scene';
@@ -144,8 +145,15 @@ export function noticeCheck(scene: Fishing, moment: SightMoment): void {
   }
 }
 
+/** Something far bigger is at the bait: a sighted fish leaves it. */
+function bolt(scene: Fishing, sw: Swimmer): void {
+  sw.state = 'flee';
+  sw.dir += Math.PI * (0.7 + 0.6 * scene.fx.next());
+}
+
 export function arrive(scene: Fishing, sw: Swimmer): void {
   const { store } = scene.host;
+  if (scene.coming) return bolt(scene, sw);
   const zoneId = scene.phase === 'retrieve' ? scene.zoneAt(scene.lure.d).id : scene.cast.zoneId;
   const r = store.act(reactToBait, zoneId, sw);
   if (r.kind === 'refuse') {
@@ -155,9 +163,15 @@ export function arrive(scene: Fishing, sw: Swimmer): void {
     store.run(refusal, sw.speciesId, r.reason, zoneId);
     return;
   }
-  scene.swimmers = scene.swimmers.filter((s) => s !== sw);
-  scene.hooked = sw;
-  scene.bite = r.bite;
+  // This take is the cast's bite: a legend who lives here and has not had his chance on it has it now.
+  const legend = legendDue(store.state, store.ctx(), zoneId) ? store.act(drawLegend, zoneId) : null;
+  if (legend) bolt(scene, sw);
+  else {
+    scene.swimmers = scene.swimmers.filter((s) => s !== sw);
+    scene.hooked = sw;
+  }
+  const bite = legend ?? r.bite;
+  scene.bite = bite;
   scene.cast.zoneId = zoneId;
   if (scene.phase === 'retrieve') {
     // A lure is moving: the fish hooks itself on the strike.
@@ -167,7 +181,7 @@ export function arrive(scene: Fishing, sw: Swimmer): void {
     scene.strike();
     return;
   }
-  scene.windowLeft = r.bite.hookWindowS;
+  scene.windowLeft = bite.hookWindowS;
   scene.under = 1;
   scene.flash = 1;
   scene.host.audio.play('bite');

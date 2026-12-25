@@ -291,7 +291,7 @@ export function App() {
           else if (h.x > 0.75) cls += ' lbl-r';
           return (
             <button key={h.id} data-hs={h.id} class={`hs ${cls}`} style={hotspotPos(h.x, h.y)} onClick={() => tapHotspot(h)}>
-              <span class="dot">{h.glyph}{count && <span class="cnt">{count}</span>}{fresh && <span class="new" />}</span>
+              <span class="dot">{h.glyph}{count && <span class="cnt">{count}</span>}{fresh && <span class="unheard" />}</span>
               <span class="lbl">{sub}</span>
             </button>
           );

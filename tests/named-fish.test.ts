@@ -7,9 +7,9 @@ import { equip } from './helpers';
 import { assembleContent } from '../src/content/assemble';
 import { loadContentNode, readContentFiles } from '../src/content/loadNode';
 import { PHASES } from '../src/content/schema';
-import { legendChance, legendaryBite, spoolOf } from '../src/sim/catch';
+import { legendaryBite, spoolOf } from '../src/sim/catch';
 import { LEGEND_HOLD_OFF, botReels, botSteers, simulateFight, startFight, stepFight } from '../src/sim/fight';
-import { minutesToSign } from '../src/sim/legends';
+import { castsToHook, minutesToSign } from '../src/sim/legends';
 import { makeRng } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
 import { type Ctx, addItem, catchCtx, openBottle, recordCatch, rollBite } from '../src/state/actions';
@@ -77,9 +77,9 @@ describe('the Bishop', () => {
     const r = runSim(content, { locationId: 'the-cut', rigId: 'master-live', casts: 3000, at: JUL_DUSK, seed: 4, deviceTz: 'America/Belize', finder: 1 });
     const z = r.zones.find((x) => x.zoneId === 'blue-edge')!;
     expect(z.reachable).toBe(true);
-    const rolls = (z.casts - z.none) / z.casts;
     const rig = rigFromPreset(content, 'master-live');
-    const minutes = (month: number) => z.meanCycleS / (rolls * legendChance(BISHOP, { content, locationId: 'the-cut', zoneId: 'blue-edge', phase: 'dusk', month, rig, method: 'bait', moon: 0 })) / 60;
+    const minutes = (month: number) =>
+      (z.meanCycleS * castsToHook(BISHOP, { content, locationId: 'the-cut', zoneId: 'blue-edge', phase: 'dusk', month, rig, method: 'bait', moon: 0 }, 0.5)) / 60;
     expect(minutes(6)).toBeLessThanOrEqual(60);
     for (let m = 0; m < 12; m++) expect(minutes(m), `month ${m}`).toBeLessThanOrEqual(30 * 10);
     console.log(`Bishop: hooked in about ${minutes(6).toFixed(0)} min of dusk fishing in season, ${minutes(0).toFixed(0)} out of it`);
@@ -206,6 +206,7 @@ describe('named fish', () => {
     const deacons = (st: GameState) => {
       let n = 0;
       for (let i = 0; i < 2000; i++) {
+        st.stats.casts++;
         const bite = rollBite(st, ctx, 'shallows');
         if (bite.kind === 'fish' && bite.legendaryId === 'deacon') n++;
       }
@@ -218,8 +219,8 @@ describe('named fish', () => {
     expect(legendStage(s, content, 'deacon')).toBe('known');
     expect(s.clues).toEqual(expect.arrayContaining(['deacon:where', 'deacon:when']));
     const p = deacons(s);
-    expect(p).toBeGreaterThan(0.03);
-    expect(p).toBeLessThan(0.07);
+    expect(p).toBeGreaterThan(b.legends.chance.named * 0.7);
+    expect(p).toBeLessThan(b.legends.chance.named * 1.3);
   });
 
   it('Delphine and Alvarez tell theirs', () => {

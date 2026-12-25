@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { arriveInCayes, content, ctxAt } from './helpers';
 import { type Ctx, addItem, hotspotVisible, keepFish, rackAdd, rackAt, rackCollect, rackHere, rackReady, recordCatch, travel } from '../src/state/actions';
 import { buy, curedWord, fishPrice, freshness, priceNow, sellFish } from '../src/state/port';
-import { type GameState, type KeptFish, SAVE_VERSION, migrate } from '../src/state/state';
+import { type GameState, type KeptFish, migrate } from '../src/state/state';
 import { fishValue, freshLeftMs, freshMult, freshStep, weightFor } from '../src/sim/catch';
 import { junkValue, runSim } from '../src/sim/simulate';
 
@@ -86,7 +86,8 @@ describe('the price by age', () => {
 
 describe('fish already kept when freshness began: a grace period', () => {
   const DIR = new URL('./fixtures/saves/', import.meta.url);
-  const FILES = readdirSync(DIR).filter((f) => f.endsWith('.json') || f.endsWith('.txt')).sort();
+  /** Freshness began with save version 8: only a save from before it holds fish that need the grace. */
+  const BEGAN = 8;
   /** The save as it was written, decoded but not migrated. */
   function raw(file: string): Record<string, unknown> {
     const text = readFileSync(new URL(file, DIR), 'utf8').trim();
@@ -94,6 +95,7 @@ describe('fish already kept when freshness began: a grace period', () => {
     const bin = atob(text.slice(4));
     return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0))));
   }
+  const FILES = readdirSync(DIR).filter((f) => (f.endsWith('.json') || f.endsWith('.txt')) && (raw(f).v as number) < BEGAN).sort();
 
   it('the phone save is among the fixtures', () => {
     expect(FILES).toContain('v7-phone-rio-negro.txt');
@@ -102,7 +104,6 @@ describe('fish already kept when freshness began: a grace period', () => {
   describe.each(FILES)('%s', (file) => {
     it('a fish caught days before the update sells at full price on the first load, and ages from then', () => {
       const r = raw(file);
-      expect(r.v as number).toBeLessThan(SAVE_VERSION);
       const old: KeptFish = { uid: 999_001, speciesId: 'lutjanus-griseus', lengthCm: 40, weightG: 900, grade: 'average', at: NOW - 5 * 24 * H, locationId: 'town-pier' };
       (r.creel as KeptFish[]).push(old);
       (r.larder as KeptFish[] | undefined)?.push({ ...old, uid: 999_002, smoked: true });
