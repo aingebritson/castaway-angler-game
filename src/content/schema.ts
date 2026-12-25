@@ -658,7 +658,6 @@ export const Legendary = z.object({
     months: z.array(z.number().int().min(0).max(11)),
     rig: z.array(z.string()),
     moon: z.array(z.number()).optional(),
-    chancePerCast: z.number(),
   }),
   /**
    * `sourceQuestId` says who gives it: an errand's id, `museum:<region>` (the wing's letter), `letter:<id>`,
@@ -1059,15 +1058,24 @@ export const Balance = z.object({
   bearing: z.object({ speciesNeeded: z.number() }),
   provisions: z.object({ fish: z.number(), species: z.number() }),
   trap: z.object({ catchesPerHour: z.number() }),
-  legendaryChance: z.number(),
-  /**
-   * Legends outside their best months, and outside their best time of day: the chance per cast is multiplied by
-   * each (improvement spec 12.3, decisions entry 132). Never zero, so neither is ever the only time.
-   */
+  /** Legends and named fish: one draw for each cast fished in his water (decisions entry 146). */
   legends: z.object({
+    /** His chance that cast at his best. A cast with a lure is over far sooner than one with bait, so it is worth less. */
+    chance: z.object({ bait: z.number().gt(0).max(1), lure: z.number().gt(0).max(1), named: z.number().gt(0).max(1) }),
+    /**
+     * Outside his best months, and outside his best time of day, his chance is multiplied by each (improvement spec
+     * 12.3, decisions entry 132). Never zero, so neither is ever the only time.
+     */
     offSeasonMult: z.number().gt(0).max(1),
-    offPhaseMult: z.number().gt(0).max(1).default(0.05),
-  }).default({ offSeasonMult: 0.05, offPhaseMult: 0.05 }),
+    offPhaseMult: z.number().gt(0).max(1),
+    /** After this many casts without him, each further one adds `climb` to his chance, up to his chance at his best. */
+    climbAfter: z.number().int().min(0),
+    climb: z.number().gt(0).max(1),
+    /** Out of his best time of day the climb is slower, by this much. */
+    climbOffPhaseMult: z.number().gt(0).max(1),
+    /** The most casts a save is credited with from before they were counted. */
+    creditMax: z.number().int().min(0),
+  }),
   /** Casts between one lesson and the next, so ideas arrive one at a time. */
   creelLimit: z.number(),
 });

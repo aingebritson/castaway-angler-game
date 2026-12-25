@@ -10,8 +10,9 @@
  */
 import type { Content } from '../content/assemble';
 import { LEGEND_STAGES, type LegendStage, type Legendary } from '../content/schema';
-import { type FishBite, formatLength, legendDimensionHolds } from '../sim/catch';
-import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, questMet, runningQuests, takenFish } from './actions';
+import { type FishBite, formatLength, legendChance, legendDimensionHolds, legendaryBite } from '../sim/catch';
+import { chance } from '../sim/rng';
+import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, questMet, runningQuests, takenFish, withRng } from './actions';
 import type { GameState, LegendSave } from './state';
 import { sayable, whenHolds } from './conditions';
 
@@ -97,6 +98,45 @@ export function legendsInWater(s: GameState, content: Content): Legendary[] {
   return Object.values(content.legendaries).filter((leg) => legendBites(s, content, leg.id));
 }
 
+/**
+ * Casts fished for him since he was last on the line. A save from before they were counted starts from the casts
+ * already made in his water, whatever was on the hook, up to a cap; but not if he has been hooked since.
+ */
+export function castsFor(s: GameState, content: Content, leg: Legendary): number {
+  const r = s.legends?.[leg.id];
+  if (r?.casts != null) return r.casts;
+  if ((r?.hooked ?? 0) > 0) return 0;
+  return Math.min(content.balance.legends.creditMax, s.castsBefore[`${leg.spawn.locationId}/${leg.spawn.zone}`] ?? 0);
+}
+
+/** The legends still to have their chance on this cast, in this zone, with what is on the line. */
+function legendsDue(s: GameState, ctx: Ctx, zoneId: string): { leg: Legendary; p: number }[] {
+  const c = catchCtx(s, ctx, zoneId, s.rig.method);
+  if (!c) return [];
+  return legendsInWater(s, ctx.content)
+    .filter((leg) => s.legends?.[leg.id]?.drawnOn !== s.stats.casts)
+    .map((leg) => ({ leg, p: legendChance(leg, c, castsFor(s, ctx.content, leg)) }))
+    .filter(({ p }) => p > 0);
+}
+
+/** Does any legend still have his chance to come here on this cast? Asks only: nothing is drawn, and nothing is counted. */
+export const legendDue = (s: GameState, ctx: Ctx, zoneId: string): boolean => legendsDue(s, ctx, zoneId).length > 0;
+
+/**
+ * A cast is being fished in this zone: each legend who could take here has his one chance on it, and the cast is
+ * counted (decisions entry 146). A cast that has already given him his chance gives him no other. No dice are
+ * thrown where no legend could take.
+ */
+export function drawLegend(s: GameState, ctx: Ctx, zoneId: string): FishBite | null {
+  for (const { leg, p } of legendsDue(s, ctx, zoneId)) {
+    const r = legendRec(s, leg.id);
+    r.casts = castsFor(s, ctx.content, leg) + 1;
+    r.drawnOn = s.stats.casts;
+    if (withRng(s, (rng) => chance(rng, p))) return legendaryBite(leg, catchCtx(s, ctx, zoneId, s.rig.method)!);
+  }
+  return null;
+}
+
 /** Can this sign of his show for this player? He is out there, and they have done what it waits for. The world is the scene's to check. */
 export function signOpen(s: GameState, ctx: Ctx, legendId: string, signId: string): boolean {
   const sign = ctx.content.legendaries[legendId]?.signs.find((x) => x.id === signId);
@@ -149,10 +189,11 @@ export function witnessSign(s: GameState, ctx: Ctx, legendId: string, signId: st
   return [{ type: 'thought', lines }];
 }
 
-/** He is on the line. */
+/** He is on the line. The casts it took are done with: the count starts again. */
 export function legendHooked(s: GameState, ctx: Ctx, legendId: string): void {
   const r = legendRec(s, legendId);
   r.hooked++;
+  r.casts = 0;
   r.heardAt ??= ctx.now;
   countEvent(s, `hooked:${legendId}`);
 }
@@ -190,7 +231,7 @@ export function legendWitnessed(s: GameState, _ctx: Ctx, legendId: string, perso
   countEvent(s, `landed:${legendId}:${personId}`);
 }
 
-/** Lost him. Losing always gives something: what was seen of him, a thought, and talk in town. Never a lower chance next time. */
+/** Lost him. Losing always gives something: what was seen of him, a thought, and talk in town. Never a lower chance next time than his own. */
 export function legendLost(s: GameState, ctx: Ctx, legendId: string): GameEvent[] {
   const leg = ctx.content.legendaries[legendId];
   const r = legendRec(s, legendId);

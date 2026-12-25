@@ -49,6 +49,7 @@ Open the address it prints on your phone (same Wi-Fi), or in a desktop browser a
 | `npm run lint:writing` | The writing lint's full report (`docs/WRITING.md`); fails on any finding but a likely saying |
 | `npm run pace` | Pacing simulator: plays the island at human speed and prints when each lesson and milestone arrives |
 | `npm run sim -- --location rocky-point --rig starter --casts 10000 --at 2027-01-15T16:00Z` | Balance simulator: catch distribution, fight time, coins per hour |
+| `npm run legend-odds -- old-gold river-master-popper 2026-12-26T15:00Z` | How many casts and minutes a legend takes, played in the real fishing scene |
 | `npm run art:prompts` | Write a prompt sheet for every asset still on a placeholder |
 | `npm run art:ingest` | Check, trim and convert images from `art/inbox/` and update the manifest |
 | `npm run icons` | Re-render the app icon |

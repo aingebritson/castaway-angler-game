@@ -5,9 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import { dailyTemplates } from '../src/content/schema';
-import { type FishBite, legendChance, legendaryBite, spoolOf, weightFor } from '../src/sim/catch';
+import { type FishBite, legendaryBite, spoolOf, weightFor } from '../src/sim/catch';
 import { LEGEND_HOLD_OFF, botReels, botSteers, simulateFight, startFight, stepFight } from '../src/sim/fight';
-import { minutesToSign } from '../src/sim/legends';
+import { castsToHook, minutesToSign } from '../src/sim/legends';
 import { makeRng } from '../src/sim/rng';
 import { rigFromPreset, runSim } from '../src/sim/simulate';
 import { waterLevel } from '../src/sim/water';
@@ -334,9 +334,9 @@ describe('Old Gold', () => {
     const r = runSim(content, { locationId: 'rio-lagoon', rigId: 'river-popper', casts: 3000, at: Date.parse('2026-09-15T15:00:00Z'), seed: 4, deviceTz: 'America/Manaus', finder: 1 });
     const z = r.zones.find((x) => x.zoneId === 'lagoon-mouth')!;
     expect(z.reachable).toBe(true);
-    const rolls = (z.casts - z.none) / z.casts;
     const rig = rigFromPreset(content, 'river-popper');
-    const minutes = (month: number) => z.meanCycleS / (rolls * legendChance(OLD_GOLD, { content, locationId: 'rio-lagoon', zoneId: 'lagoon-mouth', phase: 'day', month, rig, method: 'lure', moon: 0 })) / 60;
+    const minutes = (month: number) =>
+      (z.meanCycleS * castsToHook(OLD_GOLD, { content, locationId: 'rio-lagoon', zoneId: 'lagoon-mouth', phase: 'day', month, rig, method: 'lure', moon: 0 }, 0.5)) / 60;
     expect(minutes(9)).toBeLessThanOrEqual(60);
     for (let m = 0; m < 12; m++) expect(minutes(m), `month ${m}`).toBeLessThanOrEqual(30 * 10);
     expect(minutes(4)).toBeGreaterThan(minutes(9) * 5);
@@ -404,6 +404,7 @@ describe('the river’s named fish', () => {
     const neighbours = () => {
       let n = 0;
       for (let i = 0; i < 2000; i++) {
+        s.stats.casts++;
         const bite = rollBite(s, ctx, 'forest-edge');
         if (bite.kind === 'fish' && bite.legendaryId === 'the-neighbour') n++;
       }

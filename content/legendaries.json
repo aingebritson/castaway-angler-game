@@ -21,8 +21,7 @@
       ],
       "rig": [
         "spoon"
-      ],
-      "chancePerCast": 0.1
+      ]
     },
     "clues": [
       {
@@ -290,8 +289,7 @@
         3,
         4,
         5
-      ],
-      "chancePerCast": 0.1
+      ]
     },
     "clues": [
       {
@@ -522,8 +520,7 @@
       ],
       "rig": [
         "popper"
-      ],
-      "chancePerCast": 0.1
+      ]
     },
     "clues": [
       {
@@ -770,8 +767,7 @@
         "day"
       ],
       "months": [],
-      "rig": [],
-      "chancePerCast": 0.05
+      "rig": []
     },
     "clues": [
       {
@@ -827,8 +823,7 @@
         "night"
       ],
       "months": [],
-      "rig": [],
-      "chancePerCast": 0.05
+      "rig": []
     },
     "clues": [
       {
@@ -906,8 +901,7 @@
         "night"
       ],
       "months": [],
-      "rig": [],
-      "chancePerCast": 0.05
+      "rig": []
     },
     "clues": [
       {
@@ -986,8 +980,7 @@
         "night"
       ],
       "months": [],
-      "rig": [],
-      "chancePerCast": 0.05
+      "rig": []
     },
     "clues": [
       {
@@ -1044,8 +1037,7 @@
       "months": [],
       "rig": [
         "fruit"
-      ],
-      "chancePerCast": 0.05
+      ]
     },
     "clues": [
       {
@@ -1112,8 +1104,7 @@
       "months": [],
       "rig": [
         "livefish"
-      ],
-      "chancePerCast": 0.05
+      ]
     },
     "clues": [
       {
@@ -1199,8 +1190,7 @@
         5,
         6,
         7
-      ],
-      "chancePerCast": 0.1
+      ]
     },
     "clues": [
       {
@@ -1497,8 +1487,7 @@
         1,
         2
       ],
-      "rig": [],
-      "chancePerCast": 0.05
+      "rig": []
     },
     "clues": [
       {
@@ -1587,8 +1576,7 @@
       "rig": [
         "bead",
         "fly"
-      ],
-      "chancePerCast": 0.05
+      ]
     },
     "clues": [
       {

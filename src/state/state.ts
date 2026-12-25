@@ -6,7 +6,7 @@ import type { Grade } from '../sim/catch';
 import type { NodeSave, TrapSave } from '../sim/world';
 import { inferObs } from './known';
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 export interface KeptFish {
   uid: number;
@@ -79,6 +79,10 @@ export interface LegendSave {
   hooked: number;
   lost: number;
   landed: number;
+  /** Casts fished for him since he was last on the line: his chance climbs with them. Missing until the first (`castsFor` in legends.ts). */
+  casts?: number;
+  /** The cast (`stats.casts`) he last had his chance on, so that no cast gives him two. */
+  drawnOn?: number;
   /** The choice at the first landing that settled it. Kept ends his story; let go, he is still out there. */
   fate?: 'kept' | 'released';
   /** His first landing, for the wall and the plaque. */
@@ -180,6 +184,8 @@ export interface GameState {
   clues: string[];
   /** Each legend's history, once anything has happened with him. */
   legends: Record<string, LegendSave>;
+  /** Casts made in each zone ("<loc>/<zone>") before casts were counted for each legend: old saves only, and a legend being chased is credited with them. */
+  castsBefore: Record<string, number>;
   /** Species caught today (local day at the place), for same-day badges. */
   today: { day: string; ids: string[] };
   /** Story thoughts already had. */
@@ -244,6 +250,7 @@ export function newGame(seed: number, now: number): GameState {
     legendariesCaught: [],
     clues: [],
     legends: {},
+    castsBefore: {},
     today: { day: '', ids: [] },
     thoughts: [],
     mind: null,
@@ -347,6 +354,13 @@ const MIGRATIONS: Record<number, Migration> = {
       for (const f of list ?? []) if (f && !f.smoked) f.freshFrom ??= now;
     }
     for (const slot of (s.rack ?? []) as RackSlot[]) if (slot) slot.at ??= 'camp';
+  },
+  8: (s) => {
+    // Casts began to be counted for each legend (decisions entry 146). The ones already made in every water are
+    // set aside here, so that a legend being chased is credited with those made in his.
+    const before: Record<string, number> = {};
+    for (const [k, n] of Object.entries((s.counts ?? {}) as Record<string, number>)) if (k.startsWith('cast:')) before[k.slice(5)] = n;
+    s.castsBefore = before;
   },
 };
 

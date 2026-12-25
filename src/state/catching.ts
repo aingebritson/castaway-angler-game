@@ -4,11 +4,11 @@
  */
 import type { Content } from '../content/assemble';
 import type { Phase } from '../content/schema';
-import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type WaitPlan, type Cruiser, type SightReaction, baitType, fishValue, formatLength, legendChance, legendaryBite, planWait, resolveBite, sightReaction, sizeClass } from '../sim/catch';
+import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type WaitPlan, type Cruiser, type SightReaction, baitType, fishValue, formatLength, planWait, resolveBite, sightReaction, sizeClass } from '../sim/catch';
 import { chance } from '../sim/rng';
 import { moonIndex } from '../sim/time';
 import { noteObs } from './known';
-import { legendLanded, legendLost, legendsInWater } from './legends';
+import { drawLegend, legendLanded, legendLost } from './legends';
 import type { GameState, KeptFish } from './state';
 import { type Ctx, type GameEvent, type Reveal, addItem, autoEquip, countEvent, describeRig, entry, has, isDark, log, rigOf, sunAt, takeItem, tidyRig, toast, withRng } from './core';
 import { gain } from './camp';
@@ -54,18 +54,17 @@ export function beginCast(s: GameState, ctx: Ctx, zoneId: string, power = 0.5, b
   return plan;
 }
 
-/** Something takes the bait (or does not). `boost`: the bait is in a water event, and the fish it carries are more likely. */
+/**
+ * Something takes the bait (or does not). `boost`: the bait is in a water event, and the fish it carries are more
+ * likely. If a legend has not had his chance on this cast, this is it (`drawLegend`).
+ */
 export function rollBite(s: GameState, ctx: Ctx, zoneId: string, boost?: Boost): Bite {
   const c = catchCtx(s, ctx, zoneId, s.rig.method);
   if (!c) return { kind: 'none' };
   c.boost = boost;
-  const b = ctx.content.balance;
+  const legend = drawLegend(s, ctx, zoneId);
+  if (legend) return legend;
   return withRng(s, (rng): Bite => {
-    // A legend takes when all his conditions hold, out of his best months now and then; a kept one is gone.
-    for (const leg of legendsInWater(s, ctx.content)) {
-      const p = legendChance(leg, c);
-      if (p > 0 && chance(rng, p)) return legendaryBite(leg, c);
-    }
     if (s.stage) return { kind: 'junk', itemId: 'message-bottle' };
     let bite = resolveBite(c, rng);
     // Until the first catch, the water is kind: a fish, small enough to land, with time to strike.

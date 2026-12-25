@@ -69,7 +69,7 @@ function PersonBlock({ personId }: { personId: string }) {
   return (
     <>
       <div class="item" style={{ alignItems: 'flex-start' }}>
-        <div class="face"><Portrait id={personId} />{hasNews(s, ctx, personId) && <span class="new" />}</div>
+        <div class="face"><Portrait id={personId} />{hasNews(s, ctx, personId) && <span class="unheard" />}</div>
         <div class="grow">
           <div class="t">{p.name} <span class="muted">· {p.role}</span></div>
           <div class="quote" style={{ fontSize: '15px', lineHeight: 1.4, marginTop: '3px' }}>“{line}”</div>
@@ -90,7 +90,7 @@ function PersonBlock({ personId }: { personId: string }) {
         </div>
       )}
       {said.length > 0 && (
-        <details class="said">
+        <details class="said-before">
           <summary>Said before</summary>
           {said.map((x) => <button key={x.key} onClick={() => replay(x.key)}>{x.label}</button>)}
         </details>

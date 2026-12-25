@@ -132,7 +132,7 @@ export function Coach({ step }: { step: CoachStep }) {
           <div class="finger" />
         </div>
       )}
-      <div class={`coach-bubble ${sp.at}`} style={bubbleStyle}>
+      <div class="coach-bubble" style={bubbleStyle}>
         {arrowX != null && sp.at !== 'top' && sp.at !== 'middle' && (
           <i class={`coach-arrow ${sp.at}`} style={{ left: `clamp(14px, ${arrowX - 25}px, calc(100% - 32px))` }} />
         )}
