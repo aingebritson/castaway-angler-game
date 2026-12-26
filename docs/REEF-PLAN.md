@@ -2,7 +2,7 @@
 
 22 December 2026, updated 25 December 2026 · a draft for Andy
 
-Nothing here is built into the game. Andy agreed all six calls in section 3 on 22 December 2026, and added a fifth person, the rival in 3.5 (decisions entry 142). On 25 December Andy played the trial, said yes to the tides, and settled the calls the research raised (entry 144). This plan is corrected to match the research dossier (`research/great-barrier-reef/dossier.md`). Where the two differ on a fact, the dossier is right. Tide pooling, in section 4, is proposed and not agreed yet.
+Nothing here is built into the game. Andy agreed all six calls in section 3 on 22 December 2026, and added a fifth person, the rival in 3.5 (decisions entry 142). On 25 December Andy played the trial, said yes to the tides, and settled the calls the research raised (entry 144). This plan is corrected to match the research dossier (`research/great-barrier-reef/dossier.md`). Where the two differ on a fact, the dossier is right. Tide pooling, in section 4, goes ahead unless playing it on the phone changes Andy's mind.
 
 ## 1. Where things stand
 
@@ -165,7 +165,7 @@ Rich clients have been talked about since the Cayes, and Joelma sells to them, b
 - **Seen only:** crocodile, dugong, manta ray. The green turtle is already in the guide from the island.
 - **Gear:** no rod above the big-game rod. New lures, a tide book, a boat for the inshore spots and one for the outer edge.
 
-### Tide pooling (proposed 25 December 2026, not agreed yet)
+### Tide pooling (going ahead, until Andy has played it for real)
 
 Andy's idea, after the trial: "i wonder if you could work a whole tide pooling mechanic into it or if thats too crazy? if you see all the tide pool creatures the first time that could make it a little less fun, but having a more extensive tide pool creature list could give you reason to keep coming back".
 
@@ -173,7 +173,7 @@ Andy's idea, after the trial: "i wonder if you could work a whole tide pooling m
 
 **What you do.** Tap a pool and you crouch over it, and it fills the screen. Your shadow sends everything into hiding. Hold still, and over a few seconds things come out, the bold ones first and the shy ones last. Move along the pool and they duck back in. Tap one to draw it in your notebook. There is no clock and nothing to miss: whatever hides comes back out. The fly taught us not to hang the fun on a split second.
 
-**You only look.** Nothing is taken from a pool, and nothing is touched. It fits the theme and the place: Queensland's advice to reef walkers is to keep to the sand and off the coral and its animals. The dossier has three of these creatures down for gathering by hand (octopus, trochus, sea cucumber). They would become things to look at.
+**You only look.** Nothing is taken from a pool, and nothing is touched. It fits the theme and the place: Queensland's advice to reef walkers is to keep to the sand and off the coral and its animals. The dossier had three of these creatures down for gathering by hand (octopus, trochus, sea cucumber). They are off that list now.
 
 **Why it lasts.** The notebook has 24 blanks, so you can see how many are left, and three or four creatures are out at each low. Who is out leans on four things:
 
@@ -198,11 +198,24 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 
 **Where it sits.** The ranger asks you to keep the count, as real visitors do there for the Reef Authority's Eye on the Reef. Nothing in the story needs it, because some people would wait weeks for a low tide.
 
-**Who might be in it.** To be sourced or dropped, one by one: blue sea star, giant clam, sea cucumber, trochus, hermit crab, an anemone and its shrimp, Picasso triggerfish, epaulette shark, octopus, tiger cowrie, brittle star, mantis shrimp, sea hare, sea slug, flatworm, decorator crab, moray, cone snail, stonefish, blue-ringed octopus. The last three are dangerous, which is one more reason to look and not touch.
+**Who is in it.** The 24, six to a pool, are sourced in `research/great-barrier-reef/tide-pools.md`, with a true line and an artist's note for each. 19 are solid. Five have a small gap, which their entries name.
+
+| Pool | The twelve on the page | New |
+| --- | --- | --- |
+| Sand | Lollyfish, Picasso triggerfish, textile cone | Wedge sea hare, reef box crab, collector urchin |
+| Coral | Small giant clam, white-spotted hermit crab, brittle star | Christmas tree worm, glass anemone shrimp, tiger cowrie |
+| Deep | Day octopus, epaulette shark, reef stonefish | Ornate octopus, blue-spotted ribbontail ray, long-spined urchin |
+| Outer | Blue sea star, starry moray, and a mantis shrimp | Cushion star, Persian carpet flatworm, red-eyed crab |
+
+- **The mantis shrimp is the purple-spotted one** (entry 147). The peacock on the trial page mostly lives 10 to 30 m down. The purple-spotted one hunts in very shallow water at low tide.
+- **Night is the richer visit.** The ornate octopus comes out only after dark: thirty were counted in one patch of Lizard Island's pools over three moonless low tides.
+- **From the real build on, not on the trial page:** the new lines for seven of the twelve, the mantis shrimp, and the changed odds for the shark and the clam.
 
 **What it costs.** About 20 more paintings, since four were coming anyway, and one or two of a pool close up. That is the real price, on a region that already asks a lot of your art time. Painting six to a sheet and cutting them apart could make it four sittings, but nobody has tried that with our tools.
 
-**Try it first** (built, and waiting for Andy: decisions entry 145). One more round on `tide.html`: crouching over a pool, holding still, a dozen creatures drawn in code and the notebook page. The question is whether looking is fun on a thumb, before anyone paints or sources 24 animals.
+**Tried** (decisions entry 145). Andy, 25 December 2026: "tidepools seem good to me pending playing them for real. we can plan to proceed." Nothing is painted or built until they have played it. The round on `tide.html` has crouching over a pool, holding still, a dozen creatures drawn in code and the notebook page.
+
+**What it changes in the gathering.** Nothing is gathered from the reef flat (entry 147). A shell to pick up beside a pool you may not touch would say the opposite of the pools. The octopus, trochus and lollyfish come off the gathering list, and the spider conch stays off. The list is six, all taken elsewhere: giant mud crab and blue swimmer crab in pots, painted and ornate rock lobster by hand at night, broadclub cuttlefish on a jig by day, and bigfin reef squid on a jig at night. The squid is a reason to stand on the wharf after dark. Whether the wharf's own rules allow jigging is not checked yet.
 
 **Left out unless you want them:** trolling as a new skill, and weather. Marlin would be fished with bait, using the controls you know.
 
@@ -213,7 +226,7 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 - **The green line:** a far edge the cast may not cross.
 - **A place with no fishing:** somewhere to look and sketch.
 - **Closed seasons:** one record by species and date. A named fish out of season is only made rarer now, so Reg could still bite in a closed month, and nothing handles closures whose dates move each year.
-- **The pools,** if agreed: the close look, and the rule for who is out.
+- **The pools:** the close look, and the rule for who is out.
 - **The blackboard:** a small screen in the pub. Errands can already ask for a fish over a set size, so little else is new.
 
 ## 5. The order of work
@@ -223,7 +236,8 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 | 1 | The calls in section 3 ✔︎ | **Decide** |
 | 2 | Research dossier: place, species, tides, rules, the town and its history ✔︎ | Read the people section |
 | 3 | Tides in the engine, tried on one rough place ✔︎ | **Play with it.** Yes, 25 December 2026 |
-| 3b | Tide pooling, one more round on the same page, if agreed | **Play with it** |
+| 3b | Tide pooling, one more round on the same page ✔︎ | **Play it on the phone** |
+| 3c | Source the pool animals ✔︎ | The two calls it raised, both settled (entry 147) |
 | 4 | Story brief and voice sheets, **after you have played some of Alaska** | **Review and change** |
 | 5 | Fishing design | Skim |
 | 6 | The rest of the engine | None |
@@ -247,7 +261,7 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 
 The dossier and `research/great-barrier-reef/sources.md` replace this list for everything but the pools.
 
-- **Tide pools:** [Queensland Parks on reef walking](https://parks.des.qld.gov.au/things-to-do/activities/snorkelling-diving/reef-walking), [Eye on the Reef](https://www.gbrmpa.gov.au/our-work/programs-and-projects/eye-on-the-reef/what-is-eye-on-the-reef), [epaulette sharks at Heron Island](https://sharksandrays.com/epaulette-shark). All from search summaries.
+- **Tide pools:** `research/great-barrier-reef/tide-pools.md` has the animals and their sources. For the idea itself: [Queensland Parks on reef walking](https://parks.des.qld.gov.au/things-to-do/activities/snorkelling-diving/reef-walking), [Eye on the Reef](https://www.gbrmpa.gov.au/our-work/programs-and-projects/eye-on-the-reef/what-is-eye-on-the-reef), [epaulette sharks at Heron Island](https://sharksandrays.com/epaulette-shark). All from search summaries.
 
 - **Tides:** [Queensland tidal planes, 2025](https://www.msq.qld.gov.au/_/media/tmronline/msqinternet/msqfiles/home/tides/2025-semidiurnal-tidal-planes.pdf), read in full. [Cairns king tides](https://www.cairns.qld.gov.au/council/news-notices/news/media-releases/king-tides27). The model's timing rests on Cairns' published January high waters.
 - **1770:** [National Museum of Australia](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble), [Queensland Heritage Register](https://apps.des.qld.gov.au/heritage-register/detail/?id=650262).

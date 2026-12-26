@@ -4,6 +4,8 @@ Research steps 1 to 3 and 5 of `docs/SPEC.md` section 12, with the fishing desig
 
 **Status (22 December 2026).** Research only. No species or occurrence records, story, voices or dialogue. Checked twice (see "Review"). Several of the best pages refused to be read, FishBase among them; "Pages for Andy to save" lists the ones that matter.
 
+**`tide-pools.md` came later and is right where the two differ:** the pool animals, the gathering list, trochus and rock lobster limits, and what may be gathered by hand in a yellow zone.
+
 How claims are marked:
 
 - **S**: a source says it, for this animal or this place.

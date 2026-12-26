@@ -40,11 +40,12 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
 | 140 | 142 | The reef's signature is settled: real tides |
 | 142 | 144 | The theme's words, the turtle's promise, the reader, the wharf's thief and the crocodile; the tides are tried and stay |
+| 145 | 147 | The trial's mantis shrimp gives way to a shallower one, and seven of the twelve get new lines, in the real build |
 | 143 | 145 | The creatures to tap at low water give way to pools to look into; one button goes to the next low and one to the next high |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1389,6 +1390,15 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Pace.** The usual five seeds give a median launch of 201 minutes, where they gave 161. That is the random stream again, as in entry 132: Deacon's changed chance moves the dice, and the launch falls at the end of a session. Over 200 seeds the median is 162 both before and after, and 107 runs launch by 162 minutes both times.
     - Tests: `legend-odds.test.ts` (the climb's targets, the slower climb out of his hour, never worse than before, one draw a cast by lure, bait and sight, the count and the credit, the phone save), `styles.test.ts`, and the odds in `legends.test.ts`, `named-fish.test.ts` and `rio-people.test.ts`. `v8-island-launched.json` joins the save fixtures, so the grace-period test in `promises.test.ts` now reads only the saves from before version 8, which are the ones it is about.
 
+## The reef's pool animals (planning, 25 December 2026)
+
+147. **The tide pools go ahead, with 24 animals, and nothing is gathered from the reef flat** (Andy, 25 December 2026). Nothing is built or painted yet.
+    - **Going ahead, until played for real.** "tidepools seem good to me pending playing them for real. we can plan to proceed." If playing it on the phone changes that, the pools can still go.
+    - **The 24** are in `research/great-barrier-reef/tide-pools.md`: the trial's twelve, checked, and twelve more. 19 are solid and five have a small gap, named in their entries.
+    - **The purple-spotted mantis shrimp takes the peacock's place.** The peacock mostly lives 10 to 30 m down. The purple-spotted one is smaller and plainer, and hunts in very shallow water at low tide.
+    - **Nothing is gathered from the flat,** though a few shells would be legal. The pools say look and don't touch, and a shell to pick up beside them says the opposite. The region's six creatures to take are two crabs, two rock lobsters, a cuttlefish and a squid.
+    - **The trial page stays as it is,** so that Andy plays what was built. The new lines, the mantis shrimp and the changed odds go into the real build.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1433,4 +1443,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The tide trial's verdict (entry 144): no new content fields and no save fields.
 - The tide pool round (entry 145): no new content fields and no save fields.
 - A legend's odds (entry 146): `balance.legends` gains `chance` (`bait`, `lure`, `named`), `climbAfter`, `climb`, `climbOffPhaseMult` and `creditMax`. Removed: `balance.legendaryChance` and `Legendary.spawn.chancePerCast`. Save version 9: `castsBefore` (casts made in each zone before they were counted for each legend), `LegendSave.casts` and `LegendSave.drawnOn`.
+- The pool animals (entry 147): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

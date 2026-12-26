@@ -1,6 +1,6 @@
 # Great Barrier Reef: the tide pool animals
 
-Research for the pools on the reef flat (decisions entry 145): the twelve animals already on the trial page, checked, and twelve more, for a notebook of 24. It also settles the region's gathering list. Done on 25 and 26 December 2026. Research only: nothing here is in the game yet.
+Research for the pools on the reef flat (decisions entry 145): the twelve animals already on the trial page, checked, and twelve more, for a notebook of 24. It also settles the region's gathering list. Done on 25 December 2026. Research only: nothing here is in the game yet.
 
 Source keys such as [TP1] are at the end of this file. Keys without "TP", such as [L4], are in `sources.md`.
 
@@ -377,6 +377,8 @@ Tar spots are packets of sperm on a mated female. A live rock lobster may not be
 
 ## Questions for Andy
 
+Both answered yes, as recommended (`docs/DECISIONS.md` entry 147).
+
 1. **Which mantis shrimp?** I recommend the purple-spotted one: it is true to a pool at low tide, but small and green. The peacock is the showpiece, and it is really a deeper animal.
 2. **Nothing gathered from the flat at all?** I recommend yes, which keeps the spider conch and trochus out.
 
@@ -418,7 +420,7 @@ These refuse automated reading. In order of use:
 
 ## Sources
 
-Accessed 25 and 26 December 2026. **Read**, **Read in part** and **Search excerpt** mean what they mean in `sources.md`. "Abstract read" means only the paper's own summary was read.
+Accessed 25 December 2026. **Read**, **Read in part** and **Search excerpt** mean what they mean in `sources.md`. "Abstract read" means only the paper's own summary was read.
 
 - **[TP1]** Stephenson, T. A., Stephenson, A., Tandy, G., and Spender, M. (1931). The structure and ecology of Low Isles and other reefs. Great Barrier Reef Expedition 1928–29, Scientific Reports 3. [Internet Archive](https://archive.org/details/biostor-175057). Read in part: the pools, flats and animal lists. Old names used there: *Centrechinus* for *Diadema*, *Chiloscyllium ocellatum* for the epaulette shark, *Stoichactis kenti* for the giant carpet anemone, *Tridacna fossor* for the small giant clam.
 - **[TP2]** Roper, C. F. E., and Hochberg, F. G. (1988). Behavior and systematics of cephalopods from Lizard Island, Australia. Malacologia 29(1), 153–193. [Internet Archive](https://archive.org/details/biostor-246277). Read in part: both octopuses, their pools and the blue-ringed octopus.
