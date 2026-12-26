@@ -6,6 +6,16 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 
 ## To explore
 
+### Alaska
+- **The lake's ice painting has a hole in it.** The castaway says they need an auger to get through the ice while a hole stands open beside a bucket, and the hole is there in the unsafe weeks too. *Ideas:* one more painting, the lake frozen with no hole. It could cover the unsafe weeks through content alone; for someone without an auger from 15 December to 20 March, the painting would also need to know about the auger (decision 149 has it follow the date only).
+- **The ice goes from "too thin to stand on" on 14 December to "two feet thick" on the 15th.** *Ideas:* soften the second line. Only someone there on both days would notice.
+- **Everywhere else in Alaska is summer all year.** Homer in December has lupins and green banks. Only the lake has a winter painting. *Ideas:* winter paintings for Homer, the Spit, the Bay, Anchor Point and the Kenai. Andy to decide after playing a while.
+
+### Rio Negro
+Found while checking every place for a painting that disagrees with its water, not in play.
+- **The Flooded Forest at low water.** The map closes it when the water goes low, but someone already standing there can go on fishing, in front of the flooded painting.
+- **The Island Lagoon at low water.** Its text says it is cut off then, but the lagoon mouth can still be fished and the painting does not change.
+
 ### Art
 - **Moving sighting silhouettes look janky.** The dolphin is the worst. Underwater sightings are less bad but still not great. Turns and the dolphin's roll are now smoothed (decision 87). Look again in play; if they still jar, the next step is painted art for the moving shapes, or showing only a splash or wake for dolphins.
 
