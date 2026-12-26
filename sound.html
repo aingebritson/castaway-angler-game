@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#12303f" />
+    <meta name="robots" content="noindex" />
+    <title>Sound trial · Castaway Angler</title>
+    <!-- A trial beside the game (decisions entry 148). It keeps nothing and never touches the game's save. -->
+    <style>
+      html, body { margin: 0; background: #12303f; color: #23313a; }
+      body { font: 15px ui-rounded, system-ui, -apple-system, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+      button { font: inherit; color: inherit; border: 0; padding: 0; touch-action: manipulation; }
+      #list { max-width: 520px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 84px); }
+      h2 { margin: 18px 6px 2px; font-size: 20px; color: #fff; }
+      section > p { margin: 0 6px 8px; color: #fff; opacity: 0.8; line-height: 1.35; }
+      .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 8px; }
+      .pick button { min-height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 650; }
+      .pick button[aria-pressed='true'] { background: #f2c14e; color: #23313a; }
+      .row { display: grid; grid-template-columns: 1fr 54px 54px 44px 44px; gap: 6px; align-items: center; background: #f6f0e2; border-radius: 14px; padding: 6px 6px 6px 10px; margin-bottom: 6px; }
+      .name { display: grid; grid-template-columns: 24px 1fr; align-items: baseline; font-weight: 650; line-height: 1.2; }
+      .name b { font-size: 13px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+      .name em { grid-column: 2; font-style: normal; font-size: 13px; font-weight: 600; color: #1f6f86; min-height: 16px; }
+      .old, .new { min-height: 46px; border-radius: 12px; font-weight: 700; }
+      .old { background: #ddd0b4; }
+      .new { background: #1f6f86; color: #fff; }
+      .old.on { background: #6d5f43; color: #fff; }
+      .new.on { background: #0c3b49; }
+      .none { text-align: center; font-size: 12.5px; opacity: 0.7; }
+      .mark { min-height: 46px; border-radius: 12px; font-size: 19px; filter: grayscale(1); opacity: 0.7; background: rgba(35, 49, 58, 0.09); }
+      .mark[aria-pressed='true'] { filter: none; opacity: 1; }
+      .good[aria-pressed='true'] { background: #a9d8a0; }
+      .bad[aria-pressed='true'] { background: #f0a894; }
+      .hint { grid-column: 1 / -1; margin: 0 0 0 24px; font-size: 13px; opacity: 0.75; }
+      .pad { grid-column: 1 / -1; position: relative; min-height: 56px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; margin-right: 4px; }
+      .pad i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(240, 120, 60, 0.75); }
+      .pad span { position: relative; pointer-events: none; }
+      #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #0b2430; color: #fff; padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px); display: flex; gap: 8px; align-items: center; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.3); }
+      #here { flex: 1; font-size: 13.5px; line-height: 1.25; opacity: 0.85; }
+      #bar button { min-height: 48px; border-radius: 13px; padding: 0 14px; font-weight: 700; background: rgba(255, 255, 255, 0.16); }
+      #bar #copy { background: #f2c14e; color: #23313a; min-width: 132px; }
+      [hidden] { display: none !important; }
+      .over { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 22px; background: rgba(8, 24, 34, 0.72); }
+      .card { width: 100%; max-width: 330px; box-sizing: border-box; background: #f6f0e2; border-radius: 20px; padding: 20px; box-shadow: 0 12px 44px rgba(0, 0, 0, 0.35); }
+      .card h1 { margin: 0 0 10px; font-size: 22px; }
+      .card p { margin: 0 0 12px; font-size: 16px; line-height: 1.42; }
+      .card .do { background: #fbe3a4; border-radius: 12px; padding: 10px 12px; font-weight: 650; }
+      .card button { display: block; width: 100%; min-height: 50px; border-radius: 14px; background: #1f6f86; color: #fff; font-weight: 700; font-size: 16px; }
+      .card textarea { width: 100%; box-sizing: border-box; height: 220px; margin-bottom: 12px; font: 14px/1.4 ui-monospace, monospace; border-radius: 10px; border: 1px solid #ddd0b4; padding: 8px; -webkit-user-select: text; user-select: text; }
+      .card .build { margin: 12px 0 0; font-size: 12px; opacity: 0.7; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <main id="list"></main>
+    <div id="bar">
+      <div id="here"></div>
+      <button id="stop" hidden>Stop</button>
+      <button id="copy">Copy my notes</button>
+    </div>
+    <div id="byhand" class="over" hidden>
+      <div class="card">
+        <p>Press and hold the text to copy it.</p>
+        <textarea id="text" readonly></textarea>
+        <button id="shut">Close</button>
+      </div>
+    </div>
+    <div id="hello" class="over">
+      <div class="card">
+        <h1>Sound trial</h1>
+        <p>The game's sounds, next to new ones made in code. Tap Old, tap New, then mark the new one 👍 or 👎.</p>
+        <p class="do">Turn silent mode off first, or you won't hear anything.</p>
+        <p>Try the phone's own speaker, then headphones.</p>
+        <p>The game itself hasn't changed. Your marks go when you close this page, so tap "Copy my notes" before you do.</p>
+        <button id="go">Start</button>
+        <p class="build" id="build"></p>
+      </div>
+    </div>
+    <script type="module" src="/src/toys/sound/main.ts"></script>
+  </body>
+</html>

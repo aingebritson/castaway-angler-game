@@ -19,6 +19,18 @@ A round on the tide page (`tide.html`, version 0.2.0, decisions entry 145), wait
 - **Do the hints on the blanks help, or give too much away?** They say where an animal is likeliest, such as "Deep pool, after dark". *Too much:* they become plain question marks.
 - **Did any tap on an animal not count?** *Yes:* that is a fault, so say which animal and what your thumb did.
 
+### Sound
+The sound trial (`sound.html`, version 0.1.0, decisions entry 148), waiting for Andy to listen. Turn silent mode off, go through it once on the phone's own speaker and once on headphones, mark each new sound, and paste what "Copy my notes" gives.
+
+- **Are the new sounds better than the old, taken together?** *Yes:* the full pass goes ahead, over all 24 places and every effect. *No:* free recordings, or the sound stays as it is.
+- **Which are bad?** Each one marked bad gets another try in code, or a free recording. *Likeliest:* the bird on the beach (14), the waves (14 and 15), craft (24) and the page (25).
+- **Can you tell a nibble from a bite without looking,** with a place playing? *No:* they are pushed further apart before anything else.
+- **Does a place still sound right after five minutes?** *It repeats or grates:* longer waits, more takes, or fewer things calling.
+- **Is a place too quiet or too loud** under the other sounds? One number for each place sets it.
+- **String or wood for the tunes** (18 to 21)? The one you pick becomes the game's.
+- **Should the game have music at all** (26)? *Yes:* a few quiet pieces, with a switch to turn them off. *No:* none, and the places speak for themselves.
+- **Did anything stop, stutter or stay silent?** Say what you had just done, such as taking a call or locking the phone.
+
 ## Working well (keep)
 - **The economy at the port.** No real complaints after playtesting; leave prices and earnings alone when reworking the port's pacing.
 - **Fish tire.** At first you can only hold them on the line, but keep at it and they tire until you can reel them in. It's a neat trick; don't lose it in any fight tuning.
