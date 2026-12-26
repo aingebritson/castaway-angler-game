@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { assetUrl } from '../platform/assets';
 import type { Item, Recipe, WaterLevel } from '../content/schema';
-import { lockReason, locationOpen, onMap, regionOpen, waterNow } from '../state/travel';
+import { lockReason, locationOpen, onMap, regionOpen, waterNow, whyNoCast, zoneLock, zonesNow } from '../state/travel';
 import { castRange, fishValue, formatLength, formatWeight, rigPower } from '../sim/catch';
 import { craftCheck, pickProvisions, recipeView } from '../sim/world';
 import { sourceOf } from '../state/sources';
@@ -176,7 +176,10 @@ export function RigPanel({ onClose }: { onClose(): void }) {
     );
   }
   const range = castRange(rig);
-  const zones = loc.zones.filter((z) => z.cast);
+  const ctx = store.ctx();
+  // The water that is here today, with why any of it is closed to this player.
+  const zones = zonesNow(ctx, loc.id).filter((z) => z.cast).map((z) => ({ id: z.id, name: z.name, inReach: range >= z.minCastRange, why: zoneLock(s, ctx, loc.id, z) }));
+  const dry = zones.length ? null : whyNoCast(s, ctx, loc.id);
   const visible = SLOTS.filter((x) => {
     if (x.slot === 'lure') return s.rig.method === 'lure';
     if (['hook', 'bait', 'float', 'sinker'].includes(x.slot)) return s.rig.method === 'bait';
@@ -221,10 +224,12 @@ export function RigPanel({ onClose }: { onClose(): void }) {
       {zones.length > 0 && (
         <div class="need" style={{ marginTop: '8px' }}>
           {zones.map((z) => (
-            <span key={z.id} class={`chip ${range >= z.minCastRange ? 'ok' : 'no'}`}>{range >= z.minCastRange ? '✓' : '✕'} {z.name}</span>
+            <span key={z.id} class={`chip ${z.inReach && !z.why ? 'ok' : 'no'}`}>{z.inReach && !z.why ? '✓' : '✕'} {z.name}</span>
           ))}
         </div>
       )}
+      {zones.map((z) => z.why && <p key={z.id} class="muted">{z.why}</p>)}
+      {dry && <p class="muted">{dry}</p>}
       <p class="muted">Strength is the weaker of rod and line. A fish that pulls harder than that cannot be stopped.</p>
     </Sheet>
   );

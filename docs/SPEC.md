@@ -67,6 +67,8 @@ Fishing is one continuous touch interaction in a portrait scene: drag to cast, w
 
 **Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone is a band of cast distance, from its own start to the next zone's, and is at least 0.15 of a cast wide, so a lure brought back through it spends seconds there (decisions entry 133). Each zone has its own species pool. The rod's cast range decides which zones can be reached.
 
+**Closed water.** A zone can have a season or wait on something the player needs. The painting follows the date and the water level, never what the player carries. When a place has no water left to cast into, the castaway says why on arriving and on a tap: what they lack, or that the season has closed it and the day it opens. The Rig sheet lists the water that is there today, with the reason for any the player cannot fish yet (decisions entry 149).
+
 **Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot. Better rods reach further and wobble less.
 
 **Three active methods**
@@ -522,6 +524,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | A line that waits | `Person.idle`, `daily.rumour`, a companion's lines, a legend's story thoughts | `{ say, when }`: said only while `when` holds (decisions entry 134) |
 | Errand gate | `Quest.when` | An errand offered only once something elsewhere holds |
 | Water event | `Location.events` | Birds, a boil, tailing, a school, rollers or nervous water: where, when, how often, and what it brings |
+| Closed water | `Zone.when`, `Zone.unlock`, `Zone.closed` | A zone's season, what it waits on (with a `why`), and what the castaway says while it is the next to open, with the day filled in |
 | Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
 | Taker | `Location.takers` | A predator that takes hooked fish: zones, phases, prey size, chance per second |
 | Sign and legend stage | `Legendary.signs`, `Legendary.fight.phases` | A legend's signs, what each teaches, and his duel in stages |
@@ -690,6 +693,7 @@ Exceptions, each deliberate:
 | Remark, topic, letter, sign and errand conditions name real ids | Validator | Error |
 | Gear prices rise with stats; one price per item; every tier opens something | Validator | Error |
 | Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
+| A place that some days has no water to cast into says why, and when it opens | Validator | Error |
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
 | No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in any line, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |

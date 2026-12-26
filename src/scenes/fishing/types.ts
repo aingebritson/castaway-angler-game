@@ -17,7 +17,8 @@ export interface FishingHost {
   audio: GameAudio;
   onPhase(phase: FishPhase): void;
   showReveal(reveal: Reveal): void;
-  toast(text: string, glyph?: string, tone?: 'good' | 'warn' | 'info'): void;
+  /** Say something short over the water. The game's returns how long it stays up, in milliseconds. */
+  toast(text: string, glyph?: string, tone?: 'good' | 'warn' | 'info'): number | void;
   /** Open the field guide on what is known of one zone of this water, now, with the bait on the line. */
   askGuide?(zoneId: string): void;
   /** Screen boxes, in canvas pixels, that buttons over the scene take up: zone tags keep out of them. */

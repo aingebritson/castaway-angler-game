@@ -7,6 +7,7 @@ import { EVENT_TAGS, boosted } from '../sim/catch';
 import { gearLadderIssues } from './ladder';
 import * as S from './schema';
 import { mmddDay } from '../sim/time';
+import { zoneExists } from '../sim/water';
 
 export interface Content {
   balance: S.Balance;
@@ -361,7 +362,23 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
   for (const loc of Object.values(locations)) {
     for (const h of loc.scene.hotspots) if (h.when) checkWhen(h.when, `hotspot ${loc.id}/${h.id}`, false);
     for (const u of loc.unlock) checkCond(u, `location ${loc.id} unlock`, false);
-    for (const z of loc.zones) for (const u of z.unlock ?? []) checkCond(u, `location ${loc.id} zone ${z.id} unlock`, false);
+    for (const z of loc.zones) for (const u of z.unlock ?? []) {
+      checkCond(u, `location ${loc.id} zone ${z.id} unlock`, false);
+      if (u.type === 'carrying' && !u.why) err(`location ${loc.id} zone ${z.id}: locked by something to carry, and never says why`);
+    }
+    for (const z of loc.zones) if (z.closed) {
+      const where = `location ${loc.id} zone ${z.id} closed`;
+      checkLines(z.closed, where);
+      if (!z.when) err(`${where}: the zone has no season to wait for`);
+      for (const l of z.closed) if (!S.sayOf(l).includes('{date}')) err(`${where}: "${S.sayOf(l).slice(0, 40)}" never says when: put {date} in it`);
+    }
+    // With no water to cast into, the zone that opens next says why (decisions entry 149).
+    const always = (z: S.Zone) => z.cast && !z.when && !z.unlock;
+    for (const level of new Set<S.WaterLevel | null>(regions[loc.regionId]?.water ?? [null])) {
+      const there = loc.zones.filter((z) => z.cast && zoneExists(z, level));
+      if (there.some(always)) continue;
+      for (const z of there) if (z.when && !z.closed) err(`location ${loc.id} zone ${z.id}: some days there is nowhere to cast here, and it has no "closed" line to say why`);
+    }
     if (loc.kind === 'spot' && loc.zones.some((z) => z.cast) && !loc.zones.some((z) => z.cast && !z.when && !z.unlock)) {
       issues.warnings.push(`location ${loc.id}: every castable zone is seasonal or locked; some days there may be nowhere to cast`);
     }

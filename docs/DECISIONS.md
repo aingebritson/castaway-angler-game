@@ -32,6 +32,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 99, 100 | 132, 146 | A legend's hour is his best, not a window; he has one chance on each cast, whether or not anything bites, and it climbs after a hundred casts without him |
 | 101 | 107, 110 | The list has a fourth line, Alaska's |
 | 102 | 146 | A named fish's chance is 6.5% a cast, and climbs too |
+| 118 | 149 | The Lake's own painting is the ice, and its open water has one of its own, so the weeks between show ice too |
 | 129 | 134 | Every kind of line, not only those that wait, names a townsperson only once met; a line in a list may wait |
 | 105 | 109 | What the castaway wants after the river is settled |
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
@@ -45,7 +46,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, 149. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1420,6 +1421,18 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Limits kept.** `src/platform/audio.ts`, the scenes, the interface and `content/` are untouched, and `npm run golden` is identical. The page makes no `Store` and no storage calls. No audio files and no new dependencies. The build now puts `audio.ts` in a file of its own, because two pages share it. The phone's stored copy of the game grows by 76 kB, the page and its worker.
     - Tests: `sound.test.ts` (26: no bad numbers or clipping, seeds, a big fish against a small one, the nibble and the bite, seams, ten minutes of each place) and `sound-trial.test.ts` (18: the save, the list, the timing, and the soundboard after a phone call, with a stuck clock and through quick changes of place).
 
+## The first Alaska playtest fixes (26 December 2026)
+
+149. **A place's painting follows the date, and water you can't fish says why** (Andy's playtest, 26 December 2026). Andy reached the Lake in late December without an ice auger. It was painted as summer, no tap did anything, and nothing said why.
+    - **The painting never looks in the bag.** The engine chose it from the zones the player could fish. Without the auger the ice zone was gone, so the summer scene showed. It now chooses from every zone the date and the water level leave open. What the player can fish is unchanged.
+    - **The weeks between show ice.** Nobody can fish the Lake from 1 to 14 December or from 21 March to 24 April, on purpose: the ice is unsafe. Those weeks have no open zone, so they show the place's main painting. That is now the ice, and the open water has its own in `scene.zoneBackgrounds`. A painting of the Lake frozen with no hole in it could later be the main one, with the ice zone keeping today's.
+    - **With no water to cast into, the castaway says why.** It is a toast, once on arriving (after the title, the map or a card has gone), and again on a tap. The same words are never up twice at once. It also shows if the season closes the water under someone standing there.
+        - Water locked by something the player lacks gives the `why` it already had, which until now showed only for a whole place, on the map.
+        - Water closed by the season uses `Zone.closed`, a new field: what the castaway says while that zone is the next to open. `{date}` is its first open day, worked out from its own `when` on the place's calendar. Two seasons need different words (new ice, soft ice), and no field held any. A line may wait on a condition, so someone without an auger hears in early December that they will need one.
+    - **The Rig sheet lists only the water that is there today.** Under "What this rig can do", locked water has a cross with its reason below, such as the skiff for Anchor Point's nearshore. With no water at all, the reason stands there alone. Before, it ticked the Lake's open water and its ice all year, and the skiff's water without the skiff.
+    - **The validator holds it.** Where some days leave nowhere to cast, every seasonal zone needs a `closed` line that gives the day, and one line that can always be said. A zone locked by something to carry needs its `why`. The writing lint reads both.
+    - **Not changed:** the dates, the prices, the fish and the save. `npm run golden` is identical. Tests: `closed-water.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1466,4 +1479,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - A legend's odds (entry 146): `balance.legends` gains `chance` (`bait`, `lure`, `named`), `climbAfter`, `climb`, `climbOffPhaseMult` and `creditMax`. Removed: `balance.legendaryChance` and `Legendary.spawn.chancePerCast`. Save version 9: `castsBefore` (casts made in each zone before they were counted for each legend), `LegendSave.casts` and `LegendSave.drawnOn`.
 - The pool animals (entry 147): no new content fields and no save fields.
 - The sound trial (entry 148): no new content fields and no save fields.
+- Closed water (entry 149): `Zone.closed`, the castaway's lines while a place has no water to cast into and this zone is the next to open, with `{date}` for the day. `carrying.why` is now required on a zone's `unlock`. No save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

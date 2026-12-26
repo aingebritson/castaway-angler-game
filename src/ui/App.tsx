@@ -62,10 +62,12 @@ export function App() {
   const [scenes, setScenes] = useState<{ id: number; msg: SceneMsg }[]>([]);
   const [bubble, setBubble] = useState<{ id: number; personId: string; text: string } | null>(null);
 
-  const toast = (text: string, glyph?: string, tone?: string) => {
+  const toast = (text: string, glyph?: string, tone?: string): number => {
     const id = nextId++;
+    const ms = toastMs(text);
     setToasts((t) => [...t.slice(-2), { id, text, glyph, tone }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), toastMs(text));
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), ms);
+    return ms;
   };
 
   useEffect(() => {

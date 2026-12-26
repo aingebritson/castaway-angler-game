@@ -33,7 +33,11 @@ export function zonesAt(loc: Location, level: WaterLevel | null, w?: World): Zon
   return loc.zones.filter((z) => zoneExists(z, level) && (!z.when || !w || whenWorld(z.when, w)));
 }
 
-/** The background art for this water level, falling back to the scene's own. */
+/**
+ * The painting of a place: a seasonal zone's own while that zone is open, then the water level's, then the scene's.
+ * `zones` are the ones the date and the water leave open, never only those the player can reach: what is in the
+ * bag does not change the season (decisions entry 149).
+ */
 export function backgroundAt(loc: Location, level: WaterLevel | null, zones: readonly string[] = []): string {
   const byZone = Object.entries(loc.scene.zoneBackgrounds ?? {}).find(([z]) => zones.includes(z))?.[1];
   return byZone || (level && loc.scene.backgrounds?.[level]) || loc.scene.background;

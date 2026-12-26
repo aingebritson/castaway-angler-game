@@ -1252,6 +1252,9 @@
               "to": "11-30"
             }
           ]
+        ],
+        "closed": [
+          "The ice has gone soft, and I'm not walking out on it. There should be open water by {date}."
         ]
       },
       {
@@ -1270,6 +1273,23 @@
             }
           ]
         ],
+        "closed": [
+          {
+            "say": "The ice is too thin to stand on yet. It should hold me by {date}, but I'd still need an auger to fish it.",
+            "when": [
+              [
+                {
+                  "type": "not",
+                  "cond": {
+                    "type": "carrying",
+                    "item": "ice-auger"
+                  }
+                }
+              ]
+            ]
+          },
+          "It's only new ice, and it won't bear my weight before {date}."
+        ],
         "unlock": [
           {
             "type": "carrying",
@@ -1285,7 +1305,7 @@
       "y": 0.27
     },
     "scene": {
-      "background": "scene/the-lake",
+      "background": "scene/the-lake-ice",
       "waterPolygon": [
         [
           0,
@@ -1316,7 +1336,7 @@
       },
       "hotspots": [],
       "zoneBackgrounds": {
-        "through-ice": "scene/the-lake-ice"
+        "open-water": "scene/the-lake"
       },
       "view": "lake"
     },
