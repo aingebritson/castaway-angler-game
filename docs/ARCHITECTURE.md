@@ -12,11 +12,12 @@ How the code fits together, as of 9 December 2026 (four regions built, v1 in pla
 | State | `src/state/` | `sim/`, `content/` | The save, its reducers and the rules that read it. Runs in Node |
 | Scenes | `src/scenes/` | `state/`, `sim/`, `platform/` | Canvas 2D: the scene engine and the fishing interaction |
 | UI | `src/ui/` | everything above | Preact panels and cards over the canvas |
-| Platform | `src/platform/` | — | The only code that touches browser APIs: storage, clock, audio, assets, install |
+| Sound | `src/sound/` | `sim/rng.ts` | Pure: numbers and an `Rng` in, samples out. No Web Audio, no `Math.random`. Only the sound trial uses it so far (decisions entry 148) |
+| Platform | `src/platform/` | `sound/`, `sim/rng.ts` | The only code that touches browser APIs: storage, clock, audio, assets, install |
 | Dev | `src/dev/` | — | The console harness `T`, loaded only by the dev server |
-| Toys | `src/toys/` | `sim/`, `content/`, `scenes/`, the reducers in `state/`, and `platform/` but for its storage | Trial pages beside the game, linked from nowhere in it (decisions entry 143). Never `state/store.ts`, `platform/storage.ts` or `ui/`: a toy shares the game's origin, so it makes no `Store` and touches neither IndexedDB nor localStorage. `tests/tide-trial.test.ts` walks the page's imports to hold it to that. Its entry touches the DOM, as `main.tsx` does |
+| Toys | `src/toys/` | `sim/`, `sound/`, `content/`, `scenes/`, the reducers in `state/`, and `platform/` but for its storage | Trial pages beside the game, linked from nowhere in it (decisions entry 143). Never `state/store.ts`, `platform/storage.ts` or `ui/`: a toy shares the game's origin, so it makes no `Store` and touches neither IndexedDB nor localStorage. `tests/tide-trial.test.ts` and `tests/sound-trial.test.ts` walk each page's imports to hold it to that. Its entry touches the DOM, as `main.tsx` does |
 
-`sim/`, `state/` and `content/` run in Node too, which is how the tests, `npm run sim` and `npm run pace` play the game without a browser.
+`sim/`, `state/` and `content/` run in Node too, which is how the tests, `npm run sim` and `npm run pace` play the game without a browser. So does `sound/`, which is how its sounds are measured and drawn by someone who cannot hear them (section 8).
 
 ## 2. Boot and the frame
 
@@ -122,6 +123,15 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 - `scenes/placeholder.ts`: what a place looks like until its painting loads: the sky for the hour, the scene's water polygon as water, plain ground. The same for every place. `light.ts` shades it and the paintings for the time of day.
 - `ui/App.tsx`: the screen: the canvas, hotspots, the top bar, the nav, and the queue of cards. `panels.tsx` (bag, rig, craft, camp, map, settings, debug), `port.tsx` (market, shops, board, people, museum), `guide.tsx` (field guide, journal, "What do I know?"), `cards.tsx` (reveal, haul, page, lesson, scene, thought, ending), `coach.tsx` (the opening walkthrough), `bits.tsx` (shared pieces), `hooks.ts` (`useGame`, `useGameState`, `useTick`), `reading.ts` (how long a toast stays up).
 - `toys/tide/`: the tide trial at `tide.html` (decisions entries 143 and 145), a second page in the build. `trial.ts` holds the flat's content, its store in memory, the clock the buttons move, and who is out in the pools; `flat.ts` is the ground (what is wet, where a cast can land, where the pools are); `fishing.ts` is the game's `Fishing` with those limits; `draw.ts` paints it. `pool.ts` is one look into a pool, with what a finger does and no drawing, so the tests can play it; `poolArt.ts` paints it; `animals.ts` lists the twelve with their lines and sources, `animalArt.ts` draws them, and `sketch.ts` turns one into a notebook drawing. `main.ts` is the page's entry. In dev, `tideStep(seconds)` in the console plays it in a hidden browser pane.
+- `toys/sound/`: the sound trial at `sound.html` (decisions entry 148), the third page in the build. `list.ts` is everything on the page, with its number, and turns the marks into text; `story.ts` is the timing of a whole catch; `main.ts` is the page's entry. Its "Old" buttons play the game's own `platform/audio.ts`.
+
+**The new sound code**, which only the trial loads until Andy has listened:
+
+- `sound/dsp.ts` (noise, filters, mixing, loops), `models.ts` (a bubble, a struck thing, a gust, drops, a plucked string, a whistle) and `level.ts` (how loud a sound is, on a phone's speaker and on headphones) are the tools. `catch.ts`, `places.ts`, `menus.ts` and `tunes.ts` are the sounds.
+- `sound/score.ts` plays a background: a quiet bed that repeats, and over it separate sounds, each with its own wait. `BACKGROUNDS` in `places.ts` is named by kind of place. Which place sounds like which will be content's business (`CLAUDE.md`, code rule 5).
+- `sound/bank.ts` lists every sound with its loudness, and makes any of them from a `Job`, which is plain data. The same job always gives the same sound.
+- `platform/soundWorker.ts` makes jobs off the main thread. `platform/soundboard.ts` keeps and plays them, and is meant to take over from `audio.ts`. Its `touch` is called on every touch, because an iPhone starts sound only from one and can lose it after a phone call.
+- `npx tsx scripts/sound-check.ts [folder] [effects|places]` measures every sound and, given a folder, writes each as a WAV with pictures of them all. `scripts/lib/listen.ts` holds the measuring, and the tests use it too.
 
 ## 9. Known weak spots
 

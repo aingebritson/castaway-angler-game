@@ -45,7 +45,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1399,6 +1399,27 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Nothing is gathered from the flat,** though a few shells would be legal. The pools say look and don't touch, and a shell to pick up beside them says the opposite. The region's six creatures to take are two crabs, two rock lobsters, a cuttlefish and a squid.
     - **The trial page stays as it is,** so that Andy plays what was built. The new lines, the mantis shrimp and the changed odds go into the real build.
 
+## The sound trial (25 December 2026)
+
+148. **A sound trial: new sounds made in code, beside the game's own** (25 December 2026). Andy finds the game's sounds "pretty bad generic beeps and boops" and wants to try a full revamp. Entry 4 called them a placeholder for free recordings. This asks first whether code alone can do better, on a page outside the game, `sound.html`, linked from nowhere in it. The game's sound is unchanged. Andy's notes go under "Sound" in `docs/PLAYTEST-NOTES.md`.
+    - **What each verdict leads to.** *Mostly good*: a full pass over all 24 places and every effect, on this code, and entry 4 and the audio line in spec section 13 change. *Some good*: those carry over, and the rest get another round or a free recording. *Mostly bad*: the code goes, and the choice is free recordings or leaving the sound alone.
+    - **The page.** 26 numbered sounds, each with Old and New, or New alone where the game has nothing, and a thumb up or down. "Copy my notes" gives the marks as text, with how long the phone took and how much memory it holds.
+      - The catch, sound by sound and as a whole, for a fish of 0.3, 3 or 60 kg. Its splash, jump, run and landing change with the weight.
+      - Reeling is a pad to hold and slide, one for old and one for new. One thumb can't hold a button and move a slider beside it.
+      - Wreck Beach and the Flooded Forest by day and by night, the two tunes on a plucked string and on wooden bars, four menu sounds, and a minute of quiet music.
+    - **How the sounds are made.** Water is bubbles, each ringing at the pitch its size gives it (Minnaert; van den Doel 2005, "Physically based models for liquid sounds"). The reel, the drag, coins and wood are struck things, each with its own few pitches. Strings are Karplus-Strong. A place is separate waves, drips and calls, each with its own wait, over a bed too soft and even to follow, with an echo made for it. Every sound has a few takes, never the same one twice running.
+    - **Matched for loudness,** so that louder doesn't win. The old effects were measured from the real `GameAudio`, and each new one is set to the same figure. The old backgrounds are 5 to 8 dB louder than the new, so the page plays them 6 dB down. The new ones are not raised to meet them, because the nibble has to be heard.
+    - **What measuring the old sounds showed.** On a phone's speaker, which has little below 400 Hz, the old bite keeps 5% of its energy and the old lure landing 3%. The old nibble is barely above the old surf: 2 dB over its louder moments, in the band where it stands out most. The new nibble is 7 dB over them on the beach by day, 9 by night and over 20 in the forest. The new bite keeps 98%.
+    - **The nibble and the bite** start within a hundredth of a second. In their first 60 milliseconds the bite is far lower and at least 6 dB louder than any nibble. Tests hold both.
+    - **The animals** are ones a source puts at that place, awake at that hour; the sources are beside each in `src/sound/places.ts`.
+      - Beach by day: great-tailed grackle. Beach by night: hermit and ghost crabs. Forest by day: undulated tinamou. Forest by night: common potoo and crickets. Forest at both: the river dolphin's breath.
+      - **Left out:** gulls, and any insect on the beach at night. Neither could be firmly sourced for these cayes.
+      - **To check before the game uses them:** how high each call is. No source that could be read gives it, so the pitches are from general knowledge. The crickets' and crabs' sources, and the tinamou's habitat, were partly seen only as search excerpts.
+    - **What code does least well,** judged from how such sounds are made, since nobody has listened yet: the grackle, breaking waves, the paper of a page, and knife and wood at the workbench. If Andy marks those bad, a few short free recordings (CC0) of each would do the job. The whistles, the drips, the reel and the strings are what code does best.
+    - **Cost.** On a fast laptop, the sounds for one fish take 0.3 seconds to make and hold 20 MB. A place takes 0.1 to 0.3 seconds and holds 8 to 16 MB, one place at a time, and the music holds 12 MB. A phone will be slower, by how much is not known, so the copied notes say. They are made off the main thread, so the page doesn't freeze.
+    - **Limits kept.** `src/platform/audio.ts`, the scenes, the interface and `content/` are untouched, and `npm run golden` is identical. The page makes no `Store` and no storage calls. No audio files and no new dependencies. The build now puts `audio.ts` in a file of its own, because two pages share it. The phone's stored copy of the game grows by 76 kB, the page and its worker.
+    - Tests: `sound.test.ts` (26: no bad numbers or clipping, seeds, a big fish against a small one, the nibble and the bite, seams, ten minutes of each place) and `sound-trial.test.ts` (18: the save, the list, the timing, and the soundboard after a phone call, with a stuck clock and through quick changes of place).
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1444,4 +1465,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The tide pool round (entry 145): no new content fields and no save fields.
 - A legend's odds (entry 146): `balance.legends` gains `chance` (`bait`, `lure`, `named`), `climbAfter`, `climb`, `climbOffPhaseMult` and `creditMax`. Removed: `balance.legendaryChance` and `Legendary.spawn.chancePerCast`. Save version 9: `castsBefore` (casts made in each zone before they were counted for each legend), `LegendSave.casts` and `LegendSave.drawnOn`.
 - The pool animals (entry 147): no new content fields and no save fields.
+- The sound trial (entry 148): no new content fields and no save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

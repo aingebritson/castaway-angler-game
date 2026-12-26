@@ -77,11 +77,12 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 900,
-    // The game, and the tide trial beside it (decisions entry 143).
+    // The game, and the trials beside it: the tide (decisions entry 143) and the sound (entry 148).
     rolldownOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         tide: fileURLToPath(new URL('./tide.html', import.meta.url)),
+        sound: fileURLToPath(new URL('./sound.html', import.meta.url)),
       },
     },
   },

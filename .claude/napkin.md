@@ -44,6 +44,8 @@
    Do instead: when it is run often, play each scene in its own process at the same time and join the prints in the same order.
 4. **[2026-12-22] Maritime Safety Queensland's web pages refuse automated reading, but its tide PDFs download**
    Do instead: fetch the PDF by its direct address (linked in decisions entry 143), and read its text with PDFKit through `osascript`. Its columns come out in mixed order, so check each day against the book's hourly heights.
+5. **[2026-12-25] The built-in browser refuses every service worker, and a click by position needs a fresh screenshot after each new site**
+   Do instead: ignore "An unknown error occurred when fetching the script" there, and check `dist/sw.js` by reading it. Click by `ref`, or take the screenshot first.
 
 ## Domain Behavior Guardrails
 1. **[2026-12-20] Anything that differs per build (a date, a commit) in bundled code changes the service worker on every push**
