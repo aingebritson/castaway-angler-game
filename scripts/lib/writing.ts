@@ -572,7 +572,17 @@ export function gatherLines(content: Content): Line[] {
   for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when));
   // What the castaway thinks the first time a water event shows.
   for (const loc of Object.values(content.locations)) {
-    for (const e of loc.events) out.push({ speaker: CASTAWAY, text: e.first, where: `event ${loc.id}/${e.id}`, known: known({ regions: [loc.regionId] }), home: loc.regionId });
+    const here = known({ regions: [loc.regionId] });
+    for (const e of loc.events) out.push({ speaker: CASTAWAY, text: e.first, where: `event ${loc.id}/${e.id}`, known: here, home: loc.regionId });
+    // Why a place, or one of its zones, is closed: for want of something, or by the season (decisions entry 149).
+    const whys = (unlock: readonly Cond[], where: string) => {
+      for (const u of unlock) if (u.type === 'carrying' && u.why) out.push({ speaker: CASTAWAY, text: u.why, where, known: here, home: loc.regionId });
+    };
+    whys(loc.unlock, `location ${loc.id} unlock`);
+    for (const z of loc.zones) {
+      whys(z.unlock ?? [], `zone ${loc.id}/${z.id} unlock`);
+      for (const l of z.closed ?? []) say(CASTAWAY, l, `zone ${loc.id}/${z.id} closed`, here, loc.regionId);
+    }
   }
   for (const th of content.thoughts) {
     const k = merge(fromWhen(content, known({ regions: [th.regionId] }), th.when), known({ people: opensWith(content, th.when) }));

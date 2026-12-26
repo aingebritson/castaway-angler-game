@@ -109,6 +109,9 @@ function sceneLayout(l: Location, zonesShown: Location['zones'] = l.zones, froze
 
 /** The zones the main painting shows: not one that has its own seasonal painting (the lake under ice). */
 const ownZones = (l: Location) => l.zones.filter((z) => !l.scene.zoneBackgrounds?.[z.id]);
+/** A painting of the ice: every zone it shows is fished through it. */
+const isFrozen = (zones: Location['zones']) => zones.length > 0 && zones.every((z) => /ice/.test(z.id));
+const WINTER = ' The water is frozen over and white with snow, with a hole augered in the ice near the bottom of the image; snow on the spruce; low winter sun.';
 
 /** A short Midjourney prompt: it weights the first words and ignores long or negative instructions. */
 function mjScene(l: Location, season?: { zones: Location['zones']; frozen: boolean }): string {
@@ -173,13 +176,17 @@ for (const l of Object.values(content.locations)) {
   };
   const subject = `Scene: ${l.name}, ${l.habitat.charAt(0).toLowerCase()}${l.habitat.slice(1)}. ${l.blurb}`;
   const shown = (id: string) => (variants.length ? ownZones(l).filter((z) => !z.water || levelsFor(id).some((w) => z.water!.includes(w))) : ownZones(l));
-  add(l.scene.background, 'scene', `${subject}${water(l.scene.background)}\n\n${sceneLayout(l, shown(l.scene.background))}`.trim(), mjScene(l));
+  // The main painting may itself be of a season: the lake's is the ice, and its open water has its own
+  const main = shown(l.scene.background);
+  const frozenMain = isFrozen(main);
+  const mainSeason = frozenMain ? `\n\nSeason: this image shows the place in winter. ${main.map((z) => z.blurb ?? '').join(' ')}${WINTER}` : '';
+  add(l.scene.background, 'scene', `${subject}${mainSeason}${water(l.scene.background)}\n\n${sceneLayout(l, main, frozenMain)}`.trim(), mjScene(l, frozenMain ? { zones: main, frozen: true } : undefined));
   for (const id of new Set(variants.map(([, v]) => v))) add(id, 'scene', `${subject}${water(id)}\n\n${sceneLayout(l, shown(id))}`.trim(), mjScene(l));
   // A seasonal zone that changes the view (the lake under ice) has its own image of the same place
   for (const [zid, id] of Object.entries(l.scene.zoneBackgrounds ?? {})) {
     const z = l.zones.find((x) => x.id === zid)!;
-    const frozen = /ice/.test(zid);
-    const winter = frozen ? ' The water is frozen over and white with snow, with a hole augered in the ice near the bottom of the image; snow on the spruce; low winter sun.' : '';
+    const frozen = isFrozen([z]);
+    const winter = frozen ? WINTER : '';
     const season = `\n\nSeason: this image is the same place at another time of year. ${z.blurb ?? ''}${winter} Same view, same far shore and same tap spots as \`${l.scene.background}\`; only the season differs.`;
     add(id, 'scene', `${subject}${season}\n\n${sceneLayout(l, [z], frozen)}`.trim(), mjScene(l, { zones: [z], frozen }));
   }

@@ -275,8 +275,14 @@ export const Zone = z.object({
   structure: Structure.optional(),
   /** Only while the world allows (any group, all holding): a river's open season, a lake's ice. */
   when: z.array(z.array(WorldCond).min(1)).optional(),
-  /** Only once the player meets all of these: a boat only one person has, say. */
+  /** Only once the player meets all of these: a boat only one person has, say. A `carrying` here always says `why`. */
   unlock: z.array(Cond).optional(),
+  /**
+   * What the castaway says, on arriving and on a tap, while the season leaves this place no water to cast into and
+   * this zone is the next to open (decisions entry 149). `{date}` is the day it opens, read from its own `when`.
+   * The first line that can be said now is said, so one for a player who lacks what `unlock` wants comes first.
+   */
+  closed: z.array(said(10)).min(1).optional(),
 });
 
 
@@ -345,7 +351,11 @@ export const Location = z.object({
     view: z.enum(['sea', 'river', 'lake']).optional(),
     /** For the art prompt only: this place's own look, in place of its region's (and of the sea's clear-blue default). */
     look: z.string().min(10).optional(),
-    /** Art for while a seasonal zone is open, where it changes the view (the lake under ice). */
+    /**
+     * Art for while a seasonal zone is open, where it changes the view, whether or not the player can fish it
+     * (decisions entry 149). `background` is what shows when no such zone is open: the lake is under ice until its
+     * open water comes.
+     */
     zoneBackgrounds: z.record(id, z.string()).optional(),
     waterPolygon: z.array(z.array(z.number()).length(2)),
     /**

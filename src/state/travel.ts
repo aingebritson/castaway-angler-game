@@ -3,11 +3,11 @@
  * Shared by the map, the fishing scene, the simulator and the tests.
  */
 import type { Content } from '../content/assemble';
-import type { WaterLevel, Zone } from '../content/schema';
-import { displayTz, localTime } from '../sim/time';
+import type { Cond, WaterLevel, Zone } from '../content/schema';
+import { type LocalTime, displayTz, localTime } from '../sim/time';
 import { nextWater, waterLevel, zonesAt } from '../sim/water';
 import type { Ctx } from './actions';
-import { holds, worldAt } from './conditions';
+import { holds, sayable, worldAt } from './conditions';
 import type { GameState } from './state';
 
 /** The best boat the player owns that can be used in this region, or -1 for none. */
@@ -73,20 +73,70 @@ export function zonesNow(ctx: Ctx, locationId: string, s?: GameState): Zone[] {
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+/** Said where nothing better is written. */
+const OUT_OF_REACH = 'Out of reach for now.';
+
+/** The first of a place's or a zone's unlocks the player does not meet, in their words, or null when all are met. */
+function whyLocked(unlock: readonly Cond[], name: string, s: GameState, ctx: Ctx, locationId: string): string | null {
+  const u = unlock.find((x) => !holds(x, s, ctx, { locationId }));
+  if (!u) return null;
+  if (u.type === 'know') return 'I have not found a reason to go there yet. Keep fishing.';
+  if (u.type === 'water') {
+    const { regionId } = ctx.content.locations[locationId];
+    const next = nextWater(ctx.content, regionId, regionMonth(ctx, regionId), u.levels);
+    return `Not at this water. ${name} is only there when the river is ${u.levels.join(' or ')}${next ? `; that comes again about ${MONTHS[next.month]}` : ''}.`;
+  }
+  if (u.type === 'boat') return 'Too far for what I have to float in. The boatyard has something that would reach it.';
+  if (u.type === 'carrying' && u.why) return u.why;
+  return OUT_OF_REACH;
+}
+
 /** Why a place is closed, in the player's words, or null when it is open. */
 export function lockReason(s: GameState, ctx: Ctx, locationId: string): string | null {
   const l = ctx.content.locations[locationId];
-  if (!l) return null;
-  for (const u of l.unlock) {
-    if (holds(u, s, ctx, { locationId })) continue;
-    if (u.type === 'know') return 'I have not found a reason to go there yet. Keep fishing.';
-    if (u.type === 'water') {
-      const next = nextWater(ctx.content, l.regionId, regionMonth(ctx, l.regionId), u.levels);
-      return `Not at this water. ${l.name} is only there when the river is ${u.levels.join(' or ')}${next ? `; that comes again about ${MONTHS[next.month]}` : ''}.`;
-    }
-    if (u.type === 'boat') return 'Too far for what I have to float in. The boatyard has something that would reach it.';
-    if (u.type === 'carrying' && u.why) return u.why;
-    return 'Out of reach for now.';
+  return l ? whyLocked(l.unlock, l.name, s, ctx, locationId) : null;
+}
+
+/** Why the player cannot fish one zone of a place yet, in their words, or null when they can. */
+export function zoneLock(s: GameState, ctx: Ctx, locationId: string, zone: Zone): string | null {
+  return whyLocked(zone.unlock ?? [], zone.name, s, ctx, locationId);
+}
+
+const DAY = 86_400_000;
+
+/**
+ * The next zone to open where a cast could land, whatever the player holds, and the day it does, on the place's own
+ * calendar. Each day ahead is looked at from noon there, so a change of the clocks cannot step over one. Of two that
+ * open together, one the player can fish comes first. Null when none opens within a year.
+ */
+function nextOpening(s: GameState, ctx: Ctx, locationId: string): { zone: Zone; day: LocalTime } | null {
+  const tz = displayTz(ctx.content.locations[locationId], ctx.deviceTz);
+  const noon = ctx.now + (12 * 60 - localTime(ctx.now, tz).minutesOfDay) * 60_000;
+  for (let d = 1; d <= 366; d++) {
+    const now = noon + d * DAY;
+    const open = zonesNow({ ...ctx, now }, locationId).filter((z) => z.cast);
+    if (open.length) return { zone: open.find((z) => !zoneLock(s, ctx, locationId, z)) ?? open[0], day: localTime(now, tz) };
   }
   return null;
+}
+
+/** A day as the castaway says it: "the 15th of December". */
+function sayDay(t: LocalTime): string {
+  const teen = t.day > 10 && t.day < 14;
+  return `the ${t.day}${(!teen && ['th', 'st', 'nd', 'rd'][t.day % 10]) || 'th'} of ${MONTHS[t.month]}`;
+}
+
+/**
+ * Why no cast can be made here now, in the castaway's words (decisions entry 149). Null when one can, and where there
+ * is never any water to cast into (a port, the camp). Water that is there but locked says what it wants. With all of
+ * it out of season, the zone that opens next says so, and when.
+ */
+export function whyNoCast(s: GameState, ctx: Ctx, locationId: string): string | null {
+  const loc = ctx.content.locations[locationId];
+  if (!loc?.zones.some((z) => z.cast) || zonesNow(ctx, locationId, s).some((z) => z.cast)) return null;
+  const locked = zonesNow(ctx, locationId).find((z) => z.cast);
+  if (locked) return zoneLock(s, ctx, locationId, locked);
+  const next = nextOpening(s, ctx, locationId);
+  const line = next && sayable(next.zone.closed ?? [], s, ctx, { locationId })[0];
+  return line ? line.replace('{date}', sayDay(next.day)) : OUT_OF_REACH;
 }
