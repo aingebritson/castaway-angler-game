@@ -71,6 +71,21 @@
                   "done": true
                 }
               }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "augie-1",
+                "done": true
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
             ]
           ]
         },
@@ -159,8 +174,8 @@
         {
           "id": "count",
           "kind": "count",
-          "x": 0.46,
-          "y": 0.44,
+          "x": 0.36,
+          "y": 0.5,
           "label": "Count board",
           "glyph": "🔢"
         },
@@ -203,7 +218,7 @@
         {
           "id": "marlys",
           "kind": "npc",
-          "x": 0.52,
+          "x": 0.57,
           "y": 0.72,
           "label": "Marlys Halvorsen",
           "glyph": "👵",
@@ -225,61 +240,6 @@
               {
                 "type": "met",
                 "person": "marlys"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "rodel",
-          "kind": "npc",
-          "x": 0.7,
-          "y": 0.72,
-          "label": "Rodel Bautista",
-          "glyph": "🧑🏽",
-          "ref": "rodel",
-          "when": [
-            [
-              {
-                "type": "quest",
-                "quest": "kit-1",
-                "done": true
-              },
-              {
-                "type": "not",
-                "cond": {
-                  "type": "quest",
-                  "quest": "rodel-3",
-                  "done": true
-                }
-              }
-            ],
-            [
-              {
-                "type": "quest",
-                "quest": "augie-1",
-                "done": true
-              },
-              {
-                "type": "not",
-                "cond": {
-                  "type": "quest",
-                  "quest": "rodel-3",
-                  "done": true
-                }
-              }
-            ],
-            [
-              {
-                "type": "quest",
-                "quest": "rodel-1"
-              },
-              {
-                "type": "not",
-                "cond": {
-                  "type": "quest",
-                  "quest": "rodel-3",
-                  "done": true
-                }
               }
             ]
           ]

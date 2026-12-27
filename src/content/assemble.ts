@@ -211,6 +211,14 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if (h.cure && h.kind !== 'station') err(`${where}: a cure is a station`);
     }
     if (loc.scene.hotspots.filter((h) => h.cure).length > 1) err(`location ${loc.id}: more than one smokehouse`);
+    // One door to a person (decisions entry 150): a market or a shop is its keeper's own, so they need no second dot.
+    const doors = new Map<string, string>();
+    for (const h of loc.scene.hotspots) {
+      const who = h.kind === 'shop' ? shops[h.ref ?? '']?.keeper : h.kind === 'npc' || h.kind === 'market' || h.kind === 'museum' ? h.ref : undefined;
+      if (!who) continue;
+      if (doors.has(who)) err(`location ${loc.id} hotspot ${h.id}: ${who} already has a door here, "${doors.get(who)}"`);
+      doors.set(who, h.id);
+    }
     // Spec section 11: the fishing moment. Events and takers need real zones and fish; cover is for water a cast can reach.
     const castZone = (zid: string) => loc.zones.find((z) => z.id === zid && z.cast);
     for (const z of loc.zones) if (z.structure && !z.cast) err(`location ${loc.id}: zone ${z.id} has structure but cannot be cast to`);

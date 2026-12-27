@@ -46,7 +46,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, 149. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, from 149. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1432,6 +1432,12 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **The Rig sheet lists only the water that is there today.** Under "What this rig can do", locked water has a cross with its reason below, such as the skiff for Anchor Point's nearshore. With no water at all, the reason stands there alone. Before, it ticked the Lake's open water and its ice all year, and the skiff's water without the skiff.
     - **The validator holds it.** Where some days leave nowhere to cast, every seasonal zone needs a `closed` line that gives the day, and one line that can always be said. A zone locked by something to carry needs its `why`. The writing lint reads both.
     - **Not changed:** the dates, the prices, the fish and the save. `npm run golden` is identical. Tests: `closed-water.test.ts`.
+
+150. **Nobody has two doors in a town** (Andy's playtest, 26 December 2026). Rodel Bautista was in Homer twice: behind the plant dock, which he keeps, and on a dot of his own by the boats. Both opened him. In the other two towns a market opens on its keeper and that is all.
+    - **His own dot is gone.** He is behind the plant dock, with everything he had: the first meeting, his errands told, taken and reported, his topics and the red dot. The one case only his own dot covered, after Augie's first errand, now opens the plant dock too. The dock still stands without him once his box home is full.
+    - **The validator holds it:** a person has one button in a place, counting the shop, market or museum they keep.
+    - **Names that ran into each other.** The count board now hangs on the boardwalk rail, clear of the orders board. Marlys stands a little further along, in the room Rodel left, because her name ran into Augie's. A test reads every name in Homer against the others.
+    - Tests: `doors.test.ts`. No save change: a hotspot's id is not saved.
 
 ## Schema additions (spec section 11)
 
