@@ -673,6 +673,9 @@ export function drawBigMark(scene: Fishing, g: G, x: number, base: number, fs: n
   return rx * 2;
 }
 
+/** Is a zone's water tall enough in the painting for words besides its own name, at this size of letter? */
+const roomy = (tall: number, fs: number): boolean => tall > fs * 8.4;
+
 /** Text broken to fit a width, in the font that is set. */
 function wrap(g: G, text: string, max: number): string[] {
   const lines: string[] = [];
@@ -711,7 +714,7 @@ function drawClosed(scene: Fishing, g: G, fs: number): void {
     g.fillRect(0, top, W, tall);
     // Clear of the flight of the cast, which crosses the middle, where there is the height for it.
     const lh = Math.round(fs * 1.2);
-    const lines = wrap(g, why, W * (tall > lh * 7 ? 0.5 : 0.92));
+    const lines = wrap(g, why, W * (roomy(tall, fs) ? 0.5 : 0.92));
     const first = (top + foot) / 2 - (lh * lines.length) / 2;
     g.save();
     g.textAlign = 'left';
@@ -734,7 +737,14 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
   const rig = scene.rig();
   const reach = rig ? castRange(rig) : 0;
   const small = Math.round(Math.max(11, W * 0.03));
-  g.font = `600 ${small}px ui-rounded, system-ui, sans-serif`;
+  const plain = `600 ${small}px ui-rounded, system-ui, sans-serif`;
+  const bold = `700 ${Math.round(small * 1.1)}px ui-rounded, system-ui, sans-serif`;
+  g.font = plain;
+  // In a thin band of the painting a label over the ring would lie on the words of the band beyond, so there the
+  // band's own name is lit instead (decisions entry 152).
+  const aimed = scene.zoneAt(tg.d);
+  const water = scene.edgesOf(aimed);
+  const lit = !!water && !roomy((water.near - water.far) * H, small);
   drawClosed(scene, g, small);
   g.textBaseline = 'bottom';
   // Where the bands follow the painting, their names lie on surf and gravel as well as on water.
@@ -761,10 +771,23 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
     g.fillStyle = `rgba(255,255,255,${inReach ? 0.8 : 0.45})`;
     const why = reach < from ? ' · out of range' : ' · too dark';
     const f = finderText(scene)[z.id];
-    const head = z.name + (inReach ? '' : why) + (f ? ' · finder: ' : '');
-    const at = nameAt(scene, g, z, W * 0.04, head + (f?.text ?? ''));
-    if (!f?.big) g.fillText(head + (f?.text ?? ''), at, y - 3);
-    else {
+    let head = z.name + (inReach ? '' : why) + (f ? ' · finder: ' : '');
+    let at = nameAt(scene, g, z, W * 0.04, head + (f?.text ?? ''));
+    if (lit && z === aimed) {
+      g.save();
+      g.fillStyle = '#fff';
+      g.font = bold;
+      g.shadowColor = 'rgba(0,0,0,0.9)';
+      g.shadowBlur = 7;
+      g.fillText(z.name, at, y - 3);
+      at += g.measureText(z.name).width;
+      g.restore();
+      head = head.slice(z.name.length);
+    }
+    const rest = head + (f?.text ?? '');
+    if (!f?.big) {
+      if (rest) g.fillText(rest, at, y - 3);
+    } else {
       // The mark comes first in the reading, so it is on screen even when a long label runs off the edge.
       g.fillText(head, at, y - 3);
       const x = at + g.measureText(head).width;
@@ -792,14 +815,15 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
   g.stroke();
   g.fillStyle = 'rgba(255,255,255,0.25)';
   g.fill();
-  g.textAlign = 'center';
-  g.fillStyle = '#fff';
-  g.font = `700 ${Math.round(small * 1.1)}px ui-rounded, system-ui, sans-serif`;
-  const label = scene.zoneAt(tg.d).name;
-  g.shadowColor = 'rgba(0,0,0,0.5)';
-  g.shadowBlur = 6;
-  g.fillText(label, clamp(tg.x, 0.2, 0.8) * W, tg.y * H - W * 0.035);
-  g.shadowBlur = 0;
+  if (!lit) {
+    g.textAlign = 'center';
+    g.fillStyle = '#fff';
+    g.font = bold;
+    g.shadowColor = 'rgba(0,0,0,0.5)';
+    g.shadowBlur = 6;
+    g.fillText(aimed.name, clamp(tg.x, 0.2, 0.8) * W, tg.y * H - W * 0.035);
+    g.shadowBlur = 0;
+  }
   void L;
 }
 

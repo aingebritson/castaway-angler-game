@@ -176,6 +176,60 @@ describe('water that is closed', () => {
     expect(words('anchor-point', '2027-08-10', ['marlys-skiff']).text.filter((l) => /shut|skiff/.test(l.t))).toEqual([]);
   });
 
+  it('leaves every word readable while aiming: no name, label or message over another, at any pull or angle', () => {
+    type Box = { t: string; l: number; r: number; top: number; foot: number };
+    // About as wide as the phone's font, and as tall as its letters with their tails.
+    const size = (font: string) => Number(/(\d+)px/.exec(font)![1]);
+    const cases: [string, string, string[]][] = [
+      ['anchor-point', '2026-12-26', []], ['anchor-point', '2026-12-26', ['marlys-skiff']],
+      ['anchor-point', '2027-08-10', []], ['anchor-point', '2027-08-10', ['marlys-skiff']],
+      ['the-spit', '2026-12-26', []], ['the-spit', '2027-06-20', []],
+    ];
+    const clashes = new Map<string, string>();
+    let looks = 0;
+    for (const [place, day, items] of cases) for (const finder of [[], ['fish-finder']]) for (const screen of [{ w: 390, h: 844 }, { w: 375, h: 667 }]) {
+      const { f } = sceneAt(place, `${day}T21:00:00Z`, fisher(place, 'alaska-arrival', [...items, ...finder]), {}, screen);
+      let boxes: Box[] = [];
+      let props: Record<string, unknown> = {};
+      const kept: Record<string, unknown>[] = [];
+      const wide = (t: string) => t.length * size(String(props.font)) * 0.55;
+      const g = new Proxy({} as CanvasRenderingContext2D, {
+        get: (_, k: string) => props[k] ?? (k === 'fillText' ? (t: string, x: number, y: number) => {
+          const [w, fs] = [wide(t), size(String(props.font))];
+          const l = props.textAlign === 'center' ? x - w / 2 : x;
+          const foot = props.textBaseline === 'middle' ? y + fs * 0.55 : y;
+          boxes.push({ t, l, r: l + w, top: foot - fs * 1.1, foot });
+        } : k === 'measureText' ? (t: string) => ({ width: wide(t) })
+          : k === 'save' ? () => { kept.push({ ...props }); } : k === 'restore' ? () => { props = kept.pop()!; }
+          : () => (k.startsWith('create') ? { addColorStop: () => {} } : undefined)),
+        set: (_, k: string, v) => { props[k] = v; return true; },
+      });
+      f.pointerDown(190, 300);
+      for (let down = 36; down <= 300; down += 6) for (let across = -160; across <= 160; across += 32) {
+        f.pointerMove(190 - across, 300 + down);
+        expect(f.phase).toBe('aiming');
+        boxes = [];
+        f.drawOver(g, { shade: (c: string) => c, night: 0 } as never);
+        looks++;
+        const at = `${place} ${day} ${[...items, ...finder].join('+')} ${screen.w}x${screen.h}`;
+        boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+          if (a.l < b.r - 1 && b.l < a.r - 1 && a.top < b.foot - 1 && b.top < a.foot - 1) clashes.set(`${at}: "${a.t}" and "${b.t}"`, `pull ${down}, ${across} across`);
+        }));
+        for (const b of boxes) if (b.l < 0 || b.r > screen.w) clashes.set(`${at}: "${b.t}" runs off the screen`, `pull ${down}, ${across} across`);
+        // What is said of closed water is said on it, and in a thin band in one row, clear of the breakers at its foot.
+        for (const { zone, why } of f.closed()) {
+          const e = f.edgesOf(zone)!;
+          const rows = boxes.filter((b) => b.t !== zone.name && why.includes(b.t));
+          expect(rows.map((b) => b.t).join(' ')).toBe(why);
+          if ((e.near - e.far) * screen.h < 60 && rows.length > 1) clashes.set(`${at}: "${why}" takes ${rows.length} rows`, `pull ${down}`);
+          for (const b of rows) if (b.top < e.far * screen.h - 2 || b.foot > e.near * screen.h + 2) clashes.set(`${at}: "${b.t}" is outside ${zone.name}`, `pull ${down}`);
+        }
+      }
+    }
+    expect([...clashes].map(([what, when]) => `${what} (${when})`)).toEqual([]);
+    expect(looks).toBeGreaterThan(10_000);
+  });
+
   it('is nothing at places whose zones simply follow on from one another', () => {
     for (const l of Object.values(content.locations)) if (!PLACES.includes(l.id)) expect(closedWater(fisher(l.id), ctxAt(DAYS[0]), l.id), l.id).toEqual([]);
   });
