@@ -13,6 +13,8 @@ import { legendsInWater } from '../../state/legends';
 import type { Light } from '../light';
 import { TOP_DOWN, drawRoller, drawShape, drawSwimmerHead } from '../silhouettes';
 import { assetImage } from '../../platform/assets';
+import type { Zone } from '../../content/schema';
+import { fitX } from '../fit';
 import { type FinderLine, type G, type Swimmer, Y_NEAR } from './types';
 import type { Fishing } from './scene';
 import * as events from './events';
@@ -658,6 +660,61 @@ export function drawBigMark(scene: Fishing, g: G, x: number, base: number, fs: n
   return rx * 2;
 }
 
+/** Text broken to fit a width, in the font that is set. */
+function wrap(g: G, text: string, max: number): string[] {
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && g.measureText(`${last} ${word}`).width <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+/** Where a zone's name starts: the left of the screen, or of its water where a bank stands there (`Zone.painted`), if it fits. */
+function nameAt(scene: Fishing, g: G, z: Zone, edge: number, text: string): number {
+  if (!z.painted?.left) return edge;
+  const { W } = scene;
+  return Math.max(edge, Math.min(fitX(scene.fit, z.painted.left) * W, W * 0.96 - g.measureText(text).width));
+}
+
+/** Water in the painting that cannot be fished now: greyed where it lies, with its name and why (decisions entry 152). */
+function drawClosed(scene: Fishing, g: G, fs: number): void {
+  const { W, H } = scene;
+  for (const { zone, why } of scene.closed()) {
+    const edges = scene.edgesOf(zone);
+    if (!edges) continue;
+    const top = edges.far * H;
+    const foot = edges.near * H;
+    const tall = foot - top;
+    // Soft at its edges: a zone's water is not cut off square in the painting.
+    const grey = g.createLinearGradient(0, top, 0, foot);
+    const soft = Math.min(0.3, 10 / tall);
+    grey.addColorStop(0, 'rgba(66,70,76,0)');
+    grey.addColorStop(soft, 'rgba(66,70,76,0.62)');
+    grey.addColorStop(1 - soft, 'rgba(66,70,76,0.62)');
+    grey.addColorStop(1, 'rgba(66,70,76,0)');
+    g.fillStyle = grey;
+    g.fillRect(0, top, W, tall);
+    // Clear of the flight of the cast, which crosses the middle, where there is the height for it.
+    const lh = Math.round(fs * 1.2);
+    const lines = wrap(g, why, W * (tall > lh * 7 ? 0.5 : 0.92));
+    const first = (top + foot) / 2 - (lh * lines.length) / 2;
+    g.save();
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(0,0,0,0.6)';
+    g.shadowBlur = 4;
+    g.fillStyle = 'rgba(255,255,255,0.85)';
+    g.font = `700 ${fs}px ui-rounded, system-ui, sans-serif`;
+    g.fillText(zone.name, W * 0.04, first);
+    g.fillStyle = 'rgba(255,255,255,0.8)';
+    g.font = `500 ${fs}px ui-rounded, system-ui, sans-serif`;
+    lines.forEach((l, i) => g.fillText(l, W * 0.04, first + lh * (i + 1)));
+    g.restore();
+  }
+}
+
 export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: number }): void {
   const { W, H } = scene;
   const tg = scene.target();
@@ -665,7 +722,13 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
   const reach = rig ? castRange(rig) : 0;
   const small = Math.round(Math.max(11, W * 0.03));
   g.font = `600 ${small}px ui-rounded, system-ui, sans-serif`;
+  drawClosed(scene, g, small);
   g.textBaseline = 'bottom';
+  // Where the bands follow the painting, their names lie on surf and gravel as well as on water.
+  if (scene.zones[0]?.painted) {
+    g.shadowColor = 'rgba(0,0,0,0.6)';
+    g.shadowBlur = 4;
+  }
   // zone bands: what is in reach, and what is not yet
   for (const { zone: z, from } of scene.bands) {
     // The nearest water starts at the feet, so it has no line of its own (decisions entry 151).
@@ -686,15 +749,17 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
     const why = reach < from ? ' · out of range' : ' · too dark';
     const f = finderText(scene)[z.id];
     const head = z.name + (inReach ? '' : why) + (f ? ' · finder: ' : '');
-    if (!f?.big) g.fillText(head + (f?.text ?? ''), W * 0.04, y - 3);
+    const at = nameAt(scene, g, z, W * 0.04, head + (f?.text ?? ''));
+    if (!f?.big) g.fillText(head + (f?.text ?? ''), at, y - 3);
     else {
       // The mark comes first in the reading, so it is on screen even when a long label runs off the edge.
-      g.fillText(head, W * 0.04, y - 3);
-      const x = W * 0.04 + g.measureText(head).width;
+      g.fillText(head, at, y - 3);
+      const x = at + g.measureText(head).width;
       const w = drawBigMark(scene, g, x, y - 3, small);
       g.fillText(f.text, x + w + small * 0.35, y - 3);
     }
   }
+  if (scene.zones[0]?.painted) g.shadowBlur = 0;
   // flight path
   g.strokeStyle = 'rgba(255,255,255,0.75)';
   g.lineWidth = Math.max(1.5, W * 0.005);
@@ -748,7 +813,7 @@ export function drawZoneTags(scene: Fishing, g: G): void {
     const w = g.measureText(text).width + fs * 1.2;
     const h = fs * 1.9;
     // From the left edge, stepping past any button in the way; no tag if there is no room.
-    let x = W * 0.03;
+    let x = nameAt(scene, g, z, W * 0.03, text);
     for (let k = 0; k < 4; k++) {
       const hit = blocked.find((r) => x < r.r && x + w > r.l && y - h / 2 < r.b && y + h / 2 > r.t);
       if (!hit) break;
@@ -907,12 +972,7 @@ export function drawHint(scene: Fishing, g: G, text: string, alpha: number): voi
   g.textBaseline = 'middle';
   // Wrap to the screen: a long hint takes two or three lines rather than running off the edges.
   const max = W - 56;
-  const lines: string[] = [];
-  for (const word of text.split(' ')) {
-    const last = lines[lines.length - 1];
-    if (last !== undefined && g.measureText(`${last} ${word}`).width <= max) lines[lines.length - 1] = `${last} ${word}`;
-    else lines.push(word);
-  }
+  const lines = wrap(g, text, max);
   const lh = Math.round(Math.max(13, W * 0.037) * 1.3);
   const tw = Math.max(...lines.map((l) => g.measureText(l).width));
   const top = H * 0.225 - (lh * lines.length) / 2;

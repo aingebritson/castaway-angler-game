@@ -20,11 +20,15 @@ import { beginCast, catchCtx, isDark, landFish, landJunk, loseFish, rigOf, rigPr
 import { companionHere, companionLine, landCues } from '../../state/companions';
 import { drawLegend, legendDue, legendHooked, legendTook, legendWitnessed } from '../../state/legends';
 import type { Light } from '../light';
-import { type Fit, IDENTITY } from '../fit';
+import { type Fit, IDENTITY, fitX, fitY } from '../fit';
+import { closedWater } from '../../state/travel';
 import { type G, type FinderLine, type FishPhase, type FishingHost, type ShownEvent, type ShownSign, type Swimmer, type Ripple, type Drop, K, Y_NEAR, HANDS } from './types';
 import * as draw from './draw';
 import * as events from './events';
 import * as swim from './swimmers';
+
+/** Seconds a lure takes to come in over the ground between two waters. */
+const HOP_S = 0.3;
 
 export class Fishing {
   phase: FishPhase = 'idle';
@@ -35,6 +39,14 @@ export class Fishing {
   zones: Zone[];
   /** The band of cast distance each of them covers, in the same order: the nearest runs from the feet, wherever its own `minCastRange` is (`zoneAt`). */
   bands: ReturnType<typeof castBands>;
+  /**
+   * Where the water of each band is in the painting, for a place with ground between its waters (`Zone.painted`,
+   * decisions entry 152): its near and far edges as distances out from the feet, and its sides on the screen. Null
+   * everywhere else, where a cast distance is simply that far out.
+   */
+  private spans: { near: number; far: number; left: number; right: number }[] | null = null;
+  /** Water in the painting that cannot be fished now, with why. Worked out once: the scene is made again when it changes. */
+  private shut: { zone: Zone; why: string }[] | null = null;
   /** Where each zone's name tag was last drawn while idle, in screen fractions, for taps. */
   zoneTags: { zoneId: string; x: number; y: number; w: number; h: number }[] = [];
   private holding = false;
@@ -52,6 +64,10 @@ export class Fishing {
   fight: FightState | null = null;
   private fightRng: Rng = makeRng(1);
   lure = { d: 0, speed: 0, rate: 0, followed: false };
+  /** The lure on its way over the ground between two waters: how far out it left the one behind. */
+  private hop: { from: number; t: number } | null = null;
+  /** Where on the painting the fish was hooked, for a fight that comes in over ground (`spans`). */
+  private hookedAt: { d: number; out: number } | null = null;
   /** The last zone this retrieve has been worked in, for a legend's one chance there. */
   private workedIn = '';
   /** A legend on his way to the lure: he takes once it is in to `at`, and nothing else comes near it. */
@@ -107,6 +123,7 @@ export class Fishing {
     this.bands = castBands(loc.zones);
     this.zones = this.bands.map((b) => b.zone);
     this.legends = legendsWithSigns(host.store.content.legendaries, loc.id);
+    this.placeWaters();
   }
 
   // ---------- geometry ----------
@@ -115,14 +132,61 @@ export class Fishing {
   setHorizon(horizon: number, fit?: Fit): void {
     this.yFar = horizon + 0.018;
     if (fit) this.fit = fit;
+    this.placeWaters();
+  }
+
+  private placeWaters(): void {
+    const painted = this.zones.map((z) => z.painted);
+    this.spans = painted.length && painted.every((p) => !!p) ? painted.map((p) => ({
+      near: this.dOf(fitY(this.fit, p!.near)), far: this.dOf(fitY(this.fit, p!.far)),
+      left: Math.max(0.05, fitX(this.fit, p!.left ?? 0)), right: Math.min(0.95, fitX(this.fit, p!.right ?? 1)),
+    })) : null;
+  }
+
+  private bandAt(d: number): number {
+    let i = 0;
+    for (let k = 1; k < this.bands.length; k++) if (d >= this.bands[k].from) i = k;
+    return i;
+  }
+
+  /** How far out from the feet a cast distance (0..1) is on the painting: the same, but where the waters have ground between them. */
+  out(d: number): number {
+    if (!this.spans) return d;
+    const i = this.bandAt(d);
+    const { from, to } = this.bands[i];
+    return lerp(this.spans[i].near, this.spans[i].far, clamp((d - from) / (to - from), 0, 1));
+  }
+
+  /** The sides of the water at a cast distance, on the screen. */
+  private sidesAt(d: number): [number, number] {
+    const s = this.spans?.[this.bandAt(d)];
+    return s ? [s.left, s.right] : [0.05, 0.95];
+  }
+
+  /** The near and far edges of a zone's water on the screen, where the painting says. */
+  edgesOf(zone: Zone | undefined): { near: number; far: number } | null {
+    return zone?.painted ? { near: Math.min(Y_NEAR, fitY(this.fit, zone.painted.near)), far: Math.max(this.yFar, fitY(this.fit, zone.painted.far)) } : null;
+  }
+
+  /** Water in the painting that cannot be fished now, and why (decisions entry 152). */
+  closed(): { zone: Zone; why: string }[] {
+    const { store } = this.host;
+    this.shut ??= closedWater(store.state, store.ctx(), this.loc.id);
+    return this.shut;
   }
 
   /** Screen y (0..1) for a cast distance (0..1). Far water is compressed toward the horizon. */
   yOf(d: number): number {
+    return this.yOut(this.out(d));
+  }
+
+  /** Screen y (0..1) for a distance out from the feet, whatever is painted there. */
+  private yOut(d: number): number {
     const f = (1 - 1 / (1 + K * d)) / (1 - 1 / (1 + K));
     return Y_NEAR - (Y_NEAR - this.yFar) * f;
   }
 
+  /** The distance out from the feet of a height on the screen. */
   private dOf(y: number): number {
     const f = clamp((Y_NEAR - y) / (Y_NEAR - this.yFar), 0, 0.999);
     const inner = 1 - f * (1 - 1 / (1 + K));
@@ -162,7 +226,10 @@ export class Fishing {
     const f = this.fight;
     if (!f) return this.floatPos;
     const d = clamp(f.dist * 1.05, 0.015, 0.98);
-    return { x: clamp(0.5 + f.side * 0.34 * (0.35 + 0.65 * f.dist), 0.06, 0.94), y: this.yOf(d) };
+    // Over ground between two waters it comes in steadily from where it was hooked, rather than from water to water.
+    const h = this.hookedAt;
+    const out = !h ? d : d <= h.d ? (h.out * d) / h.d : lerp(h.out, Math.max(h.out, 0.98), (d - h.d) / Math.max(0.01, 0.98 - h.d));
+    return { x: clamp(0.5 + f.side * 0.34 * (0.35 + 0.65 * f.dist), 0.06, 0.94), y: this.yOut(out) };
   }
 
   // ---------- input ----------
@@ -270,7 +337,7 @@ export class Fishing {
     if (this.dark() && this.zones[1]) reach = Math.min(reach, this.zones[1].minCastRange - 0.02);
     const d = Math.max(0.05, this.aim.power * reach);
     const y = this.yOf(d);
-    const x = clamp(HANDS.x + Math.tan(this.aim.angle) * (HANDS.y - y) * (this.H / this.W), 0.05, 0.95);
+    const x = clamp(HANDS.x + Math.tan(this.aim.angle) * (HANDS.y - y) * (this.H / this.W), ...this.sidesAt(d));
     return { x, y, d, reach };
   }
 
@@ -312,6 +379,7 @@ export class Fishing {
       const c = catchCtx(store.state, store.ctx(), this.cast.zoneId, 'lure');
       if (c) c.boost = ev?.def.boost;
       this.lure = { d: this.cast.d, speed: 0, rate: c ? strikeRate(c) : 0, followed: false };
+      this.hop = null;
       this.setPhase('retrieve');
       this.say('Hold to retrieve. Pulse to slow it down.', 4);
     } else {
@@ -456,6 +524,7 @@ export class Fishing {
     // Start the fish where the float was.
     this.fight.dist = clamp(d / 1.05, 0.2, 0.9);
     this.fight.side = clamp((this.floatPos.x - 0.5) / (0.34 * (0.35 + 0.65 * this.fight.dist)), -1, 1);
+    this.hookedAt = this.spans ? { d: clamp(this.fight.dist * 1.05, 0.015, 0.98), out: this.dOf(this.floatPos.y) } : null;
     this.setPhase('fight');
     // The first few fish that run for cover: say how to turn them.
     const hinted = store.state.counts.coverHint ?? 0;
@@ -634,8 +703,11 @@ export class Fishing {
 
   /** Where the lure is on the screen: how far it has come in, along the line of the cast. */
   lurePos(): { x: number; y: number } {
-    const y = this.yOf(this.lure.d);
-    return { x: clamp(HANDS.x + Math.tan(this.cast.angle) * (HANDS.y - y) * (this.H / this.W), 0.05, 0.95), y };
+    const { d } = this.lure;
+    const k = this.hop ? clamp(this.hop.t / HOP_S, 0, 1) : 1;
+    const y = this.hop ? this.yOut(lerp(this.hop.from, this.out(d), k)) - 0.02 * Math.sin(Math.PI * k) : this.yOf(d);
+    const sides: [number, number] = this.hop ? [0.05, 0.95] : this.sidesAt(d);
+    return { x: clamp(HANDS.x + Math.tan(this.cast.angle) * (HANDS.y - y) * (this.H / this.W), ...sides), y };
   }
 
   // ---------- update ----------
@@ -728,8 +800,20 @@ export class Fishing {
       case 'retrieve': {
         const l = this.lure;
         const lure = this.rig()?.lure?.lure;
+        if (this.hop) {
+          // Over the gravel, out of the water: nothing can take it, and it has not come in through any (entry 152).
+          this.hop.t += dt;
+          this.floatPos = this.lurePos();
+          if (this.hop.t >= HOP_S) this.hop = null;
+          break;
+        }
+        const left = { band: this.bandAt(l.d), out: this.out(l.d) };
         l.speed += ((this.holding ? 1 : 0) - l.speed) * clamp(dt * 2.4, 0, 1);
         l.d -= l.speed * RETRIEVE_PER_S * dt;
+        if (this.spans && this.bandAt(l.d) !== left.band) {
+          this.hop = { from: left.out, t: 0 };
+          break;
+        }
         audio.reel(this.holding ? 0.4 + 0.6 * l.speed : 0, 0);
         const pos = this.lurePos();
         this.floatPos = pos;
@@ -769,7 +853,9 @@ export class Fishing {
         }
         if (l.d <= RETRIEVE_END) {
           audio.reel(0);
-          this.setPhase('idle');
+          // Home from water that is not at the feet: the last of the line comes in over whatever lies between.
+          if (this.spans && this.spans[0].near > 0.12) this.reelIn();
+          else this.setPhase('idle');
         }
         break;
       }

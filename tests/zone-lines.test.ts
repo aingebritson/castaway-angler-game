@@ -3,18 +3,15 @@
  * and none across the nearest, which starts at the feet; names where the water they name is.
  */
 import { describe, expect, it } from 'vitest';
-import { Fishing } from '../src/scenes/fishing';
 import * as events from '../src/scenes/fishing/events';
 import * as swim from '../src/scenes/fishing/swimmers';
 import { lightFor } from '../src/scenes/light';
 import { castBands } from '../src/sim/water';
 import { castRange } from '../src/sim/catch';
 import { sunAt } from '../src/state/actions';
-import { type GameState, newGame } from '../src/state/state';
-import { Store } from '../src/state/store';
 import { reachFor, zonesNow } from '../src/state/travel';
-import { content, ctxAt, equip } from './helpers';
-import { audio } from './stage';
+import { content, ctxAt } from './helpers';
+import { fisher, sceneAt } from './stage';
 
 const W = 390;
 const H = 844;
@@ -49,22 +46,9 @@ function pad(): { g: CanvasRenderingContext2D; drawn: Drawn } {
   return { g, drawn };
 }
 
-function player(place: string, rigId = 'alaska-arrival', items: string[] = []): GameState {
-  const s = equip(newGame(5, Date.parse('2027-01-01T00:00:00Z')), rigId, { bait: 50 });
-  Object.assign(s.flags, { launched: true, introSeen: true, tutDone: true, hasRod: true });
-  for (const id of ['lantern', ...items]) s.inventory[id] = 1;
-  s.locationId = place;
-  s.visited[place] = true;
-  s.stats.casts = 100;
-  return s;
-}
-
-/** The scene as the engine makes it: with the zones the player can fish that day. */
-function sceneAt(place: string, when: string, s = player(place)) {
-  const store = new Store(s, { content, now: () => Date.parse(when), deviceTz: 'America/Belize' });
-  const loc = content.locations[place];
-  const f = new Fishing({ ...loc, zones: zonesNow(store.ctx(), place, s) }, 0.3, { store, audio, onPhase: () => {}, showReveal: () => {}, toast: () => {}, askGuide: () => {} });
-  f.update(1 / 30, W, H);
+/** A scene, with what it draws over the water between casts and while aiming. */
+function drawn(place: string, when: string, s = fisher(place)) {
+  const { f, store } = sceneAt(place, when, s);
   const L = lightFor(sunAt(store.ctx(), place), false);
   const draw = (): Drawn => { const p = pad(); f.drawOver(p.g, L); return p.drawn; };
   const aim = (pull = 150): Drawn => {
@@ -85,9 +69,9 @@ describe('the lines on the water while aiming', () => {
   it('are one fewer than the zones, everywhere and all year: none for the nearest', () => {
     let nearestAboveZero = 0;
     for (const [place, when] of everywhere) {
-      const s = player(place, 'alaska-arrival', ['marlys-skiff', 'ice-auger']);
+      const s = fisher(place, 'alaska-arrival', ['marlys-skiff', 'ice-auger']);
       if (!zonesNow(ctxAt(when), place, s).some((z) => z.cast)) continue;
-      const { f, aim } = sceneAt(place, when, s);
+      const { f, aim } = drawn(place, when, s);
       const { lines } = aim();
       const at = `${place} ${when.slice(0, 10)}`;
       expect(lines, at).toHaveLength(f.zones.length - 1);
@@ -99,7 +83,7 @@ describe('the lines on the water while aiming', () => {
   });
 
   it('and the nearest zone’s name stands at the foot of the water, where one that starts at nothing has it', () => {
-    const y = (place: string, name: string) => sceneAt(place, '2027-08-10T20:00:00Z').aim().text.find((t) => t.text.startsWith(name))!.y;
+    const y = (place: string, name: string) => drawn(place, '2027-08-10T20:00:00Z').aim().text.find((t) => t.text.startsWith(name))!.y;
     const foot = y('town-pier', content.locations['town-pier'].zones.find((z) => z.minCastRange === 0)!.name);
     expect(y('kachemak-bay', 'South shore')).toBeCloseTo(foot, 0);
     expect(y('kenai-river', 'Lower river')).toBeCloseTo(foot, 0);
@@ -110,7 +94,7 @@ describe('the lines on the water while aiming', () => {
 describe('the tags between casts', () => {
   it('stand in the middle of the water each zone really covers', () => {
     for (const place of ['kachemak-bay', 'kenai-river', 'the-lake', 'town-pier']) {
-      const { f, draw } = sceneAt(place, '2027-08-10T20:00:00Z');
+      const { f, draw } = drawn(place, '2027-08-10T20:00:00Z');
       const mids = draw().boxes.map((b) => Math.round(b.y + b.h / 2));
       expect(mids, place).toEqual(f.bands.map((b) => Math.round(f.yOf((b.from + b.to) / 2) * H)));
       expect(f.zoneTags.map((t) => t.zoneId), place).toEqual(f.zones.map((z) => z.id));
@@ -145,7 +129,7 @@ describe('what else asks where the nearest zone starts', () => {
 
   it('the Rig sheet: the nearest water is in reach of any rod, and the rest by its own distance', () => {
     const ctx = ctxAt('2027-12-26T20:00:00Z');
-    const old = player('anchor-point', 'starter');
+    const old = fisher('anchor-point', 'starter');
     expect(old.rig.rod).toBe('old-rod');
     const range = castRange({ rod: content.items['old-rod'] } as never);
     const zones = Object.fromEntries(content.locations['anchor-point'].zones.map((z) => [z.id, z]));

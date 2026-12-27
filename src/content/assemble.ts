@@ -380,6 +380,23 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if (!z.when) err(`${where}: the zone has no season to wait for`);
       for (const l of z.closed) if (!S.sayOf(l).includes('{date}')) err(`${where}: "${S.sayOf(l).slice(0, 40)}" never says when: put {date} in it`);
     }
+    // Where a painting has ground between its waters, each zone says where its own is, and water that can close or be
+    // locked beside water that stays open is shown closed there, so it needs both the place and the words (entry 152).
+    const own = (z: S.Zone) => !!loc.scene.zoneBackgrounds?.[z.id];
+    const together = loc.zones.filter((z) => z.cast && !own(z)).sort((a, b) => a.minCastRange - b.minCastRange);
+    const painted = together.filter((z) => z.painted);
+    for (const z of loc.zones) if (z.painted && !together.includes(z)) err(`location ${loc.id} zone ${z.id}: only a castable zone of the place's main painting is placed in it (painted)`);
+    if (painted.length && painted.length < together.length) err(`location ${loc.id}: some zones say where in the painting they are and ${together.filter((z) => !z.painted).map((z) => z.id).join(', ')} does not`);
+    if (!painted.length && together.length > 1 && together.some((z) => z.when || z.unlock)) err(`location ${loc.id}: a zone here can close while another is open, and none says where in the painting it is (painted)`);
+    for (const [i, z] of painted.entries()) {
+      const where = `location ${loc.id} zone ${z.id} painted`;
+      const p = z.painted!;
+      if (p.near <= p.far) err(`${where}: the near edge is not below the far one`);
+      if ((p.left ?? 0) >= (p.right ?? 1)) err(`${where}: its left is not left of its right`);
+      const before = painted[i - 1]?.painted;
+      if (before && before.far < p.near) err(`${where}: it overlaps ${painted[i - 1].id}, the zone before it`);
+      if (z.when && !z.closed) err(`location ${loc.id} zone ${z.id}: its season closes it in sight of open water, and it has no "closed" line to say why`);
+    }
     // With no water to cast into, the zone that opens next says why (decisions entry 149).
     const always = (z: S.Zone) => z.cast && !z.when && !z.unlock;
     for (const level of new Set<S.WaterLevel | null>(regions[loc.regionId]?.water ?? [null])) {

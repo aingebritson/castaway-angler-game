@@ -278,11 +278,23 @@ export const Zone = z.object({
   /** Only once the player meets all of these: a boat only one person has, say. A `carrying` here always says `why`. */
   unlock: z.array(Cond).optional(),
   /**
-   * What the castaway says, on arriving and on a tap, while the season leaves this place no water to cast into and
-   * this zone is the next to open (decisions entry 149). `{date}` is the day it opens, read from its own `when`.
+   * What the castaway says of this zone while its season has it closed: on arriving and on a tap where there is no
+   * water left to cast into and this one opens next (decisions entry 149), and over its own water, greyed, while
+   * aiming at the rest (entry 152). `{date}` is the day it opens, read from its own `when`.
    * The first line that can be said now is said, so one for a player who lacks what `unlock` wants comes first.
    */
   closed: z.array(said(10)).min(1).optional(),
+  /**
+   * Where this zone's water is in the painting, for a place whose waters have ground between them (decisions entry
+   * 152): the heights of its near and far edges, and its sides where a pier or a bank stands in it, in image
+   * coordinates. A cast in the zone is drawn between those edges. How far a rod must reach stays `minCastRange`.
+   */
+  painted: z.object({
+    near: z.number().min(0).max(1),
+    far: z.number().min(0).max(1),
+    left: z.number().min(0).max(1).optional(),
+    right: z.number().min(0).max(1).optional(),
+  }).optional(),
 });
 
 
