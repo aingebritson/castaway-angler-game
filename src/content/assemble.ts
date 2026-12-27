@@ -397,6 +397,21 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if (before && before.far < p.near) err(`${where}: it overlaps ${painted[i - 1].id}, the zone before it`);
       if (z.when && !z.closed) err(`location ${loc.id} zone ${z.id}: its season closes it in sight of open water, and it has no "closed" line to say why`);
     }
+    // A hole in the ice (decisions entry 153): one to a place, all of it in the painting, and nothing in it that could
+    // only be seen on open water. That no other water is open on the same day is checked in tests/regions.test.ts.
+    const holes = loc.zones.filter((z) => z.hole);
+    if (holes.length > 1) err(`location ${loc.id}: more than one zone is a hole (${holes.map((z) => z.id).join(', ')})`);
+    for (const z of holes) {
+      const where = `location ${loc.id} zone ${z.id} hole`;
+      const { x, y, rx, ry } = z.hole!;
+      if (!z.cast) err(`${where}: nothing can be let down it (cast is false)`);
+      if (x - rx < 0 || x + rx > 1 || y - ry < 0 || y + ry > 1) err(`${where}: it runs off the painting`);
+      if (z.painted || z.structure) err(`${where}: a hole is its own place in the painting and has no cover in it`);
+      if (loc.sightZones.includes(z.id)) err(`${where}: no fish can be seen to cast to`);
+      if (loc.events.some((e) => e.zone === z.id) || loc.takers.some((t) => t.zones.includes(z.id))) err(`${where}: a water event or a taker needs open water`);
+      if (Object.values(legendaries).some((l) => l.spawn.locationId === loc.id && l.signs.some((g) => g.zone === z.id))) err(`${where}: a legend's sign needs open water`);
+      if (occurrences.some((o) => o.locationId === loc.id && o.zones.includes(z.id) && o.methods.includes('sight'))) err(`${where}: an animal passing needs open water`);
+    }
     // With no water to cast into, the zone that opens next says why (decisions entry 149).
     const always = (z: S.Zone) => z.cast && !z.when && !z.unlock;
     for (const level of new Set<S.WaterLevel | null>(regions[loc.regionId]?.water ?? [null])) {

@@ -71,6 +71,8 @@ Fishing is one continuous touch interaction in a portrait scene: drag to cast, w
 
 **Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot. Better rods reach further and wobble less.
 
+**Through the ice.** Where the water is a hole in the ice, there is no aim and no throw. A tap or a pull lets the line straight down the painted hole, and it counts as one middling cast every time, never as a long one. A lure is worked up and down there, with the same gauge. The fish stays out of sight until it is landed. The line swings in the hole as the fish runs, and a jump is a thrash: the line jerks, water slops in the hole, and the rule for letting go is the same. The gauges, the odds of a bite and the fight's rules are those of open water. The zone's label stands by the hole and shows the fish finder's reading (decisions entry 153).
+
 **Three active methods**
 
 | Method | Rig | How it plays | Available |
@@ -293,7 +295,7 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 | Lure | Type, depth, speed band | Predators that ignore bait | Spoon, jig, popper, plug, fly |
 | Traps and nets | Capacity, soak time | Crabs, lobster, shrimp, bait fish | Woven trap, crab pot, cast net, dip net |
 | Boat | Range, seaworthiness | Spots and regions | Raft, skiff, sloop, trawler |
-| Fish finder | Tier | Some deep catches need it (`minGear.requiresFinder`). While aiming, each zone's label shows how many kinds are below now and how many are new, and a big mark when a legend could take there now (section 5) | 1, from the Rio Negro |
+| Fish finder | Tier | Some deep catches need it (`minGear.requiresFinder`). While aiming, each zone's label shows how many kinds are below now and how many are new, and a big mark when a legend could take there now (section 5). At a hole in the ice, where nobody aims, the label shows it between drops | 1, from the Rio Negro |
 | Float | Time to strike (`float.windowBonus`, a share added to the hook window) | A wider hook window when bait fishing | Coconut float (island, +35%), then one in each tackle shop, each with its own colour on the water |
 | Sinker | Cast range (`sinker.rangeBonus`) | Reaching a farther zone with bait | Stone sinker (island, +0.04), then one in each tackle shop; Alaska's halibut weight is for the bottom, not for range |
 | Utility | Varies | Torch and lantern (night), tackle box (rig slots), cooler (twelve more in the basket, a day longer fresh), livewell (live specimens) | Varies |
@@ -526,6 +528,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Water event | `Location.events` | Birds, a boil, tailing, a school, rollers or nervous water: where, when, how often, and what it brings |
 | Closed water | `Zone.when`, `Zone.unlock`, `Zone.closed` | A zone's season, what it waits on (with a `why`), and what the castaway says while it is closed, with the day it opens filled in |
 | Waters in the painting | `Zone.painted` | Where a zone's water is in the painting, where there is ground between one water and the next |
+| Hole in the ice | `Zone.hole` | Where in the painting a zone's hole is, and its size: the line goes straight down it, and all that happens to the line is seen in it |
 | Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
 | Taker | `Location.takers` | A predator that takes hooked fish: zones, phases, prey size, chance per second |
 | Sign and legend stage | `Legendary.signs`, `Legendary.fight.phases` | A legend's signs, what each teaches, and his duel in stages |

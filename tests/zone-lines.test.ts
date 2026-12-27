@@ -71,9 +71,14 @@ describe('the lines on the water while aiming', () => {
     for (const [place, when] of everywhere) {
       const s = fisher(place, 'alaska-arrival', ['marlys-skiff', 'ice-auger']);
       if (!zonesNow(ctxAt(when), place, s).some((z) => z.cast)) continue;
-      const { f, aim } = drawn(place, when, s);
-      const { lines } = aim();
+      const { f, draw, aim } = drawn(place, when, s);
       const at = `${place} ${when.slice(0, 10)}`;
+      // Down a hole there is no aiming, and nothing drawn across the snow (tests/through-ice.test.ts).
+      if (f.hole) {
+        expect(draw().lines, at).toEqual([]);
+        continue;
+      }
+      const { lines } = aim();
       expect(lines, at).toHaveLength(f.zones.length - 1);
       expect(lines.map(Math.round), at).toEqual(f.bands.slice(1).map((b) => Math.round(f.yOf(b.from) * H)));
       if (f.zones[0].minCastRange > 0) nearestAboveZero++;

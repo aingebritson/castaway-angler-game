@@ -1289,7 +1289,13 @@
             "item": "ice-auger",
             "why": "The ice is two feet thick. I need an auger to get through it."
           }
-        ]
+        ],
+        "hole": {
+          "x": 0.575,
+          "y": 0.795,
+          "rx": 0.1,
+          "ry": 0.0105
+        }
       }
     ],
     "sightZones": [],

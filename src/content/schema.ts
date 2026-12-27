@@ -295,6 +295,17 @@ export const Zone = z.object({
     left: z.number().min(0).max(1).optional(),
     right: z.number().min(0).max(1).optional(),
   }).optional(),
+  /**
+   * The zone is a hole to fish straight down through, such as one cut in the ice (decisions entry 153): the middle of
+   * its water in the painting and half its width and height, in image coordinates. A tap or a pull lets the line down
+   * it, with no aim, and all that happens to the line is seen in it. `balance.hole` says what cast that counts as.
+   */
+  hole: z.object({
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    rx: z.number().positive().max(0.5),
+    ry: z.number().positive().max(0.5),
+  }).optional(),
 });
 
 
@@ -1021,6 +1032,8 @@ export const Balance = z.object({
     /** Other bites and a lure's own strikes wait only while a fish is this many seconds from the bait. */
     holdS: z.number(),
   }),
+  /** A line let down a hole (`Zone.hole`, decisions entry 153): the cast distance it counts as, for the fight and for how long a lure is worked, and the seconds it takes to go down. */
+  hole: z.object({ depth: z.number().gt(0).max(1), dropS: z.number().positive() }),
   power: z.object({
     autoLandRatio: z.number(), pullExp: z.number(),
     /** Only fish this rare or commoner land on their own; anything rarer always fights, if briefly. */

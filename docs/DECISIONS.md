@@ -38,6 +38,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 113 | 126 | The unlock `item` is `carrying` with `why` |
 | 132 | 146 | Out of his hour a legend's chance also climbs, at a fifth of the speed |
 | 138 | 146 | A long hunt out of season is no longer 1 strike in 200: it climbs. The mark's rule stands |
+| 138 | 153 | At a hole in the ice, the finder's reading and its mark show between drops, since nobody aims there |
 | 139 | 141 | Wreck Beach's daily salvage is gone: her coins and sea glass come up at the wreck |
 | 140 | 142 | The reef's signature is settled: real tides |
 | 142 | 144 | The theme's words, the turtle's promise, the reader, the wharf's thief and the crocodile; the tides are tried and stay |
@@ -1456,6 +1457,16 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **The validator holds it:** where one zone can close beside another that stays open in the same painting, every castable zone there is placed, in order, none over another, and a seasonal one has its `closed` line.
     - **Golden:** the "alaska" scene is the Spit in a run, so its fingerprint changes with the content. With the new code and the old content all six were identical, and the other five still are. No save change. Tests: `painted-waters.test.ts`.
 
+153. **Fishing through the ice goes down the hole** (Andy's playtest, 26 December 2026). The Lake's ice was an ordinary cast: the float sat on the snow far from the hole, and a hooked fish swam and leaped on top of it.
+    - **A zone can be a hole in the painting** (`Zone.hole`: the middle of its water and half its width and height, in image coordinates). A tap or a pull lets the line straight down it. There is no aim and no arc. A tap on the zone's label still opens the guide and leaves the line alone, and the tap that winds the line in, or one just after it, does not let it down again.
+    - **It is one middling cast, always** (`balance.hole.depth`, 0.55 of a full cast): for where a fight starts, and for how long a lure is worked. No rod does better there than another by reach. It never counts as a long cast, so it cannot answer the lesson or the companion's line that wait on one.
+    - **The fish is out of sight until it is landed.** In the fight the line swings about in the hole with the fish. A jump is a thrash: the line jerks and water slops up as far as the rim, with the same sound, the same buzz and the same rule for letting go. A lure is out of sight too, and the rod works it up and down.
+    - **Nothing is drawn on the snow:** no float, fish, ring, splash or passing animal. The validator keeps water events, takers, cover, sight casting and signs out of a hole.
+    - **The finder's reading is on the zone's label,** which stands over the tip of the rod between drops, since it is otherwise shown only while aiming. For the first three drops the hint says to tap to let the line down. On a short screen the hints move up off the hole.
+    - **The fishing is as it was.** A bot with each rig for ten hours, before and after: on herring 134 and 135 fish an hour, 7.7 and 7.6 seconds a fight; on a jig 207 and 208, 7.8 and 7.6; on a spoon 198 and 199, 7.9 and 7.6. With a slow thumb and six rigs from the island's bamboo to Alaska's own, every fish a rig can hold was landed before and after, and fights were 0.1 to 0.2 seconds shorter. `npm run sim` is identical on bait. On a lure it now works the lure from the one depth, where it took a full cast: 286 strikes an hour, where it was 295.
+    - **Not in this:** the hole is in the painting before the player has an auger. That needs a painting without it.
+    - Golden is identical for all six scenes. No save change. Tests: `through-ice.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1504,4 +1515,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - The sound trial (entry 148): no new content fields and no save fields.
 - Closed water (entry 149): `Zone.closed`, the castaway's lines while a place has no water to cast into and this zone is the next to open, with `{date}` for the day. `carrying.why` is now required on a zone's `unlock`. No save fields.
 - Waters in the painting (entry 152): `Zone.painted` (`near`, `far`, and optional `left` and `right`, in image coordinates), for every castable zone of a place whose waters have ground between them or can close beside one another. `Zone.closed` is also said over the zone's own water while aiming. No save fields.
+- A hole in the ice (entry 153): `Zone.hole` (`x`, `y`, `rx`, `ry`, in image coordinates), at most one zone to a place; `balance.hole` (`depth`, `dropS`). No save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

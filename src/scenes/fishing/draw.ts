@@ -107,7 +107,7 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
     drawFish(sw.shape, sw.x, sw.y, lenN, sw.dir, 0.5 * fade * (1 - 0.4 * L.night), sw.t + sw.wander, TOP_DOWN.has(sw.shape), sw.face);
   }
   // the fish on the line, as a shape under the surface
-  if (scene.bite && (scene.phase === 'fight' || scene.phase === 'landing' || scene.phase === 'bite') && scene.jumpT === 0) {
+  if (scene.bite && !scene.hole && (scene.phase === 'fight' || scene.phase === 'landing' || scene.phase === 'bite') && scene.jumpT === 0) {
     const sp = content.species[scene.bite.speciesId];
     const p = scene.phase === 'bite' ? { x: scene.floatPos.x, y: scene.floatPos.y + 0.012 } : scene.floatPos;
     const lenN = clamp(scene.bite.lengthCm * 0.003 * scene.scaleAt(p.y), 0.045, 0.6);
@@ -156,7 +156,14 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
     const alpha = (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85) * 0.6;
     drawFish(tk.shape, tk.x + tk.dir * (k - 0.25) * 0.22, tk.y + 0.006, tk.len, tk.dir > 0 ? 0 : Math.PI, Math.max(0, alpha), scene.t * 4, TOP_DOWN.has(tk.shape));
   }
-  // ripples
+  // ripples: down a hole, only what is in the hole
+  const { hole } = scene;
+  if (hole) {
+    g.save();
+    g.beginPath();
+    g.ellipse(hole.x * W, hole.y * H, hole.rx * W, hole.ry * H, 0, 0, 7);
+    g.clip();
+  }
   for (const r of scene.ripples) {
     const k = r.age / r.life;
     g.strokeStyle = `rgba(255,255,255,${0.55 * (1 - k) * (1 - 0.4 * L.night)})`;
@@ -166,6 +173,7 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
     g.ellipse(r.x * W, r.y * H, r.size * W * (0.3 + k) * sc, r.size * W * (0.3 + k) * sc * 0.32, 0, 0, 7);
     g.stroke();
   }
+  if (hole) g.restore();
 }
 
 /** Line, float, rod and gauges. Drawn over everything. */
@@ -188,13 +196,15 @@ export function drawOver(scene: Fishing, g: G, L: Light): void {
   if (scene.phase === 'flying') {
     const k = clamp(scene.flyT / scene.flyDur, 0, 1);
     const e = 1 - (1 - k) * (1 - k);
-    end = { x: lerp(tip.x, scene.cast.x, e), y: lerp(tip.y, scene.cast.y, e) - Math.sin(Math.PI * k) * (0.1 + 0.16 * scene.cast.d) };
+    // Down a hole it falls straight, from the rod to the water.
+    if (scene.hole) end = { x: lerp(tip.x, scene.cast.x, k), y: lerp(tip.y, scene.cast.y, k * k) };
+    else end = { x: lerp(tip.x, scene.cast.x, e), y: lerp(tip.y, scene.cast.y, e) - Math.sin(Math.PI * k) * (0.1 + 0.16 * scene.cast.d) };
   }
   const bobY = scene.phase === 'waiting' || scene.phase === 'bite' ? Math.sin(scene.bob * 2.3) * 0.0035 : 0;
 
   if (active) {
     const tension = scene.fight ? clamp(scene.fight.tension, 0, 1) : scene.phase === 'landing' || scene.phase === 'reelin' ? 0.6 : 0.1;
-    const sag = (1 - tension) * 0.07;
+    const sag = (1 - tension) * (scene.hole ? 0.006 : 0.07);
     const hot = scene.fight && scene.fight.tension > b.fight.redAt;
     g.strokeStyle = hot ? `rgba(255,${80 + 60 * Math.sin(scene.t * 30)},70,0.95)` : `rgba(250,250,245,${0.75 - 0.3 * L.night})`;
     g.lineWidth = Math.max(1, W * 0.0028);
@@ -204,13 +214,16 @@ export function drawOver(scene: Fishing, g: G, L: Light): void {
     g.stroke();
   }
 
-  // float or lure
-  if (active && scene.phase !== 'fight' && scene.phase !== 'landing') {
+  // float or lure; one let down a hole is out of sight until it comes up
+  const below = !!scene.hole && rig.method === 'lure' && (scene.phase === 'retrieve' || scene.phase === 'bite');
+  if (active && scene.phase !== 'fight' && scene.phase !== 'landing' && !(below && scene.phase === 'retrieve')) {
     const sc = scene.phase === 'flying' ? 0.8 : scene.scaleAt(end.y);
     const r = W * 0.022 * Math.max(sc, 0.62);
     const x = end.x * W;
     const y = (end.y + bobY) * H + scene.under * r * 1.3;
-    if (rig.method === 'lure') {
+    if (below) {
+      // only the ring below, to say that something has it
+    } else if (rig.method === 'lure') {
       g.fillStyle = '#f4f1e6';
       g.beginPath();
       g.ellipse(x, y, r * 1.3, r * 0.45, -0.3, 0, 7);
@@ -257,8 +270,8 @@ export function drawOver(scene: Fishing, g: G, L: Light): void {
     }
   }
 
-  // a leaping fish
-  if (scene.jumpT > 0 && scene.bite) {
+  // a leaping fish; under the ice it can only thrash, which the line and the water show
+  if (scene.jumpT > 0 && scene.bite && !scene.hole) {
     const sp = scene.host.store.content.species[scene.bite.speciesId];
     const k = scene.jumpT / 0.75;
     const p = scene.floatPos;
@@ -807,10 +820,15 @@ export function drawZoneTags(scene: Fishing, g: G): void {
   g.textBaseline = 'middle';
   g.textAlign = 'left';
   scene.bands.forEach(({ zone: z, from, to }) => {
-    const y = scene.yOf((from + to) / 2) * H;
+    // By a hole, the tag is over the tip of the rod, clear of the hints above the toolbar, and carries what the finder
+    // shows, which elsewhere comes up while aiming.
+    const y = scene.hole ? scene.rodTip().y * H - fs * 2 : scene.yOf((from + to) / 2) * H;
     const mark = marks[z.id] ? ` ${'✦'.repeat(marks[z.id])}` : '';
-    const text = `${z.name}${mark} ›`;
-    const w = g.measureText(text).width + fs * 1.2;
+    const found = scene.hole ? finderText(scene)[z.id] : undefined;
+    const head = `${z.name}${mark}${found ? ' · finder: ' : ''}`;
+    const text = found ? `${head}${found.text} ›` : `${z.name}${mark} ›`;
+    const arch = found?.big ? fs * 1.95 : 0;
+    const w = g.measureText(text).width + arch + fs * 1.2;
     const h = fs * 1.9;
     // From the left edge, stepping past any button in the way; no tag if there is no room.
     let x = nameAt(scene, g, z, W * 0.03, text);
@@ -825,7 +843,13 @@ export function drawZoneTags(scene: Fishing, g: G): void {
     g.roundRect(x, y - h / 2, w, h, h / 2);
     g.fill();
     g.fillStyle = 'rgba(255,255,255,0.88)';
-    g.fillText(text, x + fs * 0.6, y);
+    if (found && arch) {
+      const at = x + fs * 0.6 + g.measureText(head).width;
+      g.fillText(head, x + fs * 0.6, y);
+      drawBigMark(scene, g, at, y + fs * 0.42, fs);
+      g.fillStyle = 'rgba(255,255,255,0.88)';
+      g.fillText(`${found.text} ›`, at + arch, y);
+    } else g.fillText(text, x + fs * 0.6, y);
     scene.zoneTags.push({ zoneId: z.id, x: x / W, y: (y - h / 2) / H, w: w / W, h: h / H });
   });
   g.restore();

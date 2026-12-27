@@ -29,6 +29,8 @@ import * as swim from './swimmers';
 
 /** Seconds a lure takes to come in over the ground between two waters. */
 const HOP_S = 0.3;
+/** How fast drops of water fall, in screens per second per second. */
+const DROP_FALL = 1.6;
 
 export class Fishing {
   phase: FishPhase = 'idle';
@@ -45,12 +47,16 @@ export class Fishing {
    * everywhere else, where a cast distance is simply that far out.
    */
   private spans: { near: number; far: number; left: number; right: number }[] | null = null;
+  /** The hole the line is let down, on the screen, where that is how this water is fished (`Zone.hole`, decisions entry 153). */
+  hole: { x: number; y: number; rx: number; ry: number } | null = null;
+  /** When the line last came in: a tap that was meant for the reel does not let it down again. */
+  private idleAt = -9;
   /** Water in the painting that cannot be fished now, with why. Worked out once: the scene is made again when it changes. */
   private shut: { zone: Zone; why: string }[] | null = null;
   /** Where each zone's name tag was last drawn while idle, in screen fractions, for taps. */
   zoneTags: { zoneId: string; x: number; y: number; w: number; h: number }[] = [];
   private holding = false;
-  private pointerStart: { x: number; y: number; moved: boolean } | null = null;
+  private pointerStart: { x: number; y: number; moved: boolean; drop: boolean } | null = null;
   private aim = { power: 0, angle: 0 };
   cast = { x: 0.5, y: 0.6, d: 0.3, angle: 0, zoneId: '' };
   floatPos = { x: 0.5, y: 0.6 };
@@ -141,6 +147,8 @@ export class Fishing {
       near: this.dOf(fitY(this.fit, p!.near)), far: this.dOf(fitY(this.fit, p!.far)),
       left: Math.max(0.05, fitX(this.fit, p!.left ?? 0)), right: Math.min(0.95, fitX(this.fit, p!.right ?? 1)),
     })) : null;
+    const h = this.zones.length === 1 ? this.zones[0].hole : undefined;
+    this.hole = h ? { x: fitX(this.fit, h.x), y: fitY(this.fit, h.y), rx: h.rx * this.fit.sx, ry: h.ry * this.fit.sy } : null;
   }
 
   private bandAt(d: number): number {
@@ -204,8 +212,12 @@ export class Fishing {
   }
 
   rodTip(): { x: number; y: number } {
-    let x = 0.6;
-    let y = 0.735;
+    // Over a hole the rod is held above it, so the line hangs straight down.
+    let x = this.hole ? this.hole.x + 0.012 : 0.6;
+    let y = this.hole ? this.hole.y - 0.062 : 0.735;
+    // A lure is worked up and down from the rod, quicker as it is worked faster.
+    if (this.hole && this.phase === 'retrieve') y -= 0.022 * this.lure.speed * (0.5 + 0.5 * Math.sin(this.t * 7));
+    if (this.hole && this.jumpT > 0) y += 0.008 * Math.sin(this.jumpT * 50) * (1 - this.jumpT / 0.75);
     if (this.phase === 'aiming') {
       x += 0.1 * this.aim.power + 0.05 * Math.sin(this.aim.angle);
       y += 0.07 * this.aim.power;
@@ -225,11 +237,20 @@ export class Fishing {
   fishPos(): { x: number; y: number } {
     const f = this.fight;
     if (!f) return this.floatPos;
+    if (this.hole) return this.lineInHole(f.side, this.jumpT > 0 ? 1 - this.jumpT / 0.75 : 0);
     const d = clamp(f.dist * 1.05, 0.015, 0.98);
     // Over ground between two waters it comes in steadily from where it was hooked, rather than from water to water.
     const h = this.hookedAt;
     const out = !h ? d : d <= h.d ? (h.out * d) / h.d : lerp(h.out, Math.max(h.out, 0.98), (d - h.d) / Math.max(0.01, 0.98 - h.d));
     return { x: clamp(0.5 + f.side * 0.34 * (0.35 + 0.65 * f.dist), 0.06, 0.94), y: this.yOut(out) };
+  }
+
+  /** Where the line goes into the water of the hole with a fish on it: it swings with the fish below, and jerks when one thrashes. */
+  private lineInHole(side: number, thrash: number): { x: number; y: number } {
+    const h = this.hole!;
+    const x = clamp(0.55 * side + 0.15 * Math.sin(this.t * 3.1) + 0.4 * thrash * Math.sin(this.t * 38), -0.8, 0.8);
+    const y = clamp(0.35 * Math.sin(this.t * 1.9 + side * 2) + 0.4 * thrash * Math.sin(this.t * 31), -0.6, 0.6);
+    return { x: h.x + x * h.rx, y: h.y + y * h.ry };
   }
 
   // ---------- input ----------
@@ -244,7 +265,7 @@ export class Fishing {
 
   pointerDown(px: number, py: number): void {
     this.holding = true;
-    this.pointerStart = { x: px, y: py, moved: false };
+    this.pointerStart = { x: px, y: py, moved: false, drop: !!this.hole && this.phase === 'idle' && this.t - this.idleAt > 0.35 };
     switch (this.phase) {
       case 'idle': {
         // A tap may be a look at a silhouette; a drag is a cast. Decide on move or release.
@@ -280,7 +301,7 @@ export class Fishing {
     const len = Math.hypot(dx, dy);
     if (len > 14) s.moved = true;
     if (this.phase === 'fight' && this.holding) this.steer = clamp((px - this.steerFrom) / (this.W * 0.16), -1, 1);
-    if (this.phase === 'idle' && s.moved) {
+    if (this.phase === 'idle' && s.moved && !this.hole) {
       const problem = rigProblem(this.host.store.state, this.host.store.content);
       if (problem) {
         this.host.toast(problem, '🎣', 'warn');
@@ -308,10 +329,12 @@ export class Fishing {
       else this.releaseCast();
       return;
     }
-    if (this.phase === 'idle' && s && !s.moved) {
-      const tag = this.tagAt(px / this.W, py / this.H);
+    if (this.phase === 'idle' && s && (!s.moved || this.hole)) {
+      const tag = s.moved ? null : this.tagAt(px / this.W, py / this.H);
       if (tag) this.host.askGuide?.(tag);
-      else swim.lookAt(this, px / this.W, py / this.H);
+      else if (this.hole) {
+        if (s.drop) this.letDown();
+      } else swim.lookAt(this, px / this.W, py / this.H);
     }
   }
 
@@ -350,9 +373,31 @@ export class Fishing {
     this.aim.power = clamp(this.aim.power * (1 + (this.fx.next() - 0.5) * (1 - acc) * 0.24), 0.05, 1);
     const tg = this.target();
     this.cast = { x: tg.x, y: tg.y, d: tg.d, angle: this.aim.angle, zoneId: this.zoneAt(tg.d).id };
-    this.flyT = 0;
     this.flyDur = 0.5 + 0.35 * tg.d;
     this.rodWhip = 1;
+    this.host.audio.play('cast');
+    this.lineOut();
+  }
+
+  /** Let the line straight down the hole: no aim and no throw, and always the same middling cast (`balance.hole`, decisions entry 153). */
+  private letDown(): void {
+    const { store } = this.host;
+    const problem = rigProblem(store.state, store.content);
+    if (problem) {
+      this.host.toast(problem, '🎣', 'warn');
+      return;
+    }
+    const { depth, dropS } = store.content.balance.hole;
+    this.aim = { power: 0.5, angle: 0 };
+    this.cast = { x: this.hole!.x, y: this.hole!.y, d: depth, angle: 0, zoneId: this.zones[0].id };
+    this.flyDur = dropS;
+    this.jumpT = 0;
+    this.lineOut();
+  }
+
+  /** The line leaves the rod: nothing of the last cast comes with it. */
+  private lineOut(): void {
+    this.flyT = 0;
     this.bite = null;
     this.hooked = null;
     this.takers = [];
@@ -360,7 +405,6 @@ export class Fishing {
     this.workedIn = '';
     this.coming = null;
     this.under = 0;
-    this.host.audio.play('cast');
     this.setPhase('flying');
   }
 
@@ -381,7 +425,7 @@ export class Fishing {
       this.lure = { d: this.cast.d, speed: 0, rate: c ? strikeRate(c) : 0, followed: false };
       this.hop = null;
       this.setPhase('retrieve');
-      this.say('Hold to retrieve. Pulse to slow it down.', 4);
+      this.say(this.hole ? 'Hold to work it up. Pulse to slow it down.' : 'Hold to retrieve. Pulse to slow it down.', 4);
     } else {
       this.wait = { left: plan.waitS, nibbles: plan.nibbles, nibbleIn: 0, active: plan.active, quietCasts: this.wait.quietCasts, nibbling: false };
       this.setPhase('waiting');
@@ -523,7 +567,7 @@ export class Fishing {
     }
     // Start the fish where the float was.
     this.fight.dist = clamp(d / 1.05, 0.2, 0.9);
-    this.fight.side = clamp((this.floatPos.x - 0.5) / (0.34 * (0.35 + 0.65 * this.fight.dist)), -1, 1);
+    if (!this.hole) this.fight.side = clamp((this.floatPos.x - 0.5) / (0.34 * (0.35 + 0.65 * this.fight.dist)), -1, 1);
     this.hookedAt = this.spans ? { d: clamp(this.fight.dist * 1.05, 0.015, 0.98), out: this.dOf(this.floatPos.y) } : null;
     this.setPhase('fight');
     // The first few fish that run for cover: say how to turn them.
@@ -693,6 +737,7 @@ export class Fishing {
   setPhase(p: FishPhase): void {
     if (this.phase === p) return;
     this.phase = p;
+    if (p === 'idle') this.idleAt = this.t;
     this.host.onPhase(p);
   }
 
@@ -704,6 +749,7 @@ export class Fishing {
   /** Where the lure is on the screen: how far it has come in, along the line of the cast. */
   lurePos(): { x: number; y: number } {
     const { d } = this.lure;
+    if (this.hole) return this.lineInHole(0, 0);
     const k = this.hop ? clamp(this.hop.t / HOP_S, 0, 1) : 1;
     const y = this.hop ? this.yOut(lerp(this.hop.from, this.out(d), k)) - 0.02 * Math.sin(Math.PI * k) : this.yOf(d);
     const sides: [number, number] = this.hop ? [0.05, 0.95] : this.sidesAt(d);
@@ -726,11 +772,11 @@ export class Fishing {
     this.ripples = this.ripples.filter((r) => r.age < r.life);
     for (const d of this.drops) {
       d.age += dt;
-      d.vy += 1.6 * dt;
+      d.vy += DROP_FALL * dt;
       d.x += d.vx * dt;
       d.y += d.vy * dt;
     }
-    this.drops = this.drops.filter((d) => d.age < 0.7);
+    this.drops = this.drops.filter((d) => d.age < 0.7 && !(this.hole && d.vy > 0 && d.y > this.hole.y));
     swim.updateSwimmers(this, dt);
     events.updateEvents(this, dt);
     events.updateSigns(this, dt);
@@ -849,12 +895,14 @@ export class Fishing {
           }
         } else if (!l.followed && l.rate > 0 && l.speed > 0.2 && l.d < this.cast.d * 0.6 && this.fx.next() < dt * 0.25) {
           l.followed = true;
-          this.host.toast(l.speed > (lure?.speedBand[1] ?? 1) ? 'A shape followed, then fell behind. Too fast?' : 'A shape followed, then lost interest. Too slow?', '👀');
+          const fast = l.speed > (lure?.speedBand[1] ?? 1);
+          if (this.hole) this.host.toast(`A bump on the line, then nothing. Too ${fast ? 'fast' : 'slow'}?`, '👀');
+          else this.host.toast(fast ? 'A shape followed, then fell behind. Too fast?' : 'A shape followed, then lost interest. Too slow?', '👀');
         }
         if (l.d <= RETRIEVE_END) {
           audio.reel(0);
           // Home from water that is not at the feet: the last of the line comes in over whatever lies between.
-          if (this.spans && this.spans[0].near > 0.12) this.reelIn();
+          if (this.hole || (this.spans && this.spans[0].near > 0.12)) this.reelIn();
           else this.setPhase('idle');
         }
         break;
@@ -888,6 +936,7 @@ export class Fishing {
         }
         if (this.jumpT > 0) {
           this.jumpT += dt;
+          if (this.hole && this.fx.next() < dt * 14) this.splash(p.x, p.y, 3, 1);
           if (this.jumpT > 0.75) {
             this.jumpT = 0;
             this.splash(p.x, p.y, 12, 1);
@@ -907,7 +956,8 @@ export class Fishing {
           break;
         }
         const k = clamp(this.landT / b.fight.autoLandS, 0, 1);
-        this.floatPos = { x: lerp(this.landFrom.x, HANDS.x, k), y: lerp(this.landFrom.y, Y_NEAR + 0.02, k) };
+        // Up a hole the fish stays out of sight below, and the line in the water, until it is on the ice.
+        this.floatPos = this.hole ? this.lineInHole(0, 0) : { x: lerp(this.landFrom.x, HANDS.x, k), y: lerp(this.landFrom.y, Y_NEAR + 0.02, k) };
         audio.reel(0.9, 0.2);
         if (this.fx.next() < dt * 12) this.splash(this.floatPos.x, this.floatPos.y, 2, 0.5);
         if (k >= 1) {
@@ -919,7 +969,9 @@ export class Fishing {
       case 'reelin': {
         this.landT += dt;
         const k = clamp(this.landT / 0.55, 0, 1);
-        this.floatPos = { x: lerp(this.landFrom.x, HANDS.x, k), y: lerp(this.landFrom.y, Y_NEAR + 0.02, k) };
+        // Up from a hole to the rod, not in across the snow.
+        const to = this.hole ? this.rodTip() : { x: HANDS.x, y: Y_NEAR + 0.02 };
+        this.floatPos = { x: lerp(this.landFrom.x, to.x, k), y: lerp(this.landFrom.y, to.y, k) };
         if (k >= 1) {
           const junk = this.pendingJunk;
           this.pendingJunk = null;
@@ -932,11 +984,27 @@ export class Fishing {
   }
 
   splash(x: number, y: number, n: number, power: number): void {
+    if (this.hole) return this.slop(n, power);
     for (let i = 0; i < n; i++) {
       const a = -Math.PI * this.fx.next();
       const v = (0.08 + 0.22 * this.fx.next()) * power;
       this.drops.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.2, age: 0 });
     }
+  }
+
+  /** Water slopping about in the hole: it rises no higher than the painted rim stands over the water, and falls back inside. */
+  private slop(n: number, power: number): void {
+    const h = this.hole!;
+    for (let i = 0; i < n; i++) {
+      const from = 1.3 * (this.fx.next() - 0.5);
+      const to = 1.5 * (this.fx.next() - 0.5);
+      const mid = (from + to) / 2;
+      const rise = 1.6 * h.ry * (0.35 + 0.65 * this.fx.next()) * Math.min(1, power) * (1 - mid * mid);
+      // Thrown up at this speed it rises that far, and is back at the water in 2 × up / DROP_FALL seconds.
+      const up = Math.sqrt(2 * DROP_FALL * rise);
+      this.drops.push({ x: h.x + from * h.rx, y: h.y, vx: ((to - from) * h.rx * DROP_FALL) / (2 * up), vy: -up, age: 0 });
+    }
+    if (n > 8) this.ripples.push({ x: h.x, y: h.y, age: 0, life: 0.7, size: 0.13 });
   }
 
   // ---------- drawing ----------

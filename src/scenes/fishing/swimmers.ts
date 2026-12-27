@@ -194,7 +194,7 @@ export function arrive(scene: Fishing, sw: Swimmer): void {
 
 export function updateSwimmers(scene: Fishing, dt: number): void {
   const dark = scene.dark();
-  if (dark) {
+  if (dark || scene.hole) {
     scene.swimmers = [];
     return;
   }

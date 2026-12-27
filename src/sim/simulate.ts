@@ -183,7 +183,8 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     };
     const lureBand = rig.method === 'lure' ? rig.lure?.lure?.speedBand : undefined;
     if (reachable && band && lureBand) {
-      const far = Math.min(band.to, range);
+      // Down a hole a lure is always let out the same way, however far the rod casts (decisions entry 153).
+      const far = zone.hole ? content.balance.hole.depth : Math.min(band.to, range);
       const v = RETRIEVE_PER_S * (lureBand[0] + lureBand[1]) / 2;
       const inZoneS = Math.max(0, far - Math.max(band.from, RETRIEVE_END)) / v;
       const retrieveS = Math.max(0, far - RETRIEVE_END) / v;
