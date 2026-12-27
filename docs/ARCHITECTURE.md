@@ -60,7 +60,7 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | `thoughts.ts` | Story thoughts and saying the next goal out loud |
 | `goals.ts` | The next goal, derived from state every time and never stored |
 | `known.ts` | The guide's whole observations (`noteObs`) and "What do I know?" |
-| `travel.ts` | Which regions, places and zones are open: boats, charts, the flood pulse, seasonal zones; and why not, in the castaway's words (`lockReason` for a place, `zoneLock` for a zone, `whyNoCast` for a place with no water to cast into now) |
+| `travel.ts` | Which regions, places and zones are open: boats, charts, the flood pulse, seasonal zones; and why not, in the castaway's words (`lockReason` for a place, `zoneLock` for a zone, `whyNoCast` for a place with no water to cast into now, `closedWater` for closed water in sight of open water) |
 | `daily.ts`, `companions.ts`, `tutorial.ts`, `sources.ts` | The word of the day, companions' lines, the opening walkthrough, where an item is found |
 
 ## 4. Content
@@ -73,7 +73,9 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 - the legend rules: two routes per clue dimension, three sign kinds, landed remarks,
 - the fixed points of the region contract (the rest is in `tests/regions.test.ts`),
 - the flood pulse leaves a bank to cast from at every water level,
-- a place that some days has nowhere to cast says why, and when it opens (`Zone.closed`).
+- a place that some days has nowhere to cast says why, and when it opens (`Zone.closed`),
+- where one zone can close beside another that stays open, each says where in the painting its water is (`Zone.painted`),
+- a hole in the ice is one to a place, inside the painting, with nothing in it that needs open water (`Zone.hole`).
 
 The same function runs in the browser at boot, in `npm run validate`, in the build and in every test, so content that loads in a test loads in the game. `npm run validate` (and so the build) also runs the writing lint (`scripts/lib/writing.ts`), and with `WRITING_STRICT` on it fails on the lint's errors. Tuning numbers are in `content/balance.json`, read as `content.balance`.
 
@@ -119,7 +121,7 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 ## 8. Scenes and UI
 
 - `scenes/engine.ts`: the canvas, the loop, light for the hour, fitting the art to the screen (`fit.ts`), rebuilding the fishing interaction when the water or the season changes the zones. It keeps two lists: the zones the player can fish, and all that the date and the water leave open, which the painting follows. With nothing to cast into, it gives the reason (`whyNoCast`) on arrival and on a tap (entry 149). A change that comes while the line is out waits until it is in (entry 143). It needs only part of the store (`SceneStore`), and a trial page can give it its own fishing class and painter (`EngineParts`); the game gives it neither.
-- `scenes/fishing/`: the fishing interaction. `scene.ts` is the `Fishing` class: its state, the screen's geometry, the touch, and the line from the cast to the landing (casting, waiting, nibbles and the bite, the fight, lure retrieves, landing and losing), the duel and the companion's lines. Its other parts are functions of the scene: `swimmers.ts` (fish to sight-cast to, animals passing), `events.ts` (water events, a legend's signs, his follow and his take) and `draw.ts` (everything on the canvas). `types.ts` holds what they share. No other module writes the scene's state. The scene's logic runs in Node: `tests/fishing-scene.test.ts` drives it by touch, and `npm run golden` fingerprints its play and drawing for changes that should change neither.
+- `scenes/fishing/`: the fishing interaction. `scene.ts` is the `Fishing` class: its state, the screen's geometry, the touch, and the line from the cast to the landing (casting, waiting, nibbles and the bite, the fight, lure retrieves, landing and losing), the duel and the companion's lines. Its other parts are functions of the scene: `swimmers.ts` (fish to sight-cast to, animals passing), `events.ts` (water events, a legend's signs, his follow and his take) and `draw.ts` (everything on the canvas). `types.ts` holds what they share. No other module writes the scene's state. A cast distance is a rule (reach, the start of a fight, a lure's time in a zone); `yOf` turns it into a place on the screen, evenly out to the horizon, or, where the zones are placed in the painting, within each zone's own water (entry 152). Where the one open zone is a hole (`Zone.hole`), `scene.hole` is its place on the screen: letting the line down skips the aim, the line, the drops and the rings keep to it, and `draw.ts` paints no fish (entry 153). The scene's logic runs in Node: `tests/fishing-scene.test.ts` drives it by touch, and `npm run golden` fingerprints its play and drawing for changes that should change neither.
 - `scenes/silhouettes.ts`: creature shapes drawn in code, used for swimmers on the water and as placeholders.
 - `scenes/placeholder.ts`: what a place looks like until its painting loads: the sky for the hour, the scene's water polygon as water, plain ground. The same for every place. `light.ts` shades it and the paintings for the time of day.
 - `ui/App.tsx`: the screen: the canvas, hotspots, the top bar, the nav, and the queue of cards. `panels.tsx` (bag, rig, craft, camp, map, settings, debug), `port.tsx` (market, shops, board, people, museum), `guide.tsx` (field guide, journal, "What do I know?"), `cards.tsx` (reveal, haul, page, lesson, scene, thought, ending), `coach.tsx` (the opening walkthrough), `bits.tsx` (shared pieces), `hooks.ts` (`useGame`, `useGameState`, `useTick`), `reading.ts` (how long a toast stays up).

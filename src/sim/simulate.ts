@@ -157,7 +157,8 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
 
   for (const [zi, zone] of zones.entries()) {
     const rng = makeRng((opts.seed ?? 1) + zi * 7919);
-    const reachable = range >= zone.minCastRange;
+    const band = bands.find((x) => x.zone.id === zone.id);
+    const reachable = range >= (band?.from ?? zone.minCastRange);
     const ctx: CatchCtx = {
       content, locationId: loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local, rig,
       method: method === 'sight' ? 'sight' : rig.method, moon: moonIndex(opts.at), finder: opts.finder ?? 0,
@@ -180,10 +181,10 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       byRarity: { common: { fights: 0, seconds: 0, landed: 0 }, uncommon: { fights: 0, seconds: 0, landed: 0 }, rare: { fights: 0, seconds: 0, landed: 0 }, epic: { fights: 0, seconds: 0, landed: 0 } },
       fightShare: 0, eventsPerHour: 0, inEvent: 0, taken: 0, takenPerHour: 0, cut: 0,
     };
-    const band = bands.find((x) => x.zone.id === zone.id);
     const lureBand = rig.method === 'lure' ? rig.lure?.lure?.speedBand : undefined;
     if (reachable && band && lureBand) {
-      const far = Math.min(band.to, range);
+      // Down a hole a lure is always let out the same way, however far the rod casts (decisions entry 153).
+      const far = zone.hole ? content.balance.hole.depth : Math.min(band.to, range);
       const v = RETRIEVE_PER_S * (lureBand[0] + lureBand[1]) / 2;
       const inZoneS = Math.max(0, far - Math.max(band.from, RETRIEVE_END)) / v;
       const retrieveS = Math.max(0, far - RETRIEVE_END) / v;

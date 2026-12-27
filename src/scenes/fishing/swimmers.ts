@@ -78,10 +78,12 @@ export function spawn(scene: Fishing, kinds: Array<'sight' | 'sighting'>, zone: 
   const c = drawCruiser({ content: store.content, locationId: scene.loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local }, scene.fx, kinds);
   if (!c) return;
   const sp = store.content.species[c.speciesId];
-  const idx = scene.zones.indexOf(zone);
-  const next = scene.zones[idx + 1];
-  const d0 = Math.max(zone.minCastRange, 0.06);
-  const d1 = Math.min(next ? next.minCastRange : 0.97, 0.97);
+  const band = scene.bands.find((b) => b.zone === zone);
+  // Fish to cast to are anywhere in the water that counts as theirs, from the feet out in the nearest zone. An animal
+  // passing keeps to where the zone's own water starts: a beluga does not come up to the bank (decisions entry 151).
+  // Where the painting says where the zone is, all of it is off the bank already.
+  const d0 = Math.max(sp.kind === 'sighting' && !zone.painted ? zone.minCastRange : band?.from ?? zone.minCastRange, 0.06);
+  const d1 = Math.min(band?.to ?? 0.97, 0.97);
   const d = range(scene.fx, d0 + (d1 - d0) * 0.1, d1 - (d1 - d0) * 0.1);
   const fromLeft = scene.fx.next() < 0.5;
   const top = TOP_DOWN.has(sp.silhouette);
@@ -192,7 +194,7 @@ export function arrive(scene: Fishing, sw: Swimmer): void {
 
 export function updateSwimmers(scene: Fishing, dt: number): void {
   const dark = scene.dark();
-  if (dark) {
+  if (dark || scene.hole) {
     scene.swimmers = [];
     return;
   }
@@ -219,6 +221,7 @@ export function updateSwimmers(scene: Fishing, dt: number): void {
   const bait = scene.phase === 'retrieve' ? scene.lurePos() : scene.floatPos;
   for (const sw of scene.swimmers) {
     sw.t += dt;
+    const edges = scene.edgesOf(scene.zones.find((z) => z.id === sw.zoneId));
     sw.face = (sw.face ?? Math.sign(Math.cos(sw.dir))) + (Math.sign(Math.cos(sw.dir)) - (sw.face ?? 0)) * Math.min(1, dt * 3);
     const sc = scene.scaleAt(sw.y);
     if (sw.state === 'cruise') {
@@ -253,6 +256,8 @@ export function updateSwimmers(scene: Fishing, dt: number): void {
     const v = sw.speed * sc * (sw.state === 'flee' ? 4 : sw.state === 'approach' ? APPROACH_PACE : 1);
     sw.x += Math.cos(sw.dir) * v * dt;
     sw.y += Math.sin(sw.dir) * v * dt * (scene.W / scene.H) * 0.6;
+    // where a zone's water has ground beside it, nothing swims out over that
+    if (edges) sw.y = clamp(sw.y, edges.far, edges.near);
   }
   scene.swimmers = scene.swimmers.filter((s) => s.x > -0.25 && s.x < 1.25 && s.y > scene.yFar - 0.02 && s.y < 1.05 && s.t < 90);
 }

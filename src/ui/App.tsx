@@ -7,7 +7,7 @@ import { nodeEta } from '../sim/world';
 import { formatClock } from '../sim/time';
 import { baitType } from '../sim/catch';
 import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, pickup, rigOf, sunAt, travel } from '../state/actions';
-import { landfall } from '../state/travel';
+import { landfall, zonesNow } from '../state/travel';
 import { nextGoal } from '../state/goals';
 import { coachStep, focusHotspots, navHidden } from '../state/tutorial';
 import { badges } from '../state/museum';
@@ -240,8 +240,11 @@ export function App() {
     }
   };
 
+  // The first few times at a hole in the ice, what to do there: nothing about it is a cast.
+  const hole = fishingScene ? zonesNow(ctx, loc.id, s).find((z) => z.hole) : undefined;
   const cue =
     phase === 'waiting' ? 'Tap to reel in'
+      : hole ? (phase === 'idle' && rigOf(s, c) && (s.counts[`cast:${loc.id}/${hole.id}`] ?? 0) < 3 ? 'Tap to let the line down' : null)
       : phase === 'idle' && fishingScene && rigOf(s, c) && s.stats.casts < 4 ? 'Drag back and release to cast'
         : phase === 'idle' && loc.sightZones.length && s.stats.casts >= 4 && s.stats.casts < 40 && !Object.values(s.guide).some((e) => e.cells[`zone:${loc.id}/${loc.sightZones[0]}`] === 'c') ? 'Cast ahead of a shape, not on it. Tap a shape to sketch it.'
           : null;
@@ -300,7 +303,7 @@ export function App() {
         })}
       </div>
 
-      {cue && !overlay && !coaching && <div class="cue"><span>{cue}</span></div>}
+      {cue && !overlay && !coaching && <div class={`cue ${hole ? 'hole' : ''}`}><span>{cue}</span></div>}
 
       <div class={`nav ${tense || navHidden(step) || title ? 'off' : ''}`}>
         <button data-nav="map" class={panel === 'map' ? 'on' : ''} onClick={() => open('map')}><Icon name="map" />Map{goal?.where && goal.where !== loc.id && <span class="pip" />}</button>

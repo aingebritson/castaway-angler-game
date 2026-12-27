@@ -65,11 +65,13 @@ Three nested loops carry the game. Fishing is the moment loop; crafting and buyi
 
 Fishing is one continuous touch interaction in a portrait scene: drag to cast, wait or reel, tap to hook, hold and release to fight.
 
-**Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone is a band of cast distance, from its own start to the next zone's, and is at least 0.15 of a cast wide, so a lure brought back through it spends seconds there (decisions entry 133). Each zone has its own species pool. The rod's cast range decides which zones can be reached.
+**Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone is a band of cast distance, from its own start to the next zone's, and is at least 0.15 of a cast wide, so a lure brought back through it spends seconds there (decisions entry 133). The nearest water the player can fish starts at the feet, whichever zone that is today; a line on the water marks where each zone beyond it begins (decisions entry 151). Where a painting has ground between its waters, such as a river, a gravel bar and the surf, each zone says which water is its own, and the aim steps over the ground (decisions entry 152). Each zone has its own species pool. The rod's cast range decides which zones can be reached.
 
-**Closed water.** A zone can have a season or wait on something the player needs. The painting follows the date and the water level, never what the player carries. When a place has no water left to cast into, the castaway says why on arriving and on a tap: what they lack, or that the season has closed it and the day it opens. The Rig sheet lists the water that is there today, with the reason for any the player cannot fish yet (decisions entry 149).
+**Closed water.** A zone can have a season or wait on something the player needs. The painting follows the date and the water level, never what the player carries. When a place has no water left to cast into, the castaway says why on arriving and on a tap: what they lack, or that the season has closed it and the day it opens. The Rig sheet lists the water that is there today, with the reason for any the player cannot fish yet (decisions entry 149). Where part of a painting's water is closed and part is open, the closed part is greyed in its place while aiming, with its name, why, and the day it opens. A cast cannot land there, and nothing takes a lure on its way over it (decisions entry 152).
 
-**Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot. Better rods reach further and wobble less.
+**Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot, with the name of its zone over it, or, in a thin band of a painting, with the zone's own name lit at the left. Better rods reach further and wobble less.
+
+**Through the ice.** Where the water is a hole in the ice, there is no aim and no throw. A tap or a pull lets the line straight down the painted hole, and it counts as one middling cast every time, never as a long one. A lure is worked up and down there, with the same gauge. The fish stays out of sight until it is landed. The line swings in the hole as the fish runs, and a jump is a thrash: the line jerks, water slops in the hole, and the rule for letting go is the same. The gauges, the odds of a bite and the fight's rules are those of open water. The zone's label stands by the hole and shows the fish finder's reading (decisions entry 153).
 
 **Three active methods**
 
@@ -293,7 +295,7 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 | Lure | Type, depth, speed band | Predators that ignore bait | Spoon, jig, popper, plug, fly |
 | Traps and nets | Capacity, soak time | Crabs, lobster, shrimp, bait fish | Woven trap, crab pot, cast net, dip net |
 | Boat | Range, seaworthiness | Spots and regions | Raft, skiff, sloop, trawler |
-| Fish finder | Tier | Some deep catches need it (`minGear.requiresFinder`). While aiming, each zone's label shows how many kinds are below now and how many are new, and a big mark when a legend could take there now (section 5) | 1, from the Rio Negro |
+| Fish finder | Tier | Some deep catches need it (`minGear.requiresFinder`). While aiming, each zone's label shows how many kinds are below now and how many are new, and a big mark when a legend could take there now (section 5). At a hole in the ice, where nobody aims, the label shows it between drops | 1, from the Rio Negro |
 | Float | Time to strike (`float.windowBonus`, a share added to the hook window) | A wider hook window when bait fishing | Coconut float (island, +35%), then one in each tackle shop, each with its own colour on the water |
 | Sinker | Cast range (`sinker.rangeBonus`) | Reaching a farther zone with bait | Stone sinker (island, +0.04), then one in each tackle shop; Alaska's halibut weight is for the bottom, not for range |
 | Utility | Varies | Torch and lantern (night), tackle box (rig slots), cooler (twelve more in the basket, a day longer fresh), livewell (live specimens) | Varies |
@@ -354,7 +356,7 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 - **"Anything I can do?"** shows while an errand waits to be heard, and plays its offer; the errand's title and "I will do it" follow. A running errand shows its progress. "Report back" plays the ending, and the next errand does not follow on: its button lights up and waits.
 - **"What's new?"** plays the best remark waiting, and can be asked again while more wait. It goes dark when none is left.
 - **"Ask about"** holds the topics, and **"Said before"** plays again anything already heard.
-- **A dot** marks something not yet heard: a meeting, an errand to hear or to report, a remark waiting, a topic not yet asked. It shows on the button, on the person's portrait and on their door in the town scene. The town's next goal, when someone has an errand not yet taken, rings that person's door.
+- **A dot** marks something not yet heard: a meeting, an errand to hear or to report, a remark waiting, a topic not yet asked. It shows on the button, on the person's portrait and on their door in the town scene. A person has one door: a market, a shop or the museum is its keeper's (decisions entry 150). The town's next goal, when someone has an errand not yet taken, rings that person's door.
 - The buttons are plain interface text, the same for everyone.
 - **A talk** is an opening in which anything was heard. "Since we last talked" counts from when the player closed that person; a shop opened only to trade is not a talk.
 - **Remarks**: the world notices. Each has conditions in the shared condition language: what the player has caught, lost, seen, been told or carried, where they have been and for how long, a legend's stage. Each is said once, the highest priority first, when the player asks "What's new?". One marked `once: false` is new again on a later day while it holds.
@@ -524,7 +526,9 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | A line that waits | `Person.idle`, `daily.rumour`, a companion's lines, a legend's story thoughts | `{ say, when }`: said only while `when` holds (decisions entry 134) |
 | Errand gate | `Quest.when` | An errand offered only once something elsewhere holds |
 | Water event | `Location.events` | Birds, a boil, tailing, a school, rollers or nervous water: where, when, how often, and what it brings |
-| Closed water | `Zone.when`, `Zone.unlock`, `Zone.closed` | A zone's season, what it waits on (with a `why`), and what the castaway says while it is the next to open, with the day filled in |
+| Closed water | `Zone.when`, `Zone.unlock`, `Zone.closed` | A zone's season, what it waits on (with a `why`), and what the castaway says while it is closed, with the day it opens filled in |
+| Waters in the painting | `Zone.painted` | Where a zone's water is in the painting, where there is ground between one water and the next |
+| Hole in the ice | `Zone.hole` | Where in the painting a zone's hole is, and its size: the line goes straight down it, and all that happens to the line is seen in it |
 | Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
 | Taker | `Location.takers` | A predator that takes hooked fish: zones, phases, prey size, chance per second |
 | Sign and legend stage | `Legendary.signs`, `Legendary.fight.phases` | A legend's signs, what each teaches, and his duel in stages |

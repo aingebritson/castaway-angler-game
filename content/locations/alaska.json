@@ -71,6 +71,21 @@
                   "done": true
                 }
               }
+            ],
+            [
+              {
+                "type": "quest",
+                "quest": "augie-1",
+                "done": true
+              },
+              {
+                "type": "not",
+                "cond": {
+                  "type": "quest",
+                  "quest": "rodel-3",
+                  "done": true
+                }
+              }
             ]
           ]
         },
@@ -159,8 +174,8 @@
         {
           "id": "count",
           "kind": "count",
-          "x": 0.46,
-          "y": 0.44,
+          "x": 0.36,
+          "y": 0.5,
           "label": "Count board",
           "glyph": "🔢"
         },
@@ -203,7 +218,7 @@
         {
           "id": "marlys",
           "kind": "npc",
-          "x": 0.52,
+          "x": 0.57,
           "y": 0.72,
           "label": "Marlys Halvorsen",
           "glyph": "👵",
@@ -225,61 +240,6 @@
               {
                 "type": "met",
                 "person": "marlys"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "rodel",
-          "kind": "npc",
-          "x": 0.7,
-          "y": 0.72,
-          "label": "Rodel Bautista",
-          "glyph": "🧑🏽",
-          "ref": "rodel",
-          "when": [
-            [
-              {
-                "type": "quest",
-                "quest": "kit-1",
-                "done": true
-              },
-              {
-                "type": "not",
-                "cond": {
-                  "type": "quest",
-                  "quest": "rodel-3",
-                  "done": true
-                }
-              }
-            ],
-            [
-              {
-                "type": "quest",
-                "quest": "augie-1",
-                "done": true
-              },
-              {
-                "type": "not",
-                "cond": {
-                  "type": "quest",
-                  "quest": "rodel-3",
-                  "done": true
-                }
-              }
-            ],
-            [
-              {
-                "type": "quest",
-                "quest": "rodel-1"
-              },
-              {
-                "type": "not",
-                "cond": {
-                  "type": "quest",
-                  "quest": "rodel-3",
-                  "done": true
-                }
               }
             ]
           ]
@@ -319,7 +279,7 @@
       {
         "id": "fishing-hole",
         "name": "The Fishing Hole",
-        "minCastRange": 0.2,
+        "minCastRange": 0,
         "junkRate": 0.03,
         "junkTable": "alaska-junk",
         "blurb": "A lagoon dug out of the gravel and stocked with kings and coho. Fished when a run is in; between runs, empty water.",
@@ -343,20 +303,32 @@
               "to": "09-25"
             }
           ]
-        ]
+        ],
+        "closed": [
+          "No run is in, so there's nothing here. The next one starts about {date}."
+        ],
+        "painted": {
+          "near": 0.83,
+          "far": 0.5
+        }
       },
       {
         "id": "spit-beach",
         "name": "The beach",
-        "minCastRange": 0.4,
+        "minCastRange": 0.42,
         "junkRate": 0.05,
         "junkTable": "alaska-junk",
-        "blurb": "The Spit's outer shore: steep gravel, a fast drop-off and the whole bay in front of it."
+        "blurb": "The Spit's outer shore: steep gravel, a fast drop-off and the whole bay in front of it.",
+        "painted": {
+          "near": 0.318,
+          "far": 0.278,
+          "right": 0.78
+        }
       },
       {
         "id": "harbour-floats",
         "name": "Harbour floats",
-        "minCastRange": 0,
+        "minCastRange": 0.25,
         "junkRate": 0.06,
         "junkTable": "alaska-junk",
         "blurb": "Between the boats in the harbour, all year. Something is always under the floats.",
@@ -364,6 +336,12 @@
           "side": "right",
           "kind": "pilings",
           "pull": 1.0
+        },
+        "painted": {
+          "near": 0.447,
+          "far": 0.375,
+          "left": 0.28,
+          "right": 0.6
         }
       }
     ],
@@ -1120,7 +1098,14 @@
               "to": "10-31"
             }
           ]
-        ]
+        ],
+        "closed": [
+          "The river's shut to fishing. It opens on {date}."
+        ],
+        "painted": {
+          "near": 0.83,
+          "far": 0.6
+        }
       },
       {
         "id": "anchor-beach",
@@ -1128,7 +1113,11 @@
         "minCastRange": 0.3,
         "junkRate": 0.05,
         "junkTable": "alaska-junk",
-        "blurb": "Grey sand and gravel, and the whole inlet in front of it. Thin fishing in winter."
+        "blurb": "Grey sand and gravel, and the whole inlet in front of it. Thin fishing in winter.",
+        "painted": {
+          "near": 0.39,
+          "far": 0.342
+        }
       },
       {
         "id": "nearshore",
@@ -1141,9 +1130,13 @@
           {
             "type": "carrying",
             "item": "marlys-skiff",
-            "why": "Only a skiff off the beach reaches the nearshore water, and I don't have one here."
+            "why": "I'd need a skiff here to reach the nearshore water."
           }
-        ]
+        ],
+        "painted": {
+          "near": 0.335,
+          "far": 0.288
+        }
       }
     ],
     "sightZones": [],
@@ -1296,7 +1289,13 @@
             "item": "ice-auger",
             "why": "The ice is two feet thick. I need an auger to get through it."
           }
-        ]
+        ],
+        "hole": {
+          "x": 0.575,
+          "y": 0.795,
+          "rx": 0.1,
+          "ry": 0.0105
+        }
       }
     ],
     "sightZones": [],

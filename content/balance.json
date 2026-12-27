@@ -47,6 +47,10 @@
     "outpacedLengths": 0.5,
     "holdS": 1
   },
+  "hole": {
+    "depth": 0.55,
+    "dropS": 0.45
+  },
   "power": {
     "autoLandRatio": 0.18,
     "pullExp": 0.6,

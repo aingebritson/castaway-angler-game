@@ -54,14 +54,13 @@ export function updateSigns(scene: Fishing, dt: number): void {
 
 /** Put a sign on the water, in his zone: far out, even beyond reach. */
 export function showSign(scene: Fishing, leg: Legendary, sign: Sign): void {
-  const zi = scene.zones.findIndex((z) => z.id === sign.zone);
-  if (zi < 0) return;
-  const z = scene.zones[zi];
-  const far = Math.min(scene.zones[zi + 1]?.minCastRange ?? 0.97, 0.97);
-  const near = Math.max(z.minCastRange, 0.08);
+  const band = scene.bands.find((b) => b.zone.id === sign.zone);
+  if (!band) return;
+  const far = Math.min(band.to, 0.97);
+  const near = Math.max(band.from, 0.08);
   const d = range(scene.fx, near + (far - near) * 0.2, far - (far - near) * 0.15);
   const ow = scene.loc.scene.openWater;
-  const k = clamp(d, 0, 1);
+  const k = clamp(scene.out(d), 0, 1);
   const x = ow ? clamp(fitX(scene.fit, range(scene.fx, lerp(ow.near[0], ow.far[0], k), lerp(ow.near[1], ow.far[1], k))), 0.12, 0.88) : range(scene.fx, 0.2, 0.8);
   scene.shownSigns.push({ leg, sign, x, d, age: 0, life: SIGN_LIFE[sign.kind] ?? 3, dir: scene.fx.next() < 0.5 ? -1 : 1, seen: false });
   if (sign.kind === 'swirl') scene.ripples.push({ x, y: scene.yOf(d), age: 0, life: 2, size: 0.1 });
@@ -158,8 +157,8 @@ export function updateEvents(scene: Fishing, dt: number): void {
   if (!scene.loc.events.length) return;
   const w = world(scene);
   for (const def of scene.loc.events) {
-    const zi = scene.zones.findIndex((z) => z.id === def.zone);
-    if (zi < 0 || !whenWorld(def.when, w)) {
+    const band = scene.bands.find((b) => b.zone.id === def.zone);
+    if (!band || !whenWorld(def.when, w)) {
       delete scene.eventNext[def.id];
       continue;
     }
@@ -167,13 +166,12 @@ export function updateEvents(scene: Fishing, dt: number): void {
     scene.eventNext[def.id] = (scene.eventNext[def.id] ?? firstWait(def, scene.fx)) - dt;
     if (scene.eventNext[def.id] > 0) continue;
     scene.eventNext[def.id] = nextWait(def, scene.fx);
-    const z = scene.zones[zi];
-    const far = Math.min(scene.zones[zi + 1]?.minCastRange ?? 0.97, 0.97);
-    const near = Math.max(z.minCastRange, 0.08);
+    const far = Math.min(band.to, 0.97);
+    const near = Math.max(band.from, 0.08);
     const d = range(scene.fx, near + (far - near) * 0.25, far - (far - near) * 0.2);
     // Across the screen: in the scene's open water, if the art says where it is, so birds do not work over a pier deck.
     const ow = scene.loc.scene.openWater;
-    const k = clamp(d, 0, 1);
+    const k = clamp(scene.out(d), 0, 1);
     const x = ow ? clamp(fitX(scene.fit, range(scene.fx, lerp(ow.near[0], ow.far[0], k), lerp(ow.near[1], ow.far[1], k))), 0.06, 0.94) : range(scene.fx, 0.2, 0.8);
     scene.events.push({ def, x, d, age: 0, life: duration(def, scene.fx), seed: scene.fx.next() * 1000 });
     scene.host.store.run(waterEventSighted, def.id);

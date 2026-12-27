@@ -5,7 +5,7 @@
 import type { Content } from '../content/assemble';
 import type { Cond, WaterLevel, Zone } from '../content/schema';
 import { type LocalTime, displayTz, localTime } from '../sim/time';
-import { nextWater, waterLevel, zonesAt } from '../sim/water';
+import { castBands, nextWater, waterLevel, zoneExists, zonesAt } from '../sim/water';
 import type { Ctx } from './actions';
 import { holds, sayable, worldAt } from './conditions';
 import type { GameState } from './state';
@@ -71,6 +71,11 @@ export function zonesNow(ctx: Ctx, locationId: string, s?: GameState): Zone[] {
   return zonesAt(loc, w.water, w).filter((z) => !s || !z.unlock || z.unlock.every((u) => holds(u, s, ctx, { locationId })));
 }
 
+/** How far a cast must go to land in a zone here now: nothing for the nearest the player can fish, which starts at the feet (`castBands`). */
+export function reachFor(s: GameState, ctx: Ctx, locationId: string, zone: Zone): number {
+  return castBands(zonesNow(ctx, locationId, s)).find((b) => b.zone === zone)?.from ?? zone.minCastRange;
+}
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** Said where nothing better is written. */
@@ -107,14 +112,15 @@ const DAY = 86_400_000;
 /**
  * The next zone to open where a cast could land, whatever the player holds, and the day it does, on the place's own
  * calendar. Each day ahead is looked at from noon there, so a change of the clocks cannot step over one. Of two that
- * open together, one the player can fish comes first. Null when none opens within a year.
+ * open together, one the player can fish comes first. Given a zone, only that one is looked for. Null when none opens
+ * within a year.
  */
-function nextOpening(s: GameState, ctx: Ctx, locationId: string): { zone: Zone; day: LocalTime } | null {
+function nextOpening(s: GameState, ctx: Ctx, locationId: string, only?: Zone): { zone: Zone; day: LocalTime } | null {
   const tz = displayTz(ctx.content.locations[locationId], ctx.deviceTz);
   const noon = ctx.now + (12 * 60 - localTime(ctx.now, tz).minutesOfDay) * 60_000;
   for (let d = 1; d <= 366; d++) {
     const now = noon + d * DAY;
-    const open = zonesNow({ ...ctx, now }, locationId).filter((z) => z.cast);
+    const open = zonesNow({ ...ctx, now }, locationId).filter((z) => z.cast && (!only || z === only));
     if (open.length) return { zone: open.find((z) => !zoneLock(s, ctx, locationId, z)) ?? open[0], day: localTime(now, tz) };
   }
   return null;
@@ -124,6 +130,29 @@ function nextOpening(s: GameState, ctx: Ctx, locationId: string): { zone: Zone; 
 function sayDay(t: LocalTime): string {
   const teen = t.day > 10 && t.day < 14;
   return `the ${t.day}${(!teen && ['th', 'st', 'nd', 'rd'][t.day % 10]) || 'th'} of ${MONTHS[t.month]}`;
+}
+
+/** What the castaway says of a zone its season has closed, with the day it opens. */
+function whyClosed(s: GameState, ctx: Ctx, locationId: string, next: { zone: Zone; day: LocalTime } | null): string {
+  const line = next && sayable(next.zone.closed ?? [], s, ctx, { locationId })[0];
+  return line ? line.replace('{date}', sayDay(next.day)) : OUT_OF_REACH;
+}
+
+/**
+ * The water that is in a place's painting and that the player cannot fish now, with why, in the castaway's words: its
+ * season has it closed, or they lack what it wants (decisions entry 152). Only where the zones say where in the
+ * painting they are (`Zone.painted`).
+ */
+export function closedWater(s: GameState, ctx: Ctx, locationId: string): { zone: Zone; why: string }[] {
+  const loc = ctx.content.locations[locationId];
+  if (!loc?.zones.some((z) => z.painted)) return [];
+  const { water } = worldAt(ctx, locationId);
+  const mine = zonesNow(ctx, locationId, s);
+  const open = zonesNow(ctx, locationId);
+  return loc.zones.filter((z) => z.cast && z.painted && zoneExists(z, water ?? null) && !mine.includes(z)).map((zone) => ({
+    zone,
+    why: (open.includes(zone) ? zoneLock(s, ctx, locationId, zone) : null) ?? whyClosed(s, ctx, locationId, nextOpening(s, ctx, locationId, zone)),
+  }));
 }
 
 /**
@@ -136,7 +165,5 @@ export function whyNoCast(s: GameState, ctx: Ctx, locationId: string): string | 
   if (!loc?.zones.some((z) => z.cast) || zonesNow(ctx, locationId, s).some((z) => z.cast)) return null;
   const locked = zonesNow(ctx, locationId).find((z) => z.cast);
   if (locked) return zoneLock(s, ctx, locationId, locked);
-  const next = nextOpening(s, ctx, locationId);
-  const line = next && sayable(next.zone.closed ?? [], s, ctx, { locationId })[0];
-  return line ? line.replace('{date}', sayDay(next.day)) : OUT_OF_REACH;
+  return whyClosed(s, ctx, locationId, nextOpening(s, ctx, locationId));
 }

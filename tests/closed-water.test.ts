@@ -133,7 +133,7 @@ describe('every other place', () => {
     const s = angler(false);
     const nearshore = content.locations['anchor-point'].zones.find((z) => z.id === 'nearshore')!;
     expect(whyNoCast(s, ctx, 'anchor-point')).toBeNull();
-    expect(zoneLock(s, ctx, 'anchor-point', nearshore)).toBe("Only a skiff off the beach reaches the nearshore water, and I don't have one here.");
+    expect(zoneLock(s, ctx, 'anchor-point', nearshore)).toBe("I'd need a skiff here to reach the nearshore water.");
     addItem(s, 'marlys-skiff', 1);
     expect(zoneLock(s, ctx, 'anchor-point', nearshore)).toBeNull();
   });

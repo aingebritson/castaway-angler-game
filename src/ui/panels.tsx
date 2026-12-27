@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { assetUrl } from '../platform/assets';
 import type { Item, Recipe, WaterLevel } from '../content/schema';
-import { lockReason, locationOpen, onMap, regionOpen, waterNow, whyNoCast, zoneLock, zonesNow } from '../state/travel';
+import { lockReason, locationOpen, onMap, reachFor, regionOpen, waterNow, whyNoCast, zoneLock, zonesNow } from '../state/travel';
 import { castRange, fishValue, formatLength, formatWeight, rigPower } from '../sim/catch';
 import { craftCheck, pickProvisions, recipeView } from '../sim/world';
 import { sourceOf } from '../state/sources';
@@ -178,7 +178,7 @@ export function RigPanel({ onClose }: { onClose(): void }) {
   const range = castRange(rig);
   const ctx = store.ctx();
   // The water that is here today, with why any of it is closed to this player.
-  const zones = zonesNow(ctx, loc.id).filter((z) => z.cast).map((z) => ({ id: z.id, name: z.name, inReach: range >= z.minCastRange, why: zoneLock(s, ctx, loc.id, z) }));
+  const zones = zonesNow(ctx, loc.id).filter((z) => z.cast).map((z) => ({ id: z.id, name: z.name, inReach: range >= reachFor(s, ctx, loc.id, z), why: zoneLock(s, ctx, loc.id, z) }));
   const dry = zones.length ? null : whyNoCast(s, ctx, loc.id);
   const visible = SLOTS.filter((x) => {
     if (x.slot === 'lure') return s.rig.method === 'lure';

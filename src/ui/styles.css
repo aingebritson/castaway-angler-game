@@ -60,6 +60,8 @@ textarea, input { font: inherit; -webkit-user-select: text; user-select: text; }
 
 .cue { position: absolute; left: 0; right: 0; bottom: calc(var(--nav-h) + var(--safe-b) + 14px); text-align: center; pointer-events: none; z-index: 4; }
 .cue span { display: inline-block; padding: 7px 14px; border-radius: 999px; background: rgba(10,26,36,.55); color: #fff; font-size: 13px; font-weight: 600; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* On a short screen the hole in the ice is as low as the hint: lift the hint over the snow, clear of the line. */
+@media (max-height: 700px) { .cue.hole { bottom: 38%; } }
 
 /* ---------- bottom nav ---------- */
 .nav { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--nav-h) + var(--safe-b)); padding: 0 6px var(--safe-b); display: flex; background: linear-gradient(to top, rgba(8,20,28,.92), rgba(8,20,28,.72)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 6; transition: transform .25s; border-top: 1px solid rgba(255,255,255,.08); }
