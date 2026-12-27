@@ -1439,6 +1439,12 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Names that ran into each other.** The count board now hangs on the boardwalk rail, clear of the orders board. Marlys stands a little further along, in the room Rodel left, because her name ran into Augie's. A test reads every name in Homer against the others.
     - Tests: `doors.test.ts`. No save change: a hotspot's id is not saved.
 
+151. **The nearest zone starts at the feet, and is drawn so** (Andy's playtest, 26 December 2026). A cast short of the first zone has always counted as the first zone. But its dashed line and its name were drawn at its own `minCastRange`, so at the Bay, the Kenai, Anchor Point and the summer Lake a line cut across the middle of the nearest water, and fish were caught on both sides of it.
+    - **No line for whichever zone is nearest today.** Its name stands at the foot of the water while aiming, as at every place whose first zone starts at 0, and its tag between casts stands in the middle of the water it covers.
+    - **One reading of the bands.** The scene now takes them from `castBands` (entry 133) instead of working them out in five places.
+    - **What followed.** Water events, signs and the fish to cast to in the nearest zone can show anywhere in it, from the feet out. An animal passing (a beluga in the lower Kenai) still keeps to the zone's own distance, off the bank. The Rig sheet and `npm run sim` count the nearest zone as within reach of any rod.
+    - **Not changed:** where a cast lands, what bites, and every number. `npm run golden` is identical, and a bot fishing the Bay and the Kenai for 20 hours at a time landed the same fish an hour as before. Tests: `zone-lines.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.

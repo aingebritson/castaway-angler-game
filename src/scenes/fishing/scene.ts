@@ -14,6 +14,7 @@ import { type FishBite, RETRIEVE_END, RETRIEVE_PER_S, castRange, spoolOf, strike
 import { type World, rollTaker, takersFor } from '../../sim/events';
 import { type FightState, startFight, stepFight } from '../../sim/fight';
 import { legendsWithSigns } from '../../sim/legends';
+import { castBands } from '../../sim/water';
 import { type Rng, clamp, lerp, makeRng, range } from '../../sim/rng';
 import { beginCast, catchCtx, isDark, landFish, landJunk, loseFish, rigOf, rigProblem, rollBite, stolenBait, sunAt, takenFish } from '../../state/actions';
 import { companionHere, companionLine, landCues } from '../../state/companions';
@@ -32,6 +33,8 @@ export class Fishing {
   H = 1;
   yFar: number;
   zones: Zone[];
+  /** The band of cast distance each of them covers, in the same order: the nearest runs from the feet, wherever its own `minCastRange` is (`zoneAt`). */
+  bands: ReturnType<typeof castBands>;
   /** Where each zone's name tag was last drawn while idle, in screen fractions, for taps. */
   zoneTags: { zoneId: string; x: number; y: number; w: number; h: number }[] = [];
   private holding = false;
@@ -101,7 +104,8 @@ export class Fishing {
 
   constructor(readonly loc: Location, horizon: number, readonly host: FishingHost) {
     this.yFar = horizon + 0.018;
-    this.zones = loc.zones.filter((z) => z.cast).sort((a, b) => a.minCastRange - b.minCastRange);
+    this.bands = castBands(loc.zones);
+    this.zones = this.bands.map((b) => b.zone);
     this.legends = legendsWithSigns(host.store.content.legendaries, loc.id);
   }
 

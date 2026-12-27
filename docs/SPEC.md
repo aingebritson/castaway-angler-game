@@ -65,7 +65,7 @@ Three nested loops carry the game. Fishing is the moment loop; crafting and buyi
 
 Fishing is one continuous touch interaction in a portrait scene: drag to cast, wait or reel, tap to hook, hold and release to fight.
 
-**Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone is a band of cast distance, from its own start to the next zone's, and is at least 0.15 of a cast wide, so a lure brought back through it spends seconds there (decisions entry 133). Each zone has its own species pool. The rod's cast range decides which zones can be reached.
+**Scene anatomy.** Each fishing spot is one illustrated scene. The lower 55 to 60 percent is castable water, split into named zones such as shallows, mid-water, deep and structure. Each zone is a band of cast distance, from its own start to the next zone's, and is at least 0.15 of a cast wide, so a lure brought back through it spends seconds there (decisions entry 133). The nearest water the player can fish starts at the feet, whichever zone that is today; a line on the water marks where each zone beyond it begins (decisions entry 151). Each zone has its own species pool. The rod's cast range decides which zones can be reached.
 
 **Closed water.** A zone can have a season or wait on something the player needs. The painting follows the date and the water level, never what the player carries. When a place has no water left to cast into, the castaway says why on arriving and on a tap: what they lack, or that the season has closed it and the day it opens. The Rig sheet lists the water that is there today, with the reason for any the player cannot fish yet (decisions entry 149).
 

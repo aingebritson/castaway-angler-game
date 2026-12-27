@@ -667,10 +667,11 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
   g.font = `600 ${small}px ui-rounded, system-ui, sans-serif`;
   g.textBaseline = 'bottom';
   // zone bands: what is in reach, and what is not yet
-  for (const z of scene.zones) {
-    const y = scene.yOf(Math.max(z.minCastRange, 0.001)) * H;
-    const inReach = tg.reach >= z.minCastRange;
-    if (z.minCastRange > 0) {
+  for (const { zone: z, from } of scene.bands) {
+    // The nearest water starts at the feet, so it has no line of its own (decisions entry 151).
+    const y = scene.yOf(Math.max(from, 0.001)) * H;
+    const inReach = tg.reach >= from;
+    if (from > 0) {
       g.strokeStyle = `rgba(255,255,255,${inReach ? 0.4 : 0.22})`;
       g.setLineDash([W * 0.02, W * 0.02]);
       g.lineWidth = 1;
@@ -682,7 +683,7 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
     }
     g.textAlign = 'left';
     g.fillStyle = `rgba(255,255,255,${inReach ? 0.8 : 0.45})`;
-    const why = reach < z.minCastRange ? ' · out of range' : ' · too dark';
+    const why = reach < from ? ' · out of range' : ' · too dark';
     const f = finderText(scene)[z.id];
     const head = z.name + (inReach ? '' : why) + (f ? ' · finder: ' : '');
     if (!f?.big) g.fillText(head + (f?.text ?? ''), W * 0.04, y - 3);
@@ -740,9 +741,8 @@ export function drawZoneTags(scene: Fishing, g: G): void {
   g.font = `600 ${fs}px ui-rounded, system-ui, sans-serif`;
   g.textBaseline = 'middle';
   g.textAlign = 'left';
-  scene.zones.forEach((z, i) => {
-    const far = scene.zones[i + 1]?.minCastRange ?? 1;
-    const y = scene.yOf((z.minCastRange + far) / 2) * H;
+  scene.bands.forEach(({ zone: z, from, to }) => {
+    const y = scene.yOf((from + to) / 2) * H;
     const mark = marks[z.id] ? ` ${'✦'.repeat(marks[z.id])}` : '';
     const text = `${z.name}${mark} ›`;
     const w = g.measureText(text).width + fs * 1.2;

@@ -5,7 +5,7 @@
 import type { Content } from '../content/assemble';
 import type { Cond, WaterLevel, Zone } from '../content/schema';
 import { type LocalTime, displayTz, localTime } from '../sim/time';
-import { nextWater, waterLevel, zonesAt } from '../sim/water';
+import { castBands, nextWater, waterLevel, zonesAt } from '../sim/water';
 import type { Ctx } from './actions';
 import { holds, sayable, worldAt } from './conditions';
 import type { GameState } from './state';
@@ -69,6 +69,11 @@ export function zonesNow(ctx: Ctx, locationId: string, s?: GameState): Zone[] {
   if (!loc) return [];
   const w = worldAt(ctx, locationId);
   return zonesAt(loc, w.water, w).filter((z) => !s || !z.unlock || z.unlock.every((u) => holds(u, s, ctx, { locationId })));
+}
+
+/** How far a cast must go to land in a zone here now: nothing for the nearest the player can fish, which starts at the feet (`castBands`). */
+export function reachFor(s: GameState, ctx: Ctx, locationId: string, zone: Zone): number {
+  return castBands(zonesNow(ctx, locationId, s)).find((b) => b.zone === zone)?.from ?? zone.minCastRange;
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
