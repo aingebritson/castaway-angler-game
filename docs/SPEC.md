@@ -291,7 +291,7 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 | Reel | Line capacity, drag smoothness | Long-running fish; width of the green band | 4, from the first port |
 | Line | Strength | Snap threshold | 6 |
 | Hook | Length window | Which sizes bite | Small to extra large |
-| Bait | Affinity tags: worm, crustacean, cut fish, live fish, squid, fruit or dough | Which species bite and how often | By region |
+| Bait | Affinity tags: worm, crustacean, shellfish, cut fish, live fish, squid, fruit or dough | Which species bite and how often | By region. Small animals picked by hand are bait in every region (`Species.gathersAs`): Alaska's cockles and mussels, for flounder, sole, kelp greenling and Irish lords |
 | Lure | Type, depth, speed band | Predators that ignore bait | Spoon, jig, popper, plug, fly |
 | Traps and nets | Capacity, soak time | Crabs, lobster, shrimp, bait fish | Woven trap, crab pot, cast net, dip net |
 | Boat | Range, seaworthiness | Spots and regions | Raft, skiff, sloop, trawler |
@@ -374,7 +374,7 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 
 **Rewards.** Information comes first. A rumour reveals one dimension of one undiscovered species: where, when, what bait or which method. Recipes, charts, gear and coins come second. Rumours may be vague. They are never false.
 
-**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). A wing may also show something handed over in an errand, beside its jars and with a line on what it is: the Cayes wing shows the schooner's bell once Castillo has it (`Region.exhibits`, decisions entry 139). An exhibit is not a specimen and does not count toward the wing. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
+**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). A kind that later becomes bait is no longer asked for, but a jar of it already given stays and counts (entry 191). A wing may also show something handed over in an errand, beside its jars and with a line on what it is: the Cayes wing shows the schooner's bell once Castillo has it (`Region.exhibits`, decisions entry 139). An exhibit is not a specimen and does not count toward the wing. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
 
 ## 10. Technical architecture
 

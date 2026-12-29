@@ -83,6 +83,12 @@
         "url": "https://igfa.org/?p=79022",
         "accessed": "2026-12-07",
         "supports": "all-tackle record 208.2 kg (459 lb), 8 ft 4.5 in, Dutch Harbor, 11 June 1996 (search excerpt)"
+      },
+      {
+        "title": "ADF&G: Pacific halibut species profile",
+        "url": "https://www.adfg.alaska.gov/index.cfm?adfg=halibut.main",
+        "accessed": "2026-12-29",
+        "supports": "larger halibut eat mostly fish, and octopus, crabs and clams"
       }
     ]
   },
@@ -1017,6 +1023,18 @@
         "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gadus%20macrocephalus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
         "accessed": "2026-12-07",
         "supports": "48 records in the box, mostly May to August, one in December"
+      },
+      {
+        "title": "NOAA Fisheries: Pacific cod",
+        "url": "https://www.fisheries.noaa.gov/species/pacific-cod",
+        "accessed": "2026-12-29",
+        "supports": "diet: clams, worms, crabs, shrimp and juvenile fish"
+      },
+      {
+        "title": "Albers and Anderson (1985): Diet of Pacific cod and predation on pink shrimp in Pavlof Bay, Alaska, Fishery Bulletin 83(4)",
+        "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1985/834/albers.pdf",
+        "accessed": "2026-12-29",
+        "supports": "fish over half the stomach contents; bivalves, gastropods, sipunculids and ascidians together about 1% (search excerpt)"
       }
     ]
   },
@@ -1247,7 +1265,7 @@
         "title": "FishBase: Hexagrammos decagrammus",
         "url": "https://www.fishbase.se/summary/Hexagrammos-decagrammus.html",
         "accessed": "2026-12-07",
-        "supports": "taxonomy, maximum length 61 cm TL, largest published weight 2.1 kg, maximum age 18; rocky inshore areas and kelp beds; IUCN LC, assessed 2 December 2019 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.73 kg at 50 cm, -18% against 2.1 kg (FishBase's largest weight (taken at the game's 50 cm cap))). At FishBase's 61 cm the set gives 3.2 kg, +54% against 2.1 kg, and no table set does better, so the game stops kelp greenling at 50 cm"
+        "supports": "taxonomy, maximum length 61 cm TL, largest published weight 2.1 kg, maximum age 18; rocky inshore areas and kelp beds; IUCN LC, assessed 2 December 2019 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.73 kg at 50 cm, -18% against 2.1 kg (FishBase's largest weight (taken at the game's 50 cm cap))). At FishBase's 61 cm the set gives 3.2 kg, +54% against 2.1 kg, and no table set does better, so the game stops kelp greenling at 50 cm; diet: crustaceans, polychaete worms, brittle stars, mollusks and small fishes (read 2026-12-29)"
       },
       {
         "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hexagrammos decagrammus",
@@ -1299,7 +1317,7 @@
         "title": "FishBase: Hexagrammos stelleri",
         "url": "https://www.fishbase.se/summary/Hexagrammos-stelleri.html",
         "accessed": "2026-12-07",
-        "supports": "taxonomy, maximum length 48 cm TL, largest published weight 1.6 kg; intertidal to 175 m; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.42 kg at 48 cm, -11% against 1.6 kg (FishBase's largest weight (48 cm)))"
+        "supports": "taxonomy, maximum length 48 cm TL, largest published weight 1.6 kg; intertidal to 175 m; IUCN not evaluated (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.42 kg at 48 cm, -11% against 1.6 kg (FishBase's largest weight (48 cm))); diet: worms, crustaceans and small fishes; no mollusks listed (read 2026-12-29)"
       },
       {
         "title": "GBIF occurrences, Kachemak Bay to Kenai box: Hexagrammos stelleri",
@@ -1545,6 +1563,12 @@
         "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Myoxocephalus%20polyacanthocephalus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
         "accessed": "2026-12-07",
         "supports": "52 records in the box"
+      },
+      {
+        "title": "Simenstad, Mayer and Nakatani (1978): Nearshore fish and macroinvertebrate communities of Attu Island, Alaska (FRI-UW-7807)",
+        "url": "https://digital.lib.washington.edu/researchworks/bitstreams/37fc6eb2-ab50-4326-ae2d-303f51c23371/download",
+        "accessed": "2026-12-29",
+        "supports": "stomachs held crabs, then fish and amphipods; no bivalves named"
       }
     ]
   },
@@ -1590,7 +1614,7 @@
         "title": "FishBase: Hemilepidotus hemilepidotus",
         "url": "https://www.fishbase.se/summary/Hemilepidotus-hemilepidotus.html",
         "accessed": "2026-12-07",
-        "supports": "taxonomy, maximum length 51 cm TL, largest published weight 1.1 kg; usually near shore in rocky areas; IUCN LC, assessed 29 November 2023 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 0.845 kg at 51 cm, -23% against 1.1 kg (FishBase's largest weight (51 cm)))"
+        "supports": "taxonomy, maximum length 51 cm TL, largest published weight 1.1 kg; usually near shore in rocky areas; IUCN LC, assessed 29 November 2023 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 0.845 kg at 51 cm, -23% against 1.1 kg (FishBase's largest weight (51 cm))); diet: crabs, barnacles and mussels (read 2026-12-29)"
       },
       {
         "title": "ADF&G: Shore-based fishing around Homer, Alaska",
@@ -1648,7 +1672,7 @@
         "title": "FishBase: Leptocottus armatus",
         "url": "https://www.fishbase.se/summary/Leptocottus-armatus.html",
         "accessed": "2026-12-07",
-        "supports": "taxonomy, maximum length 46 cm TL, common length 35.5 cm TL, maximum age 10; bays and estuaries; IUCN LC, assessed 1 March 2012 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.35 kg at 40 cm, +35% against 1.0 kg (a 1 kg check (no weight given; the set looks heavy for a staghorn)); FishBase gives no largest weight)"
+        "supports": "taxonomy, maximum length 46 cm TL, common length 35.5 cm TL, maximum age 10; bays and estuaries; IUCN LC, assessed 1 March 2012 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.35 kg at 40 cm, +35% against 1.0 kg (a 1 kg check (no weight given; the set looks heavy for a staghorn)); FishBase gives no largest weight); diet: mostly crabs, shrimp and amphipods, also worms, mollusks and other invertebrates (read 2026-12-29)"
       },
       {
         "title": "GBIF occurrences, Kachemak Bay to Kenai box: Leptocottus armatus",
@@ -1702,7 +1726,7 @@
         "title": "FishBase: Platichthys stellatus",
         "url": "https://www.fishbase.se/summary/Platichthys-stellatus.html",
         "accessed": "2026-12-07",
-        "supports": "taxonomy, maximum length 91 cm TL, common length 57.5 cm, largest published weight 9.1 kg, maximum age 42; shallow and estuarine in summer, deeper in winter; IUCN LC, assessed 5 November 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 9.19 kg at 91 cm, +1% against 9.1 kg (FishBase's largest weight (91 cm)))"
+        "supports": "taxonomy, maximum length 91 cm TL, common length 57.5 cm, largest published weight 9.1 kg, maximum age 42; shallow and estuarine in summer, deeper in winter; IUCN LC, assessed 5 November 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 9.19 kg at 91 cm, +1% against 9.1 kg (FishBase's largest weight (91 cm))); diet: crustaceans, worms, small mollusks, brittle stars and small fishes (read 2026-12-29)"
       },
       {
         "title": "ADF&G: Shore-based fishing around Homer, Alaska",
@@ -1721,6 +1745,18 @@
         "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Platichthys%20stellatus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
         "accessed": "2026-12-07",
         "supports": "21 records in the box, 15 in July"
+      },
+      {
+        "title": "California Sea Grant: Starry flounder",
+        "url": "https://caseagrant.ucsd.edu/seafood-profiles/starry-flounder",
+        "accessed": "2026-12-29",
+        "supports": "clams among its prey, and among the baits it is caught on (with shrimp, squid, worms and sardines)"
+      },
+      {
+        "title": "Oregon Coast Aquarium: Starry flounder",
+        "url": "https://aquarium.org/animals/starry-flounder/",
+        "accessed": "2026-12-29",
+        "supports": "mollusks and worms are most of its diet"
       }
     ]
   },
@@ -1767,7 +1803,7 @@
         "title": "FishBase: Lepidopsetta bilineata",
         "url": "https://www.fishbase.se/summary/Lepidopsetta-bilineata.html",
         "accessed": "2026-12-07",
-        "supports": "taxonomy, maximum length 58 cm TL (60 cm female), largest published weight 1.8 kg, maximum age 26; sand and gravel to 339 m; IUCN LC, assessed 13 August 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.56 kg at 50 cm, -13% against 1.8 kg (FishBase's largest weight (taken at the game's 50 cm cap))). At 60 cm every set overshoots 1.8 kg by 38-68%, so the game stops rock sole at 50 cm"
+        "supports": "taxonomy, maximum length 58 cm TL (60 cm female), largest published weight 1.8 kg, maximum age 26; sand and gravel to 339 m; IUCN LC, assessed 13 August 2020 (as shown on FishBase); length-weight a and b (Bayesian TL estimate; 1.56 kg at 50 cm, -13% against 1.8 kg (FishBase's largest weight (taken at the game's 50 cm cap))). At 60 cm every set overshoots 1.8 kg by 38-68%, so the game stops rock sole at 50 cm; diet: mollusks, polychaete worms, crustaceans, brittle stars and fishes (read 2026-12-29)"
       },
       {
         "title": "GBIF occurrences, Kachemak Bay to Kenai box: Lepidopsetta bilineata",
@@ -2248,10 +2284,14 @@
     "conservation": {
       "iucn": "NE",
       "releaseOnly": false,
-      "note": "Not named in the 2026 tables, so it falls under \"other shellfish\", open all year with no limits; but the east-side Cook Inlet beaches from the Kenai River to the tip of the Spit are closed to all clamming. Only commercially dug clams are tested for paralytic shellfish poison."
+      "note": "Not named in the 2026 tables, so it falls under \"other shellfish\", open all year with no limits, and may be used as bait; but the east-side Cook Inlet beaches from the Kenai River to the tip of the Spit are closed to all clamming. Only commercially dug clams are tested for paralytic shellfish poison."
     },
     "baseValue": 2,
-    "description": "A ribbed, heart-shaped clam that lives just under the surface of sandy mud and can hop away on its foot. Dug at low tide on Mud Bay at the base of the Spit.",
+    "gathersAs": {
+      "item": "shellfish",
+      "qty": 2
+    },
+    "description": "A ribbed, heart-shaped clam that lives just under the surface of sandy mud and can hop away on its foot. Dug at low tide on Mud Bay at the base of the Spit, and good bait: starry flounder, rock sole, kelp greenling and Irish lords all take shellfish.",
     "facts": [
       "Cockles live at the surface and can leap away using their muscular foot.",
       "ADF&G warns that only commercially harvested clams are tested for paralytic shellfish poison."
@@ -2287,6 +2327,24 @@
         "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Clinocardium%20nuttallii&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
         "accessed": "2026-12-07",
         "supports": "66 records in the box"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, regional regulations (pp. 6-7)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_regionalregs.pdf",
+        "accessed": "2026-12-29",
+        "supports": "use of sport-caught fish as bait: species with no bag or annual limits may be used (also 5 AAC 75.026)"
+      },
+      {
+        "title": "Alaska Statutes 16.05.940, definitions",
+        "url": "https://codes.findlaw.com/ak/title-16-fish-and-game/ak-st-sect-16-05-940/",
+        "accessed": "2026-12-29",
+        "supports": "\"fish\" in the state's fishing law includes invertebrates, so the bait rule covers shellfish"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, definitions",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_definitions.pdf",
+        "accessed": "2026-12-29",
+        "supports": "\"bait\" includes shellfish"
       }
     ]
   },
@@ -2316,10 +2374,14 @@
     "conservation": {
       "iucn": "NE",
       "releaseOnly": false,
-      "note": "Open all year with no limits as \"other shellfish\" (2026). Not tested for paralytic shellfish poison."
+      "note": "Open all year with no limits as \"other shellfish\" (2026), so it may be used as bait. Not tested for paralytic shellfish poison."
     },
     "baseValue": 1,
-    "description": "The blue-black mussel that crusts every rock, piling and float in the harbour, holding on by threads. Easy to pick, and risky to eat untested.",
+    "gathersAs": {
+      "item": "shellfish",
+      "qty": 2
+    },
+    "description": "The blue-black mussel that crusts every rock, piling and float in the harbour, holding on by threads. Easy to pick and risky to eat untested, but good on a hook: red Irish lords hunt mussels, and starry flounder, rock sole and kelp greenling take shellfish too.",
     "facts": [
       "Mussels hold on with tough byssal threads.",
       "Only commercially harvested shellfish are tested for paralytic shellfish poison in Kachemak Bay (ADF&G)."
@@ -2349,6 +2411,24 @@
         "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Mytilus%20trossulus&decimalLatitude=59.2,60.8&decimalLongitude=-152.4,-150.0&hasCoordinate=true&facet=month",
         "accessed": "2026-12-07",
         "supports": "303 records in the box"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, regional regulations (pp. 6-7)",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_regionalregs.pdf",
+        "accessed": "2026-12-29",
+        "supports": "use of sport-caught fish as bait: species with no bag or annual limits may be used (also 5 AAC 75.026)"
+      },
+      {
+        "title": "Alaska Statutes 16.05.940, definitions",
+        "url": "https://codes.findlaw.com/ak/title-16-fish-and-game/ak-st-sect-16-05-940/",
+        "accessed": "2026-12-29",
+        "supports": "\"fish\" in the state's fishing law includes invertebrates, so the bait rule covers shellfish"
+      },
+      {
+        "title": "ADF&G (2026): Southcentral sport fishing regulations, definitions",
+        "url": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_definitions.pdf",
+        "accessed": "2026-12-29",
+        "supports": "\"bait\" includes shellfish"
       }
     ]
   },

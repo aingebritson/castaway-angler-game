@@ -373,6 +373,7 @@
       "squid": 1.2,
       "cutfish": 1.1,
       "livefish": 1.2,
+      "shellfish": 0.5,
       "jig": 0.9,
       "sinker": 1.4
     },
@@ -436,6 +437,7 @@
       "squid": 1.2,
       "shrimp": 1.0,
       "octopus": 1.0,
+      "shellfish": 1.0,
       "jig": 1.2,
       "sinker": 1.1
     },
@@ -659,6 +661,7 @@
       "herring": 1.1,
       "squid": 1.0,
       "crustacean": 1.2,
+      "shellfish": 1.5,
       "jig": 0.7
     },
     "confidence": "medium",
@@ -713,6 +716,7 @@
       "squid": 1.2,
       "shrimp": 1.0,
       "octopus": 1.0,
+      "shellfish": 0.7,
       "jig": 1.2,
       "sinker": 1.1
     },
@@ -763,6 +767,7 @@
       "herring": 1.1,
       "squid": 1.0,
       "crustacean": 1.2,
+      "shellfish": 1.5,
       "jig": 0.7
     },
     "confidence": "low",
@@ -1029,6 +1034,7 @@
       "herring": 1.1,
       "squid": 1.0,
       "crustacean": 1.2,
+      "shellfish": 1.4,
       "jig": 0.7
     },
     "confidence": "medium",
@@ -1084,6 +1090,7 @@
       "squid": 1.2,
       "shrimp": 1.0,
       "octopus": 1.0,
+      "shellfish": 1.0,
       "jig": 1.2,
       "sinker": 1.1
     },

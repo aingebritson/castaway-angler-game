@@ -18,13 +18,16 @@ import type { GameState } from './state';
 
 export const KIT = 'specimen-kit';
 
-/** Species that can be donated for a region's wing: kept animals, not protected ones or bait. */
-export function wingSpecies(content: Content, regionId: string): string[] {
+/**
+ * Species that can be donated for a region's wing: kept animals, not protected ones or bait. Given the player, a jar
+ * already on the shelf stays there, and counts, though its kind has since become bait (decisions entry 191).
+ */
+export function wingSpecies(content: Content, regionId: string, s?: GameState): string[] {
   const out = new Set<string>();
   for (const o of content.occurrences) {
     if (content.locations[o.locationId]?.regionId !== regionId) continue;
     const sp = content.species[o.speciesId];
-    if (!sp || sp.kind === 'sighting' || sp.conservation.releaseOnly || sp.gathersAs) continue;
+    if (!sp || sp.kind === 'sighting' || sp.conservation.releaseOnly || (sp.gathersAs && !s?.guide[sp.id]?.donated)) continue;
     out.add(sp.id);
   }
   return [...out].sort((a, b) => content.species[a].family.localeCompare(content.species[b].family) || a.localeCompare(b));
@@ -41,7 +44,7 @@ export function wings(s: GameState, content: Content): WingStatus[] {
   return Object.values(content.regions)
     .sort((a, b) => a.order - b.order)
     .map((r) => {
-      const species = wingSpecies(content, r.id);
+      const species = wingSpecies(content, r.id, s);
       const donated = species.filter((id) => s.guide[id]?.donated).length;
       return { regionId: r.id, species, donated, complete: species.length > 0 && donated === species.length };
     });
@@ -62,7 +65,7 @@ export function exhibitsOnShow(s: GameState, ctx: Ctx, regionId: string): Exhibi
 export function donateGoalMet(s: GameState, content: Content, g: QuestGoal): boolean {
   if (g.type !== 'donate') return false;
   if (g.speciesId) return !!s.guide[g.speciesId]?.donated;
-  if (g.regionId) return wingSpecies(content, g.regionId).filter((id) => s.guide[id]?.donated).length >= g.count;
+  if (g.regionId) return wingSpecies(content, g.regionId, s).filter((id) => s.guide[id]?.donated).length >= g.count;
   return false;
 }
 
@@ -87,6 +90,20 @@ export function donatable(s: GameState, speciesId: string) {
   return s.creel.filter((f) => f.speciesId === speciesId).sort((a, b) => b.lengthCm - a.lengthCm)[0];
 }
 
+/** The first time a wing is whole. */
+function firstWhole(s: GameState, ctx: Ctx, w: WingStatus): void {
+  s.flags[`wing:${w.regionId}`] = true;
+  log(s, ctx, 'quest', `The ${ctx.content.regions[w.regionId].name} wing of the museum is complete: ${w.species.length} specimens.`);
+}
+
+/**
+ * On load: a wing left whole because the last kinds it lacked are no longer wanted. No jar will come in to finish it,
+ * so it is finished here, and the curator's letter follows.
+ */
+export function syncWings(s: GameState, ctx: Ctx): void {
+  for (const w of wings(s, ctx.content)) if (w.complete && !s.flags[`wing:${w.regionId}`]) firstWhole(s, ctx, w);
+}
+
 /**
  * A specimen joins the collection. A wing it completes is marked; the curator's
  * letter about it (content/letters.json, "wing-<region>") carries the payment and
@@ -109,8 +126,7 @@ function accession(s: GameState, ctx: Ctx, speciesId: string, how: 'donated to' 
       events.push({ type: 'toast', text: `${region.name} wing complete again.`, glyph: '🏛️', tone: 'good' });
       continue;
     }
-    s.flags[`wing:${w.regionId}`] = true;
-    log(s, ctx, 'quest', `The ${region.name} wing of the museum is complete: ${w.species.length} specimens.`);
+    firstWhole(s, ctx, w);
     events.push({ type: 'toast', text: `${region.name} wing complete.`, glyph: '🏛️', tone: 'good' });
   }
   return events;

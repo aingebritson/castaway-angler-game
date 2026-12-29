@@ -1478,6 +1478,23 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Not settled here:** Alaska closes king salmon north of Bluff Point, where Anchor Point is, from 1 May to 15 August (the region's dossier), and the game has kings in this water all year. That mattered less when the water opened in late July.
     - No save change. Golden is identical. Tests: `closed-water.test.ts`, `painted-waters.test.ts`, `conditions.test.ts`, `talk.test.ts`.
 
+191. **Cockles and mussels are bait** (Andy's playtest, 29 December 2026). They sold for a coin or two each, so nobody picked them twice. Small animals picked by hand are bait in every other region (`gathersAs`), and now here too.
+    - **The state allows it.** Alaska lets species with no bag or annual limits be used as bait (the 2026 booklet's regional regulations; 5 AAC 75.026). Its law counts invertebrates as fish (AS 16.05.940), and cockles and mussels are "other shellfish", open all year with no limits. What no source says is whether the clamming closure on the inlet's east-side beaches reaches Mud Bay, where the cockles are dug (open since step 4, in the dossier).
+    - **One bait, "Shellfish", two from each pick.** Both animals are eaten by the same fish, so two baits would have been two icons and two rows for one choice. Its icon is an emoji until it is painted.
+    - **Who takes it, by what each is recorded eating.** Best of any bait for starry flounder (1.6), rock sole and red Irish lord (1.5) and kelp greenling (1.4). Better than anything Homer sells for the staghorn sculpin (1.2; shrimp is still 1.3). No better than herring for whitespotted greenling (1.0: FishBase lists no mollusks for it), Pacific cod (1.0: NOAA lists clams, a stomach study found hardly any), great sculpin (0.7: crabs and fish) and halibut (0.5: clams come after fish, octopus and crabs). Nothing for salmon, Dollies, rockfish, pollock, saffron cod or the rest, for which no source was found.
+    - **What it does,** by `npm run sim` at noon on 29 December and 10 July, herring first, then shellfish. It is a bait for choosing a fish, not for earning: free, but only Anchor Point's beach pays more on it.
+
+        | Water | Coins an hour, winter | Coins an hour, summer | Starry flounder an hour, winter | Starry flounder an hour, summer |
+        | --- | --- | --- | --- | --- |
+        | The Spit's beach | 2,035 → 1,133 | 3,069 → 1,763 | 32 → 54 | 53 → 112 |
+        | The harbour floats | 1,460 → 1,149 | 1,492 → 1,347 | 4 → 7 | 23 → 32 |
+        | Anchor Point's beach | 892 → 986 | 1,672 → 1,716 | 67 → 81 | 102 → 153 |
+
+    - **Nothing a player has is lost.** Cockles and mussels already in the basket or the larder stay and sell for what they did. The guide's count, its records and the total of fish caught stay. The museum no longer asks for either, but a jar already given stays on its shelf and in the wing's count. A wing that lacked only these two is finished on load, and the curator writes. So no migration was needed.
+    - **From now on** a pick goes in the bait bag, with a card only the first time, and does not count as a fish caught. The octopus under the floats is as it was.
+    - The two guide entries and the bait say which fish it is for. The warning about shellfish poison stands.
+    - Golden is identical. Tests: `shellfish.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1528,4 +1545,5 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - Waters in the painting (entry 152): `Zone.painted` (`near`, `far`, and optional `left` and `right`, in image coordinates), for every castable zone of a place whose waters have ground between them or can close beside one another. `Zone.closed` is also said over the zone's own water while aiming. No save fields.
 - A hole in the ice (entry 153): `Zone.hole` (`x`, `y`, `rx`, `ry`, in image coordinates), at most one zone to a place; `balance.hole` (`depth`, `dropS`). No save fields.
 - Either skiff (entry 190): `carrying.items`, a list of items any one of which will do, in place of `item`. No save fields.
+- Shellfish (entry 191): no new content fields. The bait tag `shellfish`. No save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.
