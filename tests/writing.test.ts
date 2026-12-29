@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadContentNode } from '../src/content/loadNode';
 import { type Beat, type Cond, type Remark, type Said, sayOf } from '../src/content/schema';
-import { CASTAWAY, WRITING_STRICT, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, soldOnlyBy, strictErrors, words } from '../scripts/lib/writing';
+import { CASTAWAY, WRITING_STRICT, echoes, gatherLines, isSaying, legendNames, lintWriting, personNames, sentences, sharedRun, soldOnlyBy, strictErrors, words } from '../scripts/lib/writing';
 
 const { content } = loadContentNode();
 const delphine = content.people.delphine;
@@ -68,6 +68,59 @@ describe('shared phrases', () => {
     expect(r.shared.some((x) => [x.a.speaker, x.b.speaker].sort().join() === 'delphine,tobias')).toBe(true);
     expect(WRITING_STRICT).toBe(true);
     expect(strictErrors(r).some((e) => e.includes('delphine') && e.includes('tobias'))).toBe(true);
+  });
+});
+
+describe('short sentences people share (decisions entry 192)', () => {
+  const same = (a: string, b: string) => echoes(words(a), words(b));
+  const augie = content.companions.find((c) => c.personId === 'augie')!;
+  const bubble = (cue: string, text: string) => plant(augie, 'lines', { ...augie.lines, [cue]: [text, ...(augie.lines[cue as 'land'] ?? [])] });
+  const between = (a: string, b: string) => (x: { speaker: string }[]) => [a, b].every((id) => x.some((e) => e.speaker === id));
+
+  it('the same sentence, or one of four words and more with one word changed', () => {
+    expect(same('Mind my coffee.', 'Mind my coffee!')).toBe(true);
+    expect(same('You let him go.', 'You let her go.')).toBe(true);
+    expect(same('Lost a big one?', 'You lost a big one?')).toBe(true);
+    // Two words apart, too short to be near, or alike only in their small words.
+    expect(same('You let him go.', 'You kept her.')).toBe(false);
+    expect(same('Mind my coffee.', 'Mind my hat.')).toBe(false);
+    expect(same('And it was for the best.', 'And it was for the boat.')).toBe(false);
+  });
+
+  // The three Andy heard in play, as they were.
+  it.each([
+    ['land', 'In the boat. Mind my coffee.', 'bubble land', 'Mind my coffee.'],
+    ['land:large', 'Now that’s a fish. Write the time down.', 'bubble land', "Now that's a fish."],
+  ])('fails two companions who say the same thing as a fish lands (%s)', (cue, text, on, sentence) => {
+    bubble(cue, text);
+    const r = lintWriting(content);
+    expect(r.clashes.map((x) => [x.cue, x.a.speaker, x.b.speaker].join())).toEqual([`${on},raimundo,augie`]);
+    expect(r.clashes[0].b.sentence).toBe(sentence);
+    expect(strictErrors(r).filter((e) => e.includes('on the same cue'))).toHaveLength(1);
+  });
+
+  it('fails two daily openers for the same tide', () => {
+    const marlys = content.people.marlys.daily!;
+    plant(marlys, 'big', [...marlys.big!, 'New moon, big water: Mud Bay goes bare.']);
+    expect(lintWriting(content).clashes.map((x) => [x.cue, x.a.speaker, x.b.speaker].join())).toEqual(['daily big,tobias,marlys']);
+  });
+
+  it('only lists one shared on another cue, or said once', () => {
+    bubble('wait', 'Mind my coffee.');
+    delphine.remarks = [remark('You let him go.')];
+    const r = lintWriting(content);
+    expect(r.echoes.some(between('raimundo', 'augie'))).toBe(true);
+    expect(r.echoes.some(between('delphine', 'socorro'))).toBe(true);
+    expect(r.clashes).toEqual([]);
+    expect(strictErrors(r)).toEqual([]);
+  });
+
+  it('leaves alone what one person says in two places', () => {
+    // Raimundo's bubbles are the same on all five of his waters: one entry for each sentence, and never a group of one person.
+    for (const g of lintWriting(content).echoes) {
+      expect(new Set(g.map((e) => e.speaker)).size).toBeGreaterThan(1);
+      expect(new Set(g.map((e) => `${e.speaker} ${e.sentence}`)).size).toBe(g.length);
+    }
   });
 });
 

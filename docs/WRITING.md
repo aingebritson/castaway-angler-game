@@ -32,7 +32,7 @@ How each rule is held:
 | Rule | Held by |
 | --- | --- |
 | 1, 3 | The lint lists likely sayings and each speaker's sentence rhythm; the writing review judges them |
-| 2 | The lint: phrases of five words or more shared between speakers (an error once it is strict) |
+| 2 | The lint: phrases of five words or more shared between speakers, and a short sentence two people say on the same cue (errors). It lists the other short sentences people share; the writing review judges them |
 | 4, 7, 9 | The writing review and the voice sheets |
 | 5 | The lint checks names: people from a region the player has not reached, people of the line's own town not yet met (in any line), legends not yet named. The writing review checks the rest |
 | 6 | The validator: every rumour and clue a reward grants is said in a beat |
@@ -65,6 +65,8 @@ The Cayes' sheets are `research/belize-cayes/people.md`, with the story they ser
 | --- | --- | --- |
 | Speakers | Lines, words, sentences, mean and spread of sentence length, long beats and likely sayings per speaker | Compare against the voice sheets: the clipped speaker has the low mean, the rambler the high spread |
 | Phrases shared between speakers | The longest run of five words or more two speakers share, once per pair of lines. Runs made only of small words ("and then it was in the") are left out | Rewrite one of them. This becomes an error |
+| Short sentences two people share on one cue | A whole sentence of three words or more that two people say in the same bubble (`land` and `land:large` count as one), daily line, idle line or `ready` line, which the player hears over and over: "Mind my coffee." Also a near one: four words or more, one of them changed, added or left out. A colon or semicolon ends a sentence here, and an opening "Now", "Well" or "Ê" is ignored | Rewrite one of them, in that person's own way of talking. This is an error |
+| Short sentences people share | The same, on different cues or in lines said once: "Lost a big one?", "You let him go." | A person judges. Most of it is ordinary talk, and may stay |
 | Phrases one speaker repeats | The same run in two different lines of one person | A habit on purpose is fine; an accident is not |
 | Likely sayings | Short present-tense general claims with nobody and nowhere in them: "The sea keeps its books.", "Every fish released is…", "A … is a …" | A person judges. Rule 1 allows the region's proverb-speaker, and one each for everyone else |
 | Names shown too early | A line names a legend that nothing has named yet, a person from a region the player may not have reached, or a person of its own town the player may not have met, under the line's conditions | Add the condition that makes it true (`met`, `clue`, `visited`, `quest`, `letter`): on the line, on its errand (`Quest.when`), or on a list line as `{ say, when }`. Or move the line |

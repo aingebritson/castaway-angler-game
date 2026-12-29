@@ -701,6 +701,7 @@ Exceptions, each deliberate:
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
 | No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in any line, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
+| No short sentence that two people say, or nearly, on the same cue (a bubble, a daily line, an idle line). The rest that people share are listed | Writing lint | Error; the list is for the writing review |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
 | A lure's seconds and strikes an hour in each zone, cast to its far edge | `npm run sim` | For the balance review |

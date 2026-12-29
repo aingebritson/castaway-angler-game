@@ -1495,6 +1495,14 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - The two guide entries and the bait say which fish it is for. The warning about shellfish poison stands.
     - Golden is identical. Tests: `shellfish.test.ts`.
 
+192. **Augie and Marlys have their own words, and the lint hears short echoes** (Andy's playtest, 29 December 2026). Augie said Raimundo's "Mind my coffee" and his "that's a fish!", and Marlys opened like Tobias.
+    - **As a fish comes aboard,** Augie has a superstition announced as a rule: "Head first over the rail, always. Tail first, and it blows for nine days." For a large one: "Get that on a scale before it shrinks. And write the time down; I'll want it exact for later." Raimundo and Tobias keep theirs.
+    - **On a big tide,** Marlys reads her tide book: "Minus tide in the book: Mud Bay goes bare to the cockles at the bottom of it. Take a shovel, and don't get stuck." The old opening said "New moon", and the line is drawn at the full moon too, so it was wrong half the time. ("Full moon tides", the line after it, has the same fault. Not changed.)
+    - **Why the lint missed them:** it looked for runs of five words. It now also compares whole sentences of three words or more, ending them at colons and semicolons, ignoring a "Now" or an "Ê", and allowing one word's difference from four words up. On the old lines it found these three and nothing else to fail.
+    - **What fails:** two people on the same cue, in lines heard over and over: companions' bubbles (`land` and `land:large` count as one cue), daily lines, idle lines and `ready`. A remark is said once, so five people may each say "Lost a big one?".
+    - **What is only listed:** the rest, 23 groups today, nearly all ordinary talk. The nearest to a real echo is Prado's "your fish, your choice" and Augie's "Your fish, your call".
+    - Tests: `writing.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
