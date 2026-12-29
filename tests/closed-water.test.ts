@@ -9,11 +9,11 @@ import { readContentFiles } from '../src/content/loadNode';
 import type { Location } from '../src/content/schema';
 import { Engine } from '../src/scenes/engine';
 import { backgroundAt } from '../src/sim/water';
-import { addItem, has, travel } from '../src/state/actions';
-import { buy } from '../src/state/port';
+import { addItem, has, recordCatch, travel } from '../src/state/actions';
+import { acceptQuest, buy, currentQuest, turnIn } from '../src/state/port';
 import { type GameState, newGame } from '../src/state/state';
 import { Store } from '../src/state/store';
-import { waterNow, whyNoCast, zoneLock, zonesNow } from '../src/state/travel';
+import { closedWater, waterNow, whyNoCast, zoneLock, zonesNow } from '../src/state/travel';
 import { content, ctxAt, equip } from './helpers';
 import { H, W, audio, stage } from './stage';
 
@@ -103,7 +103,7 @@ describe('the lake, by the date and what is in the bag', () => {
 });
 
 describe('every other place', () => {
-  const locks = [...new Set(Object.values(content.locations).flatMap((l) => l.zones.flatMap((z) => (z.unlock ?? []).flatMap((u) => (u.type === 'carrying' && u.item ? [u.item] : [])))))];
+  const locks = [...new Set(Object.values(content.locations).flatMap((l) => l.zones.flatMap((z) => (z.unlock ?? []).flatMap((u) => (u.type === 'carrying' ? u.items ?? (u.item ? [u.item] : []) : [])))))];
 
   it('on every day of the year, with nothing and with everything zones ask for: a reason wherever nothing can be cast into, written for that place', () => {
     const dry = new Set<string>();
@@ -128,14 +128,53 @@ describe('every other place', () => {
     expect([...dry]).toEqual([LAKE]);
   });
 
-  it('locked water beside open water gives its own reason: Marlys’s skiff at Anchor Point', () => {
-    const ctx = alaska('2026-12-26');
-    const s = angler(false);
+  it('locked water beside open water gives its own reason: a skiff at Anchor Point, the player’s own or Marlys’s', () => {
     const nearshore = content.locations['anchor-point'].zones.find((z) => z.id === 'nearshore')!;
-    expect(whyNoCast(s, ctx, 'anchor-point')).toBeNull();
-    expect(zoneLock(s, ctx, 'anchor-point', nearshore)).toBe("I'd need a skiff here to reach the nearshore water.");
-    addItem(s, 'marlys-skiff', 1);
-    expect(zoneLock(s, ctx, 'anchor-point', nearshore)).toBeNull();
+    const seen = (day: string, items: string[]) => {
+      const ctx = alaska(day);
+      const s = angler(false);
+      for (const i of items) addItem(s, i, 1);
+      expect(whyNoCast(s, ctx, 'anchor-point')).toBeNull();
+      const why = zoneLock(s, ctx, 'anchor-point', nearshore);
+      expect(zonesNow(ctx, 'anchor-point', s).includes(nearshore)).toBe(!why);
+      expect(closedWater(s, ctx, 'anchor-point').find((c) => c.zone === nearshore)?.why ?? null).toBe(why);
+      return why;
+    };
+    const why = "I'd need a skiff here to reach the nearshore water.";
+    for (const day of ['2026-12-29', '2027-05-10', '2027-08-10']) {
+      // A boat with no motor is no help in the surf, and nor is anything from another region.
+      for (const items of [[], ['drift-boat'], ['skiff', 'raft']]) expect(seen(day, items), `${day} ${items}`).toBe(why);
+      for (const items of [['bay-skiff'], ['marlys-skiff'], ['bay-skiff', 'marlys-skiff']]) expect(seen(day, items), `${day} ${items}`).toBeNull();
+    }
+  });
+
+  it('Marlys’s last two errands wait until she has lent her skiff, whoever’s skiff has been out there', () => {
+    const ctx = alaska('2027-07-19', '10:00');
+    const s = angler(false);
+    addItem(s, 'bay-skiff', 1);
+    travel(s, ctx, 'anchor-point');
+    const pink = () => recordCatch(s, ctx, { kind: 'fish', speciesId: 'oncorhynchus-gorbuscha', lengthCm: 50, weightG: 1500, grade: 'average', percentile: 0.5, ratio: 0.3, outcome: 'auto', hookWindowS: 1 }, 'nearshore', 'rod');
+    const chain = content.questsByPerson.marlys.map((q) => q.id);
+    for (const id of chain.slice(0, 4)) {
+      expect(currentQuest(s, ctx.content, 'marlys')?.quest.id).toBe(id);
+      expect(has(s, 'marlys-skiff')).toBe(false);
+      pink();
+      acceptQuest(s, ctx, id);
+      s.quests[id].state = 'ready';
+      if (id === 'marlys-3') addItem(s, 'mended-seine', 1);
+      turnIn(s, ctx, id);
+      expect(s.quests[id].state, id).toBe('done');
+    }
+    expect(has(s, 'marlys-skiff')).toBe(true);
+    // Fish from that water before she asked count for nothing; one after does.
+    for (const id of chain.slice(4)) {
+      expect(currentQuest(s, ctx.content, 'marlys')?.quest.id).toBe(id);
+      acceptQuest(s, ctx, id);
+      expect(s.quests[id].state, id).toBe('active');
+      pink();
+      expect(s.quests[id].state, id).toBe('ready');
+      turnIn(s, ctx, id);
+    }
   });
 });
 

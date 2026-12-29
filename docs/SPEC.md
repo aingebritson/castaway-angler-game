@@ -517,7 +517,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Shape | Lives in | What it is |
 | --- | --- | --- |
 | Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
-| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried, known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
+| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried (one thing, or any one of several), known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
 | Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
 | Topic | `Person.topics` | Something to ask about, with an optional reward |
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |

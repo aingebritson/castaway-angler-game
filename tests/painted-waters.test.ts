@@ -29,7 +29,7 @@ function cast(f: Fishing, down: number, across: number, screen = SCREENS[0]): vo
 describe('a cast', () => {
   it('lands in water the player can fish, whatever the day, the pull, the rod or the screen', () => {
     let casts = 0;
-    for (const place of PLACES) for (const day of DAYS) for (const items of [[], ['marlys-skiff']]) for (const rig of ['starter', 'alaska-arrival']) for (const screen of SCREENS) {
+    for (const place of PLACES) for (const day of DAYS) for (const items of [[], ['bay-skiff']]) for (const rig of ['starter', 'alaska-arrival']) for (const screen of SCREENS) {
       const { f, store } = sceneAt(place, day, fisher(place, rig, items), {}, screen);
       const shut = closedWater(store.state, store.ctx(), place).map((c) => c.zone);
       for (const down of [36, 48, 60, 90, 130, 180, 260]) for (const across of [-90, 0, 90]) {
@@ -147,7 +147,7 @@ describe('water that is closed', () => {
       nearshore: expect.stringContaining('skiff'),
     });
     expect(said('anchor-point', '2027-08-10')).toEqual({ nearshore: expect.stringContaining('skiff') });
-    expect(said('anchor-point', '2027-08-10', ['marlys-skiff'])).toEqual({});
+    for (const skiff of ['bay-skiff', 'marlys-skiff']) expect(said('anchor-point', '2027-08-10', [skiff])).toEqual({});
     expect(said('the-spit', '2026-12-26')).toEqual({ 'fishing-hole': expect.stringContaining('the 10th of May') });
     expect(said('the-spit', '2027-07-12')).toEqual({ 'fishing-hole': expect.stringContaining('the 20th of July') });
     expect(said('the-spit', '2027-06-20')).toEqual({});

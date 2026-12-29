@@ -128,6 +128,7 @@ export function holds(c: Cond, s: GameState, ctx: Ctx, scope: Scope = {}): boole
     }
     case 'carrying':
       if (c.species) return [...s.creel, ...s.larder].some((f) => f.speciesId === c.species);
+      if (c.items) return c.items.some((i) => has(s, i));
       return c.item ? has(s, c.item) : s.creel.length > 0;
     case 'letter':
       return !!s.letters[c.id];

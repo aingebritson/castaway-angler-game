@@ -1188,7 +1188,7 @@
     "name": "Skiff",
     "kind": "boat",
     "glyph": "🚤",
-    "desc": "An eighteen-foot aluminium skiff with an outboard that starts on the third pull. The bay, the bluffs and the ledge.",
+    "desc": "An eighteen-foot aluminium skiff with an outboard that starts on the third pull. The bay, the ledge, and the water past the surf at Anchor Point.",
     "visualNotes": "An 18-foot welded aluminium skiff, dented and dull grey, with a small console, a 50 hp outboard and two rod holders.",
     "boat": {
       "tier": 1,
