@@ -10,6 +10,8 @@ Each note says what Andy saw. Where it has been looked into, *Cause* says what t
 - **The lake's ice painting has a hole in it.** The castaway says they need an auger to get through the ice while a hole stands open beside a bucket, and the hole is there in the unsafe weeks too. *Ideas:* one more painting, the lake frozen with no hole. It could cover the unsafe weeks through content alone; for someone without an auger from 15 December to 20 March, the painting would also need to know about the auger (decision 149 has it follow the date only).
 - **The ice goes from "too thin to stand on" on 14 December to "two feet thick" on the 15th.** *Ideas:* soften the second line. Only someone there on both days would notice.
 - **Everywhere else in Alaska is summer all year.** Homer in December has lupins and green banks. Only the lake has a winter painting. *Ideas:* winter paintings for Homer, the Spit, the Bay, Anchor Point and the Kenai. Andy to decide after playing a while.
+- **Marlys's errands can cost a player a year.** Found while looking into why the nearshore stayed shut (decision 190). Her second needs a day when the sockeye count is over 20,000, which in 2027 starts about 12 July, and her fourth has to be done by 22 July. Miss that and it is next July. In a late year, such as 2030, there are only a few days between the two. *Ideas:* give the fourth errand to the end of July, with its lines to match. Settle it before July.
+- **King salmon are open all year off Anchor Point, and Alaska shuts them there from 1 May to 15 August.** Found while opening the nearshore to either skiff. The region's dossier has the rule: summer kings are closed north of Bluff Point. *Ideas:* no kings in the nearshore in those months. Settle it before May, along with Marlys's dates; her last errand takes any salmon, so pinks and silvers still count in July.
 
 ### Rio Negro
 Found while checking every place for a painting that disagrees with its water, not in play.
@@ -44,3 +46,4 @@ The sound trial (`sound.html`, version 0.1.0, decisions entry 148), waiting for 
 ## Working well (keep)
 - **The economy at the port.** No real complaints after playtesting; leave prices and earnings alone when reworking the port's pacing.
 - **Fish tire.** At first you can only hold them on the line, but keep at it and they tire until you can reel them in. It's a neat trick; don't lose it in any fight tuning.
+- **Ice fishing.** A little boring, but it gives you something to do in winter.
