@@ -161,7 +161,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     const reachable = range >= (band?.from ?? zone.minCastRange);
     const ctx: CatchCtx = {
       content, locationId: loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local, rig,
-      method: method === 'sight' ? 'sight' : rig.method, moon: moonIndex(opts.at), finder: opts.finder ?? 0,
+      method: method === 'sight' ? 'sight' : rig.method, moon: moonIndex(opts.at), tide: season.tide, finder: opts.finder ?? 0,
     };
     const world = season;
     // A bot that reads the water casts into an event whenever one is showing.

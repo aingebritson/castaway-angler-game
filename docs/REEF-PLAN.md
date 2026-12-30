@@ -221,11 +221,9 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 
 ### What the engine needs
 
-- **Tides:** a pure tide function with tests, and a tide condition for content. Places can already change zones and paintings by condition, so much of the rest exists.
 - **Done with the trial (entry 143):** the tide function and its tests, and a change of water that waits until the line is in.
-- **The green line:** a far edge the cast may not cross.
-- **A place with no fishing:** somewhere to look and sketch.
-- **Closed seasons:** one record by species and date. A named fish out of season is only made rarer now, so Reg could still bite in a closed month, and nothing handles closures whose dates move each year.
+- **Done as engine work (entry 193),** with no reef content yet: tides as figures in content, with a condition for them; the green line as a far edge the cast may not cross; a place with no fishing, to look and sketch; and closed seasons by species and date, a named fish included.
+- **Not built:** a hooked fish running out over the green line. The steering in a fight is only sideways, so a line at one side works and the far edge does not.
 - **The pools:** the close look, and the rule for who is out.
 - **The blackboard:** a small screen in the pub. Errands can already ask for a fish over a set size, so little else is new.
 

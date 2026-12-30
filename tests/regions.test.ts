@@ -9,7 +9,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { Legendary, Person, Region, Thought } from '../src/content/schema';
+import { type Legendary, type Person, type Region, type Thought, WATER } from '../src/content/schema';
 import { loadContentNode } from '../src/content/loadNode';
 import { WRITING_STRICT, lintWriting, personNames, strictErrors } from '../scripts/lib/writing';
 import { sunInfo } from '../src/sim/time';
@@ -162,10 +162,11 @@ describe.each(REGIONS.map((r) => [r.name, r] as const))('the region contract: %s
         const sun = sunInfo(Date.UTC(2027, 0, 1, 12) + day * 86400e3, loc, 'UTC', content.balance);
         const month = sun.local.month;
         const water = waterLevel(content, r.id, month);
-        for (const b of castBands(zonesAt(loc, water, { phase: 'day', month, water, moon: 0, local: sun.local }))) {
+        // Where there is a tide, at every state of it (decisions entry 193).
+        for (const tide of loc.tide ?? r.tide ? WATER : [null]) for (const b of castBands(zonesAt(loc, water, { phase: 'day', month, water, moon: 0, tide, local: sun.local }))) {
           const w = b.to - b.from;
           const at = `${loc.id} ${b.zone.id}`;
-          if (w < 0.15 - 1e-9 && !thin.some((t) => t.startsWith(at))) thin.push(`${at}: ${w.toFixed(2)} wide on day ${day + 1}`);
+          if (w < 0.15 - 1e-9 && !thin.some((t) => t.startsWith(at))) thin.push(`${at}: ${w.toFixed(2)} wide on day ${day + 1}${tide ? ` at ${tide} tide` : ''}`);
         }
       }
     }

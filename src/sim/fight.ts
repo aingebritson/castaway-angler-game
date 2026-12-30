@@ -85,6 +85,9 @@ const SURGE: Record<Archetype, { every: [number, number]; length: [number, numbe
 /** How close a legend comes, as a share of the line, before his last phase. */
 export const LEGEND_HOLD_OFF = 0.22;
 
+/** A cover's name in a sentence, after "the". The edge of water closed to fishing is not something to snag on, so it has its own words. */
+export const coverName = (kind: Structure['kind'] | undefined): string => (kind === 'line' ? 'no-fishing line' : kind ?? 'cover');
+
 const coverOf = (st: Structure): NonNullable<FightState['cover']> => ({ dir: st.side === 'left' ? -1 : st.side === 'right' ? 1 : 0, pull: st.pull, kind: st.kind });
 
 export function startFight(setup: FightSetup, rng: Rng): FightState {

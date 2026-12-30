@@ -60,7 +60,8 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 | `thoughts.ts` | Story thoughts and saying the next goal out loud |
 | `goals.ts` | The next goal, derived from state every time and never stored |
 | `known.ts` | The guide's whole observations (`noteObs`) and "What do I know?" |
-| `travel.ts` | Which regions, places and zones are open: boats, charts, the flood pulse, seasonal zones; and why not, in the castaway's words (`lockReason` for a place, `zoneLock` for a zone, `whyNoCast` for a place with no water to cast into now, `closedWater` for closed water in sight of open water) |
+| `travel.ts` | Which regions, places and zones are open: boats, charts, the flood pulse, seasonal zones; and why not, in the castaway's words (`lockReason` for a place, `zoneLock` for a zone, `whyNoCast` for a place with no water to cast into now, `closedWater` for closed water in sight of open water); which places are only for looking at (`lookOnly`); the tide in words for the map (`tideLines`) |
+| `seasons.ts` | Closed seasons in the guide's words: what is closed now and when it opens, or when it closes next |
 | `daily.ts`, `companions.ts`, `tutorial.ts`, `sources.ts` | The word of the day, companions' lines, the opening walkthrough, where an item is found |
 
 ## 4. Content
@@ -72,7 +73,9 @@ then commits the clone, saves, and tells listeners. `store.run` is the same for 
 - the gear ladder (`ladder.ts`): prices rise with stats, one price per item, every tier opens something,
 - the legend rules: two routes per clue dimension, three sign kinds, landed remarks,
 - the fixed points of the region contract (the rest is in `tests/regions.test.ts`),
-- the flood pulse leaves a bank to cast from at every water level,
+- the flood pulse leaves a bank to cast from at every water level, and the tide does at every state,
+- nothing needs one state of the tide, and no closed season keeps an errand waiting longer than `balance.closures.errandWaitDays` (`possible.ts`, which also checks the closed seasons' own records),
+- water nobody may fish (`Zone.noFishing`) has nothing in it that needs fishing, and no castable water beyond it,
 - a place that some days has nowhere to cast says why, and when it opens (`Zone.closed`),
 - where one zone can close beside another that stays open, each says where in the painting its water is (`Zone.painted`),
 - a hole in the ice is one to a place, inside the painting, with nothing in it that needs open water (`Zone.hole`).
@@ -85,7 +88,7 @@ The whole of `content/` is inlined into the JavaScript bundle, but not the resea
 
 Content says "only when" in one language, `Cond` in `schema.ts`, judged by `holds()` in `state/conditions.ts` (decisions entry 126). A condition is about the world or about the player:
 
-- **The world's part** (`WorldCond`): phase, month, water, moon, date, weekday, hours. The simulation judges these alone, with no player (`worldHolds` and `whenWorld` in `sim/events.ts`), so zones, water events, takers, a legend's signs and a catch errand's `when` take only these.
+- **The world's part** (`WorldCond`): phase, month, water, tide, moon, date, weekday, hours. The simulation judges these alone, with no player (`worldHolds` and `whenWorld` in `sim/events.ts`), so zones, water events, takers, a legend's signs and a catch errand's `when` take only these.
 - **The player's part**: stats, counts, held, kinds, at, hookless, day, pages, know, flag, quest, met, caught, clue, visited, away, carrying, letter, legend, recipe, boat. With `not`, and `since` (a talk or a visit) for what people say.
 
 The world's part is judged where the player is, or, for an unlock, at the place it opens (`Scope` in `conditions.ts`). A `when` is groups: any one group, all holding. Lessons, thoughts, remarks, topics, letters, companions, errands' `when`, a legend's sign's `after`, hotspots (`Hotspot.when`), the unlocks of regions, places and zones, and a line in a list that waits (`{ say, when }`, decisions entry 134) all use it. `assembleContent` checks every id a condition names.
@@ -101,8 +104,9 @@ Errand goals are not conditions: `QuestGoal` fields say what fish counts, and `c
 | `events.ts` | Water events and takers, and `whenWorld` |
 | `legends.ts` | Which signs can show and how often; how many casts he takes to come (`castsToHook`) |
 | `runs.ts` | Alaska's salmon runs: a curve over the real calendar, drawn per year |
-| `water.ts` | The flood pulse: the river's level by month, and which zones and paintings go with it; `castBands`, each castable zone's band of cast distance as the scene reads it |
-| `tide.ts` | The tide from epoch ms and a place's figures: height, the last and next high and low, and the state read against them (`tideReader`); how long a player at one hour waits for each state (`longestWaits`, behind `scripts/tide-waits.ts`). Only the tide trial uses it so far |
+| `water.ts` | The flood pulse: the river's level by month, and which zones and paintings go with it or with the tide (`tideAt` reads a place's tide from content); `castBands`, each castable zone's band of cast distance as the scene reads it, and `waterBands`, the same with the water nobody may fish |
+| `closures.ts` | Closed seasons: whether a kind is closed in a region on a day, when it opens, and when it closes next (`Region.closures`) |
+| `tide.ts` | The tide from epoch ms and a place's figures: height, the last and next high and low, and the state read against them (`tideReader`, `tideNow`); what it is doing in words (`tideWords`); how long a player at one hour waits for each state (`longestWaits`, behind `scripts/tide-waits.ts`). The figures are content (`Location.tide`, `Region.tide`); no place has any yet, so only the tide trial shows one |
 | `pools.ts` | Who is out in the tide pools at one low water (`whoIsOut`): the same low, player and notebook always give the same animals. Only the tide trial uses it so far; `scripts/pool-odds.ts` prints how long a notebook takes to fill |
 | `time.ts` | Local time, sun phases and the moon from epoch ms and a time zone |
 | `world.ts` | Things that run on timestamps: regrowth, traps, crafting checks (the rack's timing is in `state/camp.ts`) |

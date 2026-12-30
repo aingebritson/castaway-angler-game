@@ -12,7 +12,7 @@ export const ARCHETYPES = ['runner', 'diver', 'jumper', 'bulldog', 'thrasher', '
 export const LEGEND_STAGES = ['heard', 'seen', 'known', 'hooked', 'landed'] as const;
 /** A legend has the full arc (improvement spec 12); a named fish is a smaller one from one person's story (13.4). */
 export const LEGEND_TIERS = ['legend', 'named'] as const;
-export const CLUE_DIMENSIONS = ['where', 'when', 'season', 'bait', 'moon'] as const;
+export const CLUE_DIMENSIONS = ['where', 'when', 'season', 'bait', 'moon', 'tide'] as const;
 export const METHODS = ['bait', 'lure', 'sight', 'trap', 'net', 'hand'] as const;
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic'] as const;
 /** The flood pulse: where a river region's water stands this month. */
@@ -20,6 +20,8 @@ export const WATER = ['low', 'rising', 'high', 'falling'] as const;
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'ids are lower-case kebab');
 const mod = z.number().min(0).max(2);
+/** A multiplier that can cut something but never take it away. */
+const more = z.number().gt(0).max(2);
 
 /**
  * Where a fact comes from. Only a species' source titles reach the game (the field guide lists them under a caught
@@ -95,6 +97,8 @@ export const Occurrence = z.object({
   rarity: z.enum(RARITIES),
   phaseMod: z.object({ dawn: mod, day: mod, dusk: mod, night: mod }),
   monthMod: z.array(mod).length(12),
+  /** How the tide changes it, where the place has one (decisions entry 193). Better at some states, never absent at any: above 0. */
+  tideMod: z.object({ low: more, rising: more, high: more, falling: more }).optional(),
   methods: z.array(z.enum(METHODS)).min(1),
   affinity: z.record(z.string(), mod),
   minGear: z.object({ rodTier: z.number().optional(), requiresFinder: z.boolean().optional() }).optional(),
@@ -275,7 +279,8 @@ export const Hotspot = z.object({
 /** Cover a hooked fish runs for (improvement spec 11.2). */
 export const Structure = z.object({
   side: z.enum(['left', 'right', 'both']),
-  kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks', 'kelp']),
+  /** `line`: not a snag but the edge of water closed to fishing. A fish that gets over it is cut free (decisions entry 193). */
+  kind: z.enum(['pilings', 'roots', 'reef', 'timber', 'rocks', 'kelp', 'line']),
   pull: z.number().positive().max(3),
 });
 
@@ -285,7 +290,7 @@ export const Zone = z.object({
   minCastRange: z.number().min(0).max(1),
   junkRate: z.number().min(0).max(1),
   junkTable: id,
-  /** False for hand-gathering and trap-only zones that a cast cannot land in. */
+  /** False for zones a cast cannot land in: hand-gathering, trap-only, and water closed to fishing (`noFishing`). */
   cast: z.boolean().default(true),
   blurb: z.string().optional(),
   /** The flood pulse: the zone exists only while the region's water stands at one of these levels. */
@@ -299,10 +304,17 @@ export const Zone = z.object({
   /**
    * What the castaway says of this zone while its season has it closed: on arriving and on a tap where there is no
    * water left to cast into and this one opens next (decisions entry 149), and over its own water, greyed, while
-   * aiming at the rest (entry 152). `{date}` is the day it opens, read from its own `when`.
+   * aiming at the rest (entry 152). `{date}` is the day it opens, read from its own `when`. For water the tide closes,
+   * a line has `{time}` instead, the hour it is back (entry 193); a zone that waits on both has lines of each.
    * The first line that can be said now is said, so one for a player who lacks what `unlock` wants comes first.
    */
   closed: z.array(said(10)).min(1).optional(),
+  /**
+   * Water nobody may fish, such as a protected reef (decisions entry 193), and why, in the castaway's words. It is
+   * seen, with whatever swims and shows in it, and `cast` is false. Beyond water that can be fished it is a line: a
+   * cast stops short of its `minCastRange`. Where it is the only water, the place is one to look at and sketch.
+   */
+  noFishing: z.object({ why: z.string().min(10) }).optional(),
   /**
    * Where this zone's water is in the painting, for a place whose waters have ground between them (decisions entry
    * 152): the heights of its near and far edges, and its sides where a pier or a bank stands in it, in image
@@ -439,6 +451,35 @@ export const Run = z.object({
   sources: Sources,
 });
 
+/** A stretch of days, the first and the last both in it. One that ends before it starts runs over the new year. */
+const Days = z.object({ from: MMDD, to: MMDD }).strict();
+
+/**
+ * A closed season (decisions entry 193): on these days nobody may take these kinds anywhere in the region. A closed
+ * kind does not bite, and nor does a legend or named fish of it, but it is still there to see. The dates are the ones
+ * the law gives: the same every year (`yearly`), or published year by year (`years`).
+ */
+export const Closure = z.object({
+  id,
+  /** What the law calls these fish, for whoever keeps the record: "coral reef fin fish". Never shown in the game. */
+  name: z.string().min(3),
+  speciesIds: z.array(id).min(1),
+  yearly: z.array(Days).min(1).optional(),
+  /** By the year each stretch starts in. */
+  years: z.record(z.string().regex(/^\d{4}$/, 'a year is four digits'), z.array(Days).min(1)).optional(),
+  /**
+   * The days in any year `years` does not give. `repeat`: the nearest listed year's again. `newMoon`: a stretch in each
+   * of these months (0 = January), `days` long, starting `before` days ahead of the new moon's date at `tz`: the
+   * later one, where a month has two.
+   */
+  after: z.union([
+    z.literal('repeat'),
+    z.object({ newMoon: z.object({ months: z.array(z.number().int().min(0).max(11)).min(1), before: z.number().int().min(0).max(14), days: z.number().int().min(1).max(60), tz: z.string() }).strict() }).strict(),
+  ]).optional(),
+  sources: Sources,
+}).refine((c) => !!(c.yearly || c.years), 'a closed season needs dates: yearly, years, or both')
+  .refine((c) => !c.years === !c.after, '"years" and "after" go together: the published years, and the rule for the rest');
+
 export const Region = z.object({
   id,
   name: z.string(),
@@ -463,6 +504,8 @@ export const Region = z.object({
   tide: Tide.optional(),
   /** Runs of fish on the real calendar (the signature in Alaska). */
   runs: z.array(Run).optional(),
+  /** Closed seasons: kinds nobody may take on some dates, as the law there has them (decisions entry 193). */
+  closures: z.array(Closure).min(1).optional(),
   /** The one mechanic new to this region, in a line (the region contract, docs/SPEC.md section 14). Never shown in the game. */
   signature: z.string().min(10),
   /**
@@ -714,6 +757,8 @@ export const Legendary = z.object({
     months: z.array(z.number().int().min(0).max(11)),
     rig: z.array(z.string()),
     moon: z.array(z.number()).optional(),
+    /** The tide he is at his best on: at any other his chance is cut (`balance.legends.offTideMult`), never nothing. */
+    tide: z.array(z.enum(WATER)).min(1).optional(),
   }),
   /**
    * `sourceQuestId` says who gives it: an errand's id, `museum:<region>` (the wing's letter), `letter:<id>`,
@@ -1116,6 +1161,8 @@ export const Balance = z.object({
   bearing: z.object({ speciesNeeded: z.number() }),
   provisions: z.object({ fish: z.number(), species: z.number() }),
   trap: z.object({ catchesPerHour: z.number() }),
+  /** Closed seasons: the most days in a row one may keep an errand from being done (checked by the validator, decisions entry 193). */
+  closures: z.object({ errandWaitDays: z.number().int().positive() }),
   /** Legends and named fish: one draw for each cast fished in his water (decisions entry 146). */
   legends: z.object({
     /** His chance that cast at his best. A cast with a lure is over far sooner than one with bait, so it is worth less. */
@@ -1126,6 +1173,8 @@ export const Balance = z.object({
      */
     offSeasonMult: z.number().gt(0).max(1),
     offPhaseMult: z.number().gt(0).max(1),
+    /** Off his best tide, where he has one (decisions entry 193). */
+    offTideMult: z.number().gt(0).max(1),
     /** After this many casts without him, each further one adds `climb` to his chance, up to his chance at his best. */
     climbAfter: z.number().int().min(0),
     climb: z.number().gt(0).max(1),
@@ -1144,6 +1193,9 @@ export type Occurrence = z.infer<typeof Occurrence>;
 export type GatherNode = z.infer<typeof GatherNode>;
 export type Hotspot = z.infer<typeof Hotspot>;
 export type Zone = z.infer<typeof Zone>;
+export type Structure = z.infer<typeof Structure>;
+export type Closure = z.infer<typeof Closure>;
+export type Days = z.infer<typeof Days>;
 export type WaterEvent = z.infer<typeof WaterEvent>;
 export type Run = z.infer<typeof Run>;
 export type Taker = z.infer<typeof Taker>;

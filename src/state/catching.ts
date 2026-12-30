@@ -3,10 +3,13 @@
  * refusals, and what becomes of a fish once it is in hand (kept, released, cut for bait).
  */
 import type { Content } from '../content/assemble';
-import type { Phase } from '../content/schema';
-import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type WaitPlan, type Cruiser, type SightReaction, baitType, fishValue, formatLength, planWait, resolveBite, sightReaction, sizeClass } from '../sim/catch';
+import type { Phase, Structure } from '../content/schema';
+import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type WaitPlan, type Cruiser, type Refusal, type SightReaction, baitType, fishValue, formatLength, planWait, resolveBite, sightReaction, sizeClass } from '../sim/catch';
+import { coverName } from '../sim/fight';
 import { chance } from '../sim/rng';
-import { moonIndex } from '../sim/time';
+import { closedHere } from '../sim/closures';
+import { moonIndex, sayDay } from '../sim/time';
+import { tideAt } from '../sim/water';
 import { noteObs } from './known';
 import { drawLegend, legendLanded, legendLost } from './legends';
 import type { GameState, KeptFish } from './state';
@@ -22,7 +25,7 @@ export function catchCtx(s: GameState, ctx: Ctx, zoneId: string, method: CatchCt
   const sun = sunAt(ctx, s.locationId);
   return {
     content: ctx.content, locationId: s.locationId, zoneId, phase: sun.phase, month: sun.local.month, local: sun.local, rig, method,
-    dark: isDark(s, ctx), moon: moonIndex(ctx.now), finder: finderTier(s, ctx.content),
+    dark: isDark(s, ctx), moon: moonIndex(ctx.now), tide: tideAt(ctx.content, s.locationId, ctx.now)?.state ?? null, finder: finderTier(s, ctx.content),
   };
 }
 
@@ -184,12 +187,13 @@ export function landFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string)
 
 export type LossReason = 'snapped' | 'pulled' | 'spooled' | 'cut' | 'missed';
 
-/** The one that got away. */
-export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, reason: LossReason): GameEvent[] {
+/** The one that got away. `into` is the cover it was running for: a legend's stage can bring its own, unlike the water's. */
+export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, reason: LossReason, into?: Structure['kind']): GameEvent[] {
   const events: GameEvent[] = [];
   const sp = ctx.content.species[bite.speciesId];
   const loc = ctx.content.locations[s.locationId];
   const zone = loc.zones.find((z) => z.id === zoneId);
+  const cover = into ?? zone?.structure?.kind;
   const sun = sunAt(ctx, s.locationId);
   if (reason === 'missed') {
     countEvent(s, 'missed');
@@ -212,13 +216,14 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
   } else if (reason === 'snapped' || reason === 'spooled' || reason === 'cut') {
     countEvent(s, reason === 'cut' ? 'cut' : 'snapped');
     const lost = s.rig.method === 'lure' ? s.rig.lure : s.rig.hook;
-    const cover = zone?.structure?.kind ?? 'cover';
+    // Over the line it is not broken off: nobody may fight a fish in there, so it is cut free.
+    const off = cover === 'line' ? `It got over the ${coverName(cover)}, so I cut it free.` : `Broke off in the ${coverName(cover)}.`;
     if (lost) {
       takeItem(s, lost);
       tidyRig(s, ctx.content);
       const what = ctx.content.items[lost].name.toLowerCase();
-      events.push(toast(reason === 'cut' ? `Broke off in the ${cover}. Lost the ${what}.` : `The line parted. Lost the ${what}.`, '💥', 'warn'));
-    } else if (reason === 'cut') events.push(toast(`Broke off in the ${cover}.`, '💥', 'warn'));
+      events.push(toast(reason === 'cut' ? `${off} Lost the ${what}.` : `The line parted. Lost the ${what}.`, '💥', 'warn'));
+    } else if (reason === 'cut') events.push(toast(off, '💥', 'warn'));
   } else {
     countEvent(s, 'pulled');
     events.push(toast('The hook pulled free.', '🪝', 'warn'));
@@ -239,7 +244,7 @@ export function loseFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string,
     events.push(...legendLost(s, ctx, bite.legendaryId));
   } else if (bite.outcome !== 'auto') {
     const how = bite.tooBig && hookName ? `opened out the ${hookName} like wire` : reason === 'snapped' ? 'broke the line'
-      : reason === 'cut' ? `ran into the ${zone?.structure?.kind ?? 'cover'} and cut me off` : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
+      : reason === 'cut' ? (cover === 'line' ? `got over the ${coverName(cover)}, where I had to cut it free` : `ran into the ${coverName(cover)} and cut me off`) : reason === 'spooled' ? 'took every yard of line I had and kept going' : 'threw the hook';
     const over = bite.tooBig && hookName ? ' Too big for that hook. I need a bigger one.' : bite.outcome === 'overmatched' ? ' I could do nothing with it. Not with this gear.' : '';
     log(s, ctx, 'away', `Something ${sizeClass(bite.lengthCm)} took the ${s.rig.method === 'lure' ? 'lure' : 'bait'} in the ${zone?.name.toLowerCase() ?? 'water'} at ${sun.phase} and ${how}.${over}`, { speciesId: sp.id });
   }
@@ -355,12 +360,21 @@ export function sighting(s: GameState, ctx: Ctx, speciesId: string, zoneId?: str
   return [toast('That shape again. Still no name for it.', '👁')];
 }
 
-/** A sighted fish looked at the bait and left. The reason is a clue. */
-export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: 'bait' | 'small-hook', zoneId?: string): GameEvent[] {
+/** A sighted fish looked at the bait and left. The reason is a clue; a kind that is closed says when it opens. */
+export function refusal(s: GameState, ctx: Ctx, speciesId: string, reason: Refusal, zoneId?: string): GameEvent[] {
+  const sun = sunAt(ctx, s.locationId);
+  if (reason === 'closed') {
+    const e = entry(s, speciesId);
+    noteObs(e, 'seen', zoneId ? `${s.locationId}/${zoneId}` : s.locationId, sun.phase, sun.local.month, null);
+    e.cells[`seen:${s.locationId}`] = 'c';
+    const shut = closedHere(ctx.content, s.locationId, speciesId, sun.local);
+    // Its name only if they know it by sight.
+    const who = e.state === 'caught' ? ctx.content.species[speciesId].commonName : 'That kind of fish';
+    return [toast(shut ? `${who} is closed to fishing until ${sayDay(shut.opens)}. I pulled the bait away from it.` : 'It looked, and turned away.', '🐟', 'warn')];
+  }
   const key = `refused:${speciesId}:${reason}:${s.rig.method === 'lure' ? s.rig.lure : s.rig.bait}`;
   const text = reason === 'small-hook' ? 'It mouthed the bait and dropped it. The hook is too big for that one.' : 'It looked, and turned away. It wants something else.';
   // Seen here and now. What it turned down is not what it takes, so no bait goes on record.
-  const sun = sunAt(ctx, s.locationId);
   noteObs(entry(s, speciesId), 'seen', zoneId ? `${s.locationId}/${zoneId}` : s.locationId, sun.phase, sun.local.month, null);
   if (!s.flags[key]) {
     s.flags[key] = true;

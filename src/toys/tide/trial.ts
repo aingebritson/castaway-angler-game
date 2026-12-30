@@ -11,7 +11,7 @@ import { Location, Occurrence, Region, type WaterLevel } from '../../content/sch
 import type { FishPhase, SceneStore } from '../../scenes/fishing';
 import { type InPool, whoIsOut } from '../../sim/pools';
 import { hashSeed } from '../../sim/rng';
-import { COOKTOWN_TIDE, type TideNow, type Turn, tideReader } from '../../sim/tide';
+import { COOKTOWN_TIDE, type TideNow, type Turn, tideReader, tideWords } from '../../sim/tide';
 import { formatClock, localTime, sunInfo } from '../../sim/time';
 import type { Ctx, GameEvent } from '../../state/actions';
 import { type GameState, newGame } from '../../state/state';
@@ -152,8 +152,6 @@ export interface TrialDeps {
 const JUMP_S = 2.6;
 /** Seconds to go on telling the engine that the water has changed. */
 const STIR_S = 0.4;
-/** Within this long of a high or low, it is that high or low. */
-const AT_TURN = 15 * 60e3;
 
 export class Trial {
   readonly store: Memory;
@@ -341,18 +339,6 @@ export class Trial {
 
   /** What the water is doing, in one plain line. */
   water(): string {
-    const t = this.tide(), now = this.now();
-    const high = this.clock(t.nextHigh.at), low = this.clock(t.nextLow.at);
-    const near = [t.last, t.next].find((x) => Math.abs(x.at - now) < AT_TURN);
-    if (near) {
-      const after = near === t.last ? t.next : t.next.high ? t.nextLow : t.nextHigh;
-      return near.high ? `As high as it gets. Low at ${this.clock(after.at)}.` : `As low as it gets. High at ${this.clock(after.at)}.`;
-    }
-    switch (t.state) {
-      case 'low': return t.next.high ? `Low, and just starting to rise. High at ${high}.` : `Nearly all gone out. Low at ${low}, rising after.`;
-      case 'rising': return `Coming in. High at ${high}, falling after.`;
-      case 'high': return t.next.high ? `Nearly full. High at ${high}, falling after.` : `Full, and just starting to fall. Low at ${low}.`;
-      case 'falling': return `Going out. Low at ${low}, rising after.`;
-    }
+    return tideWords(this.tide(), this.now(), (at) => this.clock(at));
   }
 }

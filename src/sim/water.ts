@@ -5,18 +5,29 @@
  */
 import type { Content } from '../content/assemble';
 import type { Location, WaterLevel, Zone } from '../content/schema';
-import { type World, whenWorld } from './events';
+import { type World, whenButTide, whenWorld } from './events';
 import { type TideNow, tideNow } from './tide';
 
+export interface Band {
+  zone: Zone;
+  from: number;
+  to: number;
+}
+
 /**
- * The band of cast distance each castable zone covers, as the fishing scene reads it (`zoneAt`): in order of
+ * The band of cast distance each zone of open water covers, as the fishing scene shows it: in order of
  * `minCastRange`, each from its own up to the next one's, the last out to the far end of the water (1). The
  * first runs from the feet, since a cast short of it lands in it too. Two zones that start at the same distance
- * leave the first with no water at all.
+ * leave the first with no water at all. Water closed to fishing (`Zone.noFishing`) has its band too: it is there to see.
  */
-export function castBands(zones: readonly Zone[]): { zone: Zone; from: number; to: number }[] {
-  const cast = zones.filter((z) => z.cast).sort((a, b) => a.minCastRange - b.minCastRange);
-  return cast.map((zone, i) => ({ zone, from: i ? zone.minCastRange : 0, to: cast[i + 1]?.minCastRange ?? 1 }));
+export function waterBands(zones: readonly Zone[]): Band[] {
+  const water = zones.filter((z) => z.cast || z.noFishing).sort((a, b) => a.minCastRange - b.minCastRange);
+  return water.map((zone, i) => ({ zone, from: i ? zone.minCastRange : 0, to: water[i + 1]?.minCastRange ?? 1 }));
+}
+
+/** The bands a cast can land in: the last ends at the line where there is water closed to fishing beyond it. */
+export function castBands(zones: readonly Zone[]): Band[] {
+  return waterBands(zones).filter((b) => b.zone.cast);
 }
 
 /** Where the water stands in a region this month, or null for regions without a flood pulse. */
@@ -36,19 +47,25 @@ export function zoneExists(zone: Zone, level: WaterLevel | null): boolean {
   return !zone.water || (level != null && zone.water.includes(level));
 }
 
-/** The zones of a location as they stand at this water level and, given the world, in this season. */
-export function zonesAt(loc: Location, level: WaterLevel | null, w?: World): Zone[] {
-  return loc.zones.filter((z) => zoneExists(z, level) && (!z.when || !w || whenWorld(z.when, w)));
+/** The zones of a location as they stand at this water level and, given the world, in this season; with `anyTide`, whatever the tide. */
+export function zonesAt(loc: Location, level: WaterLevel | null, w?: World, anyTide = false): Zone[] {
+  return loc.zones.filter((z) => zoneExists(z, level) && (!z.when || !w || (anyTide ? whenButTide(z.when, w) : whenWorld(z.when, w))));
 }
 
 /**
  * The painting of a place: a seasonal zone's own while that zone is open, then the water level's, then the scene's.
+ * The level is the river's this month, or the tide's state now at a place with a tide (`levelNow` in state/travel.ts).
  * `zones` are the ones the date and the water leave open, never only those the player can reach: what is in the
  * bag does not change the season (decisions entry 149).
  */
 export function backgroundAt(loc: Location, level: WaterLevel | null, zones: readonly string[] = []): string {
   const byZone = Object.entries(loc.scene.zoneBackgrounds ?? {}).find(([z]) => zones.includes(z))?.[1];
   return byZone || (level && loc.scene.backgrounds?.[level]) || loc.scene.background;
+}
+
+/** Water that only the tide closes, at a place whose paintings change with the tide: it is gone from the painting too, so there is nothing to show closed. */
+export function goesWithTide(loc: Location, zone: Zone): boolean {
+  return !!loc.scene.backgrounds && !!zone.when?.every((g) => g.every((c) => c.type === 'tide'));
 }
 
 /**

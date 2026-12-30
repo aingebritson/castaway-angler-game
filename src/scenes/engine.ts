@@ -12,7 +12,7 @@ import { type Fit, IDENTITY, coverFit, sceneHorizon } from './fit';
 import { type Light, css, lightFor } from './light';
 import { type P, paintPlaceholder } from './placeholder';
 import { backgroundAt } from '../sim/water';
-import { waterNow, whyNoCast, zonesNow } from '../state/travel';
+import { levelNow, waterNow, whyNoCast, zonesNow } from '../state/travel';
 import type { WaterLevel } from '../content/schema';
 
 /** The surf in the ambient sound where a place does not set its own (`scene.surf`). */
@@ -45,6 +45,8 @@ export class Engine {
   /** The zones the player can fish now, and all that the date and the water leave open, which the painting follows. */
   private zones: string[] = [];
   private open: string[] = [];
+  /** The painting that goes with them. It turns with the tide too, once the line is in. */
+  private painting = '';
   /** Nothing can be cast into here, and the player has not been told why since they came or since it closed. */
   private untold = false;
   /** The reason last given, and when it will be off the screen again, on the frame's clock. */
@@ -140,17 +142,25 @@ export class Engine {
     const now = { ...loc, zones: zonesNow(ctx, loc.id, this.store.state) };
     this.zones = now.zones.map((z) => z.id);
     this.open = zonesNow(ctx, loc.id).map((z) => z.id);
+    this.painting = backgroundAt(loc, levelNow(ctx, loc.id), this.open);
     const castable = now.zones.some((z) => z.cast);
     this.untold = !castable;
-    // starts on the placeholder's horizon; frame() refits it once the art has loaded
-    this.fishing = castable ? new (this.parts.Fishing ?? Fishing)(now, sceneHorizon(loc.scene, null), { store: this.store, audio: this.audio, ...this.host }) : null;
+    // Starts on the placeholder's horizon; frame() refits it once the art has loaded. Water nobody may fish has a scene
+    // too, to look at (`Fishing.lookOnly`), while water that is only shut for now has none.
+    this.fishing = castable || now.zones.some((z) => z.noFishing)
+      ? new (this.parts.Fishing ?? Fishing)(now, sceneHorizon(loc.scene, null), { store: this.store, audio: this.audio, explain: (why) => this.explain(why), ...this.host }) : null;
   }
 
-  /** With no water here to cast into, say why. The same words are not said again while they are still up. */
+  /** With no water here to cast into, say why. */
   private sayWhy(): void {
     this.untold = false;
     const why = this.loc && whyNoCast(this.store.state, this.store.ctx(), this.loc.id);
-    if (!why || (why === this.told.why && this.last < this.told.until)) return;
+    if (why) this.explain(why);
+  }
+
+  /** Why nothing can be cast here. The same words are not said again while they are still up. */
+  private explain(why: string): void {
+    if (why === this.told.why && this.last < this.told.until) return;
     const ms = this.host.toast(why, '🎣', 'warn');
     this.told = { why, until: this.last + (ms ?? 0) };
   }
@@ -181,7 +191,7 @@ export class Engine {
     if (!this.light || this.lightAge > 2) {
       const ctx = this.store.ctx();
       const sun = sunAt(ctx, loc.id);
-      const torch = sun.phase === 'night' && (has(s, 'torch') || has(s, 'lantern')) && loc.zones.some((z) => z.cast);
+      const torch = sun.phase === 'night' && (has(s, 'torch') || has(s, 'lantern')) && loc.zones.some((z) => z.cast || z.noFishing);
       this.light = lightFor(sun, torch);
       this.moon = moonPhase(ctx.now);
       this.lightAge = 0;
@@ -189,8 +199,9 @@ export class Engine {
       // the month turned (or the debug clock moved): the river may have risen or fallen
       // or the date moved a seasonal zone (a lake's ice, a river mouth's opening)
       const water: WaterLevel | null = waterNow(ctx, loc.regionId);
-      const ids = (who?: typeof s) => zonesNow(ctx, loc.id, who).map((z) => z.id).join();
-      this.changed = water !== this.water || ids(s) !== this.zones.join() || ids() !== this.open.join();
+      const ids = (who?: typeof s) => zonesNow(ctx, loc.id, who).map((z) => z.id);
+      const open = ids();
+      this.changed = water !== this.water || ids(s).join() !== this.zones.join() || open.join() !== this.open.join() || backgroundAt(loc, levelNow(ctx, loc.id), open) !== this.painting;
     }
     // Only with the line in: a rebuild ends a cast or a fight halfway through.
     if (this.changed && (!this.fishing || this.fishing.phase === 'idle')) {
@@ -203,7 +214,7 @@ export class Engine {
     const L = this.light;
 
     g.globalAlpha = 1;
-    const bg = assetImage(backgroundAt(loc, this.water, this.open));
+    const bg = assetImage(this.painting);
     this.applyFit(bg ? coverFit(W, H, bg.width, bg.height) : null);
     if (bg) {
       // real art: cover-fit, then shade for the hour

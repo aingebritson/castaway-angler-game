@@ -69,6 +69,12 @@ Fishing is one continuous touch interaction in a portrait scene: drag to cast, w
 
 **Closed water.** A zone can have a season or wait on something the player needs. The painting follows the date and the water level, never what the player carries. When a place has no water left to cast into, the castaway says why on arriving and on a tap: what they lack, or that the season has closed it and the day it opens. The Rig sheet lists the water that is there today, with the reason for any the player cannot fish yet (decisions entry 149). Where part of a painting's water is closed and part is open, the closed part is greyed in its place while aiming, with its name, why, and the day it opens. A cast cannot land there, and nothing takes a lure on its way over it (decisions entry 152).
 
+**Tides.** A place or a region can have a tide, worked out from real figures by the hour. It is low, rising, high or falling, each against that day's own high and low. Water, paintings, water events, takers, signs, remarks and thoughts can go with it, a kind can be more likely at some states, and a legend can have a best tide. It only ever makes a time better: nothing needs one state of it. The map says what it is doing, and water it has shut says the hour it will be back. A change of the tide on the water waits until the line is in (decisions entry 193). No region has one yet; the Great Barrier Reef will be the first.
+
+**Water nobody may fish.** A place can have a line on its water, with no fishing past it. A cast stops just short of the line, and the castaway says why the first time. While aiming, the line is drawn with its name. What swims past it can be seen and sketched, and comes to no bait. A place can also be only for looking: no rod, no cast, and the reason said on arriving and on a tap or a drag that would have cast (decisions entry 193).
+
+**Closed seasons.** A kind can be closed to fishing in a region on the law's own dates, the same each year or as published year by year. While it is, it does not bite, and a legend or named fish of that kind cannot be hooked. They can all still be seen. A fish that comes to look says the day it opens, and the guide says when it opens or next closes (decisions entry 193).
+
 **Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot, with the name of its zone over it, or, in a thin band of a painting, with the zone's own name lit at the left. Better rods reach further and wobble less.
 
 **Through the ice.** Where the water is a hole in the ice, there is no aim and no throw. A tap or a pull lets the line straight down the painted hole, and it counts as one middling cast every time, never as a long one. A lure is worked up and down there, with the same gauge. The fish stays out of sight until it is landed. The line swings in the hole as the fish runs, and a jump is a thrash: the line jerks, water slops in the hole, and the rule for letting go is the same. The gauges, the odds of a bite and the fight's rules are those of open water. The zone's label stands by the hole and shows the fish finder's reading (decisions entry 153).
@@ -517,7 +523,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Shape | Lives in | What it is |
 | --- | --- | --- |
 | Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
-| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried (one thing, or any one of several), known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
+| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried (one thing, or any one of several), known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, tide, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
 | Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
 | Topic | `Person.topics` | Something to ask about, with an optional reward |
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
@@ -526,7 +532,10 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | A line that waits | `Person.idle`, `daily.rumour`, a companion's lines, a legend's story thoughts | `{ say, when }`: said only while `when` holds (decisions entry 134) |
 | Errand gate | `Quest.when` | An errand offered only once something elsewhere holds |
 | Water event | `Location.events` | Birds, a boil, tailing, a school, rollers or nervous water: where, when, how often, and what it brings |
-| Closed water | `Zone.when`, `Zone.unlock`, `Zone.closed` | A zone's season, what it waits on (with a `why`), and what the castaway says while it is closed, with the day it opens filled in |
+| Closed water | `Zone.when`, `Zone.unlock`, `Zone.closed` | A zone's season, what it waits on (with a `why`), and what the castaway says while it is closed, with the day it opens filled in, or the hour the tide brings it back |
+| Tide | `Location.tide`, `Region.tide`, `Occurrence.tideMod`, `Legendary.spawn.tide` | The figures a tide is worked out from; how much more or less likely a kind is at each state; a legend's best states |
+| Water nobody may fish | `Zone.noFishing` | The water past a line, or all the water of a place that is only for looking, with why in the castaway's words |
+| Closed season | `Region.closures` | Kinds nobody may take on certain dates: the same each year, or by year as published with a rule for the years after (`repeat`, or counted from the new moon) |
 | Waters in the painting | `Zone.painted` | Where a zone's water is in the painting, where there is ground between one water and the next |
 | Hole in the ice | `Zone.hole` | Where in the painting a zone's hole is, and its size: the line goes straight down it, and all that happens to the line is seen in it |
 | Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
@@ -676,11 +685,12 @@ Six milestones. M0 is a gate: if casting and landing a fish is not fun with plac
 | Writing | The house rules in `docs/WRITING.md`; the writing lint clean; the voice test passed |
 | Legend | One legend with the full arc (section 5); two routes per clue dimension; three or more sign kinds; a duel in stages; a remark from every person in the region when he is landed |
 | Named fish | Two or three |
-| Fishing | One signature mechanic new to this region; three or more kinds of water event; structure in at least half the castable zones; every castable zone 0.15 of a cast wide or more, on every day of the year; at least one taker; an arrival spot that passes the variety rule (section 4) |
+| Fishing | One signature mechanic new to this region; three or more kinds of water event; structure in at least half the castable zones; every castable zone 0.15 of a cast wide or more, on every day of the year and at every state of the tide; at least one taker; an arrival spot that passes the variety rule (section 4) |
 | Gear | Every tier sold opens something; prices follow the ladder rule (section 8); the arrival gear is sold or made in an earlier region |
 | Museum | A wing and its letter; preserving works there; two obtainable rumours for every rare and epic species; no clue or story beat needs another region |
 | Thoughts | The castaway reacts to arriving, to meeting each person, to the legend's stages and to leaving |
 | Time of day | A time of day can make something better, but it is never the only time for it. Dawn and dusk are short, and for many players they fall at night. No errand, legend, named fish, clue route or badge needs dawn or dusk, and a legend's or named fish's best hours are never dawn or dusk alone. Night is allowed only where it is long all year: six hours or more in every month (decisions entry 132) |
+| Tides and closed seasons | Nothing needs one state of the tide: there is water to cast into from the bank at all four, a legend's own water never goes, and an errand can be done at two states or more. A closed season keeps no errand from being done for more than 31 days longer than it would wait anyway (decisions entry 193) |
 
 Exceptions, each deliberate:
 
@@ -699,6 +709,9 @@ Exceptions, each deliberate:
 | Legend: two routes per dimension, three sign kinds, landed remarks from every person who knows him, nothing from another region | Validator | Error |
 | A place that some days has no water to cast into says why, and when it opens | Validator | Error |
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
+| Nothing needs one state of the tide; no closed season keeps an errand waiting more than 31 days longer (`balance.closures.errandWaitDays`) | Validator | Error |
+| Closed seasons name kinds that live in the region and days that exist. The rule for later years gives the published dates, and no place has every kind closed at once | Validator | Error; warnings for the last two |
+| Nothing that needs fishing is in water nobody may fish, and no castable water is beyond it | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
 | No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in any line, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
 | No short sentence that two people say, or nearly, on the same cue (a bubble, a daily line, an idle line). The rest that people share are listed | Writing lint | Error; the list is for the writing review |

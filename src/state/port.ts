@@ -6,6 +6,7 @@ import type { Content } from '../content/assemble';
 
 import { fishValue, freshLeftMs, freshMult, freshStep } from '../sim/catch';
 import { range, weighted } from '../sim/rng';
+import { closedNow } from '../sim/closures';
 import { localTime } from '../sim/time';
 import { dailySeed } from '../sim/world';
 import { type Ctx, type GameEvent, addItem, bump, has, log, questMet, runningQuests, takeItem } from './actions';
@@ -153,7 +154,8 @@ export function buy(s: GameState, ctx: Ctx, shopId: string, itemId: string, qty 
 /** Today's orders at a port: a few requests that pay two to three times market price. */
 export function ensureOrders(s: GameState, ctx: Ctx, portId: string): OrderSave[] {
   const port = ctx.content.locations[portId];
-  const day = localTime(ctx.now, port.tz === 'device' ? ctx.deviceTz : port.tz).dayKey;
+  const today = localTime(ctx.now, port.tz === 'device' ? ctx.deviceTz : port.tz);
+  const day = today.dayKey;
   if (s.orders && s.orders.day === day && s.orders.portId === portId) return s.orders.list;
   const rng = dailySeed(s.seed, portId, day);
   const b = ctx.content.balance;
@@ -163,6 +165,7 @@ export function ensureOrders(s: GameState, ctx: Ctx, portId: string): OrderSave[
     if (ctx.content.locations[o.locationId]?.regionId !== port.regionId) return false;
     if (!sp || sp.conservation.releaseOnly || sp.baseValue < 4 || sp.gathersAs || o.rarity === 'epic') return false;
     if (o.minGear?.rodTier != null && o.minGear.rodTier > 3) return false;
+    if (closedNow(ctx.content, port.regionId, sp.id, today)) return false; // nobody orders what nobody may take
     if (seen.has(o.speciesId)) return false;
     seen.add(o.speciesId);
     return true;

@@ -3,7 +3,8 @@
  * could plausibly be at this spot, in this zone, at this real time, for this rig.
  */
 import type { Content } from '../content/assemble';
-import type { Balance, ClueDimension, Item, Legendary, Method, Occurrence, Phase, Rarity, Species } from '../content/schema';
+import type { Balance, ClueDimension, Item, Legendary, Method, Occurrence, Phase, Rarity, Species, WaterLevel } from '../content/schema';
+import { closedHere } from './closures';
 import { type Rng, chance, clamp, lerp, normCdf, normal, range, weighted } from './rng';
 import { runWeight } from './runs';
 import type { LocalTime } from './time';
@@ -38,6 +39,8 @@ export interface CatchCtx {
   dark?: boolean;
   /** Moon index 0..7, reserved for M4 conditions. */
   moon?: number;
+  /** What the tide is doing here, where there is one. */
+  tide?: WaterLevel | null;
   /** Best fish finder carried, 0 for none. Some fish are only found where a finder shows them. */
   finder?: number;
   /** A water event the bait is in: the fish it carries are this many times as likely. */
@@ -148,18 +151,19 @@ function affinityFor(occ: Occurrence, ctx: CatchCtx): number {
 /** Presence weight: is the species here now, regardless of what the player offers? */
 export function presenceWeight(occ: Occurrence, ctx: PresenceCtx): number {
   const run = ctx.local && ctx.zoneId ? runWeight(ctx.content, occ.locationId, ctx.zoneId, occ.speciesId, ctx.local.year, ctx.local.dayOfYear) : null;
-  return ctx.content.balance.rarityWeights[occ.rarity] * occ.phaseMod[ctx.phase] * (run ?? occ.monthMod[ctx.month] ?? 1);
+  const tide = (ctx.tide && occ.tideMod?.[ctx.tide]) ?? 1;
+  return ctx.content.balance.rarityWeights[occ.rarity] * occ.phaseMod[ctx.phase] * (run ?? occ.monthMod[ctx.month] ?? 1) * tide;
 }
 
-/** What presence needs: the place, the hour and the month, and the date where a run may bring the fish. */
-export type PresenceCtx = Pick<CatchCtx, 'content' | 'phase' | 'month' | 'local'> & { zoneId?: string };
+/** What presence needs: the place, the hour, the month and the tide, and the date where a run may bring the fish. */
+export type PresenceCtx = Pick<CatchCtx, 'content' | 'phase' | 'month' | 'local' | 'tide'> & { zoneId?: string };
 
 /**
  * What a fish finder shows under one zone right now: how many kinds are down
  * there at this hour and month, whatever the rig, and how many of them are
  * not yet in the field guide. Sighting-only animals do not show on a finder.
  */
-export function finderReadout(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month' | 'local'>, known: (speciesId: string) => boolean): { kinds: number; unknown: number } {
+export function finderReadout(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month' | 'local' | 'tide'>, known: (speciesId: string) => boolean): { kinds: number; unknown: number } {
   const ids = new Set<string>();
   for (const occ of ctx.content.occByLocation[ctx.locationId] ?? []) {
     if (!occ.zones.includes(ctx.zoneId)) continue;
@@ -175,6 +179,7 @@ export function finderReadout(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zo
 /** Step 1 and 2: build the pool and weight it. */
 export function candidatePool(ctx: CatchCtx): Candidate[] {
   const out: Candidate[] = [];
+  if (ctx.content.locations[ctx.locationId]?.zones.find((z) => z.id === ctx.zoneId)?.noFishing) return out;
   const tier = ctx.rig.rod.rod?.tier ?? 0;
   for (const occ of ctx.content.occByLocation[ctx.locationId] ?? []) {
     if (!occ.zones.includes(ctx.zoneId)) continue;
@@ -182,7 +187,7 @@ export function candidatePool(ctx: CatchCtx): Candidate[] {
     if (occ.minGear?.rodTier != null && tier < occ.minGear.rodTier) continue;
     if (occ.minGear?.requiresFinder && !(ctx.finder && ctx.finder > 0)) continue;
     const species = ctx.content.species[occ.speciesId];
-    if (!species) continue;
+    if (!species || closedHere(ctx.content, ctx.locationId, occ.speciesId, ctx.local)) continue;
     const affinity = affinityFor(occ, ctx);
     let weight = presenceWeight(occ, ctx) * affinity;
     if (ctx.rig.sinker && occ.affinity.sinker != null) weight *= occ.affinity.sinker;
@@ -335,7 +340,7 @@ export interface Cruiser {
 }
 
 /** A silhouette for a sight zone: who is cruising here now, whatever the rig. */
-export function drawCruiser(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month' | 'local'>, rng: Rng, kinds: Array<'sight' | 'sighting'> = ['sight']): Cruiser | null {
+export function drawCruiser(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zoneId' | 'phase' | 'month' | 'local' | 'tide'>, rng: Rng, kinds: Array<'sight' | 'sighting'> = ['sight']): Cruiser | null {
   const occs = (ctx.content.occByLocation[ctx.locationId] ?? []).filter((o) => {
     if (!o.zones.includes(ctx.zoneId)) return false;
     const sp = ctx.content.species[o.speciesId];
@@ -350,11 +355,14 @@ export function drawCruiser(ctx: Pick<CatchCtx, 'content' | 'locationId' | 'zone
   return { speciesId: species.id, lengthCm, weightG: weightFor(species, lengthCm, rng) };
 }
 
-export type SightReaction = { kind: 'take'; bite: FishBite } | { kind: 'refuse'; reason: 'bait' | 'small-hook' };
+/** Why a sighted fish left the bait: not what it wants, too big a hook, or its kind is closed and not to be taken now. */
+export type Refusal = 'bait' | 'small-hook' | 'closed';
+export type SightReaction = { kind: 'take'; bite: FishBite } | { kind: 'refuse'; reason: Refusal };
 
 /** A sighted fish has noticed the bait or lure. Does it eat? */
 export function sightReaction(ctx: CatchCtx, fish: Cruiser, rng: Rng): SightReaction {
   const species = ctx.content.species[fish.speciesId];
+  if (closedHere(ctx.content, ctx.locationId, fish.speciesId, ctx.local)) return { kind: 'refuse', reason: 'closed' };
   const cand = candidatePool({ ...ctx, method: 'sight' }).find((c) => c.species.id === fish.speciesId);
   if (!cand) return { kind: 'refuse', reason: 'bait' };
   // A poor match is sometimes taken; a good match nearly always.
@@ -386,10 +394,10 @@ export function legendDimensionHolds(leg: Legendary, dim: ClueDimension, ctx: Ca
 
 /** A legend's conditions that are about the water and the hour, not about what is on the hook. */
 export type WaterDimension = Exclude<ClueDimension, 'bait'>;
-export const WATER_DIMENSIONS: readonly WaterDimension[] = ['where', 'when', 'season', 'moon'];
+export const WATER_DIMENSIONS: readonly WaterDimension[] = ['where', 'when', 'season', 'moon', 'tide'];
 
 /** The water and the hour: where a cast goes and when, with no rig. */
-export type WaterCtx = Pick<CatchCtx, 'locationId' | 'zoneId' | 'phase' | 'month' | 'moon'>;
+export type WaterCtx = Pick<CatchCtx, 'locationId' | 'zoneId' | 'phase' | 'month' | 'moon' | 'tide'>;
 
 /** Does one of his conditions about the water and the hour hold here and now? */
 export function legendWaterHolds(leg: Legendary, dim: WaterDimension, ctx: WaterCtx): boolean {
@@ -403,14 +411,16 @@ export function legendWaterHolds(leg: Legendary, dim: WaterDimension, ctx: Water
       return !s.months.length || s.months.includes(ctx.month);
     case 'moon':
       return !s.moon || (ctx.moon != null && s.moon.includes(ctx.moon));
+    case 'tide':
+      return !s.tide || (ctx.tide != null && s.tide.includes(ctx.tide));
   }
 }
 
 /**
  * The fish finder's big mark (decisions entry 138): one of these legends could take in this zone right now. His
- * place, his best hour, his best months and his moon all hold. His bait is about the rig, not the water, so it
- * doesn't count: the sonar sees him whatever is on the hook. Out of his best months or hours his chance is cut,
- * not nothing, but the finder shows no mark. `legends` are the ones still in the water; the save decides which
+ * place, his best hour, his best months, his best tide and his moon all hold. His bait is about the rig, not the
+ * water, so it doesn't count: the sonar sees him whatever is on the hook. Out of his best months, hours or tide his
+ * chance is cut, not nothing, but the finder shows no mark. `legends` are the ones still in the water; the save decides which
  * (`legendsInWater` in `state/legends.ts`). It never says which legend.
  */
 export function finderBigMark(legends: Iterable<Legendary>, ctx: WaterCtx): boolean {
@@ -418,30 +428,33 @@ export function finderBigMark(legends: Iterable<Legendary>, ctx: WaterCtx): bool
   return false;
 }
 
-const NOT_SEASON: ClueDimension[] = ['where', 'when', 'moon', 'bait'];
-/** What must hold for him to take at all: his months and his hour are only his best (decisions entries 99 and 132). */
+/** What must hold for him to take at all: his months, his hour and his tide are only his best (decisions entries 99, 132 and 193). */
 const MUST: ClueDimension[] = ['where', 'moon', 'bait'];
 
-/** Do all of a legendary's spawn conditions hold for this cast, his best months included? */
+/** Do all of a legendary's spawn conditions hold for this cast, his best months, hour and tide included? */
 export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
-  return NOT_SEASON.every((d) => legendDimensionHolds(leg, d, ctx)) && legendDimensionHolds(leg, 'season', ctx);
+  return legendDimensionHolds(leg, 'bait', ctx) && WATER_DIMENSIONS.every((d) => legendDimensionHolds(leg, d, ctx));
 }
 
 /**
- * The chance he takes this cast (improvement spec 12.3). Every condition but the season and the time of day must
- * hold. His months and his hours are only his best: outside them the chance is cut, never nothing, so no time of
- * day is the only time for him (decisions entry 132).
+ * The chance he takes this cast (improvement spec 12.3). Every condition but the season, the time of day and the tide
+ * must hold. His months, his hours and his tide are only his best: outside them the chance is cut, never nothing, so
+ * no time of day is the only time for him (decisions entry 132), and no tide either (entry 193).
  *
  * `casts`: how many casts have been fished for him without him. After the first `climbAfter`, each one raises his
  * chance, more slowly out of his hour, until it is what it would be at his best (decisions entry 146).
+ *
+ * While his kind is closed he has none at all: nobody may take him, and those casts are not counted for him either.
  */
 export function legendChance(leg: Legendary, ctx: CatchCtx, casts = 0): number {
   if (!MUST.every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
+  if (closedHere(ctx.content, ctx.locationId, leg.speciesId, ctx.local)) return 0;
   const b = ctx.content.balance.legends;
   const best = b.chance[leg.tier === 'named' ? 'named' : ctx.rig.method];
   const hour = legendDimensionHolds(leg, 'when', ctx);
   const season = legendDimensionHolds(leg, 'season', ctx);
-  const own = best * (season ? 1 : b.offSeasonMult) * (hour ? 1 : b.offPhaseMult);
+  const tide = legendDimensionHolds(leg, 'tide', ctx);
+  const own = best * (season ? 1 : b.offSeasonMult) * (hour ? 1 : b.offPhaseMult) * (tide ? 1 : b.offTideMult);
   const climbed = b.climb * (hour ? 1 : b.climbOffPhaseMult) * Math.max(0, casts + 1 - b.climbAfter);
   return Math.min(best, own + climbed);
 }

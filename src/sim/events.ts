@@ -57,6 +57,11 @@ export function whenWorld(when: WorldCond[][] | undefined, w: World): boolean {
   return !when || when.some((g) => g.every((c) => worldHolds(c, w)));
 }
 
+/** The same with the tide left out of it: does the season, the hour and the rest of it allow this, whatever the water is doing? */
+export function whenButTide(when: WorldCond[][] | undefined, w: World): boolean {
+  return !when || when.some((g) => g.every((c) => c.type === 'tide' || worldHolds(c, w)));
+}
+
 /** The events that can show over one zone right now. */
 export function eventsFor(loc: Location, zoneId: string, w: World): WaterEvent[] {
   return loc.events.filter((e) => e.zone === zoneId && whenWorld(e.when, w));

@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { assetUrl } from '../platform/assets';
 import type { Item, Recipe, WaterLevel } from '../content/schema';
-import { lockReason, locationOpen, onMap, reachFor, regionOpen, waterNow, whyNoCast, zoneLock, zonesNow } from '../state/travel';
+import { lockReason, locationOpen, lookOnly, onMap, reachFor, regionOpen, tideLines, waterNow, whyNoCast, zoneLock, zonesNow } from '../state/travel';
 import { castRange, fishValue, formatLength, formatWeight, rigPower } from '../sim/catch';
 import { craftCheck, pickProvisions, recipeView } from '../sim/world';
 import { sourceOf } from '../state/sources';
@@ -527,6 +527,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
   const away = here.regionId !== regionId;
   const crossing = away && !regionOpen(s, ctx, regionId);
   const water = waterNow(ctx, regionId);
+  const tides = crossing ? [] : tideLines(ctx, locs.filter((l) => l.zones.length > 0).map((l) => l.id));
   const go = (id: string) => {
     if (away) {
       const first = !seenRegion(regionId);
@@ -545,6 +546,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
       tabs={regions.length > 1 ? regions.map((r) => <Tab key={r.id} on={r.id === regionId} onClick={() => setRegion(r.id)}>{r.name}</Tab>) : undefined}
     >
       {water && <p class="muted" data-water={water}>🌊 {WATER_LABEL[water]}{region.waterNotes?.[water] ? `. ${region.waterNotes[water]}` : '.'}</p>}
+      {tides.map((t) => <p key={t.line} class="muted" data-tide={t.names.join()}>🌊 {t.names.length ? `${t.names.join(', ')}: ` : ''}{t.line}</p>)}
       <div class="map">
         <MapArt regionId={regionId} />
         {locs.map((l) => {
@@ -553,7 +555,7 @@ export function MapPanel({ onClose }: { onClose(): void }) {
             <button key={l.id} data-pin={l.id} class={`pin-btn ${l.id === s.locationId ? 'here' : ''} ${goal?.where === l.id ? 'goal' : ''} ${locked ? 'locked' : ''}`}
               style={{ left: `${l.map.x * 100}%`, top: `${l.map.y * 100}%` }}
               onClick={() => (locked ? store.emit([{ type: 'toast', text: lockedText(l.id), glyph: '🔒', tone: 'warn' }]) : go(l.id))}>
-              <span class="d">{locked ? '🔒' : PLACE_GLYPH[l.kind] ?? '📍'}{legendAt(l.id) && <i class="leg" title={legendAt(l.id)!.name}>✨</i>}</span>
+              <span class="d">{locked ? '🔒' : lookOnly(l) ? '👀' : PLACE_GLYPH[l.kind] ?? '📍'}{legendAt(l.id) && <i class="leg" title={legendAt(l.id)!.name}>✨</i>}</span>
               <span class="l">{l.name}</span>
             </button>
           );

@@ -12,16 +12,16 @@ import type { Legendary, Location, Sign, Taker, Zone } from '../../content/schem
 import { vibrate } from '../../platform/audio';
 import { type FishBite, RETRIEVE_END, RETRIEVE_PER_S, castRange, spoolOf, strikeRate } from '../../sim/catch';
 import { type World, rollTaker, takersFor } from '../../sim/events';
-import { type FightState, startFight, stepFight } from '../../sim/fight';
+import { type FightState, coverName, startFight, stepFight } from '../../sim/fight';
 import { legendsWithSigns } from '../../sim/legends';
-import { castBands } from '../../sim/water';
+import { type Band, waterBands } from '../../sim/water';
 import { type Rng, clamp, lerp, makeRng, range } from '../../sim/rng';
 import { beginCast, catchCtx, isDark, landFish, landJunk, loseFish, rigOf, rigProblem, rollBite, stolenBait, sunAt, takenFish } from '../../state/actions';
 import { companionHere, companionLine, landCues } from '../../state/companions';
 import { drawLegend, legendDue, legendHooked, legendTook, legendWitnessed } from '../../state/legends';
 import type { Light } from '../light';
 import { type Fit, IDENTITY, fitX, fitY } from '../fit';
-import { closedWater } from '../../state/travel';
+import { closedWater, whyNoCast } from '../../state/travel';
 import { type G, type FinderLine, type FishPhase, type FishingHost, type ShownEvent, type ShownSign, type Swimmer, type Ripple, type Drop, K, Y_NEAR, HANDS } from './types';
 import * as draw from './draw';
 import * as events from './events';
@@ -31,6 +31,8 @@ import * as swim from './swimmers';
 const HOP_S = 0.3;
 /** How fast drops of water fall, in screens per second per second. */
 const DROP_FALL = 1.6;
+/** How far short of a line a cast comes down, as a share of a full cast, so the ring and the splash are plainly on the near side. */
+const SHORT_OF_LINE = 0.02;
 
 export class Fishing {
   phase: FishPhase = 'idle';
@@ -38,9 +40,18 @@ export class Fishing {
   W = 1;
   H = 1;
   yFar: number;
+  /** The zones a cast can land in. There are none where all there is to do is look (`lookOnly`). */
   zones: Zone[];
-  /** The band of cast distance each of them covers, in the same order: the nearest runs from the feet, wherever its own `minCastRange` is (`zoneAt`). */
-  bands: ReturnType<typeof castBands>;
+  /**
+   * The band of cast distance each water here covers: those zones, in the same order, then any nobody may fish
+   * (`Zone.noFishing`), which are there to see. The nearest runs from the feet, wherever its own `minCastRange` is (`zoneAt`).
+   */
+  bands: Band[];
+  /** Where water closed to fishing starts, for a place with other water in front of it: no cast lands past it (decisions entry 193). */
+  readonly line: Band | null;
+  /** The cast now out would have gone over the line, and stopped short; and whether that has been explained. */
+  private stopped = false;
+  private lineSaid = false;
   /**
    * Where the water of each band is in the painting, for a place with ground between its waters (`Zone.painted`,
    * decisions entry 152): its near and far edges as distances out from the feet, and its sides on the screen. Null
@@ -126,10 +137,16 @@ export class Fishing {
 
   constructor(readonly loc: Location, horizon: number, readonly host: FishingHost) {
     this.yFar = horizon + 0.018;
-    this.bands = castBands(loc.zones);
-    this.zones = this.bands.map((b) => b.zone);
+    this.bands = waterBands(loc.zones);
+    this.zones = this.bands.map((b) => b.zone).filter((z) => z.cast);
+    this.line = this.zones.length ? this.bands.find((b) => b.zone.noFishing) ?? null : null;
     this.legends = legendsWithSigns(host.store.content.legendaries, loc.id);
     this.placeWaters();
+  }
+
+  /** Nothing here can be cast into: no rod and no aim, only what there is to see and sketch (decisions entry 193). */
+  get lookOnly(): boolean {
+    return !this.zones.length;
   }
 
   // ---------- geometry ----------
@@ -142,7 +159,7 @@ export class Fishing {
   }
 
   private placeWaters(): void {
-    const painted = this.zones.map((z) => z.painted);
+    const painted = this.bands.map((b) => b.zone.painted);
     this.spans = painted.length && painted.every((p) => !!p) ? painted.map((p) => ({
       near: this.dOf(fitY(this.fit, p!.near)), far: this.dOf(fitY(this.fit, p!.far)),
       left: Math.max(0.05, fitX(this.fit, p!.left ?? 0)), right: Math.min(0.95, fitX(this.fit, p!.right ?? 1)),
@@ -203,6 +220,14 @@ export class Fishing {
 
   scaleAt(y: number): number {
     return lerp(0.42, 1, clamp((y - this.yFar) / (Y_NEAR - this.yFar), 0, 1));
+  }
+
+  /** The water at a height on the screen, whether it can be fished or not. */
+  private waterAt(y: number): Zone | null {
+    if (y < this.yFar || y > Y_NEAR) return null;
+    const out = this.dOf(y);
+    if (!this.spans) return this.bands[this.bandAt(out)]?.zone ?? null;
+    return this.bands[this.spans.findIndex((s) => out >= s.near && out <= s.far)]?.zone ?? null;
   }
 
   zoneAt(d: number): Zone {
@@ -301,6 +326,14 @@ export class Fishing {
     const len = Math.hypot(dx, dy);
     if (len > 14) s.moved = true;
     if (this.phase === 'fight' && this.holding) this.steer = clamp((px - this.steerFrom) / (this.W * 0.16), -1, 1);
+    if (this.lookOnly) {
+      // A drag is a cast anywhere else. Here it is told why not, once a drag.
+      if (s.moved) {
+        this.cancelPointer();
+        this.explain();
+      }
+      return;
+    }
     if (this.phase === 'idle' && s.moved && !this.hole) {
       const problem = rigProblem(this.host.store.state, this.host.store.content);
       if (problem) {
@@ -331,11 +364,26 @@ export class Fishing {
     }
     if (this.phase === 'idle' && s && (!s.moved || this.hole)) {
       const tag = s.moved ? null : this.tagAt(px / this.W, py / this.H);
-      if (tag) this.host.askGuide?.(tag);
+      const closed = this.bands.find((b) => b.zone.noFishing && b.zone.id === tag)?.zone;
+      if (closed) this.explain(closed);
+      else if (tag) this.host.askGuide?.(tag);
       else if (this.hole) {
         if (s.drop) this.letDown();
-      } else swim.lookAt(this, px / this.W, py / this.H);
+      } else if (!swim.lookAt(this, px / this.W, py / this.H)) {
+        // Nothing swims there. Water nobody may fish says so, rather than nothing happening (decisions entry 149).
+        const water = this.waterAt(py / this.H);
+        if (this.lookOnly || water?.noFishing) this.explain(water ?? undefined);
+      }
     }
+  }
+
+  /** Why nothing can be cast into this water, in the castaway's words; or, with none given, into any of it. */
+  private explain(zone?: Zone): void {
+    const { store } = this.host;
+    const why = zone?.noFishing?.why ?? whyNoCast(store.state, store.ctx(), this.loc.id);
+    if (!why) return;
+    if (this.host.explain) this.host.explain(why);
+    else this.host.toast(why, '🎣', 'warn');
   }
 
   /** The zone whose name tag is under a tap, if any. */
@@ -354,14 +402,16 @@ export class Fishing {
 
   // ---------- casting ----------
 
-  target(): { x: number; y: number; d: number; reach: number } {
+  /** Where a cast let go now would land. `stopped`: it would have gone over the line, and lands short of it instead. */
+  target(): { x: number; y: number; d: number; reach: number; stopped?: boolean } {
     const rig = this.rig();
     let reach = rig ? castRange(rig) : 0.4;
     if (this.dark() && this.zones[1]) reach = Math.min(reach, this.zones[1].minCastRange - 0.02);
-    const d = Math.max(0.05, this.aim.power * reach);
+    const want = Math.max(0.05, this.aim.power * reach);
+    const d = this.line ? Math.min(want, this.line.from - SHORT_OF_LINE) : want;
     const y = this.yOf(d);
     const x = clamp(HANDS.x + Math.tan(this.aim.angle) * (HANDS.y - y) * (this.H / this.W), ...this.sidesAt(d));
-    return { x, y, d, reach };
+    return { x, y, d, reach, stopped: d < want };
   }
 
   private releaseCast(): void {
@@ -373,6 +423,7 @@ export class Fishing {
     this.aim.power = clamp(this.aim.power * (1 + (this.fx.next() - 0.5) * (1 - acc) * 0.24), 0.05, 1);
     const tg = this.target();
     this.cast = { x: tg.x, y: tg.y, d: tg.d, angle: this.aim.angle, zoneId: this.zoneAt(tg.d).id };
+    this.stopped = !!tg.stopped;
     this.flyDur = 0.5 + 0.35 * tg.d;
     this.rodWhip = 1;
     this.host.audio.play('cast');
@@ -417,6 +468,11 @@ export class Fishing {
     const ev = events.eventAt(this, this.cast.x, this.cast.y);
     const plan = store.act(beginCast, this.cast.zoneId, this.aim.power, ev?.def.boost);
     if (!plan) return this.setPhase('idle');
+    // Why it came down short: said the first time, and written on the water at every aim (`drawLine`).
+    if (this.stopped && !this.lineSaid) {
+      this.lineSaid = true;
+      this.explain(this.line!.zone);
+    }
     if (this.aim.power >= 0.92) this.speak(['cast:long']);
     const rig = this.rig();
     if (rig?.method === 'lure') {
@@ -575,7 +631,7 @@ export class Fishing {
     if (leg?.fight?.phases?.length) this.hintT = 0;
     else if (this.fight.cover && bite.outcome !== 'overmatched' && hinted < 3) {
       store.act((st) => { st.counts.coverHint = hinted + 1; });
-      this.say(`It wants the ${zone?.structure?.kind ?? 'cover'}. Slide your thumb the other way to turn it.`, 5);
+      this.say(`It wants the ${coverName(zone?.structure?.kind)}. Slide your thumb the other way to turn it.`, 5);
     } else this.say(bite.tooBig ? 'It is far too big for this hook…' : bite.outcome === 'overmatched' ? 'It is far too strong…' : 'Hold to reel. Let go when the line runs red.', 4);
   }
 
@@ -618,7 +674,7 @@ export class Fishing {
     vibrate(reason === 'pulled' ? 60 : [80, 40, 120], store.state.settings.haptics);
     const p = this.fishPos();
     this.splash(p.x, p.y, 14, 1);
-    store.run(loseFish, bite, this.cast.zoneId, reason);
+    store.run(loseFish, bite, this.cast.zoneId, reason, f.cover?.kind);
     this.speak(bite.legendaryId ? [`lost:${bite.legendaryId}`, `lost:${reason}`, 'lost'] : [`lost:${reason}`, 'lost'], bite.legendaryId ? 'always' : true);
     this.endDuel();
     this.fight = null;

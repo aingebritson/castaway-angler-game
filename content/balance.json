@@ -138,6 +138,9 @@
   "trap": {
     "catchesPerHour": 0.6
   },
+  "closures": {
+    "errandWaitDays": 31
+  },
   "legends": {
     "chance": {
       "bait": 0.12,
@@ -146,6 +149,7 @@
     },
     "offSeasonMult": 0.05,
     "offPhaseMult": 0.05,
+    "offTideMult": 0.25,
     "climbAfter": 100,
     "climb": 0.0008,
     "climbOffPhaseMult": 0.2,
