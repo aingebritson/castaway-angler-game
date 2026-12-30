@@ -2,7 +2,7 @@
 
 Research steps 1 to 3 and 5 of `docs/SPEC.md` section 12, with the fishing design and the town as findings and proposals. Every claim cites `sources.md` by its key, such as [L1].
 
-**Status (22 December 2026).** Research only. No species or occurrence records, story, voices or dialogue. Checked twice (see "Review"). Several of the best pages refused to be read, FishBase among them; "Pages for Andy to save" lists the ones that matter.
+**Status (29 December 2026).** Step 4 is done: 44 species records, 78 occurrences and 20 rumours wait as drafts in [records/](records/), checked by `tests/reef-records.test.ts` until the region has places to put them in. No story, voices or dialogue. The dossier was checked twice on 22 December and the records on 29 December (see "Review").
 
 **`tide-pools.md` came later and is right where the two differ:** the pool animals, the gathering list, trochus and rock lobster limits, and what may be gathered by hand in a yellow zone.
 
@@ -11,7 +11,7 @@ How claims are marked:
 - **S**: a source says it, for this animal or this place.
 - **L**: guides' or local lore. Useful, but nobody measured it.
 - **I**: worked out here from related evidence. The reasoning is given.
-- **M**: general knowledge with no source found. It must be sourced or dropped at step 4.
+- **M**: general knowledge with no source found. For the animals, step 4 has sourced or dropped every one. A few remain in other sections.
 
 ## What this changes in the plan
 
@@ -235,8 +235,8 @@ This is the signature, so each claim is marked.
 | Blacktip reef shark | At the edge | | Onto the flooded flat. **S** [S1, F12] | | |
 | Stingrays | Feed most at low and middle tide. **S** [F9] | Follow newly covered sand. **S** [F9] | Feed least. **S** [F9] | | |
 | Coral trout | No tide effect on daily feeding found | | | | Gather round the new moon, August to December, spawning at sunset on the flood. **S** [F6] |
-| Mud crab | Most active on low, rising water. **S**, excerpt [F13] | | Young crabs onto the banks. **S**, excerpt [F13] | | Run on big tides. **L** [G2] |
-| Octopus | In pools and dens at low water. M | | | | |
+| Mud crab | Most active on low, rising water. **S** [R23] | | Young crabs onto the banks. **S**, excerpt [F13] | Lie still as it drops. **S** [R23] | Run on big tides. **L** [G2] |
+| Octopus | One for the tide pools: see [tide-pools.md](tide-pools.md) | | | | |
 | Dugong | | Follow the tide to shallow grass. **S** [S1] | | | |
 
 **What this supports.** Two of the plan's four states are well sourced: *rising* on the flat and *high* in the mangroves. *Low* is sourced for the creek and true of an inshore flat. *Falling* is the weak one: "everything waits at the mouth" is lore, and the nearest guides favour the early rise. Give the mouth both, the last of the fall and the first of the rise, and disclose it.
@@ -280,7 +280,7 @@ None of the 34 new fish is already in the game. Five more are, and can come back
 | Blacktip reef shark | *Carcharhinus melanopterus* | Flat | Uncommon | G 78, every month | 1 shark or ray; 150 cm at most | Fins on the high tide |
 | Red bass | *Lutjanus bohar* | Reef | Uncommon | G 546 | **No-take** | Release-only; ciguatera; over 50 years old [S1] |
 | Spanish mackerel | *Scomberomorus commerson* | Edge, wharf in Aug–Sep | Rare | G 33 | 75 cm, 1; **closed twice** | Seasonal prize from land |
-| Black jewfish | *Protonibea diacanthus* | Wharf | Rare | G 0; two guides | 75 cm, 2; **closed 1 Nov–31 Jan** | The wharf's deep-voiced giant |
+| Black jewfish | *Protonibea diacanthus* | Wharf | Rare | G 0; one Cooktown guide says "jewfish", not which kind [G4] | 75 cm, 2; **closed 1 Nov–31 Jan** | The wharf's deep-voiced giant |
 | Red emperor | *Lutjanus sebae* | Reef's deep side | Rare | G 37 | 55 cm, 5 | The one everyone wants to take home |
 | Flowery cod | *Epinephelus fuscoguttatus* | Reef | Rare | G 36 | 50–70 cm | **Sunrise and sunset** [S1]; Vulnerable |
 | Bluespotted coral trout | *Plectropomus laevis* | Reef | Rare | G 226 | 50–80 cm | The big trout; two colour forms |
@@ -296,46 +296,46 @@ None of the 34 new fish is already in the game. Five more are, and can come back
 
 ### When and how
 
-For each fish, with a mark on each claim. Months are in the calendar above.
+For each fish, with a mark on each claim, as brought up to date at step 4. The records carry the same in words. Months are in the calendar above, and the weights in [occurrence-pass.md](occurrence-pass.md).
 
 | Fish | Best time of day | Tide | Bait or lure |
 | --- | --- | --- | --- |
-| Goldspot herring | Day; gone at night **S** [S2] | – | Bait jig, cast net **S** [G3] |
-| Pikey bream | Any M | Rising M; mangroves at high **S** [F5] | Prawn, cut bait M |
-| Moses snapper | Any M | Any M | Prawn, cut fish M |
-| Barred javelin | Late day into evening **L** [G1] | High, then the drain **L** [G1] | Strips of garfish or mullet **L** [G1] |
-| Brassy trevally | Day M | Moving water M | Baits, lures and flies **S** [S1] |
-| Bigeye trevally | Dusk and night **S** [S1] | In on the rise, out on the fall **S** [S1] | Live herring, lures I |
-| Goldlined rabbitfish | Day M | High on the flat **S**, excerpt [F11] | Eats algae **S** [S1]; what to use is M |
-| Thumbprint emperor | Day M | Rising I | Eats crabs, shells, worms **S** [S1]; prawn M |
-| Spangled emperor | Any; dusk M | Rising I | Squid, pilchard **L** [G5] |
-| Common coral trout | Daylight; most strikes 7 to 11 in the morning, a weak pattern **S** [F7] | None found | Pilchard, soft plastic, jig **L** [G5] |
-| Stripey snapper | Any M | Any M | Cut bait M |
-| Mackerel tuna | Day M | – | Small metal lure M |
-| Mangrove jack | Night **S** [S1] | Roots at high **S** [F5] | Live herring, prawn lures, minnows **L** [G1] |
-| Golden snapper | Night M | Deep holes at low **L** [G8] | Live prawns **L** [G2] |
-| Barramundi | Dusk and night M | Roots at high **S** [F5]; building tides **L** [G1] | Live herring, soft prawns, diving minnows **L** [G1] |
-| Giant queenfish | Day M | Early rise at the mouth **L** [G1] | Live herring, surface lures **L** [G1, G2] |
-| Golden trevally | Day **S** [S1] | Rising I | Live bait at the wharf **L** [G3]; crab, jig M |
-| Giant trevally | More at night **S** [F1]; dawn and dusk in Hawaii **S** [S1] | High on the flat **S** [F2] | Live fish **L** [G3]; big surface lure M |
-| School mackerel | Day M | – | Trolled lure **S** [S1]; herring I |
-| Blue threadfin | Any M | Rising M | Prawn M |
-| Saddletail snapper | Night **S** [S1] | Small tides **L** [G2] | Cut fish, squid M |
-| Blackspot tuskfish | Day; still at night **S**, excerpt | Rising I | Crab I, from its food [S2] |
-| Blacktip reef shark | Any M | High **S** [S1, F12] | Fish bait M |
-| Red bass | Any M | – | Any fish bait or lure M |
-| Spanish mackerel | Day M | Bigger tides **L** [G2] | Floated pilchard, trolled garfish, live herring **L** [G2, G8] |
-| Black jewfish | Night M | Slack water M | Squid, live bait M |
-| Red emperor | Any M | Small tides M | Squid, pilchard **L** [G5] |
-| Flowery cod | Sunrise and sunset **S** [S1] | – | Fish, squid M |
-| Bluespotted coral trout | Day I | – | As common trout I |
-| Cobia | Day M | – | Live bait M |
-| Maori wrasse | Day M | – | Crab, shellfish M |
-| Dogtooth tuna | Day M | Current on the wall M | Live fish, jigs M |
-| Queensland groper | Any **L** [G3] | – | Goes for hooked fish **L** [G3] |
-| Black marlin | Day M | – | Rigged and live baits, circle hooks in tournaments **S** [M1] |
+| Goldspot herring | Day; gone at night **S** [S2, R1] | None found | Bait jig or cast net **L** [G3] |
+| Pikey bream | Dusk and dawn more than midday **L** [R4] | Rising, the top, the first of the fall **L** [R4]; in the roots at high **S** [F5] | Prawns, strips, sardine **L** [R4] |
+| Moses snapper | None found: even | None found: even | Takes most baits **L** [R3] |
+| Barred javelin | Late day into evening **L** [G1] | High and the drain **L** [G1], or big rising tides **L** [R3]. They disagree | Strips, prawns **L** [G1, R3] |
+| Brassy trevally | None found: even | None found: even | Poppers, lures, baits **L** [R5] |
+| Bigeye trevally | Dusk and night **S** [S1, R1, R2] | In on the rise, out on the fall **S** [S1] | Live herring, lures I |
+| Goldlined rabbitfish | Day **S** [R6] | High on the flat **S**, excerpt [F11] | Eats algae **S** [S1]; most of its family take an animal bait **S** [R7] |
+| Thumbprint emperor | Day on the flat **S** [R8] | Rising I | Crabs, shells, worms, prawns, from its food I [R1] |
+| Spangled emperor | Even: no shared pattern **S**, excerpt [R10] | Rising I | Squid, pilchard **L** [G5] |
+| Common coral trout | Daylight; a weak peak from 7 to 11 in the morning **S** [F7] | None found for feeding | Pilchard, soft plastic, jig **L** [G5] |
+| Stripey snapper | Night **S**, five fish [R9] | None found: even | The reef's usual cut bait and squid **L** [G5]; none names this fish |
+| Mackerel tuna | Day, by sight I | None found | Small metal lures **L** [R11] |
+| Mangrove jack | Night **S** [S1, R2] | Roots at high **S** [F5] | Live herring, prawn lures, minnows **L** [G1] |
+| Golden snapper | Night, large fish **L** [R3] | Deep holes at low **L**, excerpt [G8] | Live squid, prawns, fresh fish **L** [R3, G2] |
+| Barramundi | Dawn and dusk **L** [R3]; night not sourced: even | Roots at high **S** [F5]; building tides **L** [G1] | Live herring, prawns, diving minnows **L** [G1, R3] |
+| Giant queenfish | None found: even | Early rise at the mouth **L** [G1] | Live herring, surface lures **L** [G1, R3, R5] |
+| Golden trevally | Day **S** [S1] | Rising I | Live bait at the wharf **L** [G3]; prawns, lures **L** [R3]; crab, excerpt |
+| Giant trevally | Nearer the surface at night **S** [F1]; dawn and dusk in Hawaii **S** [S1] | High on the flat **S** [F2]; gutters toward low **L** [R12] | Live fish, big surface lures **L** [G3, R3] |
+| School mackerel | None found: even | None found | Pilchard, metal lures, trolled plugs **L** [R13] |
+| Blue threadfin | None found: even | Neaps and quarter moons **L** [R4] | Prawns, herring, mullet **L** [R3, R4] |
+| Saddletail snapper | Night **S** [S1, R2] | Small tides **L** [G2] | Fresh fish, squid **L** [R3] |
+| Blackspot tuskfish | Day; still at night **S** [R26] | Rising I | Crab, prawn, squid **L**, excerpt [R27] |
+| Blacktip reef shark | Evening; least in early afternoon **S** [R15] | High **S** [S1, F12]; hunts most on the ebb **S** [R15] | Fish, from its food I [R1] |
+| Red bass | None found: even | None found | Fish, from its food I [R1] |
+| Spanish mackerel | Early morning **L** [R16]; also fished by night **S** [R16] | Bigger tides **L** [G2, R16] | Pilchard, garfish, live herring, chrome lures **L** [G2, G8, R3] |
+| Black jewfish | Night **L** [R17] | Round the turn; the slow rise best **L** [R3, R17] | Squid, pilchard, mullet, fish heads **L** [R17] |
+| Red emperor | Night **L** [R3] | Slack, small tides **L** [R18] | Squid, fresh fish, pilchard **L** [G5, R3] |
+| Flowery cod | Dusk **S** [R1]; sunrise too **S** [S1] | None found | Fish, crab, squid, from its food I [R1] |
+| Bluespotted coral trout | Day I, from the common trout | None found | Live reef fish, from its food I [R1] |
+| Cobia | Even: no difference in tagged fish **S** [R19] | None found | Trolled lures, garfish, bottom baits **L** [R3] |
+| Maori wrasse | Day; in caves at night **S** [R1] | None found | Crab, shells, from its food I [R1] |
+| Dogtooth tuna | Dawn and dusk, for surface lures **L** [R20] | Strong current on the wall **L** [R12, R20] | Live fish, jigs **L** [R20] |
+| Queensland groper | Any **L** [G3] | None found | Goes for hooked fish **L** [G3] |
+| Black marlin | Day, when it is fished for; near the surface at night **S** [R21] | None found | Rigged and live baits, circle hooks in tournaments **S** [M1] |
 
-**The honest gap.** Close to half of these cells rest on general knowledge, marked **M**. FishBase and the state's species pages, which would settle most of them, both refused. Step 4 cannot be finished without them.
+**What is left.** Step 4 sourced or dropped every cell that was marked **M**. "None found: even" means the record gives every phase, or every state of the tide, the same weight and says why. Cells marked I are guesses from diet or from a close relative, and each is disclosed in the record's `designNotes`. The guides' cells (**L**) are mostly about Cairns or central Queensland, not Cooktown.
 
 ### Fish: cut, with reasons
 
@@ -376,21 +376,16 @@ For each fish, with a mark on each claim. Months are in the calendar above.
 
 ### Other creatures
 
-7 proposed, within the 5 to 8.
+Six to take, all from the creek, the reef's edge or the wharf. Nothing is gathered from the reef flat (`docs/DECISIONS.md` entry 147), so the day octopus, trochus, giant clam and lollyfish left this list for the tide pools.
 
-| Creature | How | Where and when | The rule | Notes |
+| Creature | How | Where and when | The rule [L4, L5] | Notes |
 | --- | --- | --- | --- | --- |
-| Giant mud crab, *Scylla serrata* | Pot | Creek; best after rain | Males only, 15 cm, 7 | [L4, G5] |
-| Painted rock lobster, *Panulirus versicolor* | Hand, by night | Reef | 5, no females with eggs. Its closed season is north of 14°S only [L4] | Hides by day [S1]; G 20 |
-| Day octopus, *Octopus cyanea* | Hand or a small jig | The flat's pools | None found | Out mostly at dawn and dusk [S1], in its den otherwise, so the den is the find; G 66 |
-| Broadclub cuttlefish, *Sepia latimanus* | Jig | Reef edge | 50 squid and cuttlefish | By day; flashes bands of colour at its prey [S1]; G 72 |
-| Trochus, *Rochia nilotica* | Hand | Reef flat at low water | 8 to 12.5 cm | Grazes at night [S1]; the button-shell trade is real history |
-| Giant clam, *Tridacna gigas* | **Look only** | Flat, cay | Protected | G 224, every month. The release-only creature |
-| Lollyfish (a sea cucumber), *Holothuria atra* | Hand | Pools | 5 sea cucumbers [L4] | Stands water at 39 °C [S1]; G 47 |
-
-Reserves: spider conch (G 52), ornate rock lobster (G 11), blue swimmer crab, trumpet triton (no-take), blue sea star (G 194).
-
-**Before the flat becomes a larder.** In a yellow zone, gathering is by hand or with a simple hand tool, and crab pots are limited to four [L2]. More limits sit in another section that was not checked. Look at each creature again at step 4.
+| Giant mud crab, *Scylla serrata* | Pot | Creek; best in the wet [G5]; on low, rising water **S** [R23] | Males only, 15 cm, 7 | G 17. By night in two sources, at any hour in a third |
+| Blue swimmer crab, *Portunus armatus* | Pot | Sand by the river mouth | Males only, 11.5 cm, 20 | G 13. Hour, tide and month: none found |
+| Painted rock lobster, *Panulirus versicolor* | Hand, by night | Reef's edge | 5 in all, none with eggs or tar spots, none kept alive. Its closed season is north of 14°S only | Hides by day **S** [R1]; G 20. No weight set found |
+| Ornate rock lobster, *Panulirus ornatus* | Hand, by night | Reef's edge | As above, and 9 cm of shell or 11.5 cm of tail | G 11. Likes river mouths **S** [R1], but nobody should wade one at night here |
+| Broadclub cuttlefish, *Sepia latimanus* | Jig, by day | Reef's deep side | 50 squid and cuttlefish | Dark stripes pour down its arms as it hunts **S** [R25]; G 72. No weight set found |
+| Bigfin reef squid, *Sepioteuthis lessoniana* | Jig, by night | Wharf lights | 50 squid and cuttlefish | Shallow at night, deeper by day **S** [R1]; G 8 |
 
 ### Sightings
 
@@ -400,7 +395,7 @@ Reserves: spider conch (G 52), ornate rock lobster (G 11), blue swimmer crab, tr
 | --- | --- | --- |
 | Estuarine crocodile | Creek, by the wharf; every month (G 328) | Seen round the ramp, wharf and pontoon [G3, C8]. Handle soberly [C9] |
 | Dugong | River mouth, on the rise | Follows the tide to grass [S1]. Best numbers are farther north (excerpt) [C10] |
-| Reef manta ray | Edge, cay | G 14, mostly January. Cobia swim beneath |
+| Reef manta ray | Edge, cay | G 14, mostly January. Cobia swim beneath [R3] |
 | Potato cod | Closed cay | G 74, every month. No-take. The fish that comes to look at *you* |
 
 Coming back: the **green turtle** (already in the guide) and the **humpback** (from Alaska; July and August here).
@@ -413,13 +408,13 @@ Coming back: the **green turtle** (already in the guide) and the **humpback** (f
 | --- | --- | --- |
 | Fish | 25 to 35 | 34 new, 5 returning |
 | Rarity, scaled to 34 | 14 / 10 / 7 / 3 | 12 / 12 / 7 / 3 |
-| Night-biased | 4 | 5 sourced: bigeye trevally, mangrove jack, saddletail snapper, flowery cod, giant trevally |
-| Dawn or dusk-biased | 4 | 3 sourced: flowery cod, bigeye trevally, giant trevally. Grunter is lore. Coral trout is disputed: Wikipedia says dawn and dusk, the Lizard Island study found no clear effect [F7] |
+| Night-biased | 4 | 8 sourced: bigeye trevally, mangrove jack, saddletail snapper, stripey snapper, golden snapper, black jewfish, red emperor, blacktip shark |
+| Dawn or dusk-biased | 4 | 6 sourced: barramundi, flowery cod, dogtooth tuna, pikey bream, bigeye trevally, giant trevally |
 | Real month-to-month change | 6 | 8: barramundi, black jewfish, both mackerels, blue threadfin, red emperor, black marlin, coral trout |
-| Each method and zone | 3 kinds | Bait and lure are easy. By sight: golden trevally, tuskfish, giant trevally, blacktip shark, rabbitfish on the flat |
+| Each method and zone | 3 kinds | Bait and lure are easy. By sight: golden trevally, tuskfish, giant trevally, blacktip shark, rabbitfish on the flat. **Short: pots have two kinds and hand-gathering two**, since nothing is taken from the flat |
 | Release-only | 2 | 4: red bass, Maori wrasse, groper, and black marlin by choice |
 
-The dawn and dusk row is one short on sourced fish. Recommendation: accept the three and disclose, as Alaska did with its night fish.
+The dawn and dusk row, one short in the first draft, is now met. Pots and hands are the short ones. Recommendation: accept two of each and disclose it. A third pot crab or lobster would be there only to make up the number.
 
 ## Legendary (step 5)
 
@@ -427,11 +422,11 @@ The dawn and dusk row is one short on sourced fish. Recommendation: accept the t
 
 ### The real fish behind him
 
-- **Size.** To 170 cm and 80 kg [S1]. The rod record is 160 lb 7 oz, 72.8 kg, from Japan in 2006 (excerpt) [F19]. **Proposal: about 150 cm and 60 kg**, under the record and far over anything else on the reef. The weight for that length must be checked against FishBase.
+- **Size.** To 170 cm and 80 kg [S1]. The rod record is 160 lb 7 oz, 72.8 kg, from Japan in 2006 (excerpt) [F19]. **At 150 cm he weighs about 47 kg**, not the 60 first proposed: FishBase's set gives 46.9 kg, and 67.9 kg at its 170 cm maximum against 80 kg published. The kind's pool stops at 140 cm (38 kg), so 150 is 1.07 times it. The rule allows 1.1 times: 154 cm and 51 kg [R1].
 - **Age.** At least 25 years [F3]. He can have been there through the whole of the line fisher's quarrel with the zoning, which began on 1 July 2004: only just, and only if the game says "as long as anyone remembers". A fish from before the line would be near the oldest known.
 - **Staying home.** Off Townsville, 98.8% of detections were at the reef where each fish was caught, but fish were present on only about half of days, and three of ten made trips to other reefs, around a full moon in October [F1]. Studies elsewhere find both strong attachment and long trips, some out of protected areas to spawn (excerpts) [F4].
 - **Crossing the line.** Lizard Island's reef runs under the boundary, so a trevally living there would cross it in the ordinary way of things (I). Nobody has shown it.
-- **Being seen.** Trevally do come close to divers and boats in protected water (M). Look for a source at step 4.
+- **Being seen.** Giant trevally circle a tour boat at Michaelmas Cay, off Cairns, where they are fed every day **L** [R22]. That shows they come to people who feed them, no more.
 
 ### Spawn rule
 
@@ -442,7 +437,7 @@ Four conditions. Nothing depends on dawn, dusk or a month, so January is as good
 | Where | The reef on the line, the near side, up on the crest | [L1, F2] |
 | Tide | From the middle of the rise to the top of the high | Trevally go up at high tide **S** [F2] |
 | Moon | Full or new, the week of the big tides | Lore, plus trips near a full moon [F1] |
-| Bait | A big live fish, or a big surface lure | Eats fish **S** [S1]; the lure is M |
+| Bait | A big live fish, or a big surface lure | Eats fish **S** [S1]; strikes surface lures again and again **L** [R3] |
 
 - **Time of day:** leave it open, or best "by night" if the design needs a fifth. There were more detections at night, and nearer the surface [F1]. Night is long all year here.
 - **Tide is a new kind of condition.** It takes the place of the season. The "best, not only" rule should apply to it as it does to the others.
@@ -501,7 +496,7 @@ Research material and proposals, not decisions.
 
 ### Arrival
 
-**The wharf passes on paper.** With arrival gear and no boat, in January, leaving out everything closed:
+**The wharf has enough kinds, but the draft weights don't pass the rule yet.** With arrival gear and no boat, in January, leaving out everything closed, these are the kinds that should bite somewhere on the wharf:
 
 | Phase | Kinds that should bite |
 | --- | --- |
@@ -510,7 +505,15 @@ Research material and proposals, not decisions.
 | Night | Bigeye trevally, Moses snapper, mangrove jack, grunter, pikey bream |
 
 - **Herring leave at night** [S2], so the night pool must stand without them. It does, with five.
-- The rule is four or more kinds over 5% each and none over 35%, in every phase. The simulator must show it at step 8.
+- The rule is four or more kinds over 5% each and none over 35%, in every phase and in **each part of the wharf**. The draft weights were put through the game's own `candidatePool`, on Alaska's arrival gear, in January, without water events:
+
+| Bait | Under the piles | Pontoon edge | Channel |
+| --- | --- | --- | --- |
+| Herring | 4 kinds, top 29% to 31%, but 45% by day | 4 kinds, top 28% to 29%, but 37% by day | 3 or 4 kinds, top 40% to 49% |
+| Shrimp | 3 or 4 kinds, top 39% to 45% | 3 kinds, top 37% to 46% | 3 or 4 kinds, top 41% to 50% |
+| Squid | 3 kinds, top 35% to 50% | 3 kinds, top 35% to 50% | 2 kinds, top 52% to 58% |
+
+- So herring is the bait to arrive with. Even then the day and the channel need work at step 8: Moses snapper leads by day and barred javelin leads the channel. Herring themselves come to a jig or a net and don't count here.
 - **Gear.** Alaska's gear is enough. Nothing at the wharf that must be landed is beyond it, except the groper, who isn't meant to be.
 
 ### Named fish
@@ -630,7 +633,13 @@ Read or excerpted: an academic article built on interviews with Guugu Yimithirr 
 
 ## Occurrence pass (step 4)
 
-Not started. It needs FishBase, or another source of lengths and weights, before it can be finished. The brief for this dossier leaves records out.
+Done on 29 December 2026. The drafts are in [records/](records/), laid out as they will be in `content/`: 34 fish, six creatures to take and four animals only seen, with occurrences for the six spots, the five returning fish among them, and two rumours for each of the ten rare and epic fish. [occurrence-pass.md](occurrence-pass.md) has the findings, the sizes and weights, the months and the pages to save.
+
+- **Every M is sourced or dropped.** Where nothing was found the weight is even, and the record says so.
+- **Tide is in words.** Each record's `designNotes` has a line that begins "Tide:", for whoever writes the tide condition.
+- **What stays a guess**, disclosed in the records: the rising tide for the tuskfish, emperors and golden trevally; the bluespotted trout's daylight; night set low for the mackerel tuna and dogtooth; hook baits taken from diet for the red bass, blacktip shark, flowery cod, bluespotted trout, Maori wrasse and thumbprint emperor; the herring at the wharf in January; which jewfish the wharf's jewfish is; the squid coming to the wharf lights; and which part of each spot a fish keeps to.
+- **Looks to check against a photograph before the art prompts:** most of the "mistaken for" comparisons, and a few general words on tails and body shape, come from general knowledge. So do the torchlit eyes of the ornate lobster, whose shell the sources colour differently.
+- **The crocodile has no outline in the game.** Its record says `otter`, as a stand-in.
 
 ## Review (step 7)
 
@@ -658,9 +667,28 @@ Second pass done on 22 December 2026, against the saved text of each source: eve
 | Whose country Lizard Island is | Dingaal [P11] | Part of Guugu Yimidhirr lands [P12] | Dingaal, and ask |
 | How bad sharks are | A plague [G2] | Lowest loss in the Far North [F15] | Real, not constant |
 
+**The records, checked a second time on 29 December 2026.** All ten rare and epic fish, twelve of the other 24, and all ten creatures and sightings were read again beside the saved pages. The month weights were compared with the calendar itself: all agree but five that were changed on purpose (barramundi by law, Spanish mackerel and barracuda at the wharf, black marlin, blue threadfin).
+
+| What disagreed | What was done |
+| --- | --- |
+| The draft called an old red emperor deeper-bodied than a saddletail. FishBase's figures say the reverse | Tell them apart by the soft dorsal rays: 15 or 16, against 12 to 14 |
+| Black marlin's bill: "not very long" (FishBase), nearly as long as the head (Fishes of Australia) | The second, with a note |
+| Mud crab: out at night (two sources), or at any hour (18 tagged crabs in a cooler southern estuary) | Night a little higher, disclosed |
+| Barred javelin: the high and the drain, or big rising tides | High water best, both disclosed |
+| Maori wrasse's age: 32 years, or up to 30 | "About 30" |
+| Red bass: oldest 55 years, or 79 | 79, from ear bones read in Western Australia |
+| Cobia's 200 cm: total length, or to the fork | Total length; it makes little difference to the pool |
+| Coral trout: Fishes of Australia says male to female, against its own term for the opposite | Female first, as FishBase says |
+| Reef manta: 450 cm across, or about 550, both on one FishBase page | 450 |
+| Dugong's deepest dive: 20.5 m, or feeding at 37 m | The fact was dropped |
+| Ornate lobster's shell: blue-green, or yellow with blue-green spines | Both in the notes; look at a photograph |
+| Cooktown's guide says "jewfish", and the dossier had read it as black jewfish [G4] | Marked as likely, not proved |
+| Queenfish at the wharf was credited to that guide; it was the family's report [G3] | Corrected. The same report adds barracuda at the wharf |
+| The dossier listed four kinds under the reef fish closure. The law's own list covers ten that may be kept | Corrected in "Law and conservation" and in the records |
+
 **Rechecked and unchanged:** the zones and their coordinates, read again and seen on the map; the closed strips; the closure dates; size and catch limits; no-take species; the wharf rule; the tide table; the trevally study's figures; the record rules; the zoning money.
 
-**Fish rechecked:** goldspot herring, Moses snapper, bigeye trevally, golden trevally, thumbprint emperor, mangrove jack, barramundi, school mackerel, blue threadfin, saddletail snapper, red emperor, flowery cod, cobia, Queensland groper. The other 20 wait for step 4, as does every cell marked **M**.
+**Fish rechecked on 22 December:** goldspot herring, Moses snapper, bigeye trevally, golden trevally, thumbprint emperor, mangrove jack, barramundi, school mackerel, blue threadfin, saddletail snapper, red emperor, flowery cod, cobia, Queensland groper. On 29 December, the rare and epic fish and these: goldspot herring, bigeye trevally, coral trout, mackerel tuna, mangrove jack, barramundi, giant trevally, blue threadfin, saddletail snapper, tuskfish, blacktip shark, red bass. Checked once only: pikey bream, barred javelin, brassy trevally, rabbitfish, spangled emperor, stripey snapper, golden snapper, giant queenfish.
 
 ## Simulator and rarity targets (step 8)
 
@@ -673,7 +701,7 @@ Rules in force on 22 December 2026. **None of the recreational rules here change
 | Rule | What it means in the game |
 | --- | --- |
 | **Barramundi**, east coast: closed 1 November to 31 January. 58 to 120 cm, limit 5 [L4]. Not to be targeted for release in the closure (excerpt) [L14] | Reg may not be fished for in those months. Over 120 cm she goes back in any month |
-| **Reef fish**: closed 8–12 October and 6–10 November 2026; 26–30 October and 25–29 November 2027; 15–19 October and 13–17 November 2028; 5–9 October and 3–7 November 2029 [L4] | Ten days a year. The dates move, so store them as data. Trevally are not on the reef fish list, so **the Boundary Rider is never closed**; confirm at step 4 |
+| **Reef fish**: closed 8–12 October and 6–10 November 2026; 26–30 October and 25–29 November 2027; 15–19 October and 13–17 November 2028; 5–9 October and 3–7 November 2029; published as far as 2033 [L4]. The list [L15] takes in every emperor, coral trout, tuskfish and cod here, and every snapper but the mangrove jack and golden snapper. The waters are all tidal waters out from the shore, so the **wharf and creek count too** | Ten days a year, for ten of our kinds that may otherwise be kept: thumbprint and spangled emperor, both coral trout, stripey, Moses and saddletail snapper, red emperor, tuskfish, flowery cod. The dates move, so store them as data. No trevally is on the list, so **the Boundary Rider is never closed** |
 | **Spanish mackerel**, north of 22°S: closed 8–29 October and 6–27 November 2026; 26 October–16 November and 25 November–16 December 2027; 15 October–5 November and 13 November–4 December 2028; 5–26 October and 3–24 November 2029. 75 cm, limit 1 [L4] | The wharf's mackerel run ends in a closure |
 | **Black jewfish**: closed 1 November to 31 January. 75 cm, limit 2 [L4] | New in 2026, so older guides miss it [L9]. Same months as barramundi |
 | **Rock lobster**: limit 5, none with eggs. The closure from 1 November to 31 December applies only north of 14°S [L4] | Open here all year. Lizard Island is at 14.7°S |
@@ -704,8 +732,8 @@ Each with a recommendation. The first six are calls for Andy, all answered on 25
 7. **The rival's record.** *Recommend:* keep "his deckhand touched the rod" as the heart of it, and date the end of killing as "twenty years ago".
 8. **What the game discloses.** *Recommend one entry:* the Boundary Rider crossing the line; the cay made of two places; selling fish; a buying pub; the outer edge drawn outside the closed strips; tuskfish on the tide; bait at the creek mouth on the fall.
 9. **Reg in a closed month, and closures by date.** Much of this exists. A month weight of nought already stops a kind for a whole month, which covers barramundi and black jewfish, and `keepMaxCm` already sends an oversize fish back. Two things don't. A named fish out of season is only made rarer (`offSeasonMult`, which can't be nought), so Reg could still bite in December. And nothing closes a kind on dates that change by year, as the reef fish and mackerel closures do. *Recommend:* one closed-season record, by species and date, that also holds for a named fish of that kind, landed with tests before content uses it. This is for the session that owns `src/`.
-10. **Closures that move.** *Recommend:* store the published dates to 2029 as data, and work out later years from the new moon.
-11. **Dawn and dusk fish.** Three sourced of four. *Recommend:* accept and disclose.
+10. **Closures that move.** *Recommend:* store the published dates as data (reef fish to 2033, mackerel to 2029), and work out later years from the new moon.
+11. **Dawn and dusk fish.** Settled at step 4: six are sourced.
 12. **Dugong or godwit.** *Recommend:* the godwit, for Alaska's sake, if only four sightings are allowed.
 13. **Plan wording to fix** (for whoever holds `docs/`): 2006 becomes 2005; "64,000 females in a season" becomes "about 64,000 waiting in the water at once"; "sardines" becomes "herring"; the risks "the line itself" and "rules are moving" can close; the calendar needs the mackerel and jewfish closures and the closed strips.
 
@@ -717,7 +745,8 @@ Each refused to be read here. Open it, then save it as a PDF into the notes fold
 | --- | --- |
 | [National Museum, "48 days"](https://www.nma.gov.au/__data/assets/pdf_file/0003/732810/48-days.pdf) and [Turtle trouble](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble) | 1770 in Guugu Yimithirr voices. The source the story should rest on |
 | A January or February Cooktown fishing column: [Cairns Post, 11 January 2019](https://www.pressreader.com/australia/the-cairns-post/20190111/282093457883223), or Fishing Monthly's January 2023 issue | Whether the wharf in January is as good as it looks |
-| [FishBase](https://www.fishbase.org), the species page for each of the 34 fish | Lengths and weights. **Step 4 can't finish without these.** They could wait until then |
+| Eight Northern Territory fish pages, under `https://nt.gov.au/marine/recreational-fishing/fish-species/`: black jewfish, golden snapper, blue threadfin, giant queenfish, pikey bream, stripey snapper, blackspot tuskfish, Spanish mackerel | Time of day and bait for the fish still thinnest here. FishBase is no longer needed: its mirror could be read |
+| [Ornate rock lobster](https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster), New South Wales | The colour of its shell, for the art prompt |
 | [Three Islands](https://parks.qld.gov.au/parks/three-islands/about) and [Lizard Island culture](https://parks.qld.gov.au/parks/lizard-island/about/culture), Queensland Parks | Landing rules at the real cay, and whose country both are |
 | The [sea country agreement map](https://elibrary.gbrmpa.gov.au/jspui/bitstream/11017/3920/1/gbrmpa-Yuku-Baja-Muliku-TUMRA-Region-Map-A3-Schedule-1.pdf) for Yuku Baja Muliku | Whether Egret Reef is inside it |
 | The [Federal Court ruling](https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2025/2025fca1282), [2025] FCA 1282 | Whether the town, islands and sea are in it |
@@ -729,8 +758,8 @@ Each refused to be read here. Open it, then save it as a PDF into the notes fold
 
 - Save the pages above.
 - Find a reader from the community before the story brief.
-- **Step 4:** species and occurrence records, with every **M** cell sourced or dropped.
-- **Step 6:** two rumours for each rare and epic fish.
-- **Step 8:** the simulator, starting with the wharf in January, in each phase.
+- **When the region has places:** move `records/` into `content/`, change the stand-in place and zone names, and delete the drafts and their test.
+- **A closed season by dates**, for the reef fish and the mackerel (open question 9). The month weights leave those months open.
+- **Step 8:** the simulator, starting with the wharf in January, in each phase. The draft weights don't pass the arrival rule yet: see "Arrival".
 - Not proven for January: herring at the wharf, and the wharf after dark.
 - Still thin: what fish do on the falling tide; fish feeding at the coral spawning; crews' pay in the line fishery; pub life; hand-gathering rules in a yellow zone.

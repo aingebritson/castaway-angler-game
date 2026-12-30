@@ -1,0 +1,870 @@
+[
+  {
+    "speciesId": "acanthopagrus-pacificus",
+    "locationId": "river-and-creek",
+    "zones": [
+      "mangrove-edge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 0.9,
+      "dusk": 1.3,
+      "night": 1
+    },
+    "monthMod": [
+      0.9,
+      0.6,
+      0.6,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.6,
+      "cutfish": 1.2,
+      "squid": 1,
+      "worm": 0.9,
+      "livefish": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Boyne Tannum HookUp (2023): Bream",
+        "url": "https://boynetannumhookup.com.au/2023/bream",
+        "accessed": "2026-12-29",
+        "supports": "rising tide, its top and the first of the fall; into the roots at high; roams at dusk and dawn, deeper at midday; prawns, sardine, mullet, strips"
+      },
+      {
+        "title": "Robertson and Duke (1990): Mangrove fish communities in tropical Queensland",
+        "url": "https://portfolio.jcu.edu.au/publications/JCU158933",
+        "accessed": "2026-12-22",
+        "supports": "estuary fish in small creeks at low water, in the flooded mangroves at high (abstract)"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.6); bream"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Acanthopagrus pacificus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Acanthopagrus+pacificus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "9 records between Bloomfield and north of Lizard Island. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: at high water it is in among the flooded mangrove roots; it feeds on the rise, over the top of the tide and at the start of the fall. Hours: more on the move at dusk and dawn, deeper in the heat of the day; the source is about bream in central Queensland."
+  },
+  {
+    "speciesId": "lutjanus-russellii",
+    "locationId": "river-and-creek",
+    "zones": [
+      "mangrove-edge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "cutfish": 1.3,
+      "squid": 1.2,
+      "livefish": 1,
+      "jig": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Moses perch",
+        "url": "https://www.fishingcairns.com.au/target-species/moses-perch/",
+        "accessed": "2026-12-29",
+        "supports": "takes quite large baits; from any structure in the tidal rivers, and on the reefs"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus russellii",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+russellii&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "142 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in September. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found; treat every state as even. Hours: No source was found for a time of day, so every phase is even. Months: recorded in all twelve. Young fish. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "pomadasys-kaakan",
+    "locationId": "river-and-creek",
+    "zones": [
+      "river-mouth",
+      "deep-bend"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 0.8,
+      "dusk": 1.4,
+      "night": 1.1
+    },
+    "monthMod": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.5,
+      "cutfish": 1.4,
+      "livefish": 0.8,
+      "squid": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 15 August 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-weekly-fishing-report-august-15th",
+        "accessed": "2026-12-22",
+        "supports": "late-day highs, and the flats as they drain; strips of garfish or mullet"
+      },
+      {
+        "title": "Fishing Cairns: Grunter",
+        "url": "https://www.fishingcairns.com.au/target-species/grunter/",
+        "accessed": "2026-12-29",
+        "supports": "big rising tides over the mud flats; prawns, sardines, herring, strips"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); grunter"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Pomadasys kaakan",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pomadasys+kaakan&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "3 records between Bloomfield and north of Lizard Island. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: sources disagree. One Cairns shop's report favours the late-day high and then the flats as they drain; a Cairns guide favours big rising tides over the mud flats. Take high water as best, with the hour either side good. Hours: late afternoon into evening."
+  },
+  {
+    "speciesId": "lutjanus-argentimaculatus",
+    "locationId": "river-and-creek",
+    "zones": [
+      "mangrove-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 0.5,
+      "dusk": 1.4,
+      "night": 1.6
+    },
+    "monthMod": [
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.6,
+      "shrimp": 1.4,
+      "plug": 1.4,
+      "cutfish": 1.1,
+      "jig": 1.1,
+      "popper": 0.9
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Fishes of Australia: Lutjanus argentimaculatus",
+        "url": "https://fishesofaustralia.net.au/home/species/548",
+        "accessed": "2026-12-29",
+        "supports": "feeds mainly at night"
+      },
+      {
+        "title": "Robertson and Duke (1990): Mangrove fish communities in tropical Queensland",
+        "url": "https://portfolio.jcu.edu.au/publications/JCU158933",
+        "accessed": "2026-12-22",
+        "supports": "estuary fish in the flooded mangroves at high water, in small creeks and holes at low (abstract)"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 15 August 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-weekly-fishing-report-august-15th",
+        "accessed": "2026-12-22",
+        "supports": "live herring, prawn lures and minnows"
+      },
+      {
+        "title": "Honda and others (2016): Fish movements between seagrass, mangrove and reef, Aquatic Biology 24:163-174",
+        "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/61151/b024p163_20160425.pdf",
+        "accessed": "2026-12-29",
+        "supports": "visited seagrass only at night"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); mangrove jack"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus argentimaculatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+argentimaculatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "93 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in September. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: in the flooded roots at high water, dropping back to holes and snags as it falls; the last of the fall, when they are out of the roots, is a fair guess at the best of it. Hours: feeds mainly at night."
+  },
+  {
+    "speciesId": "lutjanus-johnii",
+    "locationId": "river-and-creek",
+    "zones": [
+      "deep-bend"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 0.7,
+      "dusk": 1.3,
+      "night": 1.5
+    },
+    "monthMod": [
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.9,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "squid": 1.6,
+      "shrimp": 1.5,
+      "livefish": 1.3,
+      "cutfish": 1.1,
+      "jig": 0.6
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Fingermark",
+        "url": "https://www.fishingcairns.com.au/target-species/fingermark/",
+        "accessed": "2026-12-29",
+        "supports": "large fish at night on live squid; deep holes and snags; fresh fish or large prawns; now and then a lure"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 26 September 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-fishing-report-september-26th",
+        "accessed": "2026-12-22",
+        "supports": "live prawns"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); fingermark"
+      }
+    ],
+    "designNotes": "Tide: sits in the deep hole at low water and on the first of the flood; from excerpts of local columns. Hours: large fish are caught at night on live squid; the bias for small ones is assumed to be the same. No map records in the box; every local guide names it."
+  },
+  {
+    "speciesId": "lates-calcarifer",
+    "locationId": "river-and-creek",
+    "zones": [
+      "mangrove-edge",
+      "river-mouth"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.5,
+      "day": 0.7,
+      "dusk": 1.6,
+      "night": 1
+    },
+    "monthMod": [
+      0,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      0,
+      0
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.7,
+      "plug": 1.5,
+      "shrimp": 1.4,
+      "jig": 1,
+      "popper": 1.1
+    },
+    "keepMaxCm": 120,
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Barramundi",
+        "url": "https://www.fishingcairns.com.au/target-species/barramundi/",
+        "accessed": "2026-12-29",
+        "supports": "dawn and dusk; warm months; live prawns and mullet; lures round structure"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 15 August 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-weekly-fishing-report-august-15th",
+        "accessed": "2026-12-22",
+        "supports": "building tides; live herring, soft prawns, diving minnows"
+      },
+      {
+        "title": "Robertson and Duke (1990): Mangrove fish communities in tropical Queensland",
+        "url": "https://portfolio.jcu.edu.au/publications/JCU158933",
+        "accessed": "2026-12-22",
+        "supports": "estuary fish in the flooded mangroves at high water (abstract)"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "closed 1 November to 31 January; 58 to 120 cm"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); barramundi"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lates calcarifer",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lates+calcarifer&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "18 records between Bloomfield and north of Lizard Island, in 6 of 12 months, most in July. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: in the flooded roots at high water, and out at the creek mouths as it falls; better as the tides build toward the springs. No tracking study of barramundi against the tide was found. Hours: dawn and dusk; no source for the night, left even. Months: nought in November, December and January, when the law closes the season. Over 120 cm goes back in any month; the 58 cm minimum is in the species note."
+  },
+  {
+    "speciesId": "scomberoides-commersonnianus",
+    "locationId": "river-and-creek",
+    "zones": [
+      "river-mouth"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.4,
+      0.4,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "popper": 1.7,
+      "livefish": 1.6,
+      "spoon": 1.5,
+      "plug": 1.4,
+      "feather": 1,
+      "jig": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Queenfish",
+        "url": "https://www.fishingcairns.com.au/target-species/queenfish/",
+        "accessed": "2026-12-29",
+        "supports": "surface poppers, trolled minnows and slices, live sardines in the current; gutters and mangrove channels in the cooler months"
+      },
+      {
+        "title": "Recfishwest: Queenfish",
+        "url": "https://recfishwest.org.au/?p=19664",
+        "accessed": "2026-12-29",
+        "supports": "poppers and stickbaits"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 15 August 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-weekly-fishing-report-august-15th",
+        "accessed": "2026-12-22",
+        "supports": "early rise at the river mouth"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 26 September 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-fishing-report-september-26th",
+        "accessed": "2026-12-22",
+        "supports": "small tides with clean water"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); queenfish"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Scomberoides commersonnianus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Scomberoides+commersonnianus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "4 records between Bloomfield and north of Lizard Island. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: the early rise at the river mouth; also the small tides, when the water is clean. Hours: No source was found for a time of day, so every phase is even."
+  },
+  {
+    "speciesId": "eleutheronema-tetradactylum",
+    "locationId": "river-and-creek",
+    "zones": [
+      "deep-bend",
+      "river-mouth"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.8,
+      0.5,
+      0.5,
+      0.8,
+      1,
+      1.3,
+      1.4,
+      1.5,
+      1.4,
+      1.2,
+      0.9,
+      0.8
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.6,
+      "livefish": 1.3,
+      "cutfish": 1.2,
+      "jig": 0.9,
+      "feather": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Boyne Tannum HookUp: Blue salmon",
+        "url": "https://boynetannumhookup.com.au/?p=6756",
+        "accessed": "2026-12-29",
+        "supports": "neaps and quarter moons, not too much run; dislikes clear flushed water; small prawns, herring, mullet; central Queensland"
+      },
+      {
+        "title": "Fishing Cairns: Salmon (threadfins)",
+        "url": "https://www.fishingcairns.com.au/target-species/salmon/",
+        "accessed": "2026-12-29",
+        "supports": "calm days, dirty water is no matter; herring, sardine, peeled prawns, strips, on the bottom of deep holes"
+      },
+      {
+        "title": "FishBase: Eleutheronema tetradactylum",
+        "url": "https://www.fishbase.se/summary/Eleutheronema-tetradactylum.html",
+        "accessed": "2026-12-29",
+        "supports": "adults ascend rivers in winter"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.5); 'salmon': best August to October, average April to July and November to January. Blended with the winter run"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Eleutheronema tetradactylum",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Eleutheronema+tetradactylum&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "3 records between Bloomfield and north of Lizard Island. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: small tides and quarter moons, when the current is gentle; falling-tide gutters come from excerpts only. Hours: No source was found for a time of day, so every phase is even."
+  },
+  {
+    "speciesId": "sphyraena-barracuda",
+    "locationId": "river-and-creek",
+    "zones": [
+      "river-mouth"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 1,
+      "dusk": 1.4,
+      "night": 0.3
+    },
+    "monthMod": [
+      1.4,
+      1.4,
+      1.2,
+      0.8,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.8,
+      1,
+      1.2,
+      1.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "plug": 1.6,
+      "spoon": 1.5,
+      "feather": 1
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Barracuda",
+        "url": "https://www.fishingcairns.com.au/target-species/barracuda/",
+        "accessed": "2026-12-29",
+        "supports": "small ones common in rivers and estuaries, most in summer"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Sphyraena barracuda",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Sphyraena+barracuda&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "27 records between Bloomfield and north of Lizard Island, in 9 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Returning fish: small ones, mostly in summer. Tide: none found."
+  },
+  {
+    "speciesId": "scylla-serrata",
+    "locationId": "river-and-creek",
+    "zones": [
+      "crab-pots"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 0.9,
+      "dusk": 1,
+      "night": 1.2
+    },
+    "monthMod": [
+      1.6,
+      1.6,
+      1.6,
+      1.4,
+      0.7,
+      0.5,
+      0.5,
+      0.5,
+      0.9,
+      1,
+      1.1,
+      1.5
+    ],
+    "methods": [
+      "trap"
+    ],
+    "affinity": {
+      "trap": 1.6,
+      "cutfish": 1.5,
+      "salmonhead": 0.8,
+      "herring": 1.2
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Crabs ride the tide: foraging of giant mud crab (2023), Movement Ecology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10108527",
+        "accessed": "2026-12-29",
+        "supports": "forages on low, incoming tides; hour of day made no difference; 18 crabs, a temperate estuary (abstract)"
+      },
+      {
+        "title": "WA Fisheries: Green mud crab fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-green-mud-crab/",
+        "accessed": "2026-12-29",
+        "supports": "comes out of its burrow at night to forage"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "mud crabs best after the first rains"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 26 September 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-fishing-report-september-26th",
+        "accessed": "2026-12-22",
+        "supports": "run on big tides"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "males only, 15 cm, 7"
+      },
+      {
+        "title": "Commonwealth of Australia: Great Barrier Reef Marine Park Regulations 2019",
+        "url": "https://www.legislation.gov.au/F2019L00166/asmade/2019-02-22/text/original/pdf",
+        "accessed": "2026-12-22",
+        "supports": "no more than four crab pots each"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Scylla serrata",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Scylla+serrata&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "17 records between Bloomfield and north of Lizard Island, in 6 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: walks and feeds on low, rising water, and lies still as high water falls; big tides are better. Hours: sources disagree. Two say it forages at night; tagged crabs in a cooler southern estuary showed no effect of the hour. The night is set a little higher. Months: best in the wet; few caught May to August, from a Moreton Bay excerpt. Females go back: the engine has no sex, so the pot's catch stands for the males."
+  },
+  {
+    "speciesId": "portunus-armatus",
+    "locationId": "river-and-creek",
+    "zones": [
+      "crab-pots"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "trap"
+    ],
+    "affinity": {
+      "trap": 1.5,
+      "cutfish": 1.5,
+      "squid": 1.1,
+      "herring": 1.2
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "WA Fisheries: Blue swimmer crab fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blue-swimmer-crab/",
+        "accessed": "2026-12-29",
+        "supports": "sand to 50 m, inshore and in estuaries; hunter and scavenger"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "males only, 11.5 cm, 20"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Portunus armatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Portunus+armatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "13 records between Bloomfield and north of Lizard Island, in 5 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Pots set on the sand of the river mouth rather than up the creek; if the crab ground is split in two, this one goes on the sand. Tide: none found. Hours and months: none found, all even."
+  },
+  {
+    "speciesId": "crocodylus-porosus",
+    "locationId": "river-and-creek",
+    "zones": [
+      "river-mouth",
+      "mangrove-edge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 1,
+      "dusk": 1.2,
+      "night": 0.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1.1,
+      1.3,
+      1.3,
+      1.3,
+      1.1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Crocodylus porosus",
+        "url": "https://www.sealifebase.se/summary/Crocodylus-porosus.html",
+        "accessed": "2026-12-29",
+        "supports": "basks on open mud banks in cooler months, in mangrove shade in warmer; hunts day and night"
+      },
+      {
+        "title": "What's Up Downunder (2025): Family fishing at Cooktown",
+        "url": "https://whatsupdownunder.com.au/plan/holiday-park-travel/family-fishing-cooktown/",
+        "accessed": "2026-12-22",
+        "supports": "crocodiles seen regularly round the Cooktown ramps, wharf and pontoon"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Crocodylus porosus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Crocodylus+porosus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "328 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in July. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Seen, never a taker and never a joke. Tide: on the banks at low water; that is reasoning, not a source."
+  },
+  {
+    "speciesId": "dugong-dugon",
+    "locationId": "river-and-creek",
+    "zones": [
+      "river-mouth"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Wikipedia: Dugong",
+        "url": "https://en.wikipedia.org/wiki/Dugong",
+        "accessed": "2026-12-29",
+        "supports": "moves with the tide to reach shallow seagrass"
+      },
+      {
+        "title": "SeaLifeBase: Dugong dugon",
+        "url": "https://www.sealifebase.se/summary/Dugong-dugon.html",
+        "accessed": "2026-12-29",
+        "supports": "inshore seagrass, groups of up to 6"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Dugong dugon",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Dugong+dugon&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "862 records between Bloomfield and north of Lizard Island, in 7 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: comes in on the rise to graze shallow grass, and leaves on the fall. Months: even; most map records are one November survey, farther north. The dossier would sooner have the bar-tailed godwit here."
+  }
+]
