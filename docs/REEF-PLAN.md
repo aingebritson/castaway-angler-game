@@ -1,6 +1,6 @@
 # Castaway Angler: plan for region 4, the Great Barrier Reef
 
-22 December 2026, updated 25 December 2026 · a draft for Andy
+22 December 2026, updated 30 December 2026 · a draft for Andy
 
 Nothing here is built into the game. Andy agreed all six calls in section 3 on 22 December 2026, and added a fifth person, the rival in 3.5 (decisions entry 142). On 25 December Andy played the trial, said yes to the tides, and settled the calls the research raised (entry 144). This plan is corrected to match the research dossier (`research/great-barrier-reef/dossier.md`). Where the two differ on a fact, the dossier is right. Tide pooling, in section 4, goes ahead unless playing it on the phone changes Andy's mind.
 
@@ -9,7 +9,9 @@ Nothing here is built into the game. Andy agreed all six calls in section 3 on 2
 - **The reef is the next region** (decisions entry 140). Entry 112 saved real tides for it.
 - **Alaska owes a reason to go on.** While it was the newest region it could leave that open. The region test will ask for one as soon as the reef exists.
 - **Alaska ends on a clean page.** The raft man's list is finished, all four lines. The castaway heads a new page the way he headed his: "A list of my own." Nothing is on it yet. The reef writes the first line.
-- **You haven't played Alaska yet.** What you find there about first meetings and pacing should reach the reef's writing. Section 5 holds the writing until then.
+- **You have played enough of Alaska to start** (29 December 2026). What it taught so far: a gate that isn't explained reads as a bug (the lake, the nearshore), and an errand tied to a few days of the year can cost a player a year (Rodel's June, Marlys's July). No reef errand may do that.
+- **The story brief is agreed,** all ten calls, on 30 December 2026: `research/great-barrier-reef/story.md`. The voice sheets are drafted beside it, in `people.md`.
+- **The reef ends the raft man's story,** and the castaway's own list moves the game after it. That raised three more calls, agreed the same day. What comes after the reef, and how to keep it light, is in `docs/SECOND-STORY.md`.
 
 ## 2. What the reef must have
 
@@ -65,7 +67,7 @@ The other candidates were the offshore big game as the lead, which is only good 
 
 ### 3.3 The theme, and the first line of the castaway's own list
 
-**The theme: what isn't yours to take without asking.** It was "what you leave alone" until the research. Turtles are lawful food for people there, so the ranger can look after them and come from people who eat them, and see no contradiction. The green line, the fish that must go back, the closed seasons and 1770 all argue it. The people disagree about it, and none of them is a fool.
+**The theme: what isn't yours to take without asking.** (Since 30 December 2026 it belongs to the ranger's thread and the raft man's. The rest of the town is there to be enjoyed.) It was "what you leave alone" until the research. Turtles are lawful food for people there, so the ranger can look after them and come from people who eat them, and see no contradiction. The green line, the fish that must go back, the closed seasons and 1770 all argue it. The people disagree about it, and none of them is a fool.
 
 **Recommended first line: the turtles.** The green turtle was one of the animals you could see on the island and never catch. The raft man went to sea to take turtles, and the story has never said what he thought about it. After the Hatch Cover, a letter from Tobias tells the castaway something his father once said. It leads to the largest green turtle rookery in the world, at the top of this reef: about 64,000 were counted waiting in the water off it at one time in December 2019, and the island is closed to the public.
 
@@ -238,13 +240,32 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 | 3 | Tides in the engine, tried on one rough place ✔︎ | **Play with it.** Yes, 25 December 2026 |
 | 3b | Tide pooling, one more round on the same page ✔︎ | **Play it on the phone** |
 | 3c | Source the pool animals ✔︎ | The two calls it raised, both settled (entry 147) |
-| 4 | Story brief and voice sheets, **after you have played some of Alaska** | **Review and change** |
-| 5 | Fishing design | Skim |
-| 6 | The rest of the engine | None |
-| 7 | Build and write, with Alaska's new ending | None |
-| 8 | Independent writing review | **Read the key scenes** |
-| 9 | Art prompts | **Make the art** |
-| 10 | Playtest | **Play** |
+| 4a | Story brief: agreed 30 December 2026 ✔︎ | **Settle its calls** |
+| 4b | Voice sheets: drafted 30 December 2026 | **Review and change** |
+| 4c | Species records: 34 fish, 6 creatures to take, 4 only seen. Drafted 29 December 2026 on `claude/stoic-gauss-b681ac`, not merged | None |
+| 5 | Fishing design, from the brief and the records | Skim |
+| 6 | The rest of the engine. Four parts are built, 29 December 2026, on `claude/gallant-mccarthy-00111c`, not merged | None |
+| 7 | Art prompts for the animals, as soon as 4c is done | **Start on the art** |
+| 8 | Build and write, with Alaska's new ending | None |
+| 9 | Independent writing review | **Read the key scenes** |
+| 10 | Art prompts for the scenes, the map and the portraits | **Make the art** |
+| 11 | Playtest | **Play** |
+
+**What changed on 29 December.** The animals' art moved up. Their prompts need only the species records, and the art is the longest job on your side, so it can run alongside the writing instead of after it. The 24 pool animals still wait until you have played the pools.
+
+**Built, and waiting to be merged:** a tide condition for content, the green line, a place with no fishing, and closed seasons by species and date.
+
+**For step 5, now that both exist.** The records and the engine were made side by side, so three things have to be joined up:
+
+- **Closed months.** The records give barramundi and black jewfish a weight of nought from November to January. In the engine a closed fish still swims by and turns from the bait, but one with no weight isn't there at all. Give those months a real weight and let the closed season do the closing, or nobody will see a barramundi at the wharf all summer.
+- **Tides.** The records say what each fish does with the tide in words. The engine now has a field for it, `tideMod`.
+- **The wharf in January** has enough kinds, but the draft weights let one fish take too big a share. Tune it with the simulator.
+
+**No errand may ask for a barramundi alone.** Its closed season is three months, and the validator allows a closure to add at most 31 days to a wait. Reg is a named fish and not an errand, so she is fine.
+
+**Still to build:** the blackboard, the castaway's own list, the pools, the moon as a best rather than a must for the Boundary Rider, and the new errand goals at the end of the voice sheets.
+
+**One small fix that can go any time:** the raft man's list says "More lines below, in pencil, too faint to read" even when all four lines are done. The reef's story explains it. Until then it promises lines that will never come.
 
 **The art is the biggest ask of you.** Alaska took seven scenes and a map. The flat and the creek each need a low and a high painting, and the wharf may too, so expect eight or nine scenes and a map, plus the animals and portraits. Tide pooling would add about 20 small ones.
 
@@ -253,8 +274,9 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 - **Tides could become homework.** One flat did not. A whole region of them still could, so nothing may need one particular tide.
 - **The sources are awkward.** The best pages refuse automated reading. The dossier lists the ones for you to save.
 - **January is thinly proven.** The wharf, river, flat and reef all have fish then, but no January report for the wharf could be read in full.
-- **The art could run away with us.** The region is the biggest ask yet, before any tide pools.
+- **The art could run away with us.** The region is the biggest ask yet, before any tide pools. Starting the animals early spreads it out.
 - **Closed by the research:** the line (it is real, at Lizard Island and at Egret Reef), the rules changing on 1 January 2027 (nothing changes for a recreational fisher), and turtles (they are in the water there all year).
+- **The region could come out as heavy as the last three.** One serious scene, and the rest is allowed to be funny. The writing review should be asked to check for it.
 - **The rival could sour the place.** One loud man is fun, and a scold or a cartoon is not. If beating him starts to feel like a chore, the blackboard shrinks and he stays as a character. He also makes five people, as many as the river and one more than Alaska, so there is more to write, review and paint.
 
 ## 7. Sources so far

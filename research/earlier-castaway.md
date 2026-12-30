@@ -9,6 +9,7 @@ None of this reaches the player except through something a person says, a page, 
 | When | What happened |
 | --- | --- |
 | 1927 | Born in West Bay, Grand Cayman, the youngest of four. His father went turtling every year and came home thinner |
+| Before September 1946 | One earlier turtling trip, which came home. The turtles lay alive on the deck, and at night he heard them breathing, like men asleep (agreed 30 December 2026, `research/great-barrier-reef/story.md`; the date is still to check against when the boats went) |
 | 1946 | Nineteen, and a deckhand on a turtling schooner bound for the Miskito Cays. A September storm drives her onto the reef of a small island off the Belize coast. Eleven men aboard; he is the only one to reach the beach |
 | 1946 | Seventy-one days on the island. Knives, hooks, a bamboo rod, a trap, a raft. He writes what he learns on pages and corks them into the schooner's bottles, for whoever comes next |
 | 1946 | Two days' sail west-south-west on the raft, to Port Esperanza. He means to go home on the first boat north |
@@ -49,9 +50,13 @@ The ship's rod in the wrack on the first morning, the pages that come in on the 
 
 ## Never said
 
-- His name. Tobias calls him Papa once, at the end of the Cayes thread; everyone else calls him the raft man, or him.
+- His name. West Bay's letter brings it to the museum at the end of the reef, and the castaway reads it on the card by the bell, but the game never prints it (agreed 30 December 2026). Before that, Tobias calls him Papa once, at the end of the Cayes thread; everyone else calls him the raft man, or him.
 - The schooner's name. The castaway reads it on the bow and tells Tobias; the player never sees it written.
 - That Tobias cut the line, until the Bishop is met (package 8).
+
+## Where his story ends
+
+At the Great Barrier Reef (Andy, 30 December 2026). After it the castaway's own list moves the game, and nothing more of his turns up in any region. How the open threads close, his letters and his name among them, is in the reef's brief, `research/great-barrier-reef/story.md`, under "How his story closes".
 
 ## Who knows what
 
