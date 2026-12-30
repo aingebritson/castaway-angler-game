@@ -107,7 +107,7 @@ describe('a predator that gives warning', () => {
     expect(f.chase).toBeNull();
     expect(store.state.quests['made-up-errand'].state).toBe('ready');
     expect(store.state.counts.escaped).toBe(1);
-    expect(lines.join()).toContain('Too slow');
+    expect(lines.join()).toContain('but I got it in first');
   });
 
   it('never comes for a fish that is only being brought in', () => {

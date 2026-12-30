@@ -358,7 +358,7 @@ describe('a fish got in ahead of what came for it', () => {
     p.store.run(escapedFish, p.bite(YELLOWTAIL, 40), 'gutter', CUDA);
     expect(p.save.state).toBe('ready');
     expect(p.store.state.counts.escaped).toBe(1);
-    expect(p.said.join()).toContain('Too slow');
+    expect(p.said.join()).toContain('but I got it in first');
   });
 
   it('by the right one, at the right place', () => {

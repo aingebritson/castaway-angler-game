@@ -297,7 +297,7 @@ export function escapedFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
   const seen = sighting(s, ctx, takerId, zoneId, true).filter((e) => e.type === 'sfx');
   const who = `A ${taker.commonName.toLowerCase()}`;
   log(s, ctx, 'catch', `${who} came up behind the ${sp.commonName.toLowerCase()} I had on, and I got it in first.`, { speciesId: sp.id });
-  return [...seen, toast(`${who} was right behind it. Too slow.`, '🦈', 'good')];
+  return [...seen, toast(`${who} was right behind it, but I got it in first.`, '🦈', 'good')];
 }
 
 /** A water event shows: every sighting counts for an errand that counts them. */

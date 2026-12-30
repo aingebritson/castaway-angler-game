@@ -426,7 +426,7 @@ hr { border: 0; border-top: 1px dashed var(--paper-3); margin: 14px 0; }
 .legend-checklist li.unknown { color: var(--ink-soft); }
 
 /* ---------- the blackboard ---------- */
-.chalkboard { width: 100%; max-width: 380px; max-height: 100%; display: flex; flex-direction: column; padding: 12px 14px 10px; border-radius: 8px; border: 10px solid #6b4a2c; background: #1d2523 radial-gradient(120% 60% at 30% 20%, rgba(255,255,255,.07), transparent 60%); box-shadow: 0 16px 50px rgba(0,0,0,.55), inset 0 0 26px rgba(0,0,0,.55); color: #eef0ea; font-family: 'Chalkboard SE', 'Comic Neue', 'Segoe Print', cursive; animation: pop .3s cubic-bezier(.2,1.3,.4,1); }
+.chalkboard { width: 100%; max-width: 380px; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 12px 14px 10px; border-radius: 8px; border: 10px solid #6b4a2c; background: #1d2523 radial-gradient(120% 60% at 30% 20%, rgba(255,255,255,.07), transparent 60%); box-shadow: 0 16px 50px rgba(0,0,0,.55), inset 0 0 26px rgba(0,0,0,.55); color: #eef0ea; font-family: 'Chalkboard SE', 'Comic Neue', 'Segoe Print', cursive; animation: pop .3s cubic-bezier(.2,1.3,.4,1); }
 .chalk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
 .chalk-head h2 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: .02em; }
 .chalk-x { width: 44px; height: 44px; margin: -8px -10px -8px 0; font-size: 17px; color: rgba(238,240,234,.75); }

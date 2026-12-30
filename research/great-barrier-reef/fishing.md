@@ -130,6 +130,8 @@ Sixteen events of six kinds.
 
 **Measured, now that it exists** (decisions entry 196): no place comes out at half. At the outer edge a third are beaten, and at the wharf nearly all, because few fights there last six seconds. At twice the rate the wharf would lose almost nothing. The entry has the rate for each place, and `npm run thief-odds` measures any other.
 
+**Where step 8 starts:** the warning differs by place, three seconds at the wharf, four on the flat and at the Paddock, and six at the outer edge. The rates are set from the table in entry 196 when the reef is built.
+
 ## 5. The Boundary Rider
 
 A giant trevally, 150 cm and about 47 kg.
