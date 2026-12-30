@@ -630,7 +630,7 @@ Read or excerpted: an academic article built on interviews with Guugu Yimithirr 
 
 ## Occurrence pass (step 4)
 
-Not started. It needs FishBase, or another source of lengths and weights, before it can be finished. The brief for this dossier leaves records out.
+Begun on 29 December 2026. The sourcing is mostly done and is in [occurrence-pass.md](occurrence-pass.md), which is right where it differs from the "When and how" table above: FishBase turned out to be readable at its mirror. **No records are written yet.**
 
 ## Review (step 7)
 
