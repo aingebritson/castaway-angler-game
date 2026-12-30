@@ -1,0 +1,1184 @@
+[
+  {
+    "speciesId": "plectropomus-leopardus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest",
+      "deep-side"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 1.3,
+      "dusk": 1.1,
+      "night": 0.1
+    },
+    "monthMod": [
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "livefish": 1.4,
+      "jig": 1.3,
+      "squid": 1.2,
+      "plug": 1.1
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "FishBase: Plectropomus leopardus",
+        "url": "https://www.fishbase.se/summary/Plectropomus-leopardus.html",
+        "accessed": "2026-12-29",
+        "supports": "inactive at night, under ledges"
+      },
+      {
+        "title": "Scott and others (2017): Temperature and coral trout behaviour at Lizard and Heron Islands",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5636919",
+        "accessed": "2026-12-22",
+        "supports": "strikes by day at Lizard Island, a weak peak at 7 to 11 in the morning; slower in water over 30 °C"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "pilchard, soft plastics, jigs off Cooktown"
+      },
+      {
+        "title": "Samoilys (1997): Coral trout spawning aggregations off Cairns",
+        "url": "https://researchonline.jcu.edu.au/27784/1/27784-samoilys-1997.pdf",
+        "accessed": "2026-12-22",
+        "supports": "gathers to spawn round the new moon, August to December, at sunset on the flood"
+      },
+      {
+        "title": "Fishing Cairns: Coral trout",
+        "url": "https://www.fishingcairns.com.au/target-species/coral-trout/",
+        "accessed": "2026-12-29",
+        "supports": "fish and squid baits just off the bottom; April to October best"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); coral trout"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Plectropomus leopardus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Plectropomus+leopardus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "810 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none for feeding; spawning groups form round the new moon from August to December, on the flood at sunset. Hours: daylight, with no strong claim for any part of it. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "lutjanus-carponotatus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 0.7,
+      "dusk": 1.3,
+      "night": 1.5
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.3,
+      "squid": 1.3,
+      "shrimp": 1.2,
+      "jig": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Collins and others (2024): Diel movements of reef fishes at Lizard Island, Coral Reefs",
+        "url": "https://doi.org/10.1007/s00338-024-02573-x",
+        "accessed": "2026-12-29",
+        "supports": "Lizard Island: on the reef by day, off it at night (5 fish)"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "reef baits at Cooktown: squid and pilchard"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus carponotatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+carponotatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "583 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found; treat every state as even. Hours: rests on the reef by day and feeds off it at night, from five tagged fish. Bait: general reef baits; no page about this fish names one. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "lethrinus-nebulosus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.5,
+      "squid": 1.5,
+      "crab": 1.2,
+      "shellfish": 1.2,
+      "shrimp": 1.1,
+      "jig": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Babcock and others (2017): Spangled emperor home ranges, Marine and Freshwater Research 68(8)",
+        "url": "https://connectsci.au/mf/article/68/8/1422/60068",
+        "accessed": "2026-12-29",
+        "supports": "home ranges alike by day and night and by tide; single fish differ (search excerpt)"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "squid and pilchard on the reefs off Cooktown"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lethrinus nebulosus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lethrinus+nebulosus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "140 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: thought to follow the rise onto sand and rubble; a guess. Hours: a tracking study found no pattern that held from fish to fish, so the phases are even. The dossier's dusk was dropped. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "lutjanus-russellii",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.3,
+      "cutfish": 1.3,
+      "squid": 1.2,
+      "livefish": 1,
+      "jig": 0.8
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Moses perch",
+        "url": "https://www.fishingcairns.com.au/target-species/moses-perch/",
+        "accessed": "2026-12-29",
+        "supports": "takes quite large baits; from any structure in the tidal rivers, and on the reefs"
+      },
+      {
+        "title": "FishBase: Lutjanus russellii",
+        "url": "https://www.fishbase.se/summary/Lutjanus-russellii.html",
+        "accessed": "2026-12-29",
+        "supports": "adults on reefs, usually over 20 m"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus russellii",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+russellii&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "142 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in September. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found; treat every state as even. Hours: No source was found for a time of day, so every phase is even. Months: recorded in all twelve. Grown fish. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "caranx-sexfasciatus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest",
+      "deep-side"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 0.4,
+      "dusk": 1.6,
+      "night": 1.6
+    },
+    "monthMod": [
+      0.9,
+      0.6,
+      0.6,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.5,
+      "spoon": 1.3,
+      "jig": 1.2,
+      "squid": 1.1,
+      "popper": 1,
+      "cutfish": 0.9
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Fishes of Australia: Caranx sexfasciatus",
+        "url": "https://fishesofaustralia.net.au/home/species/1654",
+        "accessed": "2026-12-29",
+        "supports": "most active at night or twilight; eats fishes, cephalopods and crustaceans"
+      },
+      {
+        "title": "Wikipedia: Bigeye trevally",
+        "url": "https://en.wikipedia.org/wiki/Bigeye_trevally",
+        "accessed": "2026-12-29",
+        "supports": "moves into lagoons on the rising tide and out on the fall (read for the dossier)"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.6); 'school trevally'"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Caranx sexfasciatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Caranx+sexfasciatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "56 records between Bloomfield and north of Lizard Island, in 10 of 12 months, most in June. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: comes in on the rise and leaves on the fall. Hours: idle in schools by day, feeding alone at dusk and through the night."
+  },
+  {
+    "speciesId": "caranx-ignobilis",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 0.9,
+      "dusk": 1.3,
+      "night": 1.3
+    },
+    "monthMod": [
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "popper": 1.7,
+      "livefish": 1.7,
+      "plug": 1.3,
+      "jig": 1.1,
+      "spoon": 0.9,
+      "cutfish": 0.7
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Lédée and others (2015): Movements of giant trevally off Townsville, Animal Biotelemetry 3:6",
+        "url": "https://link.springer.com/article/10.1186/s40317-015-0024-0",
+        "accessed": "2026-12-22",
+        "supports": "nearer the surface at night and at low tide; more reef-to-reef trips near a full moon"
+      },
+      {
+        "title": "Rasher and others (2017): Predators and tide on Fijian back reefs",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5691076",
+        "accessed": "2026-12-22",
+        "supports": "onto back reefs only at high tide, and not often (Fiji)"
+      },
+      {
+        "title": "Fishing Cairns: Trevally",
+        "url": "https://www.fishingcairns.com.au/target-species/trevally/",
+        "accessed": "2026-12-29",
+        "supports": "crashes surface lures again and again; deep divers; live fish"
+      },
+      {
+        "title": "Fishing World Australia: Coral Sea fishing adventures",
+        "url": "https://fishingworld.com.au/?p=44719",
+        "accessed": "2026-12-29",
+        "supports": "Coral Sea: gutters toward the bottom of the tide, the outer side on the drop"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); giant trevally"
+      },
+      {
+        "title": "Passions of Paradise: World famous fish feed, meet the giant trevally",
+        "url": "https://passions.com.au/?p=705",
+        "accessed": "2026-12-29",
+        "supports": "giant trevally come to a tour boat at Michaelmas Cay, where they are fed daily"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Caranx ignobilis",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Caranx+ignobilis&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "55 records between Bloomfield and north of Lizard Island, in 11 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: on top of the reef only near high water; in the gutters toward the bottom of the tide and on the outer side as it drops, from a Coral Sea guide. More journeys between reefs near a full moon. Hours: nearer the surface at night; dawn and dusk from a study in Hawaii read for the dossier. The legend's kind: a 150 cm fish is about 47 kg. Months: not on the reef fish list, so no closure touches him."
+  },
+  {
+    "speciesId": "lutjanus-bohar",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest",
+      "deep-side"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.4,
+      "cutfish": 1.3,
+      "plug": 1.3,
+      "jig": 1.3,
+      "popper": 1
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus bohar",
+        "url": "https://www.fishbase.se/summary/Lutjanus-bohar.html",
+        "accessed": "2026-12-29",
+        "supports": "mainly fishes, also shrimps, crabs and others; lagoons and outer reefs; caught with handlines"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "no-take"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus bohar",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+bohar&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "546 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found. Hours: none found, left even. Bait: from its diet; no page names one. No-take: always goes back."
+  },
+  {
+    "speciesId": "choerodon-schoenleinii",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.4,
+      "dusk": 0.9,
+      "night": 0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.7,
+      "shrimp": 1.4,
+      "shellfish": 1.2,
+      "squid": 1,
+      "cutfish": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Kawabata and others: Diel behaviour of hatchery-reared black-spot tuskfish, Kyoto University",
+        "url": "https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/71018/1/8thSEASTAR_69.pdf",
+        "accessed": "2026-12-29",
+        "supports": "moved by day, still at night (nine hatchery fish, 150 days)"
+      },
+      {
+        "title": "Marine Wise: Blackspot tuskfish",
+        "url": "https://marinewise.com.au/fish-species/blackspot-tuskfish/",
+        "accessed": "2026-12-29",
+        "supports": "crab, prawn, cut fish and squid (search excerpt)"
+      },
+      {
+        "title": "WA Fisheries: Blackspot tuskfish fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blackspot-tuskfish/",
+        "accessed": "2026-12-29",
+        "supports": "eats hard-shelled animals"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Choerodon schoenleinii",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Choerodon+schoenleinii&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "59 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in June. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found for the reef. Hours: day only. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "lutjanus-malabaricus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 0.6,
+      "dusk": 1.2,
+      "night": 1.6
+    },
+    "monthMod": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.5,
+      "squid": 1.5,
+      "livefish": 1.2,
+      "jig": 1
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Fishes of Australia: Lutjanus malabaricus",
+        "url": "https://fishesofaustralia.net.au/home/species/561",
+        "accessed": "2026-12-29",
+        "supports": "feeds mostly at night"
+      },
+      {
+        "title": "Fishing Cairns: Nannygai",
+        "url": "https://www.fishingcairns.com.au/target-species/nannygai/",
+        "accessed": "2026-12-29",
+        "supports": "night, cooler months, about 30 fathoms; rigged as for red emperor"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 26 September 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-fishing-report-september-26th",
+        "accessed": "2026-12-22",
+        "supports": "nannygai on the small tides"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); nannygai"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus malabaricus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+malabaricus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "16 records between Bloomfield and north of Lizard Island, in 4 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: the small tides, when the current is slack enough to hold a bait on the bottom. Hours: night. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "lutjanus-sebae",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 0.6,
+      "dusk": 1.2,
+      "night": 1.5
+    },
+    "monthMod": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "squid": 1.6,
+      "cutfish": 1.5,
+      "livefish": 1.1,
+      "jig": 1.1
+    },
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Red emperor",
+        "url": "https://www.fishingcairns.com.au/target-species/red-emperor/",
+        "accessed": "2026-12-29",
+        "supports": "more at night, May to September; fresh fish or squid"
+      },
+      {
+        "title": "Hooked Up Magazine: Baitfishing southern reefs",
+        "url": "https://hookedupmagazine.com.au/?p=10700",
+        "accessed": "2026-12-29",
+        "supports": "southern reefs: feeds as the current slackens at the change of tide; night sessions best"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "squid and pilchard"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); red emperor"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus sebae",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+sebae&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "37 records between Bloomfield and north of Lizard Island, in 6 of 12 months, most in July. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: bites as the current slackens round the turn; small tides, from a neap-tide article and Cairns Post excerpts. Hours: night. Months: larger fish come shallower in winter. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "epinephelus-fuscoguttatus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest",
+      "deep-side"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 0.6,
+      "dusk": 1.7,
+      "night": 0.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "livefish": 1.4,
+      "crab": 1.3,
+      "squid": 1.2
+    },
+    "keepMaxCm": 70,
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus fuscoguttatus",
+        "url": "https://www.fishbase.se/summary/Epinephelus-fuscoguttatus.html",
+        "accessed": "2026-12-29",
+        "supports": "mainly active at dusk; channels, pinnacles and outer slopes; fishes, crabs, cephalopods"
+      },
+      {
+        "title": "Wikipedia: Epinephelus fuscoguttatus",
+        "url": "https://en.wikipedia.org/wiki/Epinephelus_fuscoguttatus",
+        "accessed": "2026-12-29",
+        "supports": "most active at sunrise and sunset"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "50 to 70 cm"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Epinephelus fuscoguttatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Epinephelus+fuscoguttatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "36 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in January. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found. Hours: dusk, and dawn from a second source. Bait: from its diet; no page names one. Over 70 cm goes back; the 50 cm minimum is in the species note. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "plectropomus-laevis",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side",
+      "crest"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.3,
+      "dusk": 1.1,
+      "night": 0.2
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.6,
+      "cutfish": 1.2,
+      "jig": 1.2,
+      "plug": 1.2,
+      "squid": 0.9
+    },
+    "keepMaxCm": 80,
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Plectropomus laevis",
+        "url": "https://www.fishbase.se/summary/Plectropomus-laevis.html",
+        "accessed": "2026-12-29",
+        "supports": "channels and outer shelf reefs; mostly large reef fishes"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "50 to 80 cm"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Plectropomus laevis",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Plectropomus+laevis&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "226 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found. Hours: day is a guess, taken from the common coral trout. Bait: from its diet, large reef fish. Over 80 cm goes back; the 50 cm minimum is in the species note. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "rachycentron-canadum",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.4,
+      "livefish": 1.4,
+      "crab": 1.2,
+      "plug": 1.2,
+      "jig": 1.1,
+      "squid": 1.1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Movements of cobia that summer in Virginia waters, from satellite tags (2020), Animal Biotelemetry",
+        "url": "https://link.springer.com/article/10.1186/s40317-020-00212-0",
+        "accessed": "2026-12-29",
+        "supports": "no real difference in depth between day and night (Virginia)"
+      },
+      {
+        "title": "Fishing Cairns: Cobia",
+        "url": "https://www.fishingcairns.com.au/target-species/cobia/",
+        "accessed": "2026-12-29",
+        "supports": "trolled lures, garfish baits and bottom baits; follows mantas; near structure"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Rachycentron canadum",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rachycentron+canadum&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "8 records between Bloomfield and north of Lizard Island. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found. Hours: even; tagged fish showed no difference between day and night, so the dossier's day was dropped. Live bait is general advice, from no page about this coast. "
+  },
+  {
+    "speciesId": "cheilinus-undulatus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.4,
+      "dusk": 0.9,
+      "night": 0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.4,
+      "shellfish": 1.3,
+      "shrimp": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "FishBase: Cheilinus undulatus",
+        "url": "https://www.fishbase.se/summary/Cheilinus-undulatus.html",
+        "accessed": "2026-12-29",
+        "supports": "roves by day, rests in caves at night; molluscs, fishes, urchins, crustaceans"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "no-take"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Cheilinus undulatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Cheilinus+undulatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "206 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found. Hours: day only. Bait: from its diet; no page names one, and nobody should be fishing for it. No-take: always goes back."
+  },
+  {
+    "speciesId": "sphyraena-barracuda",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 1,
+      "dusk": 1.4,
+      "night": 0.3
+    },
+    "monthMod": [
+      1.2,
+      1.2,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "plug": 1.6,
+      "spoon": 1.5,
+      "feather": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Barracuda",
+        "url": "https://www.fishingcairns.com.au/target-species/barracuda/",
+        "accessed": "2026-12-29",
+        "supports": "larger fish, to 20 kg, on the reef"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best January, February and July to December; average otherwise (best 1.2, average 0.9)"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Sphyraena barracuda",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Sphyraena+barracuda&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "27 records between Bloomfield and north of Lizard Island, in 9 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Returning fish: hours and lures follow its Cayes records. Tide: none found."
+  },
+  {
+    "speciesId": "panulirus-versicolor",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 0.4,
+      "day": 0,
+      "dusk": 0.9,
+      "night": 1.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "hand"
+    ],
+    "affinity": {},
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Panulirus versicolor",
+        "url": "https://www.sealifebase.se/summary/Panulirus-versicolor.html",
+        "accessed": "2026-12-29",
+        "supports": "nocturnal; hides in crevices by day; often on the seaward edge; to 15 m"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "5 rock lobsters; no eggs or tar spots; none kept alive"
+      },
+      {
+        "title": "Commonwealth of Australia: Great Barrier Reef Marine Park Zoning Plan 2003",
+        "url": "https://legislation.gov.au/F2005B02402/asmade/2003-12-02/text/original/pdf",
+        "accessed": "2026-12-22",
+        "supports": "hand collecting is allowed in a yellow zone"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Panulirus versicolor",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Panulirus+versicolor&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "20 records between Bloomfield and north of Lizard Island, in 8 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "By hand, at night, from the reef's edge; never from the flat (decisions entry 147). Tide: low water makes the edge easier to reach; reasoning, not a source. Months: open all year here; the closure is north of 14°S."
+  },
+  {
+    "speciesId": "panulirus-ornatus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "crest"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 0.4,
+      "day": 0,
+      "dusk": 0.9,
+      "night": 1.8
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "hand"
+    ],
+    "affinity": {},
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Panulirus ornatus",
+        "url": "https://www.sealifebase.se/summary/Panulirus-ornatus.html",
+        "accessed": "2026-12-29",
+        "supports": "usually 1-8 m, often near river mouths, also on reefs"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "5 rock lobsters; no eggs or tar spots; none kept alive"
+      },
+      {
+        "title": "Commonwealth of Australia: Great Barrier Reef Marine Park Zoning Plan 2003",
+        "url": "https://legislation.gov.au/F2005B02402/asmade/2003-12-02/text/original/pdf",
+        "accessed": "2026-12-22",
+        "supports": "hand collecting is allowed in a yellow zone"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Panulirus ornatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Panulirus+ornatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "11 records between Bloomfield and north of Lizard Island, in 6 of 12 months, most in May. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "The brief also put this one by the river mouth. It is placed at the reef only: nobody should be wading a river mouth with crocodiles in it at night. Hours: night, from the painted lobster and from spiny lobsters in general. Tide: none found."
+  },
+  {
+    "speciesId": "sepia-latimanus",
+    "locationId": "reef-on-the-line",
+    "zones": [
+      "deep-side"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.4,
+      "dusk": 1,
+      "night": 0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "jig": 1.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Wikipedia: Sepia latimanus",
+        "url": "https://en.wikipedia.org/wiki/Sepia_latimanus",
+        "accessed": "2026-12-29",
+        "supports": "hunts by day"
+      },
+      {
+        "title": "SeaLifeBase: Sepia latimanus",
+        "url": "https://www.sealifebase.se/summary/Sepia-latimanus.html",
+        "accessed": "2026-12-29",
+        "supports": "8-55 m; caught with jigs"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Sepia latimanus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Sepia+latimanus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "72 records between Bloomfield and north of Lizard Island, in 11 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found. Hours: day. Jig from the boat, not from the flat (decisions entry 147)."
+  }
+]

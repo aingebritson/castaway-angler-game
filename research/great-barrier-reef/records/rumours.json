@@ -1,0 +1,222 @@
+[
+  {
+    "id": "spanish-mackerel-wharf",
+    "speciesId": "scomberomorus-commerson",
+    "dimension": "when",
+    "text": "In August and September a few Spanish mackerel follow the herring close enough to be hooked from the town wharf.",
+    "fillsCells": [
+      "month:7",
+      "month:8",
+      "zone:town-wharf/channel"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "spanish-mackerel-early",
+    "speciesId": "scomberomorus-commerson",
+    "dimension": "bait",
+    "text": "A Spanish mackerel often bites a baitfish in half. Use a live herring with a second hook near the tail, and be there at first light.",
+    "fillsCells": [
+      "bait:livefish",
+      "phase:dawn"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "jewfish-night",
+    "speciesId": "protonibea-diacanthus",
+    "dimension": "when",
+    "text": "Black jewfish feed off the end of the wharf after dark, about the time the tide turns.",
+    "fillsCells": [
+      "phase:night",
+      "zone:town-wharf/channel"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "jewfish-squid",
+    "speciesId": "protonibea-diacanthus",
+    "dimension": "bait",
+    "text": "Squid laid on the bottom is a good bait for black jewfish. The season is shut from November to January.",
+    "fillsCells": [
+      "bait:squid"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "red-emperor-cool-nights",
+    "speciesId": "lutjanus-sebae",
+    "dimension": "when",
+    "text": "Red emperor bite best after dark on the deep side of the reef, from May to September.",
+    "fillsCells": [
+      "phase:night",
+      "month:4",
+      "month:5",
+      "month:6",
+      "month:7",
+      "month:8",
+      "zone:reef-on-the-line/deep-side"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "red-emperor-squid",
+    "speciesId": "lutjanus-sebae",
+    "dimension": "bait",
+    "text": "For red emperor, wait for the current to ease and put a squid on the bottom.",
+    "fillsCells": [
+      "bait:squid"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "flowery-cod-dusk",
+    "speciesId": "epinephelus-fuscoguttatus",
+    "dimension": "when",
+    "text": "The flowery cod stirs at dusk. For most of the day it lies still among the coral.",
+    "fillsCells": [
+      "phase:dusk"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "flowery-cod-slope",
+    "speciesId": "epinephelus-fuscoguttatus",
+    "dimension": "where",
+    "text": "Flowery cod live in the channels and on the outer slope, where the coral is thick. They eat fish, crabs and squid.",
+    "fillsCells": [
+      "zone:reef-on-the-line/deep-side",
+      "bait:crab"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "bluespot-channels",
+    "speciesId": "plectropomus-laevis",
+    "dimension": "where",
+    "text": "The bluespotted coral trout keeps to the channels and the outer side of the reef.",
+    "fillsCells": [
+      "zone:reef-on-the-line/deep-side"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "bluespot-livebait",
+    "speciesId": "plectropomus-laevis",
+    "dimension": "bait",
+    "text": "A bluespotted coral trout eats other reef fish, and not small ones. A live bait suits it.",
+    "fillsCells": [
+      "bait:livefish"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "cobia-manta",
+    "speciesId": "rachycentron-canadum",
+    "dimension": "where",
+    "text": "Cobia travel under manta rays. If a manta passes along the outer wall, cast beside it.",
+    "fillsCells": [
+      "zone:outer-edge/wall"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "cobia-anything",
+    "speciesId": "rachycentron-canadum",
+    "dimension": "bait",
+    "text": "Cobia take a dead fish on the bottom as well as a lure towed past.",
+    "fillsCells": [
+      "bait:cutfish",
+      "bait:plug"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "maori-wrasse-day",
+    "speciesId": "cheilinus-undulatus",
+    "dimension": "when",
+    "text": "The Maori wrasse roams the top of the reef by day, and sleeps in a cave at night.",
+    "fillsCells": [
+      "phase:day",
+      "zone:reef-on-the-line/crest"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "maori-wrasse-crab",
+    "speciesId": "cheilinus-undulatus",
+    "dimension": "bait",
+    "text": "The Maori wrasse cracks crabs and shells. If one takes a crab bait it must go straight back.",
+    "fillsCells": [
+      "bait:crab"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "dogtooth-light",
+    "speciesId": "gymnosarda-unicolor",
+    "dimension": "when",
+    "text": "Dogtooth tuna come up to surface lures at first light and last light.",
+    "fillsCells": [
+      "phase:dawn",
+      "phase:dusk"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "dogtooth-wall",
+    "speciesId": "gymnosarda-unicolor",
+    "dimension": "where",
+    "text": "Look for dogtooth tuna on the outer wall where the current runs hard, and send a jig down it.",
+    "fillsCells": [
+      "zone:outer-edge/wall",
+      "bait:jig"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "groper-wharf",
+    "speciesId": "epinephelus-lanceolatus",
+    "dimension": "where",
+    "text": "Gropers longer than a man is tall live under the piles of the town wharf.",
+    "fillsCells": [
+      "zone:town-wharf/under-the-piles"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "groper-thief",
+    "speciesId": "epinephelus-lanceolatus",
+    "dimension": "bait",
+    "text": "A groper will go for a live fish on a line. It is protected, so if one takes yours, let it go.",
+    "fillsCells": [
+      "bait:livefish"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "black-marlin-season",
+    "speciesId": "istiompax-indica",
+    "dimension": "when",
+    "text": "The big black marlin come to the outer reef from September to December.",
+    "fillsCells": [
+      "month:8",
+      "month:9",
+      "month:10",
+      "month:11",
+      "zone:outer-edge/blue-water"
+    ],
+    "source": "A fishing guide"
+  },
+  {
+    "id": "black-marlin-baits",
+    "speciesId": "istiompax-indica",
+    "dimension": "bait",
+    "text": "Black marlin eat small tuna. They are fished for with whole fish, rigged dead or swum alive.",
+    "fillsCells": [
+      "bait:livefish",
+      "bait:cutfish"
+    ],
+    "source": "A fishing guide"
+  }
+]

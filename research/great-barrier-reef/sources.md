@@ -1,6 +1,6 @@
 # Great Barrier Reef sources
 
-Accessed 22 December 2026. The dossier cites these by their key, such as [L1].
+Accessed 22 December 2026, and section R on 29 December. The dossier cites these by their key, such as [L1].
 
 How each one was read:
 
@@ -8,7 +8,7 @@ How each one was read:
 - **Read in part**: some of it was read, and the entry says which part.
 - **Search excerpt**: only a search result's summary was seen, never the page. Treat it as a lead, not a proof.
 
-Order of trust when sources conflict follows `docs/SPEC.md` section 12: agencies first, then FishBase and IUCN, records, occurrence databases, then guides and news. **FishBase refused every page (403)**, so the species facts here rest on Wikipedia, Fishes of Australia and the Australian Museum, and every length, weight and length-weight figure must be checked again at step 4.
+Order of trust when sources conflict follows `docs/SPEC.md` section 12: agencies first, then FishBase and IUCN, records, occurrence databases, then guides and news. FishBase's main site refused every page (403) on 22 December, so the first draft's species facts rested on Wikipedia, Fishes of Australia and the Australian Museum. Its own mirror, fishbase.se, could be read, and every length, weight and length-weight figure was checked there at step 4 [R1].
 
 A few entries were read and not leaned on in the dossier. They are kept so nobody reads them twice.
 
@@ -28,6 +28,7 @@ A few entries were read and not leaned on in the dossier. They are kept so nobod
 - **[L12]** GBRMPA (2003). [Regulatory Impact Statement for the Zoning Plan](https://elibrary.gbrmpa.gov.au/bitstreams/57026941-45d7-4479-a970-c787ea9ba81e/download). Read in part: sections 5.6 to 5.13.
 - **[L13]** Federal environment minister's release, 26 May 2006, [reposted by Pick-upau](https://pick-upau.org.br/site_english/environmental_panorama/2006/2006.05.27/great_barrier_reef.htm). Read. More than $64 million to more than 600 fishers and businesses by then.
 - **[L14]** Barramundi closed season and catch and release: Queensland Government rules pages, a [2009 ministerial statement](https://statements.qld.gov.au/statements/54956) and a [patrol notice](https://www.sail-world.com/news/281517/Attention-barra-fishers-along-Queensland). Search excerpts.
+- **[L15]** State of Queensland. [Fisheries (General) Regulation 2019](https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179), SL 2019 No. 179. Read in part: schedule 7 part 2, the list of regulated coral reef fin fish. The closure's dates and waters are in [L4], section 23 and schedule 1.
 
 ## T. Tides, sun and weather
 
@@ -145,8 +146,40 @@ Guugu Yimithirr people's own words come first where they could be read. Where th
 - **[O1]** University of Queensland. [Heron Island history](https://heron-island.research.uq.edu.au/about/our-history). Read.
 - **[O2]** Wikipedia. [Boundary rider](https://en.wikipedia.org/wiki/Boundary_rider). Read.
 
+## R. The records (step 4)
+
+Accessed 29 December 2026. Each record in `records/` gives the exact page it used.
+
+- **[R1]** FishBase, by its mirror: `https://www.fishbase.se/summary/Genus-species.html`, with the length-weight tables. All 34 fish, the potato cod and the reef manta. SeaLifeBase, `https://www.sealifebase.se/summary/Genus-species.html`: both crabs, both lobsters, cuttlefish, squid, crocodile, dugong. Read. IUCN status is as they show it, Red List version 2025-2. SeaLifeBase prints the squid's largest weight as 1.80 g, surely kilograms.
+- **[R2]** Fishes of Australia, `https://fishesofaustralia.net.au/home/species/<number>`, one page for nearly every fish. Read, mostly for looks.
+- **[R3]** Fishing Cairns: the [seasonal calendar](https://www.fishingcairns.com.au/fishing-calendar/) and nineteen pages under `https://www.fishingcairns.com.au/target-species/`. Read. One guide's site, about Cairns.
+- **[R4]** Boyne Tannum HookUp: [bream](https://boynetannumhookup.com.au/2023/bream) and [blue salmon](https://boynetannumhookup.com.au/?p=6756). Read. Central Queensland.
+- **[R5]** Recfishwest: [brassy trevally](https://recfishwest.org.au/news/scotts-species-brassy-trevally/) and [queenfish](https://recfishwest.org.au/?p=19664). Read. Western Australia.
+- **[R6]** Fox and Bellwood (2011). [Goldlined rabbitfish at Lizard Island](https://portfolio.jcu.edu.au/publications/JCU137310). Abstract read.
+- **[R7]** FAO guides: [rabbitfishes](https://www.fao.org/4/y0870e/y0870e27.pdf) and [lobsters, Kenya](https://fao.org/4/i2741e/i2741e02.pdf). Read in part.
+- **[R8]** Honda and others (2016). [Fish between seagrass, mangrove and reef](https://eprints.lib.hokudai.ac.jp/repo/huscap/all/61151/b024p163_20160425.pdf), Aquatic Biology 24:163–174. Read in part. Philippines.
+- **[R9]** Collins and others (2024). [Daily movements of reef fishes at Lizard Island](https://doi.org/10.1007/s00338-024-02573-x), Coral Reefs. Read in part.
+- **[R10]** Babcock and others (2017). [Spangled emperor home ranges](https://connectsci.au/mf/article/68/8/1422/60068), Marine and Freshwater Research 68(8). Search excerpt.
+- **[R11]** Fish and Boat Magazine. [Inshore pelagic tips](https://fishandboat.com.au/?p=1064). Read.
+- **[R12]** Fishing World. [Coral Sea fishing](https://fishingworld.com.au/?p=44719). Read.
+- **[R13]** School mackerel: [Bush 'n Beach](https://bnbfishing.com.au/?p=47314) and [Ryan Moody Fishing](https://www.ryanmoodyfishing.com/catching-mackerel-using-metal-slices/). Read.
+- **[R14]** Western Australia fisheries fact sheets: [mud crab](https://marinewaters.fish.wa.gov.au/resource/fact-sheet-green-mud-crab/), [blue swimmer crab](https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blue-swimmer-crab/), [blue threadfin](https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blue-threadfin/), [blackspot tuskfish](https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blackspot-tuskfish/). Read.
+- **[R15]** Blacktip reef sharks: Papastamatiou and others, [2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6011523) and [2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4489509), Palmyra Atoll; and [Orpheus Island, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7145100). Read in part.
+- **[R16]** Spanish mackerel: [Anaconda](https://anacondastores.com/adventure-centre/fishing/spanish-mackerel-fishing-tactics), a shop's guide, and [McPherson (1987)](https://era.daf.qld.gov.au/id/eprint/13354/) on their food in north Queensland. Read.
+- **[R17]** Black jewfish: [Get Fishing](https://getfishing.com.au/?p=22385) and [Western Angler](https://westernangler.com.au/blogs/western-angler-fish-guide/black-jewfish). Read.
+- **[R18]** Hooked Up. [Baitfishing southern reefs](https://hookedupmagazine.com.au/?p=10700). Read.
+- **[R19]** [Cobia with satellite tags, Virginia](https://link.springer.com/article/10.1186/s40317-020-00212-0) (2020), Animal Biotelemetry. Read in part.
+- **[R20]** Cast and Spear. [Dogtooth tuna](https://castandspear.com/dogtooth-tuna-fishing-tips/). Read.
+- **[R21]** Williams and others (2017). [Black marlin's use of depth](https://era.daf.qld.gov.au/id/eprint/13227), Royal Society Open Science 4:170694. Read in part.
+- **[R22]** Passions of Paradise. [Meet the giant trevally](https://passions.com.au/?p=705), a tour company's page. Read.
+- **[R23]** [Crabs ride the tide](https://pmc.ncbi.nlm.nih.gov/articles/PMC10108527) (2023), Movement Ecology. Abstract read. It takes the place of the excerpt in [F13].
+- **[R24]** Length and weight of the creatures: [mud crab, Cochin](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11908558/), [ornate lobster, Torres Strait](https://www.pzja.gov.au/sites/default/files/2023-01/3.1-trl-commercial-catch-size-monitoring-2001-2015_draft-report.pdf) and [bigfin squid, Jaffna](https://scialert.net/fulltext/?doi=jbs.2009.357.361), read in part; [blue swimmer crab](https://library.dpird.wa.gov.au/fr_fja/206), search excerpt.
+- **[R25]** Broadclub cuttlefish: [Stealth and deception](https://pmc.ncbi.nlm.nih.gov/articles/PMC11939058) (2025), abstract read; [Animal Diversity Web](https://animaldiversity.org/accounts/Sepia_latimanus/), read.
+- **[R26]** Kawabata and others. [Blackspot tuskfish by day and night](https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/71018/1/8thSEASTAR_69.pdf), Kyoto University. Read. Nine hatchery fish.
+- **[R27]** Marine Wise. [Blackspot tuskfish](https://marinewise.com.au/fish-species/blackspot-tuskfish/). Search excerpt.
+
 ## Pages that refused
 
 These answered with a refusal (403) or would not load. None was worked around. The dossier's "Pages for Andy to save" says which matter and what each would settle.
 
-GBRMPA's own website, Queensland Parks, the National Museum of Australia, the Federal Court, the Australian Maritime Safety Authority, the Australian Transport Safety Bureau, the federal Indigenous agency, native title registers, FishBase, PressReader, ResearchGate, and most Queensland fisheries department pages. The tourism page for the Lizard Island tournament that the plan links is gone (404).
+GBRMPA's own website, Queensland Parks, the National Museum of Australia, the Federal Court, the Australian Maritime Safety Authority, the Australian Transport Safety Bureau, the federal Indigenous agency, native title registers, FishBase's main site (its mirror was read later), PressReader, ResearchGate, and most Queensland fisheries department pages. The tourism page for the Lizard Island tournament that the plan links is gone (404). At step 4, the Northern Territory government, BCF, onWater, Fishing Monthly on issuu, the Queensland Museum, New South Wales fisheries and the Western Australian Museum also refused.

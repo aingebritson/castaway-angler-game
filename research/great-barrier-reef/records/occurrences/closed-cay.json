@@ -1,0 +1,110 @@
+[
+  {
+    "speciesId": "epinephelus-tukula",
+    "locationId": "closed-cay",
+    "zones": [
+      "lagoon-edge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.3,
+      "dusk": 1,
+      "night": 0.3
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "high",
+    "sources": [
+      {
+        "title": "Fishes of Australia: Epinephelus tukula",
+        "url": "https://fishesofaustralia.net.au/home/species/3850",
+        "accessed": "2026-12-29",
+        "supports": "inquisitive; at the Cod Hole on this reef"
+      },
+      {
+        "title": "Commonwealth of Australia: Great Barrier Reef Marine Park Zoning Plan 2003",
+        "url": "https://legislation.gov.au/F2005B02402/asmade/2003-12-02/text/original/pdf",
+        "accessed": "2026-12-22",
+        "supports": "no fishing of any kind in a green zone"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Epinephelus tukula",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Epinephelus+tukula&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "74 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in July. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Look only: no line goes in the water at the cay. Tide: none found. Hours: day is when anyone is looking; the night is set low for that reason."
+  },
+  {
+    "speciesId": "mobula-alfredi",
+    "locationId": "closed-cay",
+    "zones": [
+      "lagoon-edge"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.2,
+      "dusk": 1,
+      "night": 0
+    },
+    "monthMod": [
+      1.5,
+      1.1,
+      0.6,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.6,
+      1
+    ],
+    "methods": [
+      "sight"
+    ],
+    "affinity": {},
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "FishBase: Mobula alfredi",
+        "url": "https://www.fishbase.se/summary/Mobula-alfredi.html",
+        "accessed": "2026-12-29",
+        "supports": "within a few kilometres of land, along productive coasts and reefs; plankton"
+      },
+      {
+        "title": "Commonwealth of Australia: Great Barrier Reef Marine Park Zoning Plan 2003",
+        "url": "https://legislation.gov.au/F2005B02402/asmade/2003-12-02/text/original/pdf",
+        "accessed": "2026-12-22",
+        "supports": "no fishing of any kind in a green zone"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Mobula alfredi",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Mobula+alfredi&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "14 records between Bloomfield and north of Lizard Island, in 3 of 12 months, most in January. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Look only. Tide: none found. Months: 14 records, mostly January, too few to lean on."
+  }
+]

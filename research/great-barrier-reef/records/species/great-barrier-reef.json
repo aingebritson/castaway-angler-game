@@ -1,0 +1,3021 @@
+[
+  {
+    "id": "herklotsichthys-quadrimaculatus",
+    "commonName": "Goldspot herring",
+    "scientificName": "Herklotsichthys quadrimaculatus",
+    "kind": "fish",
+    "family": "Clupeidae",
+    "lengthCm": {
+      "min": 8,
+      "common": 12,
+      "max": 20,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00933,
+      "b": 3.09
+    },
+    "recordNote": "FishBase gives lengths without the tail (25 cm). The game's 20 cm total length is an estimate at 1.2 times the standard length, below that maximum.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "sardine",
+    "tint": {
+      "body": "#c9d6da",
+      "accent": "#e08a2e"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 2,
+    "description": "A small silver herring that schools under the wharf by day. At dusk the schools leave for deeper water, where they feed on plankton through the night. It is caught on a string of tiny bait hooks or in a cast net, and is used alive as bait.",
+    "facts": [
+      "Goldspot herring breed in their first year and probably live only a few months more.",
+      "They mill round in big schools under wharves and along sheltered beaches.",
+      "Most of their feeding is done at night, on drifting animals such as copepods, worms and small shrimps."
+    ],
+    "visualNotes": "Small slender herring with a sharp, saw-edged belly (28 to 33 keeled scutes). One short dorsal fin in the middle of the back, 16 to 23 soft rays and no spines; anal fin set far back, 15 to 21 rays; forked tail. Back blue-green, flank bright silver with a thin electric-blue line. One or two small orange-yellow spots, one above the other, just behind the gill cover. No row of dark spots on the side. Easily taken for a sardine or a scaled sardine: the orange spots behind the gill are the tell.",
+    "sources": [
+      {
+        "title": "FishBase: Herklotsichthys quadrimaculatus",
+        "url": "https://www.fishbase.se/summary/Herklotsichthys-quadrimaculatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 25 cm SL, common length 10 cm SL; dorsal 16-23 soft rays, anal 15-21; belly scutes 16-19 and 12-14; electric blue line and two orange spots; schools under wharves and near mangroves by day, offshore at night; feeds on zooplankton, mainly at night; breeds in the first year and probably survives a few months more. FishBase now puts it in Dorosomatidae; the game keeps Clupeidae, the name its bait-school rules use; LC, assessed 28 February 2017 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate)"
+      },
+      {
+        "title": "Fishes of Australia: Herklotsichthys quadrimaculatus",
+        "url": "https://fishesofaustralia.net.au/home/species/2056",
+        "accessed": "2026-12-29",
+        "supports": "one to two orange-yellow spots just behind the gill cover, one above the other; keel of scutes on the belly; feeds mostly at night"
+      },
+      {
+        "title": "What's Up Downunder (2025): Family fishing at Cooktown",
+        "url": "https://whatsupdownunder.com.au/plan/holiday-park-travel/family-fishing-cooktown/",
+        "accessed": "2026-12-22",
+        "supports": "children catching herring off the Cooktown wharf on bait jigs, then using them live"
+      }
+    ]
+  },
+  {
+    "id": "acanthopagrus-pacificus",
+    "commonName": "Pikey bream",
+    "scientificName": "Acanthopagrus pacificus",
+    "kind": "fish",
+    "family": "Sparidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 25,
+      "max": 45,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01698,
+      "b": 3.06
+    },
+    "recordNote": "No record weight was found. 1.9 kg at 45 cm agrees with a Cairns guide's 2 kg.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.15,
+      "stamina": 6
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#8f979b",
+      "accent": "#2f3336"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 25 cm, 30 in possession (2026)."
+    },
+    "baseValue": 8,
+    "description": "The black bream of the north's estuaries. It feeds around pylons, oyster rock and mangrove roots, takes prawns and strips of fish, and runs for cover when hooked. In winter it gathers in the lower river to spawn.",
+    "facts": [
+      "Pikey bream probably start life male and turn female as they grow.",
+      "They move to the lower estuary from May to September to spawn, most of all in July and August.",
+      "Until 2010 the Australian fish went under the name of another bream, Acanthopagrus berda."
+    ],
+    "visualNotes": "Deep, oval, thick-shouldered bream, nearly half as deep as it is long without the tail. One long dorsal fin, 11 spines then 11 soft rays; anal fin with 3 spines and 8 or 9 rays, the second anal spine clearly longer and stouter than the third. Silver-grey to charcoal, paler under the head and belly; dorsal and tail dusky, pelvic and anal fins black; very long pointed pectorals reach past the vent. No bars or spots. Could be taken for a yellowfin bream (yellow pelvic and anal fins) or for a grey snapper: the black lower fins and heavy anal spine are the tell.",
+    "sources": [
+      {
+        "title": "FishBase: Acanthopagrus pacificus",
+        "url": "https://www.fishbase.se/summary/Acanthopagrus-pacificus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 50 cm SL; dorsal XI,11, anal III,8-9; second anal spine longer than the third; pelvic and anal fins uniformly dark; estuaries, coastal rivers and tidal creeks; no maximum weight given; LC, assessed 17 March 2014 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate)"
+      },
+      {
+        "title": "Fishes of Australia: Acanthopagrus pacificus",
+        "url": "https://fishesofaustralia.net.au/home/species/673",
+        "accessed": "2026-12-29",
+        "supports": "silvery-grey with dusky fins and very long pectorals; one of the most abundant larger fishes in some northern estuaries; long misidentified as Acanthopagrus berda; probably male first, then female; spawns May to September, peak July and August"
+      },
+      {
+        "title": "Fishing Cairns: Bream",
+        "url": "https://www.fishingcairns.com.au/target-species/bream/",
+        "accessed": "2026-12-29",
+        "supports": "black bream near charcoal grey; common to 4 lb; prawns, live sardine and mullet; gathers June to September"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "25 cm, possession limit 30"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-russellii",
+    "commonName": "Moses snapper",
+    "scientificName": "Lutjanus russellii",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 28,
+      "max": 50,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01318,
+      "b": 2.98
+    },
+    "recordNote": "No record weight was found for this species. 1.5 kg at 50 cm.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.2,
+      "stamina": 6
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#d9b9ae",
+      "accent": "#2c2a2a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 25 cm, 5 in possession (2026). Closed for five days each in October and November, on dates that move with the moon."
+    },
+    "baseValue": 9,
+    "description": "A small pink snapper with a black spot on its side. The young live in estuaries, among mangroves and wharf piles; the adults live on reefs. It takes most baits.",
+    "facts": [
+      "The young are white with four dark stripes, and look like a different fish.",
+      "Young Moses snapper live in estuaries and the lower parts of streams; adults move out to reefs, mostly below 20 metres.",
+      "It eats bottom-living animals and small fish."
+    ],
+    "visualNotes": "Medium-slim snapper. One continuous dorsal fin, 10 spines then 14 soft rays; anal fin with 3 spines and 8 rays; tail straight-edged or very slightly notched. Pinkish to whitish with a silver sheen, browner on the back. One black spot, sometimes faint, sitting mostly above the lateral line under the front of the soft dorsal. Scale rows on the back slant upward. Juveniles are white with four dark brown stripes and the spot. Mistaken for the onespot snapper, whose fins are all yellow and whose spot is centred on the lateral line; and for a young golden snapper, which is bronze with fine lines along the scales.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus russellii",
+        "url": "https://www.fishbase.se/summary/Lutjanus-russellii.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 50 cm TL, common length 30 cm; dorsal X,14, anal III,8; colour and spot; juveniles in mangrove estuaries and lower streams, adults on reefs usually over 20 m; eats bottom invertebrates and fish; no maximum weight given; LC, assessed 5 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate)"
+      },
+      {
+        "title": "Fishes of Australia: Lutjanus russellii",
+        "url": "https://fishesofaustralia.net.au/home/species/566",
+        "accessed": "2026-12-29",
+        "supports": "black spot sometimes faint; juveniles white with four stripes; how the onespot snapper differs"
+      },
+      {
+        "title": "Fishing Cairns: Moses perch",
+        "url": "https://www.fishingcairns.com.au/target-species/moses-perch/",
+        "accessed": "2026-12-29",
+        "supports": "black thumbprint and the story behind the name; readily takes large baits; from any structure in the tidal rivers; to just over 50 cm, usually half that"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "25 cm, possession limit 5"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "pomadasys-kaakan",
+    "commonName": "Barred javelin (grunter)",
+    "scientificName": "Pomadasys kaakan",
+    "kind": "fish",
+    "family": "Haemulidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 45,
+      "max": 75,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01445,
+      "b": 2.98
+    },
+    "recordNote": "No record weight was found. 5.6 kg at 75 cm; a Cairns calendar says they reach 4.5 kg there.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.15,
+      "stamina": 9
+    },
+    "silhouette": "grunt",
+    "tint": {
+      "body": "#b9b48f",
+      "accent": "#6b6a4a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 40 cm, 10 in possession (2026)."
+    },
+    "baseValue": 16,
+    "description": "A silver grunter of river mouths, usually found over sand and mud in turbid water. It feeds along the bottom on prawns and small fish. The large ones take a bait slowly, so it pays to wait before striking.",
+    "facts": [
+      "Spawning grunter gather in shoals near river mouths in winter.",
+      "The young have a dozen or more rows of small dark spots down their sides, which fade as they grow.",
+      "They put up with low salinity and like turbid water over sand and mud, down to about 75 metres."
+    ],
+    "visualNotes": "Robust, blunt-headed grunt with a small mouth and a convex forehead. One dorsal fin, 12 spines then 13 to 15 soft rays; anal fin with 3 spines and 7 rays, the second spine strong. Golden-green above, silver below. In young fish 12 or more faint upright bars made of small brown spots, plus dark spots in rows on the dorsal fin; in adults only traces, seen in life. Lower tip of the tail milk-white in the young. Mistaken for the silver javelin, which has no bars; and at a glance for a bream, which is deeper and has no spots on the dorsal fin.",
+    "sources": [
+      {
+        "title": "FishBase: Pomadasys kaakan",
+        "url": "https://www.fishbase.se/summary/Pomadasys-kaakan.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 80 cm TL, common length 50 cm; dorsal XII,13-15, anal III,7; 12 or more faint bars in the young, traces in adults; turbid inshore water over sand and mud to 75 m, tolerates low salinity; crustaceans and fish; spawners shoal near river mouths in winter; no maximum weight given; LC, assessed 15 July 2020 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate)"
+      },
+      {
+        "title": "Fishing Cairns: Grunter",
+        "url": "https://www.fishingcairns.com.au/target-species/grunter/",
+        "accessed": "2026-12-29",
+        "supports": "sand bars and channels of the estuary; larger fish on larger baits, with patience; schools to 8 lb on the mud flats"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "40 cm, possession limit 10"
+      }
+    ]
+  },
+  {
+    "id": "caranx-papuensis",
+    "commonName": "Brassy trevally",
+    "scientificName": "Caranx papuensis",
+    "kind": "fish",
+    "family": "Carangidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 45,
+      "max": 80,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01698,
+      "b": 2.97
+    },
+    "recordNote": "The published maximum weight (6.4 kg) and length (88 cm) are from different fish. The game stops at 80 cm: 7.6 kg, 19% over that weight.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.7,
+      "stamina": 16
+    },
+    "silhouette": "jack",
+    "tint": {
+      "body": "#b8b070",
+      "accent": "#d9c23e"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 20 trevally of all kinds in possession, no size limit (2026)."
+    },
+    "baseValue": 8,
+    "description": "A common trevally of the wharf and the flat, brassy above and silver below, that travels in schools and takes lures readily. The lower half of its tail is yellow with a narrow white edge, which tells it from other trevallies.",
+    "facts": [
+      "Only the lower lobe of the tail is yellow, with a narrow white border.",
+      "A silvery white spot sits just behind the top corner of the gill cover.",
+      "The dark spots on its sides grow more numerous with age.",
+      "The oldest one aged was five years."
+    ],
+    "visualNotes": "Oblong, compressed trevally with a gently curved forehead. Two dorsal fins: 8 short spines, then 1 spine and 21 to 23 soft rays with a raised front lobe; anal fin 16 to 19 soft rays; hard keeled scutes along the straight rear half of the lateral line; deeply forked tail on a thin stalk. Brassy to yellow-green above, silver on the sides, with scattered small black spots. A pale silver-white spot just behind the top edge of the gill cover. Upper tail lobe dusky, lower lobe yellow with a thin white edge. Mistaken for a young giant trevally (steeper head, no yellow lower lobe) or bigeye trevally (white tip on the dorsal lobe, black spot on the gill cover).",
+    "sources": [
+      {
+        "title": "FishBase: Caranx papuensis",
+        "url": "https://www.fishbase.se/summary/Caranx-papuensis.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 88 cm TL, common length 55 cm FL, maximum age 5; dorsal 9 spines, 21-23 soft rays, anal 16-19; spots, silvery white spot behind the opercle, yellow lower tail lobe with white border; lagoons and seaward reefs, sometimes rivers; eats mostly fish; alone or in schools; LC, assessed 9 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 10.1 kg at 88 cm, +58% against 6.4 kg (FishBase's largest weight, length not given))"
+      },
+      {
+        "title": "FishBase length-weight table: Caranx papuensis",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=6360&GenusName=Caranx&SpeciesName=papuensis&fc=314",
+        "accessed": "2026-12-29",
+        "supports": "every set in the table gives 10 to 12 kg at 88 cm, so the 6.4 kg fish was not that long; Guam set a 0.0202, b 2.970 (FL, n 579)"
+      },
+      {
+        "title": "Recfishwest: Scott's species, brassy trevally",
+        "url": "https://recfishwest.org.au/news/scotts-species-brassy-trevally/",
+        "accessed": "2026-12-29",
+        "supports": "travels in numbers, strikes poppers and lures hard"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "trevally: 20 in total, no size limit"
+      }
+    ]
+  },
+  {
+    "id": "caranx-sexfasciatus",
+    "commonName": "Bigeye trevally",
+    "scientificName": "Caranx sexfasciatus",
+    "kind": "fish",
+    "family": "Carangidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 45,
+      "max": 85,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0501,
+      "b": 2.71
+    },
+    "recordNote": "Fishes of Australia gives 78 cm and 7.7 kg; FishBase 120 cm total length and 18 kg. The game stops at 85 cm to the fork, 8.5 kg.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.7,
+      "stamina": 18
+    },
+    "silhouette": "jack",
+    "tint": {
+      "body": "#8aa5a0",
+      "accent": "#20282c"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 20 trevally of all kinds in possession, no size limit (2026)."
+    },
+    "baseValue": 9,
+    "description": "A silver trevally with very large eyes. By day it hangs off the reef in slow schools. At dusk the school breaks up, and each fish hunts alone through the night for fish, squid and crustaceans.",
+    "facts": [
+      "It schools by day and feeds alone at night, on fish, squid and crustaceans.",
+      "Young bigeyes have four to seven broad dark bars, and may swim well up rivers.",
+      "The oldest one aged was eleven years."
+    ],
+    "visualNotes": "Trevally with a large eye behind a clear fatty eyelid. Two dorsal fins: 8 short spines, then 1 spine and 19 to 22 soft rays; anal fin 14 to 17 rays; a line of 27 to 36 strong, dark, blackish scutes along the rear of the lateral line. Silvery olive to blue-green above, whitish below. A small black spot, much smaller than the pupil, at the top corner of the gill cover; the raised lobe of the second dorsal has a white tip; tail dark. Juveniles have 4 to 7 broad dark bars and a yellow tail, black at the upper tip. Mistaken for the giant trevally, which has a steeper forehead, a smaller eye, no gill spot and no white fin tip.",
+    "sources": [
+      {
+        "title": "FishBase: Caranx sexfasciatus",
+        "url": "https://www.fishbase.se/summary/Caranx-sexfasciatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 120 cm TL, common length 60 cm FL, maximum age 11; fin counts, scutes, gill spot, white-tipped dorsal lobe; large daytime schools, solitary at night when feeding; juveniles in estuaries and rivers; LC, assessed 13 December 2018 (as shown on FishBase, Red List version 2025-2); weight check: 18 kg is its largest published weight; FishBase's own Bayesian set gives 24.8 kg at 120 cm, +38%, so another set is used"
+      },
+      {
+        "title": "FishBase length-weight table: Caranx sexfasciatus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=1917&GenusName=Caranx&SpeciesName=sexfasciatus&fc=314",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b: Guam 2009-2013 (FL 19.1-65.3 cm, n 155); 6.72 kg at 78 cm, -13% against 7.7 kg (Fishes of Australia's largest, 78 cm FL)"
+      },
+      {
+        "title": "Fishes of Australia: Caranx sexfasciatus",
+        "url": "https://fishesofaustralia.net.au/home/species/1654",
+        "accessed": "2026-12-29",
+        "supports": "to 78 cm FL and 7.7 kg, commonly 60 cm FL; young with 4-7 broad dark bars; most active at night or twilight"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "trevally: 20 in total, no size limit"
+      }
+    ]
+  },
+  {
+    "id": "siganus-lineatus",
+    "commonName": "Goldlined rabbitfish",
+    "scientificName": "Siganus lineatus",
+    "kind": "fish",
+    "family": "Siganidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 25,
+      "max": 43,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01698,
+      "b": 3.01
+    },
+    "recordNote": "No record weight was found. 1.4 kg at 43 cm.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.2,
+      "stamina": 6
+    },
+    "silhouette": "damsel",
+    "tint": {
+      "body": "#9fb3c0",
+      "accent": "#e0a02a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Venomous spines: hold it with a wet cloth or not at all."
+    },
+    "baseValue": 7,
+    "description": "A blue-grey grazing fish covered in gold lines and spots. Schools come onto the flat with the water and scrape algae off the rock. It sometimes takes a small piece of prawn. Its spines are venomous and give a painful sting.",
+    "facts": [
+      "It has 24 spines, all of them venomous: 13 on the back, 7 underneath and 2 on each pelvic fin.",
+      "At Lizard Island, shoreline fish fed by day and went to ground at night.",
+      "Grown fish keep in groups of 10 to 25, though thousands may gather to spawn."
+    ],
+    "visualNotes": "Deep, flat-sided oval fish with a tiny blunt mouth, about half as deep as it is long. One long dorsal fin, 13 sharp spines then 10 soft rays; anal fin with 7 spines and 9 rays; each pelvic fin has a spine at both edges. Blue-grey above, silver below, with wavy gold to orange lines along the side that break into spots near the fins and tail stalk; blue lines on the cheek. One bright yellow spot, about the size of the eye, on the side under the last dorsal rays. Pale unspotted eye. Mistaken for the golden rabbitfish, Siganus guttatus, which has round gold spots in place of lines.",
+    "sources": [
+      {
+        "title": "FishBase: Siganus lineatus",
+        "url": "https://www.fishbase.se/summary/Siganus-lineatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 43 cm TL, common length 25 cm; dorsal XIII,10, anal VII,9; gold bands, yellow spot under the last dorsal rays; schools of 10-25 adults, thousands when spawning; scrapes algae; venomous; no maximum weight given; LC, assessed 12 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate)"
+      },
+      {
+        "title": "Fishes of Australia: Siganus lineatus",
+        "url": "https://fishesofaustralia.net.au/home/species/4736",
+        "accessed": "2026-12-29",
+        "supports": "wavy orange lines, large bright yellow spot below the rear of the dorsal fin, blue lines on the cheek; herbivore"
+      },
+      {
+        "title": "Fox and Bellwood (2011): Goldlined rabbitfish movements at Lizard Island",
+        "url": "https://portfolio.jcu.edu.au/publications/JCU137310",
+        "accessed": "2026-12-29",
+        "supports": "Lizard Island: shoreline fish moved and fed by day and rested at night (abstract)"
+      },
+      {
+        "title": "FAO Species Identification Guide: Siganidae",
+        "url": "https://www.fao.org/4/y0870e/y0870e27.pdf",
+        "accessed": "2026-12-29",
+        "supports": "family: two spines on each pelvic fin, venomous spines; most rabbitfishes will take an animal bait"
+      }
+    ]
+  },
+  {
+    "id": "lethrinus-harak",
+    "commonName": "Thumbprint emperor",
+    "scientificName": "Lethrinus harak",
+    "kind": "fish",
+    "family": "Lethrinidae",
+    "lengthCm": {
+      "min": 15,
+      "common": 28,
+      "max": 50,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01445,
+      "b": 2.98
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.15,
+      "stamina": 7
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#b9bfa8",
+      "accent": "#2e2c22"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 25 cm, 5 in possession (2026). Closed for five days each in October and November, on dates that move with the moon."
+    },
+    "baseValue": 9,
+    "description": "An emperor of shallow sand and seagrass, found alone or in small groups. It roots out worms, crabs and shells. The dark oval on its side is edged with yellow, and gives the fish its name.",
+    "facts": [
+      "In a Philippine study it kept to the seagrass by day and was found more on the coral at night.",
+      "It can live 15 years.",
+      "In Palau great numbers gather to spawn in the first five days of the lunar month."
+    ],
+    "visualNotes": "Perch-shaped emperor with a short blunt snout, thick lips and scaleless cheeks. One dorsal fin, 10 spines then 9 soft rays; anal fin with 3 spines and 8 rays. Olive to grey above, silver-white below. One large oval black blotch on the middle of the side below the lateral line, broadly edged in yellow. Fins white to pinkish, the dorsal and anal faintly mottled; tail orange to red. Mistaken for the Moses snapper, whose spot is higher, under the soft dorsal, with no yellow edge.",
+    "sources": [
+      {
+        "title": "FishBase: Lethrinus harak",
+        "url": "https://www.fishbase.se/summary/Lethrinus-harak.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 54.9 cm FL, common length 30 cm TL, maximum age 15; dorsal X,9, anal III,8; shallow sand, rubble, mangrove, lagoon and seagrass; worms, crustaceans, molluscs, urchins and small fish; spawning in Palau; LC, assessed 9 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 2.21 kg at 54.9 cm, -24% against 2.9 kg (FishBase's largest weight; fork length used as total))"
+      },
+      {
+        "title": "Fishes of Australia: Lethrinus harak",
+        "url": "https://fishesofaustralia.net.au/home/species/2751",
+        "accessed": "2026-12-29",
+        "supports": "large elliptical black blotch broadly edged in yellow; orange to red tail"
+      },
+      {
+        "title": "Honda and others (2016): Fish movements between seagrass, mangrove and reef, Aquatic Biology 24:163-174",
+        "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/61151/b024p163_20160425.pdf",
+        "accessed": "2026-12-29",
+        "supports": "seagrass bed by day, on the coral reef more at night"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "25 cm, possession limit 5"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "lethrinus-nebulosus",
+    "commonName": "Spangled emperor",
+    "scientificName": "Lethrinus nebulosus",
+    "kind": "fish",
+    "family": "Lethrinidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 55,
+      "max": 85,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0166,
+      "b": 2.98
+    },
+    "recordNote": "FishBase calls 70 cm common. The game uses 55, so that legal fish and undersized ones are both met.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.35,
+      "stamina": 20
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#c2a860",
+      "accent": "#7fb2cf"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 45 cm, 5 in possession (2026). Closed for five days each in October and November, on dates that move with the moon."
+    },
+    "baseValue": 28,
+    "description": "A large bronze emperor with a pale blue spot on every scale. It feeds over sand and rubble near the reef, crushing urchins, shells and crabs with rounded side teeth. Hooked, it runs for the coral.",
+    "facts": [
+      "It can live 28 years.",
+      "Its side teeth are rounded like cobbles, for crushing shells and urchins.",
+      "Young ones form large schools over sheltered sand and seagrass."
+    ],
+    "visualNotes": "Large deep-bodied emperor with a sloping, nearly straight forehead and a longish snout; cheeks without scales. One dorsal fin, 10 spines then 9 soft rays; anal fin with 3 spines and 8 rays. Yellowish to bronze, paler below, with a pale blue or white spot at the centre of each scale, so the side looks spangled. Three blue streaks or lines of spots run from the eye. Red-edged dorsal fin. Sometimes faint dark bars and a square dark blotch above the pectoral fin. Mistaken for the grass emperor, which lacks the blue scale spots.",
+    "sources": [
+      {
+        "title": "FishBase: Lethrinus nebulosus",
+        "url": "https://www.fishbase.se/summary/Lethrinus-nebulosus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 87 cm TL, common length 70 cm, maximum age 28; dorsal X,9, anal III,8; reefs, lagoons, seagrass and sand; urchins, molluscs and crustaceans; molar side teeth; juveniles school in sheltered sand; LC, assessed 11 July 2023 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 10 kg at 87 cm, +19% against 8.4 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Lethrinus nebulosus",
+        "url": "https://fishesofaustralia.net.au/home/species/2754",
+        "accessed": "2026-12-29",
+        "supports": "pale blue spots on the scale centres, three blue streaks from the eye, reddish dorsal margin, square black blotch at times"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "45 cm, possession limit 5"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "plectropomus-leopardus",
+    "commonName": "Common coral trout",
+    "scientificName": "Plectropomus leopardus",
+    "kind": "fish",
+    "family": "Epinephelidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 45,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01202,
+      "b": 3.04
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.5,
+      "stamina": 16
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#b5482e",
+      "accent": "#3f8fd0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 38 cm, 7 coral trout of all kinds. Closed for five days each in October and November, on dates that move with the moon (2026)."
+    },
+    "baseValue": 45,
+    "description": "A red, brown or olive reef fish covered in small blue spots, and one of the most sought after on the Great Barrier Reef. It waits beside the coral by day and rushes small fish. At night it lies still under a ledge.",
+    "facts": [
+      "It hunts by day and lies still under a ledge at night.",
+      "It can change colour in moments, and often goes mottled when hunting.",
+      "Coral trout start as females, and some become males.",
+      "They gather to spawn round the new moon."
+    ],
+    "visualNotes": "Long-bodied grouper with a big mouth, a pair of large canine teeth at the front and more along the lower jaw. One dorsal fin, 7 or 8 weak spines then 10 to 12 soft rays; anal fin with 3 spines and 8 rays; tail almost straight-edged with a thin white rear margin. Orange-red, olive or brown, covered on head, body and fins (not the belly) with many small round bright blue spots, evenly spaced. A blue ring, sometimes broken, round the eye. Mistaken for the barcheek coral trout, which has some spots on the head stretched into dashes; and for the bluespotted coral trout, which has dark saddles over the back.",
+    "sources": [
+      {
+        "title": "FishBase: Plectropomus leopardus",
+        "url": "https://www.fishbase.se/summary/Plectropomus-leopardus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 120 cm SL, common length 35 cm SL, maximum age 26 (14 on the Great Barrier Reef); dorsal VII-VIII,10-12, anal III,8; blue spots, white tail margin; inactive at night under ledges; adults eat mainly fish; spawning groups round the new moon; female first; LC, assessed 20 November 2016 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 25.2 kg at 120 cm, +7% against 23.6 kg (FishBase's largest weight; standard length used as total))"
+      },
+      {
+        "title": "Fishes of Australia: Plectropomus leopardus",
+        "url": "https://fishesofaustralia.net.au/home/species/4518",
+        "accessed": "2026-12-29",
+        "supports": "blue ring round the eye; rapid colour change, mottled when hunting; how barcheek and bluespotted trout differ"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "38 cm; possession limit 7 coral trout; reef fish closures"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-carponotatus",
+    "commonName": "Stripey snapper",
+    "scientificName": "Lutjanus carponotatus",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 12,
+      "common": 25,
+      "max": 40,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01549,
+      "b": 2.94
+    },
+    "recordNote": "No record weight was found. 0.8 kg at 40 cm.",
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.15,
+      "stamina": 5
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#b9c3c8",
+      "accent": "#e0a82c"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 25 cm; counts toward 20 reef fish in all (2026). Closed for five days each in October and November, on dates that move with the moon."
+    },
+    "baseValue": 6,
+    "description": "A small snapper with yellow stripes, common on reefs along this coast. Tagged fish at Lizard Island stayed on the reef by day and left it at night. It is often met in schools of 20 or 30.",
+    "facts": [
+      "Tagged stripeys at Lizard Island rested on the reef by day and moved off it at night.",
+      "It can live 20 years.",
+      "It is often met in schools of 20 or 30."
+    ],
+    "visualNotes": "Small snapper with a pointed snout and a steep forehead. One dorsal fin, 10 spines then 14 to 16 soft rays; anal fin with 3 spines and 9 rays. Blue-grey above, white to yellowish below, with 8 or 9 yellow to orange-brown stripes along the side. All fins yellow. One distinct black spot at the top of the pectoral fin base. Juveniles have a broad white stripe from snout to tail with dark stripes above and below. Mistaken for the brownstripe snapper, which has fewer, browner stripes; count the stripes and look for the black spot at the pectoral.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus carponotatus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-carponotatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 40 cm TL, common length 30 cm, maximum age 20; dorsal X,14-16, anal III,9; eight or nine stripes, black spot at the pectoral base; schools of 20-30; no maximum weight given; LC, assessed 28 June 2018 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate)"
+      },
+      {
+        "title": "Fishes of Australia: Lutjanus carponotatus",
+        "url": "https://fishesofaustralia.net.au/home/species/552",
+        "accessed": "2026-12-29",
+        "supports": "8-9 yellow to golden-brown stripes, yellow fins, black pectoral spot; juvenile stripes"
+      },
+      {
+        "title": "Collins and others (2024): Diel movements of reef fishes at Lizard Island, Coral Reefs",
+        "url": "https://doi.org/10.1007/s00338-024-02573-x",
+        "accessed": "2026-12-29",
+        "supports": "Lizard Island: five tagged stripeys rested on the reef by day and moved off it at night"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "25 cm; coral reef fin fish, 20 in all"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "euthynnus-affinis",
+    "commonName": "Mackerel tuna",
+    "scientificName": "Euthynnus affinis",
+    "kind": "fish",
+    "family": "Scombridae",
+    "lengthCm": {
+      "min": 35,
+      "common": 55,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00977,
+      "b": 3.05
+    },
+    "recordNote": "FishBase gives lengths to the fork (100 cm). The number of belly spots drawn (2 to 5) is an estimate: the sources say several.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.9,
+      "stamina": 24
+    },
+    "silhouette": "tuna",
+    "tint": {
+      "body": "#2e4a66",
+      "accent": "#c9d3d8"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 9,
+    "description": "A small tuna that stays close to the coast. Schools push small fish against the surface and feed on them there, often under diving terns. It takes small metal lures wound fast, and makes long runs.",
+    "facts": [
+      "Schools may hold from a hundred to more than five thousand fish, often mixed with other tunas of the same size.",
+      "It has several dark spots on the belly below the pectoral fin, like fingerprints.",
+      "It ranges the open sea but stays close to the shore."
+    ],
+    "visualNotes": "Small solid tuna, spindle-shaped. Two dorsal fins almost touching: the first with 10 to 15 spines, tall in front and scooped like a sickle, the second low; then 8 to 10 finlets above and 6 to 8 below. Thin tail stalk with a keel each side, crescent tail. Dark blue back with a patch of broken, wavy, slanting dark stripes behind the middle of the first dorsal; lower side and belly plain silver-white, with several (often 2 to 5) dark spots between the pectoral and pelvic fins. Mistaken for a skipjack, whose stripes run along the belly, or a longtail tuna, which has no belly spots.",
+    "sources": [
+      {
+        "title": "FishBase: Euthynnus affinis",
+        "url": "https://www.fishbase.se/summary/Euthynnus-affinis.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 100 cm FL, common length 60 cm FL, maximum age 6; first dorsal 10-15 spines, finlets 8-10 and 6-8; striped pattern on the rear back, dark spots between pelvic and pectoral fins; schools of 100 to over 5,000; stays close to the coast; small fish, squid, crustaceans; LC, assessed 1 March 2022 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 12.3 kg at 100 cm, -12% against 14 kg (FishBase's largest weight; fork length used as total))"
+      },
+      {
+        "title": "Fishes of Australia: Euthynnus affinis",
+        "url": "https://fishesofaustralia.net.au/home/species/720",
+        "accessed": "2026-12-29",
+        "supports": "wavy oblique stripes behind the middle of the first dorsal fin; several dark spots above the pelvic fins; to 100 cm and about 14 kg"
+      },
+      {
+        "title": "Fish and Boat Magazine: Inshore pelagic tips",
+        "url": "https://fishandboat.com.au/?p=1064",
+        "accessed": "2026-12-29",
+        "supports": "found by birds and surface splashes; small metal lures wound fast"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-argentimaculatus",
+    "commonName": "Mangrove jack",
+    "scientificName": "Lutjanus argentimaculatus",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 42,
+      "max": 100,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01514,
+      "b": 2.96
+    },
+    "recordNote": "FishBase's 150 cm maximum doesn't fit its own 12 kg record. The game follows the east coast figures.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.9,
+      "stamina": 14
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#7a3f2c",
+      "accent": "#c98a6a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 35 cm, 5 in possession (2026)."
+    },
+    "baseValue": 30,
+    "description": "A strong red-brown snapper that lies among mangrove roots and sunken timber, and runs back to them as soon as it is hooked. Jacks spend their first years in the estuary and leave for the reef at about 40 to 50 cm.",
+    "facts": [
+      "Jacks leave the estuaries for offshore reefs at about 40 to 50 cm.",
+      "It feeds mainly at night, on fish and crustaceans.",
+      "On Australia's east coast the longest measured was 104 cm, the heaviest 14.5 kg and the oldest 39 years.",
+      "Small ones have about eight white bars and one or two blue lines across the cheek."
+    ],
+    "visualNotes": "Thickset snapper with a long snout and strong canine teeth. One dorsal fin, 10 spines then 13 or 14 soft rays; anal fin with 3 spines and 8 rays; tail only slightly scooped. Greenish-brown to brick red, silvery white under the belly, each scale with a paler edge; fish from deep water red all over. Scale rows on the back run level with the lateral line. Juveniles have about 8 thin whitish bars and 1 or 2 blue lines on the cheek. No black spot. Mistaken for the red bass, which must go back: the red bass is darker, has a deep groove from nostril to eye, and scale rows that slant upward.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus argentimaculatus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-argentimaculatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 150 cm TL, common length 80 cm, but 104 cm, 14.5 kg and 39 years for the east coast of Australia (Andrew McDougall, pers. comm., on the same page); dorsal X,13-14, anal III,8; juveniles in mangrove estuaries, adults offshore; mainly nocturnal; fishes and crustaceans; LC, assessed 4 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 14.1 kg at 104 cm, -2% against 14.5 kg (the east coast maximum))"
+      },
+      {
+        "title": "Fishes of Australia: Lutjanus argentimaculatus",
+        "url": "https://fishesofaustralia.net.au/home/species/548",
+        "accessed": "2026-12-29",
+        "supports": "moves offshore at 40-50 cm; feeds mainly at night; juvenile bars and cheek lines; how the red bass differs"
+      },
+      {
+        "title": "Fishing Cairns: Mangrove jack",
+        "url": "https://www.fishingcairns.com.au/target-species/mangrove-jack/",
+        "accessed": "2026-12-29",
+        "supports": "ambushes from structure and turns for it at full speed; to 50 cm well upstream"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "35 cm, possession limit 5"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-johnii",
+    "commonName": "Golden snapper (fingermark)",
+    "scientificName": "Lutjanus johnii",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 45,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01514,
+      "b": 2.96
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.6,
+      "stamina": 18
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#c79a4e",
+      "accent": "#2b2622"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 35 cm, 5 in possession (2026)."
+    },
+    "baseValue": 38,
+    "description": "A copper-gold snapper of deep holes and sunken timber, with one dark mark on its side. The colour and the mark fade soon after it is landed. The largest feed mostly at night.",
+    "facts": [
+      "The dark mark fades soon after the fish is landed.",
+      "The young live in mangrove estuaries, the grown fish further out.",
+      "It eats fish, shrimps, crabs and squid."
+    ],
+    "visualNotes": "Deep-headed snapper with a steep forehead. One dorsal fin, 10 spines then 13 or 14 soft rays; anal fin with 3 spines and 8 rays. Yellow to bronze or copper with a silver sheen, silver-white below. A reddish-brown spot at the centre of each scale, lining up into fine level stripes along the side. One large black blotch, mostly above the lateral line, under the front of the soft dorsal. Scale rows on the back run level with the lateral line. Mistaken for the Moses snapper, which is smaller and pinker, has no fine lines, and has scale rows that slant upward.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus johnii",
+        "url": "https://www.fishbase.se/summary/Lutjanus-johnii.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 106 cm TL, common length 50 cm; dorsal X,13-14, anal III,8; scale spots forming lines, black blotch; juveniles in mangrove estuaries, adults probably on reefs; fishes, shrimps, crabs, cephalopods; LC, assessed 5 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 15 kg at 106 cm, +7% against 14 kg (a Cairns guide's largest; FishBase's own 28.5 kg is out of line with every set in its table))"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus johnii",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=264&GenusName=Lutjanus&SpeciesName=johnii&fc=323",
+        "accessed": "2026-12-29",
+        "supports": "the sound sets give 11 to 17 kg at 100 cm, so 28.5 kg is not used"
+      },
+      {
+        "title": "Fishes of Australia: Lutjanus johnii",
+        "url": "https://fishesofaustralia.net.au/home/species/558",
+        "accessed": "2026-12-29",
+        "supports": "yellowish with a bronze to silver sheen; black blotch; fine lines along the side"
+      },
+      {
+        "title": "Fishing Cairns: Fingermark",
+        "url": "https://www.fishingcairns.com.au/target-species/fingermark/",
+        "accessed": "2026-12-29",
+        "supports": "copper colour and thumbprint that fade; deep holes and snags; slow growing; to 10 kg at Cairns"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "to 14 kg"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "35 cm, possession limit 5"
+      }
+    ]
+  },
+  {
+    "id": "lates-calcarifer",
+    "commonName": "Barramundi",
+    "scientificName": "Lates calcarifer",
+    "kind": "fish",
+    "family": "Latidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 75,
+      "max": 150,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00977,
+      "b": 3.0
+    },
+    "recordNote": "FishBase gives 60 kg and 200 cm. The game stops at 150 cm and 33 kg, near the 35 kg a Cairns calendar gives.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.7,
+      "stamina": 34
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#a9b0ac",
+      "accent": "#5a5f58"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland east coast: closed 1 November to 31 January. 58 to 120 cm, 5 in possession (2026)."
+    },
+    "baseValue": 70,
+    "description": "The best-known fish of Australia's north: long and silver, with a dished forehead, a large mouth and an eye that shines red in torchlight. It waits beside timber and mangrove roots for whatever the tide brings past. Most small ones are male, and the largest are female.",
+    "facts": [
+      "Barramundi change from male to female, usually at three to five years old.",
+      "They go down to the salt mudflats to spawn between September and March.",
+      "The season is shut from 1 November to 31 January, while they breed.",
+      "Its eye glows bright red at night when a light catches it."
+    ],
+    "visualNotes": "Long, deep-shouldered fish with a small pointed head, a scooped (concave) forehead, and a large slanting mouth that reaches behind the eye. Two dorsal fins joined at the base: the first with 7 to 9 strong spines, the second with 10 or 11 soft rays and a rounded edge; anal fin with 3 spines and 7 or 8 rays, short and rounded; tail large and round like a paddle. Silver, olive-grey or grey-blue above, silver on the sides, pale below; fins dark brown or grey; big scales. Eye golden-brown, glowing red in light. No bars or spots. Mistaken for a snook, which has a black line down the side and a forked tail.",
+    "sources": [
+      {
+        "title": "FishBase: Lates calcarifer",
+        "url": "https://www.fishbase.se/summary/Lates-calcarifer.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 200 cm TL, common length 150 cm, maximum age 35; dorsal VII-IX,10-11, anal III,7-8; mouth reaching behind the eye, rounded tail; cover under banks, logs and overhanging plants; fishes and crustaceans; LC, assessed 15 February 2019 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 78.2 kg at 200 cm, +30% against 60 kg (FishBase's largest weight; every sound set in its table is heavier still))"
+      },
+      {
+        "title": "Fishes of Australia: Lates calcarifer",
+        "url": "https://fishesofaustralia.net.au/home/species/4643",
+        "accessed": "2026-12-29",
+        "supports": "concave head, red eye-glow; male to female at 3-5 years; spawns September to March on shallow estuarine mudflats"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "closed 1 November to 31 January on the east coast; 58 to 120 cm; possession limit 5"
+      }
+    ]
+  },
+  {
+    "id": "scomberoides-commersonnianus",
+    "commonName": "Giant queenfish",
+    "scientificName": "Scomberoides commersonnianus",
+    "kind": "fish",
+    "family": "Carangidae",
+    "lengthCm": {
+      "min": 35,
+      "common": 70,
+      "max": 115,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01096,
+      "b": 2.92
+    },
+    "recordNote": "Counts of the side blotches run from 5 or 6 to 8 between sources.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 1.6,
+      "stamina": 26
+    },
+    "silhouette": "jack",
+    "tint": {
+      "body": "#aeb8a0",
+      "accent": "#4d565a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 50 cm, 5 in possession (2026)."
+    },
+    "baseValue": 14,
+    "description": "A long, flat-sided silver fish that hunts around the river mouth and the edges of the flat. It chases lures worked across the surface and often jumps when hooked. It is best eaten the day it is caught.",
+    "facts": [
+      "Females are ready to breed at about 63 cm, when they are four or five years old.",
+      "It has a single row of five to eight large dark blotches along the side, high up.",
+      "It eats fish, squid and whatever else is swimming in open water."
+    ],
+    "visualNotes": "Long, very flat-sided fish, like a blade, with a blunt snout and a big mouth that reaches well past the eye. First dorsal is 6 or 7 separate short spines with no membrane between them, then 1 spine and 19 to 21 soft rays with a raised front lobe; the rear rays look like finlets; anal fin similar, 16 to 19 rays; deeply forked tail. No scutes. Greenish-blue above, silver to pale gold on the side. One row of 5 to 8 large dusky oval blotches along the upper side, touching or just above the lateral line. No dark tip on the dorsal lobe. Mistaken for the lesser queenfish, which has two rows of smaller spots and a black-tipped dorsal lobe.",
+    "sources": [
+      {
+        "title": "FishBase: Scomberoides commersonnianus",
+        "url": "https://www.fishbase.se/summary/Scomberoides-commersonnianus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 120 cm TL, common length 90 cm FL; dorsal 19-21 soft rays, anal 16-19; coastal water near reefs and islands, sometimes estuaries; fishes, cephalopods; LC, assessed 10 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 12.9 kg at 120 cm, -19% against 16 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Scomberoides commersonnianus",
+        "url": "https://fishesofaustralia.net.au/home/species/1660",
+        "accessed": "2026-12-29",
+        "supports": "single row of 5-6 large blotches touching or above the lateral line; mouth well past the eye; no dark dorsal tip; matures at 63 cm FL and 4-5 years"
+      },
+      {
+        "title": "Fishing Cairns: Queenfish",
+        "url": "https://www.fishingcairns.com.au/target-species/queenfish/",
+        "accessed": "2026-12-29",
+        "supports": "leaps again and again; surface poppers, trolled minnows; fair eating fresh, does not freeze"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "50 cm, possession limit 5"
+      }
+    ]
+  },
+  {
+    "id": "gnathanodon-speciosus",
+    "commonName": "Golden trevally",
+    "scientificName": "Gnathanodon speciosus",
+    "kind": "fish",
+    "family": "Carangidae",
+    "lengthCm": {
+      "min": 20,
+      "common": 60,
+      "max": 110,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01318,
+      "b": 2.96
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.75,
+      "stamina": 24
+    },
+    "silhouette": "jack",
+    "tint": {
+      "body": "#d9c06a",
+      "accent": "#26241e"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 20 trevally of all kinds in possession, no size limit (2026)."
+    },
+    "baseValue": 14,
+    "description": "A golden, thick-lipped trevally with almost no teeth. It roots in the sand for crabs and shrimps, sending up puffs that can be seen from a distance. The young are bright yellow with black bars, and swim beside sharks and turtles.",
+    "facts": [
+      "Young ones swim beside sharks, big fish and turtles, which keeps other hunters away.",
+      "Very small ones shelter among the tentacles of jellyfish.",
+      "It roots in the sand for its food."
+    ],
+    "visualNotes": "Stout, deep trevally with a blunt rounded head and thick, fleshy, rubbery lips. Two dorsal fins: 7 short spines, then 1 spine and 18 to 20 soft rays; anal fin 15 to 17 soft rays; weak scutes near the forked tail. Adults silver-gold, often with faint bars, and a scatter of black blotches (no two alike) on the rear side; fins yellowish, tail tips dark. Juveniles are bright yellow with narrow black bars, the first through the eye. Mistaken for the giant trevally, which has a steeper head, strong scutes and no blotches; the thick lips and black blotches are the tell.",
+    "sources": [
+      {
+        "title": "FishBase: Gnathanodon speciosus",
+        "url": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 120 cm TL, common length 75 cm FL; dorsal 18-20 soft rays, anal 15-17; roots in sand for crustaceans; juveniles among jellyfish and piloting sharks; LC, assessed 9 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 18.8 kg at 120 cm, +25% against 15 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Gnathanodon speciosus",
+        "url": "https://fishesofaustralia.net.au/home/species/4274",
+        "accessed": "2026-12-29",
+        "supports": "silvery grey with black blotches; juveniles bright yellow with narrow blackish bars, the first through the eye; pilots sharks, large fish and turtles"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "trevally: 20 in total, no size limit"
+      }
+    ]
+  },
+  {
+    "id": "caranx-ignobilis",
+    "commonName": "Giant trevally",
+    "scientificName": "Caranx ignobilis",
+    "kind": "fish",
+    "family": "Carangidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 75,
+      "max": 140,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01698,
+      "b": 2.96
+    },
+    "recordNote": "A 150 cm legend weighs 46.9 kg by this set, not the 60 the dossier guessed, and is 1.07 times this pool's 140 cm. The most the rule allows (1.1 times) is 154 cm, 50.7 kg. The all-tackle record is 72.8 kg.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 2.4,
+      "stamina": 55,
+      "seeksCover": false
+    },
+    "silhouette": "jack",
+    "tint": {
+      "body": "#9aa3a6",
+      "accent": "#3b4144"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 20 trevally of all kinds in possession, no size limit (2026). Trevally are not on the reef fish list, so the October and November closures leave it out."
+    },
+    "baseValue": 20,
+    "description": "The largest of the trevallies, with a steep, heavy head and a deep body. It strikes surface lures hard, and often strikes again when it misses. Most stay close to one reef. The Boundary Rider is one of these.",
+    "facts": [
+      "The all-tackle record is 72.8 kg, from Kagoshima in Japan in 2006.",
+      "In a tracking study off Townsville, nearly all detections were at the reef where the fish was tagged.",
+      "It hunts at night as well as by day, for fish, crabs and spiny lobsters.",
+      "Large ones can carry ciguatera, a poison that builds up along the food chain."
+    ],
+    "visualNotes": "The heaviest trevally: massive steep blunt forehead, deep shoulders, narrow tail stalk. Two dorsal fins: 8 short spines, then 1 spine and 18 to 21 soft rays; anal fin 15 to 17 soft rays, both with raised sickle-shaped front lobes; strong keeled scutes along the straight rear half of the lateral line; stiff, deeply forked tail; long curved pectorals. Silver-grey to dusky gold, some almost black, sometimes with faint dark bands over the back; fins plain grey to black (yellowish in muddy water). No dark spot on the gill cover. Mistaken for the bigeye trevally (black gill spot, white fin tip, gentler forehead).",
+    "sources": [
+      {
+        "title": "FishBase: Caranx ignobilis",
+        "url": "https://www.fishbase.se/summary/Caranx-ignobilis.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 170 cm TL, common length 100 cm; dorsal 18-21 soft rays, anal 15-17; clear lagoon and seaward reefs, juveniles in estuaries; crabs, spiny lobsters and fishes at night; ciguatera; LC, assessed 9 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 67.9 kg at 170 cm, -15% against 80 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Caranx ignobilis",
+        "url": "https://fishesofaustralia.net.au/home/species/4268",
+        "accessed": "2026-12-29",
+        "supports": "steep head, robust scutes, no dark spot on the gill cover; silvery, dusky golden to almost black; spawns in summer on seaward reefs"
+      },
+      {
+        "title": "Lédée and others (2015): Movements of giant trevally off Townsville, Animal Biotelemetry 3:6",
+        "url": "https://link.springer.com/article/10.1186/s40317-015-0024-0",
+        "accessed": "2026-12-22",
+        "supports": "20 fish tagged off Townsville; nearly 99% of detections at the reef where each was tagged"
+      },
+      {
+        "title": "Sport Fishing: giant trevally record",
+        "url": "https://www.sportfishingmag.com/?p=46715",
+        "accessed": "2026-12-22",
+        "supports": "all-tackle record 160 lb 7 oz (72.8 kg), Kagoshima, 22 May 2006 (search excerpt)"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "trevally: 20 in total, no size limit"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "no trevally is on the list of reef fish the closures cover"
+      }
+    ]
+  },
+  {
+    "id": "scomberomorus-queenslandicus",
+    "commonName": "School mackerel",
+    "scientificName": "Scomberomorus queenslandicus",
+    "kind": "fish",
+    "family": "Scombridae",
+    "lengthCm": {
+      "min": 35,
+      "common": 60,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00832,
+      "b": 3.03
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.6,
+      "stamina": 18
+    },
+    "silhouette": "wahoo",
+    "tint": {
+      "body": "#8fa6b3",
+      "accent": "#6f6a55"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 50 cm, 10 in possession (2026)."
+    },
+    "baseValue": 24,
+    "description": "A small spotted mackerel that comes into bays and estuaries in schools in midwinter and early spring, following bait fish. Its teeth cut light line, so a short wire trace helps. It is good to eat.",
+    "facts": [
+      "Schools move into Queensland's bays and estuaries in midwinter and early spring.",
+      "It spawns from October to January in Queensland.",
+      "It lives only round New Guinea and Australia."
+    ],
+    "visualNotes": "Slim, silver mackerel with a pointed snout and sharp flat teeth. Two dorsal fins: a long low first with 16 to 18 spines, jet black with a clear white patch between the 6th and last spine; a short second with 17 to 19 rays; then 9 to 11 finlets above and below; keeled thin tail stalk, crescent tail. Blue-green back, silver side with about 3 loose rows of round bronze-grey blotches, bigger than a pupil. Lateral line curves down gently. Mistaken for a young Spanish mackerel, which has narrow upright wavy bars and a lateral line with a sudden drop; and for the spotted mackerel, which has many small spots.",
+    "sources": [
+      {
+        "title": "FishBase: Scomberomorus queenslandicus",
+        "url": "https://www.fishbase.se/summary/Scomberomorus-queenslandicus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 100 cm FL, common length 80 cm FL, largest weight 12.2 kg; first dorsal 16-18 spines, jet black with white between the 6th and last; three rows of blotches; inshore in midwinter and early spring; range 7-35°S, 110-157°E; trolled spoons and cut bait; LC, assessed 8 September 2022 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 9.55 kg at 100 cm, +19% against 8 kg (Fishes of Australia's 100 cm fish; fork length used as total))"
+      },
+      {
+        "title": "Fishes of Australia: Scomberomorus queenslandicus",
+        "url": "https://fishesofaustralia.net.au/home/species/2544",
+        "accessed": "2026-12-29",
+        "supports": "to at least 100 cm and 8 kg; blotches; white patch in the first dorsal; spawns October to January"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "50 cm, possession limit 10"
+      }
+    ],
+    "recordNote": "Fishes of Australia gives 100 cm and 8 kg; FishBase gives 100 cm to the fork and 12.2 kg. The set used falls between them, 9.6 kg."
+  },
+  {
+    "id": "eleutheronema-tetradactylum",
+    "commonName": "Blue threadfin (Cooktown salmon)",
+    "scientificName": "Eleutheronema tetradactylum",
+    "kind": "fish",
+    "family": "Polynemidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 50,
+      "max": 100,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00617,
+      "b": 3.07
+    },
+    "recordNote": "FishBase's 200 cm and 145 kg are set aside; the Australian fish are a metre at most in every guide read.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.5,
+      "stamina": 16
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#a3b4bd",
+      "accent": "#d6b64a"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Queensland: at least 40 cm, 10 in possession (2026)."
+    },
+    "baseValue": 26,
+    "description": "Not a salmon, but a blunt-nosed, silver-blue threadfin of shallow, muddy water. Loose threads under its throat help it find prawns where it can't see them. In winter the adults swim up the rivers. It is good to eat.",
+    "facts": [
+      "Four loose threads below each pectoral fin help it find food in muddy water.",
+      "It starts life male and becomes female.",
+      "In winter, adults swim up the rivers.",
+      "One of its old names in Australia is Cooktown salmon."
+    ],
+    "visualNotes": "Slender silver fish with a clear, blunt, overhanging snout above an underslung mouth, and fatty tissue over the eye. Two well separated dorsal fins: 8 spines, then 1 spine and 13 to 15 soft rays; anal fin with 3 spines and 14 to 16 rays; large deeply forked tail. Under each pectoral fin, 4 long loose white threads. Silver-blue above, white below; pectoral fins dusky yellow; base of the tail yellowish, the rest blackish. No spots or bars. Mistaken for the king threadfin, which has five threads and a larger, more golden body: count the threads.",
+    "sources": [
+      {
+        "title": "FishBase: Eleutheronema tetradactylum",
+        "url": "https://www.fishbase.se/summary/Eleutheronema-tetradactylum.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 200 cm TL, common length 50 cm; second dorsal 13-15 soft rays, anal 14-16, pectoral filaments 4; shallow muddy coast; adults ascend rivers in winter; prawns and fish; male first; its 145 kg maximum weight is not believable for this fish and is not used; not evaluated by IUCN (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 8.52 kg at 100 cm, -5% against 9 kg (a Cairns calendar's largest, taken as a metre-long fish))"
+      },
+      {
+        "title": "FishBase length-weight table: Eleutheronema tetradactylum",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=340&GenusName=Eleutheronema&SpeciesName=tetradactylum&fc=361",
+        "accessed": "2026-12-29",
+        "supports": "Western Australian sets give 8.5 kg at 100 cm, the same as the set used"
+      },
+      {
+        "title": "Fishing Cairns: Salmon (threadfins)",
+        "url": "https://www.fishingcairns.com.au/target-species/salmon/",
+        "accessed": "2026-12-29",
+        "supports": "two threadfins at Cairns; average catches 50 cm to just under 1 m; excellent eating"
+      },
+      {
+        "title": "WA Fisheries: Blue threadfin fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blue-threadfin/",
+        "accessed": "2026-12-29",
+        "supports": "threads used to sense prey; herds bait"
+      },
+      {
+        "title": "Wikipedia: Eleutheronema tetradactylum",
+        "url": "https://en.wikipedia.org/wiki/Eleutheronema_tetradactylum",
+        "accessed": "2026-12-29",
+        "supports": "called Cooktown salmon, among other names (read for the dossier)"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "40 cm, possession limit 10"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-malabaricus",
+    "commonName": "Saddletail snapper (nannygai)",
+    "scientificName": "Lutjanus malabaricus",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 25,
+      "common": 50,
+      "max": 90,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01585,
+      "b": 2.97
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.5,
+      "stamina": 24
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#c8452f",
+      "accent": "#f0b8a0"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 40 cm, 9 in possession together with crimson snapper (2026). Closed for five days each in October and November, on dates that move with the moon."
+    },
+    "baseValue": 36,
+    "description": "A plain red snapper from the deep side of the reef, usually called nannygai. It feeds mostly at night, and it schools, so one often means more. Boats fish for it on the small tides, when the current is weak enough to hold a bait on the bottom.",
+    "facts": [
+      "It feeds mostly at night, on fish and a few squid and crabs.",
+      "It can live 48 years.",
+      "Schools often mix with the crimson snapper, and the two share a bag limit."
+    ],
+    "visualNotes": "Deep-bodied snapper with a large mouth and a steep, slightly rounded forehead. One dorsal fin, 11 spines then 12 to 14 soft rays; anal fin with 3 spines and 8 or 9 rays; tail straight-edged. Red to orange-red all over, paler below, fins reddish. Juveniles have a broad slanting dark band from the snout to the front of the dorsal fin, and a black saddle on the tail stalk with a pearl-white front edge; adults lose both. Mistaken for the crimson snapper (small mouth, neater head) and for a plain old red emperor (15 or 16 soft dorsal rays). The large mouth tells it from the crimson.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus malabaricus",
+        "url": "https://www.fishbase.se/summary/Lutjanus-malabaricus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 100 cm TL, common length 50 cm, maximum age 48; dorsal XI,12-14, anal III,8-9; red, juvenile band and tail saddle; mixed shoals with L. erythropterus; mainly fishes; forages mostly at night; LC, assessed 28 June 2018 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 13.8 kg at 100 cm, +2% against 13.6 kg (the 30 lb a Cairns guide calls common; FishBase's own 7.9 kg is below every set in its table at 100 cm))"
+      },
+      {
+        "title": "FishBase length-weight table: Lutjanus malabaricus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=162&GenusName=Lutjanus&SpeciesName=malabaricus&fc=323",
+        "accessed": "2026-12-29",
+        "supports": "Great Barrier Reef 15-18°S, 1981-83, n 173: a 0.0275, b 2.830, 12.6 kg at 100 cm"
+      },
+      {
+        "title": "Fishing Cairns: Nannygai",
+        "url": "https://www.fishingcairns.com.au/target-species/nannygai/",
+        "accessed": "2026-12-29",
+        "supports": "large-mouth nannygai to 30 lb; deep water, night, cooler months"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "40 cm; possession limit 9 with crimson snapper"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "choerodon-schoenleinii",
+    "commonName": "Blackspot tuskfish",
+    "scientificName": "Choerodon schoenleinii",
+    "kind": "fish",
+    "family": "Labridae",
+    "lengthCm": {
+      "min": 20,
+      "common": 45,
+      "max": 90,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00933,
+      "b": 3.09
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.6,
+      "stamina": 18
+    },
+    "silhouette": "hogfish",
+    "tint": {
+      "body": "#5f9a94",
+      "accent": "#2a6fb0"
+    },
+    "conservation": {
+      "iucn": "NT",
+      "releaseOnly": false,
+      "note": "Queensland: at least 30 cm, 6 tuskfish of all kinds (2026). Closed for five days each in October and November, on dates that move with the moon."
+    },
+    "baseValue": 34,
+    "description": "A blue-green wrasse with blue tusks, used for pulling shells and crabs apart. It comes onto the flat with the tide and turns over rubble for food. At night it lies still in a hollow it sweeps in the sand.",
+    "facts": [
+      "It moves about by day and lies still at night, in a crater it sweeps in the sand.",
+      "It eats crabs, shells and sea urchins.",
+      "It starts as a female; some later become males."
+    ],
+    "visualNotes": "Heavy, deep-headed wrasse with a steep forehead and strong jaws; two pairs of bluish tusk-like canine teeth stick out at the front. One long dorsal fin, 13 spines then 7 soft rays; anal fin with 3 spines and 10 rays; big scales. Blue-green to grey-green, each body scale with a blue bar or centre, making rows of blue spots along the side; blue about the head, chin and fins. One small black spot on the body at the base of the last dorsal spine. Juveniles have a white saddle behind the spot. Mistaken for the blue tuskfish or a hogfish: the single small black spot is the tell.",
+    "sources": [
+      {
+        "title": "FishBase: Choerodon schoenleinii",
+        "url": "https://www.fishbase.se/summary/Choerodon-schoenleinii.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 100 cm TL; dorsal XIII,7, anal III,10; blue scale centres, small dark spot at the last dorsal spine, juvenile saddle; sandy and weedy areas near reefs; crustaceans, molluscs and urchins; NT, assessed 30 April 2004 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 14.1 kg at 100 cm, -9% against 15.5 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Choerodon schoenleinii",
+        "url": "https://fishesofaustralia.net.au/home/species/1928",
+        "accessed": "2026-12-29",
+        "supports": "bluish bar on each scale, black spot at the last dorsal spine, juvenile saddle; female first"
+      },
+      {
+        "title": "Kawabata and others: Diel behaviour of hatchery-reared black-spot tuskfish, Kyoto University",
+        "url": "https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/71018/1/8thSEASTAR_69.pdf",
+        "accessed": "2026-12-29",
+        "supports": "nine hatchery fish followed for 150 days: moved by day, still at night; swept a crater in the sand to rest in"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "30 cm, 6 tuskfish in all"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "carcharhinus-melanopterus",
+    "commonName": "Blacktip reef shark",
+    "scientificName": "Carcharhinus melanopterus",
+    "kind": "fish",
+    "family": "Carcharhinidae",
+    "lengthCm": {
+      "min": 50,
+      "common": 100,
+      "max": 160,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00468,
+      "b": 3.03
+    },
+    "recordNote": "The all-tackle record on FishBase is only 13.55 kg, about a 136 cm fish by this set, while the species is known to 200 cm. The game stops at 160 cm.",
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.0,
+      "stamina": 40
+    },
+    "silhouette": "shark",
+    "tint": {
+      "body": "#a08c6c",
+      "accent": "#1e1c1a"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": false,
+      "note": "Queensland: one shark or ray, no longer than 150 cm (2026)."
+    },
+    "baseValue": 12,
+    "description": "A small shark of reef flats and lagoons, with black tips on its fins. It comes over the sand as the tide floods and leaves as it drains. It is usually shy, but has bitten waders now and then. The limit is one.",
+    "facts": [
+      "It moves in and out of the mangroves and over reef flats with the tide.",
+      "At Palmyra Atoll blacktips were most active in the early evening, and least in the early afternoon.",
+      "Two to four pups are born at a time, each about half a metre long."
+    ],
+    "visualNotes": "Small stocky shark with a short, bluntly rounded snout and an oval eye. Two dorsal fins, no ridge between them; anal fin; long upper tail lobe. Yellow-brown above, white below. Every fin tipped in black: the black on the tall first dorsal is sharp-edged, with a pale band just below it, and the lower tail lobe is clearly black. A clear dark band runs along the flank, back to the pelvic fins. Mistaken for the blacktip shark (Carcharhinus limbatus), which has a pointed snout, faint tips and a white anal fin.",
+    "sources": [
+      {
+        "title": "FishBase: Carcharhinus melanopterus",
+        "url": "https://www.fishbase.se/summary/Carcharhinus-melanopterus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 200 cm TL, matures at 91-120 cm; blunt snout, no interdorsal ridge, black fin tips with a light band below on the first dorsal, dark flank band; reef flats and mangroves, moving with the tide; fishes, crustaceans, cephalopods; 2-4 young of 46-52 cm; heaviest reported 13.55 kg (IGFA), no length given; VU, assessed 15 July 2020 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; no check possible: 13.55 kg is the weight at about 136 cm by this set, and 43.9 kg at 200 cm)"
+      },
+      {
+        "title": "Papastamatiou and others (2018): Activity seascapes of marine predators that never stop swimming, Movement Ecology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6011523",
+        "accessed": "2026-12-29",
+        "supports": "activity highest in the evening, about 20:00 to 21:00, lowest in early afternoon"
+      },
+      {
+        "title": "Papastamatiou and others (2015): Drivers of daily routines in an ectothermic marine predator, PLoS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4489509",
+        "accessed": "2026-12-29",
+        "supports": "early evening peak, strongest on ebbing high tides"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "one shark or ray, maximum 150 cm"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-bohar",
+    "commonName": "Red bass",
+    "scientificName": "Lutjanus bohar",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 55,
+      "max": 88,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01479,
+      "b": 2.96
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.8,
+      "stamina": 28
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#6e2b22",
+      "accent": "#e6d6cc"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": true,
+      "note": "No-take in Queensland. If you hook one by accident it goes straight back."
+    },
+    "baseValue": 0,
+    "description": "A dark red snapper with a heavy head, common on the reef. It is protected in Queensland and must be let go. It breeds late, and it can carry ciguatera, a poison that cooking does not remove.",
+    "facts": [
+      "One off Western Australia was at least 79 years old.",
+      "It isn't ready to breed until it is eight or nine.",
+      "It is known for ciguatera, a poison that builds up along the food chain.",
+      "Small ones imitate harmless damselfish, which lets them get close to their prey."
+    ],
+    "visualNotes": "Powerful, dark snapper with strong canines. One dorsal fin, 10 spines then 13 or 14 soft rays; anal fin with 3 spines and 8 rays; tail slightly scooped. Dark reddish-brown to brick red, belly paler, faint dark lines along the scale rows; fins dark, the upper edge of the pectoral black. A deep groove runs from the nostrils to the front of the eye. Scale rows on the back slant upward. The young, and some adults, have two silver-white spots on the back. Mistaken for the mangrove jack, which may be kept: the groove in front of the eye and the slanting scale rows are the tell.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus bohar",
+        "url": "https://www.fishbase.se/summary/Lutjanus-bohar.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 90 cm TL, common length 76 cm SL, maximum age 55; dorsal X,13-14, anal III,8; groove from nostrils to eye, two silvery spots, black pectoral edge; mainly fishes; often ciguatoxic when large; LC, assessed 4 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 9.01 kg at 90 cm, -28% against 12.5 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Lutjanus bohar",
+        "url": "https://fishesofaustralia.net.au/home/species/551",
+        "accessed": "2026-12-29",
+        "supports": "groove and slanting scale rows; juveniles mimic Chromis; matures at 8-9 years; at least 79 years at Rowley Shoals"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "no-take species in Queensland; return at once if caught by accident"
+      }
+    ]
+  },
+  {
+    "id": "scomberomorus-commerson",
+    "commonName": "Spanish mackerel",
+    "scientificName": "Scomberomorus commerson",
+    "kind": "fish",
+    "family": "Scombridae",
+    "lengthCm": {
+      "min": 60,
+      "common": 105,
+      "max": 200,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00529,
+      "b": 3.024
+    },
+    "fight": {
+      "archetype": "runner",
+      "strengthFactor": 1.95,
+      "stamina": 42
+    },
+    "silhouette": "wahoo",
+    "tint": {
+      "body": "#7f97a6",
+      "accent": "#3c4a55"
+    },
+    "conservation": {
+      "iucn": "NT",
+      "releaseOnly": false,
+      "note": "Queensland: at least 75 cm, 1 in possession. Closed twice a year off this coast, 8 to 29 October and 6 to 27 November in 2026; the dates change every year."
+    },
+    "baseValue": 85,
+    "description": "A long, barred mackerel that follows herring along the coast. It often bites a baitfish in half before coming back for the rest. In August and September a few come close enough to be hooked from the wharf.",
+    "facts": [
+      "Spanish mackerel gain bars as they grow, from about 20 at 40 cm to 65 at 150 cm.",
+      "On the Great Barrier Reef they spawn from October to December.",
+      "They often bite a baitfish in two before coming back for the rest.",
+      "Some travel far along the coast, and others seem to stay put."
+    ],
+    "visualNotes": "Long, slim, flat-sided mackerel with a pointed snout and a row of flat, razor teeth. Two dorsal fins: a long low first with 15 to 18 spines, a short raised second with 15 to 20 rays; then 8 to 11 finlets above and 7 to 12 below; thin keeled tail stalk, tall crescent tail. Dark iridescent blue-grey back, silver sides with many narrow, wavy, upright grey bars, 40 to 50 in a middling fish, reaching below the lateral line. The lateral line drops suddenly under the end of the second dorsal. Mistaken for the wahoo, which has a longer beak-like snout, an even-height first dorsal and about 24 to 30 brighter blue bars; and for the school mackerel, which has round blotches.",
+    "sources": [
+      {
+        "title": "FishBase: Scomberomorus commerson",
+        "url": "https://www.fishbase.se/summary/Scomberomorus-commerson.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 240 cm FL, common length 120 cm TL, maximum age 22; dorsal XV-XVIII,15-20, finlets 8-11 and 7-12, anal 16-21; bars 20 at 40 cm to 65 at 150 cm; lateral line bends down below the second dorsal; anchovies, herrings, trevallies, squid; travels far along the coast, resident groups too; NT, assessed 10 November 2022 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Scomberomorus commerson",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=121&GenusName=Scomberomorus&SpeciesName=commerson&fc=416",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b: Western Australia statewide, 2011-2016 (TL, n 213); 83.4 kg at 240 cm, +19% against 70 kg (FishBase's largest weight; fork length used as total). The Bayesian set gives 96 kg, +38%, and the Queensland sets of 1977-79, from fish to 155 cm, about 100 kg"
+      },
+      {
+        "title": "Fishes of Australia: Scomberomorus commerson",
+        "url": "https://fishesofaustralia.net.au/home/species/728",
+        "accessed": "2026-12-29",
+        "supports": "to 240 cm FL and 70 kg; usually 40-50 bars; spawns October to December on the Great Barrier Reef"
+      },
+      {
+        "title": "McPherson (1987): Food of Spanish mackerel in north Queensland waters, Queensland Journal of Agricultural and Animal Sciences 44:69-73",
+        "url": "https://era.daf.qld.gov.au/id/eprint/13354/",
+        "accessed": "2026-12-29",
+        "supports": "north Queensland: fished with drifting baits by day or night; mackerel bite fish in half"
+      },
+      {
+        "title": "Fishing Cairns: Mackerel",
+        "url": "https://www.fishingcairns.com.au/target-species/mackerel/",
+        "accessed": "2026-12-29",
+        "supports": "over 27 kg common; one long run; baits bitten off behind the hooks"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "75 cm, possession limit 1; closures north of 22°S, 8-29 October and 6-27 November 2026"
+      }
+    ]
+  },
+  {
+    "id": "protonibea-diacanthus",
+    "commonName": "Black jewfish",
+    "scientificName": "Protonibea diacanthus",
+    "kind": "fish",
+    "family": "Sciaenidae",
+    "lengthCm": {
+      "min": 50,
+      "common": 90,
+      "max": 150,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00832,
+      "b": 3.06
+    },
+    "recordNote": "No record weight was found. 38 kg at 150 cm. The dark specks and the blunt tail are general knowledge of the fish, not from a page read.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.45,
+      "stamina": 55
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#5c5a57",
+      "accent": "#2a2928"
+    },
+    "conservation": {
+      "iucn": "NT",
+      "releaseOnly": false,
+      "note": "Queensland east coast: at least 75 cm, 2 in possession, closed 1 November to 31 January (2026)."
+    },
+    "baseValue": 75,
+    "description": "A large, dark croaker that feeds near the bottom off the deep end of the wharf at night, mostly around the turn of the tide. It takes squid, pilchard and mullet. The season is shut from November to January.",
+    "facts": [
+      "It grows fast: about 60 cm in two years.",
+      "It is ready to breed at about four years old and 80 to 90 cm long.",
+      "Black jewfish gather in groups to spawn.",
+      "The closed season here, November to January, began in 2026."
+    ],
+    "visualNotes": "Big, long croaker with a sloping head, a large mouth and a thin tail stalk. Dorsal fin deeply notched into two: 10 or 11 spines, then a long low run of 22 to 25 soft rays; anal fin short, 2 spines and 7 rays; tail blunt to slightly pointed. Dark grey to blackish-bronze above, dull silver-grey below, with small dark specks on the back and fins. No bars and no single spot. Mistaken for the mulloway (southern jewfish), which is paler silver with a thicker tail stalk; and for a big cod, which has no notch in the back fin.",
+    "sources": [
+      {
+        "title": "FishBase: Protonibea diacanthus",
+        "url": "https://www.fishbase.se/summary/Protonibea-diacanthus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 165 cm TL, common length 100 cm SL, maximum age 8; dorsal X-XI,22-25, anal II,7; coastal mud, tidal rivers and estuaries; crustaceans and small fishes; no maximum weight given; NT, assessed 30 July 2018 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; no weight to check against; 50.8 kg at 165 cm, inside the 39 to 60 kg of the Mumbai sets)"
+      },
+      {
+        "title": "Fishes of Australia: Protonibea diacanthus",
+        "url": "https://fishesofaustralia.net.au/home/species/671",
+        "accessed": "2026-12-29",
+        "supports": "darker than mulloway with a narrower tail peduncle; 60 cm in about 2 years, matures about 4 years at 80-90 cm; spawning groups"
+      },
+      {
+        "title": "Fishing Cairns: Black jewfish",
+        "url": "https://www.fishingcairns.com.au/target-species/black-jewfish/",
+        "accessed": "2026-12-29",
+        "supports": "to 20 kg off Cairns; deep structure, bottom of the tide or a slow making tide"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "75 cm, possession limit 2, closed 1 November to 31 January"
+      },
+      {
+        "title": "State of Queensland: Fisheries amendment, SL 2026 No. 143",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/asmade/sl-2026-0143",
+        "accessed": "2026-12-22",
+        "supports": "the amendment that brought in the closure, 2026"
+      }
+    ]
+  },
+  {
+    "id": "lutjanus-sebae",
+    "commonName": "Red emperor",
+    "scientificName": "Lutjanus sebae",
+    "kind": "fish",
+    "family": "Lutjanidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 58,
+      "max": 105,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01514,
+      "b": 3.01
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.65,
+      "stamina": 40
+    },
+    "silhouette": "snapper",
+    "tint": {
+      "body": "#c9382e",
+      "accent": "#f2c4b4"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 55 cm, 5 in possession. Closed for five days each in October and November, on dates that move with the moon (2026)."
+    },
+    "baseValue": 90,
+    "description": "A deep red snapper of the deeper side of the reef, found over sand and gravel near coral, often in schools of fish the same size. It bites best at night and in the cool months. The young have three broad dark bands.",
+    "facts": [
+      "Young ones shelter among the spines of sea urchins.",
+      "It can live 40 years.",
+      "The bands fade with age, and big old fish are plain red.",
+      "Large fish often come into shallower water in winter."
+    ],
+    "visualNotes": "Deep-bodied snapper with a steep, almost straight forehead. One dorsal fin, 11 spines then 15 or 16 soft rays, tall and pointed at the back; anal fin with 3 spines and 10 rays. Pink to deep red, darker on the back; fins red, pectorals pink. Young and middling fish have 3 broad dark red bands: snout through the eye to the first dorsal spine; middle of the dorsal fin down to the pelvic fin; and end of the dorsal slanting down to the lower tail lobe. Seen together they make a broad arrow. Big adults lose the bands. Mistaken, when old and plain, for a saddletail snapper: count the soft dorsal rays, 12 to 14 in the saddletail.",
+    "sources": [
+      {
+        "title": "FishBase: Lutjanus sebae",
+        "url": "https://www.fishbase.se/summary/Lutjanus-sebae.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 116 cm FL, common length 60 cm TL, maximum age 40; dorsal XI,15-16, anal III,10; three dark red bands in juveniles and small adults, large adults uniformly red; reefs and nearby sand and gravel; juveniles among urchins; large fish shallower in winter; schools of like size; LC, assessed 5 March 2015 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 24.8 kg at 116 cm, -24% against 32.7 kg (FishBase's largest weight; fork length used as total))"
+      },
+      {
+        "title": "Fishes of Australia: Lutjanus sebae",
+        "url": "https://fishesofaustralia.net.au/home/species/567",
+        "accessed": "2026-12-29",
+        "supports": "the three bands described"
+      },
+      {
+        "title": "Fishing Cairns: Red emperor",
+        "url": "https://www.fishingcairns.com.au/target-species/red-emperor/",
+        "accessed": "2026-12-29",
+        "supports": "May to September, more commonly at night, schools of similar fish; to 20 kg"
+      },
+      {
+        "title": "Wikipedia: Red emperor",
+        "url": "https://en.wikipedia.org/wiki/Red_emperor",
+        "accessed": "2026-12-29",
+        "supports": "the broad-arrow pattern in young fish"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "55 cm, possession limit 5; reef fish closures"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "epinephelus-fuscoguttatus",
+    "commonName": "Flowery cod",
+    "scientificName": "Epinephelus fuscoguttatus",
+    "kind": "fish",
+    "family": "Epinephelidae",
+    "lengthCm": {
+      "min": 30,
+      "common": 55,
+      "max": 95,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01122,
+      "b": 3.04
+    },
+    "recordNote": "The published maximum weight (11 kg) and length (120 cm) can't be the same fish. The game stops at 95 cm, 11.6 kg.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.7,
+      "stamina": 30
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#a58a64",
+      "accent": "#4e3b28"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": false,
+      "note": "Queensland: 50 to 70 cm only; a smaller or larger one goes back. Closed for five days each in October and November (2026). Vulnerable."
+    },
+    "baseValue": 30,
+    "description": "A large, blotched brown cod that rests among coral for most of the day and is active mainly at dusk. In Queensland only fish between 50 and 70 cm may be kept, so most go back.",
+    "facts": [
+      "It is active mainly at dusk.",
+      "It can live 40 years.",
+      "They gather to spawn, and in French Polynesia grey reef sharks gather to meet them.",
+      "In Queensland only fish between 50 and 70 cm may be kept."
+    ],
+    "visualNotes": "Heavy, deep-bodied cod with a large mouth. The top of the head dips in over the eyes, then humps up to the dorsal fin. One dorsal fin, 11 spines then 14 or 15 soft rays; anal fin with 3 spines and 8 rays; rounded tail. Pale yellowish-brown, with 5 upright rows of large, ragged, dark brown blotches; close-set small brown spots over the whole head, body and fins. One small black saddle on top of the tail stalk. Two or three faint dark bars on the side of the jaw. Mistaken for the camouflage grouper (Epinephelus polyphekadion), which has a smooth forehead with no dip: the dip over the eyes is the tell.",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus fuscoguttatus",
+        "url": "https://www.fishbase.se/summary/Epinephelus-fuscoguttatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 120 cm TL, common length 50 cm, maximum age 40; dorsal XI,14-15, anal III,8; five vertical series of blotches, close-set brown spots, black saddle on the tail stalk, head indented at the eyes; mainly active at dusk; fishes, crabs, cephalopods; VU, assessed 20 November 2016 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 11.5 kg at 95 cm, +5% against 11 kg (FishBase's largest weight; at its 120 cm maximum the set gives 23.5 kg, +113%, and every other set more))"
+      },
+      {
+        "title": "FishBase length-weight table: Epinephelus fuscoguttatus",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=4460&GenusName=Epinephelus&SpeciesName=fuscoguttatus&fc=798",
+        "accessed": "2026-12-29",
+        "supports": "Great Barrier Reef set (FL, n 127) a 0.0138, b 3.075: 19.5 kg at 100 cm"
+      },
+      {
+        "title": "Fishes of Australia: Epinephelus fuscoguttatus",
+        "url": "https://fishesofaustralia.net.au/home/species/4670",
+        "accessed": "2026-12-29",
+        "supports": "blotches, spots, saddle; spawning groups; grey reef sharks at a spawning in French Polynesia"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "minimum 50 cm, maximum 70 cm"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "plectropomus-laevis",
+    "commonName": "Bluespotted coral trout",
+    "scientificName": "Plectropomus laevis",
+    "kind": "fish",
+    "family": "Epinephelidae",
+    "lengthCm": {
+      "min": 40,
+      "common": 72,
+      "max": 120,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.00977,
+      "b": 3.07
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.75,
+      "stamina": 36
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#8c8f93",
+      "accent": "#3d3a44"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 50 to 80 cm only, within 7 coral trout of all kinds. Closed for five days each in October and November (2026)."
+    },
+    "baseValue": 50,
+    "description": "The largest coral trout, with two colour forms. One is white with black saddles and yellow fins. The other is grey or brown with dark saddles and fine blue spots. Both live in channels and on the outer reefs, and eat other reef fish.",
+    "facts": [
+      "The young copy the blacksaddle toby, a small fish that is poisonous to eat.",
+      "It eats large reef fish, including other groupers, which is why it can carry ciguatera.",
+      "They travel short distances to spawn in large gatherings.",
+      "In Queensland only fish between 50 and 80 cm may be kept."
+    ],
+    "visualNotes": "Large long-bodied trout with a big mouth. One dorsal fin, 7 or 8 spines then 10 to 12 soft rays; anal fin with 3 spines and 8 rays; tail straight-edged. Two forms, both needed. Footballer form: whitish body, black saddles over the back, yellow tail stalk and yellow fins. Grey form: grey to brown body, dark head, 5 dark saddles along the back and many small blue spots. Mistaken for the common coral trout, which has no saddles; and for the passionfruit coral trout, which has larger blue spots, no saddles and no dark head.",
+    "sources": [
+      {
+        "title": "FishBase: Plectropomus laevis",
+        "url": "https://www.fishbase.se/summary/Plectropomus-laevis.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 125 cm TL, common length 84 cm SL; dorsal VII-VIII,10-12, anal III,8; channels and outer shelf reefs; mostly large reef fishes, groupers included; ciguatera; short spawning journeys to large gatherings; LC, assessed 21 November 2016 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 26.8 kg at 125 cm, +11% against 24.2 kg (FishBase's largest weight). Its common length is a standard length)"
+      },
+      {
+        "title": "Fishes of Australia: Plectropomus laevis",
+        "url": "https://fishesofaustralia.net.au/home/species/4517",
+        "accessed": "2026-12-29",
+        "supports": "two colour phases; five dark saddles; juveniles mimic the blacksaddle toby; how the passionfruit trout differs"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "minimum 50 cm, maximum 80 cm; 7 coral trout in all"
+      },
+      {
+        "title": "State of Queensland: Fisheries (General) Regulation 2019, schedule 7 part 2, the regulated coral reef fin fish",
+        "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0179",
+        "accessed": "2026-12-29",
+        "supports": "on the list of reef fish the October and November closures cover"
+      }
+    ]
+  },
+  {
+    "id": "rachycentron-canadum",
+    "commonName": "Cobia",
+    "scientificName": "Rachycentron canadum",
+    "kind": "fish",
+    "family": "Rachycentridae",
+    "lengthCm": {
+      "min": 55,
+      "common": 100,
+      "max": 180,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.0049,
+      "b": 3.11
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.6,
+      "stamina": 48,
+      "seeksCover": false
+    },
+    "silhouette": "snook",
+    "tint": {
+      "body": "#4a3c30",
+      "accent": "#d8d3c4"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: at least 75 cm, 2 in possession (2026)."
+    },
+    "baseValue": 45,
+    "description": "A long, brown, flat-headed fish that can be mistaken for a small shark. It follows manta rays and gathers around floating objects, and will come up to a boat. Once hooked, it fights for a long time.",
+    "facts": [
+      "It is the only fish in its family.",
+      "It looks like a remora, but has no sucker on its head.",
+      "Cobia often travel under manta rays, and anglers cast to the ray to reach the fish.",
+      "It can live 15 years."
+    ],
+    "visualNotes": "Long, torpedo-shaped, dark fish with a broad, flattened head and a lower jaw that juts past the upper. First dorsal is 7 to 9 short, separate spines with no membrane; then one long soft dorsal fin, 26 to 33 rays, highest in front; anal fin similar but shorter, 22 to 28 rays; crescent tail in adults, upper lobe longer. Chocolate brown above, creamy white below, with 2 narrow silvery stripes from head to tail (only the upper one in big fish, and it fades after death). Mistaken for a remora, which has a sucker on its head; or in the water for a small shark.",
+    "sources": [
+      {
+        "title": "FishBase: Rachycentron canadum",
+        "url": "https://www.fishbase.se/summary/Rachycentron-canadum.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 200 cm TL (Fishes of Australia says fork length), common length 110 cm, maximum age 15; dorsal VII-IX (separate spines),26-33, anal II-III,22-28; two narrow silvery bands; round pilings, buoys and drifting objects; crabs, fishes, squid; LC, assessed 21 August 2012 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 70.2 kg at 200 cm, +3% against 68 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Rachycentron canadum",
+        "url": "https://fishesofaustralia.net.au/home/species/4421",
+        "accessed": "2026-12-29",
+        "supports": "resembles a remora without the disk; only species in its family; stripe fades after death, one stripe in large adults"
+      },
+      {
+        "title": "Fishing Cairns: Cobia",
+        "url": "https://www.fishingcairns.com.au/target-species/cobia/",
+        "accessed": "2026-12-29",
+        "supports": "follows mantas, and strikes a lure cast at them; a hard, exhausting fight; near structure"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "75 cm, possession limit 2"
+      }
+    ]
+  },
+  {
+    "id": "cheilinus-undulatus",
+    "commonName": "Humphead Maori wrasse",
+    "scientificName": "Cheilinus undulatus",
+    "kind": "fish",
+    "family": "Labridae",
+    "lengthCm": {
+      "min": 40,
+      "common": 75,
+      "max": 170,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01445,
+      "b": 2.98
+    },
+    "recordNote": "FishBase gives 229 cm and 191 kg. The game stops at 170 cm, 64 kg, as ordinary fish go.",
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 1.5,
+      "stamina": 60
+    },
+    "silhouette": "wrasse",
+    "tint": {
+      "body": "#3f8a86",
+      "accent": "#c9b64a"
+    },
+    "conservation": {
+      "iucn": "EN",
+      "releaseOnly": true,
+      "note": "Endangered, and no-take in Queensland. If you hook one by accident it goes straight back."
+    },
+    "baseValue": 0,
+    "description": "The largest of the wrasses, blue-green, with a hump on its forehead and fine lines across its face. It roams the reef by day and is one of the few animals that eat crown-of-thorns starfish. It is endangered, and nobody may keep one here.",
+    "facts": [
+      "It starts as a female, and some turn male at about nine years old.",
+      "It is one of the few animals that eat crown-of-thorns starfish.",
+      "It can live about 30 years.",
+      "It sleeps in caves and under ledges at night."
+    ],
+    "visualNotes": "Enormous deep-bodied wrasse with thick, fleshy lips and, in adults, a rounded hump on the forehead that bulges out past the eye. One dorsal fin, 9 spines then 10 soft rays; anal fin with 3 spines and 8 rays; both fins end in long points that trail past the start of the rounded tail. Olive to green, each big scale with a dark upright bar; head blue-green to blue with a maze of wavy yellowish lines. Two black lines run back from the eye. Yellow edge to the tail in the young, which are pale with no hump. Mistaken for a bumphead parrotfish, which has a beak and a bare, squared-off brow.",
+    "sources": [
+      {
+        "title": "FishBase: Cheilinus undulatus",
+        "url": "https://www.fishbase.se/summary/Cheilinus-undulatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 229 cm SL, common length 60 cm TL, maximum age 32; dorsal IX,10, anal III,8; hump, two black lines behind the eye, wavy yellowish lines on the head; roves by day, rests in caves at night; molluscs, fishes, urchins, crustaceans, crown-of-thorns starfish; EN, assessed 17 July 2024 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 156 kg at 229 cm, -19% against 191 kg (FishBase's largest weight; standard length used as total))"
+      },
+      {
+        "title": "Fishes of Australia: Cheilinus undulatus",
+        "url": "https://fishesofaustralia.net.au/home/species/2962",
+        "accessed": "2026-12-29",
+        "supports": "hump and thick lips; matures about 6 years, some females become males about 9 years; live fish trade"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "no-take species in Queensland; return at once if caught by accident"
+      }
+    ]
+  },
+  {
+    "id": "gymnosarda-unicolor",
+    "commonName": "Dogtooth tuna",
+    "scientificName": "Gymnosarda unicolor",
+    "kind": "fish",
+    "family": "Scombridae",
+    "lengthCm": {
+      "min": 60,
+      "common": 100,
+      "max": 190,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.0105,
+      "b": 3.065
+    },
+    "fight": {
+      "archetype": "diver",
+      "strengthFactor": 1.85,
+      "stamina": 75,
+      "seeksCover": false
+    },
+    "silhouette": "tuna",
+    "tint": {
+      "body": "#2c3e55",
+      "accent": "#c7d0d4"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false
+    },
+    "baseValue": 60,
+    "description": "A tuna of the outer reef wall, with large cone-shaped teeth. It hunts fusiliers and scad where the current presses on the reef. When hooked it dives for the coral, where many lines are cut.",
+    "facts": [
+      "Its upper jaw holds 14 to 31 big cone-shaped teeth.",
+      "It keeps alone or in groups of six or fewer.",
+      "It breeds in summer, from about 65 cm long.",
+      "It eats small schooling fish such as fusiliers and scad."
+    ],
+    "visualNotes": "Long, muscular tuna with a big mouth and large, well-spaced, cone-shaped teeth. Two dorsal fins close together: the first with 13 to 15 spines and an almost straight edge, the second with 12 to 14 rays; then 6 or 7 finlets above and 6 below; tall crescent tail with a strong keel. Lateral line clearly wavy. Brilliant blue-black above, silver below, with no lines, spots or bars anywhere; black front edge to the first dorsal fin, white tips on the second dorsal and anal fins. Mistaken for a yellowfin tuna, which has yellow fins and finlets and small teeth.",
+    "sources": [
+      {
+        "title": "FishBase: Gymnosarda unicolor",
+        "url": "https://www.fishbase.se/summary/Gymnosarda-unicolor.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 248 cm FL, common length 190 cm, largest weight 131 kg; dorsal XIII-XV,12-14, finlets 6-7 and 6, anal 12-13; 14-31 conical teeth in the upper jaw; undulating lateral line; no markings; small schools of six or less; scads and fusiliers; LC, assessed 1 March 2022 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "FishBase length-weight table: Gymnosarda unicolor",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=106&GenusName=Gymnosarda&SpeciesName=unicolor&fc=416",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b: Northern Marianas (FL 54-102 cm, n 26); 119 kg at 200 cm, -9% against 130 kg (Fishes of Australia's 200 cm fish)"
+      },
+      {
+        "title": "Fishes of Australia: Gymnosarda unicolor",
+        "url": "https://fishesofaustralia.net.au/home/species/723",
+        "accessed": "2026-12-29",
+        "supports": "to at least 200 cm and 130 kg; whitish tips to the second dorsal and anal fins, black leading edge on the first; matures at about 65 cm FL, spawns in summer; not highly regarded as food"
+      },
+      {
+        "title": "Cast and Spear: Dogtooth tuna fishing tips",
+        "url": "https://castandspear.com/dogtooth-tuna-fishing-tips/",
+        "accessed": "2026-12-29",
+        "supports": "goes for the drop-off and the coral when hooked; current lines on the outer edge"
+      }
+    ]
+  },
+  {
+    "id": "epinephelus-lanceolatus",
+    "commonName": "Queensland groper",
+    "scientificName": "Epinephelus lanceolatus",
+    "kind": "fish",
+    "family": "Epinephelidae",
+    "lengthCm": {
+      "min": 110,
+      "common": 175,
+      "max": 240,
+      "measure": "TL"
+    },
+    "lengthWeight": {
+      "a": 0.01148,
+      "b": 3.04
+    },
+    "fight": {
+      "archetype": "bulldog",
+      "strengthFactor": 0.92,
+      "stamina": 110
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#5b5244",
+      "accent": "#2e2a24"
+    },
+    "conservation": {
+      "iucn": "DD",
+      "releaseOnly": true,
+      "note": "No-take in Queensland, and not to be targeted. If one takes your fish or your bait, cut or unhook and let it go."
+    },
+    "baseValue": 0,
+    "description": "The largest bony fish that lives on coral reefs. Some over two metres live among the piles of the town wharf, and take hooked fish off lines. It is protected in Queensland and must be let go.",
+    "facts": [
+      "It is the largest bony fish that lives on coral reefs.",
+      "It eats spiny lobsters, crabs, fish, and even small sharks and young turtles.",
+      "In South African estuaries its main food is the giant mud crab.",
+      "Small ones are yellow with three ragged black patches."
+    ],
+    "visualNotes": "Huge, barrel-bodied grouper with a broad head, a very wide mouth and small eyes. One dorsal fin, 11 low spines then 14 to 16 longer soft rays; anal fin with 3 spines and 8 rays; all fins rounded, tail a broad fan; short pelvic fins. Adults dark brown to grey-brown with faint paler mottling, the fins with many small black spots; the largest are almost plain. Juveniles (under 15 cm) yellow with 3 irregular black areas. Mistaken for the potato cod, which is pale grey with separate dark blotches; and for the game's own goliath grouper, which is spotted all over with bars on the side.",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus lanceolatus",
+        "url": "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 270 cm TL, common length 190 cm; dorsal XI,14-16, anal III,8; largest bony fish on coral reefs, in harbours, estuaries, caves and wrecks; lobsters, fishes, small sharks, juvenile turtles; mud crab in South African estuaries; colour at each size; DD, assessed 18 November 2016 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 283 kg at 270 cm, -29% against 400 kg (FishBase's largest weight))"
+      },
+      {
+        "title": "Fishes of Australia: Epinephelus lanceolatus",
+        "url": "https://fishesofaustralia.net.au/home/species/4672",
+        "accessed": "2026-12-29",
+        "supports": "colour at each size; feeding"
+      },
+      {
+        "title": "What's Up Downunder (2025): Family fishing at Cooktown",
+        "url": "https://whatsupdownunder.com.au/plan/holiday-park-travel/family-fishing-cooktown/",
+        "accessed": "2026-12-22",
+        "supports": "resident gropers of two metres and more under the Cooktown wharf"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "no-take species in Queensland; return at once if caught by accident"
+      }
+    ]
+  },
+  {
+    "id": "istiompax-indica",
+    "commonName": "Black marlin",
+    "scientificName": "Istiompax indica",
+    "kind": "fish",
+    "family": "Istiophoridae",
+    "lengthCm": {
+      "min": 150,
+      "common": 240,
+      "max": 380,
+      "measure": "FL"
+    },
+    "lengthWeight": {
+      "a": 0.00447,
+      "b": 3.13
+    },
+    "recordNote": "Large black marlin pass 700 kg. The game stops ordinary fish at 380 cm to the fork, about 530 kg by this set. Total-length figures are used with fork lengths, so weights are a little low. The place of the second dorsal fin and the tail keels are general knowledge. FishBase says the bill is not very long; Fishes of Australia says nearly the length of the head.",
+    "fight": {
+      "archetype": "jumper",
+      "strengthFactor": 0.68,
+      "stamina": 150
+    },
+    "silhouette": "marlin",
+    "tint": {
+      "body": "#22334d",
+      "accent": "#c4ccd2"
+    },
+    "conservation": {
+      "iucn": "DD",
+      "releaseOnly": true,
+      "note": "Billfish may not be sold in Queensland. Release-only in the game by choice, like its other marlin."
+    },
+    "baseValue": 0,
+    "description": "A very large billfish of the open water outside the reef. It is here from September to December, near where it spawns. It stuns small tuna with its bill, and its side fins do not fold flat. Every one is let go here.",
+    "facts": [
+      "They spawn off Cairns from August to November.",
+      "A big female may carry 40 million eggs.",
+      "Unlike other marlin, its side fins are stiff and don't fold flat.",
+      "It stuns its prey with its bill, and eats mostly small tuna when there are plenty."
+    ],
+    "visualNotes": "Massive, deep-shouldered billfish with a thick, strong bill about as long as the head. First dorsal fin low, its front peak shorter than the body is deep, dropping quickly to a long low edge (38 to 50 rays); small second dorsal of 6 or 7 rays, set level with or just ahead of the small second anal fin; tall crescent tail with two keels each side. Pectoral fins curved like a sickle and rigid, standing out from the body. Dark slate-blue above, silver-white below, with a sharp line between; dorsal fin dark blue with no spots; no spots on the side, at most faint pale bars in life. Mistaken for the blue marlin, which has a pointed dorsal, side fins that fold flat and pale blue bars.",
+    "sources": [
+      {
+        "title": "FishBase: Istiompax indica",
+        "url": "https://www.fishbase.se/summary/Istiompax-indica.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 465 cm FL, common length 380 cm TL, largest weight 750 kg; dorsal 39-50 rays, anal 16-21, pectorals falcate and rigid; first dorsal lower than the body is deep, no spots; fishes, squids, mostly small tunas when abundant; DD, assessed 1 May 2021 (as shown on FishBase, Red List version 2025-2); length-weight a and b (Bayesian TL estimate; 901 kg at 450 cm, +29% against 700 kg (Fishes of Australia's 450 cm fish))"
+      },
+      {
+        "title": "FishBase length-weight table: Istiompax indica",
+        "url": "https://www.fishbase.se/popdyn/LWRelationshipList.php?ID=217&GenusName=Istiompax&SpeciesName=indica&fc=419",
+        "accessed": "2026-12-29",
+        "supports": "South African set (FL) a 0.00653, b 2.960 gives 466 kg at 450 cm, -33%, so it is not used"
+      },
+      {
+        "title": "Fishes of Australia: Istiompax indica",
+        "url": "https://fishesofaustralia.net.au/home/species/714",
+        "accessed": "2026-12-29",
+        "supports": "to 450 cm and 700 kg; uses the bill to stun prey; spawns off Cairns August to November; up to 40 million eggs"
+      },
+      {
+        "title": "Squire and Nielsen (1983): Results of a tagging program on black marlin off north-east Australia, NOAA",
+        "url": "https://swfsc-publications.fisheries.noaa.gov/publications/CR/1983/8354.PDF",
+        "accessed": "2026-12-22",
+        "supports": "tagging off north-east Australia from 1968; most recaptures were smaller fish"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "no limit for anglers; billfish may not be sold"
+      }
+    ]
+  },
+  {
+    "id": "scylla-serrata",
+    "commonName": "Giant mud crab",
+    "scientificName": "Scylla serrata",
+    "kind": "crustacean",
+    "family": "Portunidae",
+    "lengthCm": {
+      "min": 8,
+      "common": 15,
+      "max": 24,
+      "measure": "CW"
+    },
+    "lengthWeight": {
+      "a": 0.125,
+      "b": 3.084
+    },
+    "recordNote": "The counts of teeth on the shell are general knowledge of the family, not from a page read.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "crab",
+    "tint": {
+      "body": "#4b4a33",
+      "accent": "#5a4a63"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Queensland: males only, at least 15 cm across the shell, 7 in possession. Females go back. Up to four pots each."
+    },
+    "baseValue": 38,
+    "description": "A large, dark crab of mangrove creeks, with heavy, powerful claws. It digs burrows in the mud and comes out to feed, mostly on low, rising water. It is caught in baited pots. Only males may be kept.",
+    "facts": [
+      "In one study it foraged most on low, incoming tides, and rested as high water fell away.",
+      "It can drop a claw to escape, and grow another.",
+      "Females go to sea to spawn.",
+      "Queensland lets you keep males only."
+    ],
+    "visualNotes": "Broad, smooth, heavy oval crab, wider than long, with a row of 9 even sharp teeth down each side of the shell behind the eye and 4 high blunt teeth between the eyes. Two massive claws, unequal in old males, with two sharp spines on the outer wrist and bold spines at the knuckle. Last pair of legs flattened into paddles. Mottled deep green to very dark brown, claws dark green to purple with orange-red to pale tips, a net pattern on the legs. Male has a narrow pointed flap under the belly; female a broad round one. Mistaken for the orange mud crab (Scylla olivacea), which is smaller and has one blunt spine on the wrist or none.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Scylla serrata",
+        "url": "https://www.sealifebase.se/summary/Scylla-serrata.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 28 cm CW, largest weight 2-3 kg; digs burrows in mangrove mud; forages at night; goes offshore to spawn; IUCN not evaluated"
+      },
+      {
+        "title": "Growth of the mud crab Scylla serrata, Cochin (2025)",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11908558/",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b, both sexes, n 4022, converted from millimetres (W = 0.000103 CW^3.084): 3.63 kg at 28 cm, +21% against 3 kg (SeaLifeBase's largest weight)"
+      },
+      {
+        "title": "Crabs ride the tide: foraging of giant mud crab (2023), Movement Ecology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10108527",
+        "accessed": "2026-12-29",
+        "supports": "inactive 79% of the time; foraging most likely on low, incoming tides, resting as high water receded; hour of day made no difference; 18 crabs in a temperate south-east Australian estuary (abstract)"
+      },
+      {
+        "title": "WA Fisheries: Green mud crab fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-green-mud-crab/",
+        "accessed": "2026-12-29",
+        "supports": "very dark brown to mottled green, claws dark green-purple; more than one sharp spine on the elbow; out of burrows at night; sheds a claw and regrows it"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "15 cm, males only, possession limit 7"
+      },
+      {
+        "title": "Commonwealth of Australia: Great Barrier Reef Marine Park Regulations 2019",
+        "url": "https://www.legislation.gov.au/F2019L00166/asmade/2019-02-22/text/original/pdf",
+        "accessed": "2026-12-22",
+        "supports": "four crab pots each"
+      }
+    ]
+  },
+  {
+    "id": "portunus-armatus",
+    "commonName": "Blue swimmer crab",
+    "scientificName": "Portunus armatus",
+    "kind": "crustacean",
+    "family": "Portunidae",
+    "lengthCm": {
+      "min": 7,
+      "common": 13,
+      "max": 21,
+      "measure": "CW"
+    },
+    "lengthWeight": {
+      "a": 0.0489,
+      "b": 3.234
+    },
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "crab",
+    "tint": {
+      "body": "#4f74a8",
+      "accent": "#dfe3e0"
+    },
+    "conservation": {
+      "iucn": "NE",
+      "releaseOnly": false,
+      "note": "Queensland: males only, at least 11.5 cm across the shell, 20 in possession. Females go back."
+    },
+    "baseValue": 16,
+    "description": "A long-clawed swimming crab of clean sand, found on the sandy side of the river mouth. The males are blue and the females brown. It buries itself with only its eyes showing. It is caught in baited pots, and only males may be kept.",
+    "facts": [
+      "Males are blue; females are brown.",
+      "It lives about three years.",
+      "It can grow to 200 mm across, with a claw span of 800 mm.",
+      "The last pair of legs are paddles."
+    ],
+    "visualNotes": "Flat, wide crab, more than twice as wide as long, with 9 teeth down each side of the shell behind the eye, the last drawn out into one long sideways spine. Long slender ridged claws, longer than the shell is wide; last pair of legs flattened into paddles. Males bright to dark blue-green with a net of pale spots and blotches over the shell, claws and legs blue to violet; females brown to olive with the same pale mottling. White beneath. Mistaken for the giant mud crab, which is smooth, dark and heavy with no long side spine; and close to the game's Atlantic blue crab, which has no pale net pattern.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Portunus armatus",
+        "url": "https://www.sealifebase.se/summary/Portunus-armatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 22 cm CW, maximum age 3; sheltered bays and estuaries, sand to mud with seagrass; IUCN not evaluated"
+      },
+      {
+        "title": "Johnston and Yeoh (2020): Blue swimmer crab size and weight, Journal of Crustacean Biology (search excerpt)",
+        "url": "https://library.dpird.wa.gov.au/fr_fja/206",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b for males, converted from ln W = -10.4641 + 3.234 ln CW in millimetres; 1.07 kg at 22 cm, +7% against 1 kg (the 1 kg Western Australia gives for its largest)"
+      },
+      {
+        "title": "WA Fisheries: Blue swimmer crab fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blue-swimmer-crab/",
+        "accessed": "2026-12-29",
+        "supports": "up to 3 years, over 200 mm, claw span to 800 mm, up to 1 kg"
+      },
+      {
+        "title": "Wikipedia: Portunus armatus",
+        "url": "https://en.wikipedia.org/wiki/Portunus_armatus",
+        "accessed": "2026-12-29",
+        "supports": "males blue-green with pale spots, females brownish; nine teeth on each side, the last a long spine"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "11.5 cm, males only, possession limit 20"
+      }
+    ]
+  },
+  {
+    "id": "panulirus-versicolor",
+    "commonName": "Painted rock lobster",
+    "scientificName": "Panulirus versicolor",
+    "kind": "crustacean",
+    "family": "Palinuridae",
+    "lengthCm": {
+      "min": 12,
+      "common": 25,
+      "max": 38,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "recordNote": "No length-weight set was found, so no weight is given.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "lobster",
+    "tint": {
+      "body": "#2f7f73",
+      "accent": "#e9e6da"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 5 rock lobsters of all kinds, none carrying eggs or tar spots, and none kept alive. The November and December closure applies only north of 14°S."
+    },
+    "baseValue": 40,
+    "description": "A green and blue spiny lobster marked with white lines, with pink at the base of its feelers. It has no claws. By day it hides in crevices in the reef with its long white feelers showing, and at night it comes out to feed.",
+    "facts": [
+      "It hides in crevices by day and comes out at night.",
+      "It eats shellfish and sea urchins.",
+      "It has no claws at all, only spines.",
+      "It doesn't gather in crowds, as some of its relations do."
+    ],
+    "visualNotes": "Spiny lobster with no claws, two curved horns over the eyes and 2 pairs of unequal spines on the plate between the feelers. Shell green to blue with blue-black patches fenced by white lines. Each tail segment has one white band across it, edged by two thin black lines. Legs and small feelers dark with white stripes running lengthwise. Bases of the big feelers bright pink; the feelers themselves long, stiff and white. Mistaken for the ornate rock lobster, which has blotched and banded legs, no white band across the tail and a pale spot on each side of every segment.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Panulirus versicolor",
+        "url": "https://www.sealifebase.se/summary/Panulirus-versicolor.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 40 cm TL, average under 30 cm; to 15 m on reefs, often on the seaward edge; nocturnal, not gregarious; bivalves and urchins; LC, assessed 3 December 2009"
+      },
+      {
+        "title": "FAO: Field identification guide to the living marine resources of Kenya, lobsters",
+        "url": "https://fao.org/4/i2741e/i2741e02.pdf",
+        "accessed": "2026-12-29",
+        "supports": "colour and pattern: white lines on the shell, white band edged with black on each tail segment, striped legs, pink antenna bases, two pairs of spines on the antennular plate; common to 30 cm"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "5 tropical rock lobsters; no eggs or tar spots; none alive in possession"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "November and December closure north of 14°S only"
+      }
+    ]
+  },
+  {
+    "id": "panulirus-ornatus",
+    "commonName": "Ornate rock lobster",
+    "scientificName": "Panulirus ornatus",
+    "kind": "crustacean",
+    "family": "Palinuridae",
+    "lengthCm": {
+      "min": 5,
+      "common": 10,
+      "max": 15,
+      "measure": "CL"
+    },
+    "lengthWeight": {
+      "a": 1.485,
+      "b": 2.76
+    },
+    "recordNote": "Sources differ on the shell: blue-green (Wikipedia) or yellow with blue-green spines (FAO). Check a photograph before painting. The torchlight on its eyes is general knowledge of spiny lobsters.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "lobster",
+    "tint": {
+      "body": "#4b6f73",
+      "accent": "#d79a5a"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": false,
+      "note": "Queensland: 5 rock lobsters of all kinds, at least 9 cm of shell or 11.5 cm of tail for this one, none carrying eggs or tar spots, and none kept alive."
+    },
+    "baseValue": 55,
+    "description": "A large spiny lobster of shallow, slightly cloudy water, often found near river mouths. Its legs are ringed with pale bands, and it has strong horns over its eyes. It has no claws. It is taken by hand at night on the edge of the reef.",
+    "facts": [
+      "It is usually found in 1 to 8 metres of water, often near river mouths.",
+      "A lobster with a 10 cm shell weighs about 850 g.",
+      "It has no claws, only spines and long feelers.",
+      "It lives alone, in pairs, or now and then in larger numbers."
+    ],
+    "visualNotes": "Large spiny lobster with no claws and two heavy curved horns over the eyes, banded light and dark. Shell blue-green, yellowish in places, with bluish or greenish spines and a fine wormlike pale-and-dark marbling near the horns. Tail segments brownish-green with a broad dark band across the middle and no white band at the edge; one large pale spot on each side of every segment, with an extra slanting pale mark on the 2nd, 3rd and 4th. Legs sharply blotched dark and pale, like ringed stockings; small feelers banded. Mistaken for the painted rock lobster, which has lengthwise white stripes on the legs and a white band across each tail segment.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Panulirus ornatus",
+        "url": "https://www.sealifebase.se/summary/Panulirus-ornatus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 50 cm TL, common 30-35 cm; usually 1-8 m, sometimes turbid water, often near river mouths, also reefs; solitary, in pairs, sometimes in larger numbers; LC, assessed 3 December 2009"
+      },
+      {
+        "title": "Torres Strait Protected Zone Joint Authority: Rock lobster catch size monitoring 2001-2015",
+        "url": "https://www.pzja.gov.au/sites/default/files/2023-01/3.1-trl-commercial-catch-size-monitoring-2001-2015_draft-report.pdf",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b, all lobsters, converted from TOTWT = 0.00258 CL^2.76014 with shell length in millimetres (6-160 mm): 856 g at 10 cm, 2.62 kg at 15 cm; no published maximum weight to check against"
+      },
+      {
+        "title": "FAO: Field identification guide to the living marine resources of Kenya, lobsters",
+        "url": "https://fao.org/4/i2741e/i2741e02.pdf",
+        "accessed": "2026-12-29",
+        "supports": "colour and pattern of shell, tail, legs and feelers; maximum 50 cm"
+      },
+      {
+        "title": "Wikipedia: Panulirus ornatus",
+        "url": "https://en.wikipedia.org/wiki/Panulirus_ornatus",
+        "accessed": "2026-12-29",
+        "supports": "shell length of adult males 100-150 mm, females 90-120 mm"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "9 cm shell or 11.5 cm tail; 5 rock lobsters in all; no eggs or tar spots; none alive in possession"
+      }
+    ]
+  },
+  {
+    "id": "sepia-latimanus",
+    "commonName": "Broadclub cuttlefish",
+    "scientificName": "Sepia latimanus",
+    "kind": "cephalopod",
+    "family": "Sepiidae",
+    "lengthCm": {
+      "min": 10,
+      "common": 22,
+      "max": 45,
+      "measure": "ML"
+    },
+    "lengthWeight": null,
+    "recordNote": "No length-weight set was found, and the largest weights given run from 1.3 to 10 kg, so no weight is given. The pupil's shape and the arm count are general knowledge of cuttlefish.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "octopus",
+    "tint": {
+      "body": "#a5765a",
+      "accent": "#efe6d2"
+    },
+    "conservation": {
+      "iucn": "DD",
+      "releaseOnly": false,
+      "note": "Queensland: 50 squid and cuttlefish in all."
+    },
+    "baseValue": 22,
+    "description": "A large cuttlefish of the coral edge that hunts by day. As it closes on a crab it spreads its arms, and dark stripes pass down over its head. The stripes hide the rush from the crab. It is caught on a jig worked slowly.",
+    "facts": [
+      "When it hunts, dark stripes pass down over its head and arms, which hides the rush from the crab.",
+      "It hunts by day.",
+      "It is the second largest cuttlefish in the world.",
+      "Young ones pretend to be floating mangrove leaves."
+    ],
+    "visualNotes": "Broad, oval, flattened cuttlefish with a narrow fin along each side that doesn't quite meet at the back. Eight short thick arms held together in a cone, and 2 long feeding tentacles (usually hidden) that end in a broad club. Large eyes with a W-shaped pupil, yellow along the lower edge. Skin can change: brown to pale, with narrow brown cross bands and bold white cross stripes and spots on the back; pale fins with short white lines at the edge; long white bands along the arms that show as white blotches when they spread. Hunting pose: head pale, six arms held in a cone pointing forward and two stretched out sideways, dark stripes rolling down. Mistaken for the bigfin reef squid, which is slimmer and clear-bodied, with a fin all the way round.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Sepia latimanus",
+        "url": "https://www.sealifebase.se/summary/Sepia-latimanus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 50 cm ML; 8-55 m, reef-associated; caught with jigs; DD, assessed 15 March 2009; the 1.3 kg it gives as largest is below other sources"
+      },
+      {
+        "title": "Wikipedia: Sepia latimanus",
+        "url": "https://en.wikipedia.org/wiki/Sepia_latimanus",
+        "accessed": "2026-12-29",
+        "supports": "second largest cuttlefish, to 50 cm ML and 10 kg; diurnal; arm bands, mantle stripes, pale fins, yellow under the eyes; young mimic mangrove leaves"
+      },
+      {
+        "title": "Animal Diversity Web: Sepia latimanus",
+        "url": "https://animaldiversity.org/accounts/Sepia_latimanus/",
+        "accessed": "2026-12-29",
+        "supports": "usual mantle length 170 mm in males, 240 mm in females"
+      },
+      {
+        "title": "Stealth and deception: motion camouflage in hunting broadclub cuttlefish (2025), Science Advances (abstract)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11939058",
+        "accessed": "2026-12-29",
+        "supports": "dark stripes passed downward over head and arms while hunting; crabs react less to them"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "50 squid and cuttlefish"
+      }
+    ]
+  },
+  {
+    "id": "sepioteuthis-lessoniana",
+    "commonName": "Bigfin reef squid",
+    "scientificName": "Sepioteuthis lessoniana",
+    "kind": "cephalopod",
+    "family": "Loliginidae",
+    "lengthCm": {
+      "min": 8,
+      "common": 18,
+      "max": 38,
+      "measure": "ML"
+    },
+    "lengthWeight": {
+      "a": 0.213,
+      "b": 2.459
+    },
+    "recordNote": "Drawn to lights at night: search excerpts only.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "octopus",
+    "tint": {
+      "body": "#c9b7a6",
+      "accent": "#5fb0a8"
+    },
+    "conservation": {
+      "iucn": "DD",
+      "releaseOnly": false,
+      "note": "Queensland: 50 squid and cuttlefish in all."
+    },
+    "baseValue": 18,
+    "description": "A clear, large-finned squid that comes into the shallows at night and moves deeper by day. It is sometimes seen near the wharf lights. It is caught on a prawn-shaped jig that is left to sink and then twitched.",
+    "facts": [
+      "It grows faster than any other large sea animal without a backbone, reaching 600 g in four months.",
+      "The longest-lived one aged was 315 days old.",
+      "It is active mainly at night, and moves off deeper by day.",
+      "Hatchlings can change colour from the moment they emerge."
+    ],
+    "visualNotes": "Stout squid with a large oval fin running round almost the whole length of the body, so it looks like a cuttlefish. Eight arms and 2 longer tentacles. Big eyes, with green to blue glints above them. Translucent, glassy body, cream to pinkish-brown, that flickers between clear, dark bars across the back and fine metallic spots. Mistaken for the broadclub cuttlefish, which is broader and solid-coloured, with a hard cuttlebone inside; and for the slender pencil squids, whose small fins sit only at the tail end.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Sepioteuthis lessoniana",
+        "url": "https://www.sealifebase.se/summary/Sepioteuthis-lessoniana.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 40.1 cm ML; active mainly at night in shallow water, deeper or by reefs and driftwood in daylight; fish, prawns and molluscs; DD, assessed 2 July 2014. It prints the largest weight as 1.80 g, surely meant as kilograms"
+      },
+      {
+        "title": "Length-weight relationship of Sepioteuthis lessoniana from Jaffna Lagoon",
+        "url": "https://scialert.net/fulltext/?doi=jbs.2009.357.361",
+        "accessed": "2026-12-29",
+        "supports": "length-weight a and b, both sexes pooled (W = 0.213 ML^2.459): 1.87 kg at 40.1 cm, +4% if SeaLifeBase's figure is 1.8 kg"
+      },
+      {
+        "title": "Wikipedia: Sepioteuthis lessoniana",
+        "url": "https://en.wikipedia.org/wiki/Sepioteuthis_lessoniana",
+        "accessed": "2026-12-29",
+        "supports": "large oval fin round the mantle; 600 g in four months; oldest 315 days; hatchlings change colour"
+      },
+      {
+        "title": "State of Queensland: Fisheries Declaration 2019, current as at 11 December 2026",
+        "url": "https://www.legislation.qld.gov.au/view/pdf/current/sl-2019-0076",
+        "accessed": "2026-12-22",
+        "supports": "50 squid and cuttlefish"
+      }
+    ]
+  },
+  {
+    "id": "crocodylus-porosus",
+    "commonName": "Estuarine crocodile",
+    "scientificName": "Crocodylus porosus",
+    "kind": "sighting",
+    "family": "Crocodylidae",
+    "lengthCm": {
+      "min": 120,
+      "common": 300,
+      "max": 520,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "recordNote": "Silhouette: the engine has none for a crocodile. 'otter' is a placeholder until the art arrives.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "otter",
+    "tint": {
+      "body": "#5a5a44",
+      "accent": "#8f8a66"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": true,
+      "note": "Protected. Stay back from the edge, clean fish well away from the water, and never swim here."
+    },
+    "baseValue": 0,
+    "description": "The largest living reptile, found in the rivers and creeks here and along the coast. Often only its eyes and nostrils show above the water. It hunts by day and by night. Keep back from the water's edge, clean fish well away from it, and never swim here.",
+    "facts": [
+      "It is the largest living reptile.",
+      "On cool days it basks on open mud banks, and in the hot months it lies in the shade of the mangroves.",
+      "It hunts by day and by night.",
+      "It can cross open sea, and has reached remote islands."
+    ],
+    "visualNotes": "Very large, long-tailed crocodile with a broad, heavy snout. Two bony ridges run from the eyes down the middle of the snout. Few or no big scutes on the back of the neck, a clear gap, then rows of oval keeled scales down the back to a tail with a double, then single, saw edge. Teeth show when the mouth is shut. Adults dark olive-drab to nearly black with tan or grey patches, belly cream to yellow; the young pale yellow with black bands and spots on body and tail. In the water draw only eyes, nostrils and a line of back. Mistaken for the freshwater crocodile, which is smaller with a narrow, straight snout.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Crocodylus porosus",
+        "url": "https://www.sealifebase.se/summary/Crocodylus-porosus.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 615 cm TL (700 cm reported in captivity); rivers, creeks, swamps; basks on mud banks in cooler months, shade of mangroves in warmer; can cross open ocean; hunts day and night; LC, assessed 14 November 2019"
+      },
+      {
+        "title": "Wikipedia: Saltwater crocodile",
+        "url": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+        "accessed": "2026-12-29",
+        "supports": "largest living reptile; males to 6 m, rarely more; ridges on the snout, few neck scutes; adult and juvenile colour"
+      },
+      {
+        "title": "What's Up Downunder (2025): Family fishing at Cooktown",
+        "url": "https://whatsupdownunder.com.au/plan/holiday-park-travel/family-fishing-cooktown/",
+        "accessed": "2026-12-22",
+        "supports": "crocodiles seen regularly round the Cooktown ramps, wharf and pontoon"
+      }
+    ]
+  },
+  {
+    "id": "dugong-dugon",
+    "commonName": "Dugong",
+    "scientificName": "Dugong dugon",
+    "kind": "sighting",
+    "family": "Dugongidae",
+    "lengthCm": {
+      "min": 150,
+      "common": 260,
+      "max": 380,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "manatee",
+    "tint": {
+      "body": "#8d8375",
+      "accent": "#b9b0a2"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": true,
+      "note": "Vulnerable. Go slowly over seagrass and give them room."
+    },
+    "baseValue": 0,
+    "description": "A large grey sea mammal that lives almost entirely on seagrass. It comes in with the tide to graze the shallow beds off the river mouth, and leaves long bare trails in them. It comes up to breathe every few minutes. Boats should go slowly here.",
+    "facts": [
+      "Dugongs live almost entirely on seagrass.",
+      "They follow the tide in to reach shallow grass.",
+      "They can go six minutes without breathing, though two or three is usual.",
+      "The tail is fluked like a dolphin's, which is how to tell one from a manatee."
+    ],
+    "visualNotes": "Large, smooth, rounded sea mammal, cigar-shaped, with no back fin. Broad blunt snout bent sharply downward, bristly, with two nostrils on top; small eyes; two short paddle flippers without nails; a tail with two pointed flukes and a notch, like a dolphin's. Brown to dark grey above, paler below, often scarred, sometimes green with algae; calves pale cream. At the surface draw only nostrils, a long low back, then the flukes. Mistaken for a manatee, which has a round paddle tail; and for a dolphin, which has a back fin.",
+    "sources": [
+      {
+        "title": "SeaLifeBase: Dugong dugon",
+        "url": "https://www.sealifebase.se/summary/Dugong-dugon.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum 406 cm TL, largest weight 400 kg; inshore seagrass; groups of up to 6; almost entirely seagrass; VU, assessed 12 July 2015"
+      },
+      {
+        "title": "Wikipedia: Dugong",
+        "url": "https://en.wikipedia.org/wiki/Dugong",
+        "accessed": "2026-12-29",
+        "supports": "fluked tail, downturned snout, thick smooth skin brown to dark grey, pale cream at birth, algae on the skin; adults rarely over 3 m; up to six minutes without breathing; moves with the tide to shallow seagrass"
+      }
+    ]
+  },
+  {
+    "id": "mobula-alfredi",
+    "commonName": "Reef manta ray",
+    "scientificName": "Mobula alfredi",
+    "kind": "sighting",
+    "family": "Mobulidae",
+    "lengthCm": {
+      "min": 180,
+      "common": 330,
+      "max": 450,
+      "measure": "CW"
+    },
+    "lengthWeight": null,
+    "recordNote": "Size is disc width, given under CW.",
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "ray",
+    "tint": {
+      "body": "#23272d",
+      "accent": "#e9ebea"
+    },
+    "conservation": {
+      "iucn": "VU",
+      "releaseOnly": true,
+      "note": "Vulnerable, and protected in the marine park. Look, and leave it be."
+    },
+    "baseValue": 0,
+    "description": "A very large, flat ray that feeds on drifting plankton. Its white belly is marked with dark spots, some of them between the gill slits. It has no sting. Cobia often swim beneath it.",
+    "facts": [
+      "It eats plankton, strained out of the water through its gills.",
+      "The spots between its gill slits help to tell it from the giant manta.",
+      "A female has one pup every two or three years.",
+      "It has no sting in its tail."
+    ],
+    "visualNotes": "Very wide, flat ray, more than twice as broad as long, with pointed wings. Two paddle-like lobes at the front, rolled into horns or spread to feed, and a wide mouth right at the front of the head. One small fin at the base of a thin whip tail with no spine. Black to midnight blue above, with 2 pale shoulder patches that fade inward and leave a dark 'Y' shape between them. White below, with dark spots in the middle between the 5 pairs of gill slits, and more towards the back edge. Mistaken for the giant manta, whose shoulder patches are sharp-edged triangles making a black 'T', with no spots between the gills.",
+    "sources": [
+      {
+        "title": "FishBase: Mobula alfredi",
+        "url": "https://www.fishbase.se/summary/Mobula-alfredi.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum disc width 450 cm (its description says about 550), matures at 324-390 cm, maximum age 31; disc 2.2-2.4 times as broad as long; whip-like tail without a spine; within a few kilometres of land; plankton; VU, assessed 9 November 2018 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "Fishes of Australia: Mobula alfredi",
+        "url": "https://fishesofaustralia.net.au/home/species/2738",
+        "accessed": "2026-12-29",
+        "supports": "spots between the gill slits, curved whitish shoulder patches, how the giant manta differs; one pup every 2-3 years"
+      },
+      {
+        "title": "Wikipedia: Reef manta ray",
+        "url": "https://en.wikipedia.org/wiki/Reef_manta_ray",
+        "accessed": "2026-12-29",
+        "supports": "dark back with two lighter patches forming a 'Y'; white belly; small dorsal fin"
+      },
+      {
+        "title": "Fishing Cairns: Cobia",
+        "url": "https://www.fishingcairns.com.au/target-species/cobia/",
+        "accessed": "2026-12-29",
+        "supports": "cobia travel with mantas"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "manta rays are no-take in Queensland"
+      }
+    ]
+  },
+  {
+    "id": "epinephelus-tukula",
+    "commonName": "Potato cod",
+    "scientificName": "Epinephelus tukula",
+    "kind": "sighting",
+    "family": "Epinephelidae",
+    "lengthCm": {
+      "min": 60,
+      "common": 130,
+      "max": 200,
+      "measure": "TL"
+    },
+    "lengthWeight": null,
+    "fight": {
+      "archetype": "none",
+      "strengthFactor": 0,
+      "stamina": 0
+    },
+    "silhouette": "grouper",
+    "tint": {
+      "body": "#a8a196",
+      "accent": "#3f3a36"
+    },
+    "conservation": {
+      "iucn": "LC",
+      "releaseOnly": true,
+      "note": "No-take in Queensland, and it lives where fishing is closed. Look, and keep your hands in."
+    },
+    "baseValue": 0,
+    "description": "A very large pale grey cod with dark blotches. It is not shy, and will often come close to a diver. It holds a territory in channels where the current runs. It is protected in Queensland, and it lives where fishing is closed.",
+    "facts": [
+      "It lives mostly in deep channels where the current runs, though young ones turn up in tide pools.",
+      "It holds a territory and drives other fish off.",
+      "It eats reef fish, crabs and spiny lobsters.",
+      "It is about twelve years old before it breeds."
+    ],
+    "visualNotes": "Very large, thickset grouper with a big mouth and a nearly straight forehead. One dorsal fin, 11 spines then 14 or 15 soft rays, the spine membranes notched; anal fin with 3 spines and 8 rays; broad rounded tail. Pale brownish-grey, covered with large, dark, well separated oval blotches the size of a hand; dark streaks fanning out from the eye; many small dark spots on the fins. Mistaken for the Queensland groper, which is dark brown and only faintly mottled; and for the flowery cod, which is browner, blotched in rows and covered with small spots.",
+    "sources": [
+      {
+        "title": "FishBase: Epinephelus tukula",
+        "url": "https://www.fishbase.se/summary/Epinephelus-tukula.html",
+        "accessed": "2026-12-29",
+        "supports": "maximum length 200 cm TL, largest weight 110 kg; dorsal XI,14-15, anal III,8; channels and current-swept reef; territorial; reef fishes, skates, crabs, spiny lobsters; LC, assessed 22 November 2016 (as shown on FishBase, Red List version 2025-2)"
+      },
+      {
+        "title": "Fishes of Australia: Epinephelus tukula",
+        "url": "https://fishesofaustralia.net.au/home/species/3850",
+        "accessed": "2026-12-29",
+        "supports": "pale brownish-grey, large dark widely-spaced blotches, streaks from the eyes, small spots on the fins; inquisitive"
+      },
+      {
+        "title": "Wikipedia: Epinephelus tukula",
+        "url": "https://en.wikipedia.org/wiki/Epinephelus_tukula",
+        "accessed": "2026-12-29",
+        "supports": "matures at 90-99 cm, about 12 years old; notched spine membranes"
+      },
+      {
+        "title": "Queensland Government: Protected and no-take species",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/protected-and-no-take-species",
+        "accessed": "2026-12-22",
+        "supports": "no-take species in Queensland"
+      }
+    ]
+  }
+]

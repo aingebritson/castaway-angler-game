@@ -1,0 +1,799 @@
+[
+  {
+    "speciesId": "lethrinus-harak",
+    "locationId": "coral-flat",
+    "zones": [
+      "sand",
+      "gutter"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 1.3,
+      "dusk": 1,
+      "night": 0.4
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.4,
+      "crab": 1.3,
+      "shellfish": 1.2,
+      "worm": 1.1,
+      "cutfish": 1,
+      "squid": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Honda and others (2016): Fish movements between seagrass, mangrove and reef, Aquatic Biology 24:163-174",
+        "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/61151/b024p163_20160425.pdf",
+        "accessed": "2026-12-29",
+        "supports": "on the seagrass by day, on the reef more at night"
+      },
+      {
+        "title": "FishBase: Lethrinus harak",
+        "url": "https://www.fishbase.se/summary/Lethrinus-harak.html",
+        "accessed": "2026-12-29",
+        "supports": "worms, crustaceans, molluscs, urchins, small fish; shallow sand and seagrass"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lethrinus harak",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lethrinus+harak&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "110 records between Bloomfield and north of Lizard Island, in 10 of 12 months, most in June. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: follows the water up over the sand; a guess. Hours: on the flat by day. Bait: from what it eats; no page names a bait. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "siganus-lineatus",
+    "locationId": "coral-flat",
+    "zones": [
+      "gutter",
+      "flat-edge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.4,
+      "dusk": 0.8,
+      "night": 0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight",
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 0.5,
+      "cutfish": 0.2,
+      "worm": 0.3
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Fox and Bellwood (2011): Goldlined rabbitfish movements at Lizard Island",
+        "url": "https://portfolio.jcu.edu.au/publications/JCU137310",
+        "accessed": "2026-12-29",
+        "supports": "shoreline fish at Lizard Island moved by day and rested at night (abstract)"
+      },
+      {
+        "title": "FAO Species Identification Guide: Siganidae",
+        "url": "https://www.fao.org/4/y0870e/y0870e27.pdf",
+        "accessed": "2026-12-29",
+        "supports": "most rabbitfishes will take an animal bait"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Siganus lineatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Siganus+lineatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "268 records between Bloomfield and north of Lizard Island, in 11 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: comes onto the flat as it covers, and is there at high water; from a search excerpt about reef-flat fish in general. Hours: feeds by day and rests at night. Bait: it is a grazer; a scrap of prawn is a poor bait and the only one with any source."
+  },
+  {
+    "speciesId": "lethrinus-nebulosus",
+    "locationId": "coral-flat",
+    "zones": [
+      "flat-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.5,
+      "squid": 1.5,
+      "crab": 1.2,
+      "shellfish": 1.2,
+      "shrimp": 1.1,
+      "jig": 0.8
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Babcock and others (2017): Spangled emperor home ranges, Marine and Freshwater Research 68(8)",
+        "url": "https://connectsci.au/mf/article/68/8/1422/60068",
+        "accessed": "2026-12-29",
+        "supports": "home ranges alike by day and night and by tide; single fish differ (search excerpt)"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "squid and pilchard on the reefs off Cooktown"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lethrinus nebulosus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lethrinus+nebulosus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "140 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: thought to follow the rise onto sand and rubble; a guess. Hours: a tracking study found no pattern that held from fish to fish, so the phases are even. The dossier's dusk was dropped. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "lutjanus-carponotatus",
+    "locationId": "coral-flat",
+    "zones": [
+      "flat-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 0.7,
+      "dusk": 1.3,
+      "night": 1.5
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.3,
+      "squid": 1.3,
+      "shrimp": 1.2,
+      "jig": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Collins and others (2024): Diel movements of reef fishes at Lizard Island, Coral Reefs",
+        "url": "https://doi.org/10.1007/s00338-024-02573-x",
+        "accessed": "2026-12-29",
+        "supports": "Lizard Island: on the reef by day, off it at night (5 fish)"
+      },
+      {
+        "title": "Cooktown and Cape York tourism: Fishing in Cooktown",
+        "url": "https://cooktownandcapeyork.com/do/all-cooktown/cooktown-fishing",
+        "accessed": "2026-12-22",
+        "supports": "reef baits at Cooktown: squid and pilchard"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Lutjanus carponotatus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lutjanus+carponotatus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "583 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found; treat every state as even. Hours: rests on the reef by day and feeds off it at night, from five tagged fish. Bait: general reef baits; no page about this fish names one. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "caranx-papuensis",
+    "locationId": "coral-flat",
+    "zones": [
+      "gutter",
+      "flat-edge"
+    ],
+    "rarity": "common",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.9,
+      0.6,
+      0.6,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "popper": 1.5,
+      "spoon": 1.4,
+      "livefish": 1.4,
+      "jig": 1.2,
+      "feather": 1.1,
+      "cutfish": 1,
+      "shrimp": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Recfishwest: Scott's species, brassy trevally",
+        "url": "https://recfishwest.org.au/news/scotts-species-brassy-trevally/",
+        "accessed": "2026-12-29",
+        "supports": "travels in numbers, hits poppers and lures, takes baits"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.6); 'school trevally'"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Caranx papuensis",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Caranx+papuensis&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "85 records between Bloomfield and north of Lizard Island, in 10 of 12 months, most in September. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: none found; treat every state as even. Hours: No source was found for a time of day, so every phase is even. The day bias in the dossier was dropped."
+  },
+  {
+    "speciesId": "scomberoides-commersonnianus",
+    "locationId": "coral-flat",
+    "zones": [
+      "flat-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1,
+      "dusk": 1,
+      "night": 1
+    },
+    "monthMod": [
+      0.4,
+      0.4,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.4
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "popper": 1.7,
+      "livefish": 1.6,
+      "spoon": 1.5,
+      "plug": 1.4,
+      "feather": 1,
+      "jig": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Fishing Cairns: Queenfish",
+        "url": "https://www.fishingcairns.com.au/target-species/queenfish/",
+        "accessed": "2026-12-29",
+        "supports": "surface poppers, trolled minnows and slices, live sardines in the current; gutters and mangrove channels in the cooler months"
+      },
+      {
+        "title": "Recfishwest: Queenfish",
+        "url": "https://recfishwest.org.au/?p=19664",
+        "accessed": "2026-12-29",
+        "supports": "poppers and stickbaits"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 15 August 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-weekly-fishing-report-august-15th",
+        "accessed": "2026-12-22",
+        "supports": "early rise at the river mouth"
+      },
+      {
+        "title": "Cairns Tackle World: Cairns fishing report, 26 September 2025",
+        "url": "https://cairnstackleworld.com.au/blogs/cairns-fishing-report/cairns-fishing-report-september-26th",
+        "accessed": "2026-12-22",
+        "supports": "small tides with clean water"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); queenfish"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Scomberoides commersonnianus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Scomberoides+commersonnianus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "4 records between Bloomfield and north of Lizard Island. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: the early rise at the river mouth; also the small tides, when the water is clean. Hours: No source was found for a time of day, so every phase is even."
+  },
+  {
+    "speciesId": "gnathanodon-speciosus",
+    "locationId": "coral-flat",
+    "zones": [
+      "sand",
+      "gutter"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.4,
+      "dusk": 1,
+      "night": 0.3
+    },
+    "monthMod": [
+      0.4,
+      0.4,
+      0.4,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.4
+    ],
+    "methods": [
+      "sight",
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "shrimp": 1.4,
+      "crab": 1.3,
+      "jig": 1.3,
+      "livefish": 1.2,
+      "cutfish": 0.9,
+      "feather": 0.9
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Wikipedia: Golden trevally",
+        "url": "https://en.wikipedia.org/wiki/Golden_trevally",
+        "accessed": "2026-12-29",
+        "supports": "feeds by day, sucking food from the sand (read for the dossier)"
+      },
+      {
+        "title": "Fishing Cairns: Trevally",
+        "url": "https://www.fishingcairns.com.au/target-species/trevally/",
+        "accessed": "2026-12-29",
+        "supports": "live or fresh prawns, strips, medium lures and flies along sandbar drop-offs"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); golden trevally"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Gnathanodon speciosus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gnathanodon+speciosus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "58 records between Bloomfield and north of Lizard Island, in 10 of 12 months, most in October. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: comes up onto the sand with the flood; a guess from how it feeds, backed only by a search excerpt. Hours: roots in the sand by day. The fish to stalk by sight, by its puffs of sand."
+  },
+  {
+    "speciesId": "caranx-ignobilis",
+    "locationId": "coral-flat",
+    "zones": [
+      "gutter",
+      "flat-edge"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.3,
+      "day": 0.9,
+      "dusk": 1.3,
+      "night": 1.3
+    },
+    "monthMod": [
+      1.4,
+      1.4,
+      1.4,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "methods": [
+      "sight",
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "popper": 1.7,
+      "livefish": 1.7,
+      "plug": 1.3,
+      "jig": 1.1,
+      "spoon": 0.9,
+      "cutfish": 0.7
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Lédée and others (2015): Movements of giant trevally off Townsville, Animal Biotelemetry 3:6",
+        "url": "https://link.springer.com/article/10.1186/s40317-015-0024-0",
+        "accessed": "2026-12-22",
+        "supports": "nearer the surface at night and at low tide; more reef-to-reef trips near a full moon"
+      },
+      {
+        "title": "Rasher and others (2017): Predators and tide on Fijian back reefs",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5691076",
+        "accessed": "2026-12-22",
+        "supports": "onto back reefs only at high tide, and not often (Fiji)"
+      },
+      {
+        "title": "Fishing Cairns: Trevally",
+        "url": "https://www.fishingcairns.com.au/target-species/trevally/",
+        "accessed": "2026-12-29",
+        "supports": "crashes surface lures again and again; deep divers; live fish"
+      },
+      {
+        "title": "Fishing World Australia: Coral Sea fishing adventures",
+        "url": "https://fishingworld.com.au/?p=44719",
+        "accessed": "2026-12-29",
+        "supports": "Coral Sea: gutters toward the bottom of the tide, the outer side on the drop"
+      },
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best and average months off Cairns (best 1.4, average 0.9, unmarked 0.4); giant trevally"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Caranx ignobilis",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Caranx+ignobilis&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "55 records between Bloomfield and north of Lizard Island, in 11 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: comes over the flat only near high water; otherwise waits in the gutters toward the bottom of the tide. Hours: more at night near the surface; dawn and dusk from a study in Hawaii read for the dossier."
+  },
+  {
+    "speciesId": "choerodon-schoenleinii",
+    "locationId": "coral-flat",
+    "zones": [
+      "sand",
+      "flat-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1,
+      "day": 1.4,
+      "dusk": 0.9,
+      "night": 0
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight",
+      "bait"
+    ],
+    "affinity": {
+      "crab": 1.7,
+      "shrimp": 1.4,
+      "shellfish": 1.2,
+      "squid": 1,
+      "cutfish": 1
+    },
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Kawabata and others: Diel behaviour of hatchery-reared black-spot tuskfish, Kyoto University",
+        "url": "https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/71018/1/8thSEASTAR_69.pdf",
+        "accessed": "2026-12-29",
+        "supports": "moved by day, still at night (nine hatchery fish, 150 days)"
+      },
+      {
+        "title": "Marine Wise: Blackspot tuskfish",
+        "url": "https://marinewise.com.au/fish-species/blackspot-tuskfish/",
+        "accessed": "2026-12-29",
+        "supports": "crab, prawn, cut fish and squid (search excerpt)"
+      },
+      {
+        "title": "WA Fisheries: Blackspot tuskfish fact sheet",
+        "url": "https://marinewaters.fish.wa.gov.au/resource/fact-sheet-blackspot-tuskfish/",
+        "accessed": "2026-12-29",
+        "supports": "eats hard-shelled animals"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Choerodon schoenleinii",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Choerodon+schoenleinii&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "59 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in June. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: up with the rise, turning rubble in the shallows at high; a guess from its food and from what other flat fish do. Hours: day only. Reef fish close for five days each in October and November, on dates that move with the moon, so they need the dated closed season, not a month weight."
+  },
+  {
+    "speciesId": "carcharhinus-melanopterus",
+    "locationId": "coral-flat",
+    "zones": [
+      "sand",
+      "flat-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.1,
+      "day": 0.7,
+      "dusk": 1.5,
+      "night": 1.4
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "sight",
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "cutfish": 1.5,
+      "livefish": 1.4,
+      "squid": 1,
+      "herring": 1.3,
+      "plug": 0.7
+    },
+    "keepMaxCm": 150,
+    "confidence": "medium",
+    "sources": [
+      {
+        "title": "Papastamatiou and others (2018): Activity seascapes of marine predators that never stop swimming, Movement Ecology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6011523",
+        "accessed": "2026-12-29",
+        "supports": "most active about 20:00 to 21:00, least in early afternoon"
+      },
+      {
+        "title": "Papastamatiou and others (2015): Drivers of daily routines in an ectothermic marine predator, PLoS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4489509",
+        "accessed": "2026-12-29",
+        "supports": "hunts in the early evening, most on the ebb of a high tide; in the shallows at low tide by day"
+      },
+      {
+        "title": "Sharks on the flats at St Joseph, Seychelles (2020), Frontiers in Marine Science 7:624",
+        "url": "https://www.frontiersin.org/articles/10.3389/fmars.2020.00624/full",
+        "accessed": "2026-12-22",
+        "supports": "sharks over the flats at high water, Seychelles"
+      },
+      {
+        "title": "Sex-based differences in movement and space use of the blacktip reef shark (2020), PLoS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7145100",
+        "accessed": "2026-12-29",
+        "supports": "Orpheus Island: large females shallowest at dawn and dusk"
+      },
+      {
+        "title": "Queensland Government: Size and possession limits in tidal waters",
+        "url": "https://www.qld.gov.au/recreation/activities/boating-fishing/rec-fishing/rules/limits-tidal",
+        "accessed": "2026-12-29",
+        "supports": "one shark or ray, 150 cm at most"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Carcharhinus melanopterus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Carcharhinus+melanopterus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "78 records between Bloomfield and north of Lizard Island, in 12 of 12 months, most in August. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Tide: over the flat at high water and leaving on the ebb, which is when it hunts hardest. Hours: evening best, early afternoon worst. Bait: fish, from its diet; no page names one. Over 150 cm goes back."
+  },
+  {
+    "speciesId": "tylosurus-crocodilus",
+    "locationId": "coral-flat",
+    "zones": [
+      "flat-edge"
+    ],
+    "rarity": "uncommon",
+    "phaseMod": {
+      "dawn": 1.2,
+      "day": 1,
+      "dusk": 1.3,
+      "night": 0.9
+    },
+    "monthMod": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "methods": [
+      "lure"
+    ],
+    "affinity": {
+      "popper": 1.5,
+      "feather": 1.3,
+      "plug": 1.2,
+      "spoon": 1
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Fishes of Australia: Tylosurus crocodilus",
+        "url": "https://fishesofaustralia.net.au/home/species/2097",
+        "accessed": "2026-12-29",
+        "supports": "leaps at lights at night; eats small fishes"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Tylosurus crocodilus",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Tylosurus+crocodilus&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "39 records between Bloomfield and north of Lizard Island, in 9 of 12 months, most in May. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Returning fish: hours and lures follow its Cayes records, with the night a little stronger for the lights. Tide: none found."
+  },
+  {
+    "speciesId": "sphyraena-barracuda",
+    "locationId": "coral-flat",
+    "zones": [
+      "flat-edge"
+    ],
+    "rarity": "rare",
+    "phaseMod": {
+      "dawn": 1.4,
+      "day": 1,
+      "dusk": 1.4,
+      "night": 0.3
+    },
+    "monthMod": [
+      1.2,
+      1.2,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2
+    ],
+    "methods": [
+      "lure",
+      "bait"
+    ],
+    "affinity": {
+      "livefish": 1.8,
+      "plug": 1.6,
+      "spoon": 1.5,
+      "feather": 1
+    },
+    "confidence": "low",
+    "sources": [
+      {
+        "title": "Fishing Cairns: seasonal fishing calendar",
+        "url": "https://www.fishingcairns.com.au/fishing-calendar/",
+        "accessed": "2026-12-29",
+        "supports": "best January, February and July to December; average otherwise (best 1.2, average 0.9)"
+      },
+      {
+        "title": "GBIF occurrences, 16.2-14.2°S, 144.8-146.2°E: Sphyraena barracuda",
+        "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Sphyraena+barracuda&decimalLatitude=-16.2,-14.2&decimalLongitude=144.8,146.2&hasCoordinate=true&facet=month&facetLimit=12&limit=0",
+        "accessed": "2026-12-29",
+        "supports": "27 records between Bloomfield and north of Lizard Island, in 9 of 12 months, most in November. Records follow where people look, not where fish are"
+      }
+    ],
+    "designNotes": "Returning fish: hours and lures follow its Cayes records. Tide: none found."
+  }
+]

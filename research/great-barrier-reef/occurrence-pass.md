@@ -1,6 +1,6 @@
-# Occurrence pass: findings so far (29 December 2026)
+# Occurrence pass: findings (29 December 2026)
 
-**State: the sourcing is mostly done. No species record, occurrence or rumour has been written, and nothing here has had its second check.** This file holds what a session needs to write them. It corrects the dossier's "When and how" table where they differ.
+**State: done.** The records are in [records/](records/) and were checked a second time; what disagreed is in the dossier's "Review". This file keeps the working behind them: how the sources behaved, what each cell rests on, the months, and the sizes and weights. The dossier's "When and how" table now matches it.
 
 ## How the sources behaved
 
@@ -21,7 +21,7 @@
 
 | Fish | Finding | Source |
 | --- | --- | --- |
-| Pikey bream | Rising tide and its top; into the roots at high; easy again early in the fall. Roams more at dusk and dawn, deeper in midday heat. Prawns best, also sardine, mullet | [Boyne Tannum, bream](https://boynetannumhookup.com.au/2023/bream) (bream generally); [Fishing Cairns](https://www.fishingcairns.com.au/target-species/bream/). Read |
+| Pikey bream | Rising tide and its top; into the roots at high; easy again early in the fall. Roams more at dusk and dawn, deeper in midday heat. Prawns best, also sardine, mullet | [Boyne Tannum, bream](https://boynetannumhookup.com.au/2023/bream) (bream generally, central Queensland); [Fishing Cairns](https://www.fishingcairns.com.au/target-species/bream/). Read |
 | Moses snapper | Takes baits readily, round structure. **Time and tide: none found, dropped** | [Fishing Cairns](https://www.fishingcairns.com.au/target-species/moses-perch/). Read |
 | Barred javelin | Big *rising* tides over the mud flats; prawns, sardines, strips. **Disagrees with the dossier's "high, then the drain"** | [Fishing Cairns](https://www.fishingcairns.com.au/target-species/grunter/). Read |
 | Brassy trevally | Takes any lure, poppers too; travels in numbers. **Day and moving water: none found, dropped** | [Recfishwest](https://recfishwest.org.au/news/scotts-species-brassy-trevally/). Read |
@@ -52,14 +52,14 @@
 | Maori wrasse | Roams by day, rests in caves at night. No hook-bait source | FishBase. Read |
 | Dogtooth tuna | Drop-offs with heavy current; surface lures best at dawn and dusk; live bait, jigs | [Cast and Spear](https://castandspear.com/dogtooth-tuna-fishing-tips/); Fishing World, as above. Read |
 | Black marlin | Repeated deep dives by day, near the surface at night | [Williams and others 2017](https://era.daf.qld.gov.au/id/eprint/13227). Read |
-| Giant mud crab | Forages on low, incoming water; idle as the high recedes; hour of day made no difference | [Crabs ride the tide, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10108527), abstract read |
+| Giant mud crab | Forages on low, incoming water; idle as the high recedes. **Hours disagree:** no effect in this study (18 crabs, a cooler southern estuary); at night in SeaLifeBase and the Western Australian fact sheet | [Crabs ride the tide, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10108527), abstract read |
 | Trevally near people | Giant trevally circle a tour boat at a cay near Cairns, where they are fed daily | [Passions of Paradise](https://passions.com.au/?p=705). Read |
 
 **Against the quotas:** dawn and dusk is no longer one short (bream, barramundi, flowery cod, bigeye and giant trevally, dogtooth). Pots and hand-gathering have two kinds each, under the three the quota asks.
 
 ## Months
 
-[Fishing Cairns' calendar](https://www.fishingcairns.com.au/), read (it covers Cairns). **B** best, **a** average, **.** not marked. January first.
+[Fishing Cairns' calendar](https://www.fishingcairns.com.au/fishing-calendar/), read (it covers Cairns). **B** best, **a** average, **.** not marked. January first. In the records best is 1.4, average 0.9 and unmarked 0.4 (0.6 for the small trevallies and bream, which are caught all year; 1.2 and 0.9 for the barracuda). Those numbers are the game's, not the calendar's. Five were changed on purpose: barramundi (nought in the closed months), black marlin (shaped by hand round the season), blue threadfin (blended with the winter run), and Spanish mackerel and barracuda at the wharf.
 
 | Fish | Months | Fish | Months |
 | --- | --- | --- | --- |
@@ -76,29 +76,54 @@
 
 ## Size and weight
 
-FishBase's own length-weight set, in cm total length, unless noted. "Check" is the computed weight against a published one.
+Weight in grams is a × length^b, with the length in cm in the record's own measure. The set is FishBase's own unless noted. "Check" is the computed weight against a published one; section 12 of the spec asks for within 30%. **Three fish miss that at their published maximum**: brassy trevally, barramundi by a hair, and flowery cod. FishBase gives some lengths to the fork or without the tail, and those were used as total lengths, so their checks are rough.
 
-| Fish | a, b | Check | Pool maximum proposed |
+| Animal | a, b | Check | Largest in the game |
 | --- | --- | --- | --- |
-| Giant trevally | 0.01698, 2.96 | 67.9 kg at 170 cm, 80 kg published: −15% | **140 cm** |
-| Mangrove jack | 0.01514, 2.96 | 14.2 kg at 104 cm, 14.5 kg from the Queensland coast: −2%. FishBase's 150 cm is out of line | 100 |
-| Brassy trevally | 0.01698, 2.97 | 10.1 kg at 88 cm, 6.4 published: +58% | 80 |
-| Bigeye trevally | 0.01738, 2.96 | 24.8 kg at 120 cm, 18 published: +38% | 100 |
-| Saddletail snapper | 0.01585, 2.97 | 13.8 kg at 100 cm, 7.9 published, but a Cairns guide calls 13.6 common | 95 |
-| Golden snapper | 0.01514, 2.96 | 15.0 kg at 106 cm; FishBase's 28.5 looks wrong, a Cairns guide says to 14 | 100 |
-| Blue threadfin | 0.00617, 3.07 | 8.5 kg at 100 cm; Western Australian sets agree. FishBase's 200 cm and 145 kg are not believable here | 100 |
-| Flowery cod | 0.01122, 3.04 | 13.5 kg at 100 cm, 11 published; a Great Barrier Reef set gives 19.5 | 100 |
-| Blacktip reef shark | 0.00468, 3.03 | 13.55 kg published, no length given; 43.9 at 200 cm | 160 |
-| Spanish mackerel | 0.00661, 3.01 | 96 kg at 240 cm, 70 published: +38%. Statewide Western Australia, 0.00529, 3.024: 83 kg, +19% | 200 |
-| Dogtooth tuna | 0.01072, 3.06 | 118 kg at 200 cm, 130 published: −9% | 200 |
-| Black marlin | 0.00447, 3.13 | 901 kg at 450 cm, 700 published: +29% | 380 |
-| Barramundi | 0.00977, 3.00 | 78 kg at 200 cm, 60 published: +30% | 150 (over 120 goes back) |
+| Goldspot herring | 0.00933, 3.09 | No published weight. FishBase's 25 cm is without the tail | 20 TL, 0.0977 kg |
+| Pikey bream | 0.01698, 3.06 | No published weight | 45 TL, 1.94 kg |
+| Moses snapper | 0.01318, 2.98 | No published weight | 50 TL, 1.52 kg |
+| Barred javelin (grunter) | 0.01445, 2.98 | No published weight | 75 TL, 5.59 kg |
+| Brassy trevally | 0.01698, 2.97 | 10.1 kg at 88 cm, 6.4 published: **+58%**. No better set; the pool stops at 80 cm | 80 TL, 7.62 kg |
+| Bigeye trevally | 0.0501, 2.71 | 6.7 kg at 78 cm, 7.7 published (Fishes of Australia): −13%. FishBase has 18 kg at 120 cm total length. A set from Guam; FishBase's own runs 38% heavy at that length | 85 FL, 8.48 kg |
+| Goldlined rabbitfish | 0.01698, 3.01 | No published weight | 43 TL, 1.4 kg |
+| Thumbprint emperor | 0.01445, 2.98 | 2.2 kg at 54.9 cm, 2.9 published: −24% | 50 TL, 1.67 kg |
+| Spangled emperor | 0.0166, 2.98 | 10.0 kg at 87 cm, 8.4 published: +19% | 85 TL, 9.33 kg |
+| Common coral trout | 0.01202, 3.04 | 25.2 kg at 120 cm, 23.6 published: +7% | 95 TL, 12.4 kg |
+| Stripey snapper | 0.01549, 2.94 | No published weight | 40 TL, 0.795 kg |
+| Mackerel tuna | 0.00977, 3.05 | 12.3 kg at 100 cm, 14 published: −12% | 95 TL, 10.5 kg |
+| Mangrove jack | 0.01514, 2.96 | 14.1 kg at 104 cm, 14.5 from the Queensland coast: −2%. FishBase's 150 cm is out of line | 100 TL, 12.6 kg |
+| Golden snapper (fingermark) | 0.01514, 2.96 | 15.0 kg at 106 cm, 14 from a Cairns guide: +7%. FishBase's 28.5 looks wrong | 95 TL, 10.8 kg |
+| Barramundi | 0.00977, 3.0 | 78 kg at 200 cm, 60 published: **+30.3%**. The pool stops at 150 cm, 33 kg | 150 TL, 33 kg |
+| Giant queenfish | 0.01096, 2.92 | 12.9 kg at 120 cm, 16 published: −19% | 115 TL, 11.4 kg |
+| Golden trevally | 0.01318, 2.96 | 18.8 kg at 120 cm, 15 published: +25% | 110 TL, 14.5 kg |
+| Giant trevally | 0.01698, 2.96 | 67.9 kg at 170 cm, 80 published: −15% | 140 TL, 38.2 kg |
+| School mackerel | 0.00832, 3.03 | 9.6 kg at 100 cm, 8 published (Fishes of Australia): +19%; −22% against FishBase's 12.2 kg | 95 TL, 8.18 kg |
+| Blue threadfin (Cooktown salmon) | 0.00617, 3.07 | 8.5 kg at 100 cm, 9 from a Cairns calendar: −5%. FishBase's 200 cm and 145 kg are not believable here | 100 TL, 8.52 kg |
+| Saddletail snapper (nannygai) | 0.01585, 2.97 | 13.8 kg at 100 cm, 13.6 common to a Cairns guide: +2%. FishBase says 7.9 | 90 TL, 10.1 kg |
+| Blackspot tuskfish | 0.00933, 3.09 | 14.1 kg at 100 cm, 15.5 published: −9% | 90 TL, 10.2 kg |
+| Blacktip reef shark | 0.00468, 3.03 | 13.55 kg published, with no length | 160 TL, 22.3 kg |
+| Red bass | 0.01479, 2.96 | 9.0 kg at 90 cm, 12.5 published: −28% | 88 TL, 8.43 kg |
+| Spanish mackerel | 0.00529, 3.024 | 83 kg at 240 cm, 70 published: +19%. A Western Australian set; FishBase's own runs 38% heavy | 200 TL, 48.1 kg |
+| Black jewfish | 0.00832, 3.06 | No published weight | 150 TL, 37.9 kg |
+| Red emperor | 0.01514, 3.01 | 24.8 kg at 116 cm, 32.7 published: −24% | 105 TL, 18.4 kg |
+| Flowery cod | 0.01122, 3.04 | 11.5 kg at 95 cm, 11 published: +5%. At its 120 cm maximum, **+113%**: the two can't be one fish | 95 TL, 11.5 kg |
+| Bluespotted coral trout | 0.00977, 3.07 | 26.8 kg at 125 cm, 24.2 published: +11% | 120 TL, 23.6 kg |
+| Cobia | 0.0049, 3.11 | 70.2 kg at 200 cm, 68 published: +3% | 180 TL, 50.6 kg |
+| Humphead Maori wrasse | 0.01445, 2.98 | 156 kg at 229 cm, 191 published: −19% | 170 TL, 64.1 kg |
+| Dogtooth tuna | 0.0105, 3.065 | 119 kg at 200 cm, 130 published: −9%. A set from the Northern Marianas | 190 FL, 101 kg |
+| Queensland groper | 0.01148, 3.04 | 283 kg at 270 cm, 400 published: −29% | 240 TL, 198 kg |
+| Black marlin | 0.00447, 3.13 | 901 kg at 450 cm, 700 published (Fishes of Australia): +29%. FishBase has 750 kg | 380 FL, 531 kg |
+| Giant mud crab | 0.125, 3.084 | 3.6 kg at 28 cm, 3 published: +21%. Cochin, both sexes | 24 CW, 2.26 kg |
+| Blue swimmer crab | 0.0489, 3.234 | 1.07 kg at 22 cm, 1 from Western Australia: +7%. Males; excerpt | 21 CW, 0.923 kg |
+| Painted rock lobster | – | **No set found**, so no weight | 38 TL, – |
+| Ornate rock lobster | 1.485, 2.76 | No published weight. Torres Strait | 15 CL, 2.62 kg |
+| Broadclub cuttlefish | – | **No set found**, so no weight. The largest is given as 1.3 kg or 10 | 45 ML, – |
+| Bigfin reef squid | 0.213, 2.459 | 1.87 kg at 40.1 cm, 1.8 if SeaLifeBase's "1.80 g" means kilograms: +4%. Jaffna | 38 ML, 1.63 kg |
 
-Within 30% as they stand: thumbprint emperor, spangled emperor, coral trout, bluespotted trout, mackerel tuna, queenfish, golden trevally, school mackerel, tuskfish, red bass, red emperor, cobia, Maori wrasse, groper. Several maxima are fork or standard lengths, so those checks are rough until converted.
+**The legend.** At 150 cm he weighs about **47 kg, not the 60 first proposed**. A legend may be 1.1 times the pool maximum, so the pool must reach 137 cm; 140 allows 154.
 
-**The legend.** At 150 cm he weighs about **47 kg, not the dossier's 60**. A legend may be 1.1 times the pool maximum, so the pool must reach 137 cm; 140 allows 154.
-
-Creatures, shell width or mantle in cm: mud crab a 0.0829, b 3.268 ([Cochin males](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11908558/)); blue swimmer 0.0489, 3.234 (Johnston and Yeoh 2020, excerpt); ornate lobster 1.485, 2.760, shell length ([Torres Strait report](https://www.pzja.gov.au/sites/default/files/2023-01/3.1-trl-commercial-catch-size-monitoring-2001-2015_draft-report.pdf)); bigfin squid 0.213, 2.459 ([Jaffna](https://scialert.net/fulltext/?doi=jbs.2009.357.361)). None found for the painted lobster or the cuttlefish. Lobster colours: [FAO, Kenya guide](https://fao.org/4/i2741e/i2741e02.pdf), read.
+The common length in each record is a design number, not a source's: the middle fish a player should meet here. It is often a little under FishBase's.
 
 ## Decisions made for the records
 
@@ -106,10 +131,7 @@ Creatures, shell width or mantle in cm: mud crab a 0.0829, b 3.268 ([Cochin male
 - Placeholder places and zones: `town-wharf` (under-the-piles, pontoon-edge, channel); `river-and-creek` (river-mouth, mangrove-edge, deep-bend, crab-pots); `coral-flat` (gutter, sand, flat-edge); `reef-on-the-line` (crest, deep-side, far-side to look at only); `outer-edge` (wall, blue-water); `closed-cay` (beach, lagoon-edge, looking only).
 - Keep the herring's family as `Clupeidae`. FishBase now says Dorosomatidae, and the bait-school tag goes by family name.
 - The mackerel and reef fish closures move by date, so they need the dated closed season, not a month weight.
-
-## Still to do
-
-1. Write 44 species records, the occurrences (with the five returning fish), and two rumours for each of the ten rare and epic fish.
-2. A test for the drafts: schemas, sources, zones, closed months, weights.
-3. The second check: all ten rare and epic, and about a third of the rest.
-4. Fold this into the dossier's tables and `sources.md`, then run the build and the tests.
+- Reef fish closures cover ten of the kinds that may be kept, at the wharf and in the creek too [L4, L15]. Each record's note says so.
+- The ornate lobster is placed at the reef only, though it likes river mouths: nobody should be sent wading a river mouth at night among crocodiles.
+- The groper has one occurrence, epic, for rod tier 4 and up. It is there for the rare accident and can be deleted without touching anything else; the taker is what matters.
+- The crocodile's silhouette is `otter`, because the game has no crocodile.
