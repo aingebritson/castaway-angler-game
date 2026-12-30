@@ -87,5 +87,7 @@ export default defineConfig({
     },
   },
   server: { host: true, port: 5183 },
-  test: { include: ['tests/**/*.test.ts'], environment: 'node' },
+  // GitHub's machine can take about twice as long over the slow tests as a desktop, and it varies from run to run.
+  // With a limit that is only just enough there, a deploy fails with nothing wrong.
+  test: { include: ['tests/**/*.test.ts'], environment: 'node', testTimeout: 30_000 },
 } as never);
