@@ -15,6 +15,8 @@ Region contract (`docs/SPEC.md` section 14): five people, the most a region may 
 - **Lightly Australian.** "Mate", "reckon", "ute", "esky", where they come naturally. No spelling out of accents, and nobody says "g'day" or "crikey".
 - **Leanne speaks plain English like everyone else in town.** No Guugu Yimithirr words are put in her mouth, and she says so little about what isn't hers to tell that the gaps are part of how she talks.
 
+**The errand tables here give each one's story.** `fishing.md` section 10 settles what it asks for and the figures.
+
 Rhythm across the five, so no two sound alike (rule 3):
 
 - **Captain Sharrock** reports. Exact figures, times to the minute, and corrections to things nobody asked about. Mean sentence length around 12 words.
@@ -50,12 +52,12 @@ Rhythm across the five, so no two sound alike (rule 3):
 
 **Errand shapes** (a draft; the fishing design settles the numbers)
 
-| Order | Errand | Shape | Goal type |
-| --- | --- | --- | --- |
-| 1 | What's it doing? | Look at the water and tell him if it's coming in or going out | `answer` (new: a question about what's in front of you) |
-| 2 | Same spot, different sea | Two fish from the same place, at least six hours apart | `catchAny` with `apart` (new) |
-| 3 | Eleven minutes | Stay eleven real minutes at the place where he touched. You may fish. Then he tells you | `stay` (new) |
-| 4 | Somebody else steering | Out to the edge and home again with him aboard, and no line in the water | `visit` with `noCast` (new) |
+| Order | Errand | Shape |
+| --- | --- | --- |
+| 1 | What's it doing? | Look at the water and tell him if it's coming in or going out |
+| 2 | Same spot, different sea | Two different kinds from the same place, at least six hours apart |
+| 3 | Eleven minutes | Stay eleven real minutes at the place where he touched. You may fish. Then he tells you |
+| 4 | Somebody else steering | Out to the edge and home again with him aboard. You may fish. He falls asleep on the way back |
 
 ---
 
@@ -84,14 +86,14 @@ Rhythm across the five, so no two sound alike (rule 3):
 
 **Errand shapes** (a draft)
 
-| Order | Errand | Shape | Goal type |
-| --- | --- | --- | --- |
-| 1 | The ruler | Three fish that are under the legal size, measured and put back | `release` with `undersize` (new) |
-| 2 | Lost property | Bring up a crab pot somebody lost in the creek, and let out whoever is in it. He is furious | `haul` (new) |
-| 3 | Eyes only | Four kinds of animal seen at the Paddock in one visit, with no line in the water | `sight` with `noCast` (new) |
-| 4 | What he was | Tell her about the raft man. This is the third asking | `heard` |
-| 5 | Both sides | One kind of fish seen past the line and caught on this side of it, on the same visit | `bothSides` (new) |
-| 6 | The rod stays home | Go to the cay without one | `visit` with nothing to fish with (new) |
+| Order | Errand | Shape |
+| --- | --- | --- |
+| 1 | The ruler | Three fish that are under the legal size, measured and put back |
+| 2 | Lost property | Bring up a crab pot somebody lost in the creek, and let out whoever is in it. He is furious |
+| 3 | Eyes only | Four kinds of animal seen at the Paddock in one visit, with no line in the water |
+| 4 | What he was | Tell her about the raft man. This is the third asking |
+| 5 | Both sides | One kind of fish seen past the line and caught on this side of it, on the same visit |
+| 6 | The rod stays home | Go to the cay without one |
 
 The first asking comes when they meet, the second after errand 3, and the fourth is the offer of errand 6. **The count in the pools is hers as well, but it is not an errand:** some players would wait weeks for a low tide, and nothing in the thread may need one.
 
@@ -120,12 +122,12 @@ The first asking comes when they meet, the second after errand 3, and the fourth
 
 **Errand shapes** (a draft)
 
-| Order | Errand | Shape | Goal type |
-| --- | --- | --- | --- |
-| 1 | Enough | The legal limit of one kind, and not one more | `limit` (new) |
-| 2 | Which end | See the Boundary Rider leave by the end Trevor says he does | A legend's sign, seen (new as an errand) |
-| 3 | The taxman | Land a fish at the edge after a shark has come for it | `escaped` (new; the other way round from Raimundo's boto) |
-| 4 | Over the fence | Take him past the line to look at his old ground. No rods | A scene and a `visit` |
+| Order | Errand | Shape |
+| --- | --- | --- |
+| 1 | Enough | The legal limit of coral trout, which is seven, and not one more. He tells them the limit and not that he's counting |
+| 2 | Which end | See the Boundary Rider leave by the end Trevor says he does |
+| 3 | The taxman | Land a fish at the Paddock or the edge after a shark has come for it |
+| 4 | Over the fence | Take him past the line to look at his old ground. No rods, and all of it a scene |
 
 ---
 
@@ -152,14 +154,14 @@ The first asking comes when they meet, the second after errand 3, and the fourth
 
 **Errand shapes** (a draft)
 
-| Order | Errand | Shape | Goal type |
-| --- | --- | --- | --- |
-| 1 | The cheapest fish in town | Bring her something worth next to nothing. She puts it on the specials | `deliverFish` with `maxCoins` (new) |
-| 2 | Your name up | Take any one line off Dean | `board` (new) |
-| 3 | How's Reg? | Look in on Reg under the wharf on three different days | `sight` of a named fish, on `days` (new) |
-| 4 | The other end of the board | A line for the smallest fish ever landed on a hook in Careen, put up entirely to annoy Dean. The size to beat comes from the records | `catchAny` with `maxCm` (new) |
-| 5 | Trivia night | Five questions out of your own field guide, with Dean on the other team | `quiz` (new, and the first to cut if time runs short) |
-| 6 | Half the board | Half the lines with your name on | `board` |
+| Order | Errand | Shape |
+| --- | --- | --- |
+| 1 | The cheapest fish in town | Bring her something worth next to nothing. She puts it on the specials |
+| 2 | Your name up | Take any one line off Dean |
+| 3 | How's Reg? | Look in on Reg under the wharf on three different days |
+| 4 | The other end of the board | A line for the smallest fish ever landed on a hook in Careen, put up entirely to annoy Dean. The size to beat comes from the records |
+| 5 | Trivia night | Five questions out of your own field guide, with Dean on the other team |
+| 6 | Half the board | Half the lines with your name on |
 
 ---
 
@@ -186,11 +188,11 @@ The first asking comes when they meet, the second after errand 3, and the fourth
 
 **Errand shapes** (a draft)
 
-| Order | Errand | Shape | Goal type |
-| --- | --- | --- | --- |
-| 1 | Lend me a fish | He needs one over a metre for a photograph. You get it back | `show` (new: like a delivery, but you keep the fish) |
-| 2 | Best of three | He has been out and put a line back up. Take it off him again | `board`, on a line he has retaken |
-| 3 | How big was he? | After the Boundary Rider is landed: tell him, or say you didn't measure | A choice, in a scene |
+| Order | Errand | Shape |
+| --- | --- | --- |
+| 1 | Lend me a fish | He needs one over a metre for a photograph. You get it back |
+| 2 | Best of three | He has been out and put a line back up. Take it off him again |
+| 3 | How big was he? | After the Boundary Rider is landed: tell him, or say you didn't measure |
 
 Three errands, like Rodel in Alaska and Socorro on the river. The blackboard is his real chain.
 
@@ -209,23 +211,4 @@ The full sheet is `research/castaway.md`. What changes on the reef:
 
 ## New errand goals these shapes need
 
-For the fishing design (plan step 5) and the engine (step 6) to confirm. **None of them may name a tide,** which the validator refuses in an errand (decisions entry 193, on the engine branch).
-
-| Goal or field | Used by | What it counts |
-| --- | --- | --- |
-| `answer` | Captain Sharrock 1 | A question about the water in front of you, right or wrong. Wrong costs nothing |
-| `apart` | Captain Sharrock 2 | Hours between two catches at one place |
-| `stay` | Captain Sharrock 3 | Real minutes in one visit to a place |
-| `noCast` | Captain Sharrock 4, Leanne 3 and 6 | A visit with no line in the water |
-| `undersize` | Leanne 1 | A fish under its kind's legal size, put back |
-| `haul` | Leanne 2 | Something heavy lifted off the bottom |
-| `bothSides` | Leanne 5 | One kind seen past the line and caught on this side, in one visit |
-| `limit` | Trevor 1 | The legal limit of one kind in a day, and no more of it that day |
-| `escaped` | Trevor 3 | A fish landed after a taker came for it |
-| `maxCoins`, `maxCm` | Fay 1 and 4 | A fish worth no more than, or no longer than, a figure |
-| `board` | Fay 2 and 6, Dean 2 | Lines taken on the pub's blackboard |
-| `days` | Fay 3 | The same thing seen on different days |
-| `quiz` | Fay 5 | Questions made from the pages of your own field guide |
-| `show` | Dean 1 | A fish handed over and handed back |
-
-That is a lot of new goals. Six carry the region: `answer`, `apart`, `noCast`, `board`, `maxCm` and `show`. The rest can be swapped for shapes the game already has, if the fishing design finds it is too much to build.
+Settled by the fishing design: `fishing.md` section 10 has each errand's goal, and section 11 what has to be built.

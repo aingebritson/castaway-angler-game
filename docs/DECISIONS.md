@@ -1538,6 +1538,17 @@ Planning only: nothing in the game changes yet. The brief is `research/great-bar
     - **Claude's changes, under Andy's rule that story notes are direction.** The theme is no longer something all five people argue. The way on to the next place waits for the cay and for the Boundary Rider to be hooked, in either order, so his story is over before the next begins. The count in the pools is outside the ranger's thread, because it needs a low tide.
     - **1770 now rests on the museum's own pages,** which Andy saved and which are kept out of this repo. They changed the ranger's last line on it: the wrong was taking too many and not sharing, and not only taking without asking.
 
+195. **The reef's fishing design, and its eight changes to the brief and the voice sheets, all agreed** (Andy, 30 December 2026, "Go with all eight"). `research/great-barrier-reef/fishing.md` has the whole design and `fishing-numbers.json` beside it the tuned figures, tested with the game's simulator in a scratch copy. Nothing in the game changes yet.
+    - **Fish under the legal size go back,** all over the region. It is the real rule, and the ranger's first errand rests on it. About one fish in seven at the wharf is too small to keep. The game already sends back a fish over a place's limit.
+    - **One errand bans the rod, not four.** Only the ranger's "Eyes only" does. The pilot's trip allows fishing, the line fisher's is a scene, and the cay has no fishing anyway.
+    - **The ranger takes the castaway to the cay in her own boat,** so the main story needs only the first boat, at 4,500 coins, and never the second, at 18,000.
+    - **A thief shows itself.** A shadow comes up behind a hooked fish, and there are about six seconds to land it. Until now a taken fish is simply gone. A place opts in, so the regions that exist stay as they are. The rates need measuring again once it is built.
+    - **The pilot's six-hours-apart errand wants two different kinds,** and **the line fisher's wants seven coral trout,** the legal limit, without saying that he is counting.
+    - **The rival's dogtooth line can't be won,** and the publican says to leave it, so that it does not look broken. The other eleven can, and six are always open, whatever is closed.
+    - **No shark in the creek.** The dossier has no source for one, and the crocodile is only ever seen.
+    - **Two known problems are settled.** The wharf passes the arrival rule in January, in every part of the day and at every state of the tide. Barramundi and black jewfish keep a real weight in their closed months, so they swim by and turn from the bait.
+    - **The Boundary Rider's moon is a best, not a must,** as the brief asked. The other legends keep theirs as it is, so it is set for each legend.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.

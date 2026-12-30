@@ -1,0 +1,921 @@
+{
+ "about": "The reef's tuned numbers, tested in a scratch copy on 30 December 2026. fishing.md explains them. Merge them into content when the region is built, then delete this file. Everything here still needs its sources and its words. `bites` holds changes to the draft records in records/occurrences: a list means one record becomes several, one for each set of zones.",
+ "places": [
+  {
+   "id": "careen",
+   "kind": "port",
+   "zones": [],
+   "sightZones": [],
+   "events": [],
+   "takers": []
+  },
+  {
+   "id": "town-wharf",
+   "kind": "spot",
+   "zones": [
+    {
+     "id": "under-the-piles",
+     "minCastRange": 0,
+     "structure": { "side": "left", "kind": "pilings", "pull": 1.1 }
+    },
+    {
+     "id": "pontoon-edge",
+     "minCastRange": 0.3,
+     "structure": { "side": "right", "kind": "pilings", "pull": 0.8 }
+    },
+    { "id": "channel", "minCastRange": 0.55 }
+   ],
+   "sightZones": [],
+   "events": [
+    {
+     "id": "pile-herring",
+     "kind": "boil",
+     "zone": "under-the-piles",
+     "every": [180, 360],
+     "lasts": [30, 60],
+     "boost": {
+      "species": ["caranx-sexfasciatus", "lutjanus-argentimaculatus", "lates-calcarifer"],
+      "mult": 2.5
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dawn", "day", "dusk"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "pontoon-herring",
+     "kind": "school",
+     "zone": "pontoon-edge",
+     "every": [180, 360],
+     "lasts": [40, 80],
+     "boost": {
+      "tags": ["jacks"],
+      "mult": 2
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dawn", "day", "dusk"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "channel-terns",
+     "kind": "birds",
+     "zone": "channel",
+     "every": [200, 400],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["scomberomorus-queenslandicus", "scomberomorus-commerson", "euthynnus-affinis", "scomberoides-commersonnianus"],
+      "mult": 3
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dawn", "day", "dusk"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "wharf-light",
+     "kind": "school",
+     "zone": "pontoon-edge",
+     "every": [180, 360],
+     "lasts": [60, 120],
+     "boost": {
+      "species": ["caranx-sexfasciatus", "sepioteuthis-lessoniana", "tylosurus-crocodilus"],
+      "mult": 2
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dusk", "night"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "pile-nervous",
+     "kind": "nervous",
+     "zone": "under-the-piles",
+     "every": [200, 400],
+     "lasts": [25, 50],
+     "boost": {
+      "species": ["lutjanus-argentimaculatus", "lutjanus-russellii", "lates-calcarifer"],
+      "mult": 2
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dusk", "night"]
+       }
+      ]
+     ]
+    }
+   ],
+   "takers": [
+    {
+     "speciesId": "epinephelus-lanceolatus",
+     "zones": ["under-the-piles", "pontoon-edge"],
+     "preyCm": [20, 90],
+     "perS": 0.008
+    }
+   ]
+  },
+  {
+   "id": "river-and-creek",
+   "kind": "spot",
+   "zones": [
+    {
+     "id": "deep-bend",
+     "minCastRange": 0,
+     "structure": { "side": "left", "kind": "timber", "pull": 1.1 }
+    },
+    { "id": "river-mouth", "minCastRange": 0.35 },
+    {
+     "id": "mangrove-edge",
+     "minCastRange": 0.65,
+     "structure": { "side": "right", "kind": "roots", "pull": 1.2 },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["rising", "high", "falling"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "crab-pots",
+     "minCastRange": 0,
+     "cast": false
+    }
+   ],
+   "sightZones": [],
+   "events": [
+    {
+     "id": "mouth-rise",
+     "kind": "nervous",
+     "zone": "river-mouth",
+     "every": [150, 300],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["scomberoides-commersonnianus", "lates-calcarifer"],
+      "mult": 2.5
+     },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["low", "rising"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "creek-drain",
+     "kind": "school",
+     "zone": "river-mouth",
+     "every": [150, 300],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["pomadasys-kaakan", "lates-calcarifer", "eleutheronema-tetradactylum"],
+      "mult": 2.5
+     },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["falling"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "roots-boil",
+     "kind": "boil",
+     "zone": "mangrove-edge",
+     "every": [200, 400],
+     "lasts": [25, 50],
+     "boost": {
+      "species": ["lates-calcarifer", "lutjanus-argentimaculatus"],
+      "mult": 2.5
+     }
+    }
+   ],
+   "takers": []
+  },
+  {
+   "id": "coral-flat",
+   "kind": "spot",
+   "zones": [
+    {
+     "id": "gutter",
+     "minCastRange": 0,
+     "structure": { "side": "left", "kind": "reef", "pull": 1 }
+    },
+    {
+     "id": "sand",
+     "minCastRange": 0.35,
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["rising", "high", "falling"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "flat-edge",
+     "minCastRange": 0.65,
+     "structure": { "side": "right", "kind": "reef", "pull": 1 },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["rising", "high", "falling"]
+       }
+      ]
+     ]
+    }
+   ],
+   "sightZones": ["sand", "gutter"],
+   "events": [
+    {
+     "id": "flat-tails",
+     "kind": "tailing",
+     "zone": "sand",
+     "every": [150, 300],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["choerodon-schoenleinii", "lethrinus-harak", "gnathanodon-speciosus"],
+      "mult": 3
+     },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["rising", "high"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "flat-wake",
+     "kind": "nervous",
+     "zone": "flat-edge",
+     "every": [180, 360],
+     "lasts": [30, 60],
+     "boost": {
+      "species": ["caranx-ignobilis", "caranx-papuensis", "scomberoides-commersonnianus"],
+      "mult": 2.5
+     },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["rising", "high"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "gutter-school",
+     "kind": "school",
+     "zone": "gutter",
+     "every": [180, 360],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["caranx-papuensis", "caranx-ignobilis", "siganus-lineatus"],
+      "mult": 2
+     },
+     "when": [
+      [
+       {
+        "type": "tide",
+        "states": ["falling", "low"]
+       }
+      ]
+     ]
+    }
+   ],
+   "takers": [
+    {
+     "speciesId": "carcharhinus-melanopterus",
+     "zones": ["sand", "flat-edge"],
+     "preyCm": [15, 60],
+     "perS": 0.006
+    }
+   ]
+  },
+  {
+   "id": "reef-on-the-line",
+   "kind": "spot",
+   "zones": [
+    {
+     "id": "deep-side",
+     "minCastRange": 0,
+     "structure": { "side": "left", "kind": "reef", "pull": 1.1 }
+    },
+    {
+     "id": "crest",
+     "minCastRange": 0.42,
+     "structure": { "side": "right", "kind": "reef", "pull": 1.1 }
+    },
+    {
+     "id": "far-side",
+     "minCastRange": 0.8,
+     "cast": false,
+     "noFishing": { "why": "Nobody fishes past the line here." }
+    }
+   ],
+   "sightZones": ["crest", "far-side"],
+   "events": [
+    {
+     "id": "crest-bait",
+     "kind": "boil",
+     "zone": "crest",
+     "every": [180, 360],
+     "lasts": [30, 60],
+     "boost": {
+      "tags": ["jacks"],
+      "mult": 2.5
+     }
+    },
+    {
+     "id": "deep-birds",
+     "kind": "birds",
+     "zone": "deep-side",
+     "every": [240, 480],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["rachycentron-canadum", "caranx-sexfasciatus"],
+      "mult": 2.5
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dawn", "day", "dusk"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "far-chase",
+     "kind": "boil",
+     "zone": "far-side",
+     "every": [240, 480],
+     "lasts": [20, 40],
+     "boost": {
+      "tags": ["jacks"],
+      "mult": 1
+     }
+    }
+   ],
+   "takers": [
+    {
+     "speciesId": "carcharhinus-leucas",
+     "zones": ["deep-side", "crest"],
+     "preyCm": [35, 120],
+     "perS": 0.0028
+    }
+   ]
+  },
+  {
+   "id": "outer-edge",
+   "kind": "spot",
+   "zones": [
+    {
+     "id": "wall",
+     "minCastRange": 0,
+     "structure": { "side": "left", "kind": "reef", "pull": 1.1 }
+    },
+    { "id": "blue-water", "minCastRange": 0.45 }
+   ],
+   "sightZones": [],
+   "events": [
+    {
+     "id": "edge-birds",
+     "kind": "birds",
+     "zone": "blue-water",
+     "every": [180, 360],
+     "lasts": [50, 100],
+     "boost": {
+      "tags": ["mackerels"],
+      "mult": 3
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dawn", "day", "dusk"]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "edge-manta",
+     "kind": "rollers",
+     "zone": "wall",
+     "every": [300, 600],
+     "lasts": [40, 80],
+     "boost": {
+      "species": ["rachycentron-canadum"],
+      "mult": 4
+     },
+     "when": [
+      [
+       {
+        "type": "phase",
+        "phases": ["dawn", "day", "dusk"]
+       }
+      ]
+     ]
+    }
+   ],
+   "takers": [
+    {
+     "speciesId": "carcharhinus-leucas",
+     "zones": ["wall", "blue-water"],
+     "preyCm": [40, 150],
+     "perS": 0.0022
+    }
+   ]
+  },
+  {
+   "id": "closed-cay",
+   "kind": "spot",
+   "zones": [
+    {
+     "id": "beach",
+     "minCastRange": 0,
+     "cast": false
+    },
+    {
+     "id": "lagoon-edge",
+     "minCastRange": 0,
+     "cast": false,
+     "noFishing": { "why": "No line goes in the water here." }
+    }
+   ],
+   "sightZones": ["lagoon-edge"],
+   "events": [],
+   "takers": []
+  }
+ ],
+ "farSideSights": [
+  {
+   "speciesId": "plectropomus-leopardus",
+   "rarity": "common",
+   "phaseMod": { "dawn": 1, "day": 1, "dusk": 1, "night": 0.3 }
+  },
+  {
+   "speciesId": "caranx-ignobilis",
+   "rarity": "common",
+   "phaseMod": { "dawn": 1, "day": 0.8, "dusk": 1, "night": 1 }
+  },
+  {
+   "speciesId": "carcharhinus-melanopterus",
+   "rarity": "uncommon",
+   "phaseMod": { "dawn": 1, "day": 1, "dusk": 1.2, "night": 1.2 }
+  },
+  {
+   "speciesId": "cheilinus-undulatus",
+   "rarity": "uncommon",
+   "phaseMod": { "dawn": 1, "day": 1.4, "dusk": 0.9, "night": 0 }
+  },
+  {
+   "speciesId": "epinephelus-tukula",
+   "rarity": "uncommon",
+   "phaseMod": { "dawn": 1, "day": 1.2, "dusk": 1, "night": 0.5 }
+  },
+  {
+   "speciesId": "chelonia-mydas",
+   "rarity": "uncommon",
+   "phaseMod": { "dawn": 1, "day": 1, "dusk": 1, "night": 0.8 }
+  },
+  {
+   "speciesId": "mobula-alfredi",
+   "rarity": "rare",
+   "phaseMod": { "dawn": 1, "day": 1.2, "dusk": 1, "night": 0.3 }
+  },
+  {
+   "speciesId": "caranx-sexfasciatus",
+   "rarity": "uncommon",
+   "phaseMod": { "dawn": 1, "day": 1, "dusk": 1, "night": 0.6 }
+  }
+ ],
+ "bites": {
+  "town-wharf": {
+   "acanthopagrus-pacificus": {
+    "tideMod": { "low": 0.9, "rising": 1.1, "high": 1.1, "falling": 1 },
+    "phaseMod": { "dawn": 0.9, "day": 0.75, "dusk": 0.9, "night": 0.8 },
+    "monthMod": [0.9, 0.8, 0.8, 0.9, 0.9, 1.1, 1.1, 1.1, 1.1, 0.9, 0.9, 0.9]
+   },
+   "lutjanus-russellii": [
+    {
+     "zones": ["under-the-piles"],
+     "phaseMod": { "dawn": 0.65, "day": 0.65, "dusk": 0.65, "night": 0.65 }
+    },
+    {
+     "zones": ["pontoon-edge"],
+     "phaseMod": { "dawn": 0.45, "day": 0.45, "dusk": 0.45, "night": 0.45 }
+    },
+    {
+     "zones": ["channel"],
+     "rarity": "uncommon",
+     "phaseMod": { "dawn": 1, "day": 1, "dusk": 1, "night": 1 }
+    }
+   ],
+   "pomadasys-kaakan": [
+    {
+     "zones": ["channel"],
+     "phaseMod": { "dawn": 0.55, "day": 0.5, "dusk": 0.65, "night": 0.6 },
+     "tideMod": { "low": 0.85, "rising": 1, "high": 1.15, "falling": 1.1 },
+     "monthMod": [0.9, 0.9, 0.9, 0.9, 0.9, 1.1, 1.1, 1.1, 1.1, 1.1, 0.9, 0.9]
+    },
+    {
+     "zones": ["pontoon-edge"],
+     "rarity": "uncommon",
+     "phaseMod": { "dawn": 1, "day": 0.8, "dusk": 1.1, "night": 1 },
+     "tideMod": { "low": 0.85, "rising": 1, "high": 1.15, "falling": 1.1 }
+    }
+   ],
+   "caranx-papuensis": [
+    {
+     "zones": ["pontoon-edge", "channel"],
+     "phaseMod": { "dawn": 0.6, "day": 0.6, "dusk": 0.6, "night": 0.6 }
+    },
+    {
+     "zones": ["under-the-piles"],
+     "rarity": "uncommon",
+     "phaseMod": { "dawn": 1, "day": 1.2, "dusk": 1, "night": 0.8 }
+    }
+   ],
+   "caranx-sexfasciatus": [
+    {
+     "zones": ["under-the-piles", "pontoon-edge"],
+     "tideMod": { "low": 0.9, "rising": 1.1, "high": 1.05, "falling": 0.9 },
+     "phaseMod": { "dawn": 0.8, "day": 0.45, "dusk": 0.85, "night": 0.9 }
+    },
+    {
+     "zones": ["channel"],
+     "rarity": "uncommon",
+     "tideMod": { "low": 0.85, "rising": 1.2, "high": 1.1, "falling": 0.85 },
+     "phaseMod": { "dawn": 1.2, "day": 0.6, "dusk": 1.4, "night": 1.5 }
+    }
+   ],
+   "lutjanus-argentimaculatus": {
+    "tideMod": { "low": 1.2, "rising": 0.9, "high": 0.8, "falling": 1.3 },
+    "phaseMod": { "dawn": 1.2, "day": 0.7, "dusk": 1.4, "night": 1.6 }
+   },
+   "lutjanus-johnii": {
+    "tideMod": { "low": 1.3, "rising": 1.2, "high": 0.8, "falling": 0.9 },
+    "monthMod": [1.2, 1.2, 1.2, 0.9, 0.7, 0.7, 0.7, 0.7, 0.9, 1.2, 1.2, 1.2],
+    "phaseMod": { "dawn": 1, "day": 0.8, "dusk": 1.1, "night": 1.2 }
+   },
+   "lates-calcarifer": {
+    "monthMod": [1, 1.4, 1.4, 0.9, 0.9, 0.9, 0.9, 0.9, 1.4, 1.4, 1, 1],
+    "tideMod": { "low": 1, "rising": 1.1, "high": 0.9, "falling": 1.3 }
+   },
+   "protonibea-diacanthus": {
+    "monthMod": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "tideMod": { "low": 1.3, "rising": 1.2, "high": 0.8, "falling": 0.9 }
+   },
+   "scomberoides-commersonnianus": {
+    "tideMod": { "low": 1, "rising": 1.3, "high": 1, "falling": 0.9 }
+   },
+   "gnathanodon-speciosus": {
+    "tideMod": { "low": 0.8, "rising": 1.2, "high": 1.2, "falling": 0.9 }
+   },
+   "siganus-lineatus": {
+    "tideMod": { "low": 0.8, "rising": 1.1, "high": 1.3, "falling": 0.9 },
+    "affinity": { "cutfish": 0.5, "shrimp": 0.9 }
+   },
+   "caranx-ignobilis": {
+    "tideMod": { "low": 1.2, "rising": 1, "high": 1, "falling": 1 }
+   }
+  },
+  "river-and-creek": {
+   "acanthopagrus-pacificus": {
+    "tideMod": { "low": 1, "rising": 1.2, "high": 1.3, "falling": 1.1 },
+    "phaseMod": { "dawn": 0.9, "day": 0.75, "dusk": 0.9, "night": 0.8 },
+    "monthMod": [0.9, 0.8, 0.8, 0.9, 0.9, 1.1, 1.1, 1.1, 1.1, 0.9, 0.9, 0.9]
+   },
+   "lutjanus-russellii": [
+    {
+     "zones": ["mangrove-edge"],
+     "phaseMod": { "dawn": 0.6, "day": 0.6, "dusk": 0.6, "night": 0.6 }
+    },
+    {
+     "zones": ["deep-bend"],
+     "rarity": "uncommon"
+    }
+   ],
+   "pomadasys-kaakan": {
+    "tideMod": { "low": 0.9, "rising": 1, "high": 1.1, "falling": 1.3 },
+    "phaseMod": { "dawn": 0.8, "day": 0.7, "dusk": 1, "night": 0.9 }
+   },
+   "lutjanus-argentimaculatus": [
+    {
+     "zones": ["mangrove-edge"],
+     "tideMod": { "low": 1, "rising": 0.9, "high": 0.9, "falling": 1.3 }
+    },
+    {
+     "zones": ["deep-bend"],
+     "tideMod": { "low": 1.4, "rising": 1, "high": 0.7, "falling": 1 },
+     "phaseMod": { "dawn": 1, "day": 0.5, "dusk": 1.2, "night": 1.3 }
+    }
+   ],
+   "lutjanus-johnii": {
+    "tideMod": { "low": 1.4, "rising": 1.2, "high": 0.8, "falling": 0.9 }
+   },
+   "lates-calcarifer": [
+    {
+     "zones": ["mangrove-edge"],
+     "monthMod": [1, 1.4, 1.4, 0.9, 0.9, 0.9, 0.9, 0.9, 1.4, 1.4, 1, 1],
+     "tideMod": { "low": 1, "rising": 1.1, "high": 1.4, "falling": 1 }
+    },
+    {
+     "zones": ["river-mouth"],
+     "monthMod": [1, 1.4, 1.4, 0.9, 0.9, 0.9, 0.9, 0.9, 1.4, 1.4, 1, 1],
+     "tideMod": { "low": 1, "rising": 1.3, "high": 0.7, "falling": 1.4 }
+    },
+    {
+     "zones": ["deep-bend"],
+     "rarity": "rare",
+     "monthMod": [1, 1.4, 1.4, 0.9, 0.9, 0.9, 0.9, 0.9, 1.4, 1.4, 1, 1],
+     "tideMod": { "low": 1.5, "rising": 1, "high": 0.7, "falling": 1 }
+    }
+   ],
+   "scomberoides-commersonnianus": {
+    "tideMod": { "low": 1, "rising": 1.4, "high": 1, "falling": 0.8 }
+   },
+   "eleutheronema-tetradactylum": {
+    "tideMod": { "low": 0.9, "rising": 1, "high": 1, "falling": 1.2 }
+   },
+   "scylla-serrata": {
+    "tideMod": { "low": 1.2, "rising": 1.3, "high": 0.9, "falling": 0.7 }
+   },
+   "crocodylus-porosus": {
+    "tideMod": { "low": 1.5, "rising": 1, "high": 0.7, "falling": 1 }
+   },
+   "dugong-dugon": {
+    "tideMod": { "low": 0.6, "rising": 1.5, "high": 1.3, "falling": 0.7 }
+   }
+  },
+  "coral-flat": {
+   "lethrinus-harak": {
+    "tideMod": { "low": 0.9, "rising": 1.2, "high": 1.1, "falling": 0.9 },
+    "phaseMod": { "dawn": 0.8, "day": 0.75, "dusk": 0.75, "night": 0.3 }
+   },
+   "lutjanus-carponotatus": [
+    {
+     "zones": ["flat-edge"]
+    },
+    {
+     "zones": ["sand", "gutter"],
+     "phaseMod": { "dawn": 0.8, "day": 0.2, "dusk": 1.2, "night": 1.5 }
+    }
+   ],
+   "siganus-lineatus": {
+    "tideMod": { "low": 0.7, "rising": 1.1, "high": 1.4, "falling": 0.9 },
+    "affinity": { "cutfish": 0.3, "shrimp": 0.9 }
+   },
+   "gnathanodon-speciosus": {
+    "tideMod": { "low": 0.8, "rising": 1.4, "high": 1.2, "falling": 0.8 }
+   },
+   "choerodon-schoenleinii": {
+    "tideMod": { "low": 1, "rising": 1.4, "high": 1.2, "falling": 0.8 }
+   },
+   "caranx-ignobilis": [
+    {
+     "zones": ["gutter"],
+     "tideMod": { "low": 1.4, "rising": 0.9, "high": 0.7, "falling": 1.2 }
+    },
+    {
+     "zones": ["flat-edge"],
+     "tideMod": { "low": 1, "rising": 1, "high": 1.5, "falling": 0.9 }
+    }
+   ],
+   "carcharhinus-melanopterus": {
+    "tideMod": { "low": 1, "rising": 0.8, "high": 1.2, "falling": 1.4 }
+   },
+   "scomberoides-commersonnianus": {
+    "zones": ["sand", "flat-edge"],
+    "tideMod": { "low": 1, "rising": 1.2, "high": 1, "falling": 1 }
+   },
+   "caranx-papuensis": {
+    "phaseMod": { "dawn": 0.7, "day": 0.7, "dusk": 0.7, "night": 0.7 }
+   }
+  },
+  "reef-on-the-line": {
+   "lethrinus-nebulosus": {
+    "tideMod": { "low": 0.9, "rising": 1.2, "high": 1.1, "falling": 0.9 }
+   },
+   "caranx-sexfasciatus": {
+    "tideMod": { "low": 0.9, "rising": 1.1, "high": 1.05, "falling": 0.9 },
+    "phaseMod": { "dawn": 0.9, "day": 0.4, "dusk": 1.1, "night": 1.2 }
+   },
+   "caranx-ignobilis": {
+    "tideMod": { "low": 0.7, "rising": 1.2, "high": 1.5, "falling": 1 }
+   },
+   "lutjanus-malabaricus": {
+    "tideMod": { "low": 1.3, "rising": 0.8, "high": 1.3, "falling": 0.8 }
+   },
+   "lutjanus-sebae": {
+    "tideMod": { "low": 1.4, "rising": 0.8, "high": 1.4, "falling": 0.8 }
+   },
+   "panulirus-versicolor": {
+    "tideMod": { "low": 1.3, "rising": 1, "high": 0.8, "falling": 1 }
+   },
+   "panulirus-ornatus": {
+    "tideMod": { "low": 1.3, "rising": 1, "high": 0.8, "falling": 1 }
+   }
+  },
+  "outer-edge": {
+   "caranx-ignobilis": {
+    "tideMod": { "low": 1, "rising": 0.9, "high": 1, "falling": 1.4 }
+   },
+   "gymnosarda-unicolor": {
+    "tideMod": { "low": 0.7, "rising": 1.4, "high": 0.7, "falling": 1.4 }
+   }
+  }
+ },
+ "stamina": {
+  "acanthopagrus-pacificus": 4,
+  "lutjanus-russellii": 4,
+  "pomadasys-kaakan": 5,
+  "caranx-papuensis": 6,
+  "caranx-sexfasciatus": 6,
+  "lethrinus-nebulosus": 8,
+  "plectropomus-leopardus": 6,
+  "euthynnus-affinis": 7,
+  "lethrinus-harak": 4
+ },
+ "closures": [
+  {
+   "id": "barramundi",
+   "speciesIds": ["lates-calcarifer"],
+   "yearly": [
+    { "from": "11-01", "to": "01-31" }
+   ]
+  },
+  {
+   "id": "black-jewfish",
+   "speciesIds": ["protonibea-diacanthus"],
+   "yearly": [
+    { "from": "11-01", "to": "01-31" }
+   ]
+  },
+  {
+   "id": "reef-fish",
+   "speciesIds": ["lethrinus-harak", "lethrinus-nebulosus", "plectropomus-leopardus", "plectropomus-laevis", "lutjanus-carponotatus", "lutjanus-russellii", "lutjanus-malabaricus", "lutjanus-sebae", "choerodon-schoenleinii", "epinephelus-fuscoguttatus"],
+   "years": {
+    "2026": [
+     { "from": "10-08", "to": "10-12" },
+     { "from": "11-06", "to": "11-10" }
+    ],
+    "2027": [
+     { "from": "10-26", "to": "10-30" },
+     { "from": "11-25", "to": "11-29" }
+    ],
+    "2028": [
+     { "from": "10-15", "to": "10-19" },
+     { "from": "11-13", "to": "11-17" }
+    ],
+    "2029": [
+     { "from": "10-05", "to": "10-09" },
+     { "from": "11-03", "to": "11-07" }
+    ]
+   },
+   "after": {
+    "newMoon": {
+     "months": [9, 10],
+     "before": 3,
+     "days": 5
+    }
+   }
+  },
+  {
+   "id": "spanish-mackerel",
+   "speciesIds": ["scomberomorus-commerson"],
+   "years": {
+    "2026": [
+     { "from": "10-08", "to": "10-29" },
+     { "from": "11-06", "to": "11-27" }
+    ],
+    "2027": [
+     { "from": "10-26", "to": "11-16" },
+     { "from": "11-25", "to": "12-16" }
+    ],
+    "2028": [
+     { "from": "10-15", "to": "11-05" },
+     { "from": "11-13", "to": "12-04" }
+    ],
+    "2029": [
+     { "from": "10-05", "to": "10-26" },
+     { "from": "11-03", "to": "11-24" }
+    ]
+   },
+   "after": {
+    "newMoon": {
+     "months": [9, 10],
+     "before": 3,
+     "days": 22
+    }
+   }
+  }
+ ],
+ "legends": {
+  "boundary-rider": {
+   "speciesId": "caranx-ignobilis",
+   "lengthCm": 150,
+   "spawn": {
+    "locationId": "reef-on-the-line",
+    "zone": "crest",
+    "phases": [],
+    "months": [],
+    "rig": ["livefish", "big-popper"],
+    "moon": [7, 0, 3, 4],
+    "moonIsBest": true,
+    "tide": ["rising", "high"]
+   },
+   "offMoonMult": 0.25,
+   "fight": {
+    "staminaMult": 1.6,
+    "pullMult": 1.33,
+    "phases": [
+     {
+      "archetype": "runner",
+      "until": 0.74,
+      "cover": { "side": "right", "kind": "line", "pull": 1.2 }
+     },
+     { "archetype": "bulldog", "until": 0.45 },
+     {
+      "archetype": "bulldog",
+      "until": 0.16,
+      "cover": { "side": "left", "kind": "reef", "pull": 1.3 }
+     },
+     { "archetype": "thrasher", "until": 0, "energy": 0.32 }
+    ]
+   }
+  },
+  "reg": {
+   "speciesId": "lates-calcarifer",
+   "tier": "named",
+   "lengthCm": 128,
+   "spawn": {
+    "locationId": "town-wharf",
+    "zone": "under-the-piles",
+    "phases": [],
+    "months": [],
+    "rig": []
+   },
+   "fight": { "staminaMult": 1.5, "pullMult": 0.8 }
+  },
+  "numbered-marlin": {
+   "speciesId": "istiompax-indica",
+   "tier": "named",
+   "lengthCm": 330,
+   "spawn": {
+    "locationId": "outer-edge",
+    "zone": "blue-water",
+    "phases": ["day"],
+    "months": [8, 9, 10, 11],
+    "rig": []
+   },
+   "fight": { "staminaMult": 1, "pullMult": 1 }
+  }
+ },
+ "blackboard": {
+  "lines": [
+   { "speciesId": "lates-calcarifer", "deanCm": 112, "retakeCapCm": 130 },
+   { "speciesId": "lutjanus-argentimaculatus", "deanCm": 70, "retakeCapCm": 85 },
+   { "speciesId": "lutjanus-johnii", "deanCm": 68, "retakeCapCm": 77 },
+   { "speciesId": "scomberoides-commersonnianus", "deanCm": 93, "retakeCapCm": 99 },
+   { "speciesId": "gnathanodon-speciosus", "deanCm": 74, "retakeCapCm": 84 },
+   { "speciesId": "plectropomus-leopardus", "deanCm": 70, "retakeCapCm": 82 },
+   { "speciesId": "caranx-ignobilis", "deanCm": 109, "retakeCapCm": 116 },
+   { "speciesId": "lutjanus-sebae", "deanCm": 71, "retakeCapCm": 73 },
+   { "speciesId": "scomberomorus-commerson", "deanCm": 137, "retakeCapCm": 157 },
+   { "speciesId": "rachycentron-canadum", "deanCm": 121, "retakeCapCm": 134 },
+   { "speciesId": "protonibea-diacanthus", "deanCm": 103, "retakeCapCm": 107 },
+   { "speciesId": "gymnosarda-unicolor", "deanCm": 188, "retakeCapCm": null }
+  ],
+  "half": 6,
+  "smallestCm": 10
+ }
+}

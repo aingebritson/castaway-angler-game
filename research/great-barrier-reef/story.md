@@ -52,7 +52,7 @@ It ends on a small cay with the rod left behind, a few feet from a turtle, in th
 | Second asking | After the castaway has done some of her work. "It's not my no. It's not my yes, either." The cay is past where her people's water ends | The ranger |
 | Third asking | The castaway tells her the truth: the man they've been following was a turtler. She isn't shocked. She tells them what happened in this river in 1770. Then she says she'll ring the people whose place it is, and ask | The ranger, the castaway |
 | The Boundary Rider | He crosses, or he doesn't. The duel is on the open side, and he runs for the line | The line fisher, then everyone |
-| Fourth asking | "They said yes. One visit. The rod stays home." | The ranger |
+| Fourth asking | "They said yes. One visit. The rod stays home." She takes the castaway there in her own boat | The ranger |
 | The cay | The beach, the great potato cod that comes to look at *you*, and a turtle | The castaway |
 | After | A letter to Tobias. A pencil mark under the first line. Then his story closes, in three letters | The castaway, Tobias, Castillo |
 | The back of the blackboard | Once the cay is done and the Boundary Rider has been hooked, in either order: the pub argues about what goes on the list next | Everyone |

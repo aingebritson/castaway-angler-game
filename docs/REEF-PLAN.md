@@ -12,6 +12,7 @@ Nothing here is built into the game. Andy agreed all six calls in section 3 on 2
 - **You have played enough of Alaska to start** (29 December 2026). What it taught so far: a gate that isn't explained reads as a bug (the lake, the nearshore), and an errand tied to a few days of the year can cost a player a year (Rodel's June, Marlys's July). No reef errand may do that.
 - **The story brief is agreed,** all ten calls, on 30 December 2026: `research/great-barrier-reef/story.md`. The voice sheets are drafted beside it, in `people.md`.
 - **The reef ends the raft man's story,** and the castaway's own list moves the game after it. That raised three more calls, agreed the same day. What comes after the reef, and how to keep it light, is in `docs/SECOND-STORY.md`.
+- **The fishing design is agreed,** with its eight changes to the story brief and the voice sheets, on 30 December 2026: `research/great-barrier-reef/fishing.md` (decisions entry 195).
 
 ## 2. What the reef must have
 
@@ -241,7 +242,7 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 | 4a | Story brief: agreed 30 December 2026 ✔︎ | **Settle its calls** |
 | 4b | Voice sheets: drafted 30 December 2026 | **Review and change** |
 | 4c | Species records: 34 fish, 6 creatures to take, 4 only seen. Drafted 29 December 2026 ✔︎, in `research/great-barrier-reef/records/` | None |
-| 5 | Fishing design, from the brief and the records | Skim |
+| 5 | Fishing design, from the brief and the records: agreed 30 December 2026 ✔︎, in `research/great-barrier-reef/fishing.md` | Skim |
 | 6 | The rest of the engine. Four parts were built on 29 December 2026 (decisions entry 193) | None |
 | 7 | Art prompts for the animals, as soon as 4c is done | **Start on the art** |
 | 8 | Build and write, with Alaska's new ending | None |
@@ -253,15 +254,17 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 
 **Built (entry 193):** a tide condition for content, the green line, a place with no fishing, and closed seasons by species and date.
 
-**For step 5, now that both exist.** The records and the engine were made side by side, so three things have to be joined up:
+**Step 5 joined up what the records and the engine had left apart,** and tested it in a scratch copy with the game's own simulator:
 
-- **Closed months.** The records give barramundi and black jewfish a weight of nought from November to January. In the engine a closed fish still swims by and turns from the bait, but one with no weight isn't there at all. Give those months a real weight and let the closed season do the closing, or nobody will see a barramundi at the wharf all summer.
-- **Tides.** The records say what each fish does with the tide in words. The engine now has a field for it, `tideMod`.
-- **The wharf in January** has enough kinds, but the draft weights let one fish take too big a share. Tune it with the simulator.
+- **Closed months.** Barramundi and black jewfish have a real weight all year, and the closed season does the closing. They swim by in January and turn from the bait.
+- **Tides.** Every kind with a source for it leans on the tide. The rest have none.
+- **The wharf in January** passes the arrival rule, in every part of the day and at every state of the tide.
 
-**No errand may ask for a barramundi alone.** Its closed season is three months, and the validator allows a closure to add at most 31 days to a wait. Reg is a named fish and not an errand, so she is fine.
+The tuned figures are in `research/great-barrier-reef/fishing-numbers.json`, for step 8 to copy.
 
-**Still to build:** the blackboard, the castaway's own list, the pools, the moon as a best rather than a must for the Boundary Rider, and the new errand goals at the end of the voice sheets.
+**No errand may ask for a barramundi alone.** Its closed season is three months, and the validator allows a closure to add at most 31 days to a wait. None does. Reg is a named fish, and Fay's errand only looks at her.
+
+**Still to build:** section 11 of the fishing design lists it. The larger parts are the blackboard, the castaway's own list, a question inside a talk, and the pools, which wait until Andy has played them.
 
 **One small fix that can go any time:** the raft man's list says "More lines below, in pencil, too faint to read" even when all four lines are done. The reef's story explains it. Until then it promises lines that will never come.
 
