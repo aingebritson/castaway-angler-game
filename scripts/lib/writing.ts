@@ -668,6 +668,7 @@ export function gatherLines(content: Content): Line[] {
     for (const z of loc.zones) {
       whys(z.unlock ?? [], `zone ${loc.id}/${z.id} unlock`);
       for (const l of z.closed ?? []) say(CASTAWAY, l, `zone ${loc.id}/${z.id} closed`, here, loc.regionId);
+      if (z.noFishing) say(CASTAWAY, z.noFishing.why, `zone ${loc.id}/${z.id} no fishing`, here, loc.regionId);
     }
   }
   for (const th of content.thoughts) {

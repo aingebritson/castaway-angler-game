@@ -6,9 +6,10 @@ import type { Legendary, Sign } from '../../content/schema';
 import { legendDimensionHolds } from '../../sim/catch';
 import { type World, duration, firstWait, nextWait, whenWorld } from '../../sim/events';
 import { VIEW_SIGNS, signChance, signShows } from '../../sim/legends';
+import { closedHere } from '../../sim/closures';
 import { clamp, lerp, range } from '../../sim/rng';
 import { moonIndex } from '../../sim/time';
-import { waterLevel } from '../../sim/water';
+import { tideAt, waterLevel } from '../../sim/water';
 import { catchCtx, sunAt, waterEventNoted, waterEventSighted } from '../../state/actions';
 import { legendAbroad, signOpen, witnessSign } from '../../state/legends';
 import { fitX } from '../fit';
@@ -113,7 +114,7 @@ export function zoneMarks(scene: Fishing): Record<string, number> {
     if (leg.spawn.locationId !== scene.loc.id || !legendAbroad(st, leg.id) || !st.clues.includes(`${leg.id}:where`)) continue;
     const known = leg.clues.map((c) => c.dimension).filter((d) => d !== 'where' && st.clues.includes(`${leg.id}:${d}`));
     const c = catchCtx(st, ctx, leg.spawn.zone, st.rig.method);
-    const now = known.length > 0 && !!c && known.every((d) => legendDimensionHolds(leg, d, c));
+    const now = known.length > 0 && !!c && known.every((d) => legendDimensionHolds(leg, d, c)) && !closedHere(store.content, scene.loc.id, leg.speciesId, c.local);
     out[leg.spawn.zone] = Math.max(out[leg.spawn.zone] ?? 0, now ? 2 : 1);
   }
   scene.marks = { at: scene.t, byZone: out };
@@ -126,7 +127,7 @@ export function world(scene: Fishing): World {
   const { store } = scene.host;
   const ctx = store.ctx();
   const sun = sunAt(ctx, scene.loc.id);
-  const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, scene.loc.regionId, sun.local.month), moon: moonIndex(ctx.now), local: sun.local };
+  const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, scene.loc.regionId, sun.local.month), moon: moonIndex(ctx.now), tide: tideAt(store.content, scene.loc.id, ctx.now)?.state ?? null, local: sun.local };
   scene.worldAt = { t: scene.t, w };
   return w;
 }

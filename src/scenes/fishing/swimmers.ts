@@ -6,14 +6,15 @@ import type { Zone } from '../../content/schema';
 import { vibrate } from '../../platform/audio';
 import { type Cruiser, drawCruiser } from '../../sim/catch';
 import { clamp, range } from '../../sim/rng';
+import { tideAt } from '../../sim/water';
 import { reactToBait, refusal, sighting, sunAt } from '../../state/actions';
 import { drawLegend, legendDue } from '../../state/legends';
 import { TOP_DOWN } from '../silhouettes';
 import { type Swimmer, Y_NEAR } from './types';
 import type { Fishing } from './scene';
 
-/** Tap on the water while idle: note a silhouette. */
-export function lookAt(scene: Fishing, x: number, y: number): void {
+/** Tap on the water while idle: note a silhouette. False when nothing was there. */
+export function lookAt(scene: Fishing, x: number, y: number): boolean {
   let best: Swimmer | null = null;
   let bestD = 1e9;
   for (const sw of scene.swimmers) {
@@ -26,10 +27,12 @@ export function lookAt(scene: Fishing, x: number, y: number): void {
   }
   if (best) {
     scene.ripples.push({ x: best.x, y: best.y, age: 0, life: 0.9, size: 0.09 });
-    if (best.looked) return;
-    best.looked = true;
-    scene.host.store.run(sighting, best.speciesId, best.zoneId);
+    if (!best.looked) {
+      best.looked = true;
+      scene.host.store.run(sighting, best.speciesId, best.zoneId);
+    }
   }
+  return !!best;
 }
 
 export function lenOf(scene: Fishing, sw: Cruiser & { y: number }): number {
@@ -75,7 +78,7 @@ export function arriving(scene: Fishing): boolean {
 export function spawn(scene: Fishing, kinds: Array<'sight' | 'sighting'>, zone: Zone, rare = false): void {
   const { store } = scene.host;
   const sun = sunAt(store.ctx(), scene.loc.id);
-  const c = drawCruiser({ content: store.content, locationId: scene.loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local }, scene.fx, kinds);
+  const c = drawCruiser({ content: store.content, locationId: scene.loc.id, zoneId: zone.id, phase: sun.phase, month: sun.local.month, local: sun.local, tide: tideAt(store.content, scene.loc.id, store.ctx().now)?.state }, scene.fx, kinds);
   if (!c) return;
   const sp = store.content.species[c.speciesId];
   const band = scene.bands.find((b) => b.zone === zone);
@@ -90,7 +93,7 @@ export function spawn(scene: Fishing, kinds: Array<'sight' | 'sighting'>, zone: 
   scene.swimmers.push({
     ...c, x: fromLeft ? -0.12 : 1.12, y: scene.yOf(d), dir: fromLeft ? range(scene.fx, -0.2, 0.2) : Math.PI + range(scene.fx, -0.2, 0.2),
     speed: (top ? 0.025 : range(scene.fx, 0.035, 0.07)) * (rare ? 1.6 : 1), state: 'cruise', t: 0, noticed: false,
-    sightingOnly: sp.kind === 'sighting', shape: sp.silhouette, zoneId: zone.id, wander: scene.fx.next() * 10,
+    sightingOnly: sp.kind === 'sighting', closed: !!zone.noFishing, shape: sp.silhouette, zoneId: zone.id, wander: scene.fx.next() * 10,
   });
 }
 
@@ -128,7 +131,7 @@ export function noticeCheck(scene: Fishing, moment: SightMoment): void {
   const bait = baitPos(scene);
   const sight = scene.host.store.content.balance.sight;
   for (const sw of scene.swimmers) {
-    if (sw.sightingOnly || sw.state !== 'cruise' || sw.noticed) continue;
+    if (sw.sightingOnly || sw.state !== 'cruise' || sw.noticed || sw.closed) continue;
     const L = lenOf(scene, sw) * scene.W;
     const vx = (bait.x - sw.x) * scene.W;
     const vy = (bait.y - sw.y) * scene.H;
@@ -198,8 +201,9 @@ export function updateSwimmers(scene: Fishing, dt: number): void {
     scene.swimmers = [];
     return;
   }
-  // residents of the sight zones
-  const sightZones = scene.zones.filter((z) => scene.loc.sightZones.includes(z.id));
+  // residents of the sight zones, those in water nobody may fish among them
+  const waters = scene.bands.map((b) => b.zone);
+  const sightZones = waters.filter((z) => scene.loc.sightZones.includes(z.id));
   if (sightZones.length) {
     scene.spawnIn -= dt;
     const fish = scene.swimmers.filter((sw) => !sw.sightingOnly).length;
@@ -214,14 +218,14 @@ export function updateSwimmers(scene: Fishing, dt: number): void {
   // One at a time and minutes apart, so each one is a moment rather than scenery.
   scene.ambientIn -= dt;
   if (scene.ambientIn <= 0) {
-    const zone = scene.zones[Math.floor(scene.fx.next() * scene.zones.length)];
+    const zone = waters[Math.floor(scene.fx.next() * waters.length)];
     if (zone && !scene.swimmers.some((sw) => sw.sightingOnly)) spawn(scene, ['sighting'], zone, true);
     scene.ambientIn = range(scene.fx, 90, 210);
   }
   const bait = scene.phase === 'retrieve' ? scene.lurePos() : scene.floatPos;
   for (const sw of scene.swimmers) {
     sw.t += dt;
-    const edges = scene.edgesOf(scene.zones.find((z) => z.id === sw.zoneId));
+    const edges = scene.edgesOf(waters.find((z) => z.id === sw.zoneId));
     sw.face = (sw.face ?? Math.sign(Math.cos(sw.dir))) + (Math.sign(Math.cos(sw.dir)) - (sw.face ?? 0)) * Math.min(1, dt * 3);
     const sc = scene.scaleAt(sw.y);
     if (sw.state === 'cruise') {

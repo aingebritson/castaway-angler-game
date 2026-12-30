@@ -9,6 +9,7 @@ import { type Cond, type Hotspot, type Said, sayOf } from '../content/schema';
 import { gradeFor, sizePercentile } from '../sim/catch';
 import { type World, worldHolds } from '../sim/events';
 import { moonIndex } from '../sim/time';
+import { tideAt } from '../sim/water';
 import { type Ctx, fishKinds, has, placeState, sunAt } from './core';
 import { legendReached } from './legends';
 import type { GameState } from './state';
@@ -66,11 +67,11 @@ function placeOf(s: GameState, ctx: Ctx, scope: Scope): string {
   return s.locationId;
 }
 
-/** The world at a place now: its hour and calendar, its region's water, the moon. */
+/** The world at a place now: its hour and calendar, its region's water, its tide, the moon. */
 export function worldAt(ctx: Ctx, locationId: string): World {
   const sun = sunAt(ctx, locationId);
   const loc = ctx.content.locations[locationId];
-  return { phase: sun.phase, month: sun.local.month, water: loc ? waterNow(ctx, loc.regionId) : null, moon: moonIndex(ctx.now), local: sun.local };
+  return { phase: sun.phase, month: sun.local.month, water: loc ? waterNow(ctx, loc.regionId) : null, moon: moonIndex(ctx.now), tide: tideAt(ctx.content, locationId, ctx.now)?.state ?? null, local: sun.local };
 }
 
 /** Does one condition hold? */
@@ -80,6 +81,7 @@ export function holds(c: Cond, s: GameState, ctx: Ctx, scope: Scope = {}): boole
     case 'phase':
     case 'month':
     case 'water':
+    case 'tide':
     case 'moon':
     case 'date':
     case 'weekday':

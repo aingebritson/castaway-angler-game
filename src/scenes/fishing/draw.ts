@@ -5,9 +5,11 @@
  * tags sit) is the scene's to keep.
  */
 import { castRange, finderBigMark, finderReadout } from '../../sim/catch';
-import { type FightState, coverDir, inCover } from '../../sim/fight';
+import { type FightState, coverDir, coverName, inCover } from '../../sim/fight';
+import { closedHere } from '../../sim/closures';
 import { clamp, lerp, range } from '../../sim/rng';
 import { moonIndex } from '../../sim/time';
+import { type Band, tideAt } from '../../sim/water';
 import { sunAt, finderTier } from '../../state/actions';
 import { legendsInWater } from '../../state/legends';
 import type { Light } from '../light';
@@ -179,6 +181,14 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
 /** Line, float, rod and gauges. Drawn over everything. */
 export function drawOver(scene: Fishing, g: G, L: Light): void {
   const { W, H } = scene;
+  if (scene.lookOnly) {
+    // No rod where nothing can be cast: only what there is to see.
+    drawEvents(scene, g, L, 'air');
+    drawZoneTags(scene, g);
+    drawLeaps(scene, g, L);
+    drawSpray(scene, g, L);
+    return;
+  }
   const rig = scene.rig();
   if (!rig) return;
   const b = scene.host.store.content.balance;
@@ -284,7 +294,24 @@ export function drawOver(scene: Fishing, g: G, L: Light): void {
     g.restore();
   }
 
-  // a legend clearing the water far out
+  drawLeaps(scene, g, L);
+  drawSpray(scene, g, L);
+
+  drawRod(scene, g, L, tip, rig.rod.id, !!rig.reel);
+
+  if (scene.duelFade > 0.01) drawDuel(scene, g);
+  if (scene.flash > 0) {
+    g.fillStyle = `rgba(255,255,255,${scene.flash * 0.18})`;
+    g.fillRect(0, 0, W, H);
+  }
+  if (scene.phase === 'fight' && scene.fight) drawTension(scene, g, scene.fight);
+  if (scene.phase === 'retrieve') drawLureGauge(scene, g);
+  if (scene.hintT > 0 && scene.hint) drawHint(scene, g, scene.hint, Math.min(1, scene.hintT));
+}
+
+/** A legend clearing the water far out. */
+function drawLeaps(scene: Fishing, g: G, L: Light): void {
+  const { W, H } = scene;
   for (const sg of scene.shownSigns) {
     if (sg.sign.kind !== 'jump') continue;
     const k = clamp((sg.age - 0.12) / 0.93, 0, 1);
@@ -301,7 +328,10 @@ export function drawOver(scene: Fishing, g: G, L: Light): void {
     g.restore();
   }
 
-  // spray
+}
+
+function drawSpray(scene: Fishing, g: G, L: Light): void {
+  const { W, H } = scene;
   g.fillStyle = `rgba(255,255,255,${0.85 - 0.3 * L.night})`;
   for (const d of scene.drops) {
     g.globalAlpha = 1 - d.age / 0.7;
@@ -310,17 +340,6 @@ export function drawOver(scene: Fishing, g: G, L: Light): void {
     g.fill();
   }
   g.globalAlpha = 1;
-
-  drawRod(scene, g, L, tip, rig.rod.id, !!rig.reel);
-
-  if (scene.duelFade > 0.01) drawDuel(scene, g);
-  if (scene.flash > 0) {
-    g.fillStyle = `rgba(255,255,255,${scene.flash * 0.18})`;
-    g.fillRect(0, 0, W, H);
-  }
-  if (scene.phase === 'fight' && scene.fight) drawTension(scene, g, scene.fight);
-  if (scene.phase === 'retrieve') drawLureGauge(scene, g);
-  if (scene.hintT > 0 && scene.hint) drawHint(scene, g, scene.hint, Math.min(1, scene.hintT));
 }
 
 export function drawRod(scene: Fishing, g: G, L: Light, tip: { x: number; y: number }, rodId: string, reel: boolean): void {
@@ -612,7 +631,8 @@ export function drawCover(scene: Fishing, g: G, f: FightState): void {
   g.fillStyle = grad;
   g.fillRect(Math.min(x0, x1), top, Math.abs(x1 - x0), bottom - top);
   const p = scene.fishPos();
-  const label = f.cover.kind[0].toUpperCase() + f.cover.kind.slice(1);
+  const name = coverName(f.cover.kind);
+  const label = name[0].toUpperCase() + name.slice(1);
   const fs = Math.round(Math.max(11, W * 0.03));
   g.font = `700 ${fs}px ui-rounded, system-ui, sans-serif`;
   g.textBaseline = 'middle';
@@ -637,10 +657,13 @@ export function finderText(scene: Fishing): Record<string, FinderLine> {
     const ctx = store.ctx();
     const sun = sunAt(ctx, scene.loc.id);
     const moon = moonIndex(ctx.now);
-    const legends = legendsInWater(s, store.content);
+    // A closed kind shows in the count, since it is down there, but nobody may take him now: no big mark.
+    const legends = legendsInWater(s, store.content).filter((l) => !closedHere(store.content, scene.loc.id, l.speciesId, sun.local));
+    const tide = tideAt(store.content, scene.loc.id, ctx.now)?.state;
     for (const z of scene.zones) {
-      const r = finderReadout({ content: store.content, locationId: scene.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month, local: sun.local }, (id) => s.guide[id]?.state === 'caught');
-      const big = finderBigMark(legends, { locationId: scene.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month, moon });
+      const water = { locationId: scene.loc.id, zoneId: z.id, phase: sun.phase, month: sun.local.month, moon, tide };
+      const r = finderReadout({ ...water, content: store.content, local: sun.local }, (id) => s.guide[id]?.state === 'caught');
+      const big = finderBigMark(legends, water);
       const counts = r.kinds ? `${r.kinds} kind${r.kinds > 1 ? 's' : ''} below${r.unknown ? `, ${r.unknown} new` : ''}` : big ? '' : 'nothing below';
       byZone[z.id] = { text: counts, big };
     }
@@ -731,6 +754,22 @@ function drawClosed(scene: Fishing, g: G, fs: number): void {
   }
 }
 
+/** The edge of water closed to fishing, while aiming: an unbroken line with the water's name, plainer still when the cast would have gone over it. */
+function drawLine(scene: Fishing, g: G, { zone, from }: Band, stopped: boolean, fs: number): void {
+  const { W, H } = scene;
+  const y = scene.yOf(from) * H;
+  g.strokeStyle = `rgba(255,214,102,${stopped ? 0.95 : 0.6})`;
+  g.lineWidth = stopped ? 3 : 2;
+  g.beginPath();
+  g.moveTo(0, y);
+  g.lineTo(W, y);
+  g.stroke();
+  const text = `${zone.name} · ${stopped ? 'no fishing past this line' : 'no fishing'}`;
+  g.textAlign = 'left';
+  g.fillStyle = `rgba(255,232,170,${stopped ? 1 : 0.8})`;
+  g.fillText(text, nameAt(scene, g, zone, W * 0.04, text), Math.max(y - 3, scene.yFar * H + fs));
+}
+
 export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: number }): void {
   const { W, H } = scene;
   const tg = scene.target();
@@ -740,11 +779,12 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
   const plain = `600 ${small}px ui-rounded, system-ui, sans-serif`;
   const bold = `700 ${Math.round(small * 1.1)}px ui-rounded, system-ui, sans-serif`;
   g.font = plain;
-  // In a thin band of the painting a label over the ring would lie on the words of the band beyond, so there the
-  // band's own name is lit instead (decisions entry 152).
+  // In a thin band of the painting, or close under the no-fishing line, a label over the ring would lie on the words
+  // of the water beyond, so there the band's own name is lit instead (decisions entries 152 and 193).
   const aimed = scene.zoneAt(tg.d);
   const water = scene.edgesOf(aimed);
-  const lit = !!water && !roomy((water.near - water.far) * H, small);
+  const underLine = !!scene.line && (tg.y - scene.yOf(scene.line.from)) * H < W * 0.035 + small * 1.5;
+  const lit = underLine || (!!water && !roomy((water.near - water.far) * H, small));
   drawClosed(scene, g, small);
   g.textBaseline = 'bottom';
   // Where the bands follow the painting, their names lie on surf and gravel as well as on water.
@@ -753,7 +793,12 @@ export function drawAim(scene: Fishing, g: G, L: Light, tip: { x: number; y: num
     g.shadowBlur = 4;
   }
   // zone bands: what is in reach, and what is not yet
-  for (const { zone: z, from } of scene.bands) {
+  for (const band of scene.bands) {
+    const { zone: z, from } = band;
+    if (z.noFishing) {
+      drawLine(scene, g, band, !!tg.stopped, small);
+      continue;
+    }
     // The nearest water starts at the feet, so it has no line of its own (decisions entry 151).
     const y = scene.yOf(Math.max(from, 0.001)) * H;
     const inReach = tg.reach >= from;
@@ -847,7 +892,7 @@ export function drawZoneTags(scene: Fishing, g: G): void {
     // By a hole, the tag is over the tip of the rod, clear of the hints above the toolbar, and carries what the finder
     // shows, which elsewhere comes up while aiming.
     const y = scene.hole ? scene.rodTip().y * H - fs * 2 : scene.yOf((from + to) / 2) * H;
-    const mark = marks[z.id] ? ` ${'✦'.repeat(marks[z.id])}` : '';
+    const mark = z.noFishing ? ' · no fishing' : marks[z.id] ? ` ${'✦'.repeat(marks[z.id])}` : '';
     const found = scene.hole ? finderText(scene)[z.id] : undefined;
     const head = `${z.name}${mark}${found ? ' · finder: ' : ''}`;
     const text = found ? `${head}${found.text} ›` : `${z.name}${mark} ›`;

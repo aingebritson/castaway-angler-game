@@ -9,6 +9,7 @@ import { type Here, placeState, setNote, sunAt, togglePin } from '../state/actio
 import { nextGoal } from '../state/goals';
 import { type Dim, type KnowFilter, type Known, type Part, whatDoIKnow } from '../state/known';
 import { legendRec, legendStage } from '../state/legends';
+import { closedSeason, closedSeasons } from '../state/seasons';
 import type { GameState, GuideEntry, JournalKind } from '../state/state';
 import { BAIT_LABEL, BAIT_ON, FishArt, Sheet, Tab } from './bits';
 import { useGame, useGameState } from './hooks';
@@ -228,6 +229,7 @@ function KnownRow({ k, f, onOpen }: { k: Known; f: KnowFilter; onOpen(id: string
   const sp = c.species[k.speciesId];
   const named = s.guide[k.speciesId]?.state === 'caught';
   const name = named ? sp.commonName : k.kind === 'seen' ? 'Seen, not caught' : 'Rumoured';
+  const shut = closedSeason(store.ctx(), f.regionId, k.speciesId);
   return (
     <button class={`krow ${k.kind}`} onClick={() => onOpen(k.speciesId)}>
       <div class="art">
@@ -236,6 +238,7 @@ function KnownRow({ k, f, onOpen }: { k: Known; f: KnowFilter; onOpen(id: string
       <div class="tx">
         <b>{name}</b>
         <span>{k.parts.length ? apartText(c, k, f) : togetherText(c, k, sp)}</span>
+        {shut?.now && <span>{shut.text}</span>}
       </div>
     </button>
   );
@@ -323,6 +326,7 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
     .filter((r) => r.speciesId === speciesId && r.fishable)
     .map((r) => ({ r, stage: runStage(r, here.year, here.dayOfYear) }))
     .filter((x) => x.stage);
+  const shut = closedSeasons(s, store.ctx(), speciesId);
   return (
     <Sheet title={caught ? sp.commonName : e.state === 'sighted' ? 'Unknown animal' : 'A rumour'} sub={caught ? sp.scientificName : undefined} onClose={onClose} tall
       tabs={<Tab on={false} onClick={onBack}>‹ All entries</Tab>}>
@@ -352,6 +356,7 @@ function EntryView({ speciesId, onBack, onClose }: { speciesId: string; onBack()
       ) : (
         <p class="quote" style={{ fontSize: '16px' }}>Something I have only been told about.</p>
       )}
+      {shut.map((x) => <p key={x.regionId} class={x.now ? '' : 'muted'} data-closed={x.now ? 'now' : 'later'}>{x.now ? '🚫 ' : ''}{c.regions[x.regionId].name}: {x.text[0].toLowerCase() + x.text.slice(1)}</p>)}
 
       {Object.values(c.legendaries).filter((l) => l.speciesId === sp.id).map((l) => <LegendBlock key={l.id} legendId={l.id} />)}
 
@@ -452,7 +457,7 @@ export function JournalPanel({ onClose }: { onClose(): void }) {
 }
 
 const DIMENSIONS: { id: string; label: string }[] = [
-  { id: 'where', label: 'Where' }, { id: 'when', label: 'Time of day' }, { id: 'season', label: 'Best season' }, { id: 'moon', label: 'Moon and tide' }, { id: 'bait', label: 'Bait' },
+  { id: 'where', label: 'Where' }, { id: 'when', label: 'Time of day' }, { id: 'season', label: 'Best season' }, { id: 'moon', label: 'Moon and tide' }, { id: 'tide', label: 'Best tide' }, { id: 'bait', label: 'Bait' },
 ];
 
 function KnowHow() {
@@ -519,7 +524,7 @@ function LegendBlock({ legendId }: { legendId: string }) {
         );
       })}
       {dims.some((d) => d.id === 'moon') && <p class="muted">Tonight: {MOON_NAMES[moon].toLowerCase()}, {spring ? 'big spring tides' : 'small neap tides'}.</p>}
-      {got === dims.length && !r.landed && <p class="muted">Everything there is to know. When it all holds at once, each cast has a chance{dims.some((d) => d.id === 'season') ? ', and in his best season the best chance' : ''}. You will need gear that can hold him.</p>}
+      {got === dims.length && !r.landed && <p class="muted">Everything there is to know. When it all holds at once, each cast has a chance{dims.some((d) => d.id === 'season') ? ', and in his best season the best chance' : dims.some((d) => d.id === 'tide') ? ', and on his best tide the best chance' : ''}. You will need gear that can hold him.</p>}
     </div>
   );
 }

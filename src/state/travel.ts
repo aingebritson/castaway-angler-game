@@ -3,9 +3,10 @@
  * Shared by the map, the fishing scene, the simulator and the tests.
  */
 import type { Content } from '../content/assemble';
-import type { Cond, WaterLevel, Zone } from '../content/schema';
-import { type LocalTime, displayTz, localTime } from '../sim/time';
-import { castBands, nextWater, waterLevel, zoneExists, zonesAt } from '../sim/water';
+import { type Cond, type Location, type WaterLevel, type Zone, sayOf } from '../content/schema';
+import { tideWords } from '../sim/tide';
+import { type LocalTime, MONTHS, displayTz, formatClock, localTime, sayDay } from '../sim/time';
+import { castBands, goesWithTide, nextWater, tideAt, waterLevel, zoneExists, zonesAt } from '../sim/water';
 import type { Ctx } from './actions';
 import { holds, sayable, worldAt } from './conditions';
 import type { GameState } from './state';
@@ -37,6 +38,34 @@ export function regionMonth(ctx: Ctx, regionId: string): number {
 /** Where the water stands in a region right now; null where there is no flood pulse. */
 export function waterNow(ctx: Ctx, regionId: string): WaterLevel | null {
   return waterLevel(ctx.content, regionId, regionMonth(ctx, regionId));
+}
+
+/** The water a place's paintings go by (`scene.backgrounds`): what the tide is doing, where there is one, or where the river stands. */
+export function levelNow(ctx: Ctx, locationId: string): WaterLevel | null {
+  const loc = ctx.content.locations[locationId];
+  return loc ? tideAt(ctx.content, locationId, ctx.now)?.state ?? waterNow(ctx, loc.regionId) : null;
+}
+
+/** What the tide is doing at a place, in one plain line by the place's own clock, or null where there is no tide. */
+export function tideLine(ctx: Ctx, locationId: string): string | null {
+  const t = tideAt(ctx.content, locationId, ctx.now);
+  if (!t) return null;
+  const tz = displayTz(ctx.content.locations[locationId], ctx.deviceTz);
+  return tideWords(t, ctx.now, (at) => formatClock(localTime(at, tz)));
+}
+
+/** The tide at some places, for the map: one line with no names where it is the same at all of them, else one for each tide, with the places it is at. */
+export function tideLines(ctx: Ctx, locationIds: readonly string[]): { line: string; names: string[] }[] {
+  const out: { line: string; names: string[] }[] = [];
+  for (const id of locationIds) {
+    const line = tideLine(ctx, id);
+    if (!line) continue;
+    const name = ctx.content.locations[id].name;
+    const same = out.find((x) => x.line === line);
+    if (same) same.names.push(name);
+    else out.push({ line, names: [name] });
+  }
+  return out.length === 1 && out[0].names.length === locationIds.length ? [{ line: out[0].line, names: [] }] : out;
 }
 
 export function regionOpen(s: GameState, ctx: Ctx, regionId: string): boolean {
@@ -76,7 +105,6 @@ export function reachFor(s: GameState, ctx: Ctx, locationId: string, zone: Zone)
   return castBands(zonesNow(ctx, locationId, s)).find((b) => b.zone === zone)?.from ?? zone.minCastRange;
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** Said where nothing better is written. */
 const OUT_OF_REACH = 'Out of reach for now.';
@@ -108,34 +136,50 @@ export function zoneLock(s: GameState, ctx: Ctx, locationId: string, zone: Zone)
 }
 
 const DAY = 86_400_000;
+const TEN_MIN = 600_000;
+
+/** When the tide next lets a zone be fished that only the tide has closed now, or null where it is not the tide that has it closed. */
+function tideOpens(ctx: Ctx, locationId: string, zone: Zone): number | null {
+  if (!zone.when?.flat().some((c) => c.type === 'tide')) return null;
+  const loc = ctx.content.locations[locationId];
+  const w = worldAt(ctx, locationId);
+  if (zonesAt(loc, w.water, w).includes(zone) || !zonesAt(loc, w.water, w, true).includes(zone)) return null;
+  // Every state of the tide comes round within a day and a bit.
+  for (let at = Math.ceil((ctx.now + 1) / TEN_MIN) * TEN_MIN; at < ctx.now + 2 * DAY; at += TEN_MIN) if (zonesNow({ ...ctx, now: at }, locationId).includes(zone)) return at;
+  return null;
+}
 
 /**
  * The next zone to open where a cast could land, whatever the player holds, and the day it does, on the place's own
  * calendar. Each day ahead is looked at from noon there, so a change of the clocks cannot step over one. Of two that
- * open together, one the player can fish comes first. Given a zone, only that one is looked for. Null when none opens
- * within a year.
+ * open together, one the player can fish comes first. Given a zone, only that one is looked for. A day counts whatever
+ * the tide does in it. Null when none opens within a year.
  */
 function nextOpening(s: GameState, ctx: Ctx, locationId: string, only?: Zone): { zone: Zone; day: LocalTime } | null {
   const tz = displayTz(ctx.content.locations[locationId], ctx.deviceTz);
   const noon = ctx.now + (12 * 60 - localTime(ctx.now, tz).minutesOfDay) * 60_000;
   for (let d = 1; d <= 366; d++) {
     const now = noon + d * DAY;
-    const open = zonesNow({ ...ctx, now }, locationId).filter((z) => z.cast && (!only || z === only));
+    const w = worldAt({ ...ctx, now }, locationId);
+    const open = zonesAt(ctx.content.locations[locationId], w.water, w, true).filter((z) => z.cast && (!only || z === only));
     if (open.length) return { zone: open.find((z) => !zoneLock(s, ctx, locationId, z)) ?? open[0], day: localTime(now, tz) };
   }
   return null;
 }
 
-/** A day as the castaway says it: "the 15th of December". */
-function sayDay(t: LocalTime): string {
-  const teen = t.day > 10 && t.day < 14;
-  return `the ${t.day}${(!teen && ['th', 'st', 'nd', 'rd'][t.day % 10]) || 'th'} of ${MONTHS[t.month]}`;
+/** What the castaway says of a zone that is closed, with the day its season opens it, or the time the tide does. */
+function sayClosed(s: GameState, ctx: Ctx, locationId: string, zone: Zone | undefined, slot: '{date}' | '{time}', when: string): string {
+  const line = sayable((zone?.closed ?? []).filter((l) => sayOf(l).includes(slot)), s, ctx, { locationId })[0];
+  return line ? line.replace(slot, when) : OUT_OF_REACH;
 }
 
-/** What the castaway says of a zone its season has closed, with the day it opens. */
-function whyClosed(s: GameState, ctx: Ctx, locationId: string, next: { zone: Zone; day: LocalTime } | null): string {
-  const line = next && sayable(next.zone.closed ?? [], s, ctx, { locationId })[0];
-  return line ? line.replace('{date}', sayDay(next.day)) : OUT_OF_REACH;
+/** Why the castable zones of a place, or the one given, are closed now, whatever the player holds: the one that opens soonest says so. */
+function whyClosed(s: GameState, ctx: Ctx, locationId: string, only?: Zone): string {
+  const loc = ctx.content.locations[locationId];
+  const tide = loc.zones.filter((z) => z.cast && (!only || z === only)).map((zone) => ({ zone, at: tideOpens(ctx, locationId, zone) ?? Infinity })).sort((a, b) => a.at - b.at)[0];
+  if (tide && tide.at < Infinity) return sayClosed(s, ctx, locationId, tide.zone, '{time}', formatClock(localTime(tide.at, displayTz(loc, ctx.deviceTz))));
+  const next = nextOpening(s, ctx, locationId, only);
+  return next ? sayClosed(s, ctx, locationId, next.zone, '{date}', sayDay(next.day)) : OUT_OF_REACH;
 }
 
 /**
@@ -149,21 +193,28 @@ export function closedWater(s: GameState, ctx: Ctx, locationId: string): { zone:
   const { water } = worldAt(ctx, locationId);
   const mine = zonesNow(ctx, locationId, s);
   const open = zonesNow(ctx, locationId);
-  return loc.zones.filter((z) => z.cast && z.painted && zoneExists(z, water ?? null) && !mine.includes(z)).map((zone) => ({
+  return loc.zones.filter((z) => z.cast && z.painted && zoneExists(z, water ?? null) && !mine.includes(z) && !goesWithTide(loc, z)).map((zone) => ({
     zone,
-    why: (open.includes(zone) ? zoneLock(s, ctx, locationId, zone) : null) ?? whyClosed(s, ctx, locationId, nextOpening(s, ctx, locationId, zone)),
+    why: (open.includes(zone) ? zoneLock(s, ctx, locationId, zone) : null) ?? whyClosed(s, ctx, locationId, zone),
   }));
+}
+
+/** Is this a place to look at and not to fish: all its water is closed to fishing for good (`Zone.noFishing`)? */
+export function lookOnly(loc: Location): boolean {
+  return loc.zones.some((z) => z.noFishing) && !loc.zones.some((z) => z.cast);
 }
 
 /**
  * Why no cast can be made here now, in the castaway's words (decisions entry 149). Null when one can, and where there
- * is never any water to cast into (a port, the camp). Water that is there but locked says what it wants. With all of
- * it out of season, the zone that opens next says so, and when.
+ * is never any water to cast into (a port, the camp). Water nobody may fish says why. Water that is there but locked
+ * says what it wants. With all of it out of season, the zone that opens next says so, and when.
  */
 export function whyNoCast(s: GameState, ctx: Ctx, locationId: string): string | null {
   const loc = ctx.content.locations[locationId];
-  if (!loc?.zones.some((z) => z.cast) || zonesNow(ctx, locationId, s).some((z) => z.cast)) return null;
+  if (!loc) return null;
+  if (lookOnly(loc)) return (zonesNow(ctx, locationId).find((z) => z.noFishing) ?? loc.zones.find((z) => z.noFishing))!.noFishing!.why;
+  if (!loc.zones.some((z) => z.cast) || zonesNow(ctx, locationId, s).some((z) => z.cast)) return null;
   const locked = zonesNow(ctx, locationId).find((z) => z.cast);
   if (locked) return zoneLock(s, ctx, locationId, locked);
-  return whyClosed(s, ctx, locationId, nextOpening(s, ctx, locationId));
+  return whyClosed(s, ctx, locationId);
 }

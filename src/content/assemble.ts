@@ -5,9 +5,11 @@
 import { z } from 'zod';
 import { EVENT_TAGS, boosted } from '../sim/catch';
 import { gearLadderIssues } from './ladder';
+import { closureIssues, possibleIssues } from './possible';
 import * as S from './schema';
 import { mmddDay } from '../sim/time';
-import { zoneExists } from '../sim/water';
+import { VIEW_SIGNS } from '../sim/legends';
+import { goesWithTide, zoneExists } from '../sim/water';
 
 export interface Content {
   balance: S.Balance;
@@ -227,7 +229,10 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       const where = `location ${loc.id} event ${ev.id}`;
       if (seenEv.has(ev.id)) err(`${where}: duplicate id`);
       seenEv.add(ev.id);
-      if (!castZone(ev.zone)) err(`${where}: "${ev.zone}" is not a zone a cast can reach`);
+      // Water nobody may fish can have a sight in it, but nothing that would bite the better for it.
+      const shut = loc.zones.some((z) => z.id === ev.zone && z.noFishing);
+      if (!castZone(ev.zone) && !shut) err(`${where}: "${ev.zone}" is not a zone a cast can reach`);
+      if (shut && ev.boost.mult !== 1) err(`${where}: nobody may fish "${ev.zone}", so it is only a sight: a boost of ×1`);
       if (ev.every[0] > ev.every[1] || ev.lasts[0] > ev.lasts[1]) err(`${where}: ranges must run low to high`);
       for (const sid of ev.boost.species ?? []) needSpecies(sid, where);
       for (const t of ev.boost.tags ?? []) if (!EVENT_TAGS[t]) err(`${where}: unknown tag "${t}" (known: ${Object.keys(EVENT_TAGS).join(', ')})`);
@@ -244,6 +249,24 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     }
   }
 
+  // Water closed to fishing (decisions entry 193): out beyond the water that can be fished, or all the water there is;
+  // it is there to see, so nothing about it is for taking a fish.
+  for (const loc of Object.values(locations)) for (const z of loc.zones) if (z.noFishing) {
+    const where = `location ${loc.id} zone ${z.id}`;
+    if (z.cast) err(`${where}: nobody may fish here (noFishing), so "cast" is false`);
+    for (const x of loc.zones) if (x.cast && x.minCastRange >= z.minCastRange) err(`${where}: a cast stops at its near edge, so ${x.id} beyond it can never be reached`);
+    if (z.structure || z.hole || z.unlock || z.closed) err(`${where}: nobody may fish here, so it has no cover, hole, unlock or "closed" lines`);
+    if (loc.scene.hotspots.some((h) => h.node?.handZone === z.id)) err(`${where}: nobody may fish here, by hand or with a net either`);
+    for (const l of Object.values(legendaries)) if (l.spawn.locationId === loc.id && l.spawn.zone === z.id) err(`legendary ${l.id}: nobody may fish his water, "${z.id}", so he could never be hooked: his signs can show there, and his spawn is on the other side of the line`);
+    for (const r of regions[loc.regionId]?.runs ?? []) if (r.fishable && r.locationId === loc.id && r.zones.includes(z.id)) err(`region ${loc.regionId} run ${r.id}: fishable, but nobody may fish "${z.id}"`);
+  }
+  // A kind that lives only where nobody may fish is one to see: as a fish it would leave a gap in its wing that nothing could fill.
+  for (const sp of Object.values(species)) {
+    const homes = occurrences.filter((o) => o.speciesId === sp.id);
+    const shut = (o: S.Occurrence) => o.zones.every((zid) => locations[o.locationId]?.zones.some((z) => z.id === zid && z.noFishing));
+    if (sp.kind !== 'sighting' && homes.length && homes.every(shut)) err(`species ${sp.id}: lives only in water nobody may fish, so it can never be caught: make it a sighting, or give it other water`);
+  }
+
   // The flood pulse: zones and places tied to a water level need a region with a water calendar,
   // and at every level a place that is open must still have water to cast into from the bank.
   for (const loc of Object.values(locations)) {
@@ -258,6 +281,43 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       const cast = loc.zones.filter((z) => z.cast && (!z.water || z.water.includes(level)));
       if (!cast.some((z) => z.minCastRange === 0)) err(`${where}: at ${level} water no castable zone starts at the bank (minCastRange 0)`);
     }
+  }
+  // The tide by the hour (decisions entry 193): a tide condition needs a tide to read, and nothing may need one
+  // particular tide. At some hours a player who always comes then waits weeks for one, so a tide makes a time better:
+  // it opens no place, sets no errand, shuts in no legend, and leaves a bank to cast from at every state.
+  const tidal = (loc: S.Location | undefined) => !!(loc?.tide ?? regions[loc?.regionId ?? '']?.tide);
+  const onTide = (conds: readonly S.Cond[] | undefined): boolean => !!conds?.some((c) => c.type === 'tide' || ((c.type === 'not' || c.type === 'since') && onTide([c.cond])));
+  const needsNoTide = (conds: readonly S.Cond[] | undefined, where: string) => {
+    if (onTide(conds)) err(`${where}: waits on the tide, and nothing may need one particular tide (spec section 14)`);
+  };
+  for (const r of Object.values(regions)) needsNoTide(r.unlock, `region ${r.id} unlock`);
+  for (const q of Object.values(quests)) {
+    needsNoTide(q.when?.flat(), `quest ${q.id} when`);
+    if ('when' in q.goal) needsNoTide(q.goal.when?.flat(), `quest ${q.id} goal`);
+  }
+  for (const l of lessons) if (l.triggers.every((tr) => onTide(tr.if))) err(`lesson ${l.id}: every trigger waits on the tide, and nothing may need one particular tide (spec section 14)`);
+  for (const loc of Object.values(locations)) {
+    needsNoTide(loc.unlock, `location ${loc.id} unlock`);
+    for (const z of loc.zones) needsNoTide(z.unlock, `location ${loc.id} zone ${z.id} unlock`);
+    if (!tidal(loc)) {
+      const reads = [...loc.zones.map((z) => ({ id: `zone ${z.id}`, when: z.when })), ...loc.events.map((e) => ({ id: `event ${e.id}`, when: e.when })),
+        ...loc.takers.map((t) => ({ id: `taker ${t.speciesId}`, when: t.when })), ...loc.scene.hotspots.map((h) => ({ id: `hotspot ${h.id}`, when: h.when }))];
+      for (const x of reads) if (onTide(x.when?.flat())) err(`location ${loc.id} ${x.id}: waits on the tide, but neither the place nor its region has tide figures`);
+      continue;
+    }
+    if (!loc.zones.some((z) => z.cast)) continue;
+    const openAt = (z: S.Zone, state: S.WaterLevel) => !z.when || z.when.some((g) => g.every((c) => c.type !== 'tide' || c.states.includes(state)));
+    for (const state of S.WATER) if (!loc.zones.some((z) => z.cast && z.minCastRange === 0 && openAt(z, state))) err(`location ${loc.id}: at ${state} tide no castable zone starts at the bank (minCastRange 0)`);
+  }
+  for (const o of occurrences) if (o.tideMod && !tidal(locations[o.locationId])) err(`occurrence ${o.speciesId}@${o.locationId}: changes with the tide, but neither the place nor its region has tide figures`);
+  for (const loc of Object.values(locations)) if (tidal(loc) && regions[loc.regionId]?.water && loc.scene.backgrounds) {
+    err(`location ${loc.id}: has a tide and a flood pulse, so its "backgrounds" could mean either: use zoneBackgrounds`);
+  }
+  for (const l of Object.values(legendaries)) {
+    const home = locations[l.spawn.locationId];
+    if (l.spawn.tide && !tidal(home)) err(`legendary ${l.id}: has a best tide, but neither the place nor its region has tide figures`);
+    if (onTide(home?.zones.find((z) => z.id === l.spawn.zone)?.when?.flat())) err(`legendary ${l.id}: his water comes and goes with the tide, so he would need one (spec section 14)`);
+    for (const g of l.signs) if (!tidal(home) && onTide(g.when?.flat())) err(`legendary ${l.id} sign ${g.id}: waits on the tide, but neither the place nor its region has tide figures`);
   }
   for (const it of Object.values(items)) for (const r of it.boat?.waters ?? []) if (!regions[r]) err(`item ${it.id}: boat waters name missing region "${r}"`);
   for (const loc of Object.values(locations)) for (const h of loc.scene.hotspots) {
@@ -322,6 +382,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     const at = locations[r.arrival.locationId];
     if (!at) err(`${where}: arrival at missing location "${r.arrival.locationId}"`);
     else if (at.regionId !== r.id || at.kind !== 'spot') err(`${where}: arrival must be a fishing spot in this region, not "${at.id}"`);
+    else if (!at.zones.some((z) => z.cast)) err(`${where}: arrival at ${at.id}, where nothing can be cast into`);
     if (!rigs[r.arrival.rig]) err(`${where}: arrival rig "${r.arrival.rig}" is not a rig preset`);
     const hasPort = Object.values(locations).some((l) => l.regionId === r.id && l.kind === 'port');
     if (hasPort && !r.townGoal) err(`${where}: a region with a port needs a townGoal, the castaway's first thought in town`);
@@ -376,18 +437,22 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     }
     for (const z of loc.zones) if (z.closed) {
       const where = `location ${loc.id} zone ${z.id} closed`;
-      checkLines(z.closed, where);
       if (!z.when) err(`${where}: the zone has no season to wait for`);
-      for (const l of z.closed) if (!S.sayOf(l).includes('{date}')) err(`${where}: "${S.sayOf(l).slice(0, 40)}" never says when: put {date} in it`);
+      // The season opens it on a {date}, and the tide at a {time}; water that waits on both can be closed by either.
+      const conds = z.when?.flat() ?? [];
+      const slots = [...(conds.some((c) => c.type !== 'tide') || !conds.length ? ['{date}'] : []), ...(onTide(conds) ? ['{time}'] : [])];
+      for (const l of z.closed) if (slots.filter((x) => S.sayOf(l).includes(x)).length !== 1) err(`${where}: "${S.sayOf(l).slice(0, 40)}" never says when: put ${slots.join(' or ')} in it`);
+      if (slots.length < 2) checkLines(z.closed, where);
+      else for (const x of slots) checkLines(z.closed.filter((l) => S.sayOf(l).includes(x)), `${where} until ${x}`);
     }
     // Where a painting has ground between its waters, each zone says where its own is, and water that can close or be
     // locked beside water that stays open is shown closed there, so it needs both the place and the words (entry 152).
     const own = (z: S.Zone) => !!loc.scene.zoneBackgrounds?.[z.id];
-    const together = loc.zones.filter((z) => z.cast && !own(z)).sort((a, b) => a.minCastRange - b.minCastRange);
+    const together = loc.zones.filter((z) => (z.cast || z.noFishing) && !own(z)).sort((a, b) => a.minCastRange - b.minCastRange);
     const painted = together.filter((z) => z.painted);
-    for (const z of loc.zones) if (z.painted && !together.includes(z)) err(`location ${loc.id} zone ${z.id}: only a castable zone of the place's main painting is placed in it (painted)`);
+    for (const z of loc.zones) if (z.painted && !together.includes(z)) err(`location ${loc.id} zone ${z.id}: only open water in the place's main painting is placed in it (painted)`);
     if (painted.length && painted.length < together.length) err(`location ${loc.id}: some zones say where in the painting they are and ${together.filter((z) => !z.painted).map((z) => z.id).join(', ')} does not`);
-    if (!painted.length && together.length > 1 && together.some((z) => z.when || z.unlock)) err(`location ${loc.id}: a zone here can close while another is open, and none says where in the painting it is (painted)`);
+    if (!painted.length && together.length > 1 && together.some((z) => z.cast && (z.unlock || (z.when && !goesWithTide(loc, z))))) err(`location ${loc.id}: a zone here can close while another is open, and none says where in the painting it is (painted)`);
     for (const [i, z] of painted.entries()) {
       const where = `location ${loc.id} zone ${z.id} painted`;
       const p = z.painted!;
@@ -395,7 +460,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if ((p.left ?? 0) >= (p.right ?? 1)) err(`${where}: its left is not left of its right`);
       const before = painted[i - 1]?.painted;
       if (before && before.far < p.near) err(`${where}: it overlaps ${painted[i - 1].id}, the zone before it`);
-      if (z.when && !z.closed) err(`location ${loc.id} zone ${z.id}: its season closes it in sight of open water, and it has no "closed" line to say why`);
+      if (z.cast && z.when && !z.closed && !goesWithTide(loc, z)) err(`location ${loc.id} zone ${z.id}: its season closes it in sight of open water, and it has no "closed" line to say why`);
     }
     // A hole in the ice (decisions entry 153): one to a place, all of it in the painting, and nothing in it that could
     // only be seen on open water. That no other water is open on the same day is checked in tests/regions.test.ts.
@@ -413,13 +478,15 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if (occurrences.some((o) => o.locationId === loc.id && o.zones.includes(z.id) && o.methods.includes('sight'))) err(`${where}: an animal passing needs open water`);
     }
     // With no water to cast into, the zone that opens next says why (decisions entry 149).
-    const always = (z: S.Zone) => z.cast && !z.when && !z.unlock;
+    const always = (z: S.Zone, tide: S.WaterLevel) => z.cast && !z.unlock && (!z.when || z.when.some((g) => g.every((c) => c.type === 'tide' && c.states.includes(tide))));
+    /** Whatever the date, is there one of these to cast into at every state of the tide? */
+    const everyDay = (zones: S.Zone[]) => S.WATER.every((tide) => zones.some((z) => always(z, tide)));
     for (const level of new Set<S.WaterLevel | null>(regions[loc.regionId]?.water ?? [null])) {
       const there = loc.zones.filter((z) => z.cast && zoneExists(z, level));
-      if (there.some(always)) continue;
+      if (everyDay(there)) continue;
       for (const z of there) if (z.when && !z.closed) err(`location ${loc.id} zone ${z.id}: some days there is nowhere to cast here, and it has no "closed" line to say why`);
     }
-    if (loc.kind === 'spot' && loc.zones.some((z) => z.cast) && !loc.zones.some((z) => z.cast && !z.when && !z.unlock)) {
+    if (loc.kind === 'spot' && loc.zones.some((z) => z.cast) && !everyDay(loc.zones)) {
       issues.warnings.push(`location ${loc.id}: every castable zone is seasonal or locked; some days there may be nowhere to cast`);
     }
   }
@@ -629,7 +696,10 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       for (const e of l.events) cite(e.sources, `location ${l.id} event ${e.id}`, 'water event');
       for (const t of l.takers) cite(t.sources, `location ${l.id} taker ${t.speciesId}`, 'taker');
     }
+    for (const r of Object.values(regions)) if (r.tide) cite(r.tide.sources, `region ${r.id} tide`, 'tide');
+    for (const l of Object.values(locations)) if (l.tide) cite(l.tide.sources, `location ${l.id} tide`, 'tide');
     for (const r of Object.values(regions)) for (const run of r.runs ?? []) cite(run.sources, `region ${r.id} run ${run.id}`, 'run');
+    for (const r of Object.values(regions)) for (const x of r.closures ?? []) cite(x.sources, `region ${r.id} closure ${x.id}`, 'closed season');
     for (const l of Object.values(locations)) for (const h of l.scene.hotspots) if (h.cure) cite(h.cure.sources, `location ${l.id} hotspot ${h.id}`, 'smokehouse');
     if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
   }
@@ -667,8 +737,16 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
     legendaries, people, letters, quests, questsByPerson, shops, companions, baitTypes: [...baitTypes],
   };
-  // Only once every id resolves: the ladder reads items, zones and species through the assembled content.
-  if (!issues.errors.length) for (const m of gearLadderIssues(content)) err(m);
+  const shut = closureIssues(content);
+  issues.errors.push(...shut.errors);
+  issues.warnings.push(...shut.warnings);
+  // Only once every id resolves: these read items, zones and species through the assembled content.
+  if (!issues.errors.length) {
+    for (const m of gearLadderIssues(content)) err(m);
+    const stuck = possibleIssues(content);
+    issues.errors.push(...stuck.errors);
+    issues.warnings.push(...stuck.warnings);
+  }
   return { content, issues };
 }
 
@@ -708,7 +786,9 @@ function legendRules(
     for (const g of l.signs) {
       if (ids.has(g.id)) err(`${where}: duplicate sign "${g.id}"`);
       ids.add(g.id);
-      if (home && !home.zones.some((z) => z.id === g.zone && z.cast)) err(`${where} sign ${g.id}: "${g.zone}" is not a fishing zone at ${home.name}`);
+      // A sign across the water can show where nobody may fish; one that comes to the line cannot.
+      const sees = VIEW_SIGNS.has(g.kind) && home?.zones.some((z) => z.id === g.zone && z.noFishing);
+      if (home && !sees && !home.zones.some((z) => z.id === g.zone && z.cast)) err(`${where} sign ${g.id}: "${g.zone}" is not a fishing zone at ${home.name}`);
       if (g.teaches && !l.clues.some((x) => x.dimension === g.teaches)) err(`${where} sign ${g.id}: teaches "${g.teaches}", which he has no clue for`);
       if (g.teaches && !g.taught) err(`${where} sign ${g.id}: teaches with no "taught" words`);
       if (g.after) checkWhen(g.after, `${where} sign ${g.id}`, false);
@@ -737,7 +817,7 @@ function legendRules(
       if (l.clues.length < 1 || l.clues.length > 2) err(`${where}: ${l.clues.length} conditions; a named fish has one or two`);
       // His conditions are exactly his clues: nothing he waits on that nobody tells.
       const s = l.spawn;
-      const has = { where: true, when: s.phases.length > 0, season: s.months.length > 0, bait: s.rig.length > 0, moon: !!s.moon?.length };
+      const has = { where: true, when: s.phases.length > 0, season: s.months.length > 0, bait: s.rig.length > 0, moon: !!s.moon?.length, tide: !!s.tide };
       for (const [dim, on] of Object.entries(has)) {
         if (on !== l.clues.some((x) => x.dimension === dim)) err(`${where}: "${dim}" is ${on ? 'a condition nobody tells' : 'told, but no condition of his'}`);
       }

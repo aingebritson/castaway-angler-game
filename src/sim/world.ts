@@ -7,6 +7,7 @@ import type { Content } from '../content/assemble';
 import type { GatherNode, Item, Phase, Recipe } from '../content/schema';
 import { type CatchCtx, type FishBite, type Rig, candidatePool, makeFishBite, rollLength, weightFor } from './catch';
 import { type Rng, hashSeed, makeRng, weighted } from './rng';
+import type { LocalTime } from './time';
 
 export interface NodeSave {
   stock: number;
@@ -65,8 +66,9 @@ export interface TrapHaul {
 /**
  * What is in a trap when it is hauled. The catch is a function of the trap's
  * own timestamps and the save seed, so it is stable however often it is checked.
+ * `local` is the day it is hauled: a kind closed on it is not in the trap.
  */
-export function resolveTrap(trap: TrapSave, now: number, content: Content, seed: number, phases: Phase[], month: number, rod: Item, line: Item): TrapHaul {
+export function resolveTrap(trap: TrapSave, now: number, content: Content, seed: number, phases: Phase[], month: number, rod: Item, line: Item, local?: LocalTime): TrapHaul {
   const def = content.items[trap.itemId]?.trap;
   if (!def) return { ready: false, soakH: 0, catches: [] };
   const soakH = Math.max(0, (now - trap.setAt) / 3_600_000);
@@ -83,7 +85,7 @@ export function resolveTrap(trap: TrapSave, now: number, content: Content, seed:
   for (let i = 0; i < count; i++) {
     // A trap soaks across the day, so each animal is drawn at one of the phases it soaked through.
     const phase = phases[Math.floor(rng.next() * phases.length)] ?? 'night';
-    const ctx: CatchCtx = { content, locationId: trap.locationId, zoneId: trap.zoneId, phase, month, rig, method: def.method };
+    const ctx: CatchCtx = { content, locationId: trap.locationId, zoneId: trap.zoneId, phase, month, local, rig, method: def.method };
     const pickd = weighted(rng, candidatePool(ctx), (c) => c.weight);
     if (!pickd) continue;
     const lengthCm = rollLength(pickd.species, rng, 0, content.balance);

@@ -6,8 +6,8 @@ import type { FishPhase } from '../scenes/fishing';
 import { nodeEta } from '../sim/world';
 import { formatClock } from '../sim/time';
 import { baitType } from '../sim/catch';
-import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, pickup, rigOf, sunAt, travel } from '../state/actions';
-import { landfall, zonesNow } from '../state/travel';
+import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, pickup, placeState, rigOf, sunAt, travel } from '../state/actions';
+import { landfall, lookOnly, zonesNow } from '../state/travel';
 import { nextGoal } from '../state/goals';
 import { coachStep, focusHotspots, navHidden } from '../state/tutorial';
 import { badges } from '../state/museum';
@@ -245,6 +245,8 @@ export function App() {
   const cue =
     phase === 'waiting' ? 'Tap to reel in'
       : hole ? (phase === 'idle' && rigOf(s, c) && (s.counts[`cast:${loc.id}/${hole.id}`] ?? 0) < 3 ? 'Tap to let the line down' : null)
+      // Where nobody may fish, what there is to do instead, until it has been done here once.
+      : lookOnly(loc) ? (phase === 'idle' && !Object.values(s.guide).some((e) => placeState(e, loc.id)) ? 'Tap anything you see to sketch it' : null)
       : phase === 'idle' && fishingScene && rigOf(s, c) && s.stats.casts < 4 ? 'Drag back and release to cast'
         : phase === 'idle' && loc.sightZones.length && s.stats.casts >= 4 && s.stats.casts < 40 && !Object.values(s.guide).some((e) => e.cells[`zone:${loc.id}/${loc.sightZones[0]}`] === 'c') ? 'Cast ahead of a shape, not on it. Tap a shape to sketch it.'
           : null;

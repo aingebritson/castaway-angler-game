@@ -270,8 +270,9 @@ export function rackCollect(s: GameState, ctx: Ctx): GameEvent[] {
 // ---------- traps ----------
 
 /** Where a trap sits at a location: the first zone anything can be trapped in. */
-export function trapZone(content: Content, locationId: string, zones = content.locations[locationId]?.zones ?? []): string | null {
-  // Only zones that exist right now (the flood pulse can take one away).
+export function trapZone(content: Content, locationId: string, all = content.locations[locationId]?.zones ?? []): string | null {
+  // Only zones that exist right now (the flood pulse can take one away), and none that is closed to fishing.
+  const zones = all.filter((z) => !z.noFishing);
   const occ = (content.occByLocation[locationId] ?? []).find((o) => o.methods.includes('trap') && o.zones.some((z) => zones.some((lz) => lz.id === z)));
   return occ?.zones.find((z) => zones.some((lz) => lz.id === z && lz.cast)) ?? occ?.zones.find((z) => zones.some((lz) => lz.id === z)) ?? null;
 }
@@ -302,7 +303,7 @@ export function trapHaul(s: GameState, ctx: Ctx): GameEvent[] {
   const sun = sunAt(ctx, s.locationId);
   const rig = rigOf(s, ctx.content) ?? bareHands(ctx.content);
   const soakH = (ctx.now - trap.setAt) / 3_600_000;
-  const haul = resolveTrap(trap, ctx.now, ctx.content, s.seed, soakPhases(soakH, sun.phase), sun.local.month, rig.rod, rig.line);
+  const haul = resolveTrap(trap, ctx.now, ctx.content, s.seed, soakPhases(soakH, sun.phase), sun.local.month, rig.rod, rig.line, sun.local);
   s.traps.splice(i, 1);
   addItem(s, trap.itemId, 1);
   const events: GameEvent[] = [{ type: 'sfx', id: 'splash' }];

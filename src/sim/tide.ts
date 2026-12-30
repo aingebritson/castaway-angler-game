@@ -21,7 +21,7 @@ export type WaveName = keyof typeof WAVE_SPEED;
 export interface TideFigures {
   /** Average sea level, metres above the chart's zero. */
   mean: number;
-  /** The instant the waves' `peak` angles are measured from. */
+  /** The instant the waves' `peak` angles are measured from (an ISO date and time in content, `Tide` in the schema). */
   from: number;
   /** `m` is half the wave's height from trough to crest; `peak` is how many degrees after `from` it first crests. */
   waves: { wave: WaveName; m: number; peak: number }[];
@@ -119,6 +119,38 @@ export function tideReader(f: TideFigures): (at: number) => TideNow {
     const state: Water = fill <= TIDE_EDGE ? 'low' : fill >= 1 - TIDE_EDGE ? 'high' : next.high ? 'rising' : 'falling';
     return { m, fill, state, last, next, nextHigh: next.high ? next : after, nextLow: next.high ? after : next };
   };
+}
+
+const readers = new WeakMap<TideFigures, (at: number) => TideNow>();
+
+/** The tide by these figures at an instant. The turns are kept with the figures, so it is cheap to ask often. */
+export function tideNow(f: TideFigures, at: number): TideNow {
+  let read = readers.get(f);
+  if (!read) readers.set(f, (read = tideReader(f)));
+  return read(at);
+}
+
+/** Within this long of a high or low, it is that high or low. */
+const AT_TURN = HOUR / 4;
+
+/**
+ * What the water is doing, in one plain line: "Coming in. High at 2:40 pm, falling after." `clock` says an instant as a
+ * time of day at the place. The words were tried on the trial page (decisions entry 143): no "ebb", "flood", "neap"
+ * or "spring".
+ */
+export function tideWords(t: TideNow, now: number, clock: (at: number) => string): string {
+  const high = clock(t.nextHigh.at), low = clock(t.nextLow.at);
+  const near = [t.last, t.next].find((x) => Math.abs(x.at - now) < AT_TURN);
+  if (near) {
+    const after = near === t.last ? t.next : t.next.high ? t.nextLow : t.nextHigh;
+    return near.high ? `As high as it gets. Low at ${clock(after.at)}.` : `As low as it gets. High at ${clock(after.at)}.`;
+  }
+  switch (t.state) {
+    case 'low': return t.next.high ? `Low, and just starting to rise. High at ${high}.` : `Nearly all gone out. Low at ${low}, rising after.`;
+    case 'rising': return `Coming in. High at ${high}, falling after.`;
+    case 'high': return t.next.high ? `Nearly full. High at ${high}, falling after.` : `Full, and just starting to fall. Low at ${low}.`;
+    case 'falling': return `Going out. Low at ${low}, rising after.`;
+  }
 }
 
 export interface Waits {

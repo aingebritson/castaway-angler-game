@@ -131,6 +131,31 @@ export function moonIndex(epochMs: number): number {
   return Math.floor(moonPhase(epochMs) * 8 + 0.5) % 8;
 }
 
+/** The date of a month's new moon at a place, the later one where it has two, or null in a February that has none. */
+export function newMoonDate(year: number, month: number, tz: string): LocalTime | null {
+  const step = 6 * 3600_000;
+  // From past the month's end anywhere in the world, back to before its start.
+  for (let t = Date.UTC(year, month + 1, 1) + 2 * step; t > Date.UTC(year, month, 1) - 3 * step; t -= step) {
+    if (!(moonPhase(t - step) > 0.75 && moonPhase(t) < 0.25)) continue;
+    let a = t - step, b = t;
+    for (let i = 0; i < 16; i++) {
+      const mid = (a + b) / 2;
+      if (moonPhase(mid) > 0.5) a = mid; else b = mid;
+    }
+    const day = localTime(b, tz);
+    if (day.year === year && day.month === month) return day;
+  }
+  return null;
+}
+
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** A day as people say it: "the 15th of December". */
+export function sayDay(t: { month: number; day: number }): string {
+  const teen = t.day > 10 && t.day < 14;
+  return `the ${t.day}${(!teen && ['th', 'st', 'nd', 'rd'][t.day % 10]) || 'th'} of ${MONTHS[t.month]}`;
+}
+
 export const MOON_NAMES = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
 export const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

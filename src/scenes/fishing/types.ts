@@ -19,6 +19,8 @@ export interface FishingHost {
   showReveal(reveal: Reveal): void;
   /** Say something short over the water. The game's returns how long it stays up, in milliseconds. */
   toast(text: string, glyph?: string, tone?: 'good' | 'warn' | 'info'): number | void;
+  /** Say why nothing can be cast here: the engine's, which does not say the same words twice while they are still up. Else a toast. */
+  explain?(why: string): void;
   /** Open the field guide on what is known of one zone of this water, now, with the bait on the line. */
   askGuide?(zoneId: string): void;
   /** Screen boxes, in canvas pixels, that buttons over the scene take up: zone tags keep out of them. */
@@ -77,6 +79,8 @@ export interface Swimmer extends Cruiser {
   /** Which way it is drawn facing, -1 to 1, eased so a turn reads as a turn and not a flip. */
   face?: number;
   sightingOnly: boolean;
+  /** It keeps to water closed to fishing (`Zone.noFishing`): there to see, and it comes to no bait. */
+  closed: boolean;
   shape: string;
   zoneId: string;
   wander: number;

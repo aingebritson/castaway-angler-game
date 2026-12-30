@@ -9,7 +9,8 @@
 import type { Content } from '../content/assemble';
 import type { Beat, Daily } from '../content/schema';
 import { type Rng, pick, weighted } from '../sim/rng';
-import { moonIndex } from '../sim/time';
+import { closedNow } from '../sim/closures';
+import { type LocalTime, moonIndex } from '../sim/time';
 import { countsFor } from '../sim/runs';
 import { waterLevel } from '../sim/water';
 import { dailySeed } from '../sim/world';
@@ -24,12 +25,12 @@ export const BIG_TIDE = [7, 0, 1, 3, 4, 5];
 const PHASE_WORDS: Record<string, string> = { dawn: 'this morning', day: 'today', dusk: 'this evening', night: 'tonight' };
 
 /** A kind the player has caught, in season now in this region, and where it is: for {fish} and {place}. */
-function inSeason(s: GameState, content: Content, regionId: string, month: number, rng: Rng): { fish: string; place: string } | null {
+function inSeason(s: GameState, content: Content, regionId: string, day: LocalTime, rng: Rng): { fish: string; place: string } | null {
   const pool = content.occurrences.filter((o) => {
     const sp = content.species[o.speciesId];
     if (!sp || sp.kind !== 'fish' || s.guide[sp.id]?.state !== 'caught') return false;
     const loc = content.locations[o.locationId];
-    return loc?.regionId === regionId && loc.kind !== 'port' && o.monthMod[month] >= 1;
+    return loc?.regionId === regionId && loc.kind !== 'port' && o.monthMod[day.month] >= 1 && !closedNow(content, regionId, sp.id, day);
   });
   const o = weighted(rng, pool, (x) => (x.rarity === 'common' ? 3 : x.rarity === 'uncommon' ? 2 : 1));
   if (!o) return null;
@@ -76,7 +77,7 @@ export function dailyWord(s: GameState, ctx: Ctx, personId: string, daily: Daily
   const day = sun.local.dayKey;
   const rng = dailySeed(s.seed, `daily:${personId}`, day);
   const moon = moonIndex(ctx.now);
-  const season = inSeason(s, ctx.content, loc.regionId, sun.local.month, rng);
+  const season = inSeason(s, ctx.content, loc.regionId, sun.local, rng);
   const slots = { moon: MOON_WORDS[moon], phase: PHASE_WORDS[sun.phase], fish: season?.fish, place: season?.place };
   // A river runs on its water, not the moon: where it stands this month picks the lines.
   const level = daily.water ? waterLevel(ctx.content, loc.regionId, sun.local.month) : null;
