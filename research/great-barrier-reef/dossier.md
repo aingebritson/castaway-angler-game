@@ -640,7 +640,7 @@ Done on 29 December 2026. The drafts are in [records/](records/), laid out as th
 - **Every M is sourced or dropped.** Where nothing was found the weight is even, and the record says so.
 - **Tide is in words.** Each record's `designNotes` has a line that begins "Tide:", for whoever writes the tide condition.
 - **What stays a guess**, disclosed in the records: the rising tide for the tuskfish, emperors and golden trevally; the bluespotted trout's daylight; night set low for the mackerel tuna and dogtooth; hook baits taken from diet for the red bass, blacktip shark, flowery cod, bluespotted trout, Maori wrasse and thumbprint emperor; the herring at the wharf in January; which jewfish the wharf's jewfish is; the squid coming to the wharf lights; and which part of each spot a fish keeps to.
-- **Looks to check against a photograph before the art prompts:** most of the "mistaken for" comparisons, and a few general words on tails and body shape, come from general knowledge. So do the torchlit eyes of the ornate lobster, whose shell the sources colour differently.
+- **Looks:** checked against photographs on 30 December 2026, for the art prompts. The records' `visualNotes` were rewritten from them, and the "mistaken for" comparisons, which came from general knowledge, are gone. `art/reef-animals.md` links the photograph used for each animal.
 - **The crocodile has no outline in the game.** Its record says `otter`, as a stand-in.
 
 ## Review (step 7)
@@ -683,7 +683,7 @@ Second pass done on 22 December 2026, against the saved text of each source: eve
 | Coral trout: Fishes of Australia says male to female, against its own term for the opposite | Female first, as FishBase says |
 | Reef manta: 450 cm across, or about 550, both on one FishBase page | 450 |
 | Dugong's deepest dive: 20.5 m, or feeding at 37 m | The fact was dropped |
-| Ornate lobster's shell: blue-green, or yellow with blue-green spines | Both in the notes; look at a photograph |
+| Ornate lobster's shell: blue-green, or yellow with blue-green spines | Blue-green with orange-tipped spines, from [CSIRO's photograph](https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2518_Ornate_Lobster.jpg) |
 | Cooktown's guide says "jewfish", and the dossier had read it as black jewfish [G4] | Marked as likely, not proved |
 | Queenfish at the wharf was credited to that guide; it was the family's report [G3] | Corrected. The same report adds barracuda at the wharf |
 | The dossier listed four kinds under the reef fish closure. The law's own list covers ten that may be kept | Corrected in "Law and conservation" and in the records |
@@ -748,7 +748,6 @@ Each refused to be read here. Open it, then save it as a PDF into the notes fold
 | [National Museum, "48 days"](https://www.nma.gov.au/__data/assets/pdf_file/0003/732810/48-days.pdf) and [Turtle trouble](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble) | **Saved and read, 30 December 2026.** 1770 in Guugu Yimithirr voices. The source the story rests on |
 | A January or February Cooktown fishing column: [Cairns Post, 11 January 2019](https://www.pressreader.com/australia/the-cairns-post/20190111/282093457883223), or Fishing Monthly's January 2023 issue | Whether the wharf in January is as good as it looks |
 | Eight Northern Territory fish pages, under `https://nt.gov.au/marine/recreational-fishing/fish-species/`: black jewfish, golden snapper, blue threadfin, giant queenfish, pikey bream, stripey snapper, blackspot tuskfish, Spanish mackerel | Time of day and bait for the fish still thinnest here. FishBase is no longer needed: its mirror could be read |
-| [Ornate rock lobster](https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster), New South Wales | The colour of its shell, for the art prompt |
 | [Three Islands](https://parks.qld.gov.au/parks/three-islands/about) and [Lizard Island culture](https://parks.qld.gov.au/parks/lizard-island/about/culture), Queensland Parks | Landing rules at the real cay, and whose country both are |
 | The [sea country agreement map](https://elibrary.gbrmpa.gov.au/jspui/bitstream/11017/3920/1/gbrmpa-Yuku-Baja-Muliku-TUMRA-Region-Map-A3-Schedule-1.pdf) for Yuku Baja Muliku | Whether Egret Reef is inside it |
 | The [Federal Court ruling](https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2025/2025fca1282), [2025] FCA 1282 | Whether the town, islands and sea are in it |

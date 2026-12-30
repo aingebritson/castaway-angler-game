@@ -244,13 +244,15 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 | 4c | Species records: 34 fish, 6 creatures to take, 4 only seen. Drafted 29 December 2026 ✔︎, in `research/great-barrier-reef/records/` | None |
 | 5 | Fishing design, from the brief and the records: agreed 30 December 2026 ✔︎, in `research/great-barrier-reef/fishing.md` | Skim |
 | 6 | The rest of the engine. Four parts were built on 29 December 2026 (decisions entry 193) | None |
-| 7 | Art prompts for the animals, as soon as 4c is done | **Start on the art** |
+| 7 | Art prompts for the animals: written 30 December 2026 ✔︎, in `art/reef-animals.md` | **Make the art**, 45 paintings |
 | 8 | Build and write, with Alaska's new ending | None |
 | 9 | Independent writing review | **Read the key scenes** |
 | 10 | Art prompts for the scenes, the map and the portraits | **Make the art** |
 | 11 | Playtest | **Play** |
 
 **What changed on 29 December.** The animals' art moved up. Their prompts need only the species records, and the art is the longest job on your side, so it can run alongside the writing instead of after it. The 24 pool animals still wait until you have played the pools.
+
+**Step 7 is written:** 44 animals and the Boundary Rider's portrait, in six batches, the wharf's fish first. Every look was checked against photographs, and about fifteen of the draft records were wrong or missing something, so their `visualNotes` changed too. Finished paintings wait in `art/inbox/` until step 8. Two things for step 8: ingest them once the records are in `content/`, then delete the sheet; and give the bluespotted coral trout a `tint` to match its painting, which is white, black and yellow where the record is grey.
 
 **Built (entry 193):** a tide condition for content, the green line, a place with no fishing, and closed seasons by species and date.
 

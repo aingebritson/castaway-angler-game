@@ -843,6 +843,7 @@
   "boundary-rider": {
    "speciesId": "caranx-ignobilis",
    "lengthCm": 150,
+   "visualNotes": "A very old, very large male giant trevally, gone almost black with age, with worn silver showing through along his belly and jaw. A massive, steep, blunt forehead, deep shoulders and a narrow tail stalk. Two dorsal fins, the first short and low, the second with a raised, sickle-shaped front lobe; anal fin the same shape below; long curved pectoral fin; strong keeled scutes along the rear of his side. Three long, thin, pale scars run level along his flank, one above another, like strands of fence wire. The tip of his upper tail lobe is broken off short. A large, dark, level eye. His jaw is clean, with no hooks and no line in it.",
    "spawn": {
     "locationId": "reef-on-the-line",
     "zone": "crest",

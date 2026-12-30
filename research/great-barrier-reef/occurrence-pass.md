@@ -11,7 +11,7 @@
 ### Pages to save, most useful first
 
 1. Northern Territory species pages under `https://nt.gov.au/marine/recreational-fishing/fish-species/`: black-jewfish, golden-snapper, blue-threadfin, giant-queenfish, pikey-bream, stripey-snapper, blackspot-tuskfish, spanish-mackerel. Bait and time of day for the fish still thinnest here.
-2. [NSW DPI, tropical rock lobster](https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster): the ornate lobster's colours, for the art prompt.
+2. [NSW DPI, tropical rock lobster](https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster): the ornate lobster's colours. **No longer needed:** settled from a photograph, 30 December 2026.
 3. [BCF, shallow water soft plastics](https://bcf.com.au/be-a-bcfing-expert/fishing/buyers-guide/shallow-water-soft-plastics.html): golden trevally on the flat, crab imitations.
 4. Fishing Monthly, Cooktown columns: [September 2022](https://issuu.com/fishingmonthly/docs/fmmsept2022issuu/s/16621467), [July 2022](https://issuu.com/fishingmonthly/docs/fmmjuly22issuu/s/16141710), [April 2023](https://issuu.com/fishingmonthly/docs/fmmapril23issuu/s/21048786).
 
