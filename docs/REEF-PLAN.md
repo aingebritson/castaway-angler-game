@@ -240,9 +240,9 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 | 3c | Source the pool animals ✔︎ | The two calls it raised, both settled (entry 147) |
 | 4a | Story brief: agreed 30 December 2026 ✔︎ | **Settle its calls** |
 | 4b | Voice sheets: drafted 30 December 2026 | **Review and change** |
-| 4c | Species records: 34 fish, 6 creatures to take, 4 only seen. Drafted 29 December 2026 on `claude/stoic-gauss-b681ac`, not merged | None |
+| 4c | Species records: 34 fish, 6 creatures to take, 4 only seen. Drafted 29 December 2026 ✔︎, in `research/great-barrier-reef/records/` | None |
 | 5 | Fishing design, from the brief and the records | Skim |
-| 6 | The rest of the engine. Four parts are built, 29 December 2026, on `claude/gallant-mccarthy-00111c`, not merged | None |
+| 6 | The rest of the engine. Four parts were built on 29 December 2026 (decisions entry 193) | None |
 | 7 | Art prompts for the animals, as soon as 4c is done | **Start on the art** |
 | 8 | Build and write, with Alaska's new ending | None |
 | 9 | Independent writing review | **Read the key scenes** |
@@ -251,7 +251,7 @@ The hours are Cooktown's. The odds are invented, so treat these as the shape of 
 
 **What changed on 29 December.** The animals' art moved up. Their prompts need only the species records, and the art is the longest job on your side, so it can run alongside the writing instead of after it. The 24 pool animals still wait until you have played the pools.
 
-**Built, and waiting to be merged:** a tide condition for content, the green line, a place with no fishing, and closed seasons by species and date.
+**Built (entry 193):** a tide condition for content, the green line, a place with no fishing, and closed seasons by species and date.
 
 **For step 5, now that both exist.** The records and the engine were made side by side, so three things have to be joined up:
 

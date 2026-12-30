@@ -40,7 +40,7 @@ What the pages can show of him, a line or two at a time (improvement spec 10.1):
 Kept in the tobacco tin, in his hand. Two kinds of line:
 
 - **Fish that beat him.** Old Ironjaw at the Rocky Point drop-off, first, from the island. The Bishop at the Cut, second.
-- **Fish he heard of and never chased.** Old Gold, third, from a Brazilian cook on a banana boat in the 1950s: a gold fish with a fist on its head, in a river the colour of coffee. Below it, one line for each region still to come.
+- **Fish he heard of and never chased.** Old Gold, third, from a Brazilian cook on a banana boat in the 1950s: a gold fish with a fist on its head, in a river the colour of coffee. Fourth, the Hatch Cover. There are no more: what looks like fainter lines below is the print of his letters (decisions entry 194).
 
 Tobias has had the tin since 1989 and has never opened it. Castillo has asked him for it for thirty-five years. Her errands lead the castaway to it (package 6), and the list carries the player from region to region (package 9).
 

@@ -581,7 +581,7 @@ The five roles are the plan's. This is what the sources say about each kind of l
 
 ### Guugu Yimithirr people and country
 
-**The name.** Two spellings are in use by the people themselves and those who work with them. "Guugu Yimithirr" is on the Hopevale Rangers' site, in the National Library essay and in most histories [P1, P2, P3]. "Guugu Yimidhirr" is used in the 2025 native title case and by the body that holds that title [P6], and by the National Museum (excerpt) [P4]. The plan's spelling is sound. Ask which is wanted.
+**The name.** Two spellings are in use by the people themselves and those who work with them. "Guugu Yimithirr" is on the Hopevale Rangers' site, in the National Library essay and in most histories [P1, P2, P3]. "Guugu Yimidhirr" is used in the 2025 native title case and by the body that holds that title [P6], and by the National Museum [P4]. The plan's spelling is sound. Ask which is wanted.
 
 **Their country was recognised in court last year.** On 23 October 2025, in Cooktown, the Federal Court recognised native title over about 915,000 hectares for the Guugu Yimidhirr, Yiithuwarra and Wuthathi peoples [P6]. The ruling itself could not be read, so whether it covers the town, the islands or the sea is not known. A ranger in Cooktown today would know all about it.
 
@@ -591,7 +591,7 @@ The five roles are the plan's. This is what the sources say about each kind of l
 
 ### 1770, as different sources tell it
 
-Read or excerpted: an academic article built on interviews with Guugu Yimithirr people [P2]; a National Library essay relaying two Guugu Yimithirr historians [P3]; the National Museum [P4]; the state heritage register [P5].
+Read or excerpted: an academic article built on interviews with Guugu Yimithirr people [P2]; a National Library essay relaying two Guugu Yimithirr historians [P3]; the National Museum's page and booklet, read on 30 December 2026 [P4]; the state heritage register [P5].
 
 **What they agree on.** The ship was in the river about seven weeks. The crew took about a dozen green turtles. Guugu Yimithirr men came aboard, asked for or tried to take one, and were refused. They set fire to the grass round the crew's gear. Shots were fired. Then an old man came forward with a spear that had no point, spears were given back, and there was peace.
 
@@ -604,7 +604,8 @@ Read or excerpted: an academic article built on interviews with Guugu Yimithirr 
 | The date of the peace | 19 July 1770, a day after the turtles [P5] | No date given [P2, P3] |
 | The spear | Without a point [P2, P3] | Broken [P5] |
 | The place name | Waymburr [P3] | Wyamburr, as a clan's name [P5] |
-| Why | Too many turtles, taken without asking, is against our law (excerpt) [P4] | The hunting followed seasons the crew ignored [P2] |
+| On the ship | The men asked for one and were refused [P3, P4's page] | They tried to put the turtles back over the side, and were stopped [P4's booklet] |
+| Why | Too many turtles, taken without permission and not shared, is against our law. There are rules for how many and how they are butchered [P4] | The hunting followed seasons the crew ignored [P2] |
 
 **What the crew did wrong is the same in every telling: they took without asking, and would not share.**
 
@@ -616,7 +617,8 @@ Read or excerpted: an academic article built on interviews with Guugu Yimithirr 
 - The National Library page warns that it holds the names and images of people who have died [P3]. Name no one, living or dead, in the game.
 - The peace on the river has a ceremonial name in two sources. The plan's limit is no ceremony, so the word should stay out of the game. It is not repeated here as a suggestion.
 - Lizard Island is called a sacred place, with ceremony tied to it [P11, P6]. Use nothing from its stories.
-- No page that could be read forbids using the 1770 story. That is not permission. The museum's booklet, the fullest telling in Guugu Yimithirr voices, was not readable [P4].
+- **The museum's page says Guugu Yimidhirr people today would like all Australians to know this story** [P4]. No page that could be read forbids using it. Neither is permission for a game in particular, so the limits above stand.
+- One of the artists calls the turtle very sacred [P4]. The ranger may say that her family eats turtle, and nobody jokes about it.
 
 **Words that are published** and could be used lightly, if a reader agrees: the river's name, Waalumbaal Birri; *bama*, people. Nothing else is needed.
 
@@ -743,7 +745,7 @@ Each refused to be read here. Open it, then save it as a PDF into the notes fold
 
 | Page | What it settles |
 | --- | --- |
-| [National Museum, "48 days"](https://www.nma.gov.au/__data/assets/pdf_file/0003/732810/48-days.pdf) and [Turtle trouble](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble) | 1770 in Guugu Yimithirr voices. The source the story should rest on |
+| [National Museum, "48 days"](https://www.nma.gov.au/__data/assets/pdf_file/0003/732810/48-days.pdf) and [Turtle trouble](https://www.nma.gov.au/exhibitions/endeavour-voyage/waalumbaal-birri-endeavour-river/turtle-trouble) | **Saved and read, 30 December 2026.** 1770 in Guugu Yimithirr voices. The source the story rests on |
 | A January or February Cooktown fishing column: [Cairns Post, 11 January 2019](https://www.pressreader.com/australia/the-cairns-post/20190111/282093457883223), or Fishing Monthly's January 2023 issue | Whether the wharf in January is as good as it looks |
 | Eight Northern Territory fish pages, under `https://nt.gov.au/marine/recreational-fishing/fish-species/`: black jewfish, golden snapper, blue threadfin, giant queenfish, pikey bream, stripey snapper, blackspot tuskfish, Spanish mackerel | Time of day and bait for the fish still thinnest here. FishBase is no longer needed: its mirror could be read |
 | [Ornate rock lobster](https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster), New South Wales | The colour of its shell, for the art prompt |

@@ -30,7 +30,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 86 | 88, 126, 134 | Porto Mariuá introduces itself the same way; hotspot conditions are the one condition language; an errand scene as a door opens introduces too |
 | 93 | 135 | Opening a person plays only a first meeting and the errand after it; remarks, later errands and the ending's follow-on wait to be chosen; the word of the day is the line, not a card |
 | 99, 100 | 132, 146 | A legend's hour is his best, not a window; he has one chance on each cast, whether or not anything bites, and it climbs after a hundred casts without him |
-| 101 | 107, 110 | The list has a fourth line, Alaska's |
+| 101 | 107, 110, 194 | The list has a fourth line, Alaska's, and that is the last: later lines are on the castaway's own list |
 | 102 | 146 | A named fish's chance is 6.5% a cast, and climbs too |
 | 118 | 149 | The Lake's own painting is the ice, and its open water has one of its own, so the weeks between show ice too |
 | 129 | 134 | Every kind of line, not only those that wait, names a townsperson only once met; a line in a list may wait |
@@ -43,13 +43,15 @@ The log runs in the order decisions were made and is never renumbered. For how t
 | 140 | 142 | The reef's signature is settled: real tides |
 | 142 | 144 | The theme's words, the turtle's promise, the reader, the wharf's thief and the crocodile; the tides are tried and stay |
 | 145 | 147 | The trial's mantis shrimp gives way to a shallower one, and seven of the twelve get new lines, in the real build |
+| 142 | 194 | The theme belongs to the ranger's thread and the raft man's, not to all five people |
+| 144 | 194 | The region uses the real tide, not the smoother one |
 | 143 | 193 | The tide model is no longer the trial's alone: a place or region carries its figures as content |
 | 98 | 193 | A legend that breaks off in a stage of his own cover is said to break off in that cover, not in the water's |
 | 143 | 145 | The creatures to tap at low water give way to pools to look into; one button goes to the next low and one to the next high |
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, 149 to 153 and 190 to 192; the reef's engine, 193. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, 149 to 153 and 190 to 192; the reef's engine, 193; the reef's story and what comes after it, 194. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1522,6 +1524,19 @@ Region 4's story and fishing design are still being settled, so this is only wha
     - **No errand can be stuck for long.** The validator walks every day from the first published year to three years past the last, and asks how much a closed season adds to the longest wait an errand has without it. More than 31 days (`balance.closures.errandWaitDays`) is an error. Three weeks of mackerel pass. Barramundi's three months do not, so an errand for barramundi has to take another kind as well. A goal that names no place is judged in its giver's own region.
     - **Two things changed for the game as it is,** both in words. Old Ironjaw and Old Gold, lost in a stage of their own cover, are now said to have broken off in the reef and in the timber, not in "the cover". And the trial and the game share one function for the tide's words.
     - No save change. Tests: `tide-content.test.ts`, `no-fishing.test.ts`, `closures.test.ts`, `made-up-place.test.ts`, and the region contract's zone widths at every state of the tide.
+
+## The reef's story, and what comes after it (30 December 2026)
+
+Planning only: nothing in the game changes yet. The brief is `research/great-barrier-reef/story.md`, the voice sheets are beside it in `people.md`, and the places after the reef are weighed in `docs/SECOND-STORY.md`.
+
+194. **The reef ends the raft man's story, and the castaway's own list moves the game after it** (Andy).
+    - **The bigger picture.** The raft man's list is finished and the castaway has followed him to Australia. The reef closes his arc. From then on he guides nobody: no more pages, letters, clippings or lines of his turn up in any region.
+    - **Lighter places.** Andy finds that the stories so far tend toward drama, and wants the next places driven by lighter ones. They can still be poignant at times, but "sometimes it can just be fun". By Claude's count ten of the fifteen people so far carry a loss or a leaving. `docs/SECOND-STORY.md` has five tests for a new place. Voice sheets get a field, "Funny about", tried first on the reef's.
+    - **Ten calls on the brief, all agreed.** The raft man never mentions turtles because on an earlier trip he heard them breathing on the deck at night, and the region ends on that sound. Tobias's letter comes once the Hatch Cover has been hooked, in any month, and Alaska's closing thought is split in two so that nothing waits for June. The thread is one question asked four times, and the ranger has to ask too. The castaway owns up that he was a turtler, and 1770 is told there, once. The pilot touched the reef for eleven minutes. The line fisher was the deckhand who touched the rod. The numbered marlin is the rival's. The Boundary Rider is the second line on the castaway's list, and keeping him is legal and unscolded. The names stand. The tide is the real one.
+    - **Three more, from the bigger picture, all agreed.** Castillo posts his forty-three unsent letters, and West Bay answers. His name is found, and the game never prints it. The region ends with the pub's suggestions chalked on the back of the blackboard, and those are the lines for the places to come.
+    - **The faint lines** under the fourth on his list (entry 101) were never lines: they are the print of the letters he wrote on top of it. Until the reef is built, the list still says there is more below.
+    - **Claude's changes, under Andy's rule that story notes are direction.** The theme is no longer something all five people argue. The way on to the next place waits for the cay and for the Boundary Rider to be hooked, in either order, so his story is over before the next begins. The count in the pools is outside the ranger's thread, because it needs a low tide.
+    - **1770 now rests on the museum's own pages,** which Andy saved and which are kept out of this repo. They changed the ranger's last line on it: the wrong was taking too many and not sharing, and not only taking without asking.
 
 ## Schema additions (spec section 11)
 

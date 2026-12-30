@@ -290,6 +290,5 @@ And the three calls it raised:
   - The page describes the old man's ritual and names it. That stays out, as before.
   - Most of the 48 days were peaceful, and some of it is told as comedy. That is where the lost sailor comes from.
   - The museum spells the name Yimidhirr, and the dossier has both spellings in use. The game keeps Yimithirr, for the dossier's reasons.
-  - The dossier's 1770 section and its source list still say these two are unread. Correct them once the species records are merged, since that branch changes both files.
 - **The pilot's grounding.** Invented, and no real ship. How a touch is reported, and what it does to a pilot's licence.
 - **The people's names.** Two quick searches on 30 December 2026, one for the rival and one for the other three, found nobody of these names in the same line of work. Look once more before the writing, the rival's above all.
