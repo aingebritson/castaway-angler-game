@@ -16,7 +16,7 @@ import { type FightState, coverName, startFight, stepFight } from '../../sim/fig
 import { legendsWithSigns } from '../../sim/legends';
 import { type Band, waterBands } from '../../sim/water';
 import { type Rng, clamp, lerp, makeRng, range } from '../../sim/rng';
-import { beginCast, catchCtx, isDark, landFish, landJunk, loseFish, rigOf, rigProblem, rollBite, stolenBait, sunAt, takenFish } from '../../state/actions';
+import { beginCast, catchCtx, escapedFish, isDark, landFish, landJunk, loseFish, rigOf, rigProblem, rollBite, stolenBait, sunAt, takenFish } from '../../state/actions';
 import { companionHere, companionLine, landCues } from '../../state/companions';
 import { drawLegend, legendDue, legendHooked, legendTook, legendWitnessed } from '../../state/legends';
 import type { Light } from '../light';
@@ -118,6 +118,8 @@ export class Fishing {
   /** Predators that may take the fish now on the line, and the one that just did, for drawing. */
   private takers: Taker[] = [];
   taken: { x: number; y: number; t: number; shape: string; len: number; dir: number } | null = null;
+  /** One that gives warning is coming up behind the fish (`Taker.warnS`): how long it has been there, from which side, and since when the fish has been out of its reach. */
+  chase: { taker: Taker; t: number; dir: number; off: number } | null = null;
   /** The companion: seconds since their last line, the last few said, and how long the line has sat quiet. */
   private talk = { since: 30, recent: [] as string[], quiet: 0, arrived: false };
   /** Legends with signs in this water, the signs that can show for this player now, and the ones on show. */
@@ -126,7 +128,7 @@ export class Fishing {
   signsAt = -99;
   shownSigns: ShownSign[] = [];
   /** A legend following the lure in: he comes up behind it, looks, and turns away. */
-  follow: { leg: Legendary; sign: Sign; t: number; dir: number } | null = null;
+  follow: { leg: Legendary; sign: Sign; t: number; dir: number; x: number } | null = null;
   /** A legend on the line (spec 12.4): the light and the sound change, and his name goes across the water at his first jump. */
   duel: { leg: Legendary; t: number; named: number; phaseIx: number; first: string | null } | null = null;
   duelFade = 0;
@@ -452,6 +454,7 @@ export class Fishing {
     this.bite = null;
     this.hooked = null;
     this.takers = [];
+    this.chase = null;
     this.pendingJunk = null;
     this.workedIn = '';
     this.coming = null;
@@ -680,7 +683,26 @@ export class Fishing {
     this.fight = null;
     this.bite = null;
     this.hooked = null;
+    this.chase = null;
     this.setPhase('idle');
+  }
+
+  /**
+   * What takes the fish in this slice of the fight, if anything does. A predator that gives warning does not take it
+   * yet: it comes up behind, with nothing else, and has the fish only if that is still on the line when its time is up.
+   */
+  private hunted(dt: number): Taker | { leg: Legendary; sign: Sign } | null {
+    if (this.chase) {
+      this.chase.t += dt;
+      return this.chase.t >= this.chase.taker.warnS! ? this.chase.taker : null;
+    }
+    const t = rollTaker(this.takers, dt, this.fx) ?? events.legendTake(this, dt);
+    if (!t || 'leg' in t || !t.warnS) return t;
+    this.chase = { taker: t, t: 0, dir: this.fishPos().x < 0.5 ? 1 : -1, off: 0 };
+    this.say(this.hole ? 'Something is coming up under it. Get it in!' : 'A shadow, coming up behind it. Get it in!', Math.min(4, t.warnS));
+    this.host.audio.play('warn');
+    vibrate([40, 60, 40], this.host.store.state.settings.haptics);
+    return null;
   }
 
   /** A predator took the fish on the line: a lunge, a swirl, and the front half comes back. A legend's take is a sign of him. */
@@ -705,6 +727,7 @@ export class Fishing {
     this.bite = null;
     this.hooked = null;
     this.takers = [];
+    this.chase = null;
     this.landFrom = p;
     this.landT = 0;
     this.setPhase('reelin');
@@ -751,6 +774,8 @@ export class Fishing {
     this.hooked = null;
     if (!bite) return this.setPhase('idle');
     const reveal = store.act(landFish, bite, this.cast.zoneId);
+    if (this.chase) store.run(escapedFish, bite, this.cast.zoneId, this.chase.taker.speciesId);
+    this.chase = null;
     const big = !!reveal.legendaryId || reveal.grade === 'trophy' || reveal.grade === 'record';
     const leg = reveal.legendaryId ? store.content.legendaries[reveal.legendaryId] : null;
     const cues = landCues(reveal.speciesId, reveal.grade, reveal.isNew);
@@ -776,6 +801,7 @@ export class Fishing {
     this.follow = null;
     this.coming = null;
     this.takers = [];
+    this.chase = null;
     this.steer = 0;
     this.fight = null;
     this.bite = null;
@@ -969,7 +995,7 @@ export class Fishing {
         const wasJumping = f.jumping;
         const steps = Math.max(1, Math.round(dt / (1 / 120)));
         for (let i = 0; i < steps && f.outcome === 'fighting'; i++) stepFight(f, this.holding, dt / steps, this.fightRng, b, this.holding ? this.steer : 0);
-        const taker = f.outcome === 'fighting' ? rollTaker(this.takers, dt, this.fx) ?? events.legendTake(this, dt) : null;
+        const taker = f.outcome === 'fighting' ? this.hunted(dt) : null;
         if (taker) {
           this.takeFish(taker);
           break;
@@ -1006,7 +1032,9 @@ export class Fishing {
       }
       case 'landing': {
         this.landT += dt;
-        const taker = this.bite && !this.bite.legendaryId ? rollTaker(this.takers, dt, this.fx) : null;
+        // The fish is as good as in, so one that gives warning is too late for it.
+        if (this.chase) this.chase.off += dt;
+        const taker = this.bite && !this.bite.legendaryId ? rollTaker(this.takers.filter((t) => !t.warnS), dt, this.fx) : null;
         if (taker) {
           this.takeFish(taker);
           break;

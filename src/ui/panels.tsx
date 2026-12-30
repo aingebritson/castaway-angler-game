@@ -11,46 +11,15 @@ import {
 } from '../state/actions';
 import { curedWord } from '../state/port';
 import { STAGE_NAMES, nextGoal, stage } from '../state/goals';
-import { listLines } from '../state/legends';
 import { canPreserve, preserveKept } from '../state/museum';
 import { type GameState, decodeSave, encodeSave } from '../state/state';
 import { FishArt, GRADE_LABEL, ItemIcon, Sheet, Switch, Tab, freshLabel } from './bits';
 import { useGame, useGameState, useTick } from './hooks';
+import { TheLists } from './lists';
 
 const KIND_ORDER: Item['kind'][] = ['bait', 'hook', 'lure', 'rod', 'line', 'reel', 'float', 'sinker', 'trap', 'tool', 'utility', 'station', 'material', 'goods', 'raft', 'boat', 'chart'];
 
 // ---------- bag ----------
-
-/**
- * The other castaway's list (improvement spec 13.1): a line in his hand for each fish, and beside it, in pencil,
- * what has become of that fish since the castaway took up the list.
- */
-function TheList() {
-  const { store } = useGame();
-  const s = useGameState();
-  const lines = listLines(s, store.content);
-  const mark = (rec: ReturnType<typeof listLines>[number]['rec']) =>
-    !rec ? null : rec.fate === 'kept' ? 'Landed. On the wall.' : rec.landed ? `Landed${rec.landed > 1 ? ` ${rec.landed} times` : ''}, and let go.` : rec.lost ? `Hooked and lost${rec.lost > 1 ? `, ${rec.lost} times` : ''}.` : null;
-  return (
-    <div class="pagecard list-card">
-      <div class="page-sheet">
-        <div class="page-kicker">Folded in the tin, in his hand</div>
-        {lines.map(({ leg, line, rec }, i) => (
-          <div key={leg.id}>
-            {leg.list!.heard && !lines[i - 1]?.leg.list!.heard && <hr class="list-rule" />}
-            <div class="list-line">
-              <span class="n">{leg.list!.order}.</span>
-              <span class="body">{line}</span>
-              {mark(rec) && <span class="pencil">{mark(rec)}</span>}
-            </div>
-          </div>
-        ))}
-        {/* The lines for regions still to come are there, too faint to read yet (decisions entry 101). */}
-        <div class="list-faint">More lines below, in pencil, too faint to read.</div>
-      </div>
-    </div>
-  );
-}
 
 export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; initial?: 'items' | 'catch' | 'larder' }) {
   const { store } = useGame();
@@ -94,7 +63,7 @@ export function BagPanel({ onClose, initial = 'items' }: { onClose(): void; init
               <b>{selItem.name}</b> <span class="muted">×{s.inventory[selItem.id]}{onRig(selItem.id) ? ' · on the rig now' : ''}</span>
               <div>{selItem.desc}</div>
               {selItem.value != null && s.flags.launched && <div class="muted">Sells for about {selItem.value} coins.</div>}
-              {selItem.reads === 'list' && <TheList />}
+              {selItem.reads === 'list' && <TheLists />}
             </div>
           )}
         </>

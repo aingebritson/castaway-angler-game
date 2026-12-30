@@ -14,13 +14,13 @@ export { SPEAKERS } from '../content/schema';
 import { type Ctx, type GameEvent, addItem, applyRumour, grantClue, log, questMet, runningQuests, sunAt } from './actions';
 import { dailyWord } from './daily';
 import { type Scope, condKey, holds, hotspotVisible, sayable, whenHolds } from './conditions';
-import { questReady, turnIn } from './port';
+import { priceNow, questReady, turnIn } from './port';
 import type { GameState, KeptFish, PersonSave, QuestSave } from './state';
 
 /** A scene to play: who is speaking, what it is, and its beats. */
 export interface SceneMsg {
   personId: string;
-  /** "meet", "remark:<id>", "offer:<quest>", "done:<quest>", "given:<quest>", "topic:<id>", "again:<id>", "letter:<id>". */
+  /** "meet", "remark:<id>", "offer:<quest>", "ask:<quest>", "done:<quest>", "given:<quest>", "topic:<id>", "again:<id>", "letter:<id>". */
   key: string;
   beats: Beat[];
   letter?: boolean;
@@ -53,9 +53,10 @@ export function enoughFish(g: Extract<QuestGoal, { type: 'deliverFish' }>, fish:
   return g.kg ? fish.length > 0 : fish.length >= g.count;
 }
 
-/** The fish that would go toward a `deliverFish` goal: from the basket and the larder. */
-export function fishFor(s: GameState, g: Extract<QuestGoal, { type: 'deliverFish' }>): KeptFish[] {
-  const fit = [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.speciesIds || g.speciesIds.includes(f.speciesId)) && (!g.minCm || f.lengthCm >= g.minCm));
+/** The fish that would go toward a `deliverFish` goal: from the basket and the larder. What a fish is worth goes by the clock, so without a context to judge it by, none is cheap enough. */
+export function fishFor(s: GameState, g: Extract<QuestGoal, { type: 'deliverFish' }>, ctx?: Ctx): KeptFish[] {
+  const cheap = (f: KeptFish) => !g.maxCoins || (!!ctx && priceNow(s, ctx, f) <= g.maxCoins);
+  const fit = [...s.creel, ...s.larder].filter((f) => (!g.speciesId || f.speciesId === g.speciesId) && (!g.speciesIds || g.speciesIds.includes(f.speciesId)) && (!g.minCm || f.lengthCm >= g.minCm) && cheap(f));
   // By weight: the biggest first, until the box is full; not enough, nothing to give.
   if (g.kg) {
     const out: KeptFish[] = [];
@@ -80,11 +81,13 @@ function handovers(s: GameState, ctx: Ctx, personId: string): GameEvent[] {
   for (const { quest } of runningQuests(s, ctx)) {
     const g = quest.goal;
     if (g.type !== 'deliverFish' || g.to !== personId) continue;
-    const fish = fishFor(s, g);
+    const fish = fishFor(s, g, ctx);
     if (!enoughFish(g, fish)) continue;
-    const give = new Set(fish.map((f) => f.uid));
-    s.creel = s.creel.filter((f) => !give.has(f.uid));
-    s.larder = s.larder.filter((f) => !give.has(f.uid));
+    if (!g.giveBack) {
+      const give = new Set(fish.map((f) => f.uid));
+      s.creel = s.creel.filter((f) => !give.has(f.uid));
+      s.larder = s.larder.filter((f) => !give.has(f.uid));
+    }
     questMet(s, ctx, quest.id);
     if (quest.handover) events.push(hear(s, ctx, personId, `given:${quest.id}`, quest.handover));
   }
@@ -160,7 +163,7 @@ function offerWaiting(s: GameState, ctx: Ctx, personId: string): Quest | null {
 /** An errand of theirs is ready to report: until it is, their line is the one that asks for it. */
 function waitingToHear(s: GameState, ctx: Ctx, personId: string): boolean {
   const cur = currentQuest(s, ctx.content, personId, ctx);
-  return !!cur?.save && questReady(s, cur.quest);
+  return !!cur?.save && questReady(s, cur.quest, ctx);
 }
 
 /**
@@ -391,6 +394,8 @@ export function heardLabel(content: Content, personId: string, key: string): str
   if (kind === 'meet') return 'When we met';
   if (kind === 'offer') return content.quests[id] ? `“${content.quests[id].title}”` : null;
   if (kind === 'done') return content.quests[id] ? `“${content.quests[id].title}”: done` : null;
+  // A quiz is made fresh each day, so there is nothing of it to play again.
+  if (kind === 'ask') return content.quests[id]?.goal.type === 'answer' ? `“${content.quests[id].title}”: asked` : null;
   if (kind === 'given') return content.quests[id] ? `“${content.quests[id].title}”: handed over` : null;
   if (kind === 'topic') return p?.topics.find((t) => t.id === id)?.label ?? null;
   if (kind === 'remark') {
@@ -408,6 +413,10 @@ export function heardBeats(content: Content, personId: string, key: string): Bea
   if (kind === 'meet') return p?.meet ?? null;
   if (kind === 'offer') return content.quests[id]?.offer ?? null;
   if (kind === 'done') return content.quests[id]?.done ?? null;
+  if (kind === 'ask') {
+    const g = content.quests[id]?.goal;
+    return g?.type === 'answer' ? g.scene : null;
+  }
   if (kind === 'given') return content.quests[id]?.handover ?? null;
   if (kind === 'topic') return p?.topics.find((t) => t.id === id)?.scene ?? null;
   if (kind === 'remark') return p?.remarks.find((x) => x.id === id)?.scene ?? null;

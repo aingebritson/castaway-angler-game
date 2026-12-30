@@ -5,8 +5,10 @@
 import { z } from 'zod';
 import { EVENT_TAGS, boosted } from '../sim/catch';
 import { gearLadderIssues } from './ladder';
+import { askIssues } from './asks';
 import { closureIssues, possibleIssues } from './possible';
 import * as S from './schema';
+import { outOfSize, sizeLimits } from '../sim/limits';
 import { mmddDay } from '../sim/time';
 import { VIEW_SIGNS } from '../sim/legends';
 import { goesWithTide, zoneExists } from '../sim/water';
@@ -33,6 +35,8 @@ export interface Content {
   questsByPerson: Record<string, S.Quest[]>;
   shops: Record<string, S.Shop>;
   companions: S.Companion[];
+  /** The castaway's own list, and when the other castaway's stops saying there is more (decisions entry 196). Empty where there is no such file. */
+  lists: S.Lists;
   /** Bait tags and lure types that appear anywhere, for the field guide grid. */
   baitTypes: string[];
 }
@@ -100,6 +104,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
   const quests = index(one(S.Quest, 'quests.json'), 'quest', issues);
   const shops = index(one(S.Shop, 'shops.json'), 'shop', issues);
   const companions = files['companions.json'] ? one(S.Companion, 'companions.json') : [];
+  const lists = (files['lists.json'] ? one(S.Lists, 'lists.json')[0] : undefined) ?? {};
 
   const err = (m: string) => issues.errors.push(m);
   const needItem = (itemId: string | undefined, where: string) => {
@@ -157,7 +162,10 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     for (const b of beats) {
       if (b.rumour && !rumours[b.rumour]) err(`${where}: missing rumour "${b.rumour}"`);
       if (b.clue && !isClue(b.clue)) err(`${where}: unknown clue "${b.clue}"`);
-      if (b.who && !people[b.who] && !S.SPEAKERS.includes(b.who)) err(`${where}: unknown speaker "${b.who}"`);
+      for (const who of [b.who, ...(b.ask ? [...b.ask.answers.flatMap((a) => [...a.reply, ...(a.wrong ?? [])]), ...(b.ask.turn ?? [])].map((r) => r.who) : [])]) {
+        if (who && !people[who] && !S.SPEAKERS.includes(who)) err(`${where}: unknown speaker "${who}"`);
+      }
+      if (b.ask?.at && !locations[b.ask.at]) err(`${where}: a question about missing location "${b.ask.at}"`);
     }
   };
   /** Knowledge is never only a toast: whatever a reward teaches must be said in a beat of the scene that gives it. */
@@ -419,6 +427,34 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       const [a, p, e] = [run.start, run.peak, run.end].map(mmddDay);
       if (!(a < p && p < e)) err(`${rw}: start, peak and end must come in that order within one year`);
     }
+    // Legal sizes and the blackboard (decisions entry 196): real kinds that live here, one line to each. What the
+    // board promises, and whether it can be won, is checked once everything resolves (asks.ts, possible.ts).
+    const lives = (sp: string) => occurrences.some((o) => o.speciesId === sp && locations[o.locationId]?.regionId === r.id);
+    const twice = (list: { speciesId: string }[], what: string) => {
+      for (const [i, l] of list.entries()) {
+        if (!species[l.speciesId]) err(`${what}: missing species "${l.speciesId}"`);
+        else if (!lives(l.speciesId)) err(`${what}: ${l.speciesId} does not live in this region`);
+        if (list.findIndex((x) => x.speciesId === l.speciesId) !== i) err(`${what}: ${l.speciesId} has two lines`);
+      }
+    };
+    twice(r.sizes ?? [], `${where} sizes`);
+    if (r.blackboard) {
+      const b = r.blackboard;
+      twice(b.lines, `${where} blackboard`);
+      if (!people[b.keeper]) err(`${where} blackboard: missing keeper "${b.keeper}"`);
+      else if (locations[people[b.keeper].locationId]?.regionId !== r.id) err(`${where} blackboard: its keeper, ${b.keeper}, is not in this region`);
+      for (const l of b.lines) if (l.gone) checkWhen(l.gone, `${where} blackboard ${l.speciesId} gone`, false);
+      if (b.smallest?.when) checkWhen(b.smallest.when, `${where} blackboard smallest`, false);
+    }
+  }
+  // The two lists (decisions entry 196).
+  if (lists.faintUntil) checkWhen(lists.faintUntil, 'lists.json faintUntil', false);
+  for (const [i, l] of (lists.own?.lines ?? []).entries()) {
+    const where = `lists.json own line ${l.id}`;
+    if (lists.own!.lines.findIndex((x) => x.id === l.id) !== i) err(`${where}: duplicate id`);
+    if (!l.written.length) err(`${where}: needs a "written", or it is never written`);
+    checkWhen(l.written, where, false);
+    for (const m of l.marks) checkWhen(m.when, `${where} mark`, false);
   }
 
   for (const r of Object.values(recipes)) {
@@ -546,10 +582,10 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     if (q.handover) checkScene(q.handover, `${where} handover`);
     if (g.type === 'heard' && !people[g.personId]?.topics.some((t) => t.id === g.topic)) err(`${where}: ${g.personId} has no topic "${g.topic}"`);
     // Fishing with someone: they must ride somewhere, and wherever the errand is fished.
-    if ((g.type === 'catch' || g.type === 'catchAny' || g.type === 'taken') && g.with) {
+    if ((g.type === 'catch' || g.type === 'catchAny' || g.type === 'taken' || g.type === 'visit') && g.with) {
       if (!people[g.with]) err(`${where}: missing person "${g.with}"`);
       const rides = companions.filter((c) => c.personId === g.with);
-      if (!rides.length) err(`${where}: ${g.with} is not a companion anywhere, so nothing can be fished with them`);
+      if (!rides.length) err(`${where}: ${g.with} is not a companion anywhere, so ${g.type === 'visit' ? 'nobody can be taken anywhere' : 'nothing can be fished'} with them`);
       const at = 'locationId' in g ? g.locationId : undefined;
       if (at && !rides.some((c) => c.locationId === at)) err(`${where}: ${g.with} does not ride at ${at}`);
     }
@@ -578,6 +614,19 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if (g.flesh && g.type === 'catch' && !species[g.speciesId]?.flesh) err(`${where}: ${g.speciesId} has no flesh share to roll`);
     }
     if (g.type === 'legend' && !legendaries[g.id]) err(`${where}: missing legend or named fish "${g.id}"`);
+    // The reef's goals (decisions entry 196): only that what they name exists. Whether they can be met is in asks.ts and possible.ts.
+    if (g.type === 'seen') {
+      g.speciesIds?.forEach((sp) => needSpecies(sp, where));
+      if (g.legend && !legendaries[g.legend]) err(`${where}: missing legend "${g.legend}"`);
+      if (g.zoneId && !Object.values(locations).some((l) => (!g.locationId || l.id === g.locationId) && l.zones.some((z) => z.id === g.zoneId))) err(`${where}: no zone "${g.zoneId}"${g.locationId ? ` at ${g.locationId}` : ''}`);
+    }
+    if (g.type === 'escaped') needSpecies(g.takerId, where);
+    if (g.type === 'board' && !regions[g.regionId]?.blackboard) err(`${where}: region "${g.regionId}" has no blackboard`);
+    if (g.type === 'answer') checkScene(g.scene, `${where} question`);
+    if (g.type === 'quiz') {
+      checkScene(g.open, `${where} quiz open`);
+      checkScene(g.lost, `${where} quiz lost`);
+    }
     if (g.type === 'deliverFish') g.speciesIds?.forEach((sp) => needSpecies(sp, where));
     if (q.when) checkWhen(q.when, where, true);
     q.reward.items?.forEach((i) => needItem(i.item, where));
@@ -700,6 +749,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     for (const l of Object.values(locations)) if (l.tide) cite(l.tide.sources, `location ${l.id} tide`, 'tide');
     for (const r of Object.values(regions)) for (const run of r.runs ?? []) cite(run.sources, `region ${r.id} run ${run.id}`, 'run');
     for (const r of Object.values(regions)) for (const x of r.closures ?? []) cite(x.sources, `region ${r.id} closure ${x.id}`, 'closed season');
+    for (const r of Object.values(regions)) for (const x of r.sizes ?? []) cite(x.sources, `region ${r.id} size of ${x.speciesId}`, 'legal size');
     for (const l of Object.values(locations)) for (const h of l.scene.hotspots) if (h.cure) cite(h.cure.sources, `location ${l.id} hotspot ${h.id}`, 'smokehouse');
     if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
   }
@@ -735,7 +785,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
 
   const content: Content = {
     balance, regions, locations, species, occurrences, occByLocation, items, recipes, rumours, pages, lessons, thoughts, junk, rigs,
-    legendaries, people, letters, quests, questsByPerson, shops, companions, baitTypes: [...baitTypes],
+    legendaries, people, letters, quests, questsByPerson, shops, companions, lists, baitTypes: [...baitTypes],
   };
   const shut = closureIssues(content);
   issues.errors.push(...shut.errors);
@@ -743,6 +793,7 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
   // Only once every id resolves: these read items, zones and species through the assembled content.
   if (!issues.errors.length) {
     for (const m of gearLadderIssues(content)) err(m);
+    for (const m of askIssues(content)) err(m);
     const stuck = possibleIssues(content);
     issues.errors.push(...stuck.errors);
     issues.warnings.push(...stuck.warnings);
@@ -799,8 +850,7 @@ function legendRules(
       if (from && !regions.includes(from)) err(`${where}: clue "${clue.dimension}" comes from ${from}, outside his regions`);
     }
     // A protected kind goes back, so it has no keeping; any other kind is a choice with a story either way.
-    const limit = (c.occByLocation[l.spawn.locationId] ?? []).find((o) => o.speciesId === l.speciesId && o.zones.includes(l.spawn.zone) && o.keepMaxCm != null)?.keepMaxCm;
-    const keepable = !c.species[l.speciesId]?.conservation.releaseOnly && (limit == null || l.lengthCm <= limit);
+    const keepable = !c.species[l.speciesId]?.conservation.releaseOnly && !outOfSize(sizeLimits(c, l.spawn.locationId, l.speciesId, l.spawn.zone), l.lengthCm);
     if (l.story) {
       l.story.lost.forEach((g, i) => checkLines(g, `${where} story lost ${i + 1}`));
       for (const k of ['kept', 'released', 'again'] as const) if (l.story[k]) checkLines(l.story[k]!, `${where} story ${k}`);

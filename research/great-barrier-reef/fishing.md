@@ -126,7 +126,9 @@ Sixteen events of six kinds.
 
 **The creek has none.** Nothing in the dossier supports a shark there, and the crocodile is only ever seen.
 
-**New: the thief shows itself.** Today a taken fish is simply gone. Here a shadow comes up behind it and you have about six seconds. Bring the fish in and you keep it whole. Every thief comes about twice as often, and about half of them are beaten, so you'd lose no more fish than the table says. It turns bad luck into a race, and Trevor's third errand needs it. A place opts in, so the other regions stay as they are. The figures need measuring again once it exists.
+**New: the thief shows itself.** Today a taken fish is simply gone. Here a shadow comes up behind it and you have about six seconds. Bring the fish in and you keep it whole. Every thief comes about twice as often, and about half of them are beaten, so you'd lose no more fish than the table says. It turns bad luck into a race, and Trevor's third errand needs it. A place opts in, so the other regions stay as they are.
+
+**Measured, now that it exists** (decisions entry 196): no place comes out at half. At the outer edge a third are beaten, and at the wharf nearly all, because few fights there last six seconds. At twice the rate the wharf would lose almost nothing. The entry has the rate for each place, and `npm run thief-odds` measures any other.
 
 ## 5. The Boundary Rider
 

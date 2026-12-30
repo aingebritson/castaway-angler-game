@@ -9,7 +9,7 @@ import { range, weighted } from '../sim/rng';
 import { closedNow } from '../sim/closures';
 import { localTime } from '../sim/time';
 import { dailySeed } from '../sim/world';
-import { type Ctx, type GameEvent, addItem, bump, has, log, questMet, runningQuests, takeItem } from './actions';
+import { type Ctx, type GameEvent, addItem, bump, has, log, questMet, runningQuests, seenNeed, startLimit, sunAt, takeItem } from './actions';
 import { checkListGoals } from './legends';
 import { checkDonateGoals } from './museum';
 import type { GameState, KeptFish, OrderSave } from './state';
@@ -209,15 +209,31 @@ export function goalCount(q: Quest): number {
   if (g.type === 'slam') return g.speciesIds.length;
   if (g.type === 'catch' && g.eachBait) return g.eachBait.length;
   if (g.type === 'deliverFish' && g.kg) return 1;
+  if (g.type === 'catch' && g.limit) return g.limit;
+  if ((g.type === 'catch' || g.type === 'catchAny') && g.apart) return 2;
+  if (g.type === 'seen') return seenNeed(g);
+  if (g.type === 'visit') return g.stay ?? 1;
   return 'count' in g ? g.count : 'qty' in g ? g.qty : 1;
 }
 
-function deliverable(s: GameState, q: Quest): KeptFish[] {
-  return q.goal.type === 'deliverFish' ? fishFor(s, q.goal) : [];
+/** How far along an errand is, for "2 of 3": what was kept yesterday is no part of today's limit, and one over it is none at all. */
+export function goalProgress(s: GameState, ctx: Ctx, q: Quest): number {
+  const save = s.quests[q.id];
+  if (!save) return 0;
+  const n = goalCount(q);
+  if (q.goal.type === 'catch' && q.goal.limit && save.state === 'active') {
+    const today = sunAt(ctx, q.goal.locationId ?? ctx.content.people[q.personId].locationId).local.dayKey;
+    return save.day !== today || save.progress > n ? 0 : save.progress;
+  }
+  return Math.min(save.progress, n);
 }
 
-/** Can this errand be handed in right now? */
-export function questReady(s: GameState, q: Quest): boolean {
+function deliverable(s: GameState, q: Quest, ctx?: Ctx): KeptFish[] {
+  return q.goal.type === 'deliverFish' ? fishFor(s, q.goal, ctx) : [];
+}
+
+/** Can this errand be handed in right now? What a fish is worth goes by the clock, so one that asks for a cheap fish needs the context. */
+export function questReady(s: GameState, q: Quest, ctx?: Ctx): boolean {
   const save = s.quests[q.id];
   if (!save || save.state === 'done') return false;
   const g = q.goal;
@@ -228,7 +244,7 @@ export function questReady(s: GameState, q: Quest): boolean {
   if (g.type === 'deliver') return (s.inventory[g.item] ?? 0) >= g.qty;
   if (g.type === 'pay') return s.coins >= g.coins;
   // A fish for someone else is handed over at their door; the errand is ready once it has been.
-  if (g.type === 'deliverFish') return !g.to && enoughFish(g, deliverable(s, q));
+  if (g.type === 'deliverFish') return !g.to && enoughFish(g, deliverable(s, q, ctx));
   return false;
 }
 
@@ -240,6 +256,7 @@ export function acceptQuest(s: GameState, ctx: Ctx, questId: string): GameEvent[
   // Goals met by what is already so: the museum's shelves, a topic already asked.
   checkDonateGoals(s, ctx);
   checkListGoals(s, ctx);
+  startLimit(s, ctx, q.id);
   const g = q.goal;
   if (g.type === 'heard' && s.people[g.personId]?.heard.includes(`topic:${g.topic}`)) questMet(s, ctx, q.id);
   if (g.type === 'legend' && (s.legends?.[g.id]?.landed ?? 0) > 0) questMet(s, ctx, q.id);
@@ -248,12 +265,12 @@ export function acceptQuest(s: GameState, ctx: Ctx, questId: string): GameEvent[
 
 export function turnIn(s: GameState, ctx: Ctx, questId: string): GameEvent[] {
   const q = ctx.content.quests[questId];
-  if (!q || !questReady(s, q)) return [];
+  if (!q || !questReady(s, q, ctx)) return [];
   const g = q.goal;
   if (g.type === 'deliver' || g.type === 'craft') takeItem(s, g.item, g.qty);
   if (g.type === 'pay') s.coins -= g.coins;
-  if (g.type === 'deliverFish' && !g.to) {
-    const give = new Set(deliverable(s, q).map((f) => f.uid));
+  if (g.type === 'deliverFish' && !g.to && !g.giveBack) {
+    const give = new Set(deliverable(s, q, ctx).map((f) => f.uid));
     s.creel = s.creel.filter((f) => !give.has(f.uid));
     s.larder = s.larder.filter((f) => !give.has(f.uid));
   }

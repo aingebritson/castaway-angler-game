@@ -17,7 +17,7 @@ import { TOP_DOWN, drawRoller, drawShape, drawSwimmerHead } from '../silhouettes
 import { assetImage } from '../../platform/assets';
 import type { Zone } from '../../content/schema';
 import { fitX } from '../fit';
-import { type FinderLine, type G, type Swimmer, Y_NEAR } from './types';
+import { type FinderLine, type G, type ShownSign, type Swimmer, Y_NEAR } from './types';
 import type { Fishing } from './scene';
 import * as events from './events';
 import * as swim from './swimmers';
@@ -132,10 +132,11 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
       g.beginPath();
       g.ellipse(sg.x * W, y * H, lenN * W * 0.32 * (0.6 + k), lenN * W * 0.1 * (0.6 + k), 0, 0, 7);
       g.fill();
-    }
+    } else if (sg.sign.kind === 'scatter') drawScatter(scene, g, sg, ink);
   }
   // a legend come up behind the lure: a long shape trailing it in, nose to the hook
-  if (scene.follow && scene.phase === 'retrieve') {
+  if (scene.follow && scene.phase === 'retrieve' && events.stopLine(scene) != null) drawStopped(scene, g, ink, L);
+  else if (scene.follow && scene.phase === 'retrieve') {
     const f = scene.follow;
     const p = scene.lurePos();
     const sp = content.species[f.leg.speciesId];
@@ -150,6 +151,19 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
     g.globalAlpha = a;
     drawShape(g, sp.silhouette, { fill: `${ink}1)`, flat: true });
     g.restore();
+  }
+  // one that gives warning, coming up behind the fish: closer and plainer as its time runs out, and gone wide once the fish is in
+  if (scene.chase && !scene.hole && (scene.phase === 'fight' || scene.phase === 'landing')) {
+    const { taker, t, dir, off } = scene.chase;
+    const sp = content.species[taker.speciesId];
+    const k = clamp(t / taker.warnS!, 0, 1);
+    const wide = clamp(off / 0.6, 0, 1);
+    const p = scene.floatPos;
+    const at = { x: p.x + dir * (lerp(0.2, 0.035, k) + 0.25 * wide), y: Math.max(scene.yFar + 0.012, p.y - lerp(0.1, 0.014, k)) };
+    const lenN = clamp(sp.lengthCm.common * 0.003 * scene.scaleAt(at.y), 0.08, 0.6);
+    const heading = wide ? (dir > 0 ? 0 : Math.PI) : Math.atan2((p.y - at.y) * H, (p.x - at.x) * W);
+    const alpha = Math.min(1, t / 0.5) * lerp(0.36, 0.66, k) * (1 - wide) * (1 - 0.3 * L.night);
+    drawFish(sp.silhouette, at.x, at.y, lenN, heading, alpha, scene.t * 3, TOP_DOWN.has(sp.silhouette));
   }
   // the predator that just took the fish: a lunge through the swirl, and gone
   if (scene.taken) {
@@ -176,6 +190,46 @@ export function drawWater(scene: Fishing, g: G, L: Light): void {
     g.stroke();
   }
   if (hole) g.restore();
+}
+
+/** Small fish fleeing in every direction from something under them, slowing as they go. */
+function drawScatter(scene: Fishing, g: G, sg: ShownSign, ink: string): void {
+  const { W, H } = scene;
+  const k = sg.age / sg.life;
+  const y = scene.yOf(sg.d);
+  const far = events.scatterR(scene, sg.d) * W;
+  const size = Math.max(2.5, W * 0.02 * scene.scaleAt(y));
+  g.fillStyle = `${ink}${0.62 * (k < 0.08 ? k / 0.08 : k > 0.55 ? (1 - k) / 0.45 : 1)})`;
+  for (let i = 0; i < 26; i++) {
+    // Each its own way and its own speed, the same from frame to frame.
+    const a = i * 2.39996 + sg.x * 9;
+    const r = far * (0.12 + (0.55 + 0.6 * ((i * 7) % 11) / 10) * (1 - (1 - k) ** 2.2));
+    g.beginPath();
+    g.ellipse(sg.x * W + Math.cos(a) * r, y * H + Math.sin(a) * r * 0.34, size, size * 0.3, Math.atan2(Math.sin(a) * 0.34, Math.cos(a)), 0, 7);
+    g.fill();
+  }
+}
+
+/** A follow that ends at the line nobody may fish past: he comes at the lure from beyond it, stops dead there, and sinks away. */
+function drawStopped(scene: Fishing, g: G, ink: string, L: Light): void {
+  const { W, H } = scene;
+  const f = scene.follow!;
+  const sp = scene.host.store.content.species[f.leg.speciesId];
+  const at = events.stopLine(scene)!;
+  const rush = clamp(f.t / 0.7, 0, 1);
+  const sink = clamp((f.t - 2.4) / 0.8, 0, 1);
+  // His nose is what stops at the line, so his body lies past it.
+  const y = lerp(scene.yOf(Math.min(0.99, at + 0.3)), scene.yOf(at), 1 - (1 - rush) ** 2) - 0.004 * sink;
+  const len = clamp(f.leg.lengthCm * 0.003 * scene.scaleAt(y), 0.08, 0.6) * W * (1 - 0.12 * sink);
+  g.save();
+  g.translate(f.x * W, y * H);
+  g.scale(1, 0.45);
+  g.rotate(-Math.PI / 2 + f.dir * 0.2);
+  g.scale(len, len * 0.8);
+  g.translate(0.5, 0);
+  g.globalAlpha = Math.min(1, f.t / 0.25) * (1 - sink) * 0.5 * (1 - 0.3 * L.night);
+  drawShape(g, sp.silhouette, { fill: `${ink}1)`, flat: true });
+  g.restore();
 }
 
 /** Line, float, rod and gauges. Drawn over everything. */

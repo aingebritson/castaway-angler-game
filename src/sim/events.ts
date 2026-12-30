@@ -89,6 +89,12 @@ export function takersFor(loc: Location, zoneId: string, phase: Phase, lengthCm:
     && lengthCm >= t.preyCm[0] && lengthCm <= t.preyCm[1] && t.speciesId !== onLine);
 }
 
+/**
+ * The chance that one of them has a fish that is on the line for `secs`. One that gives warning has it only if it came
+ * with more than that much of the fight still to go (decisions entry 196).
+ */
+export const takenChance = (takers: Taker[], secs: number): number => 1 - takers.reduce((q, t) => q * Math.pow(1 - t.perS, Math.max(0, secs - (t.warnS ?? 0))), 1);
+
 /** Does one of them take the fish in this slice of the fight? Returns the taker, or null. */
 export function rollTaker(takers: Taker[], dt: number, rng: Rng): Taker | null {
   for (const t of takers) if (rng.next() < t.perS * dt) return t;

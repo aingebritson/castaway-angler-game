@@ -17,7 +17,8 @@
     "art:ingest": "tsx scripts/art-ingest.ts",
     "pace": "tsx scripts/pace.ts",
     "golden": "tsx scripts/fishing-golden.ts",
-    "legend-odds": "tsx scripts/legend-odds.ts"
+    "legend-odds": "tsx scripts/legend-odds.ts",
+    "thief-odds": "tsx scripts/thief-odds.ts"
   },
   "dependencies": {
     "preact": "^11.2.0",

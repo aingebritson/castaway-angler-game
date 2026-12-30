@@ -7,9 +7,11 @@ import { displayTz, formatDate } from '../sim/time';
 import { has, sunAt } from '../state/actions';
 import { legendsLanded } from '../state/legends';
 import { KIT, badges, donatable, donate, exhibitsOnShow, trophyWall, wings } from '../state/museum';
-import { acceptQuest, buy, currentQuest, curedWord, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable } from '../state/port';
+import { acceptQuest, buy, currentQuest, curedWord, stockLocked, ensureOrders, fillOrder, fishPrice, goalCount, goalProgress, orderMatch, questReady, sellAllFish, sellFish, sellItem, sellable } from '../state/port';
+import { tell, tellNow } from '../state/questions';
 import { ask, hasNews, hearOffer, heardBeats, heardLabel, lineNow, newsFor, opening, parting, reportBack, topicsNow, whatsNew, whoIsAt } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait, Sheet, Tab, freshLabel } from './bits';
+import { Blackboard, BoardButton, OpenBoard } from './blackboard';
 import { useGame, useGameState, useTick } from './hooks';
 
 export type PortPanel = { kind: 'npc' | 'shop' | 'board' | 'market' | 'museum' | 'count'; ref: string };
@@ -54,11 +56,14 @@ function PersonBlock({ personId }: { personId: string }) {
         </div>
       );
     } else if (save) {
-      const ready = questReady(s, quest);
+      const ready = questReady(s, quest, ctx);
+      // An errand that is a question: the answer is given here, whenever the player is ready with one.
+      const telling = tellNow(s, ctx, personId);
       box = (
         <div class="detail">
           <b>{quest.title}</b>
-          <div class="muted">{quest.progressText}{n > 1 && save.state === 'active' ? `: ${Math.min(save.progress, n)} of ${n}` : ''}</div>
+          <div class="muted">{quest.progressText}{n > 1 && save.state === 'active' ? `: ${goalProgress(s, ctx, quest)} of ${n}` : ''}</div>
+          {telling && <button class="btn small lit" style={{ marginTop: '8px' }} onClick={() => store.run(tell, personId)}>{telling.label}</button>}
           {/* Handing in plays the closing scene; the next errand waits to be asked for. */}
           {ready && <button class="btn small gold lit" style={{ marginTop: '8px' }} onClick={() => store.run(reportBack, personId)}>Report back</button>}
         </div>
@@ -80,6 +85,7 @@ function PersonBlock({ personId }: { personId: string }) {
         <div class="talk-row">
           {news.offer && <button class="btn small lit" onClick={() => store.run(hearOffer, personId)}>Anything I can do?</button>}
           <button class={`btn small ${news.remark ? 'lit' : 'alt'}`} disabled={!news.remark} onClick={() => store.run(whatsNew, personId)}>What’s new?</button>
+          <BoardButton personId={personId} />
         </div>
       )}
       {box}
@@ -396,6 +402,17 @@ export function PortPanels({ panel, onClose }: { panel: PortPanel; onClose(): vo
     store.run(opening, who);
     return () => store.act(parting, who, openedAt);
   }, []);
+  const [chalk, setChalk] = useState<string | null>(null);
+  return (
+    <OpenBoard.Provider value={setChalk}>
+      <PanelFor panel={panel} onClose={onClose} />
+      {chalk && <Blackboard regionId={chalk} onClose={() => setChalk(null)} />}
+    </OpenBoard.Provider>
+  );
+}
+
+function PanelFor({ panel, onClose }: { panel: PortPanel; onClose(): void }) {
+  const { store } = useGame();
   if (panel.kind === 'museum') return <Museum personId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'market') return <Market personId={panel.ref} onClose={onClose} />;
   if (panel.kind === 'shop') return <Shop shopId={panel.ref} onClose={onClose} />;

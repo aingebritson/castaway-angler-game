@@ -11,8 +11,9 @@
 import type { Content } from '../content/assemble';
 import { LEGEND_STAGES, type LegendStage, type Legendary } from '../content/schema';
 import { type FishBite, formatLength, legendChance, legendDimensionHolds, legendaryBite } from '../sim/catch';
+import { outOfSize, sizeLimits } from '../sim/limits';
 import { chance } from '../sim/rng';
-import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, questMet, runningQuests, takenFish, withRng } from './actions';
+import { type Ctx, type GameEvent, type Reveal, catchCtx, countEvent, entry, grantClue, log, onSeenQuests, questMet, runningQuests, takenFish, withRng } from './actions';
 import type { GameState, LegendSave } from './state';
 import { sayable, whenHolds } from './conditions';
 
@@ -175,6 +176,7 @@ export function witnessSign(s: GameState, ctx: Ctx, legendId: string, signId: st
   const first = !r.signs[signId];
   r.signs[signId] = (r.signs[signId] ?? 0) + 1;
   countEvent(s, `sign:${legendId}`);
+  onSeenQuests(s, ctx, { legend: legendId, zoneId: sign.zone, fishing: sign.kind === 'takes' || sign.kind === 'follow' });
   const lines = first ? sign.first.map((t) => t.replace(/\{(\w+)\}/g, (m, k: string) => fill[k] ?? m)) : [];
   const clueId = `${legendId}:${sign.teaches}`;
   if (sign.teaches && legendReached(s, ctx.content, legendId, 'heard') && !s.clues.includes(clueId) && leg.clues.some((c) => c.dimension === sign.teaches)) {
@@ -250,8 +252,7 @@ export function legendLost(s: GameState, ctx: Ctx, legendId: string): GameEvent[
 export function legendKeepable(content: Content, id: string): boolean {
   const leg = content.legendaries[id];
   if (!leg || content.species[leg.speciesId]?.conservation.releaseOnly) return false;
-  const limit = (content.occByLocation[leg.spawn.locationId] ?? []).find((o) => o.speciesId === leg.speciesId && o.zones.includes(leg.spawn.zone) && o.keepMaxCm != null)?.keepMaxCm;
-  return limit == null || leg.lengthCm <= limit;
+  return !outOfSize(sizeLimits(content, leg.spawn.locationId, leg.speciesId, leg.spawn.zone), leg.lengthCm);
 }
 
 /** Kept: his story ends here, on the wall and in the museum. */

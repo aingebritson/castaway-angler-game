@@ -5,8 +5,9 @@
 import type { Content } from '../content/assemble';
 import type { Rarity } from '../content/schema';
 import { type CatchCtx, type Rig, RETRIEVE_END, RETRIEVE_PER_S, castRange, spoolOf, drawCruiser, fishValue, planWait, resolveBite, rigPower, sightReaction, strikeRate } from './catch';
-import { eventRate, eventsFor, takersFor, type World } from './events';
+import { eventRate, eventsFor, takenChance, takersFor, type World } from './events';
 import { simulateFight } from './fight';
+import { outOfSize } from './limits';
 import { makeRng, weighted } from './rng';
 import { moonIndex, sunInfo } from './time';
 import { castBands, waterLevel, zonesAt, tideAt } from './water';
@@ -172,6 +173,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
     const byRarity: Record<Rarity, RarityRow> = { common: { fights: 0, seconds: 0, landed: 0 }, uncommon: { fights: 0, seconds: 0, landed: 0 }, rare: { fights: 0, seconds: 0, landed: 0 }, epic: { fights: 0, seconds: 0, landed: 0 } };
     let fightLanded = 0;
     let taken = 0;
+    const legal = Object.fromEntries((content.regions[loc.regionId]?.sizes ?? []).map((l) => [l.speciesId, l]));
     let cut = 0;
     const rows = new Map<string, SpeciesRow & { sumCm: number; sumFight: number; fights: number }>();
     const rep: ZoneReport = {
@@ -269,7 +271,7 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       // A predator hunting here may take the fish before it is in.
       if (won) {
         const takers = takersFor(loc, zone.id, sun.phase, bite.lengthCm, sp.id, world);
-        const p = 1 - takers.reduce((q, t) => q * Math.pow(1 - t.perS, secs), 1);
+        const p = takenChance(takers, secs);
         if (takers.length && rng.next() < p) {
           won = false;
           taken++;
@@ -279,7 +281,8 @@ export function runSim(content: Content, opts: SimOptions): SimReport {
       if (won) {
         row.landed++;
         landed++;
-        if (!sp.conservation.releaseOnly) coins += fishValue(sp, bite.grade, b);
+        // One outside the region's legal sizes goes back unpaid. (One over a place's own limit has always been counted here, and is left so.)
+        if (!sp.conservation.releaseOnly && !(legal[sp.id] && outOfSize(legal[sp.id], bite.lengthCm))) coins += fishValue(sp, bite.grade, b);
       } else row.lost++;
     }
     const totalS = waitTotal + fightTotal + rep.casts * OVERHEAD_S;

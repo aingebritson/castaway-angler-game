@@ -264,9 +264,11 @@ The tuned figures are in `research/great-barrier-reef/fishing-numbers.json`, for
 
 **No errand may ask for a barramundi alone.** Its closed season is three months, and the validator allows a closure to add at most 31 days to a wait. None does. Reg is a named fish, and Fay's errand only looks at her.
 
-**Still to build:** section 11 of the fishing design lists it. The larger parts are the blackboard, the castaway's own list, a question inside a talk, and the pools, which wait until Andy has played them.
+**Built (entry 196):** the rest of section 11 of the fishing design, but for the pools. A question inside a talk, the blackboard, the castaway's own list, legal sizes, the thief's warning, the new kinds of errand, the moon as a best, and the three drawings. One figure needs choosing in step 8: six seconds of warning suits the outer edge, and is too long at the wharf. The entry has a table.
 
-**One small fix that can go any time:** the raft man's list says "More lines below, in pencil, too faint to read" even when all four lines are done. The reef's story explains it. Until then it promises lines that will never come.
+**Still to build:** the pools, which wait until Andy has played them.
+
+**The faint lines:** the raft man's list says "More lines below, in pencil, too faint to read" even when all four lines are done. The reef's story explains it, and content can now say when it stops (`faintUntil` in `lists.json`). Until then it promises lines that will never come.
 
 **The art is the biggest ask of you.** Alaska took seven scenes and a map. The flat and the creek each need a low and a high painting, and the wharf may too, so expect eight or nine scenes and a map, plus the animals and portraits. Tide pooling would add about 20 small ones.
 

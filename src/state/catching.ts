@@ -8,6 +8,7 @@ import { type Bite, type Boost, type CatchCtx, type FishBite, type Rig, type Wai
 import { coverName } from '../sim/fight';
 import { chance } from '../sim/rng';
 import { closedHere } from '../sim/closures';
+import { outOfSize, sizeLimits } from '../sim/limits';
 import { moonIndex, sayDay } from '../sim/time';
 import { tideAt } from '../sim/water';
 import { noteObs } from './known';
@@ -15,7 +16,8 @@ import { drawLegend, legendLanded, legendLost } from './legends';
 import type { GameState, KeptFish } from './state';
 import { type Ctx, type GameEvent, type Reveal, addItem, autoEquip, countEvent, describeRig, entry, has, isDark, log, rigOf, sunAt, takeItem, tidyRig, toast, withRng } from './core';
 import { gain } from './camp';
-import { gradeAtLeast, onCatchQuests, onJunkQuests, onKeepQuests, onLoseQuests, onReleaseQuests, onScanQuests, onSightQuests, onTakenQuests } from './errands';
+import { smallestOnBoard } from './boards';
+import { gradeAtLeast, onCastQuests, onCatchQuests, onEscapedQuests, onJunkQuests, onKeepQuests, onLoseQuests, onReleaseQuests, onScanQuests, onSeenQuests, onSightQuests, onTakenQuests } from './errands';
 
 // ---------- fishing ----------
 
@@ -49,6 +51,7 @@ export function beginCast(s: GameState, ctx: Ctx, zoneId: string, power = 0.5, b
   s.stats.castsSinceBottle++;
   s.zonesSeen[`${s.locationId}/${zoneId}`] = true;
   if (c.finder) onScanQuests(s, ctx, zoneId);
+  onCastQuests(s, ctx);
   const plan = withRng(s, (rng) => planWait(c, rng));
   // A page is waiting: this cast brings it in, without keeping anyone waiting.
   if (s.stage) return { ...plan, active: true, waitS: Math.min(plan.waitS, 3), nibbles: 0 };
@@ -146,21 +149,21 @@ export function recordCatch(s: GameState, ctx: Ctx, bite: FishBite, zoneId: stri
     // "catch:<region>": fish caught in each region, for people who count them.
     countEvent(s, `catch:${loc.regionId}`);
   }
-  const size = sp.lengthWeight ? `, ${formatLength(bite.lengthCm)}` : '';
+  const long = sp.lengthWeight ? `, ${formatLength(bite.lengthCm)}` : '';
   if (bite.legendaryId) {
     legendLanded(s, ctx, bite.legendaryId, bite);
   } else if (isNew) {
-    log(s, ctx, 'catch', `First ${sp.commonName.toLowerCase()}${size}, ${source === 'trap' ? 'from the trap' : source === 'hand' ? 'taken by hand' : source === 'net' ? 'in the net' : `at ${loc.name}`} at ${phase}.`, { speciesId: sp.id });
+    log(s, ctx, 'catch', `First ${sp.commonName.toLowerCase()}${long}, ${source === 'trap' ? 'from the trap' : source === 'hand' ? 'taken by hand' : source === 'net' ? 'in the net' : `at ${loc.name}`} at ${phase}.`, { speciesId: sp.id });
   } else if (isPB && (bite.grade === 'large' || bite.grade === 'trophy' || bite.grade === 'record')) {
     log(s, ctx, 'pb', `New best ${sp.commonName.toLowerCase()}: ${formatLength(bite.lengthCm)}${bite.grade !== 'large' ? `, a ${bite.grade}` : ''}.`, { speciesId: sp.id });
   }
   onCatchQuests(s, ctx, bite, phase, zoneId, source, bait);
-  // A size limit at this place: a Kenai rainbow over 41 cm goes back, though a lake's may be kept.
-  const limitCm = (ctx.content.occByLocation[s.locationId] ?? []).find((o) => o.speciesId === sp.id && o.keepMaxCm != null)?.keepMaxCm;
-  const overLimit = limitCm != null && bite.lengthCm > limitCm;
+  if (source === 'rod' && sp.kind === 'fish') smallestOnBoard(s, ctx, sp.id, bite.lengthCm);
+  // A size limit here: a Kenai rainbow over 41 cm goes back, though a lake's may be kept, and so does a fish under its legal size.
+  const size = outOfSize(sizeLimits(ctx.content, s.locationId, sp.id), bite.lengthCm);
   return {
     speciesId: sp.id, lengthCm: bite.lengthCm, weightG: bite.weightG, grade: bite.grade, isNew, isPB: isPB && !isNew,
-    releaseOnly: sp.conservation.releaseOnly || overLimit, ...(overLimit ? { limitCm } : {}), source, locationId: s.locationId, zoneId, phase,
+    releaseOnly: sp.conservation.releaseOnly || !!size, ...(!size ? {} : 'over' in size ? { limitCm: size.over } : { underCm: size.under }), source, locationId: s.locationId, zoneId, phase,
     ...(bite.inEvent ? { inEvent: true } : {}), ...(bait ? { bait } : {}), legendaryId: bite.legendaryId,
     bagged: sp.gathersAs, value: fishValue(sp, bite.grade, ctx.content.balance), prevBestCm,
   };
@@ -272,13 +275,29 @@ export function takenFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string
   }
   useBait(s, ctx);
   // Seen, in the place it hunts: the guide learns where, if not yet what it is like on the line.
-  if (!legend) events.push(...sighting(s, ctx, takerId, zoneId).filter((e) => e.type === 'sfx'));
+  if (!legend) events.push(...sighting(s, ctx, takerId, zoneId, true).filter((e) => e.type === 'sfx'));
   const who = legend ?? `A ${taker.commonName.toLowerCase()}`;
   const knife = has(s, 'stone-knife') || has(s, 'fillet-knife');
   log(s, ctx, 'away', `${who} took the ${sp.commonName.toLowerCase()} I was bringing in, in the ${zone?.name.toLowerCase() ?? 'water'}. I wound in the front half.${knife ? ' It made bait.' : ''}`, { speciesId: takerId });
   events.push(toast(`${who} took it. Half came back.`, legend ? '✨' : '🦈', 'warn'));
   if (knife) gain(s, ctx, 'cut-bait', 1, events);
   return events;
+}
+
+/** A predator that gives warning was coming up behind this fish, and it was landed first (`Taker.warnS`, decisions entry 196). */
+export function escapedFish(s: GameState, ctx: Ctx, bite: FishBite, zoneId: string, takerId: string): GameEvent[] {
+  const sp = ctx.content.species[bite.speciesId];
+  const taker = ctx.content.species[takerId];
+  if (!sp || !taker) return [];
+  const loc = ctx.content.locations[s.locationId];
+  countEvent(s, 'escaped');
+  countEvent(s, `escaped:${loc.regionId}`);
+  onEscapedQuests(s, ctx, takerId);
+  // It was in plain sight behind the fish.
+  const seen = sighting(s, ctx, takerId, zoneId, true).filter((e) => e.type === 'sfx');
+  const who = `A ${taker.commonName.toLowerCase()}`;
+  log(s, ctx, 'catch', `${who} came up behind the ${sp.commonName.toLowerCase()} I had on, and I got it in first.`, { speciesId: sp.id });
+  return [...seen, toast(`${who} was right behind it. Too slow.`, '🦈', 'good')];
 }
 
 /** A water event shows: every sighting counts for an errand that counts them. */
@@ -326,10 +345,14 @@ export function landJunk(s: GameState, ctx: Ctx, itemId: string): GameEvent[] {
   return events;
 }
 
-/** A silhouette the player has noticed, in the water it was swimming over. Sighting-only animals are fully recorded by seeing them. */
-export function sighting(s: GameState, ctx: Ctx, speciesId: string, zoneId?: string): GameEvent[] {
+/**
+ * A silhouette the player has noticed, in the water it was swimming over. Sighting-only animals are fully recorded by
+ * seeing them. `fishing`: it came to a fish on the line, so for an errand that wants no cast it was not only looked at.
+ */
+export function sighting(s: GameState, ctx: Ctx, speciesId: string, zoneId?: string, fishing = false): GameEvent[] {
   const sp = ctx.content.species[speciesId];
   if (!sp) return [];
+  onSeenQuests(s, ctx, { speciesId, zoneId, fishing });
   const e = entry(s, speciesId);
   // Where it was seen, so the guide shows it under this place and no other.
   e.cells[`${sp.kind === 'sighting' ? 'at' : 'seen'}:${s.locationId}`] = 'c';
@@ -406,7 +429,7 @@ export function keepFish(s: GameState, ctx: Ctx, r: Reveal): GameEvent[] {
   }
   s.creel.push(f);
   countEvent(s, 'kept');
-  onKeepQuests(s, ctx, f, r);
+  events.push(...onKeepQuests(s, ctx, f, r));
   return events;
 }
 
