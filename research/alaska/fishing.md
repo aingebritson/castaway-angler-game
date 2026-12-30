@@ -227,7 +227,7 @@ The voice sheets list 16 new goals or fields. Most fold into fields on the goals
 | Marlys 2, The count | `catch` sockeye at the River, `countOver` 20,000 (the run's count that local day) |
 | Marlys 3, The new rules | `catchAny` with `method: net` at Anchor Point's beach, in July (a seine hotspot shown while the errand runs). **The 2026 beach-seine rule is unverified** (dossier); if step 4 can't source it, the errand becomes mending her net for the opening that doesn't come, a `craft`. *Step 4, 7 December 2026: sourced, and it points to the fallback.* The rule exists (Board of Fisheries, 1 May 2026), but it opens only when the late-run king forecast passes 14,250; 2026's was 12,718, no permits were issued, and no seine fished. It is also an Upper Subdistrict fishery, not Anchor Point's. **Flag for Andy** (dossier question 16) |
 | Marlys 4, The Dollies | `catchAny` 3 Dolly Varden at the Anchor River mouth, `daysOpen` 7 (within a week of 16 July) |
-| Marlys 5, Off the trailer | `catchAny` 1 in the nearshore zone (only her skiff goes there) |
+| Marlys 5, Off the trailer | `catchAny` 1 in the nearshore zone (asked for once she has lent her skiff; since decisions entry 190 the player's own skiff reaches that water too) |
 | Marlys 6, Opening day | `catchAny` salmon in the nearshore zone, `when` a Monday or Thursday in July. Those were the east-side set-net's regular opening days: 7 a.m. to 7 p.m. Monday and Thursday (5 AAC 21.320, confirmed in step 4). It changes from "on the date" to "on an opening day", and from a sockeye to any salmon, because sockeye barely bite in salt water |
 | Augie 1, Find me the ledge | `scan` 3 zones of the Bay with the finder (new goal type) |
 | Augie 2, Settle a bet | `catch` halibut, `eachBait` [herring, octopus] |

@@ -152,12 +152,12 @@ export function freshLabel(content: Content, f: KeptFish, now: number, cooler: b
 export const GRADE_LABEL: Record<string, string> = { small: 'Small', average: 'Average', large: 'Large', trophy: 'Trophy', record: 'Record' };
 
 export const BAIT_LABEL: Record<string, string> = {
-  crustacean: 'Sand flea', crab: 'Crab', cutfish: 'Cut fish', fruit: 'Fruit', shrimp: 'Shrimp', squid: 'Squid', livefish: 'Live bait', worm: 'Worm',
+  crustacean: 'Sand flea', crab: 'Crab', cutfish: 'Cut fish', fruit: 'Fruit', shrimp: 'Shrimp', squid: 'Squid', livefish: 'Live bait', worm: 'Worm', shellfish: 'Shellfish',
   feather: 'Feather', spoon: 'Spoon', jig: 'Jig', popper: 'Popper', plug: 'Plug', prop: 'Prop bait', fly: 'Fly', trap: 'Trap', hand: 'By hand', net: 'Net',
 };
 
 /** How a fish was taken, to finish a sentence: "Caught on a plug." */
 export const BAIT_ON: Record<string, string> = {
-  crustacean: 'on sand fleas', crab: 'on crab', cutfish: 'on cut fish', fruit: 'on fruit', shrimp: 'on shrimp', squid: 'on squid', livefish: 'on live bait', worm: 'on worms',
+  crustacean: 'on sand fleas', crab: 'on crab', cutfish: 'on cut fish', fruit: 'on fruit', shrimp: 'on shrimp', squid: 'on squid', livefish: 'on live bait', worm: 'on worms', shellfish: 'on shellfish',
   feather: 'on a feather', spoon: 'on a spoon', jig: 'on a jig', popper: 'on a popper', plug: 'on a plug', prop: 'on a prop bait', fly: 'on a fly', trap: 'in a trap', hand: 'by hand', net: 'in a net',
 };

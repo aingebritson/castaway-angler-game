@@ -291,7 +291,7 @@ One currency, coins, starts when the player reaches the first port. Coins come f
 | Reel | Line capacity, drag smoothness | Long-running fish; width of the green band | 4, from the first port |
 | Line | Strength | Snap threshold | 6 |
 | Hook | Length window | Which sizes bite | Small to extra large |
-| Bait | Affinity tags: worm, crustacean, cut fish, live fish, squid, fruit or dough | Which species bite and how often | By region |
+| Bait | Affinity tags: worm, crustacean, shellfish, cut fish, live fish, squid, fruit or dough | Which species bite and how often | By region. Small animals picked by hand are bait in every region (`Species.gathersAs`): Alaska's cockles and mussels, for flounder, sole, kelp greenling and Irish lords |
 | Lure | Type, depth, speed band | Predators that ignore bait | Spoon, jig, popper, plug, fly |
 | Traps and nets | Capacity, soak time | Crabs, lobster, shrimp, bait fish | Woven trap, crab pot, cast net, dip net |
 | Boat | Range, seaworthiness | Spots and regions | Raft, skiff, sloop, trawler |
@@ -374,7 +374,7 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 
 **Rewards.** Information comes first. A rumour reveals one dimension of one undiscovered species: where, when, what bait or which method. Recipes, charts, gear and coins come second. Rumours may be vague. They are never false.
 
-**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). A wing may also show something handed over in an errand, beside its jars and with a line on what it is: the Cayes wing shows the schooner's bell once Castillo has it (`Region.exhibits`, decisions entry 139). An exhibit is not a specimen and does not count toward the wing. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
+**The museum** (decisions entry 94). Give one specimen per species in person, or preserve it anywhere with the curator's kit, which is reusable, and post it. A finished wing pays nothing on the spot. The curator's letter for it arrives in the next town, with the payment and a season clue for the region's legend, and the museum holds a party. A finished wing that gains kinds later (a new place in the region) opens again; finishing it again earns a word from the curator and pays nothing twice (decisions entry 127). A kind that later becomes bait is no longer asked for, but a jar of it already given stays and counts (entry 191). A wing may also show something handed over in an errand, beside its jars and with a line on what it is: the Cayes wing shows the schooner's bell once Castillo has it (`Region.exhibits`, decisions entry 139). An exhibit is not a specimen and does not count toward the wing. The trophy wall shows personal bests, kept legends and kept named fish. Aquarium tanks and the livewell are still to come.
 
 ## 10. Technical architecture
 
@@ -517,7 +517,7 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Shape | Lives in | What it is |
 | --- | --- | --- |
 | Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
-| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried, known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
+| Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried (one thing, or any one of several), known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
 | Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
 | Topic | `Person.topics` | Something to ask about, with an optional reward |
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
@@ -701,6 +701,7 @@ Exceptions, each deliberate:
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
 | No phrase of five words or more shared between people; no repeats, early names (a legend not yet named, a far region's people, and in any line, its own town's people not yet met), long beats or errands outside 60 to 200 words | Writing lint | Error |
+| No short sentence that two people say, or nearly, on the same cue (a bubble, a daily line, an idle line). The rest that people share are listed | Writing lint | Error; the list is for the writing review |
 | Aphorisms, words per person, sentence rhythm | Writing lint | Warning, for the writing review |
 | Fight lengths by rarity, arrival variety, events and takers per hour | Sim tests, `tests/fishing.test.ts` | Error |
 | A lure's seconds and strikes an hour in each zone, cast to its far edge | `npm run sim` | For the balance review |

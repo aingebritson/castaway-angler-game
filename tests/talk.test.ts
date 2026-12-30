@@ -436,6 +436,9 @@ describe('the shared condition language', () => {
     land(s, GRUNT, 24);
     expect(holds({ type: 'carrying', species: GRUNT }, s, ctx)).toBe(true);
     expect(holds({ type: 'carrying', item: 'raft' }, s, ctx)).toBe(true);
+    // Any one of a list will do.
+    expect(holds({ type: 'carrying', items: ['skiff', 'raft'] }, s, ctx)).toBe(true);
+    expect(holds({ type: 'carrying', items: ['skiff', 'sloop'] }, s, ctx)).toBe(false);
     expect(holds({ type: 'visited', location: 'town-pier' }, s, ctx)).toBe(true);
     expect(holds({ type: 'visited', region: 'rio-negro' }, s, ctx)).toBe(false);
     s.clues.push('ironjaw:bait');

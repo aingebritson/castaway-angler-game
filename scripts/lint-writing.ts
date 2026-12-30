@@ -1,7 +1,7 @@
 /**
  * npm run lint:writing: the writing lint's full report (docs/WRITING.md).
- * Strict since package 10 (WRITING_STRICT): any finding but a likely saying
- * fails it.
+ * Strict since package 10 (WRITING_STRICT): any finding fails it but a likely
+ * saying and a short sentence people share on different cues.
  */
 import { loadContentNode } from '../src/content/loadNode';
 import { CASTAWAY, EARLIER, WRITING_STRICT, lintWriting, strictErrors, writingSummary } from './lib/writing';
@@ -23,6 +23,8 @@ const section = (title: string, rows: string[]) => {
   for (const x of rows) console.log(`  ${x}`);
 };
 section(`Phrases shared between speakers${strict ? ': errors' : ''}`, r.shared.map((x) => `"${x.phrase}": ${who(x.a.speaker)} (${x.a.where}) and ${who(x.b.speaker)} (${x.b.where})`));
+section(`Short sentences two people share on one cue${strict ? ': errors' : ''}`, r.clashes.map((x) => `${x.cue}: ${who(x.a.speaker)} "${x.a.sentence}" (${x.a.where}) and ${who(x.b.speaker)} "${x.b.sentence}" (${x.b.where})`));
+section('Short sentences people share, for a person to judge', r.echoes.map((g) => g.map((x) => `${who(x.speaker)} "${x.sentence}" (${x.where})`).join('; ')));
 section('Phrases one speaker repeats', r.repeats.map((x) => `"${x.phrase}": ${who(x.a.speaker)}, ${x.a.where} and ${x.b.where}`));
 section('Likely sayings, for a person to judge', r.sayings.map((x) => `${who(x.speaker)} (${x.where}): ${short(x.sentence)}`));
 section('Names the player may not know yet when the line shows', r.leaks.map((x) => `${x.name} (${x.kind}), said by ${who(x.speaker)} in ${x.where}: ${short(x.text)}`));

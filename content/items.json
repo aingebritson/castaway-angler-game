@@ -1088,6 +1088,20 @@
     "value": 1
   },
   {
+    "id": "shellfish",
+    "name": "Shellfish",
+    "kind": "bait",
+    "glyph": "🦪",
+    "desc": "Cockles and mussels, opened for the hook. Starry flounder, rock sole, kelp greenling and Irish lords would rather have them than herring; salmon won't look.",
+    "visualNotes": "Two cockles and three mussels, opened: the cockles heart-shaped, buff and grey-brown with strong ribs fanning from the hinge, the mussels smooth, wedge-shaped and blue-black, with the pale orange meat showing in the half shells.",
+    "bait": {
+      "tags": [
+        "shellfish"
+      ],
+      "sizeShift": 0.2
+    }
+  },
+  {
     "id": "octopus-bait",
     "name": "Octopus",
     "kind": "bait",
@@ -1188,7 +1202,7 @@
     "name": "Skiff",
     "kind": "boat",
     "glyph": "🚤",
-    "desc": "An eighteen-foot aluminium skiff with an outboard that starts on the third pull. The bay, the bluffs and the ledge.",
+    "desc": "An eighteen-foot aluminium skiff with an outboard that starts on the third pull. The bay, the ledge, and the water past the surf at Anchor Point.",
     "visualNotes": "An 18-foot welded aluminium skiff, dented and dull grey, with a small console, a 50 hp outboard and two rod holders.",
     "boat": {
       "tier": 1,

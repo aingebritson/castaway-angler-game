@@ -1076,7 +1076,7 @@
     "name": "Anchor Point",
     "kind": "spot",
     "habitat": "River mouth, open beach and the nearshore water off it",
-    "blurb": "The most westerly road in North America ends on a beach where tractors launch boats into the surf. The Anchor River comes out across the gravel, and in the game the nearshore water off the beach stands in for Marlys's family site up the coast.",
+    "blurb": "The most westerly road in North America ends on a beach where tractors launch boats into the surf. The Anchor River comes out across the gravel, and past the surf is the whole width of Cook Inlet.",
     "regionId": "alaska",
     "lat": 59.776,
     "lon": -151.866,
@@ -1125,11 +1125,14 @@
         "minCastRange": 0.5,
         "junkRate": 0.02,
         "junkTable": "alaska-junk",
-        "blurb": "The water off the beach, a skiff's length out. Marlys's water, in the game.",
+        "blurb": "Past the breakers, farther out than a cast from the sand. Halibut on the bottom, and salmon when they run.",
         "unlock": [
           {
             "type": "carrying",
-            "item": "marlys-skiff",
+            "items": [
+              "bay-skiff",
+              "marlys-skiff"
+            ],
             "why": "I'd need a skiff here to reach the nearshore water."
           }
         ],

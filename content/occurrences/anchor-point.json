@@ -202,6 +202,7 @@
       "herring": 1.1,
       "squid": 1.0,
       "crustacean": 1.2,
+      "shellfish": 1.2,
       "jig": 0.7
     },
     "confidence": "low",
@@ -251,6 +252,7 @@
       "herring": 1.1,
       "squid": 1.0,
       "crustacean": 1.2,
+      "shellfish": 1.6,
       "jig": 0.7
     },
     "confidence": "medium",
@@ -406,6 +408,7 @@
       "squid": 1.2,
       "cutfish": 1.1,
       "livefish": 1.2,
+      "shellfish": 0.5,
       "jig": 0.9,
       "sinker": 1.4
     },

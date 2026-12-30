@@ -109,8 +109,10 @@ describe('conditions', () => {
     const locs = files['locations/belize-cayes.json'] as { id: string; unlock: unknown[]; scene: { hotspots: { when?: unknown }[] } }[];
     const pier = locs.find((l) => l.id === 'town-pier')!;
     pier.scene.hotspots[0].when = [[{ type: 'not', cond: { type: 'know', lesson: 'no-such-lesson' } }]];
-    pier.unlock = [{ type: 'carrying', item: 'no-such-item' }];
+    pier.unlock = [{ type: 'carrying', item: 'no-such-item' }, { type: 'carrying', items: ['skiff', 'no-such-boat'] }, { type: 'carrying', item: 'skiff', items: ['skiff', 'raft'] }];
     const { issues } = assembleContent(files);
+    expect(issues.errors.some((e) => e.includes('location town-pier unlock') && e.includes('no-such-boat'))).toBe(true);
+    expect(issues.errors.filter((e) => e.includes('needs a species, an item or a list of items'))).toHaveLength(1);
     expect(issues.errors.some((e) => e.includes('hotspot town-pier') && e.includes('no-such-lesson'))).toBe(true);
     expect(issues.errors.some((e) => e.includes('location town-pier unlock') && e.includes('no-such-item'))).toBe(true);
   });

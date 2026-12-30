@@ -127,8 +127,8 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
     if (c.type === 'clue' && !legendaries[c.id] && !isClue(c.id)) err(`${where}: unknown clue "${c.id}"`);
     if (c.type === 'carrying') {
       needSpecies(c.species, where);
-      needItem(c.item, where);
-      if (!c.species === !c.item) err(`${where}: "carrying" needs a species or an item`);
+      for (const i of [c.item, ...(c.items ?? [])]) needItem(i, where);
+      if ([c.species, c.item, c.items].filter(Boolean).length !== 1) err(`${where}: "carrying" needs a species, an item or a list of items`);
     }
     if (c.type === 'letter' && !letterIds.has(c.id)) err(`${where}: unknown letter "${c.id}"`);
     if (c.type === 'recipe' && !recipes[c.recipe]) err(`${where}: unknown recipe "${c.recipe}"`);

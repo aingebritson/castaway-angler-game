@@ -47,7 +47,7 @@ The log runs in the order decisions were made and is never renumbered. For how t
 
 When an entry replaces an earlier one, mark the earlier one "(Superseded by N.)" and add it here; when it changes one in part, add a row.
 
-**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, from 149. New content fields are listed by entry at the end, under "Schema additions".
+**Sections:** process and technology, 1 to 6; design and content, 7 to 16; the first port, 17 to 23; the opening, 24 to 26; depth and collection, 27 to 34; research, 35 to 46; learning to fish and thoughts, 47 to 63; the Rio Negro, 64 to 82; the playtest notes, 83 to 90; the improvement spec, 91 to 106; Alaska, 107 to 123; health, 124 to 126; the sloop's offshore spot, 127; the first v1 playtest fixes, 128 to 135; the fly prototype, 136; making the promises pay, 137 to 139; the fly prototype's verdict, 140; the guide's place and the wreck's dot, 141; the Great Barrier Reef, 142; the tide trial, 143; the tide trial's verdict and the research's calls, 144; the tide pool round, 145; a legend's odds and the ribbon, 146; the pool animals, 147; the sound trial, 148; the first Alaska playtest fixes, 149 to 153 and 190 on. New content fields are listed by entry at the end, under "Schema additions".
 
 ## Process
 
@@ -1468,6 +1468,41 @@ The six notes from Andy's v1 replay that needed no design call from him.
     - **Not in this:** the hole is in the painting before the player has an auger. That needs a painting without it.
     - Golden is identical for all six scenes. No save change. Tests: `through-ice.test.ts`.
 
+*The numbers jump from 153 to 190. A branch still being worked on, `claude/lagoon-3d`, holds 154 on, so entries made on `main` in the meantime start well clear of it.*
+
+190. **Either skiff opens Anchor Point's nearshore water** (Andy's playtest, 29 December 2026). Andy bought the skiff on the boat lot, and the water still said it needed one. It wanted Marlys's, which comes from her fourth errand, and that can only be done from 16 to 22 July.
+    - **A condition can name several items, any one of which will do** (`carrying.items`). An `unlock` is a list that must all hold, and it had no "either". Asking for the lot's skiff alone would have shut out someone who has only Marlys's: her first errand is a big halibut, and one can be caught off the Spit's beach with no boat. Asking for a boat of tier 1 would have let the drift boat in, which has no motor.
+    - **Marlys's errands are as they were.** Her fifth and sixth are still offered only once she has lent her skiff, and only a fish caught after she asks counts. With both skiffs aboard, the game does not ask which one is in the water.
+    - **What a skiff earns there.** By `npm run sim` at noon in six months of the year, with four Alaska rigs, the nearshore's best rig earned 47 to 74% of what the best did at the Bay (4,439 coins an hour against 8,670 in late December), which the same skiff opened already. No fish or number changed.
+    - **Two blurbs read like design notes** ("Marlys's water, in the game"). The zone's and the place's now describe the water. That Anchor Point stands in for her beach up the coast is recorded in entries 114 and 115. The lot's skiff says it reaches this water.
+    - **Not settled here:** Alaska closes king salmon north of Bluff Point, where Anchor Point is, from 1 May to 15 August (the region's dossier), and the game has kings in this water all year. That mattered less when the water opened in late July.
+    - No save change. Golden is identical. Tests: `closed-water.test.ts`, `painted-waters.test.ts`, `conditions.test.ts`, `talk.test.ts`.
+
+191. **Cockles and mussels are bait** (Andy's playtest, 29 December 2026). They sold for a coin or two each, so nobody picked them twice. Small animals picked by hand are bait in every other region (`gathersAs`), and now here too.
+    - **The state allows it.** Alaska lets species with no bag or annual limits be used as bait (the 2026 booklet's regional regulations; 5 AAC 75.026). Its law counts invertebrates as fish (AS 16.05.940), and cockles and mussels are "other shellfish", open all year with no limits. What no source says is whether the clamming closure on the inlet's east-side beaches reaches Mud Bay, where the cockles are dug (open since step 4, in the dossier).
+    - **One bait, "Shellfish", two from each pick.** Both animals are eaten by the same fish, so two baits would have been two icons and two rows for one choice. Its icon is an emoji until it is painted.
+    - **Who takes it, by what each is recorded eating.** Best of any bait for starry flounder (1.6), rock sole and red Irish lord (1.5) and kelp greenling (1.4). Better than anything Homer sells for the staghorn sculpin (1.2; shrimp is still 1.3). No better than herring for whitespotted greenling (1.0: FishBase lists no mollusks for it), Pacific cod (1.0: NOAA lists clams, a stomach study found hardly any), great sculpin (0.7: crabs and fish) and halibut (0.5: clams come after fish, octopus and crabs). Nothing for salmon, Dollies, rockfish, pollock, saffron cod or the rest, for which no source was found.
+    - **What it does,** by `npm run sim` at noon on 29 December and 10 July, herring first, then shellfish. It is a bait for choosing a fish, not for earning: free, but only Anchor Point's beach pays more on it.
+
+        | Water | Coins an hour, winter | Coins an hour, summer | Starry flounder an hour, winter | Starry flounder an hour, summer |
+        | --- | --- | --- | --- | --- |
+        | The Spit's beach | 2,035 → 1,133 | 3,069 → 1,763 | 32 → 54 | 53 → 112 |
+        | The harbour floats | 1,460 → 1,149 | 1,492 → 1,347 | 4 → 7 | 23 → 32 |
+        | Anchor Point's beach | 892 → 986 | 1,672 → 1,716 | 67 → 81 | 102 → 153 |
+
+    - **Nothing a player has is lost.** Cockles and mussels already in the basket or the larder stay and sell for what they did. The guide's count, its records and the total of fish caught stay. The museum no longer asks for either, but a jar already given stays on its shelf and in the wing's count. A wing that lacked only these two is finished on load, and the curator writes. So no migration was needed.
+    - **From now on** a pick goes in the bait bag, with a card only the first time, and does not count as a fish caught. The octopus under the floats is as it was.
+    - The two guide entries and the bait say which fish it is for. The warning about shellfish poison stands.
+    - Golden is identical. Tests: `shellfish.test.ts`.
+
+192. **Augie and Marlys have their own words, and the lint hears short echoes** (Andy's playtest, 29 December 2026). Augie said Raimundo's "Mind my coffee" and his "that's a fish!", and Marlys opened like Tobias.
+    - **As a fish comes aboard,** Augie has a superstition announced as a rule: "Head first over the rail, always. Tail first, and it blows for nine days." For a large one: "Get that on a scale before it shrinks. And write the time down; I'll want it exact for later." Raimundo and Tobias keep theirs.
+    - **On a big tide,** Marlys reads her tide book: "Minus tide in the book: Mud Bay goes bare to the cockles at the bottom of it. Take a shovel, and don't get stuck." The old opening said "New moon", and the line is drawn at the full moon too, so it was wrong half the time. ("Full moon tides", the line after it, has the same fault. Not changed.)
+    - **Why the lint missed them:** it looked for runs of five words. It now also compares whole sentences of three words or more, ending them at colons and semicolons, ignoring a "Now" or an "Ê", and allowing one word's difference from four words up. On the old lines it found these three and nothing else to fail.
+    - **What fails:** two people on the same cue, in lines heard over and over: companions' bubbles (`land` and `land:large` count as one cue), daily lines, idle lines and `ready`. A remark is said once, so five people may each say "Lost a big one?".
+    - **What is only listed:** the rest, 23 groups today, nearly all ordinary talk. The nearest to a real echo is Prado's "your fish, your choice" and Augie's "Your fish, your call".
+    - Tests: `writing.test.ts`.
+
 ## Schema additions (spec section 11)
 
 - `Species`: `tint` (placeholder colours), `gathersAs` (hand-caught bait creatures go into the bag as an item); `lengthCm.measure` gains `CL`, `ML`, `SH`.
@@ -1517,4 +1552,6 @@ The six notes from Andy's v1 replay that needed no design call from him.
 - Closed water (entry 149): `Zone.closed`, the castaway's lines while a place has no water to cast into and this zone is the next to open, with `{date}` for the day. `carrying.why` is now required on a zone's `unlock`. No save fields.
 - Waters in the painting (entry 152): `Zone.painted` (`near`, `far`, and optional `left` and `right`, in image coordinates), for every castable zone of a place whose waters have ground between them or can close beside one another. `Zone.closed` is also said over the zone's own water while aiming. No save fields.
 - A hole in the ice (entry 153): `Zone.hole` (`x`, `y`, `rx`, `ry`, in image coordinates), at most one zone to a place; `balance.hole` (`depth`, `dropS`). No save fields.
+- Either skiff (entry 190): `carrying.items`, a list of items any one of which will do, in place of `item`. No save fields.
+- Shellfish (entry 191): no new content fields. The bait tag `shellfish`. No save fields.
 - `Hotspot`, `GatherNode`, `Item`, `Recipe`, `Page`, `Rumour`, `JunkTable`, `RigPreset`, `Region`, `Person`, `Quest`, `Shop`: defined in `src/content/schema.ts`, which is the reference.

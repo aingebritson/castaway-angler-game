@@ -238,6 +238,16 @@
     "method": "bait"
   },
   {
+    "id": "alaska-shellfish",
+    "label": "Alaska shore: graphite rod, braid, spinning reel, steel hook, shellfish",
+    "rod": "graphite-rod",
+    "line": "braid-line",
+    "reel": "spinning-reel",
+    "hook": "steel-hook",
+    "bait": "shellfish",
+    "method": "bait"
+  },
+  {
     "id": "alaska-halibut",
     "label": "Halibut: offshore rod, braid, large hook, octopus, halibut weight",
     "rod": "offshore-rod",

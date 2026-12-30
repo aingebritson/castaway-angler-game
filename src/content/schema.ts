@@ -166,10 +166,10 @@ const BaseCond = z.discriminatedUnion('type', [
   /** The player was out of this person's region (or, with no person, the region they are in) at least this many days: the last trip, once back; so far, while still away. */
   z.object({ type: z.literal('away'), days: z.number().positive() }),
   /**
-   * In the basket or the larder now (a species), or in the bag (an item). In a place's `unlock`, `why` says in the
-   * castaway's words why it is needed, and puts the closed place on the map.
+   * In the basket or the larder now (a species), or in the bag (an item, or any one of `items`). In a place's
+   * `unlock`, `why` says in the castaway's words why it is needed, and puts the closed place on the map.
    */
-  z.object({ type: z.literal('carrying'), species: id.optional(), item: id.optional(), why: z.string().min(10).optional() }),
+  z.object({ type: z.literal('carrying'), species: id.optional(), item: id.optional(), items: z.array(id).min(2).optional(), why: z.string().min(10).optional() }),
   /** The letter has been read. */
   z.object({ type: z.literal('letter'), id }),
   /** A legend has come at least this far: heard of, seen, known, hooked or landed. With `fate`, landed and kept, or let go. */

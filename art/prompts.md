@@ -12,6 +12,18 @@ After a scene is ingested, set the top of its `waterPolygon` in the location dat
 
 # Items
 
+## item/shellfish
+
+Save as `art/inbox/item__shellfish.png`
+
+```text
+Simplified field-guide watercolour illustration for a cozy mobile fishing game, in the spirit of a naturalist's plate but with cartoon economy of detail. Transparent watercolour washes with a fine dark ink outline of one even weight around every shape, restrained natural palette, clean readable shapes, no fussy texture. Light from the upper left. No text, no lettering, no labels, no border, no frame, no signature, no drop shadow.
+
+A single item icon, three-quarter view, centred, filling about 75 percent of the frame. Square 1024 x 1024 on a fully transparent background, with no paper texture and no shadow. A simple, clear silhouette that still reads when shrunk to a 32 pixel inventory icon.
+
+Subject: Shellfish. Cockles and mussels, opened for the hook. Starry flounder, rock sole, kelp greenling and Irish lords would rather have them than herring; salmon won't look. Two cockles and three mussels, opened: the cockles heart-shaped, buff and grey-brown with strong ribs fanning from the hinge, the mussels smooth, wedge-shaped and blue-black, with the pale orange meat showing in the half shells.
+```
+
 # Portraits
 
 # Legends

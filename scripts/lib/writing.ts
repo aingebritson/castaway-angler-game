@@ -2,7 +2,7 @@
  * The writing lint (improvement spec, work package 5; docs/WRITING.md). It
  * gathers every line a person, the castaway or the earlier castaway says or
  * writes, and reports what a writing review needs: words and rhythm per
- * speaker, likely sayings, phrases shared between speakers, names the player
+ * speaker, likely sayings, phrases and short sentences shared between speakers, names the player
  * cannot know yet when a line can show, and errands outside their length.
  *
  * Pure: content in, report out. `npm run lint:writing` prints it; `npm run
@@ -41,6 +41,11 @@ export interface Line {
   home?: string;
   /** Lines that name things for the first time (the pages) are not checked for names. */
   names?: boolean;
+  /**
+   * The moment of a line heard again and again: a bubble's cue without its detail ("bubble land"), "daily big",
+   * "idle", "ready". A line said once has none.
+   */
+  cue?: string;
 }
 
 export interface SpeakerStats {
@@ -61,6 +66,13 @@ export interface Shared {
   b: { speaker: string; where: string };
 }
 
+/** A short sentence of someone's, as they say it. */
+export interface Echoed {
+  speaker: string;
+  where: string;
+  sentence: string;
+}
+
 export interface Leak {
   speaker: string;
   where: string;
@@ -76,6 +88,10 @@ export interface WritingReport {
   shared: Shared[];
   /** The same phrase in two different lines of one speaker. */
   repeats: Shared[];
+  /** Whole short sentences two or more people say, or nearly: mostly ordinary talk, for a person to judge. */
+  echoes: Echoed[][];
+  /** The same between two people on the same cue, where the player hears it over and over: an error. */
+  clashes: { cue: string; a: Echoed; b: Echoed }[];
   leaks: Leak[];
   /** Errands whose offer and done scenes together fall outside 60 to 200 words. */
   errands: { quest: string; words: number }[];
@@ -167,6 +183,76 @@ export function sharedRun(a: string[], b: string[]): string | null {
   if (best < PHRASE) return null;
   const run = a.slice(end - best, end);
   return run.every((x) => STOP.has(x)) ? null : run.join(' ');
+}
+
+/** What a sentence can open or close with and still be the same sentence: "Now that's a fish", "Ê, that's a fish!" */
+const FILLER = new Set(['now', 'well', 'so', 'and', 'but', 'oh', 'ah', 'eh', 'ê', 'hey', 'yes', 'no', 'pois', 'é', 'boy', 'kid']);
+/** Fewer words than this is too little to belong to anyone: "Good fish.", "Show me." */
+const ECHO = 3;
+
+/** A line's sentences, split at colons and semicolons too, each with its words but the fillers at either end. */
+function clauses(s: string): { sentence: string; key: string[] }[] {
+  return sentences(s)
+    .flatMap((x) => x.split(/(?<=[:;])\s+/))
+    .map((sentence) => {
+      const w = words(sentence);
+      const from = w.findIndex((x) => !FILLER.has(x));
+      return { sentence, key: from < 0 ? [] : w.slice(from, w.length - [...w].reverse().findIndex((x) => !FILLER.has(x))) };
+    })
+    .filter((c) => c.key.length >= ECHO);
+}
+
+/**
+ * Whether two sentences are the same, or of four words and more with one word changed, added or left out. What
+ * a near one shares must be more than small words: "I don't know" is not "I don't care".
+ */
+export function echoes(a: string[], b: string[]): boolean {
+  const n = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < n && a[i] === b[i]) i++;
+  let j = 0;
+  while (j < n - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+  const apart = Math.max(a.length, b.length) - i - j;
+  if (apart === 0) return true;
+  return apart === 1 && n > ECHO && [...a.slice(0, i), ...a.slice(a.length - j)].some((x) => !STOP.has(x));
+}
+
+/** The short sentences two speakers share, in groups, and those that clash on one cue. */
+function sharedSentences(lines: Line[]): Pick<WritingReport, 'echoes' | 'clashes'> {
+  // One entry for each sentence of each speaker, however many places they say it in.
+  const said = new Map<string, Echoed & { key: string[]; cues: Set<string>; group: number }>();
+  for (const l of lines) {
+    for (const { sentence, key } of clauses(l.text)) {
+      const id = `${l.speaker}|${key.join(' ')}`;
+      const e = said.get(id) ?? { speaker: l.speaker, where: l.where, sentence, key, cues: new Set<string>(), group: said.size };
+      if (l.cue) e.cues.add(l.cue);
+      said.set(id, e);
+    }
+  }
+  const all = [...said.values()];
+  // Two that echo are the same once at most one word is left out of each.
+  const byKey = new Map<string, number[]>();
+  all.forEach((e, i) => {
+    const keys = new Set([e.key.join(' '), ...e.key.map((_, x) => e.key.filter((__, y) => y !== x).join(' '))]);
+    keys.forEach((k) => byKey.set(k, [...(byKey.get(k) ?? []), i]));
+  });
+  const pairs = new Set<string>();
+  for (const idx of byKey.values()) for (let x = 0; x < idx.length; x++) for (let y = x + 1; y < idx.length; y++) pairs.add(`${idx[x]},${idx[y]}`);
+  const strip = ({ speaker, where, sentence }: Echoed): Echoed => ({ speaker, where, sentence });
+  const clashes: WritingReport['clashes'] = [];
+  const linked = new Set<number>();
+  for (const pair of pairs) {
+    const [i, j] = pair.split(',').map(Number);
+    const [a, b] = [all[i], all[j]];
+    if (a.speaker === b.speaker || !echoes(a.key, b.key)) continue;
+    const from = b.group;
+    for (const e of all) if (e.group === from) e.group = a.group;
+    linked.add(i).add(j);
+    for (const cue of a.cues) if (b.cues.has(cue)) clashes.push({ cue, a: strip(a), b: strip(b) });
+  }
+  const groups = new Map<number, Echoed[]>();
+  for (const i of linked) groups.set(all[i].group, [...(groups.get(all[i].group) ?? []), strip(all[i])]);
+  return { echoes: [...groups.values()], clashes };
 }
 
 // ---------- gathering ----------
@@ -491,7 +577,7 @@ export function gatherLines(content: Content): Line[] {
   const self = (personId: string) => merge(meeting(content, personId), known({ regions: [regionOf(personId)].filter(Boolean) as string[] }));
   // A line from a list may wait on conditions of its own (decisions entry 134).
   const at = (k: Known, l: Said) => (typeof l === 'string' ? k : fromWhen(content, k, l.when));
-  const say = (speaker: string, l: Said, where: string, k: Known, home: string | undefined) => out.push({ speaker, text: sayOf(l), where, known: at(k, l), home });
+  const say = (speaker: string, l: Said, where: string, k: Known, home: string | undefined, cue?: string) => out.push({ speaker, text: sayOf(l), where, known: at(k, l), home, cue });
   // A scene that says a legend's clue is where that legend is named: it may use the name. Its people are those of
   // the speaker's own town, held to who the player has met (decisions entries 129 and 134).
   const scene = (personId: string, beats: Beat[], where: string, given: Known) => {
@@ -507,15 +593,15 @@ export function gatherLines(content: Content): Line[] {
     const base = self(p.id);
     const home = regionOf(p.id);
     scene(p.id, p.meet, `person ${p.id} meet`, base);
-    p.idle.forEach((t) => say(p.id, t, `person ${p.id} idle`, base, home));
-    if (p.ready) out.push({ speaker: p.id, text: p.ready, where: `person ${p.id} ready`, known: base, home });
+    p.idle.forEach((t) => say(p.id, t, `person ${p.id} idle`, base, home, 'idle'));
+    if (p.ready) out.push({ speaker: p.id, text: p.ready, where: `person ${p.id} ready`, known: base, home, cue: 'ready' });
     // Word-of-the-day templates, with their slots as plain words.
     if (p.daily) {
       const plain = (t: string) => t.replace(/\{(\w+)\}/g, (_, k: string) => k.toLowerCase());
       for (const [kind, list] of dailyTemplates(p.daily)) {
-        list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base, home }));
+        list.forEach((t, i) => out.push({ speaker: p.id, text: plain(t), where: `person ${p.id} daily ${kind} ${i + 1}`, known: base, home, cue: `daily ${kind}` }));
       }
-      p.daily.rumour.forEach((t, i) => say(p.id, typeof t === 'string' ? plain(t) : { ...t, say: plain(t.say) }, `person ${p.id} daily rumour ${i + 1}`, base, home));
+      p.daily.rumour.forEach((t, i) => say(p.id, typeof t === 'string' ? plain(t) : { ...t, say: plain(t.say) }, `person ${p.id} daily rumour ${i + 1}`, base, home, 'daily rumour'));
     }
     for (const r of p.remarks) scene(p.id, r.scene, `person ${p.id} remark ${r.id}`, fromWhen(content, base, r.when));
     for (const t of p.topics) {
@@ -566,7 +652,7 @@ export function gatherLines(content: Content): Line[] {
       // a legend writes it on the water at the duel, and a named fish bites only once heard of.
       const id = cue.split(':')[1];
       const kc = id && content.legendaries[id] ? merge(copy(k), known({ legends: [id] })) : k;
-      list.forEach((t) => say(c.personId, t, `companion ${c.id} ${cue}`, kc, regionOf(c.personId)));
+      list.forEach((t) => say(c.personId, t, `companion ${c.id} ${cue}`, kc, regionOf(c.personId), `bubble ${cue.split(':')[0]}`));
     }
   }
   for (const l of content.letters) scene(l.from, l.scene, `letter ${l.id}`, fromWhen(content, self(l.from), l.when));
@@ -744,14 +830,15 @@ export function lintWriting(content: Content): WritingReport {
     if (n < ERRAND_WORDS[0] || n > ERRAND_WORDS[1]) errands.push({ quest: q.id, words: n });
   }
 
-  return { speakers, sayings, shared, repeats, leaks, errands, long };
+  return { speakers, sayings, shared, repeats, ...sharedSentences(lines), leaks, errands, long };
 }
 
-/** What fails the build once WRITING_STRICT is on: everything the lint finds but the likely sayings. */
+/** What fails the build once WRITING_STRICT is on: everything the lint finds but what a person judges, the likely sayings and the short sentences people share. */
 export function strictErrors(r: WritingReport): string[] {
   return [
     ...r.shared.map((x) => `"${x.phrase}" is said by both ${x.a.speaker} (${x.a.where}) and ${x.b.speaker} (${x.b.where})`),
     ...r.repeats.map((x) => `"${x.phrase}" is said twice by ${x.a.speaker} (${x.a.where} and ${x.b.where})`),
+    ...r.clashes.map((x) => `${x.a.speaker} ("${x.a.sentence}", ${x.a.where}) and ${x.b.speaker} ("${x.b.sentence}", ${x.b.where}) say the same thing on the same cue, ${x.cue}`),
     ...r.leaks.map((x) => `${x.name} is named by ${x.speaker} in ${x.where} before the player can know the name`),
     ...r.errands.map((x) => `errand ${x.quest} runs ${x.words} words, outside ${ERRAND_WORDS.join(' to ')}`),
     ...r.long.map((x) => `${x.speaker} in ${x.where}: a beat over two sentences or ${SENTENCE_WORDS} words`),
@@ -760,5 +847,5 @@ export function strictErrors(r: WritingReport): string[] {
 
 /** One line for `npm run validate`. */
 export function writingSummary(r: WritingReport): string {
-  return `writing: ${r.speakers.length} speakers; ${r.shared.length} phrases shared between speakers, ${r.repeats.length} repeated by one, ${r.sayings.length} likely sayings, ${r.leaks.length} names shown too early, ${r.errands.length} errands outside ${ERRAND_WORDS.join(' to ')} words, ${r.long.length} long beats (npm run lint:writing)`;
+  return `writing: ${r.speakers.length} speakers; ${r.shared.length} phrases shared between speakers, ${r.repeats.length} repeated by one, ${r.clashes.length} short sentences shared on one cue, ${r.echoes.length} shared elsewhere, ${r.sayings.length} likely sayings, ${r.leaks.length} names shown too early, ${r.errands.length} errands outside ${ERRAND_WORDS.join(' to ')} words, ${r.long.length} long beats (npm run lint:writing)`;
 }
