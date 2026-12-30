@@ -6,6 +6,7 @@
 import type { Content } from '../content/assemble';
 import type { Location, WaterLevel, Zone } from '../content/schema';
 import { type World, whenWorld } from './events';
+import { type TideNow, tideNow } from './tide';
 
 /**
  * The band of cast distance each castable zone covers, as the fishing scene reads it (`zoneAt`): in order of
@@ -21,6 +22,13 @@ export function castBands(zones: readonly Zone[]): { zone: Zone; from: number; t
 /** Where the water stands in a region this month, or null for regions without a flood pulse. */
 export function waterLevel(content: Content, regionId: string, month: number): WaterLevel | null {
   return content.regions[regionId]?.water?.[month] ?? null;
+}
+
+/** The tide at a place, by its own figures or its region's; null where there is none. */
+export function tideAt(content: Content, locationId: string, at: number): TideNow | null {
+  const loc = content.locations[locationId];
+  const f = loc?.tide ?? content.regions[loc?.regionId ?? '']?.tide;
+  return f ? tideNow(f, at) : null;
 }
 
 /** Does a zone exist at this water level? Zones without a `water` list always do. */

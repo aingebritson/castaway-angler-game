@@ -107,11 +107,28 @@ export const Occurrence = z.object({
   designNotes: z.string().optional(),
 });
 
+/** The waves a tide is made of (sim/tide.ts `WAVE_SPEED` has their speeds). */
+export const TIDE_WAVES = ['M2', 'S2', 'N2', 'K2', 'K1', 'O1', 'P1'] as const;
+
+/**
+ * A place's tide, by the hour (decisions entry 193): the figures `src/sim/tide.ts` reads. Which tide a place has, the
+ * full one or only its twice-a-day part, is which waves are listed here, so changing it changes no code.
+ */
+export const Tide = z.object({
+  /** Average sea level, metres above the chart's zero. */
+  mean: z.number(),
+  /** The instant the waves' `peak` angles are measured from, as an ISO date and time. */
+  from: z.iso.datetime().transform((d) => Date.parse(d)),
+  /** `m` is half the wave's height from trough to crest; `peak` is how many degrees after `from` it first crests. */
+  waves: z.array(z.object({ wave: z.enum(TIDE_WAVES), m: z.number().positive(), peak: z.number().min(0).max(360) })).min(1),
+  sources: Sources,
+});
+
 /** A day of the year, "MM-DD". */
 export const MMDD = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/, 'a date is "MM-DD"');
 
 /**
- * The world's part of a condition: the hour, the month, the river, the moon, judged at a place. The simulation
+ * The world's part of a condition: the hour, the month, the river, the tide, the moon, judged at a place. The simulation
  * checks these without a player, so zones, water events, takers, a legend's signs and a catch errand's `when`
  * take only these.
  */
@@ -120,6 +137,8 @@ export const WorldCond = z.discriminatedUnion('type', [
   /** 0 = January, in the location's calendar. */
   z.object({ type: z.literal('month'), months: z.array(z.number().int().min(0).max(11)).min(1) }),
   z.object({ type: z.literal('water'), levels: z.array(z.enum(WATER)).min(1) }),
+  /** The tide by the hour, against its own high and low that day, at a place with tide figures. Never the only way to something the player needs. */
+  z.object({ type: z.literal('tide'), states: z.array(z.enum(WATER)).min(1) }),
   /** Moon index 0 (new) to 7. */
   z.object({ type: z.literal('moon'), moons: z.array(z.number().int().min(0).max(7)).min(1) }),
   /** Between two dates, both included, "MM-DD"; a window that ends before it starts runs over the new year. */
@@ -355,6 +374,8 @@ export const Location = z.object({
   tz: z.string(),
   /** Real zone used for sun maths when tz is "device". */
   solarTz: z.string().optional(),
+  /** This place's own tide, in place of its region's. */
+  tide: Tide.optional(),
   habitat: z.string(),
   blurb: z.string(),
   zones: z.array(Zone),
@@ -438,6 +459,8 @@ export const Region = z.object({
   water: z.array(z.enum(WATER)).length(12).optional(),
   /** What each water level means here, in a line, for the map. */
   waterNotes: z.partialRecord(z.enum(WATER), z.string()).optional(),
+  /** The tide at the region's places, by the hour, but for any with a `tide` of their own. */
+  tide: Tide.optional(),
   /** Runs of fish on the real calendar (the signature in Alaska). */
   runs: z.array(Run).optional(),
   /** The one mechanic new to this region, in a line (the region contract, docs/SPEC.md section 14). Never shown in the game. */

@@ -8,6 +8,7 @@ import { type World, duration, firstWait, nextWait, whenWorld } from '../../sim/
 import { VIEW_SIGNS, signChance, signShows } from '../../sim/legends';
 import { clamp, lerp, range } from '../../sim/rng';
 import { moonIndex } from '../../sim/time';
+import { tideAt } from '../../sim/water';
 import { waterLevel } from '../../sim/water';
 import { catchCtx, sunAt, waterEventNoted, waterEventSighted } from '../../state/actions';
 import { legendAbroad, signOpen, witnessSign } from '../../state/legends';
@@ -126,7 +127,7 @@ export function world(scene: Fishing): World {
   const { store } = scene.host;
   const ctx = store.ctx();
   const sun = sunAt(ctx, scene.loc.id);
-  const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, scene.loc.regionId, sun.local.month), moon: moonIndex(ctx.now), local: sun.local };
+  const w: World = { phase: sun.phase, month: sun.local.month, water: waterLevel(store.content, scene.loc.regionId, sun.local.month), moon: moonIndex(ctx.now), tide: tideAt(store.content, scene.loc.id, ctx.now)?.state ?? null, local: sun.local };
   scene.worldAt = { t: scene.t, w };
   return w;
 }

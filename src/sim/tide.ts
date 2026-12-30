@@ -21,7 +21,7 @@ export type WaveName = keyof typeof WAVE_SPEED;
 export interface TideFigures {
   /** Average sea level, metres above the chart's zero. */
   mean: number;
-  /** The instant the waves' `peak` angles are measured from. */
+  /** The instant the waves' `peak` angles are measured from (an ISO date and time in content, `Tide` in the schema). */
   from: number;
   /** `m` is half the wave's height from trough to crest; `peak` is how many degrees after `from` it first crests. */
   waves: { wave: WaveName; m: number; peak: number }[];
@@ -119,6 +119,15 @@ export function tideReader(f: TideFigures): (at: number) => TideNow {
     const state: Water = fill <= TIDE_EDGE ? 'low' : fill >= 1 - TIDE_EDGE ? 'high' : next.high ? 'rising' : 'falling';
     return { m, fill, state, last, next, nextHigh: next.high ? next : after, nextLow: next.high ? after : next };
   };
+}
+
+const readers = new WeakMap<TideFigures, (at: number) => TideNow>();
+
+/** The tide by these figures at an instant. The turns are kept with the figures, so it is cheap to ask often. */
+export function tideNow(f: TideFigures, at: number): TideNow {
+  let read = readers.get(f);
+  if (!read) readers.set(f, (read = tideReader(f)));
+  return read(at);
 }
 
 export interface Waits {

@@ -13,6 +13,8 @@ export interface World {
   month: number;
   water: WaterLevel | null;
   moon: number;
+  /** What the tide is doing, where there is one; without it a tide condition never holds. */
+  tide?: WaterLevel | null;
   /** The local date and clock, for date, weekday and hour conditions; without it they never hold. */
   local?: LocalTime;
 }
@@ -37,6 +39,8 @@ export function worldHolds(c: WorldCond, w: World): boolean {
       return c.months.includes(w.month);
     case 'water':
       return !!w.water && c.levels.includes(w.water);
+    case 'tide':
+      return !!w.tide && c.states.includes(w.tide);
     case 'moon':
       return c.moons.includes(w.moon);
     case 'date':

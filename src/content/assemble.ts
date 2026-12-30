@@ -259,6 +259,38 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       if (!cast.some((z) => z.minCastRange === 0)) err(`${where}: at ${level} water no castable zone starts at the bank (minCastRange 0)`);
     }
   }
+  // The tide by the hour (decisions entry 193): a tide condition needs a tide to read, and nothing may need one
+  // particular tide. At some hours a player who always comes then waits weeks for one, so a tide makes a time better:
+  // it opens no place, sets no errand, shuts in no legend, and leaves a bank to cast from at every state.
+  const tidal = (loc: S.Location | undefined) => !!(loc?.tide ?? regions[loc?.regionId ?? '']?.tide);
+  const onTide = (conds: readonly S.Cond[] | undefined): boolean => !!conds?.some((c) => c.type === 'tide' || ((c.type === 'not' || c.type === 'since') && onTide([c.cond])));
+  const needsNoTide = (conds: readonly S.Cond[] | undefined, where: string) => {
+    if (onTide(conds)) err(`${where}: waits on the tide, and nothing may need one particular tide (spec section 14)`);
+  };
+  for (const r of Object.values(regions)) needsNoTide(r.unlock, `region ${r.id} unlock`);
+  for (const q of Object.values(quests)) {
+    needsNoTide(q.when?.flat(), `quest ${q.id} when`);
+    if ('when' in q.goal) needsNoTide(q.goal.when?.flat(), `quest ${q.id} goal`);
+  }
+  for (const l of lessons) if (l.triggers.every((tr) => onTide(tr.if))) err(`lesson ${l.id}: every trigger waits on the tide, and nothing may need one particular tide (spec section 14)`);
+  for (const loc of Object.values(locations)) {
+    needsNoTide(loc.unlock, `location ${loc.id} unlock`);
+    for (const z of loc.zones) needsNoTide(z.unlock, `location ${loc.id} zone ${z.id} unlock`);
+    if (!tidal(loc)) {
+      const reads = [...loc.zones.map((z) => ({ id: `zone ${z.id}`, when: z.when })), ...loc.events.map((e) => ({ id: `event ${e.id}`, when: e.when })),
+        ...loc.takers.map((t) => ({ id: `taker ${t.speciesId}`, when: t.when })), ...loc.scene.hotspots.map((h) => ({ id: `hotspot ${h.id}`, when: h.when }))];
+      for (const x of reads) if (onTide(x.when?.flat())) err(`location ${loc.id} ${x.id}: waits on the tide, but neither the place nor its region has tide figures`);
+      continue;
+    }
+    if (!loc.zones.some((z) => z.cast)) continue;
+    const openAt = (z: S.Zone, state: S.WaterLevel) => !z.when || z.when.some((g) => g.every((c) => c.type !== 'tide' || c.states.includes(state)));
+    for (const state of S.WATER) if (!loc.zones.some((z) => z.cast && z.minCastRange === 0 && openAt(z, state))) err(`location ${loc.id}: at ${state} tide no castable zone starts at the bank (minCastRange 0)`);
+  }
+  for (const l of Object.values(legendaries)) {
+    const home = locations[l.spawn.locationId];
+    if (onTide(home?.zones.find((z) => z.id === l.spawn.zone)?.when?.flat())) err(`legendary ${l.id}: his water comes and goes with the tide, so he would need one (spec section 14)`);
+    for (const g of l.signs) if (!tidal(home) && onTide(g.when?.flat())) err(`legendary ${l.id} sign ${g.id}: waits on the tide, but neither the place nor its region has tide figures`);
+  }
   for (const it of Object.values(items)) for (const r of it.boat?.waters ?? []) if (!regions[r]) err(`item ${it.id}: boat waters name missing region "${r}"`);
   for (const loc of Object.values(locations)) for (const h of loc.scene.hotspots) {
     const n = h.node;
@@ -629,6 +661,8 @@ export function assembleContent(files: RawFiles, opts: { research?: boolean } = 
       for (const e of l.events) cite(e.sources, `location ${l.id} event ${e.id}`, 'water event');
       for (const t of l.takers) cite(t.sources, `location ${l.id} taker ${t.speciesId}`, 'taker');
     }
+    for (const r of Object.values(regions)) if (r.tide) cite(r.tide.sources, `region ${r.id} tide`, 'tide');
+    for (const l of Object.values(locations)) if (l.tide) cite(l.tide.sources, `location ${l.id} tide`, 'tide');
     for (const r of Object.values(regions)) for (const run of r.runs ?? []) cite(run.sources, `region ${r.id} run ${run.id}`, 'run');
     for (const l of Object.values(locations)) for (const h of l.scene.hotspots) if (h.cure) cite(h.cure.sources, `location ${l.id} hotspot ${h.id}`, 'smokehouse');
     if (pending) issues.warnings.push(`${pending} source references are marked "pending-review" (research pass has not verified them)`);
