@@ -153,6 +153,28 @@ export function tideWords(t: TideNow, now: number, clock: (at: number) => string
   }
 }
 
+/**
+ * Which way the tide is going, as someone looking at it would say (decisions entry 196): by whether it is making for a
+ * high or a low, whatever its state. `turning`: within `turnMin` minutes of one or the other, when nobody could tell.
+ */
+export function tideWay(t: TideNow, at: number, turnMin: number): { way: 'rising' | 'falling'; turning: boolean } {
+  return { way: t.next.high ? 'rising' : 'falling', turning: Math.min(at - t.last.at, t.next.at - at) <= turnMin * 60e3 };
+}
+
+/** The least of a tide's range that shows wet as soon as it is going out: just after a high it has hardly fallen, and the mark must still be plain. */
+const LEAST_WET = 0.14;
+
+/**
+ * The wet wood on a pile, above the water (decisions entry 196): `up`, how far above the water it reaches, as a share
+ * of the tide's whole range, and `wet`, 0 to 1, how plainly it shows. A falling tide leaves the pile wet up to where it
+ * stood; a rising one has dry wood right down to it. The mark comes and goes over the `turnMin` minutes after each
+ * turn, while a question about it is right either way.
+ */
+export function wetMark(t: TideNow, at: number, turnMin: number): { up: number; wet: number } {
+  const since = turnMin > 0 ? clamp((at - t.last.at) / (turnMin * 60e3), 0, 1) : 1;
+  return t.next.high ? { up: 1 - t.fill, wet: 1 - since } : { up: Math.max(LEAST_WET, 1 - t.fill), wet: since };
+}
+
 export interface Waits {
   /** The start hour, 0 to 23. */
   hour: number;

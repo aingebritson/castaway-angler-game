@@ -10,8 +10,10 @@ import { has, sunAt } from '../state/actions';
 import { Fishing, type FishingHost, type SceneStore } from './fishing';
 import { type Fit, IDENTITY, coverFit, sceneHorizon } from './fit';
 import { type Light, css, lightFor } from './light';
+import { drawPiles } from './piles';
 import { type P, paintPlaceholder } from './placeholder';
-import { backgroundAt } from '../sim/water';
+import { wetMark } from '../sim/tide';
+import { backgroundAt, tideAt } from '../sim/water';
 import { levelNow, waterNow, whyNoCast, zonesNow } from '../state/travel';
 import type { WaterLevel } from '../content/schema';
 
@@ -39,6 +41,8 @@ export class Engine {
   private fade = 1;
   /** The last scene fit applied, so applyFit only acts on a change. */
   private fitKey = '';
+  /** The wet wood on this place's piles, where it has any (`scene.piles`). */
+  private wet: ReturnType<typeof wetMark> | null = null;
   /** The moon's phase, and the water and zones the scene stands on: a change to those rebuilds the fishing. */
   private moon = 0;
   private water: WaterLevel | null = null;
@@ -194,6 +198,8 @@ export class Engine {
       const torch = sun.phase === 'night' && (has(s, 'torch') || has(s, 'lantern')) && loc.zones.some((z) => z.cast || z.noFishing);
       this.light = lightFor(sun, torch);
       this.moon = moonPhase(ctx.now);
+      const tide = loc.scene.piles ? tideAt(this.store.content, loc.id, ctx.now) : null;
+      this.wet = tide && wetMark(tide, ctx.now, this.store.content.balance.errands.turnMin);
       this.lightAge = 0;
       this.audio.ambient(loc.scene.surf ?? SURF, this.light.night);
       // the month turned (or the debug clock moved): the river may have risen or fallen
@@ -226,6 +232,7 @@ export class Engine {
       g.fillRect(0, 0, W, H);
       g.restore();
     } else (this.parts.paint ?? paintPlaceholder)({ g, W, H, t: this.t, L, moon: this.moon }, loc.scene);
+    if (this.wet && loc.scene.piles) drawPiles(g, W, H, bg ? coverFit(W, H, bg.width, bg.height) : IDENTITY, loc.scene.piles, this.wet, L);
 
     if (this.fishing) {
       if (!this.paused) this.fishing.update(dt, W, H);

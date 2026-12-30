@@ -28,6 +28,13 @@ const PLACES: Record<string, [rigId: string, locationId: string, at: string]> = 
   night: ['arrival', 'town-pier', '2027-07-17T04:00:00Z'],
 };
 
+/**
+ * Top-level save fields added since the fingerprint was first taken, and still empty after twenty minutes at these
+ * places: left out of the state's hash, so that a field nothing here uses does not read as a change in play. One of
+ * them filling up shows as a line of its own.
+ */
+const SINCE = ['boards', 'ownList'];
+
 let hash = 0x811c9dc5;
 let calls = 0;
 const feed = (str: string) => {
@@ -140,8 +147,11 @@ for (const [name, [rigId, locationId, at]] of Object.entries(PLACES)) {
     f.drawOver(g, L);
   }
   const st2 = store.state.stats;
+  const saved = JSON.stringify(store.state, (k, v) => (SINCE.includes(k) ? undefined : v));
   console.log(
-    `${name.padEnd(7)} state ${fnv(JSON.stringify(store.state))}  phases ${phases.length} ${fnv(phases.join())}  said ${said.length} ${fnv(said.join('|'))}` +
+    `${name.padEnd(7)} state ${fnv(saved)}  phases ${phases.length} ${fnv(phases.join())}  said ${said.length} ${fnv(said.join('|'))}` +
       `  caught ${st2.catches} lost ${st2.lost} reveals ${reveals}  drawing ${(hash >>> 0).toString(16)} (${calls} calls)`,
   );
+  const filled = SINCE.filter((k) => Object.keys((store.state as unknown as Record<string, object>)[k]).length);
+  if (filled.length) console.log(`${name.padEnd(7)} also saved ${filled.join(', ')}`);
 }

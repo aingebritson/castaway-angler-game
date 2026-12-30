@@ -5,7 +5,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { heardFor, middle, onPhoneShare, playPlace, standsOut, startsAt } from '../scripts/lib/listen';
 import { makeRng } from '../src/sim/rng';
 import { EFFECTS, type EffectId, type Job, jobsFor, make, nameOf } from '../src/sound/bank';
@@ -14,6 +14,9 @@ import { type Sound, channels, peakOf, secondsOf } from '../src/sound/dsp';
 import { levelOf } from '../src/sound/level';
 import { BACKGROUNDS, type BackgroundId } from '../src/sound/places';
 import { type Voice, perform } from '../src/sound/score';
+
+// Making every sound takes seconds, and longer while the rest of the suite runs beside it. How long is not what is tested.
+vi.setConfig({ testTimeout: 30_000 });
 
 const RATE = 48000;
 const PLACES = Object.keys(BACKGROUNDS) as BackgroundId[];

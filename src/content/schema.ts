@@ -372,6 +372,13 @@ export const Taker = z.object({
   preyCm: z.tuple([z.number().positive(), z.number().positive()]),
   /** Chance per second of fight. About one fight in fifty where it hunts. */
   perS: z.number().positive().max(0.05),
+  /**
+   * It gives warning (decisions entry 196): instead of taking the fish at once it comes up behind it, and the player
+   * has this many seconds to land it. Without it the fish is simply gone. `perS` is then the chance per second that it
+   * comes. A warning longer than most fights at a place costs next to nothing there, so set the two together:
+   * `npm run thief-odds` says what they come to.
+   */
+  warnS: z.number().min(2).max(20).optional(),
   sources: Sources,
 });
 
@@ -419,6 +426,17 @@ export const Location = z.object({
      * in. Without it they use the middle of the screen. For art where a pier or a bank fills one side.
      */
     openWater: z.object({ far: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]), near: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]) }).optional(),
+    /**
+     * Piles in the painting that show which way the tide is going (decisions entry 196): the wood above the water is
+     * wet while it falls and dry while it rises. The middle of each pile where it meets the water, its width, and how
+     * far up the painting the whole of a tide goes on it, in image coordinates. The place needs a tide.
+     */
+    piles: z.array(z.object({
+      x: z.number().min(0).max(1),
+      y: z.number().min(0).max(1),
+      w: z.number().positive().max(0.2),
+      range: z.number().positive().max(0.4),
+    }).strict()).min(1).optional(),
     /** How loud the surf is in the ambient sound here, 0 to 1: an open beach 1, a sheltered spot 0.6 (the default), inland 0.2. */
     surf: z.number().min(0).max(1).optional(),
     hotspots: z.array(Hotspot),
@@ -480,6 +498,46 @@ export const Closure = z.object({
 }).refine((c) => !!(c.yearly || c.years), 'a closed season needs dates: yearly, years, or both')
   .refine((c) => !c.years === !c.after, '"years" and "after" go together: the published years, and the rule for the rest');
 
+/**
+ * A legal size (decisions entry 196): a fish of this kind under `minCm`, or over `maxCm`, goes back anywhere in the
+ * region, and its card says why. A limit at one place only is its occurrence's `keepMaxCm`.
+ */
+export const SizeLimit = z.object({
+  speciesId: id,
+  minCm: z.number().positive().optional(),
+  maxCm: z.number().positive().optional(),
+  sources: Sources,
+}).strict().refine((l) => l.minCm != null || l.maxCm != null, 'a legal size needs minCm, maxCm or both')
+  .refine((l) => l.minCm == null || l.maxCm == null || l.minCm < l.maxCm, 'minCm must be under maxCm');
+
+/**
+ * A blackboard of the longest fish of each kind, every line a rival's until the player's own longest beats it
+ * (decisions entry 196). Earlier catches and fish let go all count. Once the player has held `balance.blackboard.takeBackAt`
+ * lines overnight, the rival takes one of them back, once.
+ */
+export const Blackboard = z.object({
+  /** At the top of it, and on the button that opens it. */
+  name: z.string().min(3),
+  /** Whose wall it hangs on: it opens from their panel, and they say why a line stays as it is. */
+  keeper: id,
+  /** The name chalked beside the rival's lines, and the one beside the player's. */
+  rival: z.string().min(1),
+  yours: z.string().min(1),
+  lines: z.array(z.object({
+    speciesId: id,
+    /** The rival's length, in whole centimetres. The player's must be longer. */
+    cm: z.number().int().positive(),
+    /** The longest length he may put back when he takes this line back. None: he never takes this one. */
+    backCm: z.number().int().positive().optional(),
+    /** The line never changes hands, and what the keeper says once the player's best is longer. */
+    never: z.string().min(5).optional(),
+    /** Rubbed out the morning after this first holds, and the gap left. Only for a line that never changes hands. */
+    gone: When.optional(),
+  }).strict()).min(1),
+  /** Below them, a line for the smallest fish on a hook in this region: the length to be under, whose it is, and when it is added. */
+  smallest: z.object({ cm: z.number().positive(), name: z.string().min(1), when: When.optional() }).strict().optional(),
+}).strict();
+
 export const Region = z.object({
   id,
   name: z.string(),
@@ -506,6 +564,10 @@ export const Region = z.object({
   runs: z.array(Run).optional(),
   /** Closed seasons: kinds nobody may take on some dates, as the law there has them (decisions entry 193). */
   closures: z.array(Closure).min(1).optional(),
+  /** Legal sizes, one line to a kind (decisions entry 196). */
+  sizes: z.array(SizeLimit).min(1).optional(),
+  /** The blackboard in this region's town (decisions entry 196). */
+  blackboard: Blackboard.optional(),
   /** The one mechanic new to this region, in a line (the region contract, docs/SPEC.md section 14). Never shown in the game. */
   signature: z.string().min(10),
   /**
@@ -692,12 +754,13 @@ export const RigPreset = z.object({
 
 /**
  * Something the player sees of a legend before the fight (improvement spec 12.2). Shadows, jumps and swirls
- * show in their zone even out of casting range; a follow comes behind a lure retrieved through the zone; a take
- * is him taking a fish the player is fighting there.
+ * show in their zone even out of casting range, and so does a scatter; a follow comes behind a lure retrieved
+ * through the zone; a take is him taking a fish the player is fighting there.
  */
 export const Sign = z.object({
   id,
-  kind: z.enum(['shadow', 'jump', 'swirl', 'follow', 'takes']),
+  /** `scatter`: small fish breaking the surface and fleeing in every direction from something below. */
+  kind: z.enum(['shadow', 'jump', 'swirl', 'follow', 'takes', 'scatter']),
   zone: id,
   /** World conditions, usually some of his spawn's: any group, all holding. None: any time, all year. */
   when: z.array(z.array(WorldCond).min(1)).optional(),
@@ -705,6 +768,8 @@ export const Sign = z.object({
   after: z.array(z.array(Cond).min(1)).optional(),
   /** Chance per minute of fishing in view of the zone; for a follow, per minute of retrieve through it; for a take, per minute of fight there. */
   perMinute: z.number().positive().max(1),
+  /** A follow that comes from water closed to fishing (`Zone.noFishing`), and stops dead at the line it may not be fished past. */
+  stops: z.literal(true).optional(),
   /** The castaway's words the first time, on a thought card. */
   first: z.array(z.string().min(5)).min(1),
   /** The clue this sign teaches, only if that condition of his held when it happened. */
@@ -757,6 +822,8 @@ export const Legendary = z.object({
     months: z.array(z.number().int().min(0).max(11)),
     rig: z.array(z.string()),
     moon: z.array(z.number()).optional(),
+    /** His moon is only his best (decisions entry 196): at any other his chance is cut (`balance.legends.offMoonMult`). Without this it is a must. */
+    moonBest: z.literal(true).optional(),
     /** The tide he is at his best on: at any other his chance is cut (`balance.legends.offTideMult`), never nothing. */
     tide: z.array(z.enum(WATER)).min(1).optional(),
   }),
@@ -797,6 +864,9 @@ export const Legendary = z.object({
  * allows (a weekday, the small hours); `withinH`, within so many hours of taking the errand; `zoneId`, in that zone;
  * `minKg`, at least that heavy; `inEvent`, caught in a water event while it lasted; `kept`, counted when kept, not
  * when landed; `flesh`, kept and cleaned, and found white (or red).
+ * And the reef's (decisions entry 196): `maxCm`, no longer than that; `apart`, two at one place with at least so many
+ * hours between them, of two kinds where the goal is `distinct`; `seenFirst`, of a kind the player saw on the same
+ * visit in water nobody may fish (`Zone.noFishing`).
  */
 const CatchMore = {
   alone: z.boolean().optional(),
@@ -810,6 +880,9 @@ const CatchMore = {
   inEvent: z.boolean().optional(),
   kept: z.boolean().optional(),
   flesh: z.enum(['white', 'red']).optional(),
+  maxCm: z.number().positive().optional(),
+  apart: z.number().positive().max(24).optional(),
+  seenFirst: z.literal(true).optional(),
 };
 
 const QuestGoal = z.discriminatedUnion('type', [
@@ -822,6 +895,8 @@ const QuestGoal = z.discriminatedUnion('type', [
     with: id.optional(), lure: id.optional(), rod: id.optional(), distinctZones: z.boolean().optional(),
     /** One on each of these baits: a bet settled. The count is the number of baits. */
     eachBait: z.array(id).min(2).optional(),
+    /** Keep exactly this many in one local day, and no more: one over, and it starts again the next day (decisions entry 196). In place of `count`. */
+    limit: z.number().int().min(2).optional(),
     ...CatchMore,
   }),
   /** `moon`: only on these moons (0 new to 4 full and back), as a legend's spawn has them. `grade` is the least, `maxGrade` the most. */
@@ -838,10 +913,45 @@ const QuestGoal = z.discriminatedUnion('type', [
     /** At least this many kinds among them. */ kinds: z.number().int().min(2).optional(),
     /** By weight instead of by count: kept fish of these kinds (any, if not given) weighing this much in all. A box to fly home. */
     kg: z.number().positive().optional(), speciesIds: z.array(id).min(1).optional(),
+    /** Each worth this many coins at market now, or less. */ maxCoins: z.number().int().positive().optional(),
+    /** Only shown: the fish stays the player's. */ giveBack: z.literal(true).optional(),
   }),
-  z.object({ type: z.literal('release'), speciesId: id, count: z.number().int().positive() }),
+  /** Fish put back: of one kind, or with `undersize`, under their legal size (`Region.sizes`), of that kind or any. */
+  z.object({ type: z.literal('release'), speciesId: id.optional(), count: z.number().int().positive(), undersize: z.literal(true).optional() }),
   z.object({ type: z.literal('have'), item: id }),
-  z.object({ type: z.literal('visit'), locationId: id }),
+  /** With `with`, that person aboard (a companion there); with `stay`, so many real minutes there in one visit, with the game open. */
+  z.object({ type: z.literal('visit'), locationId: id, with: id.optional(), stay: z.number().int().positive().max(30).optional() }),
+  /**
+   * Animals seen while the errand runs (decisions entry 196): tapped in the water, or for a named `legend`, a sign of
+   * him witnessed. One is enough, unless it asks for a number of `kinds`, or of different `days`. `speciesIds`: which
+   * count. `oneVisit`: all in one visit to a place. `noCast`: the same, and a cast starts it over.
+   */
+  z.object({
+    type: z.literal('seen'), speciesIds: z.array(id).min(1).optional(), legend: id.optional(), kinds: z.number().int().min(2).optional(), days: z.number().int().min(2).optional(),
+    locationId: id.optional(), zoneId: id.optional(), oneVisit: z.literal(true).optional(), noCast: z.literal(true).optional(),
+  }),
+  /** Fish landed with a predator that gives warning (`Taker.warnS`) coming up behind them. */
+  z.object({ type: z.literal('escaped'), count: z.number().int().positive().default(1), takerId: id.optional(), locationId: id.optional() }),
+  /** Lines of a region's blackboard held at once; with `back`, the one its rival has taken back, won again. */
+  z.object({ type: z.literal('board'), regionId: id, count: z.number().int().positive().default(1), back: z.literal(true).optional() }),
+  /**
+   * A question to answer in a talk (decisions entry 196). `tell` is the button that opens the scene, which asks one
+   * question. It needs a right answer, unless `any` answer will do. A wrong one costs nothing.
+   */
+  z.object({ type: z.literal('answer'), tell: z.string().min(3), scene: z.lazy(() => Scene), any: z.literal(true).optional() }),
+  /**
+   * Questions made from the player's own field guide, each with three answers (decisions entry 196). `words` has a
+   * line for each sort of question, with {fish} in it: how long their best was, where they have caught one, what it
+   * took. `right` and `wrong` are said to an answer; `wrong` may have {answer}, the one it should have been. Fewer
+   * than `toWin` right is a loss, and there is another quiz the next day; `later` is said to anyone asking before then.
+   */
+  z.object({
+    type: z.literal('quiz'), tell: z.string().min(3), questions: z.number().int().min(2).max(10), toWin: z.number().int().positive(),
+    open: z.lazy(() => Scene),
+    words: z.object({ long: z.array(z.string().min(10)).min(1), where: z.array(z.string().min(10)).min(1), bait: z.array(z.string().min(10)).min(1) }).strict(),
+    right: z.array(z.string().min(2)).min(1), wrong: z.array(z.string().min(2)).min(1),
+    lost: z.lazy(() => Scene), later: z.string().min(5),
+  }),
   /**
    * Specimens given to the museum, in person or preserved where they were caught.
    * With `speciesId`, that kind is in the museum; with `regionId`, that many kinds
@@ -895,6 +1005,33 @@ const Reward = z.object({
 /** Speakers that are not people: the castaway, and somebody not named. */
 export const SPEAKERS = ['me', 'stranger'];
 
+/** What is said to an answer: words of the scene's person, or a short run of beats that carry nothing. */
+export const Reply = z.union([
+  z.string().min(1).transform((say): { say?: string; think?: string; who?: string }[] => [{ say }]),
+  z.array(z.object({ say: z.string().min(1).optional(), think: z.string().min(1).optional(), who: z.string().optional() }).strict()
+    .refine((b) => !!b.say !== !!b.think, 'a beat is either said or thought').refine((b) => !b.think || !b.who, 'a thought has no speaker')).min(1),
+]);
+
+/**
+ * A question to the player (decisions entry 196): answers to pick, and what is said to each. An answer is right if it
+ * says so, or if the tide at `at` (the speaker's own place, if not given) is going the way it says; within
+ * `balance.errands.turnMin` minutes of a high or a low, either way is right, and `turn` is said if it is given.
+ * `wrong` is said to a tide answer that is not right. `flag` is set by picking it.
+ */
+export const Ask = z.object({
+  answers: z.array(z.object({
+    text: z.string().min(1),
+    reply: Reply,
+    right: z.literal(true).optional(),
+    tide: z.enum(['rising', 'falling']).optional(),
+    wrong: Reply.optional(),
+    flag: z.string().min(1).optional(),
+  }).strict().refine((a) => !(a.right && a.tide), 'an answer is right by itself or by the tide, not both')
+    .refine((a) => !!a.tide === !!a.wrong, 'an answer that goes by the tide needs "wrong", what is said when it is not so, and no other does')).min(2).max(4),
+  at: id.optional(),
+  turn: Reply.optional(),
+}).strict();
+
 export const Beat = z.object({
   say: z.string().min(1).optional(),
   think: z.string().min(1).optional(),
@@ -902,8 +1039,11 @@ export const Beat = z.object({
   rumour: id.optional(),
   /** "<legend>:<dimension>". */
   clue: z.string().optional(),
+  /** What is said is a question, and the player picks an answer to it before the scene goes on. */
+  ask: Ask.optional(),
 }).refine((b) => !!b.say !== !!b.think, 'a beat is either said or thought')
-  .refine((b) => !b.think || (!b.who && !b.rumour && !b.clue), 'a thought has no speaker, rumour or clue')
+  .refine((b) => !b.think || (!b.who && !b.rumour && !b.clue && !b.ask), 'a thought has no speaker, rumour, clue or question')
+  .refine((b) => !b.ask || b.who !== 'me', 'the castaway answers questions, and asks none of themselves')
   .refine((b) => !(b.rumour && b.clue), 'a beat carries a rumour or a clue, not both');
 
 /** A short run of beats, tapped through. A plain string is a scene of one spoken beat. */
@@ -1045,6 +1185,26 @@ export const Letter = z.object({
   after: z.number().positive().optional(),
 });
 
+/**
+ * The two lists (`content/lists.json`, decisions entry 196; there need be no such file). `own` is the castaway's: lines
+ * that need not be fish, each written once `written` holds and marked once a `marks` does, the first of them that holds
+ * winning. `hand` is the number of someone else's handwriting, for a line they wrote. The other castaway's list is made
+ * from the legends (`Legendary.list`); `faintUntil` is when it stops saying there are lines too faint to read.
+ */
+export const Lists = z.object({
+  own: z.object({
+    title: z.string().min(3),
+    lines: z.array(z.object({
+      id,
+      text: z.string().min(5),
+      hand: z.number().int().min(1).max(5).optional(),
+      written: When,
+      marks: z.array(z.object({ when: When, text: z.string().min(3) }).strict()).default([]),
+    }).strict()).min(1),
+  }).strict().optional(),
+  faintUntil: When.optional(),
+}).strict();
+
 export const Shop = z.object({
   id,
   locationId: id,
@@ -1163,6 +1323,20 @@ export const Balance = z.object({
   trap: z.object({ catchesPerHour: z.number() }),
   /** Closed seasons: the most days in a row one may keep an errand from being done (checked by the validator, decisions entry 193). */
   closures: z.object({ errandWaitDays: z.number().int().positive() }),
+  /** Errands (decisions entry 196). */
+  errands: z.object({
+    /** Within this many minutes of a high or a low, a question about the tide is right either way. */
+    turnMin: z.number().min(0),
+    /** The longest gap between two looks at the clock that still counts as staying, in seconds: any longer, and the game was shut. */
+    stayGapS: z.number().positive(),
+  }),
+  /** The blackboard (`Region.blackboard`, decisions entry 196): how many lines held bring the rival back for one, how much longer he makes it, how close a closed season must be for him to leave a kind alone, and the hour morning starts. */
+  blackboard: z.object({
+    takeBackAt: z.number().int().positive(),
+    takeBackCm: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+    closingDays: z.number().int().min(0),
+    morningHour: z.number().int().min(0).max(12),
+  }),
   /** Legends and named fish: one draw for each cast fished in his water (decisions entry 146). */
   legends: z.object({
     /** His chance that cast at his best. A cast with a lure is over far sooner than one with bait, so it is worth less. */
@@ -1175,6 +1349,8 @@ export const Balance = z.object({
     offPhaseMult: z.number().gt(0).max(1),
     /** Off his best tide, where he has one (decisions entry 193). */
     offTideMult: z.number().gt(0).max(1),
+    /** Off his best moon, where his moon is only his best (`moonBest`, decisions entry 196). */
+    offMoonMult: z.number().gt(0).max(1),
     /** After this many casts without him, each further one adds `climb` to his chance, up to his chance at his best. */
     climbAfter: z.number().int().min(0),
     climb: z.number().gt(0).max(1),
@@ -1195,6 +1371,11 @@ export type Hotspot = z.infer<typeof Hotspot>;
 export type Zone = z.infer<typeof Zone>;
 export type Structure = z.infer<typeof Structure>;
 export type Closure = z.infer<typeof Closure>;
+export type SizeLimit = z.infer<typeof SizeLimit>;
+export type Blackboard = z.infer<typeof Blackboard>;
+export type Lists = z.infer<typeof Lists>;
+export type Ask = z.infer<typeof Ask>;
+export type Reply = z.infer<typeof Reply>;
 export type Days = z.infer<typeof Days>;
 export type WaterEvent = z.infer<typeof WaterEvent>;
 export type Run = z.infer<typeof Run>;

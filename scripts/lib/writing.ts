@@ -585,6 +585,12 @@ export function gatherLines(content: Content): Line[] {
     for (const b of beats) {
       const speaker = b.think !== undefined ? CASTAWAY : b.who ?? personId;
       out.push({ speaker, text: (b.say ?? b.think)!, where, known: k, home: regionOf(personId) });
+      // A question's answers are the castaway's, and what is said to each is a scene of its own (decisions entry 196).
+      for (const a of b.ask?.answers ?? []) {
+        out.push({ speaker: CASTAWAY, text: a.text, where: `${where} answer`, known: k, home: regionOf(personId) });
+        for (const reply of [a.reply, a.wrong ?? []]) scene(personId, reply, `${where} reply`, k);
+      }
+      scene(personId, b.ask?.turn ?? [], `${where} reply`, k);
     }
   };
   const done = (quest: string): Cond => ({ type: 'quest', quest, done: true });
@@ -621,6 +627,14 @@ export function gatherLines(content: Content): Line[] {
       // A fish taken to someone else: they speak when it changes hands.
       if (q.handover && q.goal.type === 'deliverFish' && q.goal.to) {
         scene(q.goal.to, q.handover, `quest ${q.id} handover`, merge(merge(known(), offer), known({ people: [q.goal.to] })));
+      }
+      const taken = afterQuest(content, q.id, 'taken');
+      if (q.goal.type === 'answer') scene(p.id, q.goal.scene, `quest ${q.id} question`, taken);
+      if (q.goal.type === 'quiz') {
+        const g = q.goal;
+        scene(p.id, g.open, `quest ${q.id} quiz open`, taken);
+        scene(p.id, g.lost, `quest ${q.id} quiz lost`, taken);
+        for (const t of [...Object.values(g.words).flat(), ...g.right, ...g.wrong, g.later]) out.push({ speaker: p.id, text: t, where: `quest ${q.id} quiz`, known: taken, home });
       }
       // The done scene knows the offer, but not its own names: it may not introduce anyone in passing.
       const after = merge(merge(known(), offer), afterQuest(content, q.id, 'handed'));
@@ -705,6 +719,17 @@ export function gatherLines(content: Content): Line[] {
   // His list, read from the tin in the Cayes, names the legends it lists.
   for (const leg of Object.values(content.legendaries)) {
     if (leg.list) out.push({ speaker: EARLIER, text: leg.list.line, where: `list ${leg.id}`, known: known({ regions: ['belize-cayes'] }), names: false });
+  }
+  // The castaway's own list: their lines, whatever is marked against any, and those other people wrote on it.
+  for (const l of content.lists.own?.lines ?? []) {
+    const k = fromWhen(content, known(), l.written);
+    out.push({ speaker: l.hand ? `hand ${l.hand}` : CASTAWAY, text: l.text, where: `own list ${l.id}`, known: k });
+    for (const m of l.marks) out.push({ speaker: CASTAWAY, text: m.text, where: `own list ${l.id} mark`, known: fromWhen(content, k, m.when) });
+  }
+  // What the keeper of a blackboard says of a line that stays as it is.
+  for (const r of Object.values(content.regions)) for (const l of r.blackboard?.lines ?? []) {
+    const { keeper } = r.blackboard!;
+    if (l.never && content.people[keeper]) out.push({ speaker: keeper, text: l.never, where: `region ${r.id} blackboard`, known: self(keeper), home: r.id });
   }
   // The way to a region runs through the ones before it.
   const order = (r: string) => content.regions[r]?.order ?? -1;

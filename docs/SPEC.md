@@ -75,6 +75,8 @@ Fishing is one continuous touch interaction in a portrait scene: drag to cast, w
 
 **Closed seasons.** A kind can be closed to fishing in a region on the law's own dates, the same each year or as published year by year. While it is, it does not bite, and a legend or named fish of that kind cannot be hooked. They can all still be seen. A fish that comes to look says the day it opens, and the guide says when it opens or next closes (decisions entry 193).
 
+**Legal sizes.** A region can have a shortest and a longest length for a kind. A fish outside them goes back, and its card says why. It still counts in the guide. A place can have a longest length of its own, and the shorter of the two holds (decisions entry 196).
+
 **Casting.** Touch, drag back and release, like a slingshot. Drag length sets distance and drag angle sets direction. A landing marker previews the spot, with the name of its zone over it, or, in a thin band of a painting, with the zone's own name lit at the left. Better rods reach further and wobble less.
 
 **Through the ice.** Where the water is a hole in the ice, there is no aim and no throw. A tap or a pull lets the line straight down the painted hole, and it counts as one middling cast every time, never as a long one. A lure is worked up and down there, with the same gauge. The fish stays out of sight until it is landed. The line swings in the hole as the fish runs, and a jump is a thrash: the line jerks, water slops in the hole, and the rule for letting go is the same. The gauges, the odds of a bite and the fight's rules are those of open water. The zone's label stands by the hole and shows the fish finder's reading (decisions entry 153).
@@ -110,7 +112,7 @@ The sim tests hold each rarity to its band (`tests/fishing.test.ts`; decisions e
 
 **Water events.** Birds working, a boil, tailing fish, a school, rollers and nervous water show at their own places and times, last a while and go. A bait or lure in one is taken more often by the kinds it names. The castaway notes each kind of event the first time it is seen, once the line is idle or waiting: never in a fight, a strike or a retrieve. A toast stays up long enough to read: 3.6 seconds for a short one, longer for more words, at most 12.
 
-**Takers.** A predator can take a hooked fish off the line: barracuda on the reefs, bull sharks at dusk, the boto and black piranha on the river. Each has a chance per second of fight (about 0.003) and a range of prey sizes. Half a fish comes back, and the fish counts as lost.
+**Takers.** A predator can take a hooked fish off the line: barracuda on the reefs, bull sharks at dusk, the boto and black piranha on the river. Each has a chance per second of fight (about 0.003) and a range of prey sizes. Half a fish comes back, and the fish counts as lost. One can also give warning: a shadow comes up behind the fish, and the player has a few seconds to land it before it is taken. A place chooses that for each predator, and none in the game does yet (decisions entry 196).
 
 **The arrival spot.** Each region names its first spot and the gear a newcomer brings to it (`Region.arrival`). On that gear, in every phase, at least four kinds there take more than 5 percent of bites, and none takes more than 35 percent.
 
@@ -370,13 +372,18 @@ Players can pin entries, filter by place or species, and keep a free-text note p
 - **Letters** arrive in any town, some after days in the post (`after`), and are kept in the log. People write to each other's regions this way.
 - **Errands**: a chain of four to eight per person, offered in order. An errand can wait on something done elsewhere (`Quest.when`), such as meeting someone its words name; until then the person has nothing to ask. An errand already taken never waits.
 - **Nobody is named before they are met** (decisions entries 129 and 134). A line names someone of its own town only once the player has met them. A line in a list (an idle line, a daily opener, a companion's bubble, a thought in a legend's story) can wait on a condition of its own, and is said only once it holds.
+- **Questions** (decisions entry 196). Someone can ask the player something, with two to four answers to pick and a reply to each. The right one can be fixed, or go by the tide, or there may be none. A wrong one costs nothing. Some errands are a question, or a quiz made from the player's own field guide. A lost quiz can be tried again the next day. An errand like that is handed in as it is answered. No one asks anything yet.
 - Every rumour, clue or recipe given is said or written in a beat, and stamped as it is said. Coins and things toast; knowledge does not.
 
 **Companions.** In each region one person rides along at a spot: Tobias on the Town Pier by day and in the skiff at the Cut at dusk, Raimundo in the canoe once met. They have short lines for what happens: arriving, a long cast, a missed bite, a landing, a loss, a take, a water event, a legend. A line can wait on a condition, such as Raimundo naming Joelma only once she has been met; a cue with nothing it can say gives way to the next. At most one line every 40 seconds, and none mid-fight except as a legend is hooked and as a fight ends.
 
 **The daily word.** One person per region reads the day: Tobias the tides, by the moon, in the Cayes; Raimundo the water level on the river; Marlys the count, or else the tides, in Homer. It is their line at the top of their panel all day, from the first time they are opened that day once met, and plays no card. Every few days it carries a rumour, stamped under the line and granted as the line is shown. While an errand of theirs waits to be reported, their line asks for it instead, and the word comes as the errand is reported.
 
-**Quest types:** catch a species, a size or any kinds under a condition; deliver things or fish, sometimes to another person; craft and hand in; release; donate to the museum; sell; fill orders; lose a fish, or have one taken by a predator; a slam of named kinds; sight an event or animal; recover junk; pay toward something; hear a topic; visit a place; pencil a line on the list.
+**The blackboard** (decisions entry 196). A region can have one, on somebody's wall: the longest of each kind, each line a rival's until the player's own longest beats it. Every fish counts, whenever it was caught and whether or not it was kept. Once the player has read the board and holds three lines, the rival takes one back the next morning, once, by one to three centimetres. A line can be one that never changes hands, and be rubbed out later. A separate line is for the smallest fish. No region has one yet.
+
+**The castaway's own list** (decisions entry 196). A page of the castaway's own, kept in the log with the other castaway's list behind it. Its lines need not be fish. Each is written, and marked, as things happen, and other people can write on it. It is empty until content gives it a line. The other castaway's list says that there are more lines below until content says otherwise.
+
+**Quest types:** catch a species, a size or any kinds under a condition; deliver things or fish, sometimes to another person; craft and hand in; release; donate to the museum; sell; fill orders; lose a fish, or have one taken by a predator; a slam of named kinds; sight an event; see an animal, so many kinds or on so many days, perhaps with the rod left alone; get a fish in ahead of a predator; hold lines on a blackboard; answer a question; win a quiz; recover junk; pay toward something; hear a topic; visit a place, with someone aboard or for so many minutes; pencil a line on the list.
 
 **Rewards.** Information comes first. A rumour reveals one dimension of one undiscovered species: where, when, what bait or which method. Recipes, charts, gear and coins come second. Rumours may be vague. They are never false.
 
@@ -524,6 +531,9 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | --- | --- | --- |
 | Scene and beat | People, errands, topics, remarks, letters | A short run of beats, each said by someone or thought by the castaway, carrying at most one rumour or clue |
 | Condition language | Every `when` and `unless`, a hotspot's `when`, every `unlock` | One language (`Cond`). Groups of conditions, any group all holding: what was caught, lost, carried (one thing, or any one of several), known, seen or told, who has been met, where and for how long, a legend's stage, `not` one of these, `since` the last talk or visit; and the world's part (phase, month, water, tide, moon, date, weekday, hours), judged where the player is or at the place an unlock opens. Water events, takers, signs and zones take only the world's part |
+| Question | `Beat.ask`; goals `answer` and `quiz` | Answers to pick, what is said to each, and which is right: fixed, by the tide, or none |
+| Blackboard | `Region.blackboard`; goal `board` | The longest of each kind, a rival's until beaten: his length, the most he may put back, a line that never changes hands |
+| The castaway's list | `lists.json` | Lines written and marked on conditions, and when the other castaway's list stops promising more |
 | Remark | `Person.remarks` | A scene said once its conditions hold, by priority |
 | Topic | `Person.topics` | Something to ask about, with an optional reward |
 | Daily word | `Person.daily` | Lines by tide or water level, and a rumour every few days |
@@ -536,17 +546,18 @@ Items, recipes, people and quests follow the same pattern: an id, display text, 
 | Tide | `Location.tide`, `Region.tide`, `Occurrence.tideMod`, `Legendary.spawn.tide` | The figures a tide is worked out from; how much more or less likely a kind is at each state; a legend's best states |
 | Water nobody may fish | `Zone.noFishing` | The water past a line, or all the water of a place that is only for looking, with why in the castaway's words |
 | Closed season | `Region.closures` | Kinds nobody may take on certain dates: the same each year, or by year as published with a rule for the years after (`repeat`, or counted from the new moon) |
+| Legal size | `Region.sizes` | The shortest and longest of a kind that may be kept in the region |
 | Waters in the painting | `Zone.painted` | Where a zone's water is in the painting, where there is ground between one water and the next |
 | Hole in the ice | `Zone.hole` | Where in the painting a zone's hole is, and its size: the line goes straight down it, and all that happens to the line is seen in it |
 | Structure | `Zone.structure` | Cover on one side of a zone, and how hard fish make for it |
-| Taker | `Location.takers` | A predator that takes hooked fish: zones, phases, prey size, chance per second |
+| Taker | `Location.takers` | A predator that takes hooked fish: zones, phases, prey size, chance per second, and seconds of warning if it gives any (`warnS`) |
 | Sign and legend stage | `Legendary.signs`, `Legendary.fight.phases` | A legend's signs, what each teaches, and his duel in stages |
 | Guide records | The save: `guide[species].obs` | One record per catch or sighting with place, time, month and bait together |
 | Shop gates | Shop stock: `requiresItem`, `requiresQuest`, `lockedNote`, `priceNote` | Gear that waits for gear or an errand, and why a shop charges differently |
 | Region contract fields | `Region.signature`, `Region.arrival`, `Thought.marks` | The region's new mechanic, its first spot and gear, and the thoughts that stand for arriving and leaving |
 | Region badges | `Region.badges` | A museum badge of the region's own: kinds caught on one day (the Cayes' grand slam), or every animal in the region recorded |
 | Wing exhibits | `Region.exhibits` | Something handed over in an errand, on show in the region's wing once a condition holds, with a line on what it is |
-| Drawn looks | `Species.surfacing`, `Item.tint`, `Location.scene.surf` | What the scene draws or plays rather than paints: an air-breather's pod and fin, a rod's and a float's colours, the surf's loudness |
+| Drawn looks | `Species.surfacing`, `Item.tint`, `Location.scene.surf`, `Location.scene.piles` | What the scene draws or plays rather than paints: an air-breather's pod and fin, a rod's and a float's colours, the surf's loudness, the wet on a pile as the tide falls |
 
 **One file for tuning.** `balance.json` holds every number a designer would want to turn: rarity weights, fight thresholds, hook windows, regrowth timers, prices, a legend's chance and how it climbs.
 
@@ -710,6 +721,7 @@ Exceptions, each deliberate:
 | A place that some days has no water to cast into says why, and when it opens | Validator | Error |
 | No errand goal needs dawn or dusk; no legend or named fish is at his best only then | Validator | Error |
 | Nothing needs one state of the tide; no closed season keeps an errand waiting more than 31 days longer (`balance.closures.errandWaitDays`) | Validator | Error |
+| A question that needs a right answer has one, at every state of the tide; a blackboard has as many lines to win on any day as an errand asks for, each beaten by a fish that exists; an animal asked for can be seen there | Validator | Error |
 | Closed seasons name kinds that live in the region and days that exist. The rule for later years gives the published dates, and no place has every kind closed at once | Validator | Error; warnings for the last two |
 | Nothing that needs fishing is in water nobody may fish, and no castable water is beyond it | Validator | Error |
 | The region contract: story brief headings, people counts, legend, named fish, fishing (zone widths included), gear, museum, thoughts, time of day (night errands and night fish only where the night is long), writing | Region contract test, `tests/regions.test.ts` | Error |
@@ -720,6 +732,7 @@ Exceptions, each deliberate:
 | A lure's seconds and strikes an hour in each zone, cast to its far edge | `npm run sim` | For the balance review |
 | Legend timing and duel odds | `tests/legends.test.ts`, `legend-odds.test.ts`, `named-fish.test.ts`, `rio-people.test.ts` | Error |
 | How many casts and minutes a legend takes in the real scene | `npm run legend-odds` | For the balance review |
+| How often a predator takes a fish in the real scene, with a warning and without | `npm run thief-odds` | For the balance review |
 
 The writing review checks what cannot be counted: that no role or errand shape is copied, that each thread has its beginning, middle and end, and the voice test.
 

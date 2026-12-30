@@ -46,7 +46,7 @@ export interface ShownEvent {
   seed: number;
 }
 
-/** A sign of a legend on show across the water: a shadow, a jump or a swirl (improvement spec 12.2). */
+/** A sign of a legend on show across the water: a shadow, a jump, a swirl, or small fish scattering from him (improvement spec 12.2). */
 export interface ShownSign {
   leg: Legendary;
   sign: Sign;
@@ -60,7 +60,7 @@ export interface ShownSign {
 }
 
 /** Seconds each sign stays on the water. */
-export const SIGN_LIFE: Record<string, number> = { shadow: 5.5, jump: 1.5, swirl: 2.6 };
+export const SIGN_LIFE: Record<string, number> = { shadow: 5.5, jump: 1.5, swirl: 2.6, scatter: 2.4 };
 
 export interface Swimmer extends Cruiser {
   x: number;

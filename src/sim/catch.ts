@@ -430,6 +430,8 @@ export function finderBigMark(legends: Iterable<Legendary>, ctx: WaterCtx): bool
 
 /** What must hold for him to take at all: his months, his hour and his tide are only his best (decisions entries 99, 132 and 193). */
 const MUST: ClueDimension[] = ['where', 'moon', 'bait'];
+/** For one whose moon is only his best (`moonBest`, decisions entry 196). */
+const MUST_ANY_MOON = MUST.filter((d) => d !== 'moon');
 
 /** Do all of a legendary's spawn conditions hold for this cast, his best months, hour and tide included? */
 export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
@@ -439,7 +441,8 @@ export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
 /**
  * The chance he takes this cast (improvement spec 12.3). Every condition but the season, the time of day and the tide
  * must hold. His months, his hours and his tide are only his best: outside them the chance is cut, never nothing, so
- * no time of day is the only time for him (decisions entry 132), and no tide either (entry 193).
+ * no time of day is the only time for him (decisions entry 132), and no tide either (entry 193). His moon must hold too,
+ * unless his record says that it is only his best (`moonBest`, entry 196).
  *
  * `casts`: how many casts have been fished for him without him. After the first `climbAfter`, each one raises his
  * chance, more slowly out of his hour, until it is what it would be at his best (decisions entry 146).
@@ -447,14 +450,15 @@ export function legendaryActive(leg: Legendary, ctx: CatchCtx): boolean {
  * While his kind is closed he has none at all: nobody may take him, and those casts are not counted for him either.
  */
 export function legendChance(leg: Legendary, ctx: CatchCtx, casts = 0): number {
-  if (!MUST.every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
+  if (!(leg.spawn.moonBest ? MUST_ANY_MOON : MUST).every((d) => legendDimensionHolds(leg, d, ctx))) return 0;
   if (closedHere(ctx.content, ctx.locationId, leg.speciesId, ctx.local)) return 0;
   const b = ctx.content.balance.legends;
   const best = b.chance[leg.tier === 'named' ? 'named' : ctx.rig.method];
   const hour = legendDimensionHolds(leg, 'when', ctx);
   const season = legendDimensionHolds(leg, 'season', ctx);
   const tide = legendDimensionHolds(leg, 'tide', ctx);
-  const own = best * (season ? 1 : b.offSeasonMult) * (hour ? 1 : b.offPhaseMult) * (tide ? 1 : b.offTideMult);
+  const moon = legendDimensionHolds(leg, 'moon', ctx);
+  const own = best * (season ? 1 : b.offSeasonMult) * (hour ? 1 : b.offPhaseMult) * (tide ? 1 : b.offTideMult) * (moon ? 1 : b.offMoonMult);
   const climbed = b.climb * (hour ? 1 : b.climbOffPhaseMult) * Math.max(0, casts + 1 - b.climbAfter);
   return Math.min(best, own + climbed);
 }

@@ -1,9 +1,11 @@
+import { Fragment } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Beat } from '../content/schema';
 import { formatLength, formatWeight } from '../sim/catch';
 import { type Reveal, fishToBait, has, keepFish, releaseFish, creelLimit } from '../state/actions';
 import { keepLegend, legendKeepable, legendRec, releaseLegend } from '../state/legends';
 import { canPreserve, museumWants, preserve } from '../state/museum';
+import { afterAsk, answer } from '../state/questions';
 import { type SceneMsg, stampFor } from '../state/talk';
 import { FishArt, GRADE_LABEL, ItemIcon, LegendArt, Portrait } from './bits';
 import { useGame, useGameState } from './hooks';
@@ -30,7 +32,7 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
         <div>
           {reveal.isNew && <span class="banner new">New species</span>}
           {reveal.isPB && <span class="banner pb">Personal best</span>}
-          {reveal.releaseOnly && <span class="banner prot">{reveal.limitCm ? `Over ${formatLength(reveal.limitCm)}: goes back` : 'Protected'}</span>}
+          {reveal.releaseOnly && <span class="banner prot">{reveal.limitCm ? `Over ${formatLength(reveal.limitCm)}: goes back` : reveal.underCm ? `Under ${formatLength(reveal.underCm)}: goes back` : 'Protected'}</span>}
         </div>
         <div class="art"><FishArt speciesId={sp.id} width={280} /></div>
         <h2>{sp.commonName}</h2>
@@ -55,7 +57,9 @@ export function RevealCard({ reveal, onDone }: { reveal: Reveal; onDone(): void 
           </>
         ) : reveal.releaseOnly ? (
           <>
-            <p class="muted">{reveal.limitCm && !sp.conservation.releaseOnly ? `Over the size limit here (${formatLength(reveal.limitCm)}).` : sp.conservation.note ?? 'A protected species.'} It goes back; the field guide keeps the record.</p>
+            <p class="muted">{sp.conservation.releaseOnly ? sp.conservation.note ?? 'A protected species.'
+              : reveal.limitCm ? `Over the size limit here (${formatLength(reveal.limitCm)}).`
+              : reveal.underCm ? `Under the legal size here (${formatLength(reveal.underCm)}). It needs to grow.` : sp.conservation.note ?? 'A protected species.'} It goes back; the field guide keeps the record.</p>
             <div class="actions"><button class="btn" onClick={() => act(releaseFish)}>Release</button></div>
           </>
         ) : (
@@ -241,24 +245,49 @@ function BeatView({ b, personId }: { b: Beat; personId: string }) {
   );
 }
 
+/** A beat on the card: its place in the scene as it was written, for a question, and the answer picked. */
+interface Shown {
+  b: Beat;
+  at: number;
+  picked?: number;
+}
+
 /**
  * A scene: someone talking, a beat at a time. Tap the card for the next beat
  * and to close at the end; tap outside it to see the whole scene at once.
+ * A question stops it until an answer is picked, and what is said to that comes next (decisions entry 196).
  */
 export function SceneCard({ msg, onDone }: { msg: SceneMsg; onDone(): void }) {
-  const { store } = useGame();
+  const { store, audio } = useGame();
   const p = store.content.people[msg.personId];
+  const [beats, setBeats] = useState<Shown[]>(() => msg.beats.map((b, at) => ({ b, at })));
   const [shown, setShown] = useState(1);
-  const end = shown >= msg.beats.length;
+  const last = beats[shown - 1];
+  const asking = !!last?.b.ask && last.picked == null;
+  const end = shown >= beats.length && !asking;
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = body.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [shown]);
+  }, [shown, asking]);
+  const done = () => {
+    // An errand that was the question is over once it has been answered: whoever asked has just heard.
+    if (!msg.replay) store.run(afterAsk, msg.personId, msg.key);
+    onDone();
+  };
   const on = (all: boolean) => (e: Event) => {
     e.stopPropagation();
-    if (end) onDone();
-    else setShown(all ? msg.beats.length : shown + 1);
+    if (asking) return;
+    if (end) return done();
+    const stop = beats.findIndex((x, i) => i >= shown && x.b.ask && x.picked == null);
+    setShown(all ? (stop < 0 ? beats.length : stop + 1) : shown + 1);
+  };
+  const pick = (i: number) => (e: Event) => {
+    e.stopPropagation();
+    audio.play('tap');
+    const next = store.act(answer, msg.personId, msg.key, last.at, i, msg.replay);
+    setBeats([...beats.slice(0, shown - 1), { ...last, picked: i }, ...next.map((b) => ({ b, at: -1 })), ...beats.slice(shown)]);
+    if (next.length || shown < beats.length) setShown(shown + 1);
   };
   return (
     <div class="talk-wrap" onClick={on(true)}>
@@ -272,9 +301,21 @@ export function SceneCard({ msg, onDone }: { msg: SceneMsg; onDone(): void }) {
           </div>
         </div>
         <div class="beats" ref={body}>
-          {msg.beats.slice(0, shown).map((b, i) => <BeatView key={i} b={b} personId={msg.personId} />)}
+          {beats.slice(0, shown).map((x, i) => (
+            <Fragment key={i}>
+              <BeatView b={x.b} personId={msg.personId} />
+              {x.picked != null && <div class="b me"><p>{x.b.ask!.answers[x.picked].text}</p></div>}
+            </Fragment>
+          ))}
         </div>
-        <div class="talk-tap">{end ? 'Tap to close' : 'Tap for more · outside for all'}</div>
+        {asking && (
+          <div class="answers">
+            {last.b.ask!.answers.map((a, i) => <button key={i} class="btn small" onClick={pick(i)}>{a.text}</button>)}
+            {/* An errand keeps: its question can be left and asked for again. Anything else is said once. */}
+            {(msg.replay || msg.key.startsWith('ask:')) && <button class="answer-later" onClick={(e) => { e.stopPropagation(); onDone(); }}>{msg.replay ? 'Close' : 'Not now'}</button>}
+          </div>
+        )}
+        <div class="talk-tap">{asking ? 'Pick an answer' : end ? 'Tap to close' : 'Tap for more · outside for all'}</div>
       </div>
     </div>
   );

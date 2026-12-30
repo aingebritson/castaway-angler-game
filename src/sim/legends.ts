@@ -9,7 +9,7 @@ import { type CatchCtx, legendChance } from './catch';
 import { type World, whenWorld } from './events';
 
 /** Signs seen across the water, even out of casting range. A follow needs a lure; a take needs a fish on. */
-export const VIEW_SIGNS: ReadonlySet<Sign['kind']> = new Set(['shadow', 'jump', 'swirl']);
+export const VIEW_SIGNS: ReadonlySet<Sign['kind']> = new Set(['shadow', 'jump', 'swirl', 'scatter']);
 
 /** Legends whose signs show at this location. */
 export function legendsWithSigns(legendaries: Record<string, Legendary>, locationId: string): Legendary[] {

@@ -24,6 +24,13 @@ export function updateSigns(scene: Fishing, dt: number): void {
     if (sg.sign.kind === 'swirl' && sg.age < sg.life * 0.6 && scene.fx.next() < dt * 4) {
       scene.ripples.push({ x: sg.x + (scene.fx.next() - 0.5) * 0.03, y, age: 0, life: 1.6, size: 0.06 + 0.05 * scene.fx.next() });
     }
+    // Small fish breaking the surface as they flee, further out all the while.
+    if (sg.sign.kind === 'scatter' && sg.age < sg.life * 0.7 && scene.fx.next() < dt * 16) {
+      const k = sg.age / sg.life;
+      const a = scene.fx.next() * Math.PI * 2;
+      const r = scatterR(scene, sg.d) * (0.25 + 1.1 * k);
+      scene.splash(sg.x + Math.cos(a) * r, y + Math.sin(a) * r * 0.32 * (scene.W / scene.H), 2, 0.35);
+    }
     if (sg.sign.kind === 'jump' && sg.age - dt < 0.12 && sg.age >= 0.12) scene.splash(sg.x, y, 12, 0.9);
     if (sg.sign.kind === 'jump' && sg.age - dt < 1.05 && sg.age >= 1.05) {
       scene.splash(sg.x, y, 18, 1.1);
@@ -65,20 +72,30 @@ export function showSign(scene: Fishing, leg: Legendary, sign: Sign): void {
   const x = ow ? clamp(fitX(scene.fit, range(scene.fx, lerp(ow.near[0], ow.far[0], k), lerp(ow.near[1], ow.far[1], k))), 0.12, 0.88) : range(scene.fx, 0.2, 0.8);
   scene.shownSigns.push({ leg, sign, x, d, age: 0, life: SIGN_LIFE[sign.kind] ?? 3, dir: scene.fx.next() < 0.5 ? -1 : 1, seen: false });
   if (sign.kind === 'swirl') scene.ripples.push({ x, y: scene.yOf(d), age: 0, life: 2, size: 0.1 });
+  if (sign.kind === 'scatter') scene.splash(x, scene.yOf(d), 14, 0.6);
 }
 
-/** A follow: a lure drawn through his water may bring him up behind it, to look and turn away. */
+/** How wide small fish scatter from him, in screen widths. */
+export const scatterR = (scene: Fishing, d: number): number => 0.21 * scene.scaleAt(scene.yOf(d));
+
+/** The line a follow stops at: where the water nobody may fish begins, for one that comes out of it (`Sign.stops`). */
+export const stopLine = (scene: Fishing): number | null => (scene.follow?.sign.stops && scene.line ? scene.line.from : null);
+
+/** A follow: a lure drawn through his water may bring him up behind it, to look and turn away; or as far as the line nobody may fish past, and no further. */
 export function updateFollow(scene: Fishing, dt: number, lureD: number): void {
   if (scene.follow) {
     scene.follow.t += dt;
     // He turns away at the feet, or when he has seen enough.
     if (scene.follow.t > 3.2 || lureD < 0.08) {
       const f = scene.follow;
+      const at = stopLine(scene);
       scene.follow = null;
       scene.lure.followed = true;
       const p = scene.lurePos();
-      scene.splash(p.x, p.y + 0.01, 8, 0.7);
-      scene.ripples.push({ x: p.x, y: p.y + 0.012, age: 0, life: 1.4, size: 0.08 });
+      if (at == null) {
+        scene.splash(p.x, p.y + 0.01, 8, 0.7);
+        scene.ripples.push({ x: p.x, y: p.y + 0.012, age: 0, life: 1.4, size: 0.08 });
+      } else scene.ripples.push({ x: f.x, y: scene.yOf(at), age: 0, life: 1.8, size: 0.09 });
       scene.host.store.run(witnessSign, f.leg.id, f.sign.id);
     }
     return;
@@ -87,7 +104,7 @@ export function updateFollow(scene: Fishing, dt: number, lureD: number): void {
   const zoneId = scene.zoneAt(lureD).id;
   for (const o of scene.openSigns) {
     if (o.sign.kind !== 'follow' || o.sign.zone !== zoneId || scene.fx.next() >= signChance(o.sign, dt)) continue;
-    scene.follow = { leg: o.leg, sign: o.sign, t: 0, dir: scene.fx.next() < 0.5 ? -1 : 1 };
+    scene.follow = { leg: o.leg, sign: o.sign, t: 0, dir: scene.fx.next() < 0.5 ? -1 : 1, x: scene.lurePos().x };
     return;
   }
 }

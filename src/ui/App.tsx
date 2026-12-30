@@ -6,7 +6,7 @@ import type { FishPhase } from '../scenes/fishing';
 import { nodeEta } from '../sim/world';
 import { formatClock } from '../sim/time';
 import { baitType } from '../sim/catch';
-import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, pickup, placeState, rigOf, sunAt, travel } from '../state/actions';
+import { type GameEvent, type Reveal, gather, hotspotVisible, nodeStatus, passTime, pickup, placeState, rigOf, sunAt, travel, waitingHere } from '../state/actions';
 import { landfall, lookOnly, zonesNow } from '../state/travel';
 import { nextGoal } from '../state/goals';
 import { coachStep, focusHotspots, navHidden } from '../state/tutorial';
@@ -168,6 +168,15 @@ export function App() {
   useEffect(() => {
     engineRef.current?.setLocation(s.locationId);
   }, [s.locationId]);
+
+  // Time spent here with the game open, for an errand that asks for some of it, or for someone to come aboard.
+  useEffect(() => {
+    if (title) return;
+    const id = setInterval(() => {
+      if (!document.hidden && waitingHere(store.state, store.ctx())) store.run(passTime);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [store, title]);
 
   // Announce badges as they are earned (not the ones a returning save already had).
   const earned = badges(s, store.content).filter((b) => b.got).map((b) => b.id);

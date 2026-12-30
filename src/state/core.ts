@@ -11,7 +11,7 @@ import { type Rng, makeRng } from '../sim/rng';
 import { type SunInfo, sunInfo } from '../sim/time';
 import { type SceneMsg, leaving } from './talk';
 import type { GameState, GuideEntry, JournalKind } from './state';
-import { onVisitQuests } from './errands';
+import { leaveQuests, onVisitQuests } from './errands';
 
 export interface Ctx {
   content: Content;
@@ -30,6 +30,8 @@ export interface Reveal {
   releaseOnly: boolean;
   /** Over this place's size limit, in cm: it goes back, though its kind is not protected. */
   limitCm?: number;
+  /** Under its legal size here, in cm: it goes back too (decisions entry 196). */
+  underCm?: number;
   source: 'rod' | 'hand' | 'trap' | 'net';
   locationId: string;
   /** Where and when it was caught, and whether in a water event: what an errand checks when the fish is kept. */
@@ -194,7 +196,10 @@ export function travel(s: GameState, ctx: Ctx, locationId: string): GameEvent[] 
   if (!loc) return [];
   const firstInRegion = !Object.keys(s.visited).some((l) => ctx.content.locations[l]?.regionId === loc.regionId);
   const from = ctx.content.locations[s.locationId];
-  if (from && from.id !== locationId) leaving(s, ctx, from.id);
+  if (from && from.id !== locationId) {
+    leaving(s, ctx, from.id);
+    leaveQuests(s, ctx);
+  }
   // Leaving one region for another: when, for people who notice how long you were gone.
   if (from && from.regionId !== loc.regionId) {
     (s.trips[from.regionId] ??= {}).leftAt = ctx.now;
@@ -209,7 +214,7 @@ export function travel(s: GameState, ctx: Ctx, locationId: string): GameEvent[] 
     s.visited[locationId] = true;
     log(s, ctx, 'travel', `${loc.name}. ${loc.blurb}`, { locationId });
   }
-  onVisitQuests(s, ctx, locationId);
+  onVisitQuests(s, ctx);
   return [{ type: 'sfx', id: 'travel' }];
 }
 

@@ -127,6 +127,39 @@ export interface QuestSave {
   day?: string;
   /** When the errand was taken, for one that must be done within hours of it. */
   since?: number;
+  /** Kinds seen on this visit in water nobody may fish, for one that wants a kind seen there and then caught. Gone on leaving. */
+  sighted?: string[];
+  /** When the first of each was caught at each place ("<place>|<kind>"), for two that must be hours apart. */
+  times?: Record<string, number>;
+  /** Real time stayed at a place on this visit, and when it was last counted, for one that asks for minutes there. Gone on leaving. */
+  stayMs?: number;
+  stayAt?: number;
+  /** A quiz under way: the local day it is for, its questions, how many have been asked and how many got right, and whether it was lost. */
+  quiz?: QuizSave;
+}
+
+export interface QuizSave {
+  day: string;
+  list: { text: string; answers: string[]; right: number }[];
+  asked: number;
+  right: number;
+  lost?: boolean;
+}
+
+/** What has happened on a region's blackboard (decisions entry 196). Whose each line is follows from the player's bests. */
+export interface BoardSave {
+  /** When the player first read it. The rival does nothing until they have. */
+  openedAt?: number;
+  /** The kinds whose lines the player held at the last look, so that a new one can be told. */
+  held: string[];
+  /** The day, from one morning to the next, on which they first held enough for the rival to want one back. */
+  since?: string;
+  /** The line he took back, the length he chalked on it, and the day. Once only. */
+  back?: { speciesId: string; cm: number; day: string };
+  /** Lines rubbed out: the day the reason for it first held. The gap is there from the next morning. */
+  rubbed?: Record<string, string>;
+  /** The smallest fish taken on a hook in the region. */
+  small?: { speciesId: string; lengthCm: number; at: number };
 }
 
 export interface OrderSave {
@@ -204,6 +237,10 @@ export interface GameState {
   letters: Record<string, { at: number }>;
   /** A letter that takes time in the post: when its conditions were first seen to hold. */
   mail?: Record<string, number>;
+  /** Each region's blackboard, by region, once the player has been there. */
+  boards: Record<string, BoardSave>;
+  /** The castaway's own list, by line: when it was written, and which of its marks it has. */
+  ownList: Record<string, { at: number; mark?: number }>;
   /** When the player last left, and last came back to, each region. */
   trips: Record<string, { leftAt?: number; backAt?: number }>;
   settings: { sound: boolean; haptics: boolean };
@@ -259,6 +296,8 @@ export function newGame(seed: number, now: number): GameState {
     days: { key: '', n: 0 },
     people: {},
     letters: {},
+    boards: {},
+    ownList: {},
     trips: {},
     settings: { sound: true, haptics: true },
     debug: { timeOffsetMs: 0 },
